@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "266dfebe_49f7fdf0",
+        "filename": "milo/ui/src/common/components/timeline/body.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-30T01:31:03Z",
+      "side": 1,
+      "message": "this is to override the style set from virtoso. We don\u0027t have an option really. Added a comment to explain this",
+      "parentUuid": "9c716ab2_6dd8d031",
+      "revId": "e323369a6bf2db69c4c20b0ea9b12b557f0749fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1e6b97_41ff405d",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-30T00:21:26Z",
       "side": 1,
       "message": "same for `css` prop",
+      "revId": "e323369a6bf2db69c4c20b0ea9b12b557f0749fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7639db_996ae7c6",
+        "filename": "milo/ui/src/common/components/timeline/side_panel.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-04-30T01:31:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef1e6b97_41ff405d",
       "revId": "e323369a6bf2db69c4c20b0ea9b12b557f0749fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
