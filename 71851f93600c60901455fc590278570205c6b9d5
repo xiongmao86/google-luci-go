@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdd3904_56633233",
+        "filename": "cv/internal/prjmanager/triager/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-04-30T16:55:56Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cv/internal/prjmanager/triager` to fix this.\n\nPlease fix.",
+      "parentUuid": "31aa3b49_829d9eb3",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "71851f93600c60901455fc590278570205c6b9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
