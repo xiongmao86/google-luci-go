@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6563efe7_4f1a2ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-04-30T05:18:43Z",
+      "side": 1,
+      "message": "Generated using `npm ci`, then `npm run gen_proto`, after adding the `groups.proto` file to the generation script. This also pulled in some recent proto changes for `buildbucket` and `resultdb`.",
+      "revId": "105dc4880e53a5d27f3d1b550688cc9f6faff3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
