@@ -19,6 +19,7 @@ syntax = "proto3";
 package buildbucket;
 
 import "google/protobuf/duration.proto";
+
 import "go.chromium.org/luci/buildbucket/proto/project_config.proto";
 
 option go_package = "go.chromium.org/luci/buildbucket/proto;buildbucketpb";
@@ -49,6 +50,14 @@ message SettingsCfg {
   // derive a backend config from swarming related configs.
   // So we could control the migration process behind the scene.
   map<string, string> swarming_backends = 8;
+
+  // Custom metrics.
+  //
+  // This is a global config that defines custom build metrics.
+  // Therefore, the metric names must be unique globally, and
+  // more than one LUCI projects may report data to the same set of
+  // custom metrics.
+  repeated CustomMetric custom_metrics = 9;
 }
 
 // Backend setting.
@@ -333,4 +342,57 @@ message CipdSettings {
 
   // Source of the cipd package itself
   Source source = 2;
+}
+
+// A CustomBuildMetricBase tells the base metric of a given custom metric.
+//
+// Buildbucket will determine what to report to and the annotation for
+// a given CustomMetric, based on the specified metric base. Visit
+// http://shortn/_6bc0aXIouD to find all the supported metric bases.
+enum CustomBuildMetricBase {
+  CUSTOM_BUILD_METRIC_BASE_UNSET = 0;
+  CUSTOM_BUILD_METRIC_BASE_CREATED = 1;
+  CUSTOM_BUILD_METRIC_BASE_STARTED = 2;
+  CUSTOM_BUILD_METRIC_BASE_COMPLETED = 3;
+  CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS = 4;
+  CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS = 5;
+  CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS = 6;  
+  CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED = 7;
+  CUSTOM_BUILD_METRIC_BASE_COUNT = 8;
+  // With the current implementation, we couldn't make custom metrics based
+  // on the ONSECUTIVE_FAILURE_COUNT metric. Will need to support it specially
+  // if a use case rises.
+  // CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT = 9;
+}
+
+// CustomMetric is a metric object that collects a series of data
+// exported by a given metric class.
+message CustomMetric {
+  // Name of the metric.
+  //
+  // Must be unique globally across all LUCI projects.
+  // Must conform to ^/chrome/infra(/[a-zA-Z0-9_-]+)+$ (screen/3oRJfiAbChpnZmo).
+  // The "/chrome/infra/" prefix restriction might be removed in the future.
+  string name = 1;
+   
+  // Description of the metric.
+  string description = 2;
+
+  // Field names of the metric.
+  //
+  // The value type of all metric fields is always string.
+  // Each Field must conform to ^[A-Za-z_][A-Za-z0-9_]*$ (screen/BqZMLbmrWCQEhdf).
+  repeated string fields = 3;
+
+  // True if the metric is disabled.
+  //
+  // This is useful for pausing a metric report pipeline temporary
+  // in an emergency situation.
+  bool disabled = 4;
+
+  // Metric class determines which data to be collected and reported
+  // to the metric.
+  oneof class {
+      CustomBuildMetricBase metric_base = 5;
+  }
 }
