@@ -21,6 +21,7 @@ import (
 
 	"google.golang.org/protobuf/encoding/prototext"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/validation"
@@ -28,13 +29,21 @@ import (
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
-const settingsCfgFilename = "settings.cfg"
+const (
+	settingsCfgFilename = "settings.cfg"
+
+	customMetricNamePattern  = `^/chrome/infra(/[a-zA-Z0-9_-]+)+$`
+	customMetricFieldPattern = `^[A-Za-z_][A-Za-z0-9_]*$`
+)
 
 // Cached settings config.
 var cachedSettingsCfg = cfgcache.Register(&cfgcache.Entry{
 	Path: settingsCfgFilename,
 	Type: (*pb.SettingsCfg)(nil),
 })
+
+var customMetricNameRE = regexp.MustCompile(customMetricNamePattern)
+var customMetricFieldRE = regexp.MustCompile(customMetricFieldPattern)
 
 // init registers validation rules.
 func init() {
@@ -78,9 +87,37 @@ func validateSettingsCfg(ctx *validation.Context, configSet, path string, conten
 		ctx.Exit()
 	}
 
+	validateCustomBuildMetrics(ctx, cfg.GetCustomMetrics())
+
 	validateHostname(ctx, "logdog.hostname", cfg.Logdog.GetHostname())
 	validateHostname(ctx, "resultdb.hostname", cfg.Resultdb.GetHostname())
 	return nil
+}
+
+func validateCustomBuildMetrics(ctx *validation.Context, cms []*pb.CustomMetric) {
+	ctx.Enter("custom_metrics")
+	metricNames := stringset.New(len(cms))
+	for i, customMetric := range cms {
+		ctx.Enter("custom_metrics #%d", i)
+		validateCustomMetric(ctx, customMetric)
+
+		if !metricNames.Add(customMetric.Name) {
+			ctx.Errorf("duplicated name is not allowed: %s", customMetric.Name)
+		}
+		ctx.Exit()
+	}
+	ctx.Exit()
+}
+
+func validateCustomMetric(ctx *validation.Context, cm *pb.CustomMetric) {
+	if !customMetricNameRE.MatchString(cm.GetName()) {
+		ctx.Errorf("name %s must conform to %s", cm.GetName(), customMetricNamePattern)
+	}
+	for _, field := range cm.GetFields() {
+		if !customMetricFieldRE.MatchString(field) {
+			ctx.Errorf("field %s must conform to %s", field, customMetricFieldPattern)
+		}
+	}
 }
 
 func validateBackendFullMode(ctx *validation.Context, m *pb.BackendSetting_FullMode) {
