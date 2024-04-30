@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c716ab2_6dd8d031",
+        "filename": "milo/ui/src/common/components/timeline/body.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-30T00:21:26Z",
+      "side": 1,
+      "message": "nit: since this is a React component, use `css` prop instead",
+      "revId": "e323369a6bf2db69c4c20b0ea9b12b557f0749fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1e6b97_41ff405d",
+        "filename": "milo/ui/src/common/components/timeline/side_panel.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-04-30T00:21:26Z",
+      "side": 1,
+      "message": "same for `css` prop",
+      "revId": "e323369a6bf2db69c4c20b0ea9b12b557f0749fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
