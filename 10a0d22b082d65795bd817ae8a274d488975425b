@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f99f4c1_9e251ad1",
+        "filename": "auth_service/impl/servers/replicas/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-04-30T22:30:48Z",
+      "side": 1,
+      "message": "nit: Maybe this should be a constant?",
+      "revId": "10a0d22b082d65795bd817ae8a274d488975425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
