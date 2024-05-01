@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { SearchBar } from '@/authdb/components/search_bar';
 
 export function GroupsPage() {
   return (
-    <div>Groups Page</div>
+    <div>
+      <SearchBar/>
+    </div>
   );
 }
 
