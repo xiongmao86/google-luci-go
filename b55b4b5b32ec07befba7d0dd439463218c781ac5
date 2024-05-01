@@ -302,6 +302,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f26740e_c3d6c092",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:23:04Z",
+      "side": 1,
+      "message": "Oh actually, `/chrome/infra/` is a hardcoded prefix in our tsmon package: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/tsmon/monitor/acq.go.\n\nSo for now I\u0027ll still keep it here.",
+      "parentUuid": "28681cbb_c5a683de",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 35
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8eaeeb95_19c06aea",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 3
