@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad47171_95d3300b",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "Oh actually I misunderstood the `StatusChangedTime` field... For some reason I thought it\u0027s a field in Builder... Never mind then, this metric is not special at all.",
+      "parentUuid": "6fef61a7_d5a185d6",
+      "range": {
+        "startLine": 361,
+        "startChar": 5,
+        "endLine": 361,
+        "endChar": 63
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50fd928d_f25a2eb7",
@@ -87,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb6b2ed_edb5f19a",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50fd928d_f25a2eb7",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 362,
+        "endChar": 36
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edefde6_d379b9a5",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0003c93e_46531ade",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 362,
+        "endChar": 36
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "249ae70c_9c6b005e",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-04-30T20:52:21Z",
       "side": 1,
       "message": "It would be nice to mention that such metrics are later referenced (by name) in per-project configs from CustomMetricReport.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 22
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5fe616_7e16db32",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "249ae70c_9c6b005e",
       "range": {
         "startLine": 366,
         "startChar": 0,
@@ -158,6 +254,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28681cbb_c5a683de",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "I\u0027m thinking a user can own a set of custom metrics - they just need to register them in our global config, like backends.\n\nBut if that\u0027s the case, then the `/chrome/infra` prefix feels weird... I\u0027m now thinking we should just remove the `/chrome/infra/` prefix. \n\nWDYT?",
+      "parentUuid": "7fcf7d28_60982695",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 35
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfae806a_e1ae57eb",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0080cde_a3a374c2",
+      "range": {
+        "startLine": 373,
+        "startChar": 56,
+        "endLine": 373,
+        "endChar": 79
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8eaeeb95_19c06aea",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 3
@@ -181,6 +325,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6e03e540_40ac407d",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "The comment is updated - and I plan to update here with more details when updating BuilderConfig in https://crrev.com/c/5502887/1\n\nThese are metric field names.\n\nAll metrics should use luci.Builder schema.",
+      "parentUuid": "8eaeeb95_19c06aea",
+      "range": {
+        "startLine": 380,
+        "startChar": 5,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2209cfea_9facaaea",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 3
@@ -192,6 +360,30 @@
       "writtenOn": "2024-04-30T20:52:21Z",
       "side": 1,
       "message": "Does it need to be here?\n\nIn the doc I see configure_metric_reports(...) also specifies it. Though it is suspiciously absent in the *.proto for CustomMetricReport. So either starlark is wrong or the proto is incomplete. I think starlark is incorrect and we do need \"metric_base\" here (it would be super weird if the same metric name is used for BASE_CREATED in out project, but BASE_COMPLETED in another)...",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 3
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a25dbe_37d782cb",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T00:12:46Z",
+      "side": 1,
+      "message": "Yeah I think starlark is incorrect, this should be something we set when register the metric globably.",
+      "parentUuid": "2209cfea_9facaaea",
       "range": {
         "startLine": 392,
         "startChar": 2,
