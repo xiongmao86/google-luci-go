@@ -52,7 +52,7 @@ message Acl {
 // a user that has permissions to schedule a build to the bucket, can override
 // this config.
 //
-// Next tag: 40.
+// Next tag: 41.
 message BuilderConfig {
   reserved 8;  // cipd_packages
   reserved 11; // build_numbers of the old format.
@@ -495,6 +495,43 @@ message BuilderConfig {
   // Will be validated as an email address, but nothing else.
   // It will display on milo and could be public facing, so please don't put anything sensitive.
   string contact_team_email = 38;
+
+  message CustomBuildMetric {
+      // Name of custom metrics to report build events.
+      //
+      // It must be a pre-registered custom metric in buildbucket's service config.
+      string name = 1;
+
+      // Predicates for the build metadata. A build has to meet all the predicates
+      // in order for its build events to be reported.
+      //
+      // This is a required field.
+      //
+      // If this is to report events of all builds under the builder, use
+      // the standard build metrics, instead.
+      //
+      // If this is to report events of all builds under the builder, but
+      // with a metric field, copied from a build metadata, such as tag,
+      // then add a predicate for the metadata.
+      // e.g., "has(build.tags.channel)"
+      //
+      // Each item must be a boolean expression formatted in go/cel.
+      repeated string predicates = 2;
+
+      // Describes how to generate metric field values.
+      //
+      // In each pair,
+      // - 1st item is a custom metric field name, configured in the reference metric.
+      // - 2nd item is a go/cel formatted value to set the field with.
+      //
+      // Must include all the metric fields defined in the referenced metrics.
+      // May include additional fields that are not defined in the referenced
+      // metrics, but those fields will be ignored (this is helpful for adding
+      // new fields into existing custom metrics).
+      repeated buildbucket.v2.StringPair fields = 3;
+  }
+  // Custom metrics for the builds 
+  repeated CustomBuildMetric custome_build_metrics = 40;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
