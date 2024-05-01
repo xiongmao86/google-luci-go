@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0850d13e_e786d021",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T22:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e7c720_d1c344d2",
+      "range": {
+        "startLine": 367,
+        "startChar": 48,
+        "endLine": 367,
+        "endChar": 168
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89371385_7f41e285",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8b69a67_9c847d8c",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T22:26:09Z",
+      "side": 1,
+      "message": "I don\u0027t plan to create a separate cfg file for custom metrics. I think it\u0027s fine to keep it in settings.cfg and directly edit [settings.cfg](https://chrome-internal.googlesource.com/infradata/config/+/841fa0e88a1f12924b58ef69443388b96745bd31/configs/cr-buildbucket/settings.cfg) to add custom metrics, instead of using starlark - we could consider adding starlark support for settings.cfg in the future, I just don\u0027t see the necessity of using it for custom metrics right now.",
+      "parentUuid": "89371385_7f41e285",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 20
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "896fb792_f2102627",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2024-05-01T21:52:11Z",
       "side": 1,
       "message": "I wonder if this could be moved to where the cel configuration is defined. By definition, this field has nothing to do with go/cel. i.e., it can be used with or without go/cel.\n\nI feel that the highlighted description would fit better in doc.go or where go/cel and this field is connected. e.g., starlark lib or the proto that has the field to store go/cel for field values.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 66
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f8d16f_75e8d821",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-01T22:26:09Z",
+      "side": 1,
+      "message": "Removed go/cel reference here.\n\nThe more detailed information would be added to BuilderConfig in https://crrev.com/c/5502887/1",
+      "parentUuid": "896fb792_f2102627",
       "range": {
         "startLine": 383,
         "startChar": 0,
