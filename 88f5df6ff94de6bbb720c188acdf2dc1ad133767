@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "becd2835_018cae51",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-01T22:47:58Z",
+      "side": 1,
+      "message": "Note that the title of the proposal is `user-defined custom metrics`. That is, they are the custom metrics that our users (infra teams) define and own.\n\nFor example, an alternate config layout is to have `projects/${project_name}/buildbucket_metrics.cfg`.\n\nThen, each team will manage the metric definitions and go/cel expressions they own. However, if the configs are stored in settings.cfg, you may end up with babysitting all infra teams\u0027 metric configs.\n\nWhile it may not be avoidable to babysit all infra teams for the beginning, I believe that we should aim for training all infra teams such that they are aware of all the best practices for metrics and manage the metrics without supports from TOD in most cases.\n\nThe may still be achievable partly even with settings.cfg, but you may end up with babysitting all infra teams. (or they may use the feature less actively than they could if the configs were located where their LUCI configs are located)\n\nFeel free to give out different opinions.",
+      "parentUuid": "c8b69a67_9c847d8c",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 20
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "896fb792_f2102627",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 5
