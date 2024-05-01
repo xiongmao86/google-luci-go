@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e7c720_d1c344d2",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-01T21:52:11Z",
+      "side": 1,
+      "message": "This is a public repo. How about the following instead of the corp cs link?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/metrics/builder.go;l\u003d26-48",
+      "range": {
+        "startLine": 367,
+        "startChar": 48,
+        "endLine": 367,
+        "endChar": 168
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89371385_7f41e285",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-01T21:52:11Z",
+      "side": 1,
+      "message": "Would you explain the config storage plan for this proto and go/cel?\n\nSince this is servce_config.proto, I bet that the configs will be stored in\nhttps://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/cr-buildbucket/\n\nThis is what I imagine, but let me know if you have different ideas.\n\n```\n# this is the executable that generates custom_metrics.cfg.\nconfigs/cr-buildbucket/custom_metrics.star\n# the actual config\nconfigs/cr-buildbucket/custom_metrics.cfg # this is a generated file.\n\n# starlark per LUCI project.\nconfigs/cr-buildbucket/custom_metrics/infra.star # metric configs for infra\nconfigs/cr-buildbucket/custom_metrics/browser.star # metric configs for browser.\nconfigs/cr-buildbucket/custom_metrics/browser-m123.star\n...\n\n# OWNERS\nper-file browser.star bpastene@\nper-file infra.star chanli@\nper-file ...\n```",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 20
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896fb792_f2102627",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-01T21:52:11Z",
+      "side": 1,
+      "message": "I wonder if this could be moved to where the cel configuration is defined. By definition, this field has nothing to do with go/cel. i.e., it can be used with or without go/cel.\n\nI feel that the highlighted description would fit better in doc.go or where go/cel and this field is connected. e.g., starlark lib or the proto that has the field to store go/cel for field values.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 66
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
