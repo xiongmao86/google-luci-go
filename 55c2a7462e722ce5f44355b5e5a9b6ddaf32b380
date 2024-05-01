@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7befaa1_2ac01b29",
+        "filename": "common/proto/mask/mask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-05-01T00:49:37Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method Children should be of the form \"Children ...\"\n\nPlease fix.",
+      "parentUuid": "0cca9f7e_8353d9fc",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "55c2a7462e722ce5f44355b5e5a9b6ddaf32b380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
