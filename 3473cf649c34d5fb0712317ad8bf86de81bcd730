@@ -125,6 +125,29 @@
       },
       "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bb0d30_07a19181",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2024-05-01T18:16:36Z",
+      "side": 1,
+      "message": "If @type is required, is there any reason we do not use google.protobuf.Any? It supports type_url natively.\n\nIf we are using google.protobuf.Struct, we loss the ability to really define a protobuf. By using Struct, I can imagine we need to do\n- define a protobuf\n- serialize the protobuf instance into json text\n- convert json text into google.protobuf.Struct\n\nBy using google.protobuf.Any, we can simplify the process into\n- define a protobuf\n- serialize the protobuf instance into byte array\n\nI am not aware of any background of this discussion, the suggestion is purely based on the use of protobuf.",
+      "range": {
+        "startLine": 250,
+        "startChar": 61,
+        "endLine": 250,
+        "endChar": 66
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
