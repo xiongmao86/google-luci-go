@@ -46,6 +46,30 @@
       },
       "revId": "988aaae74e27c6f8d191b31fcfa77340bfc64d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4664fe0c_0a55f51b",
+        "filename": "vpython/python/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-05-01T00:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceeeed47_1541c3d4",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "988aaae74e27c6f8d191b31fcfa77340bfc64d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
