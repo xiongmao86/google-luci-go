@@ -326,6 +326,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78a198c9_9fd1a370",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-01T00:26:20Z",
+      "side": 1,
+      "message": "+1 for allowing a custom prefix.\n\nWe can patch tsmon such that it will use the metric name as it is, if it starts with `/`. If not, it will automatically add `/chrome/infra`, as it does now.",
+      "parentUuid": "28681cbb_c5a683de",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 35
+      },
+      "revId": "b55b4b5b32ec07befba7d0dd439463218c781ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8eaeeb95_19c06aea",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 3
