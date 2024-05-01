@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d88791_815068e3",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-01T23:18:08Z",
+      "side": 1,
+      "message": "I just found https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5502887/1, and now I see how you plan.\n\n- Store the metric definitions, including the field definitions, in settings.cfg.\n- Once a metric definition is populated, infra teams can declare CustomBuildMetric{} in their starlarks with a reference to the corresponding metric definition in settings.cfg and go/cel.\n\nnvm my previous comment. These all sgtm. 👍",
+      "parentUuid": "becd2835_018cae51",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 20
+      },
+      "revId": "88f5df6ff94de6bbb720c188acdf2dc1ad133767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "896fb792_f2102627",
