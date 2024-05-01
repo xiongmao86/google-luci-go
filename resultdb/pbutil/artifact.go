@@ -15,11 +15,16 @@
 package pbutil
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 	"regexp"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/rdbperms"
 )
 
 const (
@@ -129,4 +134,14 @@ func TestResultArtifactName(invocationID, testID, resulID, artifactID string) st
 // text artifact.
 func IsTextArtifact(contentType string) bool {
 	return textArtifactContentTypeRe.MatchString(contentType)
+}
+
+// VerifyReadArtifactPermission verifies if the caller has enough permissions to read the artifact.
+func VerifyReadArtifactPermission(ctx context.Context, name string) error {
+	invIDStr, _, _, _, inputErr := ParseArtifactName(name)
+	if inputErr != nil {
+		return appstatus.BadRequest(inputErr)
+	}
+
+	return permissions.VerifyInvocation(ctx, invocations.ID(invIDStr), rdbperms.PermGetArtifact)
 }

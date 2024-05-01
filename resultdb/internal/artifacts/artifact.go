@@ -72,6 +72,35 @@ func ParseParentID(parentID string) (testID, resultID string, err error) {
 	return parentID[:lastSlash], parentID[lastSlash+1:], nil
 }
 
+func ReadRow(ctx context.Context, name string) (*Artifact, error) {
+	invIDStr, testID, resultID, artifactID, err := pbutil.ParseArtifactName(name)
+	if err != nil {
+		return nil, err
+	}
+	invID := invocations.ID(invIDStr)
+	parentID := ParentID(testID, resultID)
+
+	ret := &Artifact{}
+
+	// Populate fields from Artifacts table.
+	err = spanutil.ReadRow(ctx, "Artifacts", invID.Key(parentID, artifactID), map[string]any{
+		"ContentType": &ret.ContentType,
+		"Size":        &ret.SizeBytes,
+		"GcsURI":      &ret.GcsUri,
+		"RBECASHash":  &ret.RBECASHash,
+	})
+
+	switch {
+	case spanner.ErrCode(err) == codes.NotFound:
+		return nil, appstatus.Attachf(err, codes.NotFound, "%s not found", ret.Name)
+
+	case err != nil:
+		return nil, errors.Annotate(err, "failed to fetch %q", ret.Name).Err()
+	default:
+		return ret, nil
+	}
+}
+
 // Read reads an artifact from Spanner with GCS URI if one is available.
 // If it does not exist, the returned error is annotated with NotFound GRPC
 // code.
