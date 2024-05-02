@@ -25,6 +25,7 @@ import (
 
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
@@ -82,8 +83,9 @@ var (
 type Token struct {
 	oauth2.Token
 
-	IDToken string // an ID token derived directly from the access token or NoIDToken
-	Email   string // an email or NoEmail or empty string (aka UnknownEmail)
+	IDToken string      // an ID token derived directly from the access token or NoIDToken
+	Email   string      // an email or NoEmail or empty string (aka UnknownEmail)
+	RAPT    reauth.RAPT // ReAuth Proof Token
 }
 
 // TokenProvider knows how to mint new tokens or refresh existing ones.
