@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7589a2da_f2f59b90",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-02T22:19:19Z",
+      "side": 1,
+      "message": "i think that is need to be like of managed per dut or per index.\n\n```\n} else if configMap[vm.Config].GetCurrentAmount() \u003e vm.Index {\n  continue\n}\n...add to the task queue\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 4
+      },
+      "revId": "8c8778bf74291d87f9e69947a5e48d63134a515b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
