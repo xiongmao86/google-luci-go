@@ -135,12 +135,15 @@ func fromParsedPaths(parsedPaths []path, desc protoreflect.MessageDescriptor, is
 		descriptor: desc,
 		children:   make(map[string]*Mask),
 	}
+	//if parsedPaths[0][0] == "extended_properties" && parsedPaths[0][1] == "abc" {
+	//		return nil, fmt.Errorf("root.descriptor: %v", desc)
+	//}
 	for _, p := range normalizePaths(parsedPaths) {
 		curNode := root
 		curNodeName := ""
 		for _, seg := range p {
-			if curNode.isRepeated && isUpdateMask {
-				return nil, fmt.Errorf("update mask allows a repeated field only at the last position; field: %s is not last", curNodeName)
+			if err := validateMask(curNode, curNodeName, seg, isUpdateMask); err != nil {
+				return nil, err
 			}
 			if _, ok := curNode.children[seg]; !ok {
 				child := &Mask{
@@ -215,6 +218,21 @@ func removeTrailingStars(paths []path) []path {
 		ret = append(ret, p)
 	}
 	return ret
+}
+
+func validateMask(node *Mask, nodeName string, childName string, isUpdateMask bool) error {
+	if node.isRepeated && isUpdateMask {
+		nodeDesc := node.descriptor
+		// For a map, https://google.aip.dev/161 states that field masks may permit
+		// the specification of specific fields in a map, e.g. "my_map.some_key"
+		// This can be used when a request tries to update a specific key in a map.
+		if nodeDesc.IsMapEntry() && childName != "*" {
+			return nil
+		} else {
+			return fmt.Errorf("update mask allows a repeated field only at the last position; field: %s is not last", nodeName)
+		}
+	}
+	return nil
 }
 
 // Children returns the children of the current Mask node.
