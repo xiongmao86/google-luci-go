@@ -45,6 +45,7 @@ import (
 	"google.golang.org/grpc/credentials"
 
 	"go.chromium.org/luci/auth/internal"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -93,8 +94,9 @@ var (
 
 // Some known Google API OAuth scopes.
 const (
-	OAuthScopeEmail = "https://www.googleapis.com/auth/userinfo.email"
-	OAuthScopeIAM   = "https://www.googleapis.com/auth/iam"
+	OAuthScopeEmail  = "https://www.googleapis.com/auth/userinfo.email"
+	OAuthScopeIAM    = "https://www.googleapis.com/auth/iam"
+	OAuthScopeReAuth = "https://www.googleapis.com/auth/accounts.reauth"
 )
 
 const (
@@ -739,6 +741,36 @@ func (a *Authenticator) GetAccessToken(lifetime time.Duration) (*oauth2.Token, e
 	}
 
 	return &tok.Token, nil
+}
+
+// GetRAPT returns a ReAuth proof token if available and valid.
+//
+// Does not interact with the user.
+func (a *Authenticator) GetRAPT(ctx context.Context) (string, error) {
+	r, err := a.authToken.getRAPT()
+	if err != nil {
+		return "", errors.Annotate(err, "get RAPT").Err()
+	}
+	return r.Token, nil
+}
+
+// RenewRAPT renews the RAPT for the current OAuth token.
+//
+// This is always interactive and only works for human users.
+func (a *Authenticator) RenewRAPT(ctx context.Context) error {
+	c, err := a.Client()
+	if err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	r, err := reauth.GetRAPT(ctx, c)
+	if err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	a.authToken.setRAPT(r)
+	if err := a.authToken.putToCache(ctx); err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	return nil
 }
 
 // GetEmail returns an email associated with the credentials.
@@ -1487,6 +1519,26 @@ func (t *tokenWithProvider) refreshTokenWithRetries(ctx context.Context, prev, b
 		return err
 	}, retry.LogCallback(ctx, "token-refresh"))
 	return
+}
+
+// setRAPT sets the RAPT stored in the current token.
+func (t *tokenWithProvider) setRAPT(r *reauth.RAPT) {
+	t.token.RAPT = r
+}
+
+// getRAPT gets the RAPT stored in the current token.
+//
+// Returns an error if RAPT is missing or expired.
+func (t *tokenWithProvider) getRAPT() (*reauth.RAPT, error) {
+	if t.token.RAPT == nil {
+		return nil, errors.Reason("missing RAPT").Err()
+	}
+	r := t.token.RAPT
+	// Add some buffer to the expiration so it can be used by the caller.
+	if time.Now().After(r.Expiry.Add(-5 * time.Minute)) {
+		return nil, errors.Reason("expired RAPT").Err()
+	}
+	return r, nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////

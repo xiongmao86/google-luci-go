@@ -28,6 +28,7 @@ import (
 
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
@@ -95,6 +96,8 @@ type cacheFileEntry struct {
 	token      oauth2.Token
 	idToken    string
 	email      string
+	rapt       string
+	raptExpiry time.Time
 	lastUpdate time.Time
 
 	extra map[string]*json.RawMessage
@@ -394,11 +397,18 @@ func (c *DiskTokenCache) GetToken(key *CacheKey) (*Token, error) {
 	}
 	for _, entry := range cache.Cache {
 		if equalCacheKeys(&entry.key, key) {
-			return &Token{
+			tok := &Token{
 				Token:   entry.token,
 				IDToken: entry.idToken,
 				Email:   entry.email,
-			}, nil
+			}
+			if entry.rapt != "" {
+				tok.RAPT = &reauth.RAPT{
+					Token:  entry.rapt,
+					Expiry: entry.raptExpiry,
+				}
+			}
+			return tok, nil
 		}
 	}
 	return nil, nil
@@ -420,13 +430,18 @@ func (c *DiskTokenCache) PutToken(key *CacheKey, tok *Token) error {
 				return true
 			}
 		}
-		cache.Cache = append(cache.Cache, &cacheFileEntry{
+		e := &cacheFileEntry{
 			key:        *key,
 			token:      token,
 			idToken:    tok.IDToken,
 			email:      tok.Email,
 			lastUpdate: now,
-		})
+		}
+		if tok.RAPT != nil {
+			e.rapt = tok.RAPT.Token
+			e.raptExpiry = tok.RAPT.Expiry
+		}
+		cache.Cache = append(cache.Cache, e)
 		return true
 	})
 }
