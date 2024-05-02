@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0da46d_141b8f36",
+        "filename": "common/proto/mask/mask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-05-02T22:40:58Z",
+      "side": 1,
+      "message": "nit: this also says only it only applies to string key or int key. Not sure if it\u0027s possible here to check whether the key type is string or int. AI seems to generate a potential solution here.",
+      "range": {
+        "startLine": 223,
+        "startChar": 16,
+        "endLine": 223,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd91bc0e_658be30a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/proto/mask/mask.go",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "\t\tif nodeDesc.IsMapEntry() \u0026\u0026 childName !\u003d \"*\" \u0026\u0026 nodeDesc.Fields().ByTextName(\"key\").Kind() \u003d\u003d protoreflect.StringKind {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3114f9a5f83fc7e825016b882e6ef5dab20fa06a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc026855_a62a8f20",
+        "filename": "common/proto/mask/mask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-05-02T22:40:58Z",
+      "side": 1,
+      "message": "nit: you can remove this else",
+      "range": {
+        "startLine": 228,
+        "startChar": 3,
+        "endLine": 228,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b8e7a231_acf8cc3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/proto/mask/mask.go",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "common/proto/mask/mask.go",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"update mask allows a repeated field only at the last position; field: %s is not last\", nodeName)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3114f9a5f83fc7e825016b882e6ef5dab20fa06a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
