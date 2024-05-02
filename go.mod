@@ -59,6 +59,7 @@ require (
 	github.com/julienschmidt/httprouter v1.3.0
 	github.com/klauspost/compress v1.17.8
 	github.com/luci/gtreap v0.0.0-20161228054646-35df89791e8f
+	github.com/marshallbrekka/go-u2fhost v0.0.0-20210111072507-3ccdec8c8105
 	github.com/maruel/subcommands v1.1.1
 	github.com/mattn/go-tty v0.0.5
 	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d
@@ -103,6 +104,8 @@ require (
 	google.golang.org/protobuf v1.33.0
 	gopkg.in/yaml.v2 v2.4.0
 )
+
+require github.com/bearsh/hid v1.3.0 // indirect
 
 require (
 	cloud.google.com/go v0.112.0 // indirect
