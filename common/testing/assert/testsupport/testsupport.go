@@ -22,19 +22,23 @@ import (
 	"go.chromium.org/luci/common/testing/assert/interfaces"
 )
 
-// ZeroTB is a do nothing test implementation.
+// ZeroTB is a do-nothing test implementation.
 //
 // Check and Assert both call methods on the test interface, and this can result in
-// really confusing error messages or the test being aborted early. In other to prevent this
+// really confusing error messages or the test being aborted early. In order to prevent this
 // we need to pass in an object that satisfies the test interface but doesn't do anything.
-type ZeroTB struct{}
+//
+// Also records the count/arguments of all calls to aid in testing.
+type ZeroTB struct {
+	HelperCalls  int
+	LogCalls     [][]any
+	FailCalls    int
+	FailNowCalls int
+}
 
-func (ZeroTB) Helper() {}
+func (z *ZeroTB) Helper()         { z.HelperCalls++ }
+func (z *ZeroTB) Log(args ...any) { z.LogCalls = append(z.LogCalls, args) }
+func (z *ZeroTB) Fail()           { z.FailCalls++ }
+func (z *ZeroTB) FailNow()        { z.FailNowCalls++ }
 
-func (ZeroTB) Log(...any) {}
-
-func (ZeroTB) Fail() {}
-
-func (ZeroTB) FailNow() {}
-
-var _ interfaces.TestingTB = ZeroTB{}
+var _ interfaces.TestingTB = (*ZeroTB)(nil)
