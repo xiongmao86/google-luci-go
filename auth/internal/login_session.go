@@ -30,6 +30,7 @@ import (
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 
+	"go.chromium.org/luci/auth/internal/reauth"
 	"go.chromium.org/luci/auth/loginsessionspb"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -210,7 +211,21 @@ func (p *loginSessionTokenProvider) RefreshToken(ctx context.Context, prev, base
 	t := prev.Token
 	t.Expiry = time.Unix(1, 0)
 	cfg := p.oauthConfig()
-	switch newTok, err := grabToken(cfg.TokenSource(ctx, &t)); {
+
+	var newTok *oauth2.Token
+	var err error
+	if rapt := prev.RAPT; rapt != "" {
+		logging.Debugf(ctx, "Refreshing token with RAPT")
+		// oauth2 package cannot support RAPT, so we implement
+		// our own access token exchange.
+		newTok, err = reauth.RefreshWithRAPT(ctx, http.DefaultClient, cfg, &t, rapt)
+	} else {
+		newTok, err = grabToken(cfg.TokenSource(ctx, &t))
+	}
+
+	// XXXXXXX return reauth required error
+
+	switch {
 	case err == nil:
 		return processProviderReply(ctx, newTok, prev.Email)
 	case transient.Tag.In(err):
@@ -220,6 +235,29 @@ func (p *loginSessionTokenProvider) RefreshToken(ctx context.Context, prev, base
 		logging.Warningf(ctx, "Bad refresh token - %s", err)
 		return nil, ErrBadRefreshToken
 	}
+}
+
+func (p *loginSessionTokenProvider) Reauth(ctx context.Context, prev *Token) (*Token, error) {
+	// Clear expiration time to force token refresh. Do not use 0 since it means
+	// that token never expires.
+	t := prev.Token
+	t.Expiry = time.Unix(1, 0)
+	cfg := p.oauthConfig()
+	src := cfg.TokenSource(ctx, &t)
+	rapt, err := reauth.GetRAPT(ctx, src)
+	if err != nil {
+		return nil, errors.Annotate(err, "auth/login_session: reauth").Err()
+	}
+	tok, err := src.Token()
+	if err != nil {
+		return nil, errors.Annotate(err, "auth/login_session: reauth").Err()
+	}
+	tok2, err := processProviderReply(ctx, tok, prev.Email)
+	if err != nil {
+		return nil, errors.Annotate(err, "auth/login_session: reauth").Err()
+	}
+	tok2.RAPT = rapt
+	return tok2, nil
 }
 
 func (p *loginSessionTokenProvider) oauthConfig() *oauth2.Config {
