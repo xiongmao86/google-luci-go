@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6158b625_4a7e3591",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-02T02:18:51Z",
+      "side": 1,
+      "message": "update docstring here and elsewhere",
+      "range": {
+        "startLine": 113,
+        "startChar": 46,
+        "endLine": 113,
+        "endChar": 52
+      },
+      "revId": "a1a46634acb3f2d6ca7f78dd2b9d7f21747446ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda41e22_42752676",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-02T02:18:51Z",
+      "side": 1,
+      "message": "nit, I would consider a switch instead\n```suggestion\n\tswitch ident.Kind() {\n\t\tcase identity.Anonymous, identity.User:\n\t\t  // allowed\n\t\tdefault:\n```",
+      "revId": "a1a46634acb3f2d6ca7f78dd2b9d7f21747446ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe5db8a_29466be7",
+        "filename": "cipd/client/cipd/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-02T02:18:51Z",
+      "side": 1,
+      "message": "nit: there is actually a t.TempDir now (https://pkg.go.dev/testing#T.TempDir)",
+      "revId": "a1a46634acb3f2d6ca7f78dd2b9d7f21747446ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
