@@ -71,6 +71,10 @@ var (
 	// ErrBadCredentials is returned by MintToken or RefreshToken if provided
 	// offline credentials (like service account key) are invalid.
 	ErrBadCredentials = errors.New("invalid or unavailable service account credentials")
+
+	// ErrReauthRequired is returned by RefreshToken when reauth is required.
+	// The caller should call Reauth before retrying.
+	ErrReauthRequired = errors.New("reauth required")
 )
 
 // Token is an oauth2.Token with an email and ID token that correspond to it.
@@ -84,6 +88,7 @@ type Token struct {
 
 	IDToken string // an ID token derived directly from the access token or NoIDToken
 	Email   string // an email or NoEmail or empty string (aka UnknownEmail)
+	RAPT    string // Reauth proof token or empty string (aka no RAPT)
 }
 
 // TokenProvider knows how to mint new tokens or refresh existing ones.
@@ -129,9 +134,18 @@ type TokenProvider interface {
 	// and returns a new refreshed token. It should never do any user interaction.
 	// If a user interaction is required, a error should be returned instead.
 	//
+	// May return ErrReauthRequired, in which case the caller
+	// should try Reauth (though note that Reauth requires user
+	// interaction).
+	//
 	// In actor mode 'base' is an IAM-scoped sufficiently fresh oauth token. It's
 	// nil otherwise. Used by IAM-based token provider.
 	RefreshToken(ctx context.Context, prev, base *Token) (*Token, error)
+
+	// Reauth performs additional authentication that is required
+	// by the authentication service.  This should always be
+	// assumed to require user interaction.
+	Reauth(ctx context.Context, prev *Token) (*Token, error)
 }
 
 // TokenCache stores access and refresh tokens to avoid requesting them all

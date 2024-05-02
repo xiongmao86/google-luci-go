@@ -269,3 +269,7 @@ func (p *gceTokenProvider) RefreshToken(ctx context.Context, prev, base *Token) 
 	// Minting and refreshing on GCE is the same thing: a call to metadata server.
 	return p.MintToken(ctx, base)
 }
+
+func (*gceTokenProvider) Reauth(context.Context, *Token) (*Token, error) {
+	return nil, errors.Annotate(errors.ErrUnsupported, "auth/gce: reauth").Err()
+}

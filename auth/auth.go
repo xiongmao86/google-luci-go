@@ -93,8 +93,9 @@ var (
 
 // Some known Google API OAuth scopes.
 const (
-	OAuthScopeEmail = "https://www.googleapis.com/auth/userinfo.email"
-	OAuthScopeIAM   = "https://www.googleapis.com/auth/iam"
+	OAuthScopeEmail  = "https://www.googleapis.com/auth/userinfo.email"
+	OAuthScopeIAM    = "https://www.googleapis.com/auth/iam"
+	OAuthScopeReauth = "https://www.googleapis.com/auth/accounts.reauth"
 )
 
 const (
@@ -838,7 +839,9 @@ func (a *Authenticator) CheckLoginRequired() error {
 }
 
 // Login performs an interaction with the user to get a long term refresh token
-// and cache it.
+// and cache it, but only if the current token is invalid.
+//
+// Will attempt to reauth if possible, instead of getting a new refresh token.
 //
 // Blocks for user input, can use stdin. It overwrites currently cached
 // credentials, if any.
@@ -850,6 +853,65 @@ func (a *Authenticator) Login() error {
 	a.lock.Lock()
 	defer a.lock.Unlock()
 
+	err := a.ensureInitialized()
+	if err != nil {
+		return err
+	}
+
+	if a.baseToken.token == nil {
+		logging.Debugf(a.ctx, "No token yet; logging in")
+		return a.loginInternal()
+	}
+	// Attempt to refresh the token.  If it works, the user's login is good.
+	// Otherwise, we will need to fix it.
+	tok, err := a.baseToken.provider.RefreshToken(a.ctx, a.baseToken.token, nil)
+	if err == nil {
+		a.baseToken.token = tok
+		logging.Debugf(a.ctx, "Refresh token is valid; skipping login")
+		// XXXXXXXXXXXx Force reauth for testing
+		//return nil
+		err = internal.ErrReauthRequired
+	}
+
+	if errors.Is(err, internal.ErrReauthRequired) {
+		logging.Infof(a.ctx, "Reauth required")
+		tok, err := a.baseToken.provider.Reauth(a.ctx, a.baseToken.token)
+		if err == nil {
+			logging.Debugf(a.ctx, "Got RAPT successfully")
+			a.baseToken.token = tok
+			tok, err = a.baseToken.provider.RefreshToken(a.ctx, a.baseToken.token, nil)
+			if err == nil {
+				a.baseToken.token = tok
+				logging.Debugf(a.ctx, "Refresh token verified with RAPT")
+				return nil
+			}
+		}
+		logging.Warningf(a.ctx, "Reauth failed: %s", err)
+		// XXXXXXXXXXXXXXXXXXX skip cache purge
+		return err
+	}
+	logging.Debugf(a.ctx, "Attempting login")
+	return a.loginInternal()
+}
+
+// ForceLogin performs an interaction with the user to get a long term refresh token
+// and cache it.
+//
+// Blocks for user input, can use stdin. It overwrites currently cached
+// credentials, if any.
+//
+// When used with non-interactive token providers (e.g. based on service
+// accounts), just clears the cached access token, so next the next
+// authenticated call gets a fresh one.
+func (a *Authenticator) ForceLogin() error {
+	a.lock.Lock()
+	defer a.lock.Unlock()
+	return a.loginInternal()
+}
+
+// loginInternal implements [ForceLogin].
+// MUST be called with the lock.
+func (a *Authenticator) loginInternal() error {
 	err := a.ensureInitialized()
 	if err != nil {
 		return err

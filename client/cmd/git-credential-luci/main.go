@@ -43,7 +43,7 @@ var (
 
 func init() {
 	defaults := chromeinfra.DefaultAuthOptions()
-	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail}
+	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail, auth.OAuthScopeReauth}
 	// NOTE: This OAuth client is used exclusively for Git/Gerrit authentication with this helper.
 	// Do NOT try to use this client for any other purpose.
 	// If you do, expect us to proactively break your use case.

@@ -122,6 +122,10 @@ func (p *iamTokenProvider) RefreshToken(ctx context.Context, prev, base *Token) 
 	return p.MintToken(ctx, base)
 }
 
+func (*iamTokenProvider) Reauth(context.Context, *Token) (*Token, error) {
+	return nil, errors.Annotate(errors.ErrUnsupported, "auth/iam: reauth").Err()
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 
 type tokenInjectingTransport struct {

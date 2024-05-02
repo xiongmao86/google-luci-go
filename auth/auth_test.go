@@ -858,3 +858,7 @@ func (p *fakeTokenProvider) RefreshToken(ctx context.Context, prev, base *intern
 		Email:   "some-email-refreshtoken@example.com",
 	}, nil
 }
+
+func (*fakeTokenProvider) Reauth(context.Context, *internal.Token) (*internal.Token, error) {
+	return nil, errors.Annotate(errors.ErrUnsupported, "fake token provider reauth").Err()
+}

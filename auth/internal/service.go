@@ -24,6 +24,7 @@ import (
 	"golang.org/x/oauth2/google"
 	"golang.org/x/oauth2/jwt"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 )
@@ -161,4 +162,8 @@ func (p *serviceAccountTokenProvider) RefreshToken(ctx context.Context, prev, ba
 	// JWT tokens are self sufficient, there's no need for refresh_token. Minting
 	// a token and "refreshing" it is a same thing.
 	return p.MintToken(ctx, base)
+}
+
+func (*serviceAccountTokenProvider) Reauth(context.Context, *Token) (*Token, error) {
+	return nil, errors.Annotate(errors.ErrUnsupported, "auth/service: reauth").Err()
 }

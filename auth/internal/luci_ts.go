@@ -28,6 +28,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
@@ -157,4 +158,8 @@ func (p *luciTSTokenProvider) MintToken(ctx context.Context, base *Token) (*Toke
 
 func (p *luciTSTokenProvider) RefreshToken(ctx context.Context, prev, base *Token) (*Token, error) {
 	return p.MintToken(ctx, base)
+}
+
+func (*luciTSTokenProvider) Reauth(context.Context, *Token) (*Token, error) {
+	return nil, errors.Annotate(errors.ErrUnsupported, "auth/luci_ts: reauth").Err()
 }
