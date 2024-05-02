@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b95fb4_e06c3c71",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-02T23:16:27Z",
+      "side": 1,
+      "message": "nit: use `errors.Reason(...).Err()` for consistency with how existing errors are reported",
+      "range": {
+        "startLine": 1557,
+        "startChar": 22,
+        "endLine": 1557,
+        "endChar": 25
+      },
+      "revId": "e71ea77bd1959001ddbbe035cad529358249bead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499bfeac_4949e22c",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-02T23:16:27Z",
+      "side": 1,
+      "message": "`It ignores ...`",
+      "range": {
+        "startLine": 1563,
+        "startChar": 47,
+        "endLine": 1564,
+        "endChar": 11
+      },
+      "revId": "e71ea77bd1959001ddbbe035cad529358249bead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
