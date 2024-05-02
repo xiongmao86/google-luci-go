@@ -84,6 +84,7 @@ type Token struct {
 
 	IDToken string // an ID token derived directly from the access token or NoIDToken
 	Email   string // an email or NoEmail or empty string (aka UnknownEmail)
+	RAPT    string // Reauth proof token or empty string (aka no RAPT)
 }
 
 // TokenProvider knows how to mint new tokens or refresh existing ones.
