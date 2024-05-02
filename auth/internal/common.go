@@ -84,6 +84,7 @@ type Token struct {
 
 	IDToken string // an ID token derived directly from the access token or NoIDToken
 	Email   string // an email or NoEmail or empty string (aka UnknownEmail)
+	RAPT    string // Reauth proof token or empty string (aka no RAPT)
 }
 
 // TokenProvider knows how to mint new tokens or refresh existing ones.
@@ -132,6 +133,11 @@ type TokenProvider interface {
 	// In actor mode 'base' is an IAM-scoped sufficiently fresh oauth token. It's
 	// nil otherwise. Used by IAM-based token provider.
 	RefreshToken(ctx context.Context, prev, base *Token) (*Token, error)
+
+	// Reauth performs additional authentication that is required
+	// by the authentication service.  This should always be
+	// assumed to require user interaction.
+	Reauth(ctx context.Context)
 }
 
 // TokenCache stores access and refresh tokens to avoid requesting them all
