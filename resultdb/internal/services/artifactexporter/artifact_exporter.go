@@ -38,6 +38,7 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
@@ -473,6 +474,17 @@ func (ae *artifactExporter) batchDownloadArtifacts(ctx context.Context, batch []
 	}
 	resp, err := ae.casClient.BatchReadBlobs(ctx, req)
 	if err != nil {
+		// The Invalid argument or ResourceExhausted suggest something is wrong with the
+		// input, so we should not retry in this case.
+		// ResourceExhausted may happen when we try to download more than the capacity.
+		if grpcutil.Code(err) == codes.InvalidArgument {
+			logging.Errorf(ctx, "BatchReadBlobs: invalid argument for invocation %q. Error: %v", inv.Name, err.Error())
+			return nil
+		}
+		if grpcutil.Code(err) == codes.ResourceExhausted {
+			logging.Errorf(ctx, "BatchReadBlobs: resource exhausted for invocation %q. Error: %v", inv.Name, err.Error())
+			return nil
+		}
 		return errors.Annotate(err, "batch read blobs").Err()
 	}
 	project, realm := realms.Split(inv.Realm)

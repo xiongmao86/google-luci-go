@@ -29,6 +29,7 @@ import (
 	"google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	grpcstatus "google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/tsmon"
@@ -309,6 +310,23 @@ func TestDownloadArtifactContent(t *testing.T) {
 			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 100)
 			So(err, ShouldErrLike, "batch failed")
 		})
+
+		Convey("Invalid argument should not retry", func() {
+			ae.casClient = &fakeCASClient{
+				Err: grpcstatus.New(codes.InvalidArgument, "invalid argument").Err(),
+			}
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 100)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("Resource Exhausted should not retry", func() {
+			ae.casClient = &fakeCASClient{
+				Err: grpcstatus.New(codes.ResourceExhausted, "resource exhausted").Err(),
+			}
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 100)
+			So(err, ShouldBeNil)
+		})
+
 		Convey("Stream failed", func() {
 			ae.bytestreamClient = &fakeByteStreamClient{
 				Err: errors.New("stream failed"),
