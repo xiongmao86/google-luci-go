@@ -23,15 +23,13 @@ import (
 const (
 	// reauthAppID is the canonical AppID for ReAuth.  Reject other values as it may be MITM.
 	reauthAppID = "https://www.gstatic.com/securitykey/a/google.com/origins.json"
-
-	reauthOrigin = "https://accounts.google.com"
 )
 
 func challengeHandlers(facetID string) map[string]challengeHandler {
 	return map[string]challengeHandler{
 		"SECURITY_KEY": chainHandler{
 			handlers: []challengeHandler{
-				customSKHandler{facetID: facetID},
+				newCustomSKHandler(facetID),
 				localSKHandler{facetID: facetID},
 			},
 		},
