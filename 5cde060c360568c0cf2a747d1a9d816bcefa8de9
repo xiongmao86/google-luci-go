@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae706dcc_9bd0edd1",
+        "filename": "auth/internal/user.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-05-02T22:26:44Z",
+      "side": 1,
+      "message": "AFAIU this consent flow always returns refresh and access (and not ID token?)",
+      "revId": "5cde060c360568c0cf2a747d1a9d816bcefa8de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
