@@ -30,6 +30,7 @@ import (
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 
+	"go.chromium.org/luci/auth/internal/reauth"
 	"go.chromium.org/luci/auth/loginsessionspb"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -210,6 +211,7 @@ func (p *loginSessionTokenProvider) RefreshToken(ctx context.Context, prev, base
 	t := prev.Token
 	t.Expiry = time.Unix(1, 0)
 	cfg := p.oauthConfig()
+	// XXXXXX if rapt add
 	switch newTok, err := grabToken(cfg.TokenSource(ctx, &t)); {
 	case err == nil:
 		return processProviderReply(ctx, newTok, prev.Email)
@@ -220,6 +222,18 @@ func (p *loginSessionTokenProvider) RefreshToken(ctx context.Context, prev, base
 		logging.Warningf(ctx, "Bad refresh token - %s", err)
 		return nil, ErrBadRefreshToken
 	}
+}
+
+func (p *loginSessionTokenProvider) Reauth(ctx context.Context, prev *Token) (*Token, error) {
+	cfg := p.oauthConfig()
+	cfg.Scopes = []string{reauth.Scope}
+	src := cfg.TokenSource(ctx, &prev.Token)
+	rapt, err := reauth.GetRAPT(ctx, src)
+	if err != nil {
+		return nil, errors.Annotate(err, "login session reauth").Err()
+	}
+	prev.RAPT = rapt
+	return prev, nil
 }
 
 func (p *loginSessionTokenProvider) oauthConfig() *oauth2.Config {
