@@ -45,6 +45,7 @@ import (
 	"google.golang.org/grpc/credentials"
 
 	"go.chromium.org/luci/auth/internal"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -742,6 +743,56 @@ func (a *Authenticator) GetAccessToken(lifetime time.Duration) (*oauth2.Token, e
 	return &tok.Token, nil
 }
 
+// GetRAPT returns a ReAuth proof token if available and valid.
+//
+// Does not interact with the user. May return ErrLoginRequired.
+func (a *Authenticator) GetRAPT() (string, error) {
+	_, err := a.currentToken()
+	if err != nil {
+		return "", errors.Annotate(err, "get RAPT").Err()
+	}
+	r, err := a.authToken.getRAPT()
+	if err != nil {
+		return "", errors.Annotate(err, "get RAPT").Err()
+	}
+	return r, nil
+}
+
+// raptCookie returns a RAPT cookie if a RAPT is available and valid.
+//
+// Does not interact with the user. May return ErrLoginRequired.
+func (a *Authenticator) raptCookie() (*http.Cookie, error) {
+	r, err := a.GetRAPT()
+	if err != nil {
+		return nil, errors.Annotate(err, "get RAPT cookie").Err()
+	}
+	return &http.Cookie{
+		Name:  "RAPT",
+		Value: r,
+	}, nil
+}
+
+// RenewRAPT renews the RAPT for the current OAuth token.
+//
+// This is always interactive and only works for human users.
+func (a *Authenticator) RenewRAPT(ctx context.Context) error {
+	c, err := a.Client()
+	if err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	r, err := reauth.GetRAPT(ctx, c)
+	if err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	a.lock.RLock()
+	defer a.lock.RUnlock()
+	a.authToken.setRAPT(r)
+	if err := a.authToken.putToCache(ctx); err != nil {
+		return errors.Annotate(err, "renew RAPT").Err()
+	}
+	return nil
+}
+
 // GetEmail returns an email associated with the credentials.
 //
 // In most cases this is a fast call that hits the cache. In some rare cases it
@@ -1283,8 +1334,17 @@ func (a *Authenticator) authTokenInjector(req *http.Request) error {
 		return err
 	default:
 		tok.SetAuthHeader(req)
+	}
+
+	// Also inject a RAPT if it is available.
+	c, err := a.raptCookie()
+	if err != nil {
+		ctx := req.Context()
+		logging.Get(ctx).Debugf("Skipping RAPT injection into HTTP request: %s", err)
 		return nil
 	}
+	req.AddCookie(c)
+	return nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1488,6 +1548,28 @@ func (t *tokenWithProvider) refreshTokenWithRetries(ctx context.Context, prev, b
 		return err
 	}, retry.LogCallback(ctx, "token-refresh"))
 	return
+}
+
+// setRAPT sets the RAPT stored in the current token.
+func (t *tokenWithProvider) setRAPT(r *reauth.RAPT) {
+	t.token.RAPT = *r
+}
+
+// getRAPT returns the stored RAPT if it is not expired.
+//
+// Returns an error if RAPT is missing or expired.
+func (t *tokenWithProvider) getRAPT() (string, error) {
+	r := &t.token.RAPT
+	if r.Token == "" {
+		// The expiry check below should handle zero values,
+		// but we return a different error to aid debugging.
+		return "", errors.Reason("missing RAPT").Err()
+	}
+	// Add some buffer to the expiration so it can be used by the caller.
+	if time.Now().After(r.Expiry.Add(-5 * time.Minute)) {
+		return "", errors.Reason("expired RAPT").Err()
+	}
+	return r.Token, nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////
