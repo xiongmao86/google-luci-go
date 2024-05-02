@@ -206,7 +206,7 @@ func TestRefreshToken(t *testing.T) {
 		So(err, ShouldEqual, ErrLoginRequired)
 
 		// Do it.
-		err = auth.Login()
+		err = auth.ForceLogin()
 		So(err, ShouldBeNil)
 		So(auth.CheckLoginRequired(), ShouldBeNil)
 
@@ -857,4 +857,8 @@ func (p *fakeTokenProvider) RefreshToken(ctx context.Context, prev, base *intern
 		IDToken: idTok,
 		Email:   "some-email-refreshtoken@example.com",
 	}, nil
+}
+
+func (*fakeTokenProvider) Reauth(context.Context, *internal.Token) (*internal.Token, error) {
+	return nil, errors.Annotate(errors.ErrUnsupported, "fake token provider reauth").Err()
 }
