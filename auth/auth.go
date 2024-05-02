@@ -836,7 +836,9 @@ func (a *Authenticator) CheckLoginRequired() error {
 }
 
 // Login performs an interaction with the user to get a long term refresh token
-// and cache it.
+// and cache it, but only if the current token is invalid.
+//
+// Will attempt to reauth if possible, instead of getting a new refresh token.
 //
 // Blocks for user input, can use stdin. It overwrites currently cached
 // credentials, if any.
@@ -848,6 +850,50 @@ func (a *Authenticator) Login() error {
 	a.lock.Lock()
 	defer a.lock.Unlock()
 
+	err := a.ensureInitialized()
+	if err != nil {
+		return err
+	}
+
+	// Attempt to refresh the token.  If it works, the user's login is good.
+	// Otherwise, we will need to fix it.
+	a.baseToken.token, err = a.baseToken.provider.RefreshToken(a.ctx, a.baseToken.token, nil)
+	if err == nil {
+		logging.Infof(a.ctx, "Refresh token is valid; skipping login")
+		return nil
+	}
+
+	if errors.Is(err, internal.ErrReauthRequired) {
+		logging.Infof(a.ctx, "Reauth required")
+		tok, err := a.baseToken.provider.Reauth(a.ctx, a.baseToken.token)
+		if err == nil {
+			a.baseToken.token = tok
+			return nil
+		}
+		logging.Infof(a.ctx, "Reauth failed: %s", err)
+	}
+	logging.Infof(a.ctx, "Attempting login")
+	return a.loginInternal()
+}
+
+// ForceLogin performs an interaction with the user to get a long term refresh token
+// and cache it.
+//
+// Blocks for user input, can use stdin. It overwrites currently cached
+// credentials, if any.
+//
+// When used with non-interactive token providers (e.g. based on service
+// accounts), just clears the cached access token, so next the next
+// authenticated call gets a fresh one.
+func (a *Authenticator) ForceLogin() error {
+	a.lock.Lock()
+	defer a.lock.Unlock()
+	return a.loginInternal()
+}
+
+// loginInternal implements [ForceLogin].
+// MUST be called with the lock.
+func (a *Authenticator) loginInternal() error {
 	err := a.ensureInitialized()
 	if err != nil {
 		return err
