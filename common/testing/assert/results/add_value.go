@@ -16,14 +16,14 @@ package results
 
 import "fmt"
 
-func addValue(result *Result, name string, val interface{}) {
+func addValue(result *OldResult, name string, val interface{}) {
 	result.values = append(result.values, value{
 		name:  name,
 		value: val,
 	})
 }
 
-func addValuef(result *Result, name string, format string, args ...interface{}) {
+func addValuef(result *OldResult, name string, format string, args ...interface{}) {
 	if len(args) == 0 {
 		result.values = append(result.values, value{name, verbatimString(format)})
 	} else {
