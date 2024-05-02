@@ -28,6 +28,7 @@ import (
 
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
@@ -95,6 +96,7 @@ type cacheFileEntry struct {
 	token      oauth2.Token
 	idToken    string
 	email      string
+	rapt       reauth.RAPT
 	lastUpdate time.Time
 
 	extra map[string]*json.RawMessage
@@ -111,6 +113,7 @@ func (e *cacheFileEntry) structure() []keyPtr {
 		{"token", &e.token},
 		{"id_token", &e.idToken},
 		{"email", &e.email},
+		{"rapt", &e.rapt},
 		{"last_update", &e.lastUpdate},
 	}
 }
@@ -394,11 +397,16 @@ func (c *DiskTokenCache) GetToken(key *CacheKey) (*Token, error) {
 	}
 	for _, entry := range cache.Cache {
 		if equalCacheKeys(&entry.key, key) {
-			return &Token{
+			tok := &Token{
 				Token:   entry.token,
 				IDToken: entry.idToken,
 				Email:   entry.email,
-			}, nil
+				RAPT: &reauth.RAPT{
+					Token:  entry.rapt,
+					Expiry: entry.raptExpiry,
+				},
+			}
+			return tok, nil
 		}
 	}
 	return nil, nil
@@ -407,6 +415,7 @@ func (c *DiskTokenCache) GetToken(key *CacheKey) (*Token, error) {
 // PutToken writes the token to cache.
 func (c *DiskTokenCache) PutToken(key *CacheKey, tok *Token) error {
 	token := tok.Token
+	rapt := tok.RAPT
 	if !token.Expiry.IsZero() {
 		token.Expiry = token.Expiry.UTC()
 	}
@@ -416,17 +425,20 @@ func (c *DiskTokenCache) PutToken(key *CacheKey, tok *Token) error {
 				entry.token = token
 				entry.idToken = tok.IDToken
 				entry.email = tok.Email
+				entry.rapt = rapt
 				entry.lastUpdate = now
 				return true
 			}
 		}
-		cache.Cache = append(cache.Cache, &cacheFileEntry{
+		e := &cacheFileEntry{
 			key:        *key,
 			token:      token,
 			idToken:    tok.IDToken,
 			email:      tok.Email,
+			rapt:       rapt,
 			lastUpdate: now,
-		})
+		}
+		cache.Cache = append(cache.Cache, e)
 		return true
 	})
 }
