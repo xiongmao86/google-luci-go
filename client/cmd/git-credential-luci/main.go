@@ -43,7 +43,7 @@ var (
 
 func init() {
 	defaults := chromeinfra.DefaultAuthOptions()
-	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail}
+	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail, auth.OAuthScopeReauth}
 	// NOTE: This OAuth client is used exclusively for Git/Gerrit authentication with this helper.
 	// Do NOT try to use this client for any other purpose.
 	// If you do, expect us to proactively break your use case.
@@ -105,6 +105,32 @@ func main() {
 				fmt.Fprintf(os.Stderr, "cannot get access token: %v\n", err)
 			}
 			os.Exit(1)
+		}
+		if os.Getenv("LUCI_ENABLE_REAUTH") != "" {
+			attrs, err := reauth.ReadGitCredAttrs(os.Stdin)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				os.Exit(1)
+			}
+			if reauth.NeedsReAuth(attrs) {
+				if !attrs.HasAuthtypeCapability() {
+					fmt.Fprintf(os.Stderr, "Git client does not support authtype capability, so cannot continue with ReAuth\n")
+					os.Exit(1)
+				}
+				if v := attrs.Protocol; v != "https" {
+					fmt.Fprintf(os.Stderr, "refusing to send ReAuth credential on non-https protocol %q\n", v)
+					os.Exit(1)
+				}
+				// XXXXXX need to cache rapt
+				rapt, err = reauth.GetRAPT(ctx)
+				if err != nil {
+					fmt.Fprintf(os.Stderr, "%v\n", err)
+					os.Exit(1)
+				}
+				fmt.Printf("authtype=BearerReAuth\n")
+				fmt.Printf("credential=%s:%s\n", t.AccessToken, rapt)
+				os.Exit(0)
+			}
 		}
 		fmt.Printf("username=git-luci\n")
 		fmt.Printf("password=%s\n", t.AccessToken)

@@ -64,6 +64,7 @@ require (
 	github.com/klauspost/compress v1.17.11
 	github.com/leemcloughlin/gofarmhash v0.0.0-20160919192320-0a055c5b87a8
 	github.com/luci/gtreap v0.0.0-20161228054646-35df89791e8f
+	github.com/marshallbrekka/go-u2fhost v0.0.0-20210111072507-3ccdec8c8105
 	github.com/maruel/subcommands v1.1.1
 	github.com/mattn/go-tty v0.0.7
 	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d
@@ -127,6 +128,7 @@ require (
 	github.com/ProtonMail/go-crypto v1.1.3 // indirect
 	github.com/antlr4-go/antlr/v4 v4.13.0 // indirect
 	github.com/apache/arrow/go/v15 v15.0.2 // indirect
+	github.com/bearsh/hid v1.3.0 // indirect
 	github.com/census-instrumentation/opencensus-proto v0.4.1 // indirect
 	github.com/cespare/xxhash v1.1.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
