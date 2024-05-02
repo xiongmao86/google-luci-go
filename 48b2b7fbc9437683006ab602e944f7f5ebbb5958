@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd091e0c_7f0bfb70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-02T21:15:13Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this `the`. I would probably not have caught this if I didn\u0027t read the message aloud. It\u0027s funny how that works.",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "48b2b7fbc9437683006ab602e944f7f5ebbb5958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
