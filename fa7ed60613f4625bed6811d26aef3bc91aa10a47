@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16be7b3f_047a3c8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-02T16:33:20Z",
+      "side": 1,
+      "message": "The test cases for \"extended_properties\" currently are failing with error from Mask at [this line](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/mask/mask.go;drc\u003d9ad3515b36389de67d8b9e184c2a81560394f1d5;l\u003d143).\n\nWhile I will prepare another CL to fix this, send this CL for review as all the implementation is done.",
+      "revId": "fa7ed60613f4625bed6811d26aef3bc91aa10a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

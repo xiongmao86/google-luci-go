@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4e438b_c7e1bb12",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-02T16:33:20Z",
+      "side": 1,
+      "message": "Thanks for concern. This CL is a followup of the https://crrev.com/c/5490366 so should not be an issue :)",
+      "parentUuid": "0cf28aa9_bb6fbbc0",
+      "range": {
+        "startLine": 191,
+        "startChar": 34,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6502b306_d66fb8b1",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-28T23:39:55Z",
       "side": 1,
       "message": "From ResultDB perspective, the keys of the extended_properties map are left to the client. (There is nothing in the interface definition that suggests the keys \u0027extended_properties\u0027 and \u0027test_script_metrics\u0027 are special.)\n\nAs such, I think we will want a more generic solution here.\n\nYou might be able to use this library to help you:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/mask/mask.go?q\u003dFromFieldMask\u0026type\u003dcs\n\nI think you will want isFieldNameJSON\u003dFalse, isUpdateMask\u003dTrue.\n\nWith the Mask object, you can call Mask.Includes() to determine whether you need to trigger this validation (with validation triggered on IncludePartially or IncludeEntirely):\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/mask/mask.go;l\u003d308?q\u003dFromFieldMask\u0026type\u003dcs\n\nWhen doing the actual update, you can use the Submask and Merge methods to help you or do it manually from the parsed mask.\n\nThis assumes the library supports map\u003cstring, Struct\u003e, which I assume it does but you\u0027ll find out soon enough 😊\n\nWhen writing tests, maybe also check if we support backticks when specifying map keys, see https://google.aip.dev/161. E.g. ```\nextended_properties.`my_field`\n```. If it does, please add a test for it, otherwise maybe just check it errors out in a reasonable way?",
+      "range": {
+        "startLine": 110,
+        "startChar": 51,
+        "endLine": 110,
+        "endChar": 71
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08e4de4_349ddd98",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-02T16:33:20Z",
+      "side": 1,
+      "message": "Thanks for the pointer. I was thinking to make it generic but had a hard time finding a best practice.\n\nNow I am using the `Mask.Children()` to iterate all the path segment, and use `Submask` for extended_properties to check the key.\n\nbackticks test case is added in `update_invocation_test.go`.",
+      "parentUuid": "6502b306_d66fb8b1",
       "range": {
         "startLine": 110,
         "startChar": 51,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a6a3c7_ace79dfc",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-02T16:33:20Z",
+      "side": 1,
+      "message": "Updated to replacement.\n\nI perform a merge here after reading the default behavior for update operations in  [fieldmashpb golang documentation](https://pkg.go.dev/google.golang.org/protobuf@v1.33.0/types/known/fieldmaskpb#hdr-Field_Masks_in_Update_Operations), i.e. the \"f.b\" in the doc. But is that for a sub message, not for a map?",
+      "parentUuid": "b396f736_766228a3",
+      "range": {
+        "startLine": 350,
+        "startChar": 5,
+        "endLine": 352,
+        "endChar": 6
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41840441_0d1b21ca",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-04-28T23:39:55Z",
       "side": 1,
       "message": "Ideally we\u0027d push this validation earlier if it is convenient to do so.",
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3aaec1_6b50314b",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-02T16:33:20Z",
+      "side": 1,
+      "message": "Nice catch! Moved the validation to `validateUpdateInvocationRequest`",
+      "parentUuid": "41840441_0d1b21ca",
       "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79850af_f5778116",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-02T16:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b83edf3_2a24110f",
+      "range": {
+        "startLine": 363,
+        "startChar": 33,
+        "endLine": 363,
+        "endChar": 36
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1bb0d30_07a19181",
@@ -140,6 +254,30 @@
       "writtenOn": "2024-05-01T18:16:36Z",
       "side": 1,
       "message": "If @type is required, is there any reason we do not use google.protobuf.Any? It supports type_url natively.\n\nIf we are using google.protobuf.Struct, we loss the ability to really define a protobuf. By using Struct, I can imagine we need to do\n- define a protobuf\n- serialize the protobuf instance into json text\n- convert json text into google.protobuf.Struct\n\nBy using google.protobuf.Any, we can simplify the process into\n- define a protobuf\n- serialize the protobuf instance into byte array\n\nI am not aware of any background of this discussion, the suggestion is purely based on the use of protobuf.",
+      "range": {
+        "startLine": 250,
+        "startChar": 61,
+        "endLine": 250,
+        "endChar": 66
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b404068_dd8de0c1",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-02T16:33:20Z",
+      "side": 1,
+      "message": "Hey @meiring@google.com, can you share your thoughts here?",
+      "parentUuid": "a1bb0d30_07a19181",
       "range": {
         "startLine": 250,
         "startChar": 61,
