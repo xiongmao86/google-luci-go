@@ -31,7 +31,9 @@ import (
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
@@ -43,7 +45,7 @@ var (
 
 func init() {
 	defaults := chromeinfra.DefaultAuthOptions()
-	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail}
+	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail, auth.OAuthScopeReAuth}
 	// NOTE: This OAuth client is used exclusively for Git/Gerrit authentication with this helper.
 	// Do NOT try to use this client for any other purpose.
 	// If you do, expect us to proactively break your use case.
@@ -93,6 +95,7 @@ func main() {
 	}
 
 	ctx := gologger.StdConfig.Use(context.Background())
+	ctx = logging.SetLevel(ctx, logging.Debug) // XXXXXXXXXXXXXXX
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
 
 	switch flag.Args()[0] {
@@ -105,6 +108,45 @@ func main() {
 				fmt.Fprintf(os.Stderr, "cannot get access token: %v\n", err)
 			}
 			os.Exit(1)
+		}
+		if os.Getenv("LUCI_ENABLE_REAUTH") != "" {
+			logging.Get(ctx).Debugf("ReAuth is enabled")
+			attrs, err := reauth.ReadGitCredAttrs(os.Stdin)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				os.Exit(1)
+			}
+			logging.Get(ctx).Debugf("Got attributes %+v", attrs)
+			c, err := a.Client()
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				os.Exit(1)
+			}
+			needsReAuth, err := reauth.NeedsReAuth(ctx, c, attrs)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "Error checking whether ReAuth is needed: %v\n", err)
+				os.Exit(1)
+			}
+			// XXXXXXXXXXXXX
+			if true || needsReAuth {
+				if !attrs.HasAuthtypeCapability() {
+					fmt.Fprintf(os.Stderr, "Git client does not support authtype capability, so cannot continue with ReAuth\n")
+					os.Exit(1)
+				}
+				if v := attrs.Protocol; v != "https" {
+					fmt.Fprintf(os.Stderr, "refusing to send ReAuth credential on non-https protocol %q\n", v)
+					os.Exit(1)
+				}
+				// XXXXXX need to cache rapt
+				rapt, err := reauth.GetRAPT(ctx, c)
+				if err != nil {
+					fmt.Fprintf(os.Stderr, "%v\n", err)
+					os.Exit(1)
+				}
+				fmt.Printf("authtype=BearerReAuth\n")
+				fmt.Printf("credential=%s:%s\n", t.AccessToken, rapt)
+				os.Exit(0)
+			}
 		}
 		fmt.Printf("username=git-luci\n")
 		fmt.Printf("password=%s\n", t.AccessToken)
@@ -123,6 +165,7 @@ func main() {
 			fmt.Fprintf(os.Stderr, "login failed: %v\n", err)
 			os.Exit(1)
 		}
+		// XXXXXXXXXXXX ReAuth should maybe happen here
 	default:
 		// The specification for Git credential helper says: "If a helper
 		// receives any other operation, it should silently ignore the

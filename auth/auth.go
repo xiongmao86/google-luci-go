@@ -45,6 +45,7 @@ import (
 	"google.golang.org/grpc/credentials"
 
 	"go.chromium.org/luci/auth/internal"
+	"go.chromium.org/luci/auth/reauth"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -93,8 +94,9 @@ var (
 
 // Some known Google API OAuth scopes.
 const (
-	OAuthScopeEmail = "https://www.googleapis.com/auth/userinfo.email"
-	OAuthScopeIAM   = "https://www.googleapis.com/auth/iam"
+	OAuthScopeEmail  = "https://www.googleapis.com/auth/userinfo.email"
+	OAuthScopeIAM    = "https://www.googleapis.com/auth/iam"
+	OAuthScopeReAuth = "https://www.googleapis.com/auth/accounts.reauth"
 )
 
 const (
@@ -741,6 +743,37 @@ func (a *Authenticator) GetAccessToken(lifetime time.Duration) (*oauth2.Token, e
 	return &tok.Token, nil
 }
 
+// GetRAPT returns a ReAuth proof token.
+//
+// Does not interact with the user. May return ErrLoginRequired.
+func (a *Authenticator) GetRAPT(ctx context.Context) (reauth.RAPT, error) {
+	r, err := a.authToken.getRAPT()
+	if err != nil {
+		// XXXXXXXXXXXXX
+	}
+	// XXXXXXXXXXX
+	return r.Token, nil
+}
+
+// RenewRAPT renews the RAPT for the current OAuth token.
+//
+// This is always interactive and only works for human users.
+func (a *Authenticator) RenewRAPT(ctx context.Context) (*reauth.RAPT, error) {
+	c, err := a.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "renew RAPT").Err()
+	}
+	r, err := reauth.GetRAPT(ctx, c)
+	if err != nil {
+		return nil, errors.Annotate(err, "renew RAPT").Err()
+	}
+	a.authToken.setRAPT(r)
+	if err := a.authToken.putToCache(ctx); err != nil {
+		return nil, errors.Annotate(err, "renew RAPT").Err()
+	}
+	return r, nil
+}
+
 // GetEmail returns an email associated with the credentials.
 //
 // In most cases this is a fast call that hits the cache. In some rare cases it
@@ -1292,9 +1325,10 @@ func (a *Authenticator) authTokenInjector(req *http.Request) error {
 // tokenWithProvider wraps a token with provider that can update it and a cache
 // that stores it.
 type tokenWithProvider struct {
-	token    *internal.Token        // in-memory cache of the token
-	provider internal.TokenProvider // knows how to generate 'token'
-	cache    internal.TokenCache    // persistent cache for the token
+	token        *internal.Token        // in-memory cache of the token
+	provider     internal.TokenProvider // knows how to generate 'token'
+	cache        internal.TokenCache    // persistent cache for the token
+	raptProvider *internal.RAPTProvider // knows how to update RAPT
 }
 
 // fetchFromCache updates 't.token' by reading it from the cache.
@@ -1487,6 +1521,26 @@ func (t *tokenWithProvider) refreshTokenWithRetries(ctx context.Context, prev, b
 		return err
 	}, retry.LogCallback(ctx, "token-refresh"))
 	return
+}
+
+// setRAPT sets the RAPT stored in the current token.
+func (t *tokenWithProvider) setRAPT(r *reauth.RAPT) {
+	t.token.RAPT = r
+}
+
+// getRAPT gets the RAPT stored in the current token.
+//
+// Returns an error if RAPT is missing or expired.
+func (t *tokenWithProvider) getRAPT() (*reauth.RAPT, error) {
+	if t.token.RAPT == nil {
+		return nil, errors.Reason("missing RAPT").Err()
+	}
+	r := t.token.RAPT
+	// Add some buffer to the expiration so it can be used by the caller.
+	if time.Now().After(r.Expiration.Add(-5 * time.Minute)) {
+		return nil, errors.Reason("expired RAPT").Err()
+	}
+	return r, nil
 }
 
 ////////////////////////////////////////////////////////////////////////////////
