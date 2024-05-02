@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a082d850_7ce9ed18",
+        "filename": "auth/internal/user.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-02T22:35:03Z",
+      "side": 1,
+      "message": "This is essentially dead code since it depends on \"urn:ietf:wg:oauth:2.0:oob\" that was shutdown about a year ago.\n\nThe code being used for real is https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/auth/internal/login_session.go",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe922f5b_0ddd8ef4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/internal/user.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "// TODO(crbug.com/1304753): This is essentially dead code since it depends on\n// \"\" that was shutdown about a year ago. The code being used for real is\n// https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/auth/internal/user.go\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5cde060c360568c0cf2a747d1a9d816bcefa8de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae706dcc_9bd0edd1",
         "filename": "auth/internal/user.go",
         "patchSetId": 1
@@ -14,6 +55,24 @@
       "writtenOn": "2024-05-02T22:26:44Z",
       "side": 1,
       "message": "AFAIU this consent flow always returns refresh and access (and not ID token?)",
+      "revId": "5cde060c360568c0cf2a747d1a9d816bcefa8de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a50da40_d48abbd2",
+        "filename": "auth/internal/user.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-02T22:35:03Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "ae706dcc_9bd0edd1",
       "revId": "5cde060c360568c0cf2a747d1a9d816bcefa8de9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
