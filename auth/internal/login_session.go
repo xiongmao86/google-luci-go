@@ -229,6 +229,10 @@ func (p *loginSessionTokenProvider) RefreshToken(ctx context.Context, prev, base
 	}
 }
 
+func (p *loginSessionTokenProvider) Reauth(ctx context.Context, prev, base *Token) (*Token, error) {
+	panic("XXXXXXXXXXX")
+}
+
 // codeAndExp represents a login confirmation code and its expiration time.
 type codeAndExp struct {
 	code string        // the code itself
