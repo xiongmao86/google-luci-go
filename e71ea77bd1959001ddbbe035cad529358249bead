@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e879d3_ba21105c",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-05-02T23:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b95fb4_e06c3c71",
+      "range": {
+        "startLine": 1557,
+        "startChar": 22,
+        "endLine": 1557,
+        "endChar": 25
+      },
+      "revId": "e71ea77bd1959001ddbbe035cad529358249bead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499bfeac_4949e22c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-02T23:16:27Z",
       "side": 1,
       "message": "`It ignores ...`",
+      "range": {
+        "startLine": 1563,
+        "startChar": 47,
+        "endLine": 1564,
+        "endChar": 11
+      },
+      "revId": "e71ea77bd1959001ddbbe035cad529358249bead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4c1106_36651a92",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-05-02T23:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "499bfeac_4949e22c",
       "range": {
         "startLine": 1563,
         "startChar": 47,
