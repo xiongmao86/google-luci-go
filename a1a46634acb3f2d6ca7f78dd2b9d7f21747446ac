@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba729173_2510df08",
+        "filename": "cipd/appengine/impl/repo/acl.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-02T03:40:14Z",
+      "side": 1,
+      "message": "done, though I didn\u0027t see anywhere else that needed updated.",
+      "parentUuid": "6158b625_4a7e3591",
+      "range": {
+        "startLine": 113,
+        "startChar": 46,
+        "endLine": 113,
+        "endChar": 52
+      },
+      "revId": "a1a46634acb3f2d6ca7f78dd2b9d7f21747446ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda41e22_42752676",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c84ec99_e7528131",
+        "filename": "cipd/appengine/impl/repo/repo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-02T03:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda41e22_42752676",
+      "revId": "a1a46634acb3f2d6ca7f78dd2b9d7f21747446ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfe5db8a_29466be7",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-05-02T02:18:51Z",
       "side": 1,
       "message": "nit: there is actually a t.TempDir now (https://pkg.go.dev/testing#T.TempDir)",
+      "revId": "a1a46634acb3f2d6ca7f78dd2b9d7f21747446ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab6b5e2_d30bfb02",
+        "filename": "cipd/client/cipd/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-05-02T03:40:14Z",
+      "side": 1,
+      "message": "Not 100% sure what you had in mind here, so I\u0027m going to skip it. We can do this as a follow-up.",
+      "parentUuid": "cfe5db8a_29466be7",
       "revId": "a1a46634acb3f2d6ca7f78dd2b9d7f21747446ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
