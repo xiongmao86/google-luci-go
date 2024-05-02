@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4b7437_c76ae4f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-02T04:34:10Z",
+      "side": 1,
+      "message": "Wha",
+      "revId": "7ab42398a750d859ac8965c25704ae62bfc94693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb14d20_90e23881",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-02T04:34:10Z",
+      "side": 1,
+      "message": "I think you should update this line to incorporate the likely response overheads (beyond the artifact content).\n\nI think you are being killed by small size artifacts, see screenshot I DM\u0027d you.",
+      "range": {
+        "startLine": 422,
+        "startChar": 3,
+        "endLine": 422,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "18f19e3d_2b0d0c52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 423,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Add 100 bytes for the overhead of the request.\n\t\t\tcurrentBatchSize +\u003d int(artifact.Size) + 100\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ab42398a750d859ac8965c25704ae62bfc94693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
