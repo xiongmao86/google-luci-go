@@ -29,7 +29,7 @@ func challengeHandlers(facetID string) map[string]challengeHandler {
 	return map[string]challengeHandler{
 		"SECURITY_KEY": chainHandler{
 			handlers: []challengeHandler{
-				customSKHandler{facetID: facetID},
+				newCustomSKHandler(facetID),
 				localSKHandler{facetID: facetID},
 			},
 		},
