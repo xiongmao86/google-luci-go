@@ -16,6 +16,29 @@
       "message": "Demo: https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/change_log and in the bottom right corner of https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/services",
       "revId": "03f704b0785a18b33043c41b66f1041ad9b1132f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b7c30a_c1e2cb6a",
+        "filename": "auth_service/services/frontend/static/js/common.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2024-05-02T01:58:10Z",
+      "side": 1,
+      "message": "Would prefer to use ISO format via a standard library and not roll your own, but no biggie",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 4
+      },
+      "revId": "03f704b0785a18b33043c41b66f1041ad9b1132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
