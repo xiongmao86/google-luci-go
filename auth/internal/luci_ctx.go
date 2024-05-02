@@ -30,6 +30,7 @@ import (
 	"golang.org/x/oauth2"
 
 	"go.chromium.org/luci/auth/integration/localauth/rpcs"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/lucictx"
@@ -181,6 +182,10 @@ func (p *luciContextTokenProvider) mintIDToken(ctx context.Context) (*Token, err
 func (p *luciContextTokenProvider) RefreshToken(ctx context.Context, prev, base *Token) (*Token, error) {
 	// Minting and refreshing is the same thing: a call to a local auth server.
 	return p.MintToken(ctx, base)
+}
+
+func (*luciContextTokenProvider) Reauth(context.Context, *Token) (*Token, error) {
+	return nil, errors.Annotate(errors.ErrUnsupported, "auth/luci_ctx: reauth").Err()
 }
 
 // doRPC sends a request to the local auth server and parses the response.
