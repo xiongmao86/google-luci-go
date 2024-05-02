@@ -44,7 +44,7 @@ var (
 
 func init() {
 	defaults := chromeinfra.DefaultAuthOptions()
-	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail}
+	defaults.Scopes = []string{gitiles.OAuthScope, auth.OAuthScopeEmail, auth.OAuthScopeReauth}
 	flags.Register(flag.CommandLine, defaults)
 	flag.DurationVar(
 		&lifetime, "lifetime", time.Minute,
