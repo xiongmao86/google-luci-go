@@ -1,0 +1,287 @@
+// Copyright 2025 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package reauth
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"net/http"
+	"os"
+	"path/filepath"
+	"time"
+
+	"go.chromium.org/luci/common/api/gerrit"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/git/creds"
+	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+)
+
+type CheckResult struct {
+	Host    string // Gerrit host for the result
+	Project string // Project/repo for the result
+
+	// Specific ref in repo that the result applies to.
+	// Optional; if missing, result applies to all refs in project.
+	Ref string
+
+	// Whether a RAPT is needed to upload to this project/ref.
+	NeedsRAPT bool
+
+	// Whether the request included a valid RAPT.
+	HasValidRAPT bool
+}
+
+// ErrResultMissing is returned by [ResultCache] if requested result
+// is missing from the cache.
+var ErrResultMissing = errors.New("ReAuth result missing from cache")
+
+// A ResultCache caches [CheckResult] for [GerritChecker].
+//
+// Expiry details are delegated to the implementation.
+type ResultCache interface {
+	// Put puts a [CheckResult] into the cache.
+	// The caller retains ownership of the result object after
+	// this method returns.
+	Put(context.Context, *CheckResult) error
+
+	// GetForProject gets a [CheckResult] for the Gerrit project if
+	// available in the cache.  The caller has ownership of the
+	// returned result.  Should return [ErrResultMissing] if the
+	// result is not cached.
+	GetForProject(ctx context.Context, host, project string) (*CheckResult, error)
+
+	// Flush persists cache changes, if any.
+	Flush(context.Context) error
+}
+
+// A GerritChecker checks whether ReAuth is needed for a Gerrit repo.
+//
+// This keeps a cache as ReAuth requirements don't change often.
+type GerritChecker struct {
+	client *http.Client
+	cache  ResultCache
+}
+
+// NewGerritChecker returns a [GerritChecker].
+//
+// The HTTP client should be authenticated with OAuth credentials with
+// Gerrit and ReAuth scopes.  It is used to call the Gerrit ReAuth check API.
+func NewGerritChecker(client *http.Client, cache ResultCache) *GerritChecker {
+	if cache == nil {
+		panic("nil result cache passed")
+	}
+	return &GerritChecker{
+		client: client,
+		cache:  cache,
+	}
+}
+
+// Check checks whether the user needs ReAuth for a Gerrit repo.
+//
+// Note that the HasValidRAPT field is unreliable as a cached result might be returned.
+func (c *GerritChecker) Check(ctx context.Context, attrs *creds.Attrs) (*CheckResult, error) {
+	host := attrs.Host
+	project := attrs.Path
+	r, err := c.cache.GetForProject(ctx, host, project)
+	if err == nil {
+		return r, nil
+	}
+	if !errors.Is(err, ErrResultMissing) {
+		return nil, errors.Annotate(err, "check Gerrit ReAuth").Err()
+	}
+	r, err = checkGerritProject(ctx, c.client, host, project)
+	if err != nil {
+		return nil, errors.Annotate(err, "check Gerrit ReAuth").Err()
+	}
+	if err := c.cache.Put(ctx, r); err != nil {
+		logging.Get(ctx).Warningf("Error caching ReAuth check result: %s", err)
+	}
+	return r, nil
+}
+
+// supportedHosts contains Gerrit hosts that support ReAuth and the "Check Rapt" API.
+//
+// Used to short circuit checks.
+var supportedHosts = map[string]bool{
+	"chromium.googlesource.com": true,
+}
+
+// checkGerritProject checks whether the user needs ReAuth for a
+// Gerrit project (repo).
+//
+// The HTTP client should be authenticated with OAuth credentials with
+// Gerrit and ReAuth scopes.
+//
+// This does not cache the check result.  Prefer using [GerritChecker] which caches.
+func checkGerritProject(ctx context.Context, c *http.Client, host, project string) (*CheckResult, error) {
+	res := CheckResult{
+		Host:    host,
+		Project: project,
+	}
+	if !supportedHosts[res.Host] {
+		// Unsupported hosts never need ReAuth.
+		return &res, nil
+	}
+	gc, err := gerrit.NewRESTClient(c, res.Host, true)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := gc.CheckRapt(ctx, &gerritpb.CheckRaptRequest{Project: res.Project})
+	if err != nil {
+		return nil, err
+	}
+	res.NeedsRAPT = resp.GetRaptRequired()
+	res.HasValidRAPT = resp.GetHasValidRapt()
+	return &res, nil
+}
+
+// A MemResultCache caches ReAuth check results in memory.
+type MemResultCache struct {
+	results []*CheckResult
+}
+
+func (c *MemResultCache) Put(ctx context.Context, r *CheckResult) error {
+	copy := *r
+	c.results = append(c.results, &copy)
+	return nil
+}
+
+func (c *MemResultCache) GetForProject(ctx context.Context, host, project string) (*CheckResult, error) {
+	var latest *CheckResult
+	for _, r := range c.results {
+		if r.Host == host && r.Project == project {
+			copy := *r
+			latest = &copy
+		}
+	}
+	if latest != nil {
+		return latest, nil
+	}
+	return nil, ErrResultMissing
+}
+
+func (c *MemResultCache) Flush(ctx context.Context) error {
+	return nil
+}
+
+// A DiskResultCache caches ReAuth check results on disk.
+//
+// This is a relatively simple implementation.
+type DiskResultCache struct {
+	cacheDir string
+	results  []*cachedResult
+}
+
+// cachedResult embeds CheckResult and adds a timestamp.
+type cachedResult struct {
+	CheckResult
+	Timestamp time.Time `json:"timestamp"`
+}
+
+const resultCacheFilename = "reauth-results-cache.jsonl"
+const resultCacheLifetime = time.Hour * 24 * 30
+
+func NewDiskResultCache(ctx context.Context, dir string) (*DiskResultCache, error) {
+	c := &DiskResultCache{
+		cacheDir: dir,
+	}
+	if err := c.load(ctx); err != nil {
+		return nil, errors.Annotate(err, "new DiskResultCache").Err()
+	}
+	return c, nil
+}
+
+func (c *DiskResultCache) cacheFile() string {
+	return filepath.Join(c.cacheDir, resultCacheFilename)
+}
+
+func (c *DiskResultCache) load(ctx context.Context) error {
+	file, err := os.Open(c.cacheFile())
+	if os.IsNotExist(err) {
+		// File doesn't exist, start with an empty cache.
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	now := time.Now()
+	for scanner.Scan() {
+		var cr cachedResult
+		if err := json.Unmarshal(scanner.Bytes(), &cr); err != nil {
+			logging.Get(ctx).Warningf("Failed to unmarshal ReAuth result cache entry: %v", err)
+			continue
+		}
+		if now.Before(cr.Timestamp.Add(resultCacheLifetime)) {
+			c.results = append(c.results, &cr)
+		}
+	}
+	return scanner.Err()
+}
+
+func (c *DiskResultCache) Put(ctx context.Context, r *CheckResult) error {
+	cr := &cachedResult{
+		CheckResult: *r,
+		Timestamp:   time.Now(),
+	}
+	c.results = append(c.results, cr)
+	return nil
+}
+
+func (c *DiskResultCache) GetForProject(ctx context.Context, host, project string) (*CheckResult, error) {
+	var latest *CheckResult
+	for _, r := range c.results {
+		if r.Host == host && r.Project == project {
+			copy := r.CheckResult
+			latest = &copy
+		}
+	}
+	if latest != nil {
+		return latest, nil
+	}
+	return nil, ErrResultMissing
+}
+
+func (c *DiskResultCache) Flush(ctx context.Context) error {
+	f, err := os.CreateTemp(c.cacheDir, "reauth-results-cache.*.jsonl")
+	if err != nil {
+		return errors.Annotate(err, "DiskResultCache flush").Err()
+	}
+	defer f.Close()
+
+	w := bufio.NewWriter(f)
+	e := json.NewEncoder(w)
+
+	for _, r := range c.results {
+		if err := e.Encode(r); err != nil {
+			return errors.Annotate(err, "DiskResultCache flush").Err()
+		}
+	}
+	if err := w.Flush(); err != nil {
+		return errors.Annotate(err, "DiskResultCache flush").Err()
+	}
+	if err := f.Close(); err != nil {
+		return errors.Annotate(err, "DiskResultCache flush").Err()
+	}
+	if err := os.Rename(f.Name(), c.cacheFile()); err != nil {
+		return errors.Annotate(err, "DiskResultCache flush").Err()
+	}
+	return nil
+
+}
