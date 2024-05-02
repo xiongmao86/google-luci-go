@@ -328,6 +328,7 @@ func SubcommandLoginWithParams(params CommandParams) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &loginRun{}
 			c.registerBaseFlags(params)
+			c.Flags.BoolVar(&c.force, "force", false, "Force login and overwrite cached credentials.")
 			return c
 		},
 	}
@@ -335,6 +336,7 @@ func SubcommandLoginWithParams(params CommandParams) *subcommands.Command {
 
 type loginRun struct {
 	commandRunBase
+	force bool
 }
 
 func (c *loginRun) Run(a subcommands.Application, _ []string, env subcommands.Env) int {
@@ -345,7 +347,11 @@ func (c *loginRun) Run(a subcommands.Application, _ []string, env subcommands.En
 	}
 	ctx := cli.GetContext(a, c, env)
 	authenticator := auth.NewAuthenticator(ctx, auth.InteractiveLogin, opts)
-	if err := authenticator.Login(); err != nil {
+	loginFunc := authenticator.Login
+	if c.force {
+		loginFunc = authenticator.ForceLogin
+	}
+	if err := loginFunc(); err != nil {
 		fmt.Fprintf(os.Stderr, "Login failed: %s\n", err)
 		return ExitCodeBadLogin
 	}
