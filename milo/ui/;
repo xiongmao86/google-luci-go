@@ -1,0 +1,24 @@
+# vim: ft=gitcommit
+# Enter a description of the change.
+# This will be displayed on the codereview site.
+# The first line will also be used as the subject of the review.
+#--------------------This line is 72 characters long--------------------
+groups rpc call
+
+
+cipkg: allow n:1 mapping from package to derivation
+
+DerivationID only takes content from derivation into account while we
+may have two generators produce actions with different metadata (e.g.
+cipd path) but transform to same derivation.
+
+Added ActionID to decouple derivation with package. Now package is 1:1
+mapping to action but n:1 mapping to derivation so we can handle
+different action metadata separately.
+
+Also adds pre and post exec hooks for this usage. Rename Prepare to Expand for clarification.
+
+Bug: 1334893
+Reviewed-on: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5481389
+Commit-Queue: Chenlin Fan <fancl@chromium.org>
+Reviewed-by: Brian Ryner <bryner@google.com>
