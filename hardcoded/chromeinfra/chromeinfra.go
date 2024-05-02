@@ -103,8 +103,9 @@ func DefaultAuthOptions() auth.Options {
 		TokenServerHost:   TokenServerHost,
 		SecretsDir:        SecretsDir(),
 		LoginSessionsHost: LoginSessionsHost,
-		ClientID:          "446450136466-mj75ourhccki9fffaq8bc1e50di315po.apps.googleusercontent.com",
-		ClientSecret:      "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",
+		// XXXXXXXXXXXXXXXXXXXXXXXXXXXX gcloud for testing
+		ClientID:     "32555940559.apps.googleusercontent.com",
+		ClientSecret: "ZmssLNjJy2998hD4CTg2ejr2",
 	}
 }
 
