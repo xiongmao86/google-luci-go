@@ -46,6 +46,30 @@
       },
       "revId": "8c8778bf74291d87f9e69947a5e48d63134a515b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7662dbc2_a6de7e52",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-02T23:11:59Z",
+      "side": 1,
+      "message": "the logic right now is:\n1) if vm under dut then check if present in the list, if yes then move to next, if not present then (2).\n2) if index \u003e than exist.\n\ni think 2 will not work for cases when vm assigned to DUT as vm doe snot have an index and it will fail the check. So , i think we need set (2) under else block.\n\ni think we need blocks\n```\nif used per DUT\n   if correct then skip\nelse \n   if index \u003c\u003d then skip\nadd to the queue.\n```",
+      "parentUuid": "4626b935_f98f2c53",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 4
+      },
+      "revId": "8c8778bf74291d87f9e69947a5e48d63134a515b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
