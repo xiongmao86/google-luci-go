@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d733e95_411477b6",
+        "filename": "common/testing/assert/assert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-02T19:59:26Z",
+      "side": 1,
+      "message": "Please a comment for this function.",
+      "revId": "88789c830bac144417d30e0e89d8ae7b21b34dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964e3778_6b6d44a1",
+        "filename": "common/testing/assert/testsupport/testsupport.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-02T19:59:26Z",
+      "side": 1,
+      "message": "This thing is not really zeroish anymore. Please rename it to something other than zero. `ZeroishTB` would be a great name, but it\u0027s possible only I would think that.",
+      "revId": "88789c830bac144417d30e0e89d8ae7b21b34dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
