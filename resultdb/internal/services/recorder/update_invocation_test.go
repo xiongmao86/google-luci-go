@@ -360,6 +360,74 @@ func TestValidateUpdateInvocationRequest(t *testing.T) {
 				So(err, ShouldErrLike, `invocation: step_instructions: step instructions: ID "instruction1" is re-used at index 0 and 1`)
 			})
 		})
+
+		Convey(`extended properties`, func (){
+			Convey(`full update mask`, func () {
+				request.UpdateMask.Paths = []string{"extended_properties"}
+
+				Convey(`empty`, func() {
+					request.Invocation.ExtendedProperties = nil
+					err := validateUpdateInvocationRequest(request, now)
+					So(err, ShouldBeNil)
+				})
+				Convey(`valid`, func() {
+					request.Invocation.ExtendedProperties = testutil.TestInvocationExtendedProperties()
+					err := validateUpdateInvocationRequest(request, now)
+					So(err, ShouldBeNil)
+				})
+				Convey(`invalid`, func() {
+					request.Invocation.ExtendedProperties = map[string]*structpb.Struct{
+						"abc": &structpb.Struct{
+							Fields: map[string]*structpb.Value{
+								"child_key": structpb.NewStringValue(strings.Repeat("a", pbutil.MaxSizeInvocationExtendedPropertyValue)),
+							},
+						},
+					}
+					err := validateUpdateInvocationRequest(request, now)
+					So(err, ShouldErrLike, `invocation: extended_properties: `)
+				})
+			})
+
+			Convey(`sub update mask`, func () {
+
+				Convey(`backticks`, func() {
+					request.UpdateMask.Paths = []string{"extended_properties.`abc`"}
+					request.Invocation.ExtendedProperties = map[string]*structpb.Struct{
+						"abc": &structpb.Struct{
+							Fields: map[string]*structpb.Value{
+								"child_key": structpb.NewStringValue("child_value"),
+							},
+						},
+					}
+					err := validateUpdateInvocationRequest(request, now)
+					So(err, ShouldBeNil)
+				})
+				Convey(`valid`, func() {
+					request.UpdateMask.Paths = []string{"extended_properties.abc"}
+					request.Invocation.ExtendedProperties = map[string]*structpb.Struct{
+						"abc": &structpb.Struct{
+							Fields: map[string]*structpb.Value{
+								"child_key": structpb.NewStringValue("child_value"),
+							},
+						},
+					}
+					err := validateUpdateInvocationRequest(request, now)
+					So(err, ShouldBeNil)
+				})
+				Convey(`not exist`, func() {
+					request.UpdateMask.Paths = []string{"extended_properties.abc"}
+					request.Invocation.ExtendedProperties = map[string]*structpb.Struct{
+						"abcd": &structpb.Struct{
+							Fields: map[string]*structpb.Value{
+								"child_key": structpb.NewStringValue("child_value"),
+							},
+						},
+					}
+					err := validateUpdateInvocationRequest(request, now)
+					So(err, ShouldErrLike, `invocation: extended_properties:`)
+				})
+			})
+		})
 	})
 }
 
