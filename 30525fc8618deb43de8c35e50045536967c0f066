@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef5c097_6fe59374",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-02T06:34:15Z",
+      "side": 1,
+      "message": "Q: how does this help when the entity is always deep copied?",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "30525fc8618deb43de8c35e50045536967c0f066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400327de_f0d5e68a",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-02T06:34:15Z",
+      "side": 1,
+      "message": "I don\u0027t know the best practice around this.\nBut would it be better to query one extra row so we don\u0027t return a page token when there are exactly `PageSize` items?",
+      "range": {
+        "startLine": 213,
+        "startChar": 26,
+        "endLine": 213,
+        "endChar": 52
+      },
+      "revId": "30525fc8618deb43de8c35e50045536967c0f066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
