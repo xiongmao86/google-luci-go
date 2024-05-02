@@ -232,6 +232,10 @@ func (p *loginSessionTokenProvider) RefreshToken(ctx context.Context, prev, base
 	}
 }
 
+func (p *loginSessionTokenProvider) Reauth(ctx context.Context, prev, base *Token) (*Token, error) {
+	panic("XXXXXXXXXXX")
+}
+
 // generateCodeVerifier generates a random string used as a code_verifier in
 // the PKCE protocol.
 //
