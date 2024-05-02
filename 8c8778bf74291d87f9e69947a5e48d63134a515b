@@ -22,6 +22,30 @@
       },
       "revId": "8c8778bf74291d87f9e69947a5e48d63134a515b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4626b935_f98f2c53",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-05-02T22:21:29Z",
+      "side": 1,
+      "message": "This is per index (meaning per VM). If you mean DUT with context to cloud bot. We do that check above and skip if the DUT exists",
+      "parentUuid": "7589a2da_f2f59b90",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 4
+      },
+      "revId": "8c8778bf74291d87f9e69947a5e48d63134a515b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
