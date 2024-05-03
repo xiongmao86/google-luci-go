@@ -12,52 +12,49 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package results
+package comparison
 
 import (
-	"reflect"
 	"testing"
 
 	"go.chromium.org/luci/common/testing/typed"
 )
 
-// Check that calling NewResultBuilder does something remotely reasonable.
+// Check that calling NewFailureBuilder does something remotely reasonable.
 func TestNewResultBuilderSmokeTest(t *testing.T) {
 	t.Parallel()
 
-	res := NewResultBuilder().Result()
-	if diff := typed.Diff(res, nil); diff != "" {
+	res := NewFailureBuilder("test").Failure
+	if diff := typed.Diff(res, &Failure{Comparison: &Failure_ComparisonFunc{Name: "test"}}); diff != "" {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
 }
 
-// TestNewResultBuilder tests using a ResultBuilder to build a result.
+// TestNewResultBuilder tests using a ResultBuilder to build a failure.
 func TestNewResultBuilder(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
 		name     string
-		expected *OldResult
-		actual   *OldResult
+		expected *Failure
+		actual   *Failure
 	}{
 		{
 			name:     "equal",
-			expected: NewResultBuilder().SetName("equal").Result(),
-			actual: &OldResult{
-				failed: true,
-				header: resultHeader{
-					comparison: "equal",
+			expected: NewFailureBuilder("equal").Failure,
+			actual: &Failure{
+				Comparison: &Failure_ComparisonFunc{
+					Name: "equal",
 				},
 			},
 		},
 		{
 			name:     "equal[int]",
-			expected: NewResultBuilder().SetName("equal", reflect.TypeOf(0)).Result(),
-			actual: &OldResult{
-				failed: true,
-				header: resultHeader{
-					comparison: "equal",
-					types:      []string{"int"},
+			expected: NewFailureBuilder("equal", 100).Failure,
+			actual: &Failure{
+				Comparison: &Failure_ComparisonFunc{
+					Name:          "equal",
+					TypeArguments: []string{"int"},
 				},
 			},
 		},
@@ -74,26 +71,25 @@ func TestNewResultBuilder(t *testing.T) {
 	}
 }
 
-// TestBecause tests setting the because field of a Result.
+// TestBecause tests setting the because field of a failure.
 func TestBecause(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
-		name   string
-		format string
-		args   []interface{}
-		result *OldResult
+		name    string
+		format  string
+		args    []any
+		failure *Failure
 	}{
 		{
 			name:   "because",
-			format: "%s",
-			args:   []interface{}{7},
-			result: &OldResult{
-				failed: true,
-				values: []value{{
-					name:  "Because",
-					value: 7,
-				}},
+			format: "%d",
+			args:   []any{7},
+			failure: &Failure{
+				Comparison: &Failure_ComparisonFunc{Name: "test"},
+				Findings: []*Failure_Finding{
+					{Name: "Because", Value: "7"},
+				},
 			},
 		},
 	}
@@ -102,8 +98,8 @@ func TestBecause(t *testing.T) {
 		tt := tt
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			expected := tt.result
-			actual := NewResultBuilder().Because(tt.format, tt.args...).Result()
+			expected := tt.failure
+			actual := NewFailureBuilder("test").Because(tt.format, tt.args...).Failure
 			if diff := typed.Diff(expected, actual); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
