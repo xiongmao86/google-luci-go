@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b35af38_b6e0f31c",
+        "filename": "common/sync/dispatcher/buffer/batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-03T03:27:45Z",
+      "side": 1,
+      "message": "this does not look right - BatchItem should be parameterized with T, not Meta. You can keep Meta as any for now.",
+      "revId": "fa9963fcca4f9c735f7f933076ab1c6b8b5cdaec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64741f1a_e94955ea",
+        "filename": "common/sync/dispatcher/buffer/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-03T03:27:45Z",
+      "side": 1,
+      "message": "I would instead make batch implement a private interface which has countedItems() and countedSize() then make the Stats methods in terms of the private interface",
+      "revId": "fa9963fcca4f9c735f7f933076ab1c6b8b5cdaec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
