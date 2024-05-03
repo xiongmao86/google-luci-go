@@ -197,7 +197,7 @@ func newBatchCreateArtifactsRequest(maxSum int64, tasks []buffer.BatchItem) (*pb
 	return &pb.BatchCreateArtifactsRequest{Requests: reqs}, nil
 }
 
-func (u *artifactUploader) BatchUpload(ctx context.Context, b *buffer.Batch) error {
+func (u *artifactUploader) BatchUpload(ctx context.Context, b *buffer.Batch[any]) error {
 	var req *pb.BatchCreateArtifactsRequest
 	var err error
 	if b.Meta != nil {
