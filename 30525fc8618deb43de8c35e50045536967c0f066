@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20ddcb66_733a7f33",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-03T00:17:46Z",
+      "side": 1,
+      "message": "My understanding is that\n`testvariantbranch.Read` passes tvb as a reference to the callback function.\nThe callback function can decide whether they want to create a copy or not.\nIf they decided not to, then we saved some memory by reusing the same entity instance. If they decided to create a copy, we don\u0027t save any memory and pays the cost of copying the item manually.\nSo it gives us the \"opportunity\" to save some memory.\n\nBut in our particular case, we always copy the entity instance anyway, so there\u0027s no point reusing the same entity instance.",
+      "parentUuid": "752f51a5_54ddd579",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "30525fc8618deb43de8c35e50045536967c0f066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "400327de_f0d5e68a",
         "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
         "patchSetId": 2
