@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f894140a_506ed5df",
+        "filename": "common/sync/dispatcher/buffer/batch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-03T04:35:14Z",
+      "side": 1,
+      "message": "Yep that was wrong. Good catch.",
+      "parentUuid": "4b35af38_b6e0f31c",
+      "revId": "fa9963fcca4f9c735f7f933076ab1c6b8b5cdaec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64741f1a_e94955ea",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-03T03:27:45Z",
       "side": 1,
       "message": "I would instead make batch implement a private interface which has countedItems() and countedSize() then make the Stats methods in terms of the private interface",
+      "revId": "fa9963fcca4f9c735f7f933076ab1c6b8b5cdaec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ea9f9a_48556da3",
+        "filename": "common/sync/dispatcher/buffer/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-03T04:35:14Z",
+      "side": 1,
+      "message": "It is done.",
+      "parentUuid": "64741f1a_e94955ea",
       "revId": "fa9963fcca4f9c735f7f933076ab1c6b8b5cdaec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
