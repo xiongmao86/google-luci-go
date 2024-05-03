@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a3e5c3_2afb4509",
+        "filename": "cv/internal/run/impl/longops/reset_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-03T07:14:20Z",
+      "side": 1,
+      "message": "I think this will be inferred?",
+      "range": {
+        "startLine": 247,
+        "startChar": 34,
+        "endLine": 247,
+        "endChar": 43
+      },
+      "revId": "5f8e0216b9a8ff13790e088571a526e6c8102183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8b2d78_0e1f1519",
+        "filename": "cv/internal/run/impl/longops/reset_triggers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-03T07:14:20Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "5f8e0216b9a8ff13790e088571a526e6c8102183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
