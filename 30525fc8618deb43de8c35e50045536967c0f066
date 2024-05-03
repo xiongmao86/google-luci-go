@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "752f51a5_54ddd579",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-03T00:01:38Z",
+      "side": 1,
+      "message": "Great question! I don\u0027t know that either, I learnt this from testvariantbranch.Read. \n\nHi @nqmtuan@google.com, do you know how the memory optimization here works.",
+      "parentUuid": "6ef5c097_6fe59374",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "30525fc8618deb43de8c35e50045536967c0f066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "400327de_f0d5e68a",
         "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-02T06:34:15Z",
       "side": 1,
       "message": "I don\u0027t know the best practice around this.\nBut would it be better to query one extra row so we don\u0027t return a page token when there are exactly `PageSize` items?",
+      "range": {
+        "startLine": 213,
+        "startChar": 26,
+        "endLine": 213,
+        "endChar": 52
+      },
+      "revId": "30525fc8618deb43de8c35e50045536967c0f066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a42492d_2c2189cc",
+        "filename": "analysis/internal/changepoints/testvariantbranch/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-03T00:01:38Z",
+      "side": 1,
+      "message": "When there are exactly PageSize items, the next page will be empty and no more page token. \nIMO, I think this is acceptable for users. Query one extra row will make the code less readable with little improvement.",
+      "parentUuid": "400327de_f0d5e68a",
       "range": {
         "startLine": 213,
         "startChar": 26,
