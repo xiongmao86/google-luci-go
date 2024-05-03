@@ -20,7 +20,9 @@ import (
 	"sort"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
 
+	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
 )
 
@@ -98,6 +100,43 @@ func NewGraph(groups []*model.AuthGroup) *Graph {
 	graph.initializeNodes(groups)
 
 	return graph
+}
+
+func (g *Graph) GetExpandedGroup(name string) (*rpcpb.AuthGroup, error) {
+	root, ok := g.groups[name]
+	if !ok {
+		return nil, ErrNoSuchGroup
+	}
+
+	members := stringset.Set{}
+	globs := stringset.Set{}
+	nested := stringset.Set{}
+	accumulate := func(grp *groupNode) {
+		members.AddAll(grp.group.Members)
+		globs.AddAll(grp.group.Globs)
+		nested.AddAll(grp.group.Nested)
+	}
+
+	expanded := stringset.Set{}
+	var expand func(grp *groupNode)
+	expand = func(grp *groupNode) {
+		if expanded.Has(grp.group.ID) {
+			return
+		}
+		accumulate(grp)
+		expanded.Add(grp.group.ID)
+		for _, subgroup := range grp.includes {
+			expand(subgroup)
+		}
+	}
+
+	expand(root)
+	return &rpcpb.AuthGroup{
+		Name:    root.group.ID,
+		Members: members.ToSortedSlice(),
+		Globs:   globs.ToSortedSlice(),
+		Nested:  nested.ToSortedSlice(),
+	}, nil
 }
 
 // GetRelevantSubgraph returns a Subgraph of groups that
