@@ -37,9 +37,9 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-func dummySendFn(*buffer.Batch) error { return nil }
+func dummySendFn(*buffer.Batch[any]) error { return nil }
 
-func noDrop(dropped *buffer.Batch, flush bool) {
+func noDrop(dropped *buffer.Batch[any], flush bool) {
 	if flush {
 		return
 	}
@@ -64,7 +64,7 @@ func TestChannelConstruction(t *testing.T) {
 		Convey(`construction`, func() {
 
 			Convey(`success`, func() {
-				ch, err := NewChannel[any](ctx, &Options{testingDbg: dbg}, dummySendFn)
+				ch, err := NewChannel[any](ctx, &Options[any]{testingDbg: dbg}, dummySendFn)
 				So(err, ShouldBeNil)
 				ch.Close()
 				<-ch.DrainC
@@ -77,14 +77,14 @@ func TestChannelConstruction(t *testing.T) {
 				})
 
 				Convey(`bad Options`, func() {
-					_, err := NewChannel[any](ctx, &Options{
+					_, err := NewChannel[any](ctx, &Options[any]{
 						QPSLimit: rate.NewLimiter(100, 0),
 					}, dummySendFn)
 					So(err, ShouldErrLike, "normalizing dispatcher.Options")
 				})
 
 				Convey(`bad Options.Buffer`, func() {
-					_, err := NewChannel[any](ctx, &Options{
+					_, err := NewChannel[any](ctx, &Options[any]{
 						Buffer: buffer.Options{
 							BatchItemsMax: -3,
 						},
@@ -107,7 +107,7 @@ func TestSerialSenderWithoutDrops(t *testing.T) {
 		sentBatches := []string{}
 		enableThisError := false
 
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			DropFn:   noDrop,
 			QPSLimit: rate.NewLimiter(rate.Inf, 0),
 			Buffer: buffer.Options{
@@ -116,7 +116,7 @@ func TestSerialSenderWithoutDrops(t *testing.T) {
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 10},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			cvctx.So(batch.Data, ShouldHaveLength, 1)
 			str := batch.Data[0].Item.(string)
 			if enableThisError && str == "This" {
@@ -177,9 +177,9 @@ func TestContextShutdown(t *testing.T) {
 		sentBatches := []string{}
 		droppedBatches := []string{}
 
-		ch, err := NewChannel[any](cctx, &Options{
+		ch, err := NewChannel[any](cctx, &Options[any]{
 			QPSLimit: rate.NewLimiter(rate.Inf, 0),
-			DropFn: func(dropped *buffer.Batch, flush bool) {
+			DropFn: func(dropped *buffer.Batch[any], flush bool) {
 				if flush {
 					return
 				}
@@ -191,7 +191,7 @@ func TestContextShutdown(t *testing.T) {
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 2},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			sentBatches = append(sentBatches, batch.Data[0].Item.(string))
 			<-cctx.Done()
 			return
@@ -225,7 +225,7 @@ func TestQPSLimit(t *testing.T) {
 
 		sentBatches := []int{}
 
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			QPSLimit: rate.NewLimiter(rate.Every(10*time.Millisecond), 1),
 			DropFn:   noDrop,
 			Buffer: buffer.Options{
@@ -234,7 +234,7 @@ func TestQPSLimit(t *testing.T) {
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			sentBatches = append(sentBatches, batch.Data[0].Item.(int))
 			return
 		})
@@ -266,7 +266,7 @@ func TestQPSLimitParallel(t *testing.T) {
 		var lock sync.Mutex
 		sentBatches := []int{}
 
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			QPSLimit: rate.NewLimiter(rate.Every(10*time.Millisecond), 10),
 			DropFn:   noDrop,
 			Buffer: buffer.Options{
@@ -275,7 +275,7 @@ func TestQPSLimitParallel(t *testing.T) {
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			lock.Lock()
 			sentBatches = append(sentBatches, batch.Data[0].Item.(int))
 			lock.Unlock()
@@ -308,15 +308,15 @@ func TestExplicitDrops(t *testing.T) {
 		sentBatches := []int{}
 		droppedBatches := []int{}
 
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			QPSLimit: rate.NewLimiter(rate.Inf, 0),
-			DropFn: func(batch *buffer.Batch, flush bool) {
+			DropFn: func(batch *buffer.Batch[any], flush bool) {
 				if flush {
 					return
 				}
 				droppedBatches = append(droppedBatches, batch.Data[0].Item.(int))
 			},
-			ErrorFn: func(batch *buffer.Batch, err error) (retry bool) {
+			ErrorFn: func(batch *buffer.Batch[any], err error) (retry bool) {
 				return false
 			},
 			Buffer: buffer.Options{
@@ -325,7 +325,7 @@ func TestExplicitDrops(t *testing.T) {
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			itm := batch.Data[0].Item.(int)
 			if itm%2 == 0 {
 				err = errors.New("number is even")
@@ -355,7 +355,7 @@ func TestImplicitDrops(t *testing.T) {
 		sendBlocker := make(chan struct{})
 
 		limiter := rate.NewLimiter(rate.Every(100*time.Millisecond), 1)
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			QPSLimit: limiter,
 			Buffer: buffer.Options{
 				MaxLeases:     1,
@@ -363,7 +363,7 @@ func TestImplicitDrops(t *testing.T) {
 				FullBehavior:  &buffer.DropOldestBatch{MaxLiveItems: 1},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			sentBatches = append(sentBatches, batch.Data[0].Item.(int))
 			<-sendBlocker
 			return
@@ -397,7 +397,7 @@ func TestContextCancel(t *testing.T) {
 		ctx, cancel := context.WithCancel(ctx)
 		defer cancel()
 
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			QPSLimit: rate.NewLimiter(rate.Inf, 0),
 			Buffer: buffer.Options{
 				MaxLeases:     1,
@@ -405,7 +405,7 @@ func TestContextCancel(t *testing.T) {
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			// doesn't matter :)
 			return
 		})
@@ -442,10 +442,10 @@ func TestDrainedFn(t *testing.T) {
 
 		amDrained := false
 
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			DrainedFn:  func() { amDrained = true },
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			// doesn't matter :)
 			return
 		})
@@ -477,7 +477,7 @@ func TestCloseDeadlockRegression(t *testing.T) {
 			inSendFn := make(chan struct{})
 			holdSendFn := make(chan struct{})
 
-			ch, err := NewChannel[any](ctx, &Options{
+			ch, err := NewChannel[any](ctx, &Options[any]{
 				testingDbg: dbg,
 				Buffer: buffer.Options{
 					MaxLeases:     1,
@@ -487,7 +487,7 @@ func TestCloseDeadlockRegression(t *testing.T) {
 					},
 				},
 				QPSLimit: rate.NewLimiter(rate.Inf, 1),
-			}, func(batch *buffer.Batch) (err error) {
+			}, func(batch *buffer.Batch[any]) (err error) {
 				inSendFn <- struct{}{}
 				<-holdSendFn
 				return
@@ -531,7 +531,7 @@ func TestCorrectTimerUsage(t *testing.T) {
 		mu := sync.Mutex{}
 		sent := []int{}
 
-		ch, err := NewChannel[any](ctx, &Options{
+		ch, err := NewChannel[any](ctx, &Options[any]{
 			DropFn: noDrop,
 			Buffer: buffer.Options{
 				MaxLeases:     10,
@@ -540,7 +540,7 @@ func TestCorrectTimerUsage(t *testing.T) {
 				FullBehavior:  &buffer.BlockNewItems{MaxItems: 15},
 			},
 			testingDbg: dbg,
-		}, func(batch *buffer.Batch) (err error) {
+		}, func(batch *buffer.Batch[any]) (err error) {
 			// Add randomish delays.
 			timer := clock.NewTimer(clock.Tag(ctx, "test-itself"))
 			timer.Reset(time.Millisecond)
@@ -592,15 +592,15 @@ func TestSizeBasedChannel(t *testing.T) {
 			}
 		}()
 		var out []string
-		var fails []*buffer.Batch
+		var fails []*buffer.Batch[any]
 		var errs []error
 
-		opts := &Options{
+		opts := &Options[any]{
 			testingDbg: dbg,
 			ItemSizeFunc: func(itm any) int {
 				return len(itm.(string))
 			},
-			ErrorFn: func(failedBatch *buffer.Batch, err error) (retry bool) {
+			ErrorFn: func(failedBatch *buffer.Batch[any], err error) (retry bool) {
 				fails = append(fails, failedBatch)
 				errs = append(errs, err)
 				return false
@@ -614,7 +614,7 @@ func TestSizeBasedChannel(t *testing.T) {
 			QPSLimit: rate.NewLimiter(rate.Inf, 1),
 		}
 
-		ch, err := NewChannel[any](ctx, opts, func(batch *buffer.Batch) (err error) {
+		ch, err := NewChannel[any](ctx, opts, func(batch *buffer.Batch[any]) (err error) {
 			mu.Lock()
 			defer mu.Unlock()
 			for _, itm := range batch.Data {
@@ -680,7 +680,7 @@ func TestMinQPS(t *testing.T) {
 
 			numNilBatches := 0
 
-			ch, err := NewChannel[any](ctx, &Options{
+			ch, err := NewChannel[any](ctx, &Options[any]{
 				MinQPS: rate.Every(100 * time.Millisecond),
 				DropFn: noDrop,
 				Buffer: buffer.Options{
@@ -689,7 +689,7 @@ func TestMinQPS(t *testing.T) {
 					FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 				},
 				testingDbg: dbg,
-			}, func(batch *buffer.Batch) (err error) {
+			}, func(batch *buffer.Batch[any]) (err error) {
 				if batch == nil {
 					numNilBatches++
 				}
@@ -716,7 +716,7 @@ func TestMinQPS(t *testing.T) {
 			numNilBatch := 0
 			minWaitDuration := 100 * time.Millisecond
 
-			ch, err := NewChannel[any](ctx, &Options{
+			ch, err := NewChannel[any](ctx, &Options[any]{
 				MinQPS: rate.Every(minWaitDuration),
 				DropFn: noDrop,
 				Buffer: buffer.Options{
@@ -725,7 +725,7 @@ func TestMinQPS(t *testing.T) {
 					FullBehavior:  &buffer.BlockNewItems{MaxItems: 20},
 				},
 				testingDbg: dbg,
-			}, func(batch *buffer.Batch) (err error) {
+			}, func(batch *buffer.Batch[any]) (err error) {
 				mu.Lock()
 				if batch == nil {
 					numNilBatch++

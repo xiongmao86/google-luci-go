@@ -146,7 +146,7 @@ func TestArtifactUploader(t *testing.T) {
 			ut.size = 5 * 1024 * 1024
 			So(err, ShouldBeNil)
 
-			b := &buffer.Batch{
+			b := &buffer.Batch[any]{
 				Data: []buffer.BatchItem{{Item: ut}},
 			}
 
@@ -167,7 +167,7 @@ func TestArtifactUploader(t *testing.T) {
 				ut.size = 15 * 1024 * 1024
 				So(err, ShouldBeNil)
 
-				b := &buffer.Batch{
+				b := &buffer.Batch[any]{
 					Data: []buffer.BatchItem{{Item: ut}},
 				}
 
@@ -197,7 +197,7 @@ func TestArtifactUploader(t *testing.T) {
 				ut3.size = 5 * 1024 * 1024
 				So(err, ShouldBeNil)
 
-				b := &buffer.Batch{
+				b := &buffer.Batch[any]{
 					Data: []buffer.BatchItem{{Item: ut1}, {Item: ut2}, {Item: ut3}},
 				}
 

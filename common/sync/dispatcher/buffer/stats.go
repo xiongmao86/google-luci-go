@@ -85,25 +85,25 @@ func (s *Stats) getCategoryVars(cat category) (count, sizeUnits *int) {
 	return
 }
 
-func (s *Stats) addOneUnleased(siz int) {
+func statsAddOneUnleased(s *Stats, siz int) {
 	count, sizeUnits := s.getCategoryVars(categoryUnleased)
 	*count++
 	*sizeUnits += siz
 }
 
-func (s *Stats) add(b *Batch, to category) {
+func statsAdd[T any](s *Stats, b *Batch[T], to category) {
 	count, sizeUnits := s.getCategoryVars(to)
 	*count += b.countedItems
 	*sizeUnits += b.countedSize
 }
 
-func (s *Stats) del(b *Batch, to category) {
+func statsDel[T any](s *Stats, b *Batch[T], to category) {
 	count, sizeUnits := s.getCategoryVars(to)
 	*count -= b.countedItems
 	*sizeUnits -= b.countedSize
 }
 
-func (s *Stats) mv(b *Batch, from, to category) {
-	s.del(b, from)
-	s.add(b, to)
+func statsMv[T any](s *Stats, b *Batch[T], from, to category) {
+	statsDel(s, b, from)
+	statsAdd(s, b, to)
 }
