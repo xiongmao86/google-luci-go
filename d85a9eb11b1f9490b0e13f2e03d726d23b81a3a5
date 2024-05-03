@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99913e0_31424bc6",
+        "filename": "common/testing/assert/comparison/failure.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-03T14:19:04Z",
+      "side": 1,
+      "message": "Should we put this in its own package and call it `comparisonpb` or something?",
+      "revId": "d85a9eb11b1f9490b0e13f2e03d726d23b81a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df73e0dd_d3cf3e8b",
+        "filename": "common/testing/assert/comparison/render_cli.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-03T14:19:04Z",
+      "side": 1,
+      "message": "In shell and friends, you can use any identifier as a heredoc. Should we check to see if any of the lines are literally `EOF` and pick a different one if a literal line `EOF` is in there or is that overcomplicating this?",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "d85a9eb11b1f9490b0e13f2e03d726d23b81a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
