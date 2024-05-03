@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65198fea_2afdbc81",
+        "filename": "common/sync/dispatcher/channel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-03T00:10:26Z",
+      "side": 1,
+      "message": "IMO using this directly instead of \"AnyChannel\" is cleaner. It is a signal to whoever owns the code, that they can replace `[any]` with their concrete type.",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d19eb29b_a510b1e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/sync/dispatcher/channel.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "common/sync/dispatcher/channel.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d200ce8382790df80f5e92da9a04127226fcf9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee1af0b_cc6953da",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-03T00:10:26Z",
+      "side": 1,
+      "message": "`NewChannel[any](...)` is almost the same amount of typing",
+      "range": {
+        "startLine": 574,
+        "startChar": 36,
+        "endLine": 574,
+        "endChar": 49
+      },
+      "revId": "d200ce8382790df80f5e92da9a04127226fcf9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
