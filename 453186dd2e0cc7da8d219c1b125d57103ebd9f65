@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ed251d_54314174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-03T00:29:05Z",
+      "side": 1,
+      "message": "lgtm w/ followups",
+      "revId": "453186dd2e0cc7da8d219c1b125d57103ebd9f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed28d133_e47891b9",
+        "filename": "common/sync/dispatcher/channel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-03T00:29:05Z",
+      "side": 1,
+      "message": "SendFn should also be generic in T, as well as Batch",
+      "revId": "453186dd2e0cc7da8d219c1b125d57103ebd9f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
