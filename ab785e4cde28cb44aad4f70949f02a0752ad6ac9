@@ -16,6 +16,23 @@
       "message": "Addressing review comment from previous CL. Turns out past me already had this defined in https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/auth_service/impl/model/version.go;l\u003d21",
       "revId": "ab785e4cde28cb44aad4f70949f02a0752ad6ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f09ba9_f40da1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-05-03T02:30:05Z",
+      "side": 1,
+      "message": "That was pretty nice of past you.",
+      "revId": "ab785e4cde28cb44aad4f70949f02a0752ad6ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
