@@ -26,6 +26,8 @@ func TestResultRender(t *testing.T) {
 
 	cases := []struct {
 		name    string
+		prefix  string
+		render  RenderCLI
 		failure *Failure
 		lines   []string
 	}{
@@ -73,7 +75,7 @@ func TestResultRender(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			if diff := typed.Diff(RenderCLI(tt.failure), tt.lines); diff != "" {
+			if diff := typed.Diff(tt.render.Failure(tt.prefix, tt.failure), tt.lines); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
 		})

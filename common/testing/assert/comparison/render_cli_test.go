@@ -20,41 +20,45 @@ import (
 	"go.chromium.org/luci/common/testing/typed"
 )
 
-func TestHeredocLines(t *testing.T) {
+func TestRenderFinding(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
 		name     string
 		prefix   string
-		title    string
-		input    []string
+		render   RenderCLI
+		input    *Failure_Finding
 		expected []string
 	}{
 		{
 			name:   "no lines",
 			prefix: "  ",
-			title:  "Because",
+			input: &Failure_Finding{
+				Name: "Because",
+			},
 			expected: []string{
-				`  Because`,
+				`  Because [no value]`,
 			},
 		},
 		{
 			name:   "empty oneline",
 			prefix: "  ",
-			title:  "Because",
-			input: []string{
-				``,
+			input: &Failure_Finding{
+				Name:  "Because",
+				Value: []string{""},
 			},
 			expected: []string{
-				`  Because`,
+				`  Because [blank one-line value]`,
 			},
 		},
 		{
 			name:   "oneline",
 			prefix: "  ",
-			title:  "Because",
-			input: []string{
-				`meepmorp`,
+			input: &Failure_Finding{
+				Name: "Because",
+				Value: []string{
+					`meepmorp`,
+				},
 			},
 			expected: []string{
 				`  Because: meepmorp`,
@@ -63,12 +67,14 @@ func TestHeredocLines(t *testing.T) {
 		{
 			name:   "multiline",
 			prefix: "  ",
-			title:  "Because",
-			input: []string{
-				`here`,
-				`are`,
-				`some`,
-				`lines`,
+			input: &Failure_Finding{
+				Name: "Because",
+				Value: []string{
+					`here`,
+					`are`,
+					`some`,
+					`lines`,
+				},
 			},
 			expected: []string{
 				`  Because: <<EOF`,
@@ -83,7 +89,7 @@ func TestHeredocLines(t *testing.T) {
 
 	for _, tt := range cases {
 		t.Run(tt.name, func(t *testing.T) {
-			actual := heredocLines(tt.prefix, tt.title, tt.input)
+			actual := tt.render.Finding(tt.prefix, tt.input)
 
 			if diff := typed.Diff(tt.expected, actual); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
