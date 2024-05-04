@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc83e921_6ebe49b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T04:25:03Z",
+      "side": 1,
+      "message": "This change might be controversial.\n\nAlso, the following thing (which I tried) will not work until go 1.23.\n\n```\ntype Batch[T any] \u003d ParameterizedBatch[any, T]\n```\n\nWhere `ParameterizedBatch` has an `M` and a `T` parameter.",
+      "revId": "123777f764771a0f3098c273003437c5a1f04e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f4ef705_c98df2a7",
         "filename": "common/sync/dispatcher/buffer/batch.go",
         "patchSetId": 2
