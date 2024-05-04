@@ -92,6 +92,10 @@ message Failure {
     // This hint system is expected to be a 'good enough' compromise vs. trying
     // to have the renderer directly compute things like diffs.
     FindingTypeHint type = 3;
+
+    // Verbose indicates this finding's Value should be omitted in cases where
+    // the user is looking for brevity in the output.
+    bool verbose = 4;
   }
   // These are some facts which are logically associated with this Failure
   // (which, in turn is the outcome of a failing Comparison).
