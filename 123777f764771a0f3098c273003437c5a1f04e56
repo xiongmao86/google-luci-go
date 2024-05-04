@@ -33,6 +33,24 @@
       "message": "eh, this one is too far, I think. Yes we do happen to use it with a proto.Message, but it\u0027s really up to the application, and sometimes a message would be too heavy. You could add another generic type parameter, but IMO it\u0027s really fine to just use any here.",
       "revId": "123777f764771a0f3098c273003437c5a1f04e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e282d3_3b95761d",
+        "filename": "common/sync/dispatcher/buffer/batch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-04T04:27:01Z",
+      "side": 1,
+      "message": "Another parameter for something most batches (except for a handful) don\u0027t use is too much in my opinion, especially given how limited Go\u0027s inference of parameters is.\n\nI\u0027m fine with just leaving it as an `any` forever.",
+      "parentUuid": "5f4ef705_c98df2a7",
+      "revId": "123777f764771a0f3098c273003437c5a1f04e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
