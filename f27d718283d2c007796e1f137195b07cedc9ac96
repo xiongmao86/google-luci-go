@@ -16,6 +16,24 @@
       "message": "-1 so this doesn\u0027t land yet - needs more tests.\n\nHowever I\u0027m pretty happy with it.",
       "revId": "f27d718283d2c007796e1f137195b07cedc9ac96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab2d6f9_0669bf32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-05T02:36:48Z",
+      "side": 1,
+      "message": "1) I\u0027m strongly in favor of getting rid of `structureddiff`. We don\u0027t need it and its presence is misleading.\n\n2) I am very okay with landing code for a testing library with no tests or inadequate tests.\n\nWe can always add tests later.\n\nAlso, in my opinion there\u0027s a lot trivial use of `Convey` that we can migrate `Convey` usage to Plain Old `test.Run(...)` as I did in the CL below. If we migrate these trivial uses of `Convey` to the new library, those can serve as our test suite, at least in the initial stages.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5517129\n\n3) Let\u0027s try to avoid keeping this CL in flight for too long.\n\nI don\u0027t mean that it\u0027s too big to review. It is reviewable, and could probably be three times the size that it is now and still be reviewable.\n\nI mean that it\u0027s hard for me to treat these changes as the new status quo and just build on them because there\u0027s a few separate things we want to resolve before landing the changes.\n\nI\u0027m not saying to split the CL.\n\nI\u0027m mostly saying full speed ahead because this is a big improvement and I can adapt my changes to it without too much trouble.",
+      "parentUuid": "f057aa65_b85db1b4",
+      "revId": "f27d718283d2c007796e1f137195b07cedc9ac96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
