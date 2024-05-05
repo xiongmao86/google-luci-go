@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb28c05_4a7575e3",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "Is this going to allow someone to write e.g. deadline.seconds as a field mask? We should not allow that",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af637e64_e4ea95d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, path :\u003d range req.UpdateMask.GetPaths() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d97a381_cdd899dd",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "Will this allow field masks deeper than extended_properties.some_key (e.g.  extended_properties.some_key.a)? I don\u0027t think we want to allow those.",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacf8019_a74e5718",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "How do I delete a key from the map that I do not want anymore? I think we probably should allow this, but treat it as the deletion of the key?",
+      "fixSuggestions": [
+        {
+          "fixId": "f26b994f_9a61a4d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tif _, exist :\u003d extendedProperties[key]; exist {\n\t\t\t\t\t\tret.ExtendedProperties[key] \u003d extendedProperties[key]\n"
+            },
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 377,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tif _, exist :\u003d extendedProperties[key]; exist {\n\t\t\t\t\t\t\tret.ExtendedProperties[key] \u003d extendedProperties[key]\n\t\t\t\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72557181_2ecfd309",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "this will be annotated \"invocation: extended_properties[\"extended_properties\"]\"?\nI think it should be \"invocation: extended_properties\"",
+      "range": {
+        "startLine": 384,
+        "startChar": 86,
+        "endLine": 384,
+        "endChar": 97
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1747e5c3_f1524953",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation.go",
+              "range": {
+                "startLine": 384,
+                "startChar": 0,
+                "endLine": 385,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\treturn appstatus.BadRequest(errors.Annotate(err, \"invocation: extended_properties\").Err())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b097e2_194bdc33",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "include a bit more error?",
+      "range": {
+        "startLine": 387,
+        "startChar": 62,
+        "endLine": 387,
+        "endChar": 63
+      },
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e3a09e_cfdedad9",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "include a bit more error?",
+      "range": {
+        "startLine": 427,
+        "startChar": 60,
+        "endLine": 427,
+        "endChar": 61
+      },
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1746657_f8d3f182",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "Can you update the end to end tests down here too?\n\nIt would be good to test key addition/update/removal is effected correctly, that the request validation is triggered, and that that an update to too large invocation properties is detected (e.g. if both the existing properties and updated properties are fine individually, but the combination takes the size over the top)\n\nIn these test e2e test cases, please prefer to use ```So(err, ShouldBeRPCInvalidArgument, `expected error`)``` rather than `ShouldErrLike` so that we can also assert the gRPC status code is correct.",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1deb47_7eeb0380",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "Missing @type field and associated presence validation in ResultDB?\n\n(Note for other properties fields we did not mandate the @type field initially so we should only check it is structurally valid if it is set.)",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -286,6 +286,30 @@
       },
       "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3caad565_66e40a76",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-05T00:06:23Z",
+      "side": 1,
+      "message": "ResultDB needs to be able to serialise/deserialise this field to JSON, both as requests and responses to ResultDB are sent via go/prpc (i.e. JSON encoded not binary encoded) and because this field is ultimately exported to a BigQuery JSON column.\n\nWith google.protobuf.Any, the server must know the schema of the customer-uploaded protocol buffer to be able to serialise/deserialise it to/from JSON. We do not wish to bake the schema of customer-owned/customer-versioned protos into ResultDB if we can avoid it as it introduces new failure modes (ResultDB and customer protos can be out of sync) and generally more work.\n\nTherefore it was believed having the customer serialise the proto to google.protobuf.Struct and having ResultDB use that representation (which can be readily serialised to/from JSON) was better. The @type field is only mandatory to assist customers detecting the schema of data, it is not actually needed by ResultDB itself.",
+      "parentUuid": "9b404068_dd8de0c1",
+      "range": {
+        "startLine": 250,
+        "startChar": 61,
+        "endLine": 250,
+        "endChar": 66
+      },
+      "revId": "3473cf649c34d5fb0712317ad8bf86de81bcd730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
