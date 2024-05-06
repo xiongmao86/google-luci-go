@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d2ab74_6d393486",
+        "filename": "milo/ui/src/generic_libs/components/contained_foreign_object.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-06T04:26:40Z",
+      "side": 1,
+      "message": "This is a drop-in replacement for \u003cforeighObject /\u003e, and \u003cforeighObject /\u003e  is a svg only tag. So I think this should be clear enough.",
+      "parentUuid": "59ae12b7_f1da944b",
+      "revId": "4870547f19ca7b7dab8fb762f40dca154a8bb43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f263f5_0a2aa984",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-06T03:52:26Z",
       "side": 1,
       "message": "how would this react to window resize?",
+      "revId": "4870547f19ca7b7dab8fb762f40dca154a8bb43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31868a73_839bcef7",
+        "filename": "milo/ui/src/generic_libs/components/contained_foreign_object.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-06T04:26:40Z",
+      "side": 1,
+      "message": "It does not react to resizes.\nThis is not needed at the moment and supporting that complicates the code and can have negative affect on the rendering time.",
+      "parentUuid": "10f263f5_0a2aa984",
       "revId": "4870547f19ca7b7dab8fb762f40dca154a8bb43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
