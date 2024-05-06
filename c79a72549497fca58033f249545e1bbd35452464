@@ -33,6 +33,24 @@
       "message": "any reason why not applied for this one?",
       "revId": "c79a72549497fca58033f249545e1bbd35452464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b003b3_ca21b54d",
+        "filename": "gce/appengine/backend/internal/metrics/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-06T22:41:11Z",
+      "side": 1,
+      "message": "The main concern is for the availability SLO, which is to compare the configured instance vs connected instance. Thus the created instance is not part of it.\n\n(But of course, we can add it later if we need it.)",
+      "parentUuid": "bb52db7c_79e96383",
+      "revId": "c79a72549497fca58033f249545e1bbd35452464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
