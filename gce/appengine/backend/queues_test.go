@@ -25,6 +25,7 @@ import (
 	"google.golang.org/genproto/googleapis/type/dayofweek"
 	"google.golang.org/protobuf/testing/protocmp"
 	"google.golang.org/protobuf/types/known/emptypb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/appengine/tq/tqtesting"
@@ -82,8 +83,6 @@ func TestQueues(t *testing.T) {
 		})
 
 		Convey("createVM", func() {
-			c, _ = testclock.UseTime(c, testclock.TestTimeUTC)
-
 			Convey("invalid", func() {
 				Convey("nil", func() {
 					err := createVM(c, nil)
@@ -152,9 +151,10 @@ func TestQueues(t *testing.T) {
 								},
 							},
 						},
-						Index:  2,
-						Config: "config",
-						Prefix: "prefix",
+						Created: &timestamppb.Timestamp{Seconds: testclock.TestTimeUTC.Unix()},
+						Index:   2,
+						Config:  "config",
+						Prefix:  "prefix",
 					})
 					So(err, ShouldBeNil)
 					v := &model.VM{

@@ -206,7 +206,7 @@ func createVM(c context.Context, payload proto.Message) error {
 	vm := &model.VM{
 		ID:         task.Id,
 		Config:     task.Config,
-		Configured: clock.Now(c).Unix(),
+		Configured: task.Created.AsTime().Unix(),
 		DUT:        task.DUT,
 		Hostname:   hostname,
 		Index:      task.Index,
