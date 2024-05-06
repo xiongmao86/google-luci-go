@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e97ed7f_e4577d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-06T16:45:01Z",
+      "side": 1,
+      "message": "Thanks for the review, and landing the CL now.\n\nPatchset 7 updates the test case from `map_str_msg` to `map_str_num` to avoid potential confusion, as `testingpb.Full` does not have a field named `some_key`.\n\nFollowup can be sent if you see issue in this patch :)",
+      "revId": "fbd598c9e13b93e5a9b8204e2feb4b004ca1fbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
