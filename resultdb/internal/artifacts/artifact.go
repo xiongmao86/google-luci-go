@@ -27,9 +27,11 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 
 	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/resultdb/rdbperms"
 )
 
 // MustParseName extracts invocation, test, result and artifactIDs.
@@ -70,6 +72,35 @@ func ParseParentID(parentID string) (testID, resultID string, err error) {
 	}
 
 	return parentID[:lastSlash], parentID[lastSlash+1:], nil
+}
+
+func ReadRow(ctx context.Context, name string) (*Artifact, error) {
+	invIDStr, testID, resultID, artifactID, err := pbutil.ParseArtifactName(name)
+	if err != nil {
+		return nil, err
+	}
+	invID := invocations.ID(invIDStr)
+	parentID := ParentID(testID, resultID)
+
+	ret := &Artifact{}
+
+	// Populate fields from Artifacts table.
+	err = spanutil.ReadRow(ctx, "Artifacts", invID.Key(parentID, artifactID), map[string]any{
+		"ContentType": &ret.ContentType,
+		"Size":        &ret.SizeBytes,
+		"GcsURI":      &ret.GcsUri,
+		"RBECASHash":  &ret.RBECASHash,
+	})
+
+	switch {
+	case spanner.ErrCode(err) == codes.NotFound:
+		return nil, appstatus.Attachf(err, codes.NotFound, "%s not found", ret.Name)
+
+	case err != nil:
+		return nil, errors.Annotate(err, "failed to fetch %q", ret.Name).Err()
+	default:
+		return ret, nil
+	}
 }
 
 // Read reads an artifact from Spanner with GCS URI if one is available.
@@ -131,4 +162,14 @@ func AddHashPrefix(hash string) string {
 // TrimHashPrefix removes HashFunc from a given hash string.
 func TrimHashPrefix(hash string) string {
 	return strings.TrimPrefix(hash, hashPrefix)
+}
+
+// VerifyReadArtifactPermission verifies if the caller has enough permissions to read the artifact.
+func VerifyReadArtifactPermission(ctx context.Context, name string) error {
+	invIDStr, _, _, _, inputErr := pbutil.ParseArtifactName(name)
+	if inputErr != nil {
+		return appstatus.BadRequest(inputErr)
+	}
+
+	return permissions.VerifyInvocation(ctx, invocations.ID(invIDStr), rdbperms.PermGetArtifact)
 }
