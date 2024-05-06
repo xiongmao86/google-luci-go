@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7e7e84_56d517ad",
+        "filename": "common/testing/registry/optionsregistry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-06T22:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec7ec67c_7169420a",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "4c6bab48c218f5a58cbff0423237ca73fce1791b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c2ca927_9b34dd95",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-06T22:01:45Z",
       "side": 1,
       "message": "GetCmpOptions\n```suggestion\n// GetCmpOptions gets a copy of the registry at the time it was called.\nfunc GetCmpOptions() []cmp.Option {\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "4c6bab48c218f5a58cbff0423237ca73fce1791b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11490d22_2fe8e5f3",
+        "filename": "common/testing/registry/optionsregistry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-06T22:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c2ca927_9b34dd95",
       "range": {
         "startLine": 48,
         "startChar": 5,
