@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a1d2f93_ec05d9d3",
+        "filename": "common/testing/assert/comparison/smart_diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-06T17:04:29Z",
+      "side": 1,
+      "message": "Can we add a way to add to the default options? The idea is that, for a given process, the application will know all of the types which need to be e.g. transformed. It\u0027s not reasonable to have to specify the list of transformers for your application at every callsite.\n\nNote that we also cannot meaningfully use typed.Diff here because it\u0027s a generic function and we don\u0027t have the types of actual/expected here (other than `any`). We also can\u0027t make the SmartCmpDiff method generic (no generic methods).\n\nSo we could move the default options registration to typed.Diff and document that this uses that same registry, but imo this feels a bit out of the way (since the actual content of typed.Diff is 2 lines, and we can\u0027t take advantage of it\u0027s generic features anyway).\n\nI thought typed.Diff was supposed to be a holdover until the assert library was usable anyway?",
+      "parentUuid": "5b9a6292_df4fe0a5",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "1666013ef47333524d6196fdd66a0a59ff734a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4deab9b9_74f04332",
         "filename": "common/testing/assert/helper_test.go",
         "patchSetId": 2
@@ -66,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "099b0a9b_abdf646e",
+        "filename": "common/testing/assert/helper_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-06T17:04:29Z",
+      "side": 1,
+      "message": "Note that this type isn\u0027t exported - I don\u0027t think exporting it will be a good thing to do? Do we actually need this in more than one place?",
+      "parentUuid": "4deab9b9_74f04332",
+      "revId": "1666013ef47333524d6196fdd66a0a59ff734a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d55cc28_c24a4a6d",
         "filename": "common/testing/assert/should/equal.go",
         "patchSetId": 2
@@ -77,6 +119,30 @@
       "writtenOn": "2024-05-05T02:25:31Z",
       "side": 1,
       "message": "I don\u0027t like this API change.\n\n1) Having `actual` and `expected` being in separate arguments instead of in a fixed order is much more readable.\n\n`go` uses got-before-want, but most other languages and frameworks (in my experience) use want-before-got.\n\n2) Some checks, like a hypothetical `should.BeEven` legitimately do not have an expected *value*, they have an expected predicate.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "1666013ef47333524d6196fdd66a0a59ff734a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13893569_79943ab9",
+        "filename": "common/testing/assert/should/equal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-06T17:04:29Z",
+      "side": 1,
+      "message": "I didn\u0027t remove Actual and Expected from the builder, I just changed `should.Equal` to use cmp.Diff. You\u0027re correct that other comparisons will not want to use SmartCmpDiff (and I don\u0027t thing we\u0027ll use it there)",
+      "parentUuid": "8d55cc28_c24a4a6d",
       "range": {
         "startLine": 36,
         "startChar": 3,
