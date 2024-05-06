@@ -19,20 +19,8 @@ import (
 	"strings"
 
 	"github.com/google/go-cmp/cmp"
-	"google.golang.org/protobuf/testing/protocmp"
+	"go.chromium.org/luci/common/testing/registry"
 )
-
-// DefaultCmpOpts is a list of default cmp.Options used by
-// FailureBuilder.SmartCmpDiff.
-//
-// This can be safely added to in your test's TestMain function, but otherwise
-// shuld be constant during test execution.
-//
-// The default value knows how to correctly diff protobuf Messages, which is an
-// extremely common stumbling block when trying to compare them.
-var DefaultCmpOpts = []cmp.Option{
-	protocmp.Transform(),
-}
 
 // SmartCmpDiff does a couple things:
 //   - It adds "Actual" and "Expected" findings. If they have long renderings,
@@ -64,7 +52,7 @@ func (fb *FailureBuilder) SmartCmpDiff(actual, expected any, extraCmpOpts ...cmp
 	}
 
 	if hasLong || slices.Equal(added[0].Value, added[1].Value) {
-		cmpOpts := DefaultCmpOpts
+		cmpOpts := registry.GetOptions()
 		if len(extraCmpOpts) > 0 {
 			cmpOpts = make([]cmp.Option, 0, len(DefaultCmpOpts)+len(extraCmpOpts))
 			cmpOpts = append(cmpOpts, DefaultCmpOpts...)
