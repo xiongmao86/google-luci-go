@@ -20,7 +20,9 @@ import (
 	"sort"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
 
+	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
 )
 
@@ -100,6 +102,58 @@ func NewGraph(groups []*model.AuthGroup) *Graph {
 	return graph
 }
 
+// GetExpandedGroup returns the explicit membership rules for the group.
+//
+// If the group exists in the Graph, the returned AuthGroup shall have the
+// following fields:
+//   - Name, the name of the group;
+//   - Members, containing all unique members from both direct and indirect inclusions;
+//   - Globs, containing all unique globs from both direct and indirect inclusions; and
+//   - Nested, containing all unique nested groups from both direct and indirect
+//     inclusions.
+func (g *Graph) GetExpandedGroup(name string) (*rpcpb.AuthGroup, error) {
+	root, ok := g.groups[name]
+	if !ok {
+		return nil, ErrNoSuchGroup
+	}
+
+	// The direct and indirect memberships of the fully expanded group.
+	members := stringset.Set{}
+	globs := stringset.Set{}
+	nested := stringset.Set{}
+
+	// The set of groups which have already been expanded.
+	expanded := stringset.Set{}
+
+	var expand func(grp *groupNode)
+	expand = func(grp *groupNode) {
+		if expanded.Has(grp.group.ID) {
+			// Skip previously processed group.
+			return
+		}
+
+		// Process the group.
+		accumulateMemberships(grp.group, members, globs, nested)
+		// Record the group as having been processed.
+		expanded.Add(grp.group.ID)
+
+		// Process the memberships from subgroups of this group.
+		for _, subgroup := range grp.includes {
+			expand(subgroup)
+		}
+	}
+
+	// Expand memberships, starting from the given group.
+	expand(root)
+
+	return &rpcpb.AuthGroup{
+		Name:    root.group.ID,
+		Members: members.ToSortedSlice(),
+		Globs:   globs.ToSortedSlice(),
+		Nested:  nested.ToSortedSlice(),
+	}, nil
+}
+
 // GetRelevantSubgraph returns a Subgraph of groups that
 // include the principal.
 //
@@ -167,4 +221,13 @@ func (g *Graph) traverse(group string, s *Subgraph) int32 {
 		}
 	}
 	return groupID
+}
+
+// accumulateMemberships is a helper function for GetExpandedGroup. It adds the
+// given group's Members, Globs and Nested fields to the corresponding
+// collection for members, globs and nested subgroups.
+func accumulateMemberships(group *model.AuthGroup, members, globs, nested stringset.Set) {
+	members.AddAll(group.Members)
+	globs.AddAll(group.Globs)
+	nested.AddAll(group.Nested)
 }
