@@ -113,6 +113,13 @@ service ResultDB {
   // To use, the caller must have `resultdb.testResults.list` permission
   // on the queried invocation.
   rpc QueryRunTestVariants(QueryRunTestVariantsRequest) returns (QueryRunTestVariantsResponse) {};
+  
+  // Lists the artifact contents as a list of log lines and 
+  // performs best effort extraction of log information 
+  // such as severity and timestamp for each line.
+  //
+  // Currently supports artifacts with content types: [text/plain,]
+  rpc ListArtifactLines(ListArtifactLinesRequest) returns (ListArtifactLinesResponse) {};
 
   // Retrieves test variants from an invocation, recursively.
   // Supports invocation inclusions.
@@ -393,6 +400,28 @@ message QueryArtifactsResponse {
   // A token, which can be sent as `page_token` to retrieve the next page.
   // If this field is omitted, there were no subsequent pages at the time of
   // request.
+  string next_page_token = 2;
+}
+
+// A request message for ListArtifactLines RPC.
+message ListArtifactLinesRequest {
+  // The artifact to list the lines for.
+  string parent = 1;
+
+  // The maximum number of lines to return.
+  int32 page_size = 2;
+
+  // The current page token.
+  string page_token = 3;
+}
+
+// A response for ListArtifactLines RPC
+message ListArtifactLinesResponse {
+
+  // The list of lines in the artifact.
+  repeated ArtifactLine lines = 1;
+  
+  // Next page token if exists.
   string next_page_token = 2;
 }
 
