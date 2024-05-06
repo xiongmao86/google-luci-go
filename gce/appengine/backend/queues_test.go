@@ -25,6 +25,7 @@ import (
 	"google.golang.org/genproto/googleapis/type/dayofweek"
 	"google.golang.org/protobuf/testing/protocmp"
 	"google.golang.org/protobuf/types/known/emptypb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/appengine/tq/tqtesting"
@@ -39,6 +40,7 @@ import (
 	"go.chromium.org/luci/gce/appengine/model"
 	"go.chromium.org/luci/gce/appengine/testing/roundtripper"
 
+	"github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	. "github.com/smartystreets/goconvey/convey"
@@ -82,8 +84,6 @@ func TestQueues(t *testing.T) {
 		})
 
 		Convey("createVM", func() {
-			c, _ = testclock.UseTime(c, testclock.TestTimeUTC)
-
 			Convey("invalid", func() {
 				Convey("nil", func() {
 					err := createVM(c, nil)
@@ -152,9 +152,10 @@ func TestQueues(t *testing.T) {
 								},
 							},
 						},
-						Index:  2,
-						Config: "config",
-						Prefix: "prefix",
+						Created: &timestamppb.Timestamp{Seconds: testclock.TestTimeUTC.Unix()},
+						Index:   2,
+						Config:  "config",
+						Prefix:  "prefix",
 					})
 					So(err, ShouldBeNil)
 					v := &model.VM{
@@ -592,7 +593,7 @@ func TestQueues(t *testing.T) {
 							Prefix: "prefix",
 						},
 					}
-					n := time.Now()
+					n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 					t, err := createTasksPerAmount(c, vms, m, n)
 					So(err, ShouldErrLike, "config.Duts should be empty")
 					So(t, ShouldBeEmpty)
@@ -612,7 +613,7 @@ func TestQueues(t *testing.T) {
 							Prefix:        "prefix",
 						},
 					}
-					n := time.Now()
+					n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 					t, err := createTasksPerAmount(c, vms, m, n)
 					So(err, ShouldBeNil)
 					So(len(t), ShouldEqual, 3)
@@ -636,7 +637,7 @@ func TestQueues(t *testing.T) {
 							Prefix:        "prefix",
 						},
 					}
-					n := time.Now()
+					n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 					t, err := createTasksPerAmount(c, vms, m, n)
 					So(err, ShouldBeNil)
 					So(t, ShouldHaveLength, 2)
@@ -670,7 +671,7 @@ func TestQueues(t *testing.T) {
 							Prefix:        "prefix",
 						},
 					}
-					n := time.Now()
+					n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 					t, err := createTasksPerAmount(c, vms, m, n)
 					So(err, ShouldBeNil)
 					So(t, ShouldHaveLength, 0)
@@ -691,7 +692,7 @@ func TestQueues(t *testing.T) {
 							Prefix: "prefix",
 						},
 					}
-					n := time.Now()
+					n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 					t, err := createTasksPerDUT(c, vms, m, n)
 					So(err, ShouldErrLike, "config.DUTs cannot be empty")
 					So(t, ShouldBeEmpty)
@@ -708,7 +709,7 @@ func TestQueues(t *testing.T) {
 							Prefix: "prefix",
 						},
 					}
-					n := time.Now()
+					n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 					t, err := createTasksPerDUT(c, vms, m, n)
 					So(err, ShouldErrLike, "config.DUTs cannot be empty")
 					So(t, ShouldBeEmpty)
@@ -733,7 +734,7 @@ func TestQueues(t *testing.T) {
 						Prefix: "prefix",
 					},
 				}
-				n := time.Now()
+				n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 				t, err := createTasksPerDUT(c, vms, m, n)
 				So(err, ShouldBeNil)
 				So(len(t), ShouldEqual, 3)
@@ -753,7 +754,7 @@ func TestQueues(t *testing.T) {
 						Prefix: "prefix",
 					},
 				}
-				n := time.Now()
+				n := &timestamp.Timestamp{Seconds: time.Now().Unix()}
 				t, err := createTasksPerDUT(c, vms, m, n)
 				So(err, ShouldBeNil)
 				vm := t[0].Payload.(*tasks.CreateVM)

@@ -69,6 +69,8 @@ message CreateVM {
 message ExpandConfig {
   // The ID of the config to expand.
   string id = 1;
+  // The timestamp when this task was created.
+  google.protobuf.Timestamp created = 2;
 }
 
 // A task to manage a Swarming bot associated with a VM.

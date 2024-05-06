@@ -206,7 +206,7 @@ func createVM(c context.Context, payload proto.Message) error {
 	vm := &model.VM{
 		ID:         task.Id,
 		Config:     task.Config,
-		Configured: clock.Now(c).Unix(),
+		Configured: task.Created.AsTime().Unix(),
 		DUT:        task.DUT,
 		Hostname:   hostname,
 		Index:      task.Index,
@@ -248,7 +248,7 @@ func createVM(c context.Context, payload proto.Message) error {
 
 // updateCurrentAmount updates CurrentAmount if necessary.
 // Returns up-to-date config entity and the reference timestamp.
-func updateCurrentAmount(c context.Context, id string) (cfg *model.Config, now time.Time, err error) {
+func updateCurrentAmount(c context.Context, id string) (cfg *model.Config, err error) {
 	cfg = &model.Config{
 		ID: id,
 	}
@@ -258,7 +258,7 @@ func updateCurrentAmount(c context.Context, id string) (cfg *model.Config, now t
 		return
 	}
 
-	now = clock.Now(c)
+	now := clock.Now(c)
 	var amt int32
 	switch amt, err = cfg.Config.ComputeAmount(cfg.Config.CurrentAmount, now); {
 	case err != nil:
@@ -274,7 +274,7 @@ func updateCurrentAmount(c context.Context, id string) (cfg *model.Config, now t
 			return errors.Annotate(err, "failed to fetch config").Err()
 		}
 
-		now = clock.Now(c)
+		now := clock.Now(c)
 		switch amt, err = cfg.Config.ComputeAmount(cfg.Config.CurrentAmount, now); {
 		case err != nil:
 			return errors.Annotate(err, "failed to parse amount").Err()
@@ -315,7 +315,7 @@ func expandConfig(c context.Context, payload proto.Message) error {
 	case task.GetId() == "":
 		return errors.Reason("ID is required").Err()
 	}
-	cfg, now, err := updateCurrentAmount(c, task.Id)
+	cfg, err := updateCurrentAmount(c, task.Id)
 	if err != nil {
 		return err
 	}
@@ -331,9 +331,9 @@ func expandConfig(c context.Context, payload proto.Message) error {
 	var t []*tq.Task
 	// DUTs take priority.
 	if len(cfg.Config.GetDuts()) > 0 {
-		t, err = createTasksPerDUT(c, vms, cfg, now)
+		t, err = createTasksPerDUT(c, vms, cfg, task.Created)
 	} else {
-		t, err = createTasksPerAmount(c, vms, cfg, now)
+		t, err = createTasksPerAmount(c, vms, cfg, task.Created)
 	}
 	if err != nil {
 		return err
@@ -353,7 +353,7 @@ func getUniqueID(c context.Context, prefix string) string {
 }
 
 // createTasksPerDUT returns a slice of CreateVM tasks based on config.Duts.
-func createTasksPerDUT(c context.Context, vms []*model.VM, cfg *model.Config, now time.Time) ([]*tq.Task, error) {
+func createTasksPerDUT(c context.Context, vms []*model.VM, cfg *model.Config, now *timestamppb.Timestamp) ([]*tq.Task, error) {
 	logging.Debugf(c, "CloudBots flow entered for config %s", cfg.Config.Prefix)
 	if len(cfg.Config.Duts) == 0 {
 		return nil, errors.Reason("config.DUTs cannot be empty").Err()
@@ -374,9 +374,7 @@ func createTasksPerDUT(c context.Context, vms []*model.VM, cfg *model.Config, no
 				Id:         getUniqueID(c, cfg.Config.Prefix),
 				Attributes: cfg.Config.Attributes,
 				Config:     cfg.ID,
-				Created: &timestamppb.Timestamp{
-					Seconds: now.Unix(),
-				},
+				Created:    now,
 				// Index is not needed here.
 				// CloudBots flow does not rely on Index for VM hostname uniqueness.
 				DUT:      dut,
@@ -393,7 +391,7 @@ func createTasksPerDUT(c context.Context, vms []*model.VM, cfg *model.Config, no
 }
 
 // createTasksPerAmount returns a slice of CreateVM tasks based on config.CurrentAmount.
-func createTasksPerAmount(c context.Context, vms []*model.VM, cfg *model.Config, now time.Time) ([]*tq.Task, error) {
+func createTasksPerAmount(c context.Context, vms []*model.VM, cfg *model.Config, now *timestamppb.Timestamp) ([]*tq.Task, error) {
 	logging.Debugf(c, "default flow entered for config %s", cfg.Config.Prefix)
 	if len(cfg.Config.Duts) > 0 {
 		return nil, errors.Reason("config.Duts should be empty").Err()
@@ -411,15 +409,13 @@ func createTasksPerAmount(c context.Context, vms []*model.VM, cfg *model.Config,
 					Id:         id,
 					Attributes: cfg.Config.Attributes,
 					Config:     cfg.ID,
-					Created: &timestamppb.Timestamp{
-						Seconds: now.Unix(),
-					},
-					Index:    i,
-					Lifetime: randomizeLifetime(cfg.Config.Lifetime.GetSeconds()),
-					Prefix:   cfg.Config.Prefix,
-					Revision: cfg.Config.Revision,
-					Swarming: cfg.Config.Swarming,
-					Timeout:  cfg.Config.Timeout.GetSeconds(),
+					Created:    now,
+					Index:      i,
+					Lifetime:   randomizeLifetime(cfg.Config.Lifetime.GetSeconds()),
+					Prefix:     cfg.Config.Prefix,
+					Revision:   cfg.Config.Revision,
+					Swarming:   cfg.Config.Swarming,
+					Timeout:    cfg.Config.Timeout.GetSeconds(),
 				},
 			})
 		}
