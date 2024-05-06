@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbde261a_de31c5da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-06T21:54:17Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "c79a72549497fca58033f249545e1bbd35452464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb52db7c_79e96383",
+        "filename": "gce/appengine/backend/internal/metrics/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-06T21:54:17Z",
+      "side": 1,
+      "message": "any reason why not applied for this one?",
+      "revId": "c79a72549497fca58033f249545e1bbd35452464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
