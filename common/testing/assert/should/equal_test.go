@@ -17,82 +17,22 @@ package should
 import (
 	"math"
 	"testing"
-
-	"go.chromium.org/luci/common/testing/typed"
 )
 
-// TestEqualInt checks whether two ints are equal.
-func TestEqualInt(t *testing.T) {
+func TestEqual(t *testing.T) {
 	t.Parallel()
 
-	cases := []struct {
-		name string
-		lhs  int
-		rhs  int
-		ok   bool
-	}{
-		{
-			name: "not equal",
-			lhs:  9,
-			rhs:  8,
-			ok:   false,
-		},
-		{
-			name: "equal",
-			lhs:  7,
-			rhs:  7,
-			ok:   true,
-		},
-	}
+	t.Run("int equal", shouldPass(Equal(10)(10)))
 
-	for _, tt := range cases {
-		tt := tt
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-
-			got := Equal(tt.lhs)(tt.rhs) == nil
-			want := tt.ok
-			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
-				t.Errorf("unexpected diff (-want +got): %s", diff)
-			}
-		})
-	}
+	t.Run("int inequal", shouldFail(Equal(10)(100), "Expected"))
+	t.Run("int NaN", shouldFail(Equal(math.NaN())(10.1), "should.BeNaN"))
 }
 
-// TestEqualFloat checks whether two ints are equal.
-func TestEqualFloat(t *testing.T) {
+func TestNotEqual(t *testing.T) {
 	t.Parallel()
 
-	cases := []struct {
-		name string
-		lhs  float64
-		rhs  float64
-		ok   bool
-	}{
-		{
-			name: "NaNs are equal",
-			lhs:  math.NaN(),
-			rhs:  math.NaN(),
-			ok:   true,
-		},
-		{
-			name: "NaN isn't equal to any non-NaN value",
-			lhs:  math.NaN(),
-			rhs:  7.0,
-			ok:   false,
-		},
-	}
+	t.Run("int inequal", shouldPass(NotEqual(10)(100)))
 
-	for _, tt := range cases {
-		tt := tt
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-
-			got := Equal(tt.lhs)(tt.rhs) == nil
-			want := tt.ok
-			if diff := typed.Got(got).Want(want).Diff(); diff != "" {
-				t.Errorf("unexpected diff (-want +got): %s", diff)
-			}
-		})
-	}
+	t.Run("int equal", shouldFail(NotEqual(10)(10), "Actual"))
+	t.Run("int NaN", shouldFail(NotEqual(math.NaN())(10.1), "should.BeNaN"))
 }
