@@ -16,6 +16,24 @@
       "message": "optional: use a self closing tag similar to the other component.",
       "revId": "3bd4e7005923448ff9f4229e70231a3242e5d944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a7897a_49ad1088",
+        "filename": "milo/ui/src/build/legacy/build_page/timeline_tab/time_span.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-06T04:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0955bb_b25402c0",
+      "revId": "3bd4e7005923448ff9f4229e70231a3242e5d944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
