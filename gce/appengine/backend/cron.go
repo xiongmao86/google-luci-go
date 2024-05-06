@@ -18,8 +18,10 @@ import (
 	"context"
 	"net/http"
 	"reflect"
+	"time"
 
 	"github.com/golang/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/errors"
@@ -95,7 +97,8 @@ func createInstancesAsync(c context.Context) error {
 
 // expandConfigsAsync schedules task queue tasks to expand each config.
 func expandConfigsAsync(c context.Context) error {
-	return trigger(c, &tasks.ExpandConfig{}, datastore.NewQuery(model.ConfigKind))
+	t := &tasks.ExpandConfig{Created: &timestamppb.Timestamp{Seconds: time.Now().Unix()}}
+	return trigger(c, t, datastore.NewQuery(model.ConfigKind))
 }
 
 // manageBotsAsync schedules task queue tasks to manage each Swarming bot.
