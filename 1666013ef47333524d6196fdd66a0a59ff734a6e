@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc663216_d40521d3",
+        "filename": "common/testing/assert/comparison/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-06T21:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3884ae1c_57290586",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "1666013ef47333524d6196fdd66a0a59ff734a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b9a6292_df4fe0a5",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143c9752_15b6244f",
+        "filename": "common/testing/assert/comparison/smart_diff.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-06T21:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a1d2f93_ec05d9d3",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "1666013ef47333524d6196fdd66a0a59ff734a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4deab9b9_74f04332",
@@ -102,6 +150,24 @@
       "side": 1,
       "message": "Note that this type isn\u0027t exported - I don\u0027t think exporting it will be a good thing to do? Do we actually need this in more than one place?",
       "parentUuid": "4deab9b9_74f04332",
+      "revId": "1666013ef47333524d6196fdd66a0a59ff734a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c71dcc_7b53911a",
+        "filename": "common/testing/assert/helper_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-06T21:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099b0a9b_abdf646e",
       "revId": "1666013ef47333524d6196fdd66a0a59ff734a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
