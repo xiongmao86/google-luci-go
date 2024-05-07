@@ -16,6 +16,94 @@
       "message": "Thanks for the review. Please check the update in https://crrev.com/c/5235585/16..18\n\nFor \"@type\" comment, I will take care of it in a new patchset",
       "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3334e1f3_58399154",
+        "filename": "resultdb/internal/invocations/read_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T04:14:18Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/internal/invocations` to fix this.\n\nPlease fix.",
+      "parentUuid": "6323a719_6e488654",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85143aec_ce45f4bb",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T04:14:18Z",
+      "side": 1,
+      "message": "We probably want something like:\n\n```\nif path \u003d\u003d \"extended_properties\" {\n   for path, submask :\u003d submask.Children() {\n       // Validate path follows valid syntax for an extended properties key\n       // as per ValidateInvocationExtendedPropertyKey\n       // Validate submask has no children\n   }\n} else {\n   // Validate submask has no children?\n} \n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c92e065_eaa58763",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T04:14:18Z",
+      "side": 1,
+      "message": "nit: you might want to update this with the more realistic test case above, so that the field we ask for actually exists in the proto\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/protobuf/src/google/protobuf/struct.proto?q\u003dprotobuf.Struct\u0026type\u003dcs",
+      "range": {
+        "startLine": 433,
+        "startChar": 66,
+        "endLine": 433,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11a4cfc0_316e25b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/update_invocation_test.go",
+              "range": {
+                "startLine": 433,
+                "startChar": 0,
+                "endLine": 434,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\trequest.UpdateMask.Paths \u003d []string{\"extended_properties.abc.child_key.child_key\"}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

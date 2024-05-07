@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e14aa0e_ef5bd5e4",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T04:14:18Z",
+      "side": 1,
+      "message": "What about `extended_properties.some_key.fields`, ````extended_properties.some_key.fields.`a````, etc?\n\nIt is correct that field does not exist in in google.protobuf.Struct, but that does not mean the mask cannot go deeper\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/protobuf/src/google/protobuf/struct.proto?q\u003dprotobuf.Struct\u0026type\u003dcs",
+      "parentUuid": "6be23b3b_687d89c9",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eacf8019_a74e5718",
         "filename": "resultdb/internal/services/recorder/update_invocation.go",
         "patchSetId": 16
