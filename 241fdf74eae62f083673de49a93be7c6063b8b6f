@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023ed944_7a0c8e25",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T18:44:08Z",
+      "side": 1,
+      "message": "probably should use a Because",
+      "revId": "241fdf74eae62f083673de49a93be7c6063b8b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1503fd9_bcfdd947",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T18:44:08Z",
+      "side": 1,
+      "message": "just return different functions, one for each case",
+      "revId": "241fdf74eae62f083673de49a93be7c6063b8b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223c7c3b_a770b9c5",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T18:44:08Z",
+      "side": 1,
+      "message": "you can actually detect `panic(nil)` now",
+      "revId": "241fdf74eae62f083673de49a93be7c6063b8b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51bdd6d_9e68b2fa",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T18:44:08Z",
+      "side": 1,
+      "message": "should be stringOrError now",
+      "range": {
+        "startLine": 55,
+        "startChar": 48,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "241fdf74eae62f083673de49a93be7c6063b8b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
