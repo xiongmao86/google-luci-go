@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5446280_93b112c2",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-07T17:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4189f63d_1f09eb70",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9f6bef4e5077336437e58feefcd4811fb3d21837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d6c2bff_d12a313e",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-07T16:47:16Z",
       "side": 1,
       "message": "var expectType reflect.Type\n\n// Add the correct case to string\n```suggestion\n\tvar expectType reflect.Type\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "9f6bef4e5077336437e58feefcd4811fb3d21837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc27b590_4be7a969",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-07T17:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d6c2bff_d12a313e",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f306e38a_3d9fdcd9",
+        "filename": "common/testing/assert/should/panic_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-07T17:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d775adb8_49009125",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9f6bef4e5077336437e58feefcd4811fb3d21837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9320de03_93c59707",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-05-07T16:47:16Z",
       "side": 1,
       "message": "Need TestPanicWrongType too?\n```suggestion\n\nfunc TestPanicWrongType(t *testing.T) {\n\tshouldFail(PanicLike(\"one true error\")(func() {\n\t\tpanic(1)\n\t}))(t)\n}\n\n```",
+      "revId": "9f6bef4e5077336437e58feefcd4811fb3d21837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9b62eb_a459fe88",
+        "filename": "common/testing/assert/should/panic_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-07T17:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9320de03_93c59707",
       "revId": "9f6bef4e5077336437e58feefcd4811fb3d21837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
