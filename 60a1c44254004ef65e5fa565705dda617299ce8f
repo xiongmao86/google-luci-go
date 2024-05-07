@@ -22,6 +22,30 @@
       },
       "revId": "60a1c44254004ef65e5fa565705dda617299ce8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d8e214_cd6ee9e3",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-07T18:10:41Z",
+      "side": 1,
+      "message": "Per the current code, the \"creating time\" of all create-vm tasks are the same, see:\n\nThe time is get and set to `now` http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gce/appengine/backend/queues.go?l\u003d318\n\nAnd then `now` is used to create tasks in http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gce/appengine/backend/queues.go?l\u003d334 and http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gce/appengine/backend/queues.go?l\u003d336",
+      "parentUuid": "531ded91_bde41fc8",
+      "range": {
+        "startLine": 209,
+        "startChar": 14,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "60a1c44254004ef65e5fa565705dda617299ce8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
