@@ -45,6 +45,14 @@ func TestCatch(t *testing.T) {
 	})
 }
 
+// TestPCallNullary tests catching a null exception
+func TestPCallNullary(t *testing.T) {
+	thePanic := PCallNullary(func() { panic("hi") })
+	if exn := thePanic.Reason.(string); exn != "hi" {
+		t.Errorf("unexpected panic value: %s", exn)
+	}
+}
+
 // Example is a very simple example of how to use Catch to recover from a panic
 // and log its stack trace.
 func Example() {
