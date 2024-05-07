@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8fba49_cf9be9fe",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T21:44:59Z",
+      "side": 1,
+      "message": "now that I see it, maybe just put this as paniccatcher.Pcall?",
+      "revId": "a7b695dea47201a411e8bd42cad100f8857d8e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbffaeca_665c2a58",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T21:44:59Z",
+      "side": 1,
+      "message": "with a string or error which contains `target`",
+      "range": {
+        "startLine": 43,
+        "startChar": 46,
+        "endLine": 43,
+        "endChar": 65
+      },
+      "revId": "a7b695dea47201a411e8bd42cad100f8857d8e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4c5ba6_c62d206b",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T21:44:59Z",
+      "side": 1,
+      "message": "default? what should `panic(100)` do?",
+      "revId": "a7b695dea47201a411e8bd42cad100f8857d8e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac45c87d_37af2199",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T21:44:59Z",
+      "side": 1,
+      "message": "imo, use `const cmpName` at the top of the function - see other impls in `should`",
+      "revId": "a7b695dea47201a411e8bd42cad100f8857d8e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934bae87_4d095bc7",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T21:44:59Z",
+      "side": 1,
+      "message": "Add stack as a finding @ warn level",
+      "revId": "a7b695dea47201a411e8bd42cad100f8857d8e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b314ce_ebab2c8b",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T21:44:59Z",
+      "side": 1,
+      "message": "doesn\u0027t check that `target` is in thing?",
+      "revId": "a7b695dea47201a411e8bd42cad100f8857d8e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
