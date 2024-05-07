@@ -46,6 +46,30 @@
       },
       "revId": "60a1c44254004ef65e5fa565705dda617299ce8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4cf440a_820d354c",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-07T18:43:46Z",
+      "side": 1,
+      "message": "right but that is time wehn vm created in the data store (http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gce/appengine/backend/queues.go?l\u003d277). where we looking to the time when we received the config for analysis. \n\nif not mistake we try to measure time between started read config till we created it. \n\nI think we need to get time at create request to config extend (http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gce/appengine/backend/cron.go?l\u003d98) and then pass this time or at least establish it when we received the task for config (http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gce/appengine/backend/queues.go?l\u003d311)",
+      "parentUuid": "c0d8e214_cd6ee9e3",
+      "range": {
+        "startLine": 209,
+        "startChar": 14,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "60a1c44254004ef65e5fa565705dda617299ce8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
