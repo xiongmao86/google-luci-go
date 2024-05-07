@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "470f51a4_1cd4c185",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-07T18:47:21Z",
+      "side": 1,
+      "message": "nit; the linter warns you if this is removed?",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "241fdf74eae62f083673de49a93be7c6063b8b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1503fd9_bcfdd947",
         "filename": "common/testing/assert/should/panic.go",
         "patchSetId": 16
