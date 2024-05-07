@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef8fb6b_20f24d0a",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T07:37:38Z",
+      "side": 1,
+      "message": "Good spot, thanks.",
+      "parentUuid": "5e7f77ec_eb7da509",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 11
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b24a29f_052003da",
@@ -118,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "425093d6_e7978369",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T07:37:38Z",
+      "side": 1,
+      "message": "I have refactored the code to extract the state machine.",
+      "parentUuid": "de02bdbe_98c59b2a",
+      "range": {
+        "startLine": 238,
+        "startChar": 3,
+        "endLine": 238,
+        "endChar": 10
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a6f8bde_6e69d4e5",
@@ -131,6 +179,30 @@
       "writtenOn": "2024-05-07T01:29:27Z",
       "side": 1,
       "message": "maybe: `readAllResults`?",
+      "range": {
+        "startLine": 286,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 5
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2add95e8_0a008602",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T07:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6f8bde_6e69d4e5",
       "range": {
         "startLine": 286,
         "startChar": 1,
