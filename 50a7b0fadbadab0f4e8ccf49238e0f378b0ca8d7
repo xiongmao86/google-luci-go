@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5aafc0e_60279f76",
+        "filename": "common/testing/assert/comparison/failure.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T01:20:28Z",
+      "side": 1,
+      "message": "nah, it just leads to weirdness in the global (in process) proto registry",
+      "parentUuid": "cb80e3f3_f09667d7",
+      "revId": "50a7b0fadbadab0f4e8ccf49238e0f378b0ca8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa07b2c_bbf67e19",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-07T00:45:24Z",
       "side": 1,
       "message": "Do we want to do the `cmp.Diff` thing with random trailing spaces to keep our options open regarding what exactly we output?",
+      "revId": "50a7b0fadbadab0f4e8ccf49238e0f378b0ca8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5864aad5_963e7ae7",
+        "filename": "common/testing/assert/comparison/failure_builder.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-07T01:20:28Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to be as defensive as cmp.Diff - we are aiming this to be used directly for test implementation; any extension points or things that rely on the output format I think would be sketchy. If we do need some stable API, I think Failure itself is that stable thing (not FailureBuilder)",
+      "parentUuid": "7aa07b2c_bbf67e19",
       "revId": "50a7b0fadbadab0f4e8ccf49238e0f378b0ca8d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
