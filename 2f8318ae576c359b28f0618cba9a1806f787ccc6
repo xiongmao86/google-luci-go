@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa4702f_5c0bb0b8",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-07T05:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb566e1d_37d047aa",
+      "revId": "2f8318ae576c359b28f0618cba9a1806f787ccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c9ed14_27b56578",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-06T09:00:08Z",
       "side": 1,
       "message": "optional nit since it\u0027s a matter of taste, but I recommend inlining the `accumulateMemberships` function here since it\u0027s the only place you use it - removes a level of indirection and makes the code simpler to read.\n\n```suggestion\n\t\tmembers.AddAll(grp.group.Members)\n\t\tglobs.AddAll(grp.group.Globs)\n\t\tnested.AddAll(grp.group.Nested)\n```",
+      "revId": "2f8318ae576c359b28f0618cba9a1806f787ccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf6a569_637f85bb",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-07T05:19:33Z",
+      "side": 1,
+      "message": "Removed `accumulateMemberships` and just do the adding within the `expand` function.",
+      "parentUuid": "f3c9ed14_27b56578",
       "revId": "2f8318ae576c359b28f0618cba9a1806f787ccc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
