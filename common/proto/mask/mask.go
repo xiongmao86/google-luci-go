@@ -135,6 +135,9 @@ func fromParsedPaths(parsedPaths []path, desc protoreflect.MessageDescriptor, is
 		descriptor: desc,
 		children:   make(map[string]*Mask),
 	}
+	//if parsedPaths[0][0] == "extended_properties" && parsedPaths[0][1] == "abc" {
+	//		return nil, fmt.Errorf("root.descriptor: %v", desc)
+	//}
 	for _, p := range normalizePaths(parsedPaths) {
 		curNode := root
 		curNodeName := ""

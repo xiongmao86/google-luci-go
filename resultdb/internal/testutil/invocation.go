@@ -58,3 +58,18 @@ func TestSourcesWithChangelistNumbers(changelistNumbers ...int) *pb.Sources {
 	}
 	return result
 }
+
+func TestInvocationExtendedProperties() map[string]*structpb.Struct {
+	return map[string]*structpb.Struct{
+		"key_1": &structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"child_key_1": structpb.NewStringValue("child_value_1"),
+			},
+		},
+		"key_2": &structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"child_key_1": structpb.NewStringValue("child_value_2"),
+			},
+		},
+	}
+}
