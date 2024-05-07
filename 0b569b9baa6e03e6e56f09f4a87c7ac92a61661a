@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6743c838_5d59c25f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Thanks for the review. Please check the update in https://crrev.com/c/5235585/16..18\n\nFor \"@type\" comment, I will take care of it in a new patchset",
+      "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

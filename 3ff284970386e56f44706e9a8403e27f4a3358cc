@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2e7e25_7081272f",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Done. Added a new func \"validateUpdateInvocationRequestSubmask\" to check this",
+      "parentUuid": "bbb28c05_4a7575e3",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d97a381_cdd899dd",
@@ -55,6 +79,24 @@
       "writtenOn": "2024-05-05T00:06:23Z",
       "side": 1,
       "message": "Will this allow field masks deeper than extended_properties.some_key (e.g.  extended_properties.some_key.a)? I don\u0027t think we want to allow those.",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be23b3b_687d89c9",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "I tried the mask \"extended_properties.some_key.a\" and an error is reported: `\u0027update_mask: field \"a\" does not exist in message Struct\u0027` so I think we are safe here.",
+      "parentUuid": "3d97a381_cdd899dd",
       "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b214e6a2_6bc95653",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eacf8019_a74e5718",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72557181_2ecfd309",
@@ -145,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aaadd73_1f795444",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Yes, you are right. Done.",
+      "parentUuid": "72557181_2ecfd309",
+      "range": {
+        "startLine": 384,
+        "startChar": 86,
+        "endLine": 384,
+        "endChar": 97
+      },
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84b097e2_194bdc33",
@@ -158,6 +242,30 @@
       "writtenOn": "2024-05-05T00:06:23Z",
       "side": 1,
       "message": "include a bit more error?",
+      "range": {
+        "startLine": 387,
+        "startChar": 62,
+        "endLine": 387,
+        "endChar": 63
+      },
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3970c4c_1e80b9f6",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b097e2_194bdc33",
       "range": {
         "startLine": 387,
         "startChar": 62,
@@ -191,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a222d1_9e6d7acc",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e3a09e_cfdedad9",
+      "range": {
+        "startLine": 427,
+        "startChar": 60,
+        "endLine": 427,
+        "endChar": 61
+      },
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1746657_f8d3f182",
@@ -208,6 +340,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07b7c20_e49a195b",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Done. Added three test cases to cover:\n1. Replace entire field\n2. add, update, remove certain key\n3. field too large after update.",
+      "parentUuid": "a1746657_f8d3f182",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de1deb47_7eeb0380",
@@ -221,6 +371,24 @@
       "writtenOn": "2024-05-05T00:06:23Z",
       "side": 1,
       "message": "Missing @type field and associated presence validation in ResultDB?\n\n(Note for other properties fields we did not mandate the @type field initially so we should only check it is structurally valid if it is set.)",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d57663_cdacc4c0",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "As there are quite a few changes for other files, I will update and resolve this comment in a new patchset.",
+      "parentUuid": "de1deb47_7eeb0380",
       "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

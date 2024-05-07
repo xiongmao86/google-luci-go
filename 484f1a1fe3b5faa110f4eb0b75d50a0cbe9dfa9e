@@ -23,6 +23,30 @@
       },
       "revId": "484f1a1fe3b5faa110f4eb0b75d50a0cbe9dfa9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee41d752_084314f3",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-07T03:05:02Z",
+      "side": 1,
+      "message": "Done. Already fixed in patchset 16",
+      "parentUuid": "850af2e4_2b5c2fcb",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "484f1a1fe3b5faa110f4eb0b75d50a0cbe9dfa9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
