@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6355155f_2e5e3455",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-07T01:29:27Z",
+      "side": 1,
+      "message": "Q: is this a new definition?\nI thought runs were leaf invocations .",
+      "range": {
+        "startLine": 15,
+        "startChar": 74,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7f77ec_eb7da509",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-07T01:29:27Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 11
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b24a29f_052003da",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-07T01:29:27Z",
+      "side": 1,
+      "message": "why do we need to use `toYield` here instead of yielding immediately?\n\npopulating the next `testVariant` before yeilding seems to only add more branches.\nWithout this, we don\u0027t need to check `!terminatedEarly` in L286 since when terminated early, `testVariant` will be nil anyway.",
+      "range": {
+        "startLine": 238,
+        "startChar": 3,
+        "endLine": 238,
+        "endChar": 10
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6f8bde_6e69d4e5",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-07T01:29:27Z",
+      "side": 1,
+      "message": "maybe: `readAllResults`?",
+      "range": {
+        "startLine": 286,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 5
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c60900_d45796c5",
+        "filename": "resultdb/internal/services/resultdb/query_run_test_variants.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-07T01:29:27Z",
+      "side": 1,
+      "message": "q: should this be before permission check?",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
