@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1811f958_67c60d39",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T04:49:15Z",
+      "side": 1,
+      "message": "Colloquially, it is still the leaf invocations, as usually nobody uploads test results to invocations that include other invocations. But we needed to generalise to make sure all test results are in a test run.",
+      "parentUuid": "6355155f_2e5e3455",
+      "range": {
+        "startLine": 15,
+        "startChar": 74,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7f77ec_eb7da509",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de02bdbe_98c59b2a",
+        "filename": "resultdb/internal/runtestvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T04:49:15Z",
+      "side": 1,
+      "message": "\u003e why do we need to use toYield here instead of yielding immediately?\n\u003e populating the next testVariant before yeilding seems to only add more branches.\n\nWhile it adds a branch, I believe it is conceptually simpler: it is now not possible to have an error part way though updating the test variant state machine which means the logic later on does not have to see testVariant in a partially updated state.\n\n\u003e Without this, we don\u0027t need to check !terminatedEarly in L286 since when terminated early, testVariant will be nil anyway.\n\nterminated early will imply testVariant \u003d\u003d nil, but testVariant \u003d\u003d nil does not imply terminated early (e.g. in the case where there were zero test results)",
+      "parentUuid": "3b24a29f_052003da",
+      "range": {
+        "startLine": 238,
+        "startChar": 3,
+        "endLine": 238,
+        "endChar": 10
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a6f8bde_6e69d4e5",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-05-07T01:29:27Z",
       "side": 1,
       "message": "q: should this be before permission check?",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "d053a25cb83c23d70512a53abfa969214aa69206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611a13f4_5de4e030",
+        "filename": "resultdb/internal/services/resultdb/query_run_test_variants.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-07T04:49:15Z",
+      "side": 1,
+      "message": "ResultDB seems to follow this pattern. I think it is because of\nhttps://google.aip.dev/211\n\nAlthough it does end up being a bit confusing at times as in order to validate permission, you often have to validate some properties 😊",
+      "parentUuid": "22c60900_d45796c5",
       "range": {
         "startLine": 76,
         "startChar": 1,
