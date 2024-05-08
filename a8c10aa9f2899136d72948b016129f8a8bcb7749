@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339e6a5f_4d3daa79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-08T21:13:32Z",
+      "side": 1,
+      "message": "PTAL\n\nI thought about limitting the exposed fields to cel to prevent fields having unbounded values (like build id or summary_markdown), but then realized that it won\u0027t entirely solve the problem - e.g. it won\u0027t work for output/input properties.\n\nSo add a comment for now as a guideline for users adding metrics and reviewers.",
+      "revId": "a8c10aa9f2899136d72948b016129f8a8bcb7749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
