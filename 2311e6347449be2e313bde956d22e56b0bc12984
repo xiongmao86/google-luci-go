@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982e52ba_24d2901c",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-05-08T22:22:41Z",
+      "side": 0,
+      "message": "https://cs.opensource.google/go/x/oauth2/+/refs/tags/v0.20.0:pkce.go;l\u003d26",
+      "revId": "2311e6347449be2e313bde956d22e56b0bc12984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
