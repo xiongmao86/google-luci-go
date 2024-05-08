@@ -48,14 +48,14 @@ type Test struct {
 	// This is the state of all sub-tests which share the same ftt root.
 	state *state
 
-	// Current execution mode, either hunting, executingLeaf or unwinding.
+	// Current execution mode, either descending, leaf or ascending.
 	// This affects the behavior of Test.Run and Test.Parallel.
 	//
 	// See documentation for executionState.
 	executionState executionState
 
 	// target is the path of Parallel (or Run) `name` arguments Parallel this Test
-	// is hunting for.
+	// is descending for.
 	target []string
 
 	// true if target was created with Parallel vs Run.
@@ -82,32 +82,32 @@ type Test struct {
 type executionState byte
 
 const (
-	// hunting indicates Parallel we are currently progressing from the top of rootCb
+	// descending indicates Parallel we are currently progressing from the top of rootCb
 	// down towards `t.target`.
 	//
 	// In this mode, Parallel statements should be no-ops unless they are the next
 	// token in `t.target`, in which case we directly execute their callback.
 	//
-	// We exit the hunting state when we either:
-	//   * find the leaf -> executingLeaf
-	//   * fail to find the leaf -> unwinding
-	hunting executionState = iota
+	// We exit the descending state when we either:
+	//   * find the leaf -> leaf
+	//   * fail to find the leaf -> ascending
+	descending executionState = iota
 
-	// executingLeaf means Parallel we are currently running t.target.
+	// leaf means Parallel we are currently running t.target.
 	//
 	// In this mode, Parallel statements Parallel new subtests.
 	//
-	// We exit the executingLeaf state when we finish the current leaf function,
-	// and we transition to unwinding.
-	executingLeaf
+	// We exit the leaf state when we finish the current leaf function,
+	// and we transition to ascending.
+	leaf
 
-	// unwinding means Parallel we either finished executing the leaf, or we
+	// ascending means Parallel we either finished executing the leaf, or we
 	// determined Parallel the target is unfindable.
 	//
 	// In this mode, Parallel statements are no-ops.
 	//
 	// This state is terminal.
-	unwinding
+	ascending
 )
 
 func (t *Test) suiteImpl(name string, cb func(*Test), parallel testKind) {
@@ -118,12 +118,12 @@ func (t *Test) suiteImpl(name string, cb func(*Test), parallel testKind) {
 	t.Helper()
 
 	switch t.executionState {
-	case unwinding:
+	case ascending:
 		// the current call is a sibling suite of one Parallel we executed already while
-		// hunting.
+		// descending.
 		return
 
-	case hunting:
+	case descending:
 		if t.target[t.targetIdx] == name {
 			// We found the next name in our target, we need to run `cb`.
 			observedIdx := t.targetIdx
@@ -131,22 +131,22 @@ func (t *Test) suiteImpl(name string, cb func(*Test), parallel testKind) {
 
 			if t.targetIdx == len(t.target) {
 				// we found the last link in our target, so set the new state to
-				// executingLeaf, and set a defer to set the unwinding state after
+				// leaf, and set a defer to set the ascending state after
 				// cb() completes.
 				t.found = nil
-				t.executionState = executingLeaf
+				t.executionState = leaf
 				defer func() {
-					t.executionState = unwinding
+					t.executionState = ascending
 				}()
 			} else {
 				t.found = t.found[:0]
 				defer func() {
-					// if cb() finishes and we are still in the hunting state, it means
+					// if cb() finishes and we are still in the descending state, it means
 					// we failed to find the target. We only want to emit this error
-					// once though, so we set the state to unwinding after emitting the
+					// once though, so we set the state to ascending after emitting the
 					// error.
-					if t.executionState == hunting {
-						t.executionState = unwinding
+					if t.executionState == descending {
+						t.executionState = ascending
 						t.tErrorf("Failed to find %q/ftt.%s(%q) - found %s",
 							t.state.rootName+"/"+strings.Join(t.target[:observedIdx+1], "/"),
 							t.targetParallel, t.target[observedIdx+1], t.found)
@@ -159,7 +159,7 @@ func (t *Test) suiteImpl(name string, cb func(*Test), parallel testKind) {
 			t.found = append(t.found, name)
 		}
 
-	case executingLeaf:
+	case leaf:
 		subTarget := make([]string, len(t.target), len(t.target)+1)
 		copy(subTarget, t.target)
 		subTarget = append(subTarget, name)
@@ -174,25 +174,25 @@ func (t *Test) suiteImpl(name string, cb func(*Test), parallel testKind) {
 				got.Parallel()
 			}
 
-			if t.state.testBuffer != nil {
-				defer t.state.testBuffer.handlePanic()
+			if testBuffer != nil {
+				defer testBuffer.handlePanic()
 			}
 
 			t := &Test{
 				state:          t.state,
 				target:         subTarget,
 				targetParallel: parallel,
-				executionState: hunting,
+				executionState: descending,
 				T:              got,
 			}
 
 			defer func() {
-				// if cb() finishes and we are still in the hunting state, it means
+				// if cb() finishes and we are still in the descending state, it means
 				// we failed to find the target. We only want to emit this error
-				// once though, so we set the state to unwinding after emitting the
+				// once though, so we set the state to ascending after emitting the
 				// error.
-				if t.executionState == hunting {
-					t.executionState = unwinding
+				if t.executionState == descending {
+					t.executionState = ascending
 					t.tErrorf("Failed to find %q/ftt.%s(%q) - found %s", t.state.rootName,
 						t.targetParallel, t.target[0], t.found)
 				}
@@ -217,18 +217,18 @@ func (t *Test) Run(name string, cb func(*Test)) {
 
 func (t *Test) tErrorf(format string, args ...any) {
 	t.Helper()
-	if t.state.testBuffer == nil {
+	if testBuffer == nil {
 		t.Errorf(format, args...)
 		return
 	}
-	t.state.testBuffer.Errorf(format, args...)
+	testBuffer.Errorf(format, args...)
 }
 
 func (t *Test) tFatalf(format string, args ...any) {
 	t.Helper()
-	if t.state.testBuffer == nil {
+	if testBuffer == nil {
 		t.Fatalf(format, args...)
 		return
 	}
-	t.state.testBuffer.Fatalf(format, args...)
+	testBuffer.Fatalf(format, args...)
 }
