@@ -58,7 +58,7 @@ func TestQueryRunTestVariants(t *testing.T) {
 				"key": structpb.NewStringValue("value"),
 			},
 		}
-		expectedTestVariants := []*pb.TestVariant{
+		expectedTestVariants := []*pb.RunTestVariant{
 			{
 				TestId:      "A",
 				Variant:     nil,
@@ -196,7 +196,7 @@ func TestQueryRunTestVariants(t *testing.T) {
 			})
 			So(err, ShouldBeNil)
 			So(result, ShouldResembleProto, &pb.QueryRunTestVariantsResponse{
-				TestVariants: expectedTestVariants,
+				RunTestVariants: expectedTestVariants,
 			})
 		})
 		Convey(`Valid, pagination`, func() {
@@ -206,8 +206,8 @@ func TestQueryRunTestVariants(t *testing.T) {
 			})
 			So(err, ShouldBeNil)
 			So(response, ShouldResembleProto, &pb.QueryRunTestVariantsResponse{
-				TestVariants:  expectedTestVariants[:1],
-				NextPageToken: "CgFBChBlM2IwYzQ0Mjk4ZmMxYzE0",
+				RunTestVariants: expectedTestVariants[:1],
+				NextPageToken:   "CgFBChBlM2IwYzQ0Mjk4ZmMxYzE0",
 			})
 
 			response, err = srv.QueryRunTestVariants(ctx, &pb.QueryRunTestVariantsRequest{
@@ -217,8 +217,8 @@ func TestQueryRunTestVariants(t *testing.T) {
 			})
 			So(err, ShouldBeNil)
 			So(response, ShouldResembleProto, &pb.QueryRunTestVariantsResponse{
-				TestVariants:  expectedTestVariants[1:2],
-				NextPageToken: "CgFCChBlM2IwYzQ0Mjk4ZmMxYzE0",
+				RunTestVariants: expectedTestVariants[1:2],
+				NextPageToken:   "CgFCChBlM2IwYzQ0Mjk4ZmMxYzE0",
 			})
 
 			response, err = srv.QueryRunTestVariants(ctx, &pb.QueryRunTestVariantsRequest{
@@ -228,8 +228,8 @@ func TestQueryRunTestVariants(t *testing.T) {
 			})
 			So(err, ShouldBeNil)
 			So(response, ShouldResembleProto, &pb.QueryRunTestVariantsResponse{
-				TestVariants:  expectedTestVariants[2:],
-				NextPageToken: "",
+				RunTestVariants: expectedTestVariants[2:],
+				NextPageToken:   "",
 			})
 		})
 	})

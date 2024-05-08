@@ -516,7 +516,7 @@ message QueryRunTestVariantsResponse {
   // - status
   //
   // Ordered by test_id, then variant_hash.
-  repeated TestVariant test_variants = 1;
+  repeated RunTestVariant run_test_variants = 1;
 
   // A token, which can be sent as `page_token` to retrieve the next page.
   // If this field is omitted, there were no subsequent pages at the time of
@@ -537,7 +537,7 @@ message BatchGetTestVariantsRequest {
   }
 
   // Name of the invocation that the test variants are in.
-   string invocation = 1;
+  string invocation = 1;
 
   // A list of test IDs and variant hashes, identifying the requested test
   // variants. Size is limited to 500. Any request for more than 500 variants

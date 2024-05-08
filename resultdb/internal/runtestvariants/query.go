@@ -56,7 +56,7 @@ type QueryResult struct {
 	//
 	// The test variants of a run do not have a concept of status,
 	// exonerations or sources. As such those fields are not populated.
-	TestVariants []*pb.TestVariant
+	RunTestVariants []*pb.RunTestVariant
 	// The continuation token. If this is empty, then there are no more
 	// test variants to retrieve.
 	NextPageToken PageToken
@@ -84,7 +84,7 @@ func (q *Query) Run(ctx context.Context) (result QueryResult, err error) {
 		panic("ResponseLimitBytes < 0")
 	}
 
-	var results []*pb.TestVariant
+	var results []*pb.RunTestVariant
 	var responseSize int
 
 	continuation := q.PageToken
@@ -99,13 +99,13 @@ func (q *Query) Run(ctx context.Context) (result QueryResult, err error) {
 		}
 
 		// Fetch the next batch of test variants.
-		continuation, err = q.fetch(ctx, continuation, opts, func(tv *pb.TestVariant) error {
+		continuation, err = q.fetch(ctx, continuation, opts, func(tv *pb.RunTestVariant) error {
 			results = append(results, tv)
 
 			// Check if we have reached our soft response size limit.
 			// We check this after appending to ensure we always
 			// return at least one test variant on each Query.
-			responseSize += estimateTestVariantSize(tv)
+			responseSize += estimateRunTestVariantSize(tv)
 			if responseSize >= q.ResponseLimitBytes {
 				done = true
 				return complete
@@ -135,8 +135,8 @@ func (q *Query) Run(ctx context.Context) (result QueryResult, err error) {
 	}
 
 	return QueryResult{
-		TestVariants:  results,
-		NextPageToken: continuation,
+		RunTestVariants: results,
+		NextPageToken:   continuation,
 	}, nil
 }
 
@@ -167,7 +167,7 @@ type fetchOptions struct {
 // coninue querying more test variants.
 // If there are no more test variants to be read in the invocation,
 // the continatuion token will be empty.
-func (q *Query) fetch(ctx context.Context, start PageToken, opts fetchOptions, f func(tr *pb.TestVariant) error) (continuation PageToken, err error) {
+func (q *Query) fetch(ctx context.Context, start PageToken, opts fetchOptions, f func(tr *pb.RunTestVariant) error) (continuation PageToken, err error) {
 	if opts.targetTestVariants < 1 {
 		panic("opts.targetTestVariants < 1")
 	}
@@ -207,7 +207,7 @@ func (q *Query) fetch(ctx context.Context, start PageToken, opts fetchOptions, f
 	// yielded.
 	continuation = start
 
-	yield := func(testVariant *pb.TestVariant) error {
+	yield := func(testVariant *pb.RunTestVariant) error {
 		// Update page token.
 		continuation.AfterTestID = testVariant.TestId
 		continuation.AfterVariantHash = testVariant.VariantHash
@@ -292,20 +292,20 @@ func (q *Query) fetch(ctx context.Context, start PageToken, opts fetchOptions, f
 // test_id, variant_hash order) into a stream of test variants.
 type testVariantsStream struct {
 	// The partially populated test variant.
-	partial *pb.TestVariant
+	partial *pb.RunTestVariant
 }
 
 // Push adds a new test result read from the database.
 // If a previous test variant is now complete, it is returned.
-func (e *testVariantsStream) Push(tr *pb.TestResult) *pb.TestVariant {
-	var toYield *pb.TestVariant
+func (e *testVariantsStream) Push(tr *pb.TestResult) *pb.RunTestVariant {
+	var toYield *pb.RunTestVariant
 	if e.partial != nil && (e.partial.TestId != tr.TestId || e.partial.VariantHash != tr.VariantHash) {
 		// Started a new test variant. Yield the current one.
 		toYield = e.partial
 		e.partial = nil
 	}
 	if e.partial == nil {
-		e.partial = &pb.TestVariant{
+		e.partial = &pb.RunTestVariant{
 			TestId:       tr.TestId,
 			VariantHash:  tr.VariantHash,
 			Variant:      tr.Variant,
@@ -333,7 +333,7 @@ func (e *testVariantsStream) Push(tr *pb.TestResult) *pb.TestVariant {
 // If not all test results have been written, the test variant
 // returned may be partial.
 // If no test variants were written, nil will be returned.
-func (e *testVariantsStream) Finish() *pb.TestVariant {
+func (e *testVariantsStream) Finish() *pb.RunTestVariant {
 	toYield := e.partial
 	e.partial = nil
 	return toYield
@@ -396,9 +396,9 @@ func unmarshalRows(invID invocations.ID, it *spanner.RowIterator, f func(tr *pb.
 	})
 }
 
-// estimateTestVariantSize estimates the size of a test variant in
+// estimateRunTestVariantSize estimates the size of a run test variant in
 // a pRPC response (pRPC responses use JSON serialisation).
-func estimateTestVariantSize(tv *pb.TestVariant) int {
+func estimateRunTestVariantSize(tv *pb.RunTestVariant) int {
 	// Estimate the size of a JSON-serialised test variant,
 	// as the sum of the sizes of its fields, plus
 	// an overhead (for JSON grammar and the field names).
@@ -407,7 +407,7 @@ func estimateTestVariantSize(tv *pb.TestVariant) int {
 
 // This query design has been observed to be significantly more efficient for
 // Spanner to execute than one in which we group test results to test variants
-// and return a given number of test variants.
+// and limit to a given number of test variants.
 const querySQL = `
 	SELECT
 		TestId,

@@ -96,7 +96,7 @@ func (s *resultDBServer) QueryRunTestVariants(ctx context.Context, req *pb.Query
 	}
 
 	return &pb.QueryRunTestVariantsResponse{
-		TestVariants:  result.TestVariants,
-		NextPageToken: result.NextPageToken.Serialize(),
+		RunTestVariants: result.RunTestVariants,
+		NextPageToken:   result.NextPageToken.Serialize(),
 	}, nil
 }

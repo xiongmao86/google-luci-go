@@ -88,7 +88,7 @@ func TestQuery(t *testing.T) {
 				"key": structpb.NewStringValue("value"),
 			},
 		}
-		expectedTestVariants := []*pb.TestVariant{
+		expectedTestVariants := []*pb.RunTestVariant{
 			{
 				TestId:      "A",
 				Variant:     nil,
@@ -212,16 +212,16 @@ func TestQuery(t *testing.T) {
 			result, err := query(ctx, q)
 			So(err, ShouldBeNil)
 			So(result, ShouldResembleProto, QueryResult{
-				TestVariants: expectedTestVariants,
+				RunTestVariants: expectedTestVariants,
 			})
 		})
 		Convey(`page size works`, func() {
 			q.PageSize = 1
 
-			var tvs []*pb.TestVariant
+			var tvs []*pb.RunTestVariant
 			err := fetchAll(ctx, q, func(page QueryResult) {
-				tvs = append(tvs, page.TestVariants...)
-				So(page.TestVariants, ShouldHaveLength, 1)
+				tvs = append(tvs, page.RunTestVariants...)
+				So(page.RunTestVariants, ShouldHaveLength, 1)
 			})
 			So(err, ShouldBeNil)
 			So(tvs, ShouldResembleProto, expectedTestVariants)
@@ -229,15 +229,15 @@ func TestQuery(t *testing.T) {
 		Convey(`response limit bytes works`, func() {
 			q.ResponseLimitBytes = 1
 
-			var tvs []*pb.TestVariant
+			var tvs []*pb.RunTestVariant
 			err := fetchAll(ctx, q, func(page QueryResult) {
-				if (page.NextPageToken == PageToken{} && len(page.TestVariants) == 0) {
+				if (page.NextPageToken == PageToken{} && len(page.RunTestVariants) == 0) {
 					// Allowed to have a blank page as the final page.
 					return
 				}
 
-				tvs = append(tvs, page.TestVariants...)
-				So(page.TestVariants, ShouldHaveLength, 1)
+				tvs = append(tvs, page.RunTestVariants...)
+				So(page.RunTestVariants, ShouldHaveLength, 1)
 			})
 			So(err, ShouldBeNil)
 			So(tvs, ShouldResembleProto, expectedTestVariants)
@@ -252,7 +252,7 @@ func TestQuery(t *testing.T) {
 			result, err := query(ctx, q)
 			So(err, ShouldBeNil)
 			So(result, ShouldResembleProto, QueryResult{
-				TestVariants: expectedTestVariants,
+				RunTestVariants: expectedTestVariants,
 			})
 		})
 		Convey(`low result and page limit works #1`, func() {
@@ -263,15 +263,15 @@ func TestQuery(t *testing.T) {
 				tv.Results = tv.Results[:1]
 			}
 
-			var tvs []*pb.TestVariant
+			var tvs []*pb.RunTestVariant
 			err := fetchAll(ctx, q, func(page QueryResult) {
-				if (page.NextPageToken == PageToken{} && len(page.TestVariants) == 0) {
+				if (page.NextPageToken == PageToken{} && len(page.RunTestVariants) == 0) {
 					// Allowed to have a blank page as the final page.
 					return
 				}
 
-				tvs = append(tvs, page.TestVariants...)
-				So(page.TestVariants, ShouldHaveLength, 1)
+				tvs = append(tvs, page.RunTestVariants...)
+				So(page.RunTestVariants, ShouldHaveLength, 1)
 			})
 			So(err, ShouldBeNil)
 			So(tvs, ShouldResembleProto, expectedTestVariants)
@@ -280,15 +280,15 @@ func TestQuery(t *testing.T) {
 			q.ResultLimit = 2
 			q.PageSize = 1
 
-			var tvs []*pb.TestVariant
+			var tvs []*pb.RunTestVariant
 			err := fetchAll(ctx, q, func(page QueryResult) {
-				if (page.NextPageToken == PageToken{} && len(page.TestVariants) == 0) {
+				if (page.NextPageToken == PageToken{} && len(page.RunTestVariants) == 0) {
 					// Allowed to have a blank page as the final page.
 					return
 				}
 
-				tvs = append(tvs, page.TestVariants...)
-				So(page.TestVariants, ShouldHaveLength, 1)
+				tvs = append(tvs, page.RunTestVariants...)
+				So(page.RunTestVariants, ShouldHaveLength, 1)
 			})
 			So(err, ShouldBeNil)
 			So(tvs, ShouldResembleProto, expectedTestVariants)
