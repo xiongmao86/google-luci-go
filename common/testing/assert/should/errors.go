@@ -24,6 +24,73 @@ import (
 	"go.chromium.org/luci/common/testing/assert/comparison"
 )
 
+// ErrLikeString returns failure precisely when our wonderful error is non-nil
+// and stringifies to something containing the substring, when given a
+// non-empty substring.
+//
+// When the substring argument is empty, ErrLikeString always returns failure
+// because the empty string is a subset of every string and you probably made a
+// mistake.
+//
+// I considered making the empty string equivalent to checking whether the
+// error is nil, but I decided against it on the grounds that it might conceal
+// bugs. Let me know whether I made the right call.
+func ErrLikeString(substring string) comparison.Func[error] {
+	const cmpName = "should.ErrLikeString"
+	if substring == "" {
+		return func(error) *comparison.Failure {
+			return comparison.NewFailureBuilder(cmpName).
+				Because(`"" is a substring of every string. Rejecting tautological test.`).
+				Failure
+		}
+	}
+	return func(actual error) *comparison.Failure {
+		if actual == nil {
+			return comparison.NewFailureBuilder(cmpName).
+				Because("actual is nil and therefore doesn't contain any non-empty substrings").
+				Expected(substring).
+				Failure
+		}
+		a := actual.Error()
+		if strings.Contains(a, substring) {
+			return nil
+		}
+		return comparison.NewFailureBuilder(cmpName).
+			Because("`actual.Error()` is missing substring.").
+			Actual(a).
+			AddFindingf("Substring", substring).
+			Failure
+	}
+}
+
+// ErrLikeError checks whether your error errors.Is another error. Error.
+func ErrLikeError(target error) comparison.Func[error] {
+	const cmpName = "ErrLikeError"
+	return func(actual error) *comparison.Failure {
+		switch {
+		case target == nil && actual == nil:
+			return nil
+		case target != nil && actual == nil:
+			return comparison.NewFailureBuilder(cmpName, target).
+				Because("Actual is nil but target is not").
+				Expected(target).
+				Failure
+		case target == nil && actual != nil:
+			return comparison.NewFailureBuilder(cmpName).
+				Because("Actual is not nil").
+				Actual(actual).
+				Failure
+		}
+		if errors.Is(actual, target) {
+			return nil
+		}
+		return comparison.NewFailureBuilder(cmpName, target).
+			Because("Actual does not contain the expected error.").
+			SmartCmpDiff(actual, target, cmpopts.EquateErrors()).
+			Failure
+	}
+}
+
 // ErrLike returns a Comparison[error] which will check that `actual` is:
 //
 //   - `nil`, if `stringOrError` is nil.
@@ -38,44 +105,13 @@ import (
 //	Assert(t, err, should.ErrLike(ErrBadValue))  // errors.Is
 //	Assert(t, err, should.ErrLike(nil))          // err == nil
 func ErrLike(stringOrError any) comparison.Func[error] {
-	cmpName := "should.ErrLike"
-
 	switch expected := stringOrError.(type) {
 	case nil:
-		return func(actual error) *comparison.Failure {
-			if actual == nil {
-				return nil
-			}
-			return comparison.NewFailureBuilder(cmpName, nil).
-				Because("Error was non-nil").
-				Actual(actual).
-				Failure
-		}
-
+		return ErrLikeError(nil)
 	case string:
-		return func(actual error) *comparison.Failure {
-			actualErrStr := actual.Error()
-			if strings.Contains(actualErrStr, expected) {
-				return nil
-			}
-			return comparison.NewFailureBuilder(cmpName, expected).
-				Because("`actual.Error()` is missing substring.").
-				Actual(actualErrStr).
-				AddFindingf("Substring", expected).
-				Failure
-		}
-
+		return ErrLikeString(expected)
 	case error:
-		return func(actual error) *comparison.Failure {
-			if errors.Is(actual, expected) {
-				return nil
-			}
-			return comparison.NewFailureBuilder(cmpName, expected).
-				Because("Actual does not contain the expected error.").
-				SmartCmpDiff(actual, expected, cmpopts.EquateErrors()).
-				Failure
-		}
+		return ErrLikeError(expected)
 	}
-
 	panic(fmt.Errorf("should.ErrLike: got `%T`, not `nil`, `string`, or `error`", stringOrError))
 }
