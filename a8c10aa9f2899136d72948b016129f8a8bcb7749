@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd93329e_300ebcf2",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-08T21:52:43Z",
+      "side": 1,
+      "message": "I\u0027m wonder, how is it even possible to use such fields? E.g. imagine I want to use gitiles commit hash as a field value, what would I do? Do we allow propagating build output properties into custom metric fields?",
+      "range": {
+        "startLine": 392,
+        "startChar": 21,
+        "endLine": 392,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc448afe_e4a15f2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/service_config.proto",
+              "range": {
+                "startLine": 392,
+                "startChar": 0,
+                "endLine": 393,
+                "endChar": 0
+              },
+              "replacement": "  // So below fields should not be included as metric fields:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8c10aa9f2899136d72948b016129f8a8bcb7749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aacb643f_e3f7c61f",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 1
