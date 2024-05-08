@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97e0e9a1_294c3e42",
+        "filename": "common/testing/assert/should/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a78269_a495a9b2",
+      "range": {
+        "startLine": 27,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d80cd9f5_fdd0c3f3",
         "filename": "common/testing/assert/should/errors.go",
         "patchSetId": 1
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e10c74_b5ed820a",
+        "filename": "common/testing/assert/should/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9514b4b_a2db39aa",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 51
+      },
+      "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d4e6e7_f05ddd17",
@@ -83,6 +131,30 @@
       "writtenOn": "2024-05-08T19:24:03Z",
       "side": 1,
       "message": "technically correct (the best kind, etc) but maybe \"Use ErrLikeError(nil) or BeNil if you intended to check for a nil error\" or such would be more instructive.",
+      "range": {
+        "startLine": 43,
+        "startChar": 48,
+        "endLine": 43,
+        "endChar": 76
+      },
+      "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081ef27d_bae579fb",
+        "filename": "common/testing/assert/should/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9d4e6e7_f05ddd17",
       "range": {
         "startLine": 43,
         "startChar": 48,
@@ -110,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ca7a77_1c7fd878",
+        "filename": "common/testing/assert/should/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be730a9c_887e4dd9",
+      "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "088fb3d5_b0f3df77",
@@ -123,6 +213,24 @@
       "writtenOn": "2024-05-08T19:24:03Z",
       "side": 1,
       "message": "Actual(actual).AddFindingf(\"actual.Error()\", \"%q\", a).",
+      "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e06beb4_09b60530",
+        "filename": "common/testing/assert/should/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "088fb3d5_b0f3df77",
       "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caf56ab_53c626f8",
+        "filename": "common/testing/assert/should/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T20:20:08Z",
+      "side": 1,
+      "message": "`Error.` was a joke. The word `error` appeared five times in the previous sentence and I thought it was funny.",
+      "parentUuid": "5c5d2321_a1f95b2c",
+      "range": {
+        "startLine": 66,
+        "startChar": 66,
+        "endLine": 66,
+        "endChar": 67
+      },
+      "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "197df8dc_88a81e49",
@@ -163,6 +295,24 @@
       "writtenOn": "2024-05-08T19:24:03Z",
       "side": 1,
       "message": "Imo, switch target \u003d\u003d nil outside of callback here, have two functions.",
+      "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3060c8_4901ace8",
+        "filename": "common/testing/assert/should/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197df8dc_88a81e49",
       "revId": "84bdd6e4ae143cbf243d004214fe753e80b0d279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
