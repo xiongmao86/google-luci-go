@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b09c475_18e74221",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T01:17:42Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"github.com/golang/protobuf/proto\" is deprecated: Use the \"google.golang.org/protobuf/proto\" package instead. \n\nPlease fix.",
+      "parentUuid": "87422d0e_ec9e9ded",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7405c2_ae9f6770",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T01:17:42Z",
+      "side": 1,
+      "message": "trigger does not copy the value, so we will lost created time.",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95acc629_bacc28a4",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T01:17:42Z",
+      "side": 1,
+      "message": "let create new field to clearly tell that time when started cron to create vms. \n\n\nIf this field is not used then we need get data from `task.Configured` which need to be set from `ExpandConfig.Created`",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97bb13d_42d8dbbb",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-08T01:17:42Z",
+      "side": 1,
+      "message": "is the scope only next line? then probably better to pass it directly instead of creating var which looks the same.",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 21
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
