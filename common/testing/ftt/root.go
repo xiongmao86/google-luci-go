@@ -16,17 +16,27 @@ package ftt
 
 import "testing"
 
+// testBuffer is a global hook for testing ftt itself.
+//
+// testBuffer will cause all internally generated (i.e. by ftt itself)
+// t.Error/t.Fatal messages to be redirected to this buffer. This is to allow
+// ftt's own tests to evaluate if its logic around failing tests is working
+// properly.
+//
+// It is ALWAYS NIL outside of ftt's own tests.
+var testBuffer interface {
+	handlePanic()
+	Errorf(fmt string, args ...any)
+	Fatalf(fmt string, args ...any)
+} = nil
+
 // topLevel implements the package level Parallel/Run functions.
 //
 // Args:
 //   - parallel indicates that this function will not block on call, but instead
 //     will block at the end of the enclosing test (i.e. Go's `testing` packge
 //     will block on it).
-//   - testBuffer will cause all internally generated (i.e. by bdd itself)
-//     t.Error/t.Fatal messages to be redirected to this buffer. This is to
-//     allow bdd's own tests to evaluate if its logic around failing tests is
-//     working properly.
-func topLevel(name string, t *testing.T, cb func(*Test), parallel testKind, testBuffer *messageBufferForTest) {
+func topLevel(name string, t *testing.T, cb func(*Test), parallel testKind) {
 	if cb == nil {
 		return
 	}
@@ -42,9 +52,8 @@ func topLevel(name string, t *testing.T, cb func(*Test), parallel testKind, test
 
 		cb(&Test{
 			state: &state{
-				rootCb:     cb,
-				rootName:   name,
-				testBuffer: testBuffer,
+				rootCb:   cb,
+				rootName: name,
 			},
 			executionState: executingLeaf,
 			T:              t,
@@ -55,11 +64,11 @@ func topLevel(name string, t *testing.T, cb func(*Test), parallel testKind, test
 // Parallel starts a new testing suite rooted in `cb` which will run in parallel
 // with other sibling Parallel statements within the same test function.
 func Parallel(name string, t *testing.T, cb func(*Test)) {
-	topLevel(name, t, cb, true, nil)
+	topLevel(name, t, cb, true)
 }
 
 // Run starts a new testing suite rooted in `cb` which will run
 // immediately, blocking until `cb` completes.
 func Run(name string, t *testing.T, cb func(*Test)) {
-	topLevel(name, t, cb, false, nil)
+	topLevel(name, t, cb, false)
 }

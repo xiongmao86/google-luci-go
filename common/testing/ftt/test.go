@@ -174,8 +174,8 @@ func (t *Test) suiteImpl(name string, cb func(*Test), parallel testKind) {
 				got.Parallel()
 			}
 
-			if t.state.testBuffer != nil {
-				defer t.state.testBuffer.handlePanic()
+			if testBuffer != nil {
+				defer testBuffer.handlePanic()
 			}
 
 			t := &Test{
@@ -217,18 +217,18 @@ func (t *Test) Run(name string, cb func(*Test)) {
 
 func (t *Test) tErrorf(format string, args ...any) {
 	t.Helper()
-	if t.state.testBuffer == nil {
+	if testBuffer == nil {
 		t.Errorf(format, args...)
 		return
 	}
-	t.state.testBuffer.Errorf(format, args...)
+	testBuffer.Errorf(format, args...)
 }
 
 func (t *Test) tFatalf(format string, args ...any) {
 	t.Helper()
-	if t.state.testBuffer == nil {
+	if testBuffer == nil {
 		t.Fatalf(format, args...)
 		return
 	}
-	t.state.testBuffer.Fatalf(format, args...)
+	testBuffer.Fatalf(format, args...)
 }
