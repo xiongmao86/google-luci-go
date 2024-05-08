@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9be294_8ce8c863",
+        "filename": "resultdb/internal/invocations/read_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-08T00:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3334e1f3_58399154",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85143aec_ce45f4bb",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-05-07T04:14:18Z",
       "side": 1,
       "message": "We probably want something like:\n\n```\nif path \u003d\u003d \"extended_properties\" {\n   for path, submask :\u003d submask.Children() {\n       // Validate path follows valid syntax for an extended properties key\n       // as per ValidateInvocationExtendedPropertyKey\n       // Validate submask has no children\n   }\n} else {\n   // Validate submask has no children?\n} \n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a862896f_7cbee14c",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-08T00:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85143aec_ce45f4bb",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a6bc60_a2e4211c",
+        "filename": "resultdb/internal/services/recorder/update_invocation_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-08T00:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c92e065_eaa58763",
+      "range": {
+        "startLine": 433,
+        "startChar": 66,
+        "endLine": 433,
+        "endChar": 75
+      },
       "revId": "0b569b9baa6e03e6e56f09f4a87c7ac92a61661a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

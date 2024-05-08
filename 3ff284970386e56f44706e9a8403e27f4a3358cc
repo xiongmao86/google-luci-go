@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb18225_d9fcc3bf",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-08T00:27:29Z",
+      "side": 1,
+      "message": "Ah, I see. Fixed the logic in `validateUpdateInvocationRequestSubmask` and added test cases for it",
+      "parentUuid": "5e14aa0e_ef5bd5e4",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eacf8019_a74e5718",
@@ -407,6 +425,24 @@
       "side": 1,
       "message": "As there are quite a few changes for other files, I will update and resolve this comment in a new patchset.",
       "parentUuid": "de1deb47_7eeb0380",
+      "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65fdd34_4f2cda16",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-08T00:27:29Z",
+      "side": 1,
+      "message": "Added the @type and associated presence and pattern validation, after referring to the function [ValidatePropertiesSchema](https://source.chromium.org/search?q\u003dfunc:ValidatePropertiesSchema\u0026ss\u003dchromium%2Finfra%2Finfra)",
+      "parentUuid": "13d57663_cdacc4c0",
       "revId": "3ff284970386e56f44706e9a8403e27f4a3358cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

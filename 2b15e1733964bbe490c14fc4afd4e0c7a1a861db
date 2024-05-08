@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08adf223_c0eec044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-08T00:27:29Z",
+      "side": 1,
+      "message": "Please find the update in https://crrev.com/c/5235585/18..20\n\nI also updated a new test file: resultdb/pbutil/invocation_test.go",
+      "revId": "2b15e1733964bbe490c14fc4afd4e0c7a1a861db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
