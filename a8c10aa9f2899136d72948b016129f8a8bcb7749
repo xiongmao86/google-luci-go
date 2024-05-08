@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b6bcf97_c11893e5",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-08T21:56:40Z",
+      "side": 1,
+      "message": "https://docs.google.com/document/d/1teOxvjaCI4-JE6PXl0IzXMjJ7WQ4G9qMXAwvSKot4uo/edit?resourcekey\u003d0-2TqqHwO7bo87DIWpFvkVog\u0026tab\u003dt.0#bookmark\u003did.t145w5p6g19 \n\nThe proposal has a section to list all the cel bindings.",
+      "parentUuid": "bd93329e_300ebcf2",
+      "range": {
+        "startLine": 392,
+        "startChar": 21,
+        "endLine": 392,
+        "endChar": 43
+      },
+      "revId": "a8c10aa9f2899136d72948b016129f8a8bcb7749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aacb643f_e3f7c61f",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 1
