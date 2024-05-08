@@ -16,6 +16,29 @@
       "message": "PTAL\n\nI thought about limitting the exposed fields to cel to prevent fields having unbounded values (like build id or summary_markdown), but then realized that it won\u0027t entirely solve the problem - e.g. it won\u0027t work for output/input properties.\n\nSo add a comment for now as a guideline for users adding metrics and reviewers.",
       "revId": "a8c10aa9f2899136d72948b016129f8a8bcb7749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacb643f_e3f7c61f",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-08T21:38:32Z",
+      "side": 1,
+      "message": "I\u0027d also add `* any PII`.",
+      "range": {
+        "startLine": 399,
+        "startChar": 5,
+        "endLine": 399,
+        "endChar": 10
+      },
+      "revId": "a8c10aa9f2899136d72948b016129f8a8bcb7749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
