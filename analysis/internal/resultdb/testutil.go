@@ -45,6 +45,12 @@ func (mc *MockedClient) QueryTestVariants(req *rdbpb.QueryTestVariantsRequest, r
 		gomock.Any()).Return(res, nil)
 }
 
+// QueryRunTestVariants mocks the QueryRunTestVariants RPC.
+func (mc *MockedClient) QueryRunTestVariants(req *rdbpb.QueryRunTestVariantsRequest, res *rdbpb.QueryRunTestVariantsResponse) {
+	mc.Client.EXPECT().QueryRunTestVariants(gomock.Any(), proto.MatcherEqual(req),
+		gomock.Any()).Return(res, nil)
+}
+
 // GetInvocation mocks the GetInvocation RPC.
 func (mc *MockedClient) GetInvocation(req *rdbpb.GetInvocationRequest, res *rdbpb.Invocation) {
 	mc.Client.EXPECT().GetInvocation(gomock.Any(), proto.MatcherEqual(req),
