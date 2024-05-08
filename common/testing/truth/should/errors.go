@@ -20,7 +20,7 @@ import (
 	"strings"
 
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"go.chromium.org/luci/common/testing/assert/comparison"
+	"go.chromium.org/luci/common/testing/truth/comparison"
 )
 
 // ErrLike returns a Comparison[error] which will check that `actual` is:
