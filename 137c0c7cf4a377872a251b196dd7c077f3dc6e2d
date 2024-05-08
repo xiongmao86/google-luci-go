@@ -16,6 +16,52 @@
       "message": "PTAL, just wrapping existing cursor into a new proto",
       "revId": "137c0c7cf4a377872a251b196dd7c077f3dc6e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660d4756_1d4cfb51",
+        "filename": "swarming/server/cursor/cursor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-08T15:53:01Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand TP here... Why not return T directly?",
+      "range": {
+        "startLine": 120,
+        "startChar": 67,
+        "endLine": 120,
+        "endChar": 69
+      },
+      "revId": "137c0c7cf4a377872a251b196dd7c077f3dc6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7089b915_e18c6918",
+        "filename": "swarming/server/cursor/cursor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-08T15:53:01Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand here...\n\nFrom [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/impl/memory/datastore_query.go;l\u003d57) `cursor.String()` does base64 encoding, and then L188 immediately does base64 decoding. In what case can it fail?\n\nWhat could be wrong if we do `\u0026cursorpb.OpaqueCursor{Cursor: cursor}` directly?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 53
+      },
+      "revId": "137c0c7cf4a377872a251b196dd7c077f3dc6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
