@@ -180,6 +180,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "880c9f16_cd365672",
+        "filename": "common/testing/ftt/root.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T22:32:45Z",
+      "side": 1,
+      "message": "Please add a comment that this is only used when testing the library itself and that this code path will not be executed under normal circumstances.",
+      "revId": "390fd4eabfb1f88d4ae89fe5a7a2e8af6a5a28ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "debe46b3_d3d3a489",
         "filename": "common/testing/ftt/state.go",
         "patchSetId": 18
