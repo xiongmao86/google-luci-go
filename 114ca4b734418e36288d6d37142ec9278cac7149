@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fef9ab1_45b22b3f",
+        "filename": "common/runtime/paniccatcher/catch.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T02:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919b0378_c8640635",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "114ca4b734418e36288d6d37142ec9278cac7149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51dc804b_80b6f810",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-08T02:07:31Z",
       "side": 1,
       "message": "No nullary here\n```suggestion\n// TestPcall tests catching a panic with Pcall\nfunc TestPcall(t *testing.T) {\n\tthePanic :\u003d Pcall(func() { panic(\"hi\") })\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "114ca4b734418e36288d6d37142ec9278cac7149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4444aae_eece9830",
+        "filename": "common/runtime/paniccatcher/catch_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T02:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51dc804b_80b6f810",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda3f1db_17019af0",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T02:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "059fbcb4_f85358be",
+      "revId": "114ca4b734418e36288d6d37142ec9278cac7149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "710f1438_0781d892",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-05-08T02:07:31Z",
       "side": 1,
       "message": "`caught` would be a better name I think",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "114ca4b734418e36288d6d37142ec9278cac7149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7708c607_a2e5bf05",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T02:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710f1438_0781d892",
       "range": {
         "startLine": 41,
         "startChar": 2,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5bffef_633497c4",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T02:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76fe6cc_a981b2eb",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "114ca4b734418e36288d6d37142ec9278cac7149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3f452d5_0be2f01f",
@@ -123,6 +237,24 @@
       "writtenOn": "2024-05-08T02:07:31Z",
       "side": 1,
       "message": "Custom Finding like `Missing substring` or such",
+      "revId": "114ca4b734418e36288d6d37142ec9278cac7149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8356ff89_9e4ed9ce",
+        "filename": "common/testing/assert/should/panic.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-08T02:21:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3f452d5_0be2f01f",
       "revId": "114ca4b734418e36288d6d37142ec9278cac7149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
