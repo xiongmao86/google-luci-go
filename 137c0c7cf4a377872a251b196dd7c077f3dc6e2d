@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2417bc12_f64827d3",
+        "filename": "swarming/server/cursor/cursor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-08T21:48:53Z",
+      "side": 1,
+      "message": "Proto messages are passed by pointer, so it should be at least `*T`. But you are right `TP` stuff is unnecessary, since we don\u0027t actually use any of proto.Message methods. Simplified.",
+      "parentUuid": "660d4756_1d4cfb51",
+      "range": {
+        "startLine": 120,
+        "startChar": 67,
+        "endLine": 120,
+        "endChar": 69
+      },
+      "revId": "137c0c7cf4a377872a251b196dd7c077f3dc6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7089b915_e18c6918",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-08T15:53:01Z",
       "side": 1,
       "message": "I don\u0027t quite understand here...\n\nFrom [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/impl/memory/datastore_query.go;l\u003d57) `cursor.String()` does base64 encoding, and then L188 immediately does base64 decoding. In what case can it fail?\n\nWhat could be wrong if we do `\u0026cursorpb.OpaqueCursor{Cursor: cursor}` directly?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 53
+      },
+      "revId": "137c0c7cf4a377872a251b196dd7c077f3dc6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2deab50_302d9705",
+        "filename": "swarming/server/cursor/cursor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-08T21:48:53Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t quite understand here...\n\u003e \n\u003e From [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/impl/memory/datastore_query.go;l\u003d57) `cursor.String()` does base64 encoding, and then L188 immediately does base64 decoding. In what case can it fail?\n\ndatastore.Cursor is an interface. All known implementations so far do base64 encoding, but it is not really guaranteed anywhere (but chances of it changing are super slim). So this will fail if our underlying cursor implementation changes.\n\n\u003e \n\u003e What could be wrong if we do `\u0026cursorpb.OpaqueCursor{Cursor: cursor}` directly?\n\nWe\u0027ll essentially do double base64 encoding: once for `cursor` inside, the second time in `URLSafeEncrypt`. This will make the pagination token larger than necessary.",
+      "parentUuid": "7089b915_e18c6918",
       "range": {
         "startLine": 187,
         "startChar": 0,
