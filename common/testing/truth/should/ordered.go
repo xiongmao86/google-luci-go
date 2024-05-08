@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"slices"
 
-	"go.chromium.org/luci/common/testing/assert/comparison"
+	"go.chromium.org/luci/common/testing/truth/comparison"
 	"golang.org/x/exp/constraints"
 )
 
