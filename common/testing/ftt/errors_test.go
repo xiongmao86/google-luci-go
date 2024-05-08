@@ -15,11 +15,17 @@
 package ftt
 
 import (
+	"os"
 	"testing"
 
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 )
+
+func TestMain(m *testing.M) {
+	testBuffer = &messageBufferForTest{}
+	os.Exit(m.Run())
+}
 
 func TestUnstableSuiteNamesInner(t *testing.T) {
 	externalState := ""
@@ -28,7 +34,8 @@ func TestUnstableSuiteNamesInner(t *testing.T) {
 		return externalState
 	}
 
-	msgBuf := &messageBufferForTest{}
+	msgBuf := testBuffer.(*messageBufferForTest)
+	msgBuf.setupNewTest(false)
 
 	topLevel("stable", t, func(t *Test) {
 		t.Run("another", func(t *Test) {
@@ -40,7 +47,7 @@ func TestUnstableSuiteNamesInner(t *testing.T) {
 			t.Run("extra", func(t *Test) {
 			})
 		})
-	}, false, msgBuf)
+	}, false)
 
 	assert.Loosely(t, msgBuf.buf, should.HaveLength(1))
 	assert.That(t, msgBuf.buf[0].methodName, should.Equal("Errorf"))
@@ -55,13 +62,14 @@ func TestUnstableSuiteNamesTopLevel(t *testing.T) {
 		return externalState
 	}
 
-	msgBuf := &messageBufferForTest{}
+	msgBuf := testBuffer.(*messageBufferForTest)
+	msgBuf.setupNewTest(false)
 
 	topLevel("stable", t, func(t *Test) {
 		t.Run(getNextName(), func(t *Test) {
 			t.Fatal("we should never see this")
 		})
-	}, false, msgBuf)
+	}, false)
 
 	assert.Loosely(t, msgBuf.buf, should.HaveLength(1))
 	assert.That(t, msgBuf.buf[0].methodName, should.Equal("Errorf"))
@@ -70,14 +78,15 @@ func TestUnstableSuiteNamesTopLevel(t *testing.T) {
 }
 
 func TestDuplicateSuiteNames(t *testing.T) {
-	msgBuf := &messageBufferForTest{}
+	msgBuf := testBuffer.(*messageBufferForTest)
+	msgBuf.setupNewTest(false)
 
 	topLevel("stable", t, func(t *Test) {
 		t.Run("someTest", func(t *Test) {
 		})
 		t.Run("someTest", func(t *Test) {
 		})
-	}, false, msgBuf)
+	}, false)
 
 	assert.Loosely(t, msgBuf.buf, should.HaveLength(2))
 	assert.That(t, msgBuf.buf[0].methodName, should.Equal("Fatalf"))
@@ -87,7 +96,8 @@ func TestDuplicateSuiteNames(t *testing.T) {
 }
 
 func TestDoublePanic(t *testing.T) {
-	msgBuf := &messageBufferForTest{absorbAllPanics: true}
+	msgBuf := testBuffer.(*messageBufferForTest)
+	msgBuf.setupNewTest(true)
 
 	var ranTop bool
 
@@ -96,7 +106,7 @@ func TestDoublePanic(t *testing.T) {
 			panic("something else")
 		}()
 		ranTop = true
-	}, false, msgBuf)
+	}, false)
 
 	assert.That(t, ranTop, should.BeTrue)
 	assert.Loosely(t, msgBuf.buf, should.HaveLength(1))

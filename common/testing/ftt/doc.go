@@ -1,4 +1,4 @@
-// Copyright 2023 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -174,4 +174,43 @@
 // without, a t.Parallel invocation. It is recommended to familiarize yourself
 // with how Go sub-tests work on the vanilla testing library to understand the
 // semantics and caveats which apply.
+//
+// # How does it work?
+//
+// `ftt` structures tests into trees. Every tree starts by calling `ftt.Run` or
+// `ftt.Parallel` with a callback taking a *Test (let's call this the 'root
+// callback' of the tree). A given Go TestSomething function may have multiple
+// ftt roots, but they SHOULD all be immediate children of TestSomething.
+//
+// As soon as you pass the root callback to ftt, it will spawn a go subtest
+// (with the standard `testing.T.Run`), and will keep a 'state' which is shared
+// by all subtests under the root callback. As the callback executes, it may
+// call Test.Run or Test.Parallel to add a sub-test to the state.
+//
+// There are three execution modes that an ftt test may be in: descending, leaf,
+// or ascending. When ftt runs the root callback for the first time, it always
+// starts in the `leaf` state.
+//
+//   - leaf means that all Test.Run or Test.Parallel calls should register a new
+//     sub-test of the current leaf. So if your root is called 'root' and has
+//     two Test.Run calls for 'a' and 'b', these will register new subtests
+//     called 'root/a' and 'root/b', respectively. These new subtests will start
+//     in the 'descending' state by re-executing the root callback. Once the
+//     leaf callback exits, we switch to the 'ascending' state.
+//
+//   - descending means that we should ignore all Test.Run or Test.Parallel
+//     calls which do not get us closer to our target branch of the tree. If we
+//     start the root callback with a target branch of "root/b", we would ignore
+//     the call to Test.Run("a") (it would be a no-op). Once we find the target
+//     branch, we switch to the 'leaf' state.
+//
+//   - ascending means that we ignore all Test.Run and Test.Parallel calls
+//     unconditionally. Our target branch of the test tree ran to completion and
+//     we're just unwinding back to the end of the root callback. We don't need
+//     to register any additional subtests because they will already have been
+//     registered by the test which ran the current callback in the leaf state.
+//
+// Aside from this, there is a bit of bookeeping necessary to detect when we
+// completely failed to find our target branch (which could happen if the test
+// is generating test names non-deterministically).
 package ftt
