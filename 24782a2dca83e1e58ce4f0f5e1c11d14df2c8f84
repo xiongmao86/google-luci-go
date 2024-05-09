@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e51bc00_571e2dc3",
+        "filename": "common/testing/ftt/test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-09T00:30:57Z",
+      "side": 1,
+      "message": "This case is too complicated and should be extracted to a helper function. Can be done in another CL.",
+      "revId": "24782a2dca83e1e58ce4f0f5e1c11d14df2c8f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9723c54a_6c024326",
+        "filename": "common/testing/ftt/test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-09T00:30:57Z",
+      "side": 1,
+      "message": "This case is also too complicated and can be extracted to a helper function.",
+      "revId": "24782a2dca83e1e58ce4f0f5e1c11d14df2c8f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
