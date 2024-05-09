@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc75fba_cdebf92b",
+        "filename": "analysis/internal/services/resultingester/ingest_for_exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-09T23:57:05Z",
+      "side": 1,
+      "message": "Q: why ForExoneration? Will the results in the table be useful for something else in the future?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f57ace39_aa9bbb51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/resultingester/ingest_for_exoneration.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "// IngestForExoneration is a task queue for ingesting test results for\n// exoneration analysis.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cfeae3fb330773b30a3021ec9da3f8fd9f55260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d177095_eb48613e",
+        "filename": "analysis/internal/services/resultingester/orchestrator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-09T23:57:05Z",
+      "side": 1,
+      "message": "when would this happen?\nmaybe also explain in comment why this is not a hard error?",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "cfeae3fb330773b30a3021ec9da3f8fd9f55260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26236972_6bf47da1",
+        "filename": "analysis/internal/services/resultingester/orchestrator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-09T23:57:05Z",
+      "side": 1,
+      "message": "Should this be \"Invocation\"?",
+      "range": {
+        "startLine": 164,
+        "startChar": 38,
+        "endLine": 164,
+        "endChar": 52
+      },
+      "revId": "cfeae3fb330773b30a3021ec9da3f8fd9f55260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
