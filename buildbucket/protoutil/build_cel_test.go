@@ -167,16 +167,24 @@ func TestBuildCel(t *testing.T) {
 				"a": `build.summary_markdown`,
 				"b": `"random_string_literal"`,
 				"c": `build.cancellation_markdown`,
+				"d": `build.tags.get_value("os")`,
 			})
 			So(err, ShouldBeNil)
 			b := &pb.Build{
 				SummaryMarkdown:      "summary",
 				CancellationMarkdown: "cancel",
+				Tags: []*pb.StringPair{
+					{
+						Key:   "os",
+						Value: "mac",
+					},
+				},
 			}
 			expected := map[string]string{
 				"a": "summary",
 				"b": "random_string_literal",
 				"c": "cancel",
+				"d": "mac",
 			}
 			out, err := smbc.Eval(b)
 			So(err, ShouldBeNil)
@@ -187,9 +195,73 @@ func TestBuildCel(t *testing.T) {
 				"a": "",
 				"b": "random_string_literal",
 				"c": "",
+				"d": "",
 			}
 			So(err, ShouldBeNil)
 			So(out, ShouldResemble, expected)
+		})
+	})
+
+	Convey("tags", t, func() {
+		Convey("has_key", func() {
+			bbc, err := NewBoolBuildCel([]string{`build.tags.has_key("os")`})
+			So(err, ShouldBeNil)
+			Convey("not matched", func() {
+				b := &pb.Build{
+					Tags: []*pb.StringPair{
+						{
+							Key:   "key",
+							Value: "value",
+						},
+					},
+				}
+				pass, err := bbc.Eval(b)
+				So(err, ShouldBeNil)
+				So(pass, ShouldBeFalse)
+			})
+			Convey("matched", func() {
+				b := &pb.Build{
+					Tags: []*pb.StringPair{
+						{
+							Key:   "os",
+							Value: "Mac",
+						},
+					},
+				}
+				pass, err := bbc.Eval(b)
+				So(err, ShouldBeNil)
+				So(pass, ShouldBeTrue)
+			})
+		})
+		Convey("get_value", func() {
+			bbc, err := NewStringMapBuildCel(map[string]string{"os": `build.tags.get_value("os")`})
+			So(err, ShouldBeNil)
+			Convey("not found", func() {
+				b := &pb.Build{
+					Tags: []*pb.StringPair{
+						{
+							Key:   "key",
+							Value: "value",
+						},
+					},
+				}
+				res, err := bbc.Eval(b)
+				So(err, ShouldBeNil)
+				So(res, ShouldResemble, map[string]string{"os": ""})
+			})
+			Convey("found", func() {
+				b := &pb.Build{
+					Tags: []*pb.StringPair{
+						{
+							Key:   "os",
+							Value: "Mac",
+						},
+					},
+				}
+				res, err := bbc.Eval(b)
+				So(err, ShouldBeNil)
+				So(res, ShouldResemble, map[string]string{"os": "Mac"})
+			})
 		})
 	})
 }
