@@ -204,7 +204,7 @@ func TestBuildCel(t *testing.T) {
 
 	Convey("tags", t, func() {
 		Convey("has_key", func() {
-			bbc, err := NewBoolBuildCel([]string{`build.tags.has_key("os")`})
+			bbc, err := NewBoolBuildCel([]string{`build.tags.has_key("os")`, `build.tags.exists(t, t.key=="os")`})
 			So(err, ShouldBeNil)
 			Convey("not matched", func() {
 				b := &pb.Build{
