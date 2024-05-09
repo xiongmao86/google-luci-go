@@ -47,18 +47,6 @@ func NewBuildCelEnv() (*BuildCelEnv, error) {
 		cel.Types(bldMsg, spM),
 		cel.Variable("build", cel.ObjectType(fullName(bldMsg))),
 		cel.Function(
-			"has_key",
-			cel.MemberOverload(
-				"string_pairs_has_key",
-				[]*cel.Type{
-					cel.ListType(cel.ObjectType(fullName(spM))),
-					cel.StringType,
-				},
-				cel.BoolType,
-				cel.BinaryBinding(stringPairsHasKey),
-			),
-		),
-		cel.Function(
 			"get_value",
 			cel.MemberOverload(
 				"string_pairs_get_value",
@@ -211,19 +199,7 @@ func (smbs *StringMapBuildCel) Eval(b *pb.Build) (map[string]string, error) {
 	return outVal.(map[string]string), nil
 }
 
-// stringPairsHasKey implements the custom function
-// `build.tags.has_key("key") bool`.
-func stringPairsHasKey(strPairsVal ref.Val, keyVal ref.Val) ref.Val {
-	sPirs := strPairsVal.(traits.Lister)
-	key := string(keyVal.(types.String))
-	for it := sPirs.Iterator(); it.HasNext() == types.True; {
-		sp := it.Next().Value().(*pb.StringPair)
-		if sp.Key == key {
-			return types.True
-		}
-	}
-	return types.False
-}
+// customization functions.
 
 // stringPairsGetValue implements the custom function
 // `build.tags.get_value("key") string`.
