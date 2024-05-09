@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9686122b_3970b7df",
+        "filename": "swarming/server/cursor/cursor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-05-09T14:19:28Z",
+      "side": 1,
+      "message": "We should probably remove TP from this comment too.",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 47
+      },
+      "revId": "b52ea3df70ed0f79c7aa65d2fe2b688d3db6477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
