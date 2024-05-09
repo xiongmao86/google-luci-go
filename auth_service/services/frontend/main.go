@@ -121,6 +121,12 @@ func main() {
 		rpcpb.RegisterChangeLogsServer(srv, &changelogs.Server{})
 		rpcpb.RegisterReplicasServer(srv, &replicas.Server{})
 
+		// Register pPRC servers.
+		srv.ConfigurePRPC(func(s *prpc.Server) {
+			// Allow cross-origin calls.
+			s.AccessControl = prpc.AllowOriginAll
+		})
+
 		// The middleware chain applied to all plain HTTP routes.
 		mw := router.MiddlewareChain{
 			templates.WithTemplates(prepareTemplates(&srv.Options)),
