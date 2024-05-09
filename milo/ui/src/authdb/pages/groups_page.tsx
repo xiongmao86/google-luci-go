@@ -11,9 +11,15 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
+import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
+import { GroupsClientImpl } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 
 export function GroupsPage() {
+  const client = usePrpcServiceClient({
+    host: SETTINGS.authService.host,
+    ClientImpl: GroupsClientImpl,
+  });
+  console.log(client.ListGroups({}));
   return (
     <div>Groups Page</div>
   );
