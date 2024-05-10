@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53980beb_525aa705",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-05-10T01:36:56Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix auth_service/services/frontend` to fix this.\n\nPlease fix.",
+      "parentUuid": "bc420e8b_c6a42fb7",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "1a03808f37094833022e7fbba2d9a8f01b6fe59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
