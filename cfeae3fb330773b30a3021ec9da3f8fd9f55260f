@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e7abe8_79755ffc",
+        "filename": "analysis/internal/services/resultingester/ingest_for_exoneration.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T06:41:53Z",
+      "side": 1,
+      "message": "It is only there for exoneration for now, so the retention is also very short (14 days). If it changes, I guess we can rename it then? 😊",
+      "parentUuid": "4cc75fba_cdebf92b",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "cfeae3fb330773b30a3021ec9da3f8fd9f55260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d177095_eb48613e",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebf9f69_ae9e8bbd",
+        "filename": "analysis/internal/services/resultingester/orchestrator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T06:41:53Z",
+      "side": 1,
+      "message": "The invocation was deleted due to a TTL, perhaps. It is not terribly likely but there is no point retrying.\nAgree that this should be a hard error, updated.",
+      "parentUuid": "8d177095_eb48613e",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "cfeae3fb330773b30a3021ec9da3f8fd9f55260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26236972_6bf47da1",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-05-09T23:57:05Z",
       "side": 1,
       "message": "Should this be \"Invocation\"?",
+      "range": {
+        "startLine": 164,
+        "startChar": 38,
+        "endLine": 164,
+        "endChar": 52
+      },
+      "revId": "cfeae3fb330773b30a3021ec9da3f8fd9f55260f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cda380_0448f06d",
+        "filename": "analysis/internal/services/resultingester/orchestrator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T06:41:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26236972_6bf47da1",
       "range": {
         "startLine": 164,
         "startChar": 38,
