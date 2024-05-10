@@ -16,6 +16,407 @@
       "message": "PTAL",
       "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1289fcd_931707a2",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T00:44:58Z",
+      "side": 1,
+      "message": "nit: CEL everywhere, it is an acronym (Common Expression Language)\n\nper Go conventions, this also means BuildCELEnv and so on",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f82a36ba_ef6f348d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "// BuildCelEnv is a CEL environment with Build proto as its variable.\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "// NewBuildCelEnv creates a CEL environment to work with Build proto.\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "// Compile parses and checks the expression `expr` against the CEL type in build\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "// If succeed, it will return the compiled CEL.Ast (Abstract Syntax Tree) for\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "// Program generates an evaluable instance of the Ast within BuildCELEnv.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6a0b7a_d150b102",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T00:44:58Z",
+      "side": 1,
+      "message": "`errors.Annotate(iss.Err(), \"failed to compile\").Err()`",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c63508d_08dd0dfc",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T00:44:58Z",
+      "side": 1,
+      "message": "This is weird. Perhaps https://pkg.go.dev/github.com/google/cel-go@v0.20.1/common/types#Type.IsExactType would be better. I also suspect simple `\u003d\u003d` might work too (usually there\u0027s some kind of a type registry that deduplicated identical types into one).",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b4e5bb2_17045a9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\tif !ast.OutputType().IsAssignableTo(celType) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f6aee4_f85c96a0",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T00:44:58Z",
+      "side": 1,
+      "message": "Type implements String. I think \"%s\" would work better here. I believe %v might print some internal guts of the Type which we don\u0027t care about.",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087bd231_142be674",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T00:44:58Z",
+      "side": 1,
+      "message": "We should reuse this instead of creating it each time. In fact, it can just be a global variable initialized in init().\n\nIt basically encodes types of our protos. They do not change.",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e47c6789_8895d613",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "var buildCelEnv *cel.Env\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "func init() {\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\tvar err error\n\tbuildCelEnv, err \u003d cel.NewEnv(\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\tpanic(err)\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "func Compile(expr string, celType *cel.Type) (*cel.Ast, error) {\n\tast, iss :\u003d buildCelEnv.Compile(expr)\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "// Program generates an evaluable instance of the Ast within buildCelEnv.\nfunc Program(ast *cel.Ast) (cel.Program, error) {\n\treturn buildCelEnv.Program(ast)\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\tprg *cel.Program\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\tast, err \u003d Compile(expr, celType)\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "\tbc.prg, err \u003d Program(ast)\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\treturn bc.prg.Eval(map[string]any{ // TODO(crbug.com/1420411): Use protoreflect.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca76f0d_58a6782f",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T00:44:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure what is the intention of this function, but I suspect it needs more escaping.\n\nE.g. `[]string{\"has(a) || has(b)\", \"has(c)\"}` would result in `has(a) || (has(b) \u0026\u0026 has(c))`, but it should be `(has(a) || has(b)) \u0026\u0026 has(c)`.\n\nSee also my comment below about \"{...}\". I think here we have the exact same problem and can use the same solution (i.e. check individual subexpressions evaluate to `bool` first, and only then do `(expr[0]) \u0026\u0026 (expr[1]) \u0026\u0026 ...` to make sure there\u0027s no funky business with injections).",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a93e40ea_6155806b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\texpr :\u003d strings.Join(predicates, \" \u0026\u0026 \") // TODO(crbug.com/1423151): escape the predicates.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259bfbe5_47df0ff1",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T00:44:58Z",
+      "side": 1,
+      "message": "This is abusable (i.e. a value can be constructed such that it \"closes\" the \"}\" and then does something else, similar to how SQL injections are done).\n\nNot sure how much it matters here...\n\nBut the correct approach would be to compile individual values into *cal.Ast (can also verify they end up having string result while doing so) and then build the dict expression AST out of them. It seems to be possible using `cel.AstToParsedExpr`, then making a new proto representing `{...}`, and then converting back to ast via `cal.ParsedExprToAst`.\n\nAlternatively, just checking individual map values can be successfully compiled into string-valued expressions should probably be good enough. If they are valid CEL expressions already, \"{...}\" constructed using string math is most likely what we expect (not sure, depends on CEL grammar).",
+      "range": {
+        "startLine": 166,
+        "startChar": 26,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13a9b93d_9c7517f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "\t\texpr +\u003d fmt.Sprintf(\"%q:%q\", k, v)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
