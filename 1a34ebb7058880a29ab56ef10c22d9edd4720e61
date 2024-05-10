@@ -16,6 +16,23 @@
       "message": "Please review.",
       "revId": "1a34ebb7058880a29ab56ef10c22d9edd4720e61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfdc517_93ef432e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T00:52:43Z",
+      "side": 1,
+      "message": "Regenerate protos too? with `go generate`?",
+      "revId": "1a34ebb7058880a29ab56ef10c22d9edd4720e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
