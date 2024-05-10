@@ -26,6 +26,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ebf8c6c_01207162",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-10T20:57:32Z",
+      "side": 1,
+      "message": "typo: failed\n\n-----------\nnit; I\u0027d just return `err` without the annotation. The function name is `Compile`, and `failed to compile` doesn\u0027t seem to add additional value. For example, the error message would look like\n\n`error compiling expression %q: failed to compile: expected a comma at L12`.\n\nThe below message is informative enough.\n`error compiling expression %q: expected a comma at L12`.",
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f823761_a7dd1063",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-10T20:57:32Z",
+      "side": 1,
+      "message": "missing comma",
+      "range": {
+        "startLine": 118,
+        "startChar": 16,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d58a0e0d_75f680dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "//   - Note that, because input/output properties are Struct, we have to cast\n"
+            },
+            {
+              "path": "buildbucket/protoutil/build_cel.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "//   - Note that, because input/output properties are Struct, we have to cast\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06b8fd2d_d7eb3af0",
         "filename": "buildbucket/protoutil/build_cel.go",
         "patchSetId": 13
