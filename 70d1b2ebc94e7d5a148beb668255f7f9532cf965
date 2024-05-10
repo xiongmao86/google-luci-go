@@ -1,0 +1,646 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43e5f90_48934b34",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "nit: Please add a method comment.",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d622ba9f_aaead68d",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "As this method is essentially the same as the one above, but minus the RBECAS Hash,\ncan we drop this method and name the new method Read() ?\n\nThen we can also get a test for ~free...",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9db2a776_a88a1f5d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/artifact.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/artifacts/artifact.go",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"RBECASHash\":  \u0026ret.RBECASHash,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2cbf0f_457b27e6",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "22f4395e_716aea4c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c179ed_b7609666",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/internal/artifacts` to fix this.\n\nPlease fix.",
+      "parentUuid": "acaa11ba_b3a7b1f7",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3244ad_ad2a4bcd",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "maybe: ToLogLines",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd58082c_99553d08",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/artifact_line.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "// ToLogLines retrieves and processes an artifact and returns\n"
+            },
+            {
+              "path": "resultdb/internal/artifacts/artifact_line.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "func ToLogLines(artifactId string, contentType string, content []byte, year int) ([]*pb.ArtifactLine, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5fa456_b056210b",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "\u003e ST1003: func parameter artifactId should be artifactID\n\nPlease fix.",
+      "parentUuid": "058fc7fb_a1f3eb1b",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887b6bc1_cfdd29c5",
+        "filename": "resultdb/internal/artifacts/artifact_line_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "typo: TestProcessLine",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 352,
+        "endChar": 19
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86a0406_cc71e720",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix resultdb/internal/services/resultdb` to fix this.\n\nPlease fix.",
+      "parentUuid": "221a19b8_4171adf8",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87345dea_fe3c96b8",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "\u003e ST1003: var invId should be invID\n\nPlease fix.",
+      "parentUuid": "761f734a_97d44355",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f77d29a_2c9988ab",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "maybe nest inside ArtifactLine or rename LogLineSeverity to avoid polluting resultdb.v1 namespace with a name that might also be useful in other contexts.",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a18fea9_c38938f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "  LogLineSeverity severity \u003d 3;\n"
+            },
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "}\n\nenum LogLineSeverity {\n  SEVERITY_UNSPECIFIED \u003d 0;\n  VERBOSE \u003d 10;\n  TRACE \u003d 20;\n  DEBUG \u003d 30;\n  INFO \u003d 40;\n  NOTICE \u003d 50;\n  WARNING \u003d 60;\n  ERROR \u003d 70;\n  CRITICAL \u003d 80;\n  FATAL \u003d 90;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f76c0ff_8383561d",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "optional: Nest inside ArtifactLine or we may wish to prefix these with SEVERITY_ as they are names that are fairly generic and are at risk of naming conflicts with other enum values/types we way wish to add in future",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b979079c_372ed5e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "  SEVERITY_VERBOSE \u003d 10;\n  SEVERITY_TRACE \u003d 20;\n  SEVERITY_DEBUG \u003d 30;\n  SEVERITY_INFO \u003d 40;\n  SEVERITY_NOTICE \u003d 50;\n  SEVERITY_WARNING \u003d 60;\n  SEVERITY_ERROR \u003d 70;\n  SEVERITY_CRITICAL \u003d 80;\n  SEVERITY_FATAL \u003d 90;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04112c69_bad91b15",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "optional: specify if this is zero-based or one-based",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f27748_dc4b72bc",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "maybe: Extraction is best effort only.\n(reads a little better?)",
+      "range": {
+        "startLine": 106,
+        "startChar": 45,
+        "endLine": 106,
+        "endChar": 82
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119f982b_ebf24386",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "maybe: Extraction is best effort only.",
+      "range": {
+        "startLine": 109,
+        "startChar": 40,
+        "endLine": 109,
+        "endChar": 76
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8a2c02_69a61497",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "delete trailing whitespace.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef3cf79_34802968",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "optional: string, as we support UTF-8 only and proto strings support UTF-8? (if we get any weird code points we could drop them?)\nor maybe explain why if we can\u0027t do that.\n\nDoes this include or not include the severity and timestamp info?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5135d71_6b5ae43b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  string content \u003d 4;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1aca93f_5a92caef",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "Recommend:\n```\n  // Retrieve log lines for this artifact.\n  // Format: invocations/{INVOCATION_ID}/artifacts/\u003cinsert rest of format\u003e OR \n  // \u003cinsert other artifact resource name format\u003e.\n```",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4de1ebc_8470ceee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 409,
+                "endChar": 0
+              },
+              "replacement": "  // Retrieve log lines for this artifact.\n  // Format: invocations/{INVOCATION_ID}/artifacts/\u003cinsert rest of format\u003e\n  // OR\n  // \u003cinsert other artifact resource name format\u003e.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ffc5c1_c03f2cc0",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "Recommend following template elsewhere in this file:\n```\n  // The maximum number of log lines to return.\n  //\n  // The service may return fewer than this value.\n  // If unspecified, at most \u003cinsert default\u003e lines will be returned.\n  // The maximum value is \u003cinsert max\u003e; values above \u003cinsert max\u003e will be coerced to \u003cinsert max\u003e.\n```",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db166a0d_cc1606d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 411,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "  // The maximum number of log lines to return.\n  //\n  // The service may return fewer than this value.\n  // If unspecified, at most 100 lines will be returned.\n  // The maximum value is 1000; values above 1000 will be coerced to 1000.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef14303_fa202e3b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "We have a good template elsewhere in this file:\n```\n  // A page token, received from a previous `ListArtifactLines` call.\n  // Provide this to retrieve the subsequent page.\n  //\n  // When paginating, all other parameters provided to `ListArtifactLines` MUST\n  // match the call that provided the page token.\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "b6c6476f_c8542dcc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 415,
+                "endChar": 0
+              },
+              "replacement": "  // A page token, received from a previous `ListArtifactLines` call.\n  // Provide this to retrieve the subsequent page.\n  //\n  // When paginating, all other parameters provided to `ListArtifactLines`\n  // MUST match the call that provided the page token.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a7afa9_d9ec7562",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "Recommend:\n```\nThe log lines in the artifact.\n```",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee43521_f9dda38c",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T07:12:06Z",
+      "side": 1,
+      "message": "Recommend\n```\n  // A token, which can be sent as `page_token` to retrieve the next page.\n  // If this field is omitted, there were no subsequent pages at the time of\n  // request.\n```",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
