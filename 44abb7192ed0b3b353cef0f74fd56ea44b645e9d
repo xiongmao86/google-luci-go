@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb2b705_e6efe44d",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-10T19:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1289fcd_931707a2",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f6a0b7a_d150b102",
@@ -112,6 +136,30 @@
       "writtenOn": "2024-05-10T00:44:58Z",
       "side": 1,
       "message": "`errors.Annotate(iss.Err(), \"failed to compile\").Err()`",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5c163b_7f7e35c6",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-10T19:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6a0b7a_d150b102",
       "range": {
         "startLine": 60,
         "startChar": 14,
@@ -163,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfef575_09948ddc",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-10T19:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c63508d_08dd0dfc",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07f6aee4_f85c96a0",
@@ -176,6 +248,30 @@
       "writtenOn": "2024-05-10T00:44:58Z",
       "side": 1,
       "message": "Type implements String. I think \"%s\" would work better here. I believe %v might print some internal guts of the Type which we don\u0027t care about.",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294e4164_1a4a9383",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-10T19:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f6aee4_f85c96a0",
       "range": {
         "startLine": 63,
         "startChar": 36,
@@ -337,6 +433,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d6e359_8076a865",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-10T19:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "087bd231_142be674",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca76f0d_58a6782f",
@@ -378,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba32cdbb_d4833818",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-10T19:24:56Z",
+      "side": 1,
+      "message": "Ah yes... I missed the sequence of and/or here...\n\nAnd about checking individual subexpressions, I was planning to do that in builder config validation, and assumed that then when building BoolBuildCEL and StringMapBuildCEL we don\u0027t need to do that with currently known usage. But since I made it public, we may have new usage in the future. so I indeed need to move the subexpression validations here.",
+      "parentUuid": "eca76f0d_58a6782f",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "259bfbe5_47df0ff1",
@@ -415,6 +559,30 @@
           ]
         }
       ],
+      "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e178bcb_803e7461",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-10T19:24:56Z",
+      "side": 1,
+      "message": "Done. I checked each sub expression and then constructed the expression - there\u0027s an id attached to each parsed sub expression and I don\u0027t find a good way to merge the sub expressions with updated ids.",
+      "parentUuid": "259bfbe5_47df0ff1",
+      "range": {
+        "startLine": 166,
+        "startChar": 26,
+        "endLine": 166,
+        "endChar": 28
+      },
       "revId": "44abb7192ed0b3b353cef0f74fd56ea44b645e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
