@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762f1386_1fbdf182",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-10T00:26:29Z",
+      "side": 0,
+      "message": "I feel like it makes more sense to put this in test runner rather than resultdb so remove it from here. Let me know what you think.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 47
+      },
+      "revId": "8d6ab85d65435ef995343fa54d8e004cd19e751b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
