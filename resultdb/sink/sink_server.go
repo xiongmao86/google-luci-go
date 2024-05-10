@@ -246,3 +246,21 @@ func (s *sinkServer) ReportInvocationLevelArtifacts(ctx context.Context, in *sin
 
 	return &emptypb.Empty{}, nil
 }
+
+// UpdateInvocation implement sinkpb.SinkServer
+func (s *sinkServer) UpdateInvocation(ctx context.Context, sinkin *sinkpb.UpdateInvocationRequest) (*sinkpb.Invocation, error) {
+	inv, err = s.cfg.Recorder.UpdateInvocation(ctx, &pb.UpdateInvocationRequest{
+		Invocation: &pb.Invocation{
+			Name: pbutil.InvocationName(s.cfg.invocationID),
+			ExtendedProperties: sinkin.Invocation.GetExtendedProperties(),
+		},
+		UpdateMask: sinkin.GetUpdateMask(),
+	})
+	if err != nil {
+		return nil, err
+	}
+	ret = &sinkpb.Invocation{
+		ExtendedProperties: inv.GetExtendedProperties,
+	}
+	return ret, nil
+}

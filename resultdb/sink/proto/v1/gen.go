@@ -14,5 +14,5 @@
 
 package sinkpb
 
-//go:generate cproto
+//go:generate cproto -use-grpc-plugin
 //go:generate svcdec -type SinkServer

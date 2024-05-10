@@ -260,11 +260,6 @@ message Invocation {
   // The size of each value is limited to <= 20,000 bytes.
   // The total size of the map (as measured by proto.Size())
   // is limited to <= 100,000 bytes.
-  //
-  // Valid field masks:
-  //  * extended_properties
-  //  * extended_properties.exception_occurances
-  //  * extended_properties.test_script_metrics
   map<string, google.protobuf.Struct> extended_properties = 22;
 }
 
