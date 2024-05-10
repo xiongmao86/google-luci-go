@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e9f1e7_7139d7ec",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T20:21:49Z",
+      "side": 1,
+      "message": "Does it need to be public?\n\nWe can just make `var Env *BuildCELEnv` public instead.\n\nOr just make functions global (if you want them to be callable from outside the package):\n\n```\nfunc CompileCEL(...) (*cel.Ast, error) {\n  return env.compile(...)\n}\n```\n\nOr just don\u0027t expose this at all and keep only BoolBuildCEL and StringMapBuildCEL as public API.\n\nAn API should be hard to misuse. I consider constructing (identical) copies of BuildCELEnv to be a misuse, thus I think we should not expose this publicly.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b8fd2d_d7eb3af0",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T20:21:49Z",
+      "side": 1,
+      "message": "nit: `merr[i] \u003d env.Compile(...)`",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8c2753_4d5b8b9c",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-10T20:21:49Z",
+      "side": 1,
+      "message": "Same as above:\n\n```\nfor i, s :\u003d range ... {\n  merr[i] \u003d env.Compile(...)\n}\n```",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
