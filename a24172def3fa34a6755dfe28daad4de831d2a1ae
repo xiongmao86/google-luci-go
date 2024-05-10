@@ -44,6 +44,24 @@
       ],
       "revId": "a24172def3fa34a6755dfe28daad4de831d2a1ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "604d4a12_9c06470b",
+        "filename": "common/testing/truth/should/string.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-10T01:30:21Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3ff0ff69_352c45e3",
+      "revId": "a24172def3fa34a6755dfe28daad4de831d2a1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
