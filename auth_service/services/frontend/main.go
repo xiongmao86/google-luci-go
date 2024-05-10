@@ -57,6 +57,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/replicas"
 	"go.chromium.org/luci/auth_service/services/frontend/subscription"
 
+	"go.chromium.org/luci/grpc/prpc"
 	// Ensure registration of validation rules.
 	_ "go.chromium.org/luci/auth_service/internal/configs/validation"
 	// Store auth sessions in the datastore.
@@ -120,6 +121,12 @@ func main() {
 		rpcpb.RegisterAuthDBServer(srv, authdbServer)
 		rpcpb.RegisterChangeLogsServer(srv, &changelogs.Server{})
 		rpcpb.RegisterReplicasServer(srv, &replicas.Server{})
+
+		// Register pPRC servers.
+		srv.ConfigurePRPC(func(s *prpc.Server) {
+			// Allow cross-origin calls.
+			s.AccessControl = prpc.AllowOriginAll
+		})
 
 		// The middleware chain applied to all plain HTTP routes.
 		mw := router.MiddlewareChain{
