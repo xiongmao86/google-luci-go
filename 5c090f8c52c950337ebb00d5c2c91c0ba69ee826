@@ -22,6 +22,47 @@
       },
       "revId": "5c090f8c52c950337ebb00d5c2c91c0ba69ee826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1218c50f_5b026f35",
+        "filename": "resultdb/sink/sink_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T00:59:52Z",
+      "side": 1,
+      "message": "This should validate that only the extended_properties field is part of the mask?\n\nElse clients can still inadvertently wipe out other fields on the invocation.",
+      "range": {
+        "startLine": 257,
+        "startChar": 14,
+        "endLine": 257,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f2e4fa8_a77f93b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/sink/sink_server.go",
+              "range": {
+                "startLine": 252,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "\tif sinkin.GetUpdateMask() !\u003d nil {\n\t\tif !pbutil.ValidateMask(sinkin.GetUpdateMask(), sinkin.GetInvocation()) {\n\t\t\treturn nil, status.Errorf(codes.InvalidArgument, \"invalid update_mask: %s\", sinkin.GetUpdateMask())\n\t\t}\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c090f8c52c950337ebb00d5c2c91c0ba69ee826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
