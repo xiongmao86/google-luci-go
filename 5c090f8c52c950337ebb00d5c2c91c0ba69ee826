@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d1a85c_bb1f6a2e",
+        "filename": "resultdb/proto/v1/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-10T22:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20e0f98_5843c79d",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "5c090f8c52c950337ebb00d5c2c91c0ba69ee826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1218c50f_5b026f35",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "5c090f8c52c950337ebb00d5c2c91c0ba69ee826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a4b262_f57bdf41",
+        "filename": "resultdb/sink/sink_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-10T22:15:34Z",
+      "side": 1,
+      "message": "Done. Added `mask.FromFieldMask` which can detect this nicely. Also added a test case in sink_server_test.go",
+      "parentUuid": "1218c50f_5b026f35",
+      "range": {
+        "startLine": 257,
+        "startChar": 14,
+        "endLine": 257,
+        "endChar": 37
+      },
       "revId": "5c090f8c52c950337ebb00d5c2c91c0ba69ee826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

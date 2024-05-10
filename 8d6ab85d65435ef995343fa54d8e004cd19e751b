@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb89b84d_702a6144",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-10T22:15:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cabdb0a1_02b5d3fa",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 47
+      },
+      "revId": "8d6ab85d65435ef995343fa54d8e004cd19e751b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ed60b5_3e906611",
@@ -89,6 +113,24 @@
           ]
         }
       ],
+      "revId": "8d6ab85d65435ef995343fa54d8e004cd19e751b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5f927c_fa77c227",
+        "filename": "resultdb/proto/v1/recorder.mock.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-10T22:15:34Z",
+      "side": 0,
+      "message": "Sure. I found the issue was that I had a different `protoc-gen-go-grpc` binary in my `~/go`. Everything works fine after I removed that directory",
+      "parentUuid": "f7ed60b5_3e906611",
       "revId": "8d6ab85d65435ef995343fa54d8e004cd19e751b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
