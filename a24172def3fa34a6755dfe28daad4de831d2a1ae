@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff0ff69_352c45e3",
+        "filename": "common/testing/truth/should/string.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-10T01:28:22Z",
+      "side": 1,
+      "message": "string",
+      "fixSuggestions": [
+        {
+          "fixId": "5a12365a_6b254f8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/should/string.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "// BeBlank implements comparison.Func[string] and asserts that `actual` contains\n"
+            },
+            {
+              "path": "common/testing/truth/should/string.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "// NotBeBlank implements comparison.Func[string] and asserts that `actual`\n// contains at least one non-whitespace char.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a24172def3fa34a6755dfe28daad4de831d2a1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
