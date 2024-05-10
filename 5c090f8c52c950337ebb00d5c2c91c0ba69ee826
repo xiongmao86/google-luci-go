@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20e0f98_5843c79d",
+        "filename": "resultdb/proto/v1/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-10T00:57:57Z",
+      "side": 1,
+      "message": "please delete",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "5c090f8c52c950337ebb00d5c2c91c0ba69ee826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
