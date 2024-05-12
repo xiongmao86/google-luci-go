@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2508b9_80a785d8",
+        "filename": "resultdb/sink/sink_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-12T22:55:00Z",
+      "side": 1,
+      "message": "tiny nit: Add a comment to say we are running this method (but ignoring its result) to validate the mask only refers to fields in the proto?",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0671a229_79f2d965",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/sink/sink_server.go",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "\t// We are running this method (but ignoring its result) to\n\t// validate the update_mask.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6a778b246894034e70161557584ef44bd651bf43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
