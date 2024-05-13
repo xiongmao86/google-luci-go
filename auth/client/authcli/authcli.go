@@ -84,6 +84,7 @@ package authcli
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -349,7 +350,13 @@ func (c *loginRun) Run(a subcommands.Application, _ []string, env subcommands.En
 		fmt.Fprintf(os.Stderr, "Login failed: %s\n", err)
 		return ExitCodeBadLogin
 	}
-	return checkToken(ctx, &opts, authenticator)
+	tokenInfo, exitCode, err := tokenInfo(ctx, &opts, authenticator)
+	if err != nil {
+		fmt.Fprint(os.Stderr, err)
+		return exitCode
+	}
+	exitCode = tokenHumanFriendly(tokenInfo, exitCode)
+	return exitCode
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -422,6 +429,7 @@ func SubcommandInfoWithParams(params CommandParams) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &infoRun{}
 			c.registerBaseFlags(params)
+			c.Flags.BoolVar(&c.json, "json", false, "Whether to output as JSON.")
 			return c
 		},
 	}
@@ -429,25 +437,68 @@ func SubcommandInfoWithParams(params CommandParams) *subcommands.Command {
 
 type infoRun struct {
 	commandRunBase
+	json bool
 }
 
 func (c *infoRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	formatErrForJSON := func(msg string) string {
+		data := make(map[string]any)
+		data["error"] = msg
+		json, err := json.Marshal(msg)
+		if err != nil {
+			panic(err)
+		}
+		return string(json)
+	}
+
 	opts, err := c.flags.Options()
 	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
+		msg := err.Error()
+		if c.json {
+			msg = formatErrForJSON(err.Error())
+		}
+		fmt.Fprintln(os.Stderr, msg)
 		return ExitCodeInvalidInput
 	}
 	ctx := cli.GetContext(a, c, env)
 	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
-	switch _, err := authenticator.Client(); {
-	case err == auth.ErrLoginRequired:
-		fmt.Fprintln(os.Stderr, "Not logged in.")
+	_, err = authenticator.Client()
+	if errors.Is(err, auth.ErrLoginRequired) {
+		msg := "Not logged in."
+		if c.json {
+			msg = formatErrForJSON(msg)
+		}
+		fmt.Fprintln(os.Stderr, msg)
 		return ExitCodeNoValidToken
-	case err != nil:
-		fmt.Fprintln(os.Stderr, err)
+	} else if err != nil {
+		msg := err.Error()
+		if c.json {
+			msg = formatErrForJSON(msg)
+		}
+		fmt.Fprintln(os.Stderr, msg)
 		return ExitCodeInternalError
 	}
-	return checkToken(ctx, &opts, authenticator)
+
+	tokenInfo, exitCode, err := tokenInfo(ctx, &opts, authenticator)
+	if c.json {
+		if err != nil {
+			fmt.Fprintln(os.Stderr, formatErrForJSON(err.Error()))
+			return exitCode
+		}
+		json, err := json.Marshal(tokenInfo)
+		if err != nil {
+			panic(err)
+		}
+		fmt.Fprintln(os.Stderr, string(json))
+		return exitCode
+	} else {
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return exitCode
+		}
+		exitCode = tokenHumanFriendly(tokenInfo, exitCode)
+	}
+	return exitCode
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -744,29 +795,84 @@ func (c *contextRun) Run(a subcommands.Application, args []string, env subcomman
 
 ////////////////////////////////////////////////////////////////////////////////
 
-// checkToken prints information about the token carried by the authenticator.
+// tokenHumanFriendly prints human-friendly information about the token carried by the authenticator.
 //
 // Prints errors to stderr and returns corresponding process exit code.
-func checkToken(ctx context.Context, opts *auth.Options, a *auth.Authenticator) int {
+func tokenHumanFriendly(tokenInfo *TokenInfo, exitCode int) int {
+	if tokenInfo.IDToken != nil {
+		fmt.Printf("Logged in as %s.\n\n", tokenInfo.IDToken.Email)
+		fmt.Printf("ID token details:\n")
+		fmt.Printf("  Issuer: %s\n", tokenInfo.IDToken.Issuer)
+		fmt.Printf("  Subject: %s\n", tokenInfo.IDToken.Subject)
+		fmt.Printf("  Audience: %s\n", tokenInfo.IDToken.Audience)
+		return exitCode
+	}
+
+	if tokenInfo.OAuthToken != nil {
+		if tokenInfo.OAuthToken.Email != "" {
+			fmt.Printf("Logged in as %s.\n\n", tokenInfo.OAuthToken.Email)
+		} else if tokenInfo.OAuthToken.UID != "" {
+			fmt.Printf("Logged in as uid %q.\n\n", tokenInfo.OAuthToken.UID)
+		}
+		fmt.Printf("OAuth token details:\n")
+		fmt.Printf("  Client ID: %s\n", tokenInfo.OAuthToken.ClientID)
+		fmt.Printf("  Scopes:\n")
+		for _, scope := range tokenInfo.OAuthToken.Scopes {
+			fmt.Printf("    %s\n", scope)
+		}
+		return exitCode
+	}
+
+	fmt.Fprintln(os.Stderr, "Internal error checking token details, unrecognized type?")
+	return ExitCodeInternalError
+}
+
+// TokenInfo represents information about an authentication token.
+type TokenInfo struct {
+	IDToken    *IDTokenInfo    `json:"id_token,omitempty"`
+	OAuthToken *OAuthTokenInfo `json:"oauth_token,omitempty"`
+}
+
+// IDTokenInfo contains claims from an ID token.
+type IDTokenInfo struct {
+	Email    string `json:"email"`
+	Issuer   string `json:"issuer"`
+	Subject  string `json:"subject"`
+	Audience string `json:"audience"`
+}
+
+// OAuthTokenInfo contains details about an OAuth access token.
+type OAuthTokenInfo struct {
+	Email    string   `json:"email,omitempty"`
+	UID      string   `json:"uid,omitempty"`
+	ClientID string   `json:"client_id"`
+	Scopes   []string `json:"scopes"`
+}
+
+// tokenInfo provides information about the token carried by the authenticator.
+//
+// Returns a struct that can be serialized to a JSON object and an exit code.
+func tokenInfo(ctx context.Context, opts *auth.Options, a *auth.Authenticator) (*TokenInfo, int, error) {
+	tokenInfo := &TokenInfo{}
+
 	// Grab the active token.
 	tok, err := a.GetAccessToken(time.Minute)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Can't grab an access token: %s\n", err)
-		return ExitCodeNoValidToken
+		return tokenInfo, ExitCodeNoValidToken, fmt.Errorf("can't grab an access token: %w", err)
 	}
 
 	if opts.UseIDTokens {
 		// When using ID tokens, decode the claims and show some interesting ones.
 		claims, err := internal.ParseIDTokenClaims(tok.AccessToken)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Failed to decode ID token: %s\n", err)
-			return ExitCodeNoValidToken
+			return tokenInfo, ExitCodeNoValidToken, fmt.Errorf("failed to decode ID token: %w", err)
 		}
-		fmt.Printf("Logged in as %s.\n\n", claims.Email)
-		fmt.Printf("ID token details:\n")
-		fmt.Printf("  Issuer: %s\n", claims.Iss)
-		fmt.Printf("  Subject: %s\n", claims.Sub)
-		fmt.Printf("  Audience: %s\n", claims.Aud)
+		tokenInfo.IDToken = &IDTokenInfo{
+			Email:    claims.Email,
+			Issuer:   claims.Iss,
+			Subject:  claims.Sub,
+			Audience: claims.Aud,
+		}
 	} else {
 		// When using access tokens, ask the Google endpoint for details of the
 		// token.
@@ -774,24 +880,23 @@ func checkToken(ctx context.Context, opts *auth.Options, a *auth.Authenticator) 
 			AccessToken: tok.AccessToken,
 		})
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Failed to call token info endpoint: %s\n", err)
-			if err == googleoauth.ErrBadToken {
-				return ExitCodeNoValidToken
+			err = fmt.Errorf("failed to call token info endpoint: %w", err)
+			if errors.Is(err, googleoauth.ErrBadToken) {
+				return tokenInfo, ExitCodeNoValidToken, err
 			}
-			return ExitCodeInternalError
+			return tokenInfo, ExitCodeInternalError, err
+		}
+		oauthTokenInfo := &OAuthTokenInfo{
+			ClientID: info.Aud,
+			Scopes:   strings.Split(info.Scope, " "),
 		}
 		if info.Email != "" {
-			fmt.Printf("Logged in as %s.\n\n", info.Email)
+			oauthTokenInfo.Email = info.Email
 		} else if info.Sub != "" {
-			fmt.Printf("Logged in as uid %q.\n\n", info.Sub)
+			oauthTokenInfo.UID = info.Sub
 		}
-		fmt.Printf("OAuth token details:\n")
-		fmt.Printf("  Client ID: %s\n", info.Aud)
-		fmt.Printf("  Scopes:\n")
-		for _, scope := range strings.Split(info.Scope, " ") {
-			fmt.Printf("    %s\n", scope)
-		}
+		tokenInfo.OAuthToken = oauthTokenInfo
 	}
 
-	return ExitCodeSuccess
+	return tokenInfo, ExitCodeSuccess, nil
 }
