@@ -40,6 +40,30 @@
       ],
       "revId": "ce9a0be5306eea3059e006cd3bdda0f9eedacb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07da8e1e_14d4fab9",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T07:55:03Z",
+      "side": 0,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5467900/comment/001a4cdc_98d594e0/",
+      "parentUuid": "00eb8989_dc38b2d7",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 442,
+        "endChar": 7
+      },
+      "revId": "ce9a0be5306eea3059e006cd3bdda0f9eedacb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -154,6 +154,30 @@
       ],
       "revId": "75a5db9017a19b4336c788d21e39fb3318ff5695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52397638_5cdbb6af",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T07:55:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "403d1777_bbbf1f3d",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 0
+      },
+      "revId": "75a5db9017a19b4336c788d21e39fb3318ff5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

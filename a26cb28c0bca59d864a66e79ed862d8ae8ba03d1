@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174cf09a_cdcaf85e",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T07:55:03Z",
+      "side": 1,
+      "message": "\u003e ST1005: error strings should not be capitalized\n\nDone",
+      "parentUuid": "4d8334dd_1b5a027b",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 856,
+        "endChar": 0
+      },
+      "revId": "a26cb28c0bca59d864a66e79ed862d8ae8ba03d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3e1ac9_11425241",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T07:55:03Z",
+      "side": 1,
+      "message": "\u003e ST1005: error strings should not be capitalized\n\nDone",
+      "parentUuid": "8fec4c81_ea9fa292",
+      "range": {
+        "startLine": 863,
+        "startChar": 0,
+        "endLine": 863,
+        "endChar": 0
+      },
+      "revId": "a26cb28c0bca59d864a66e79ed862d8ae8ba03d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0e17db_aaa0c426",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T07:55:03Z",
+      "side": 1,
+      "message": "\u003e ST1005: error strings should not be capitalized\n\nDone",
+      "parentUuid": "a3a9ae86_72c107d5",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 0
+      },
+      "revId": "a26cb28c0bca59d864a66e79ed862d8ae8ba03d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
