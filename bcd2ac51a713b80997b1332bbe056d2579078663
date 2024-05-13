@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ebb7ed_b869d9f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-13T22:44:03Z",
+      "side": 1,
+      "message": "(Also if it becomes a server-only package, there\u0027s less strict requirements for its API to be minimal. I\u0027m super nitpicky about the exported portion of the API mostly because protoutil is a relatively widely used package).",
+      "revId": "bcd2ac51a713b80997b1332bbe056d2579078663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9568825f_2428b8b6",
