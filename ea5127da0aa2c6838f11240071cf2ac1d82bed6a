@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "952a6605_7e88d812",
+        "filename": "gce/api/tasks/v1/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-13T23:10:17Z",
+      "side": 1,
+      "message": "A separate proto change CL is good for defining interfaces, etc. But in this case, I think coupling the proto change with actual code change might be better as it gives the context why we change the proto.",
+      "parentUuid": "65ab4496_3d1fe640",
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b37d75c6_034894c9",
         "filename": "gce/api/tasks/v1/tasks.proto",
         "patchSetId": 4
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b99a063_a3b47a5d",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-13T23:10:17Z",
+      "side": 1,
+      "message": "Unfortunately, they are not fully equivalent. We may have below error if replace the import:\n\n```\n# go.chromium.org/luci/gce/appengine/backend\nappengine/backend/cron.go:75:13: cannot use newPayload(k.StringID()) (value of type protoreflect.ProtoMessage) as protoiface.MessageV1 value in struct literal: protoreflect.ProtoMessage does not implement protoiface.MessageV1 (missing method ProtoMessage)\n```",
+      "parentUuid": "3b09c475_18e74221",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb7405c2_ae9f6770",
@@ -72,6 +114,30 @@
       "writtenOn": "2024-05-08T01:17:42Z",
       "side": 1,
       "message": "trigger does not copy the value, so we will lost created time.",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbd6f9b_b16914d0",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-13T23:10:17Z",
+      "side": 1,
+      "message": "This is a good catch.",
+      "parentUuid": "cb7405c2_ae9f6770",
       "range": {
         "startLine": 101,
         "startChar": 8,
@@ -107,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5bf1a79_28e1312c",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-13T23:10:17Z",
+      "side": 1,
+      "message": "Did you mean create a new field in `model.VM` or `task.CreateVM`?\n\nThe current comment of \"model.VM.Configured\" is \"// Configured is the Unix time when the GCE instance was configured.\" So I think it should be more proper to set to the time when cron runs.\n\nOr did you think that it\u0027s confusing that we set \"task.Created\" to \"Configured\"?",
+      "parentUuid": "95acc629_bacc28a4",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b97bb13d_42d8dbbb",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 4
@@ -118,6 +208,30 @@
       "writtenOn": "2024-05-08T01:17:42Z",
       "side": 1,
       "message": "is the scope only next line? then probably better to pass it directly instead of creating var which looks the same.",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 21
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ac40a2_c939e81c",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-13T23:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b97bb13d_42d8dbbb",
       "range": {
         "startLine": 277,
         "startChar": 2,
