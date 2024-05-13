@@ -70,6 +70,24 @@
       "parentUuid": "16302143_1a59a946",
       "revId": "0eff5b18d0cb40ced231e21097f6dcffa7d4543f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed415c6_48881f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-13T04:35:36Z",
+      "side": 1,
+      "message": "sure.\nIt\u0027s quite odd that even just 1% unexpected would make an 99% flaky span red.\nWe definitely want to have a better way to assign colors.\nLet\u0027s leave this to a follow up CL.",
+      "parentUuid": "4f4de9d2_45d1a55d",
+      "revId": "0eff5b18d0cb40ced231e21097f6dcffa7d4543f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
