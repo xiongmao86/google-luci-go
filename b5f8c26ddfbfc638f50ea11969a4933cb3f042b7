@@ -102,6 +102,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aae98e0_3b303e87",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T08:45:30Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "31e33abb_5bfffa8c",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 0
+      },
+      "revId": "b5f8c26ddfbfc638f50ea11969a4933cb3f042b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "527d8132_d575167e",
@@ -115,6 +139,30 @@
       "writtenOn": "2024-05-13T08:18:05Z",
       "side": 1,
       "message": "This function should focus on printing the token info. Can\u0027t this move to `tokenInfo()`?",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 0
+      },
+      "revId": "b5f8c26ddfbfc638f50ea11969a4933cb3f042b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6873c5e2_099ae00a",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T08:45:30Z",
+      "side": 1,
+      "message": "No because tokenInfo is either ID or OAuth. Simplified this function to remove errorCode logic.",
+      "parentUuid": "527d8132_d575167e",
       "range": {
         "startLine": 826,
         "startChar": 0,

@@ -88,6 +88,30 @@
       },
       "revId": "ce9a0be5306eea3059e006cd3bdda0f9eedacb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e13dfe4_1e54cf6d",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-13T08:45:30Z",
+      "side": 0,
+      "message": "Ah, that\u0027s possible. Done",
+      "parentUuid": "ea5607ff_a4b94b49",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 442,
+        "endChar": 7
+      },
+      "revId": "ce9a0be5306eea3059e006cd3bdda0f9eedacb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
