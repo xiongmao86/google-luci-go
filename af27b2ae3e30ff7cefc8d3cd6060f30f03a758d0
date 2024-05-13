@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a58482_33a34b13",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:53:52Z",
+      "side": 1,
+      "message": "What about calling `tokenInfo()` to get the info and printing it accordingly?\n\n```\ntok, exitCode :\u003d tokenInfo(ctx, \u0026opts, authenticator)\nif c.json {\n  // print JSON write as implemented now.\n} else {\n  // print default format\n}\n\nreturn exitCode\n```",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 0
+      },
+      "revId": "af27b2ae3e30ff7cefc8d3cd6060f30f03a758d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021eaa1a_b273407c",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:53:52Z",
+      "side": 1,
+      "message": "It may make sense to define a struct for this.",
+      "range": {
+        "startLine": 833,
+        "startChar": 84,
+        "endLine": 833,
+        "endChar": 98
+      },
+      "revId": "af27b2ae3e30ff7cefc8d3cd6060f30f03a758d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd8ef00_b46f5bc7",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:53:52Z",
+      "side": 1,
+      "message": "IIUC, this function doesn\u0027t do anything specific to JSON. So it can be called `tokenInfo()`.",
+      "range": {
+        "startLine": 833,
+        "startChar": 5,
+        "endLine": 833,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9cdb6914_a6159f90",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "\t\tunmarshaled, exitCode :\u003d tokenInfo(ctx, \u0026opts, authenticator)\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 793,
+                "startChar": 0,
+                "endLine": 794,
+                "endChar": 0
+              },
+              "replacement": "\tinfoUnmarshaled, exitCode :\u003d tokenInfo(ctx, opts, a)\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 830,
+                "startChar": 0,
+                "endLine": 831,
+                "endChar": 0
+              },
+              "replacement": "// tokenInfo provides information about the token carried by the authenticator.\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 833,
+                "startChar": 0,
+                "endLine": 834,
+                "endChar": 0
+              },
+              "replacement": "func tokenInfo(ctx context.Context, opts *auth.Options, a *auth.Authenticator) (map[string]any, int) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af27b2ae3e30ff7cefc8d3cd6060f30f03a758d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6291f6ae_0ac020bd",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:53:52Z",
+      "side": 1,
+      "message": "tokenInfo",
+      "range": {
+        "startLine": 834,
+        "startChar": 1,
+        "endLine": 834,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbfa1d71_73d95dbd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 834,
+                "startChar": 0,
+                "endLine": 835,
+                "endChar": 0
+              },
+              "replacement": "\ttokenInfo :\u003d make(map[string]any)\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 839,
+                "startChar": 0,
+                "endLine": 841,
+                "endChar": 0
+              },
+              "replacement": "\t\ttokenInfo[\"error\"] \u003d fmt.Sprintf(\"Can\u0027t grab an access token: %s\", err)\n\t\treturn tokenInfo, ExitCodeNoValidToken\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 847,
+                "startChar": 0,
+                "endLine": 849,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttokenInfo[\"error\"] \u003d fmt.Sprintf(\"Failed to decode ID token: %s\", err)\n\t\t\treturn tokenInfo, ExitCodeNoValidToken\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 855,
+                "startChar": 0,
+                "endLine": 856,
+                "endChar": 0
+              },
+              "replacement": "\t\ttokenInfo[\"id_token\"] \u003d idToken\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 863,
+                "startChar": 0,
+                "endLine": 864,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttokenInfo[\"error\"] \u003d fmt.Sprintf(\"Failed to call token info endpoint: %s\\n\", err)\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 865,
+                "startChar": 0,
+                "endLine": 866,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\treturn tokenInfo, ExitCodeNoValidToken\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 867,
+                "startChar": 0,
+                "endLine": 868,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn tokenInfo, ExitCodeInternalError\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 877,
+                "startChar": 0,
+                "endLine": 878,
+                "endChar": 0
+              },
+              "replacement": "\t\ttokenInfo[\"oauth_token\"] \u003d oauthToken\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 880,
+                "startChar": 0,
+                "endLine": 881,
+                "endChar": 0
+              },
+              "replacement": "\treturn tokenInfo, ExitCodeSuccess\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af27b2ae3e30ff7cefc8d3cd6060f30f03a758d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf49cfc_f39f8c4d",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:53:52Z",
+      "side": 1,
+      "message": "It might be easier to return an error with the message.",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 36
+      },
+      "revId": "af27b2ae3e30ff7cefc8d3cd6060f30f03a758d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00eb8989_dc38b2d7",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:53:52Z",
+      "side": 0,
+      "message": "Just curious, is this just a refactoring? or does this CL need this change?",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 442,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0b0b1320_4ea4149a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 442,
+                "startChar": 0,
+                "endLine": 443,
+                "endChar": 0
+              },
+              "replacement": "\t\tc.Flags.Usage() // prints usage to stderr\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ce9a0be5306eea3059e006cd3bdda0f9eedacb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
