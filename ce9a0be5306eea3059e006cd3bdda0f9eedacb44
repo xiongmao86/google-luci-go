@@ -64,6 +64,30 @@
       },
       "revId": "ce9a0be5306eea3059e006cd3bdda0f9eedacb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5607ff_a4b94b49",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T08:18:05Z",
+      "side": 0,
+      "message": "Hmm, do you mean you couldn\u0027t use `errors.Is(err, ...)` in switch-case?",
+      "parentUuid": "07da8e1e_14d4fab9",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 442,
+        "endChar": 7
+      },
+      "revId": "ce9a0be5306eea3059e006cd3bdda0f9eedacb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
