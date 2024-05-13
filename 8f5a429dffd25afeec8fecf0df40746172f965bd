@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ee2dd7_e06d7e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-13T22:34:43Z",
+      "side": 1,
+      "message": "Please make it consistent with the existing JSON output options in `token` (see `luci-auth token -help`), in particular:\n\n1. Name the flag `-json-output`.\n2. Make it accept a path or \"-\", where \"-\" means stdout.\n\nSince mistakes were made and the existing output goes to stdout already (it was never meant to be parsed btw), if `-json-output -`, suppress the existing output (replace it with the JSON). Otherwise let it write the existing text output to stdout, and new JSON output to the file specified by `-json-output`. This is how `-json-output` flag usually works elsewhere.",
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01c4d87b_a66fb2fe",
