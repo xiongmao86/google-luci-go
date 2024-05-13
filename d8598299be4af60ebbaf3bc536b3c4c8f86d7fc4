@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ac1398_7aea2846",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-13T19:19:53Z",
+      "side": 1,
+      "message": "You\u0027re right. I think we could keep only BoolBuildCEL and StringMapBuildCEL punlic - I was planning to call `Compile` in project config validation, but since now BoolBuildCEL and StringMapBuildCEL validates subexpressions already, I could just use them.",
+      "parentUuid": "76e9f1e7_7139d7ec",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ebf8c6c_01207162",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-05-10T20:57:32Z",
       "side": 1,
       "message": "typo: failed\n\n-----------\nnit; I\u0027d just return `err` without the annotation. The function name is `Compile`, and `failed to compile` doesn\u0027t seem to add additional value. For example, the error message would look like\n\n`error compiling expression %q: failed to compile: expected a comma at L12`.\n\nThe below message is informative enough.\n`error compiling expression %q: expected a comma at L12`.",
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc04ec8_be3bcbe6",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-13T19:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ebf8c6c_01207162",
       "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f54ec82_fe115a70",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-13T19:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f823761_a7dd1063",
+      "range": {
+        "startLine": 118,
+        "startChar": 16,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06b8fd2d_d7eb3af0",
@@ -115,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e11ed8_66af051f",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-13T19:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b8fd2d_d7eb3af0",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b8c2753_4d5b8b9c",
@@ -128,6 +218,30 @@
       "writtenOn": "2024-05-10T20:21:49Z",
       "side": 1,
       "message": "Same as above:\n\n```\nfor i, s :\u003d range ... {\n  merr[i] \u003d env.Compile(...)\n}\n```",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 2
+      },
+      "revId": "d8598299be4af60ebbaf3bc536b3c4c8f86d7fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fb3653_fa44cb75",
+        "filename": "buildbucket/protoutil/build_cel.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-13T19:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8c2753_4d5b8b9c",
       "range": {
         "startLine": 197,
         "startChar": 1,
