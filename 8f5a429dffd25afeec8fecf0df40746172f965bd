@@ -3,6 +3,67 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01c4d87b_a66fb2fe",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T10:26:05Z",
+      "side": 1,
+      "message": "This and L473-L465 should be able to move right after L460.",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe298c11_bb8e5062",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 461,
+                "startChar": 0,
+                "endLine": 461,
+                "endChar": 0
+              },
+              "replacement": "\tif err !\u003d nil {\n\t\tc.printError(err.Error())\n\t\treturn exitCode\n\t}\n"
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 462,
+                "startChar": 0,
+                "endLine": 466,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 477,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aae198ca_c7d5b8a5",
         "filename": "auth/client/authcli/authcli.go",
         "patchSetId": 18
