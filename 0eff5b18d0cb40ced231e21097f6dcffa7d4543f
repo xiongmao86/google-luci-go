@@ -52,6 +52,24 @@
       "parentUuid": "1cea6194_b963a558",
       "revId": "0eff5b18d0cb40ced231e21097f6dcffa7d4543f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4de9d2_45d1a55d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-13T04:33:54Z",
+      "side": 1,
+      "message": "The immediate impression is that there are lots of red blocks. \nCan we color the block based on unexpected verdict rate? \n\u003e\u003d 95% red \n\u003c 95% \u003e 5% yellow \n\u003c\u003d 5% green\n\nI am happy for it to be on a different CL.",
+      "parentUuid": "16302143_1a59a946",
+      "revId": "0eff5b18d0cb40ced231e21097f6dcffa7d4543f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
