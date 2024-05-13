@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae198ca_c7d5b8a5",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T10:17:49Z",
+      "side": 1,
+      "message": "My understanding is that `tokenInfo()` gets either IDToken or OAuthTokenInfo. So, this pattern shouldn\u0027t happen?",
+      "range": {
+        "startLine": 810,
+        "startChar": 0,
+        "endLine": 813,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd150cce_01920df7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 810,
+                "startChar": 0,
+                "endLine": 812,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f521967_0c80dae7",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T10:17:49Z",
+      "side": 1,
+      "message": "With `-json`, it prints this in `{\"id_token\": {...}}` or `{\"oauth_token\": {}}`. Is that expected format?",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 0
+      },
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
