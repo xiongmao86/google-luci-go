@@ -745,3 +745,30 @@ func TestMinQPS(t *testing.T) {
 		})
 	})
 }
+
+// TestConsumeChannel tests writing to a channel from one goroutine and reading
+// it from another.
+func TestConsumeChannel(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	ch := make(chan int)
+	go func() {
+		for i := 1000; i < 2000; i++ {
+			ch <- i
+			fmt.Printf("send: %d\n", i)
+		}
+		close(ch)
+	}()
+
+	err := ConsumeChannel[int](ctx, ch, nil, func(buf *buffer.Batch[int]) error {
+		for i, item := range buf.Data {
+			fmt.Printf("receive: %d (%d of %d in batch)\n", item.Item, i, len(buf.Data))
+		}
+		return nil
+	})
+
+	if err != nil {
+		t.Error(err)
+	}
+}
