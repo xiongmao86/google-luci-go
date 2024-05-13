@@ -12,8 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { ChevronRight, ExpandMore } from '@mui/icons-material';
-import { IconButton, TableCell, TableRow, styled } from '@mui/material';
+import { TableCell, TableRow, styled } from '@mui/material';
 import markdownIt from 'markdown-it';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 
@@ -25,7 +24,11 @@ import { defaultTarget } from '@/common/tools/markdown/plugins/default_target';
 import { reviewerLine } from '@/common/tools/markdown/plugins/reviewer_line';
 import { OutputCommit } from '@/gitiles/types';
 
-import { CommitProvider, useDefaultExpandedState } from './context';
+import {
+  CommitProvider,
+  ExpandedStateProvider,
+  useDefaultExpandedState,
+} from './context';
 
 const md = markdownIt('zero', { breaks: true, linkify: true })
   .enable(['linkify', 'newline'])
@@ -52,9 +55,11 @@ export interface CommitTableRowProps {
 export function CommitTableRow({ commit, children }: CommitTableRowProps) {
   const [defaultExpanded] = useDefaultExpandedState();
   const [expanded, setExpanded] = useState(() => defaultExpanded);
-  useEffect(() => {
-    setExpanded(defaultExpanded);
-  }, [defaultExpanded]);
+  useEffect(() => setExpanded(defaultExpanded), [defaultExpanded]);
+  const expandedState = useMemo(
+    () => [expanded, setExpanded] as const,
+    [expanded],
+  );
 
   const { descriptionHtml, changedFiles } = useMemo(
     () => ({
@@ -73,23 +78,15 @@ export function CommitTableRow({ commit, children }: CommitTableRowProps) {
   );
 
   return (
-    <>
+    <ExpandedStateProvider value={expandedState}>
       <TableRow
         sx={{
           '& > td': {
             whiteSpace: 'nowrap',
           },
+          height: '1px',
         }}
       >
-        <TableCell>
-          <IconButton
-            aria-label="toggle-row"
-            size="small"
-            onClick={() => setExpanded(!expanded)}
-          >
-            {expanded ? <ExpandMore /> : <ChevronRight />}
-          </IconButton>
-        </TableCell>
         {/* Pass commit to cells via context so composing a row require less
          ** boilerplate. */}
         <CommitProvider value={commit}>{children}</CommitProvider>
@@ -114,6 +111,6 @@ export function CommitTableRow({ commit, children }: CommitTableRowProps) {
           </div>
         </TableCell>
       </TableRow>
-    </>
+    </ExpandedStateProvider>
   );
 }

@@ -47,6 +47,22 @@ export function useDefaultExpandedState() {
   return ctx;
 }
 
+const ExpandedStateContext = createContext<
+  readonly [boolean, Dispatch<SetStateAction<boolean>>] | null
+>(null);
+
+export const ExpandedStateProvider = ExpandedStateContext.Provider;
+
+export function useExpandedState() {
+  const ctx = useContext(ExpandedStateContext);
+
+  if (ctx === null) {
+    throw new Error('useExpandedState must be used within CommitTableRow');
+  }
+
+  return ctx;
+}
+
 const CommitContext = createContext<OutputCommit | null>(null);
 
 export const CommitProvider = CommitContext.Provider;
