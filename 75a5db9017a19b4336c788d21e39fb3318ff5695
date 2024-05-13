@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b983043e_c970a6ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:34:17Z",
+      "side": 1,
+      "message": "info?",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "75a5db9017a19b4336c788d21e39fb3318ff5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95a42e7_47604c75",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-13T06:34:17Z",
+      "side": 1,
+      "message": "\"default\" sounds ambiguous. Does it make sense to change the flag to boolean `--json` or `---format-json` etc, as there is no plan to support other formats like xml?",
+      "range": {
+        "startLine": 429,
+        "startChar": 31,
+        "endLine": 429,
+        "endChar": 38
+      },
+      "revId": "75a5db9017a19b4336c788d21e39fb3318ff5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
