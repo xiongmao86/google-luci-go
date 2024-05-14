@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "261a31b9_0f938d44",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2024-05-14T20:15:38Z",
+      "side": 1,
+      "message": "Done. assuming we should be passing id.Value() for the GetRolesInPrefixOnBehalfOf.Identity string field",
+      "parentUuid": "0530f90f_ef97e888",
+      "revId": "6a299e51bfb88c9f27375f5b6a2b7027999ab7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae669063_6de107ce",
         "filename": "cipd/client/cipd/client.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-14T19:24:19Z",
       "side": 1,
       "message": "can validate identity here, too (earlier errors are nicer)",
+      "revId": "6a299e51bfb88c9f27375f5b6a2b7027999ab7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3120a93_5c89c2cd",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2024-05-14T20:15:38Z",
+      "side": 1,
+      "message": "assuming you mean id.Validate()",
+      "parentUuid": "ae669063_6de107ce",
       "revId": "6a299e51bfb88c9f27375f5b6a2b7027999ab7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
