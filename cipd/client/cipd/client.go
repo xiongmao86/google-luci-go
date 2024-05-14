@@ -199,6 +199,14 @@ type Client interface {
 	// ...).
 	FetchRoles(ctx context.Context, prefix string) ([]string, error)
 
+	// FetchRolesOnBehalfOf returns all roles the given user has in the given package prefix.
+	//
+	// This works the same way as GetRolesInPrefix, except:
+	//   * The caller requires the same permission as GetPrefixMetadata.
+	//   * Uses PrefixRequestOnBehalfOf.identity, rather than the caller's
+	//   identity, for determining the returned Roles.
+	FetchRolesInPrefixOnBehalfOf(ctx context, prefix, identity string) ([]string, error)
+
 	// ResolveVersion converts an instance ID, a tag or a ref into a concrete Pin.
 	ResolveVersion(ctx context.Context, packageName, version string) (common.Pin, error)
 
@@ -1011,6 +1019,32 @@ func (c *clientImpl) FetchRoles(ctx context.Context, prefix string) (roles []str
 
 	resp, err := c.repo.GetRolesInPrefix(ctx, &api.PrefixRequest{
 		Prefix: prefix,
+	}, expectedCodes)
+	if err != nil {
+		return nil, c.rpcErr(err, nil)
+	}
+
+	out := make([]string, len(resp.Roles))
+	for i, r := range resp.Roles {
+		out[i] = r.Role.String()
+	}
+	return out, nil
+}
+
+func (c *clientImpl) FetchRolesOnBehalfOf(ctx context.Context, prefix, identity string) (roles []string, err error) {
+	defer func() {
+		cipderr.AttachDetails(&err, cipderr.Details{
+			Package: prefix,
+		})
+	}()
+
+	if _, err := common.ValidatePackagePrefix(prefix); err != nil {
+		return nil, err
+	}
+
+	resp, err := r.repo.GetRolesInPrefixOnBehalfOf(ctx, &api.PrefixRequestOnBehalfOf{
+		PrefixRequest: &api.PrefixRequest{Prefix: prefix},
+		Identity:      identity,
 	}, expectedCodes)
 	if err != nil {
 		return nil, c.rpcErr(err, nil)
