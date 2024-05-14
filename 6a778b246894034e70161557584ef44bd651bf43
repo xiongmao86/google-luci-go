@@ -40,6 +40,30 @@
       ],
       "revId": "6a778b246894034e70161557584ef44bd651bf43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f257c0ba_bf1747e6",
+        "filename": "resultdb/sink/sink_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-14T17:24:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d2508b9_80a785d8",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 1
+      },
+      "revId": "6a778b246894034e70161557584ef44bd651bf43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
