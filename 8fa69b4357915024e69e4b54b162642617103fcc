@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2f6152_38b3946e",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T22:43:05Z",
+      "side": 1,
+      "message": "nit: too many spaces, the rest of the file is using two spaces for indentation",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 6
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87600b11_d6ce06e4",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T22:43:05Z",
+      "side": 1,
+      "message": "probably better to use public link https://github.com/google/cel-spec",
+      "range": {
+        "startLine": 518,
+        "startChar": 61,
+        "endLine": 518,
+        "endChar": 67
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d9ad1c_757bd227",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T22:43:05Z",
+      "side": 1,
+      "message": "I don\u0027t understand that one. What is a \"present build field\"? A field of Build proto with non-default value? Maybe better to use some field other than `tags` as an example, since `tags` is present in all builds.",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b37d9f78_9eead0c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 521,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": "      // * build has a field, e.g. `has(build.input.properties)`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a1106c_55dfa636",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T22:43:05Z",
+      "side": 1,
+      "message": "experiments",
+      "range": {
+        "startLine": 526,
+        "startChar": 11,
+        "endLine": 526,
+        "endChar": 21
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d410d261_a86d9a75",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T22:43:05Z",
+      "side": 1,
+      "message": "I think we need to put warning about cardinality of field values here too.",
+      "range": {
+        "startLine": 532,
+        "startChar": 6,
+        "endLine": 532,
+        "endChar": 55
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f31a551_42be6a2b",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T22:43:05Z",
+      "side": 1,
+      "message": "that uses",
+      "range": {
+        "startLine": 374,
+        "startChar": 18,
+        "endLine": 374,
+        "endChar": 22
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
