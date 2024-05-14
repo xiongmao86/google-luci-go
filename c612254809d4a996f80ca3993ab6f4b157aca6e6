@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbadcf9_e76715e9",
+        "filename": "common/testing/truth/assert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-14T22:09:17Z",
+      "side": 1,
+      "message": "functions",
+      "parentUuid": "181ebdc5_528aec1b",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "c612254809d4a996f80ca3993ab6f4b157aca6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeb5f682_d3e56463",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "c612254809d4a996f80ca3993ab6f4b157aca6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fe3014_bd1cef5e",
+        "filename": "common/testing/truth/assert/that.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-14T22:09:17Z",
+      "side": 1,
+      "message": "yes, no alias for generic functions :/. It\u0027s really not a big deal though, just trying to avoid it when we can.",
+      "parentUuid": "eeb5f682_d3e56463",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 11
+      },
       "revId": "c612254809d4a996f80ca3993ab6f4b157aca6e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
