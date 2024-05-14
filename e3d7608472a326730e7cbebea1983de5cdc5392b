@@ -39,6 +39,24 @@
       "message": "optional: You may wish to include the ResultDB hostname in the notification too, see the other pub/sub feed for how.",
       "revId": "e3d7608472a326730e7cbebea1983de5cdc5392b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c0eb36_48a0b3d4",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-14T05:59:50Z",
+      "side": 1,
+      "message": "Let\u0027s add it in a separate CL.",
+      "parentUuid": "8bb59318_0ce53d7b",
+      "revId": "e3d7608472a326730e7cbebea1983de5cdc5392b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
