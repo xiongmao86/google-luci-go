@@ -333,6 +333,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b697afb_6a8314fe",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-14T01:47:57Z",
+      "side": 1,
+      "message": "I didn\u0027t see `CreateVM.Created` is used anywhere, did you? It should be useless to track the created time of `CreateVM` task, because we are interested in the config time (the time we run ExpandConfig) and VM created time (the time we create the GCE VM).",
+      "parentUuid": "62ef99c8_e3cb0438",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 20
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16c14110_9930b92f",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 4
