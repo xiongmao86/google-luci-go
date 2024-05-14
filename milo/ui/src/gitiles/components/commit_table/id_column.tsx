@@ -26,15 +26,14 @@ export function IdContentCell() {
 
   return (
     <TableCell>
-      <b>
-        <Link
-          href={`${repoUrl}/+/${commit.id}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {commit.id.substring(0, 8)}
-        </Link>
-      </b>
+      <Link
+        href={`${repoUrl}/+/${commit.id}`}
+        target="_blank"
+        rel="noreferrer"
+        sx={{ fontWeight: 'bold' }}
+      >
+        {commit.id.substring(0, 8)}
+      </Link>
     </TableCell>
   );
 }
