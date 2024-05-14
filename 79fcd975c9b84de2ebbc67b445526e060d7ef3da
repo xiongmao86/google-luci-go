@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc2dcbf_d16a61d2",
+        "filename": "milo/ui/src/gitiles/components/commit_table/title_column.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T05:11:12Z",
+      "side": 1,
+      "message": "nit: I think there is a typo here?",
+      "revId": "79fcd975c9b84de2ebbc67b445526e060d7ef3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
