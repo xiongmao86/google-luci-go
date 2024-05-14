@@ -263,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afa9903f_e13b5ce6",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-14T17:59:32Z",
+      "side": 1,
+      "message": "Sorry, not fully following you.\n\n\u003e we also have field Config and wanted to ave field which will be related to config extension time\n\nYes, we need to track the expandConfig time and use it as the starting time for the metric calculation.\n\n\u003e then we need new field which will represent data properly and associated with config and be readable with that.\n\nI think this the same time of the expandConfig time, i.e. the starting time.",
+      "parentUuid": "0eb20473_1bdd1299",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b97bb13d_42d8dbbb",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 4
@@ -369,6 +393,30 @@
       "side": 1,
       "message": "i think it can be useble in future. and i do  not see the reason to kill it at this point.",
       "parentUuid": "8b697afb_6a8314fe",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 20
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576c3685_dbbd8393",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-14T17:59:32Z",
+      "side": 1,
+      "message": "The main concern is that `CreateVM.Created` might confuse readers with the `VM.Configured` and `VM.Created` time. Additionally, in `func createTasksPerDUT(c context.Context, vms []*model.VM, cfg *model.Config, now *timestamppb.Timestamp) ([]*tq.Task, error)`, we have to pass two timestamp variables which (one is \"config\" time, another is \"CreateVM.Created\" time), it reduce the code readability.\n\nIf you insist that it can be use in later, I can keep it in the proto file, but not use it in the implementation.",
+      "parentUuid": "ca2ad119_568b6eb2",
       "range": {
         "startLine": 377,
         "startChar": 4,
