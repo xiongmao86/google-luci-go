@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2189870e_90a8a855",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T05:19:32Z",
+      "side": 1,
+      "message": "sorry the changes were not uploaded, PTAL",
+      "parentUuid": "88bb2de4_f8166d59",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d622ba9f_aaead68d",
         "filename": "resultdb/internal/artifacts/artifact.go",
         "patchSetId": 2
@@ -1050,6 +1068,30 @@
       "side": 1,
       "message": "Perhaps you can elaborate on what strategy our client will use, as I am not sure there is a foolproof way to detect encodings...\n\n- If we will assume UTF-8 anyway, then why not do that on the server side? And if we get something invalid, drop/replace the invalid code points on the server side.\n- If we will do some sort of encoding detection, why not upstream that in ResultDB so that the timestamp detection may also work for those other encodings?\n\nHTML pages have an assumed character encoding (unless explicitly altered?) so if we just dump the bytes onto the page, I think we are still assuming an encoding, even if we pretend we don\u0027t.",
       "parentUuid": "3cd68286_a738e3f2",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219e7fb2_660fe33a",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T05:19:32Z",
+      "side": 1,
+      "message": "Well the idea here is that this is not just for HTML pages, for example, there is a command line tool that would like to use this but mwarton@ would know more, or some other consumer might need to read the data just how it existed in the artifact. \n\nThe line information extraction can still use utf8 characters to run the regex but this doesn\u0027t mean that the entire text needs to be in UTF8. And since it is best effort extraction anyway and is not guaranteed to work for all artifacts anyway.",
+      "parentUuid": "a713f1f9_86acd9c4",
       "range": {
         "startLine": 116,
         "startChar": 2,
