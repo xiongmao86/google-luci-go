@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4726089a_af721197",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/verdict_info/verdict_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T06:35:22Z",
+      "side": 1,
+      "message": "Huh, I thought this is always populated, even when the variant.def is empty.",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "bccac11d900b26cc79c692cb57c2956f715ca85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
