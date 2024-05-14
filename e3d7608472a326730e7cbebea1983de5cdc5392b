@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb59318_0ce53d7b",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:57:19Z",
+      "side": 1,
+      "message": "optional: You may wish to include the ResultDB hostname in the notification too, see the other pub/sub feed for how.",
+      "revId": "e3d7608472a326730e7cbebea1983de5cdc5392b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
