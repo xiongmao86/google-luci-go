@@ -52,7 +52,7 @@ message Acl {
 // a user that has permissions to schedule a build to the bucket, can override
 // this config.
 //
-// Next tag: 40.
+// Next tag: 41.
 message BuilderConfig {
   reserved 8;  // cipd_packages
   reserved 11; // build_numbers of the old format.
@@ -495,6 +495,61 @@ message BuilderConfig {
   // Will be validated as an email address, but nothing else.
   // It will display on milo and could be public facing, so please don't put anything sensitive.
   string contact_team_email = 38;
+
+  message CustomBuildMetric {
+      // Name of custom metrics to report build events.
+      //
+      // It must be a pre-registered custom metric in buildbucket's service config.
+      string name = 1;
+
+      // Predicates for the build metadata. A build has to meet all the predicates
+      // in order for its build events to be reported.
+      //
+      // This is a required field.
+      //
+      // If this is to report events of all builds under the builder, use
+      // the standard build metrics instead.
+      //
+      // If this is to report events of all builds under the builder, but
+      // with additional metric fields, copied from a build metadata, such as
+      // tags, then add a predicate for the metadata.
+      // e.g., `build.tags.get_value("key")!=""`
+      //
+      // Each item must be a boolean expression formatted in go/cel.
+      //
+      // Predicates that are supported currently:
+      // * build has a field, e.g. `has(build.tags)`,
+      // * input/output properties has a key, e.g. `has(build.input.properties.pro_key)`
+      // * an input/output property with key "key" has "value": `string(build.output.properties.key) == "value"`
+      //   - Note that because input/output properties are Struct, we have to cast
+      //     the value to string.
+      // * experiment includes an experiment, e.g. `build.input.experiments.exists(e, e=="luci.buildbucket.exp")`
+      // * tags includes a tag with key "key", and there are two ways:
+      //   - `build.tags.get_value("key")!=""`
+      //   - `build.tags.exists(t, t.key=="key")`
+      repeated string predicates = 2;
+
+      // Describes how to generate metric field values.
+      //
+      // In each pair,
+      // - 1st item is a custom metric field name, configured in the reference metric.
+      // - 2nd item is a string expression formatted in go/cel to set the field with.
+      //
+      // The string experssions that are currently supported:
+      // * value of any build string field, e.g. `build.summary_markdown`
+      // * value of an input/output property, e.g. `string(build.input.properties.key)`
+      //   - Note that because input/output properties are Struct, we have to cast
+      //     the value to string.
+      // * value of a tag, e.g. `build.tags.get_value("os")`
+      //
+      // Must include all the metric fields defined in the referenced metrics.
+      // May include additional fields that are not defined in the referenced
+      // metrics, but those fields will be ignored (this is helpful for adding
+      // new fields into existing custom metrics).
+      repeated buildbucket.v2.StringPair fields = 3;
+  }
+  // Custom metrics for the builds.
+  repeated CustomBuildMetric custom_build_metrics = 40;
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
