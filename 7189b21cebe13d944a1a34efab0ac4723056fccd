@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3610b4cd_59c8bd19",
+        "filename": "cipd/client/cipd/client.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-14T20:58:39Z",
+      "side": 1,
+      "message": "string(id)",
+      "range": {
+        "startLine": 1052,
+        "startChar": 17,
+        "endLine": 1052,
+        "endChar": 27
+      },
+      "revId": "7189b21cebe13d944a1a34efab0ac4723056fccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a940fd7f_f34932bc",
+        "filename": "cipd/client/cipd/client_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-14T20:58:39Z",
+      "side": 1,
+      "message": "anonymous:anonymous",
+      "range": {
+        "startLine": 257,
+        "startChar": 21,
+        "endLine": 257,
+        "endChar": 30
+      },
+      "revId": "7189b21cebe13d944a1a34efab0ac4723056fccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
