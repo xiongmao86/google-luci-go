@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181ebdc5_528aec1b",
+        "filename": "common/testing/truth/assert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T21:42:53Z",
+      "side": 1,
+      "message": "libraries?",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "c612254809d4a996f80ca3993ab6f4b157aca6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb5f682_d3e56463",
+        "filename": "common/testing/truth/assert/that.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T21:42:53Z",
+      "side": 1,
+      "message": "hm, the other package makes an effort to avoid calling this...\n\nThere\u0027s no aliases for generic functions, right? 😞",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "976bf98e_922d0e0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/assert/that.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "common/testing/truth/assert/that.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c612254809d4a996f80ca3993ab6f4b157aca6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
