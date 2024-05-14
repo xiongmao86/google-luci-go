@@ -140,6 +140,24 @@
       "parentUuid": "26bcd3b8_d86807fb",
       "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa85151_2d566fce",
+        "filename": "milo/ui/src/gitiles/components/commit_table/position_column.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T05:52:03Z",
+      "side": 1,
+      "message": "Thanks! Didn\u0027t know that. Updated all the usage in the table.",
+      "parentUuid": "4d9f0849_08106e58",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
