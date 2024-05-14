@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c238a5a4_1bd1a7e3",
+        "filename": "milo/ui/src/gitiles/components/commit_table/commit_table_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T05:50:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f84813c1_13a6d61d",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae68c540_cc9a2029",
