@@ -104,6 +104,24 @@
       "parentUuid": "7fa0f664_7868788b",
       "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9f0849_08106e58",
+        "filename": "milo/ui/src/gitiles/components/commit_table/position_column.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T05:50:17Z",
+      "side": 1,
+      "message": "The \u003cb\u003e tag and similarly the \u003cbr/\u003e tag, were used prior to HTML4 in all of the HTML document to convey styling information. But now, the recommendation is to only use them if they have semantic importance, as in mostly use them if you are displaying a \u003cp\u003e element, this is heavily used by WYSIWYG eidtors for example.\n\n[more info](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/b).",
+      "parentUuid": "26bcd3b8_d86807fb",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
