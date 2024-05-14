@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcd529a_88012a09",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T00:19:39Z",
+      "side": 1,
+      "message": "Q: does this mean this mechanism can fail to guarantee once-only execution?\nIf so, when can that happen?",
+      "range": {
+        "startLine": 728,
+        "startChar": 9,
+        "endLine": 728,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4d756ff_b5dfeb6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/span/init_db.sql",
+              "range": {
+                "startLine": 728,
+                "startChar": 0,
+                "endLine": 729,
+                "endChar": 0
+              },
+              "replacement": "-- once, or as close to once as possible. It is not guaranteed that the\n-- process will only be performed once, but it is guaranteed that the process\n-- will not be performed more than once in a short period of time.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d7a178310519f2d0b2313103a437a4d00c5f18bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
