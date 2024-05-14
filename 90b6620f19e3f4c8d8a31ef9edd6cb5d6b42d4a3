@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32518a46_e1dcbf7e",
+        "filename": "analysis/internal/services/resultingester/export_test_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T23:41:36Z",
+      "side": 1,
+      "message": "NVM. This is part of an interface.",
+      "parentUuid": "602947fb_00ba349e",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "90b6620f19e3f4c8d8a31ef9edd6cb5d6b42d4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e751906d_4dfcdb12",
         "filename": "analysis/internal/testresults/exporter/export.go",
         "patchSetId": 3
