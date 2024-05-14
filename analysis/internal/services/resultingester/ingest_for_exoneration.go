@@ -27,7 +27,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
-	// Add support for Spanner transactions in TQ.
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/analysis/internal/testresults"
@@ -35,8 +34,6 @@ import (
 	"go.chromium.org/luci/analysis/internal/tracing"
 	"go.chromium.org/luci/analysis/pbutil"
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
-
-	_ "go.chromium.org/luci/server/tq/txn/spanner"
 )
 
 type IngestForExoneration struct{}

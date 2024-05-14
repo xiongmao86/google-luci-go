@@ -90,7 +90,7 @@ func (c *Client) ensureSchema(ctx context.Context) error {
 	// On new deployments, the internal dataset may have to be manually
 	// created.
 	table := c.bqClient.Dataset(bqutil.InternalDatasetID).Table(tableName)
-	if err := schemaApplier.EnsureTable(ctx, table, tableMetadata); err != nil {
+	if err := schemaApplier.EnsureTable(ctx, table, tableMetadata, bq.UpdateMetadata()); err != nil {
 		return errors.Annotate(err, "ensuring test verdicts table").Err()
 	}
 	return nil

@@ -26,12 +26,13 @@ import (
 	"go.chromium.org/luci/analysis/internal/bqutil"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/common/bq"
 )
 
 // tableName is the name of the exported BigQuery table.
 const tableName = "test_verdicts"
 
-const partitionExpirationTime = 540 * 24 * time.Hour // 540 days (~1.5 years).
+const partitionExpirationTime = 510 * 24 * time.Hour // 510 days, or 540 days minus 30 days deletion time.
 
 const rowMessage = "luci.analysis.bq.TestVerdictRow"
 
@@ -60,8 +61,10 @@ func init() {
 		Clustering: &bigquery.Clustering{
 			Fields: []string{"project", "test_id"},
 		},
+		Description: "Contains test verdicts produced by all LUCI Projects.",
 		// Relax ensures no fields are marked "required".
 		Schema: schema.Relax(),
+		Labels: map[string]string{bq.MetadataVersionKey: "1"},
 	}
 }
 

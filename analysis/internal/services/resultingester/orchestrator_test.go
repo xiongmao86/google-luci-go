@@ -85,7 +85,7 @@ func TestOrchestrator(t *testing.T) {
 		clsByHost := gerritChangesByHostForTesting()
 		ctx = gerrit.UseFakeClient(ctx, clsByHost)
 
-		setupGetInvocationMock := func() {
+		setupGetRootInvocationMock := func() {
 			invReq := &rdbpb.GetInvocationRequest{
 				Name: "invocations/test-root-invocation-name",
 			}
@@ -94,6 +94,14 @@ func TestOrchestrator(t *testing.T) {
 				Realm:      "rootproject:root",
 				CreateTime: timestamppb.New(time.Date(2020, 2, 3, 4, 5, 6, 7, time.UTC)),
 			}
+			mrc.GetInvocation(invReq, invRes)
+		}
+
+		setupGetParentInvocationMock := func() {
+			invReq := &rdbpb.GetInvocationRequest{
+				Name: "invocations/test-invocation-name",
+			}
+			invRes := resultdbParentInvocationForTesting()
 			mrc.GetInvocation(invReq, invRes)
 		}
 
@@ -135,11 +143,13 @@ func TestOrchestrator(t *testing.T) {
 			InvocationID:     "test-invocation-name",
 			PartitionTime:    time.Date(2020, 2, 3, 4, 5, 6, 7, time.UTC),
 			Sources:          resolvedSourcesForTesting(),
+			Parent:           resultdbParentInvocationForTesting(),
 			Verdicts:         mockedQueryRunTestVerdictsRsp().RunTestVerdicts,
 		}
 
 		Convey(`With sources`, func() {
-			setupGetInvocationMock()
+			setupGetRootInvocationMock()
+			setupGetParentInvocationMock()
 			setupQueryRunTestVariantsMock()
 			err := o.run(ctx, &taskspb.IngestTestResults{
 				Notification: notification,
@@ -154,7 +164,8 @@ func TestOrchestrator(t *testing.T) {
 			notification.Sources = nil
 			expectedInputs.Sources = nil
 
-			setupGetInvocationMock()
+			setupGetRootInvocationMock()
+			setupGetParentInvocationMock()
 			setupQueryRunTestVariantsMock()
 			err := o.run(ctx, &taskspb.IngestTestResults{
 				Notification: notification,
