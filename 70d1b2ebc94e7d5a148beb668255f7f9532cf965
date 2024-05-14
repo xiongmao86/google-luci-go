@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e565eb23_e5a1e104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:08:34Z",
+      "side": 1,
+      "message": "Did you forget to upload a patchset, most of the comments seem unaddressed?",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43e5f90_48934b34",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "b43e5f90_48934b34",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88bb2de4_f8166d59",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:08:34Z",
+      "side": 1,
+      "message": "Not done?",
+      "parentUuid": "7b3d72c6_8999ced1",
       "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +225,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "5d2cbf0f_457b27e6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d775aa7_47768624",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:08:34Z",
+      "side": 1,
+      "message": "Not done? ditto below.",
+      "parentUuid": "a26e39fa_268c0a19",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -408,6 +467,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "887b6bc1_cfdd29c5",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 352,
+        "endChar": 19
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed8ad38_23a7aeab",
+        "filename": "resultdb/internal/artifacts/artifact_line_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:08:34Z",
+      "side": 1,
+      "message": "Not done?",
+      "parentUuid": "2c2da16c_b9224279",
       "range": {
         "startLine": 352,
         "startChar": 5,
