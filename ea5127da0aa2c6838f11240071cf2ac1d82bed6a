@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3447f9b4_4beb9405",
+        "filename": "gce/api/tasks/v1/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T00:53:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "952a6605_7e88d812",
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b37d75c6_034894c9",
@@ -148,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80d7a11_561be2d3",
+        "filename": "gce/appengine/backend/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T00:53:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8dbd6f9b_b16914d0",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95acc629_bacc28a4",
@@ -185,6 +227,30 @@
       "side": 1,
       "message": "Did you mean create a new field in `model.VM` or `task.CreateVM`?\n\nThe current comment of \"model.VM.Configured\" is \"// Configured is the Unix time when the GCE instance was configured.\" So I think it should be more proper to set to the time when cron runs.\n\nOr did you think that it\u0027s confusing that we set \"task.Created\" to \"Configured\"?",
       "parentUuid": "95acc629_bacc28a4",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb20473_1bdd1299",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T00:53:18Z",
+      "side": 1,
+      "message": "we have field `Configured` which is the time when request for configured particular VM creation. i do not think we should change it. as that value is imported by itself.\n\n\nwe also have field `Config` and wanted to ave field which will be related to config extension time, right? if yes, then we need new field which will represent data properly and associated with config and be readable with that. I see reuse of the field as short-cut in this case.",
+      "parentUuid": "c5bf1a79_28e1312c",
       "range": {
         "startLine": 209,
         "startChar": 2,
@@ -237,6 +303,52 @@
         "startChar": 2,
         "endLine": 277,
         "endChar": 21
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ef99c8_e3cb0438",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T00:53:18Z",
+      "side": 1,
+      "message": "let keep `created` field also.",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 20
+      },
+      "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c14110_9930b92f",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-14T00:53:18Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 412,
+        "startChar": 5,
+        "endLine": 412,
+        "endChar": 12
       },
       "revId": "ea5127da0aa2c6838f11240071cf2ac1d82bed6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
