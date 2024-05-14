@@ -40,6 +40,30 @@
       ],
       "revId": "d7a178310519f2d0b2313103a437a4d00c5f18bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186f4e7b_2175032a",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T00:24:39Z",
+      "side": 1,
+      "message": "When the action we take cannot be committed in the same Spanner transaction as the checkpoint. Like exporting some rows to BigQuery or creating a cloud task.\n\nEither you commit the checkpoint first and if your BigQuery export fails, you lose the export (at most once).\nOr you do the BigQuery export first, and only commit the checkpoint if it succeeds. But if you commit fails (e.g. because power is cut to the server), you forget you did the export and retry (at least once).",
+      "parentUuid": "afcd529a_88012a09",
+      "range": {
+        "startLine": 728,
+        "startChar": 9,
+        "endLine": 728,
+        "endChar": 40
+      },
+      "revId": "d7a178310519f2d0b2313103a437a4d00c5f18bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
