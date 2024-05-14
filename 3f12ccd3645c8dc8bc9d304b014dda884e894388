@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd48eac_f3d68149",
+        "filename": "milo/ui/src/gitiles/components/commit_table/commit_table_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T04:36:03Z",
+      "side": 1,
+      "message": "This is a very odd update of the state handlers, updating the handlers like these means that React\u0027s reference is not always up to date and seems quite fragile to rely on useMemo to handle the updates in the state.\n\nWhat is the benefit of this approach? what are we trying to achieve here?",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae68c540_cc9a2029",
+        "filename": "milo/ui/src/gitiles/components/commit_table/commit_table_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T04:36:03Z",
+      "side": 1,
+      "message": "q: what does this too?",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa0f664_7868788b",
+        "filename": "milo/ui/src/gitiles/components/commit_table/position_column.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-14T04:36:03Z",
+      "side": 1,
+      "message": "is this to make it bold? I would prefer if we don\u0027t use these HTML document semantics and use CSS",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
