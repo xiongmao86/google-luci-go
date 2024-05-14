@@ -40,6 +40,30 @@
       ],
       "revId": "81b7cb6a802b7c45ca29d83ed90cfdf74a17308d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5c0867_62726e22",
+        "filename": "common/testing/truth/comparison/failure.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-14T23:37:14Z",
+      "side": 1,
+      "message": "Will move in next cl",
+      "parentUuid": "a5e19a51_e0a0f303",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 86
+      },
+      "revId": "81b7cb6a802b7c45ca29d83ed90cfdf74a17308d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
