@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9628246_2e24a1a6",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce5ed69e_e9f71829",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d987cd30_bb955111",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5106585_1092486d",
+        "filename": "resultdb/internal/services/recorder/create_invocation_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d987cd30_bb955111",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 48
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b91274f_cab62437",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-05-14T04:49:23Z",
       "side": 1,
       "message": "A bunch of nitpicks with respect to the error reasons follow.\n\nThe general principles are as follows:\n1. Errors should be annotated with the path of the field that has the error.\n  E.g. `instructions[0]: targeted_instructions[0]: targets[2]: some error`\n  The alternate form `instructions: [0]: targeted_instructions: [0]: targets: [2]: some error` is also acceptable if it is convenient for the implementation.\n\n2. Each validation method annotates an error with the name of the subfield it is validating, but does not annotate the error with the field path to the message it is validating (as in general it cannot know that). See ValidateGitilesCommit above for an example.\n\nSo ValidateInvocationID() returns \"some error\"\nValidateTargetedInstruction() returns \"targets[2]: some error\"\nValidateInstruction() returns \"targeted_instructions[0]: targets[2]: some error\"\nand so on.",
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffcae70_a4437d83",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Thank you very much for the detailed review. Fixed.",
+      "parentUuid": "0b91274f_cab62437",
       "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d885a6a6_d90002a8",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "361f5447_8af9f650",
+      "range": {
+        "startLine": 271,
+        "startChar": 24,
+        "endLine": 271,
+        "endChar": 36
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59ab74e_5b2d4ecc",
@@ -145,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4afc6ce_6f26659a",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d59ab74e_5b2d4ecc",
+      "range": {
+        "startLine": 278,
+        "startChar": 25,
+        "endLine": 278,
+        "endChar": 37
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d28147ba_16e07829",
@@ -158,6 +272,30 @@
       "writtenOn": "2024-05-14T04:49:23Z",
       "side": 1,
       "message": "nit: \"instructions[%v]: id: %q is re-used at ...\"?\n\n(incomplete field path, unusual error format?)",
+      "range": {
+        "startLine": 281,
+        "startChar": 25,
+        "endLine": 281,
+        "endChar": 37
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6f4bae_ea9c8430",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d28147ba_16e07829",
       "range": {
         "startLine": 281,
         "startChar": 25,
@@ -209,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8e7b1f_f3245194",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fa9b607_41f8d780",
+      "range": {
+        "startLine": 285,
+        "startChar": 32,
+        "endLine": 285,
+        "endChar": 44
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e17b1391_ebf5c389",
@@ -226,6 +388,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a89cd5_4ec6105b",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b1391_ebf5c389",
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c53bcaf_80cf672e",
@@ -239,6 +419,30 @@
       "writtenOn": "2024-05-14T04:49:23Z",
       "side": 1,
       "message": "nit: `targeted_instructions[%v]: targets: empty`?\n\n(incomplete field path)",
+      "range": {
+        "startLine": 299,
+        "startChar": 25,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543fef3a_4791b791",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c53bcaf_80cf672e",
       "range": {
         "startLine": 299,
         "startChar": 25,
@@ -272,6 +476,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafd5200_3fe1a885",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d055d4ad_5324b285",
+      "range": {
+        "startLine": 304,
+        "startChar": 26,
+        "endLine": 304,
+        "endChar": 32
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b661ba_9d0fadfe",
@@ -285,6 +513,30 @@
       "writtenOn": "2024-05-14T04:49:23Z",
       "side": 1,
       "message": "`targeted_instructions[%v]: content`\n\n(incomplete field path)",
+      "range": {
+        "startLine": 314,
+        "startChar": 25,
+        "endLine": 314,
+        "endChar": 32
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa1132c_60a8bd6e",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b661ba_9d0fadfe",
       "range": {
         "startLine": 314,
         "startChar": 25,
@@ -318,6 +570,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc252b01_9a4126cb",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8f47212_fdc60eb2",
+      "range": {
+        "startLine": 318,
+        "startChar": 3,
+        "endLine": 318,
+        "endChar": 13
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae862501_4d33f3a7",
@@ -331,6 +607,30 @@
       "writtenOn": "2024-05-14T04:49:23Z",
       "side": 1,
       "message": "Append name of field to error: \"instruction_filter\"?",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 12
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bc7a60_cb27ef92",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae862501_4d33f3a7",
       "range": {
         "startLine": 323,
         "startChar": 2,
@@ -405,6 +705,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "541e03b7_73b31885",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88b63024_119c3382",
+      "range": {
+        "startLine": 337,
+        "startChar": 33,
+        "endLine": 337,
+        "endChar": 39
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b933fc9_1bd04caf",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ea93c8_56223628",
+      "range": {
+        "startLine": 337,
+        "startChar": 55,
+        "endLine": 337,
+        "endChar": 56
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f466363_df3a2df4",
@@ -418,6 +766,30 @@
       "writtenOn": "2024-05-14T04:49:23Z",
       "side": 1,
       "message": "Delete, see above",
+      "range": {
+        "startLine": 349,
+        "startChar": 24,
+        "endLine": 349,
+        "endChar": 34
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd560d1_dc5babb9",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f466363_df3a2df4",
       "range": {
         "startLine": 349,
         "startChar": 24,
@@ -451,6 +823,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf9862a_c48ab1a9",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d67c72dc_213ff6eb",
+      "range": {
+        "startLine": 353,
+        "startChar": 32,
+        "endLine": 353,
+        "endChar": 44
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a982c444_cf8b560a",
@@ -474,6 +870,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30de130a_a80a076b",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a982c444_cf8b560a",
+      "range": {
+        "startLine": 361,
+        "startChar": 45,
+        "endLine": 361,
+        "endChar": 47
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "708a80d2_2d17232b",
@@ -487,6 +907,30 @@
       "writtenOn": "2024-05-14T04:49:23Z",
       "side": 1,
       "message": "here and above, can you include the full error so that we can check the whole field path annotation is correct?",
+      "range": {
+        "startLine": 268,
+        "startChar": 57,
+        "endLine": 268,
+        "endChar": 58
+      },
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfc3c63_fdd13992",
+        "filename": "resultdb/pbutil/common_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "708a80d2_2d17232b",
       "range": {
         "startLine": 268,
         "startChar": 57,
@@ -534,6 +978,30 @@
           ]
         }
       ],
+      "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f376c8_4aa32009",
+        "filename": "resultdb/proto/v1/instruction.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-14T06:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46cff2b_37b40fa2",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
+        "endLine": 90,
+        "endChar": 43
+      },
       "revId": "b5f5fb250be9ca82813e5d1e4f17b5d317ff3c08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
