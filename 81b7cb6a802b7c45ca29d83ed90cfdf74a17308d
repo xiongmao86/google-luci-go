@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e19a51_e0a0f303",
+        "filename": "common/testing/truth/comparison/failure.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T23:03:24Z",
+      "side": 1,
+      "message": "IIRC mixing proto-generated and hand written code in a single package makes things more awkward when importing stuff into google3 \n\nConsider moving protos to a dedicated package.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 86
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d260988d_380eb794",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/comparison/failure.proto",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "option go_package \u003d \"go.chromium.org/luci/common/testing/truth/comparison\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81b7cb6a802b7c45ca29d83ed90cfdf74a17308d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
