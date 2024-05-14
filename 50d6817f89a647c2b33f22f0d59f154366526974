@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2952d43_10207642",
+        "filename": "common/api/internal/gensupport/json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-14T23:16:10Z",
+      "side": 1,
+      "message": "please revert, this file is a copy of a file from elsewhere\n\nthis change will just be overwritten next time we update google apis",
+      "revId": "50d6817f89a647c2b33f22f0d59f154366526974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84b43431_92e36393",
         "filename": "common/testing/truth/assert.go",
         "patchSetId": 1
