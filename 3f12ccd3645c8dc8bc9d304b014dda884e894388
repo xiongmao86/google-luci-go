@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f84813c1_13a6d61d",
+        "filename": "milo/ui/src/gitiles/components/commit_table/commit_table_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T05:05:33Z",
+      "side": 1,
+      "message": "This works because `setExpand`, like any other state setters, always have a stable reference. Eslint also recognize this and won\u0027t warn us when the setter is omitted from the dependency array.\n\nThe main purpose is to prevent any change from triggering an update. Without this, constructing an array will always result in a new reference be provided via the context.\n\nThe alternatively solution is to provide the setter and the value via different contexts. I changed to that approach to reduce confusion.",
+      "parentUuid": "1dd48eac_f3d68149",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae68c540_cc9a2029",
         "filename": "milo/ui/src/gitiles/components/commit_table/commit_table_row.tsx",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-14T04:36:03Z",
       "side": 1,
       "message": "q: what does this too?",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62cbeb91_bb90e9b2",
+        "filename": "milo/ui/src/gitiles/components/commit_table/commit_table_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T05:05:33Z",
+      "side": 1,
+      "message": "Probably a left-over from prototyping. Removed.",
+      "parentUuid": "ae68c540_cc9a2029",
       "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2024-05-14T04:36:03Z",
       "side": 1,
       "message": "is this to make it bold? I would prefer if we don\u0027t use these HTML document semantics and use CSS",
+      "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26bcd3b8_d86807fb",
+        "filename": "milo/ui/src/gitiles/components/commit_table/position_column.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T05:05:33Z",
+      "side": 1,
+      "message": "Yes. Happy to make the change but why is CSS preferred over `\u003cb\u003e`? I don\u0027t know the best practice around this.",
+      "parentUuid": "7fa0f664_7868788b",
       "revId": "3f12ccd3645c8dc8bc9d304b014dda884e894388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
