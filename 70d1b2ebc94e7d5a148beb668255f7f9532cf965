@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c624b2d7_50f9395e",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2189870e_90a8a855",
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d622ba9f_aaead68d",
@@ -267,6 +285,30 @@
       "side": 1,
       "message": "Not done? ditto below.",
       "parentUuid": "a26e39fa_268c0a19",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18067062_8e600f72",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d775aa7_47768624",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -509,6 +551,30 @@
       "side": 1,
       "message": "Not done?",
       "parentUuid": "2c2da16c_b9224279",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 352,
+        "endChar": 19
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "654b92e6_6d027850",
+        "filename": "resultdb/internal/artifacts/artifact_line_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed8ad38_23a7aeab",
       "range": {
         "startLine": 352,
         "startChar": 5,
@@ -1092,6 +1158,30 @@
       "side": 1,
       "message": "Well the idea here is that this is not just for HTML pages, for example, there is a command line tool that would like to use this but mwarton@ would know more, or some other consumer might need to read the data just how it existed in the artifact. \n\nThe line information extraction can still use utf8 characters to run the regex but this doesn\u0027t mean that the entire text needs to be in UTF8. And since it is best effort extraction anyway and is not guaranteed to work for all artifacts anyway.",
       "parentUuid": "a713f1f9_86acd9c4",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1523087_6c27751b",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "219e7fb2_660fe33a",
       "range": {
         "startLine": 116,
         "startChar": 2,

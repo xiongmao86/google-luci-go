@@ -1,0 +1,200 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7334b3_223d2511",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "small nit: `maxLines` or `limit` may be a bit more readable",
+      "range": {
+        "startLine": 43,
+        "startChar": 81,
+        "endLine": 43,
+        "endChar": 84
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14141ac_9af2ca49",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "nit: errors should be lowercase without punctuation,\n\n`unsupported file type`",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745341fb_26939e36",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "optional: linesContent[:limit] is slightly shorter",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522273ef_c4e6302a",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "patterns",
+      "range": {
+        "startLine": 272,
+        "startChar": 49,
+        "endLine": 272,
+        "endChar": 56
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf79f6c_31bf8cc4",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "I suppose we do not care to support artifacts in GCS here?",
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b793cb0_9f05f9d4",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "Some other error cases that might be interesting:\n- Artifact does not exist in ResultDB (should return NOT_FOUND)\n- Artifact does not exist in RBE  (should return NOT_FOUND?)\n- Invocation does not exist  (should return NOT_FOUND)",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 90
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d0ae3ef_0cfb8074",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/list_artifact_lines_test.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\t\tConvey(\"given a non-existent artifact, then should return not found error\", func() {\n\t\t\t// Insert a Artifact.\n\t\t\ttestutil.MustApply(ctx,\n\t\t\t\tinsert.Invocation(\"inv\", pb.Invocation_ACTIVE, map[string]any{\"Realm\": \"testproject:testrealm\"}),\n\t\t\t\tinsert.Artifact(\"inv\", \"\", \"a\", nil),\n\t\t\t)\n\t\t\treq :\u003d \u0026pb.ListArtifactLinesRequest{Parent: \"invocations/inv/artifacts/b\"}\n\t\t\t_, err :\u003d srv.ListArtifactLines(ctx, req)\n\t\t\tSo(err, ShouldBeRPCNotFound, \"artifact not found\")\n\t\t})\n\n\t\tConvey(\"given a non-existent invocation, then should return not found error\", func() {\n\t\t\t// Insert a Artifact.\n\t\t\ttestutil.MustApply(ctx,\n\t\t\t\tinsert.Invocation(\"inv\", pb.Invocation_ACTIVE, map[string]any{\"Realm\": \"testproject:testrealm\"}),\n\t\t\t\tinsert.Artifact(\"inv\", \"\", \"a\", nil),\n\t\t\t)\n\t\t\treq :\u003d \u0026pb.ListArtifactLinesRequest{Parent: \"invocations/inv2/artifacts/a\"}\n\t\t\t_, err :\u003d srv.ListArtifactLines(ctx, req)\n\t\t\tSo(err, ShouldBeRPCNotFound, \"invocation not found\")\n\t\t})\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530ade99_225ed49c",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "tiny nit: missing trailing \u0027.\u0027",
+      "range": {
+        "startLine": 106,
+        "startChar": 75,
+        "endLine": 106,
+        "endChar": 76
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05115ebe_9d100a3a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:33:46Z",
+      "side": 1,
+      "message": "We have pRPC response size limits, so the the RPC will fail on artifacts that are too large. It may be better to truncate to some reasonable length?",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 48
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
