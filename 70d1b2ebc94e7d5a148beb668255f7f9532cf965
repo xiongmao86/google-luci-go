@@ -130,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58a2271e_04d392ac",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:06:41Z",
+      "side": 1,
+      "message": "We control the callers too, can\u0027t we update the callers to take an *Artifact and if they only need the *pb.Artifact, they can read that field from the returned struct?",
+      "parentUuid": "bb0fa361_4fa2bb19",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d2cbf0f_457b27e6",
         "filename": "resultdb/internal/artifacts/artifact_line.go",
         "patchSetId": 2
@@ -919,6 +943,30 @@
       "side": 1,
       "message": "The comment about supporting only UTF-8 is wrong and I will remove it.\n\nThe main goal here was to support all byte content that might be outside of UTF-8. Extraction of severities and timestamps is for UTF-8 only matching timestamps and severities.\n\nI wanted to leave the restriction of the charset on the consumer rather than the RPC, so the RPC can return whatever it finds and the consumers can then make decisions based on that.",
       "parentUuid": "fef3cf79_34802968",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "70d1b2ebc94e7d5a148beb668255f7f9532cf965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a713f1f9_86acd9c4",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-14T05:06:41Z",
+      "side": 1,
+      "message": "Perhaps you can elaborate on what strategy our client will use, as I am not sure there is a foolproof way to detect encodings...\n\n- If we will assume UTF-8 anyway, then why not do that on the server side? And if we get something invalid, drop/replace the invalid code points on the server side.\n- If we will do some sort of encoding detection, why not upstream that in ResultDB so that the timestamp detection may also work for those other encodings?\n\nHTML pages have an assumed character encoding (unless explicitly altered?) so if we just dump the bytes onto the page, I think we are still assuming an encoding, even if we pretend we don\u0027t.",
+      "parentUuid": "3cd68286_a738e3f2",
       "range": {
         "startLine": 116,
         "startChar": 2,
