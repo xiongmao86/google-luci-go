@@ -262,38 +262,27 @@ func ValidateGerritChange(change *pb.GerritChange) error {
 	}
 }
 
-func ValidateTestInstruction(instruction *pb.Instruction) error {
-	// We allows invocation with no test instructions.
-	if instruction == nil {
-		return nil
-	}
-	if err := ValidateInstruction(instruction); err != nil {
-		return errors.Annotate(err, "test instruction").Err()
-	}
-	return nil
-}
-
-func ValidateStepInstructions(instructions *pb.Instructions) error {
-	// We allows invocation with no step instructions.
+func ValidateInstructions(instructions *pb.Instructions) error {
+	// We allows invocation with no instructions.
 	if instructions == nil {
 		return nil
 	}
 	if proto.Size(instructions) > MaxInstructionsSize {
-		return errors.Reason("step instructions: bigger than %d bytes", MaxInstructionsSize).Err()
+		return errors.Reason("instructions: bigger than %d bytes", MaxInstructionsSize).Err()
 	}
 
 	idMap := map[string]int{}
 	for i, instruction := range instructions.Instructions {
 		// Make sure that all instructions have id, and id are unique.
 		if instruction.Id == "" {
-			return errors.Reason("step instructions: unspecified id").Err()
+			return errors.Reason("instructions: unspecified id").Err()
 		}
 		if index, ok := idMap[instruction.Id]; ok {
-			return errors.Reason("step instructions: ID %q is re-used at index %d and %d", instruction.Id, index, i).Err()
+			return errors.Reason("instructions: ID %q is re-used at index %d and %d", instruction.Id, index, i).Err()
 		}
 		idMap[instruction.Id] = i
 		if err := ValidateInstruction(instruction); err != nil {
-			return errors.Annotate(err, "step instructions").Err()
+			return errors.Annotate(err, "instructions").Err()
 		}
 	}
 	return nil
@@ -301,6 +290,9 @@ func ValidateStepInstructions(instructions *pb.Instructions) error {
 
 func ValidateInstruction(instruction *pb.Instruction) error {
 	targetMap := map[pb.InstructionTarget]bool{}
+	if instruction.Type == pb.InstructionType_INSTRUCTION_TYPE_UNSPECIFIED {
+		return errors.Reason("type: unspecified").Err()
+	}
 	for _, targetedInstruction := range instruction.TargetedInstructions {
 		// Check that targets are not empty.
 		if len(targetedInstruction.Targets) == 0 {
@@ -326,6 +318,26 @@ func ValidateInstruction(instruction *pb.Instruction) error {
 			return err
 		}
 	}
+	// Check instruction filter.
+	if err := ValidateInstructionFilter(instruction.InstructionFilter); err != nil {
+		return err
+	}
+	return nil
+}
+
+func ValidateInstructionFilter(filter *pb.InstructionFilter) error {
+	// We allow instruction without filter.
+	if filter == nil {
+		return nil
+	}
+	if filter.GetInvocationIds() != nil {
+		for _, invID := range filter.GetInvocationIds().InvocationIds {
+			err := ValidateInvocationID(invID)
+			if err != nil {
+				return errors.Annotate(err, "filter: invocation_id %s", invID).Err()
+			}
+		}
+	}
 	return nil
 }
 
@@ -345,22 +357,9 @@ func ValidateDependencies(dependencies []*pb.InstructionDependency) error {
 }
 
 func ValidateDependency(dependency *pb.InstructionDependency) error {
-	if len(dependency.BuildId) > MaxDependencyBuildIDSize {
-		return errors.Reason("build_id: longer than %v bytes", MaxDependencyBuildIDSize).Err()
+	if err := ValidateInvocationID(dependency.InvocationId); err != nil {
+		return errors.Annotate(err, "invocation_id %s", dependency.InvocationId).Err()
 	}
-	if dependency.StepName == "" {
-		return errors.Reason("step_name: empty").Err()
-	}
-	if len(dependency.StepName) > MaxDependencyStepNameSize {
-		return errors.Reason("step_name: longer than %v bytes", MaxDependencyStepNameSize).Err()
-	}
-	if len(dependency.GetStepTag().GetKey()) > MaxDependencyStepTagKeySize {
-		return errors.Reason("step_tag_key: longer than %v bytes", MaxDependencyStepTagKeySize).Err()
-	}
-	if len(dependency.GetStepTag().GetValue()) > MaxDependencyStepTagValSize {
-		return errors.Reason("step_tag_val: longer than %v bytes", MaxDependencyStepTagValSize).Err()
-	}
-	// TODO (nqmtuan): Validate dependency.build_id is either integer or mustache format.
 	return nil
 }
 
