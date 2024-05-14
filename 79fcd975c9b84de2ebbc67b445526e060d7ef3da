@@ -16,6 +16,24 @@
       "message": "nit: I think there is a typo here?",
       "revId": "79fcd975c9b84de2ebbc67b445526e060d7ef3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3342f9a6_89d5fffa",
+        "filename": "milo/ui/src/gitiles/components/commit_table/title_column.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-14T06:37:29Z",
+      "side": 1,
+      "message": "Reworded a little bit to make it slightly less confusing.",
+      "parentUuid": "cdc2dcbf_d16a61d2",
+      "revId": "79fcd975c9b84de2ebbc67b445526e060d7ef3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
