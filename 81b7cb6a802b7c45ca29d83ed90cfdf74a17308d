@@ -16,6 +16,24 @@
       "message": "same here probably",
       "revId": "81b7cb6a802b7c45ca29d83ed90cfdf74a17308d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90300ff3_6ccd8ed2",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/auxiliary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-15T00:33:33Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "586b1ee0_6c5f6c09",
+      "revId": "81b7cb6a802b7c45ca29d83ed90cfdf74a17308d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
