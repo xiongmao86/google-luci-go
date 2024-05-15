@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e4ee7f_f0ac32cc",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T21:26:06Z",
+      "side": 1,
+      "message": "I think it\u0027s still easy to configure global custom metrics for putting it at per builder level - the only difference is the amount of generated lines in the cfg file. \n\nAnd I think it\u0027s more flexible: if a user wants to pick some builders to monitor, they can easily do so.",
+      "parentUuid": "65dc9ca4_63540f76",
+      "range": {
+        "startLine": 499,
+        "startChar": 10,
+        "endLine": 499,
+        "endChar": 27
+      },
+      "revId": "927dbab601dda3b3cae36e7485d1d3cf5745c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c0c087d_9a407fd2",
