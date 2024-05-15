@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3168c86_53efd393",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba2f6152_38b3946e",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 6
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87600b11_d6ce06e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-14T22:43:05Z",
       "side": 1,
       "message": "probably better to use public link https://github.com/google/cel-spec",
+      "range": {
+        "startLine": 518,
+        "startChar": 61,
+        "endLine": 518,
+        "endChar": 67
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7436bf_51447f6a",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87600b11_d6ce06e4",
       "range": {
         "startLine": 518,
         "startChar": 61,
@@ -88,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5104019f_a1138ef2",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T00:43:19Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t understand that one. What is a \"present build field\"? A field of Build proto with non-default value? \n\nYeah I think this is what it means. I.e. build.tags should not be empty, or build.summary_markdown should not be \"\". Updated the comment, hope it can be more clear.",
+      "parentUuid": "a4d9ad1c_757bd227",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 53
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a1106c_55dfa636",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-05-14T22:43:05Z",
       "side": 1,
       "message": "experiments",
+      "range": {
+        "startLine": 526,
+        "startChar": 11,
+        "endLine": 526,
+        "endChar": 21
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9748b6cb_02f3c3e2",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a1106c_55dfa636",
       "range": {
         "startLine": 526,
         "startChar": 11,
@@ -134,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "197dac36_8b43e26d",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d410d261_a86d9a75",
+      "range": {
+        "startLine": 532,
+        "startChar": 6,
+        "endLine": 532,
+        "endChar": 55
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f31a551_42be6a2b",
@@ -147,6 +267,30 @@
       "writtenOn": "2024-05-14T22:43:05Z",
       "side": 1,
       "message": "that uses",
+      "range": {
+        "startLine": 374,
+        "startChar": 18,
+        "endLine": 374,
+        "endChar": 22
+      },
+      "revId": "8fa69b4357915024e69e4b54b162642617103fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51924156_0084ce30",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f31a551_42be6a2b",
       "range": {
         "startLine": 374,
         "startChar": 18,
