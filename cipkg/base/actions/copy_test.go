@@ -67,9 +67,10 @@ func TestProcessCopy(t *testing.T) {
 				Files: map[string]*core.ActionFilesCopy_Source{
 					"test/file": {
 						Content: &core.ActionFilesCopy_Source_Local_{
-							Local: &core.ActionFilesCopy_Source_Local{Path: "something", Version: "abc"},
+							Local: &core.ActionFilesCopy_Source_Local{Path: "something"},
 						},
-						Mode: uint32(fs.ModeDir),
+						Mode:    uint32(fs.ModeDir),
+						Version: "abc",
 					},
 				},
 			}
@@ -87,9 +88,10 @@ func TestProcessCopy(t *testing.T) {
 				Files: map[string]*core.ActionFilesCopy_Source{
 					"test/file": {
 						Content: &core.ActionFilesCopy_Source_Local_{
-							Local: &core.ActionFilesCopy_Source_Local{Path: "somethingelse", Version: "abc"},
+							Local: &core.ActionFilesCopy_Source_Local{Path: "somethingelse"},
 						},
-						Mode: uint32(fs.ModeDir),
+						Mode:    uint32(fs.ModeDir),
+						Version: "abc",
 					},
 				},
 			}

@@ -52,9 +52,10 @@ func TestImport(t *testing.T) {
 				},
 				filepath.FromSlash("dir/test2"): {
 					Content: &core.ActionFilesCopy_Source_Local_{
-						Local: &core.ActionFilesCopy_Source_Local{Path: filepath.FromSlash("//path/to/host2"), Version: "v2"},
+						Local: &core.ActionFilesCopy_Source_Local{Path: filepath.FromSlash("//path/to/host2")},
 					},
-					Mode: uint32(fs.ModeSymlink),
+					Mode:    uint32(fs.ModeSymlink),
+					Version: "v2",
 				},
 				filepath.FromSlash("build-support/base_import.stamp"): {
 					Content: &core.ActionFilesCopy_Source_Raw{},
@@ -83,9 +84,9 @@ func TestImport(t *testing.T) {
 				a, err := g.Generate(ctx, plats)
 				So(err, ShouldBeNil)
 				imports := testutils.Assert[*core.Action_Copy](t, a.Spec)
-				So(imports.Copy.Files["dir"].GetLocal().Version, ShouldNotBeEmpty)
+				So(imports.Copy.Files["dir"].Version, ShouldNotBeEmpty)
 				So(fs.FileMode(imports.Copy.Files["dir"].Mode).IsDir(), ShouldBeTrue)
-				So(imports.Copy.Files["file"].GetLocal().Version, ShouldNotBeEmpty)
+				So(imports.Copy.Files["file"].Version, ShouldNotBeEmpty)
 				So(fs.FileMode(imports.Copy.Files["file"].Mode).IsRegular(), ShouldBeTrue)
 			})
 			Convey("source path independent", func() {
@@ -109,7 +110,7 @@ func TestImport(t *testing.T) {
 				So(err, ShouldBeNil)
 				imports2 := testutils.Assert[*core.Action_Copy](t, a.Spec)
 
-				So(imports1.Copy.Files["dir"].GetLocal().Version, ShouldEqual, imports2.Copy.Files["dir"].GetLocal().Version)
+				So(imports1.Copy.Files["dir"].Version, ShouldEqual, imports2.Copy.Files["dir"].Version)
 			})
 			Convey("source path dependent", func() {
 				g := ImportTargets{
@@ -132,7 +133,7 @@ func TestImport(t *testing.T) {
 				So(err, ShouldBeNil)
 				imports2 := testutils.Assert[*core.Action_Copy](t, a.Spec)
 
-				So(imports1.Copy.Files["dir"].GetLocal().Version, ShouldNotEqual, imports2.Copy.Files["dir"].GetLocal().Version)
+				So(imports1.Copy.Files["dir"].Version, ShouldNotEqual, imports2.Copy.Files["dir"].Version)
 			})
 		})
 	})
