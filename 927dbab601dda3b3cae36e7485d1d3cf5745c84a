@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0c087d_9a407fd2",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-15T00:50:00Z",
+      "side": 1,
+      "message": "I think a map is better than a list of string pairs, since we don\u0027t want the field name to be repeated.",
+      "range": {
+        "startLine": 560,
+        "startChar": 4,
+        "endLine": 560,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4bb06b0f_85383695",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 534,
+                "startChar": 0,
+                "endLine": 538,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 560,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": "    message Field {\n      string name \u003d 1;\n      string expression \u003d 2;\n    }\n    repeated Field fields \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "927dbab601dda3b3cae36e7485d1d3cf5745c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
