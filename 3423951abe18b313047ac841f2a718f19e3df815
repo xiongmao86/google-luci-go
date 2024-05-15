@@ -226,6 +226,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f50da361_246143c5",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-15T05:06:47Z",
+      "side": 1,
+      "message": "ChromeOS artifacts are largely in GCS, not RBE-CAS.",
+      "parentUuid": "9ea4d19e_f1d08513",
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b793cb0_9f05f9d4",
         "filename": "resultdb/internal/services/resultdb/list_artifact_lines_test.go",
         "patchSetId": 3

@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d02fc29_b328a2f9",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-15T05:06:47Z",
+      "side": 1,
+      "message": "nit: 1_000_000 for readability\n\nalso, if you meant 10MB you are missing a zero here (want 10_000_000) 😊",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "98d965a0d6db25738edefdbd1f08f6056fda17ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc19636c_3b678a86",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-15T05:06:47Z",
+      "side": 1,
+      "message": "tiny nit: 10 MB (capitalise units, not that anyone will really suspect you are talking about milli-bytes...)",
+      "range": {
+        "startLine": 419,
+        "startChar": 44,
+        "endLine": 419,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bec9625_0ab630cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 422,
+                "endChar": 0
+              },
+              "replacement": "  // The response size will be truncated to 10MB\n  // if the size of matching lines is larger than 10MB.\n  // If unspecified or is equal to 0, a max of 10MB of lines will be returned.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "98d965a0d6db25738edefdbd1f08f6056fda17ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
