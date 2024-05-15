@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15618ac_586c3567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-15T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ee2dd7_e06d7e81",
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01c4d87b_a66fb2fe",
@@ -79,6 +97,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "958fa276_56b72d18",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-15T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c4d87b_a66fb2fe",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 0
+      },
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae198ca_c7d5b8a5",
@@ -116,6 +158,30 @@
           ]
         }
       ],
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288f4e3a_608b233a",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-15T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae198ca_c7d5b8a5",
+      "range": {
+        "startLine": 810,
+        "startChar": 0,
+        "endLine": 813,
+        "endChar": 0
+      },
       "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
