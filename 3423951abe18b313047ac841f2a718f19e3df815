@@ -260,6 +260,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1816a258_c0d81753",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T06:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50cfc846_2cfd02be",
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b793cb0_9f05f9d4",
