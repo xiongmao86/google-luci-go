@@ -16,6 +16,24 @@
       "message": "tiny nit: revert?",
       "revId": "3e84cd9450556fea459568383bcec95854b57c56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fc40a1_5c56529c",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-15T04:46:55Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep it as it since this is what the source generated.",
+      "parentUuid": "f4da3823_0ad15fad",
+      "revId": "3e84cd9450556fea459568383bcec95854b57c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

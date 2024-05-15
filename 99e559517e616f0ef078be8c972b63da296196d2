@@ -46,6 +46,30 @@
       },
       "revId": "99e559517e616f0ef078be8c972b63da296196d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb4a553_17483f91",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/issue_tracker_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-15T04:46:55Z",
+      "side": 0,
+      "message": "The file I generated had different modes for different files (see patch 1).\nThen I decided to convert all the files to non-executables.\nDoesn\u0027t make sense to mark source code as executables. (unless there\u0027s something i\u0027m missing).",
+      "parentUuid": "82dc6a0a_434592b6",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "99e559517e616f0ef078be8c972b63da296196d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
