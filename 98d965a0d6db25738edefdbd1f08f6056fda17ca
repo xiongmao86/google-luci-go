@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daa0723_591516ea",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T05:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d02fc29_b328a2f9",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "98d965a0d6db25738edefdbd1f08f6056fda17ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc19636c_3b678a86",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "98d965a0d6db25738edefdbd1f08f6056fda17ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7d3eae_3a797219",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T05:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc19636c_3b678a86",
+      "range": {
+        "startLine": 419,
+        "startChar": 44,
+        "endLine": 419,
+        "endChar": 48
+      },
       "revId": "98d965a0d6db25738edefdbd1f08f6056fda17ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

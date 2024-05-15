@@ -244,6 +244,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50cfc846_2cfd02be",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T05:51:31Z",
+      "side": 1,
+      "message": "ChromeOS are uploading their artifacts to RBE-CAS, GCS is not used.",
+      "parentUuid": "f50da361_246143c5",
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b793cb0_9f05f9d4",
         "filename": "resultdb/internal/services/resultdb/list_artifact_lines_test.go",
         "patchSetId": 3
