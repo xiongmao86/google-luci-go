@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef649013_32762c21",
+        "filename": "common/sync/dispatcher/channel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-15T00:12:28Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 77
+      },
+      "revId": "472285467a02fa98e51c7ddc24e5a3b0c897ca8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
