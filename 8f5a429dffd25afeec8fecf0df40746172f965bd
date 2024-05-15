@@ -231,6 +231,30 @@
       },
       "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b1dfaf_18b2e79a",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-15T08:24:30Z",
+      "side": 1,
+      "message": "It seems better to ask @philwo@chromium.org to review.",
+      "parentUuid": "7509ee55_dfea5bd6",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 820,
+        "endChar": 0
+      },
+      "revId": "8f5a429dffd25afeec8fecf0df40746172f965bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
