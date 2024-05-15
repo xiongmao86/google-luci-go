@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dc9ca4_63540f76",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-15T17:57:58Z",
+      "side": 1,
+      "message": "By locating this into BuilderConfig{}, metric configs are naturally tied into each Builder. I wonder if it may be better to locate this under `BuildbucketCfg{}` or `Bucket{}`.\n\nThe reason is that, it\u0027d be easier to configure global custom metrics. For instance, one metric could define predicates, as follow\n```\n  preciates: build.builder.bucket \u003d\u003d \"try\" \u0026\u0026 has(build.output, \"experimental-abc\")\n```\n\nWDYT?",
+      "range": {
+        "startLine": 499,
+        "startChar": 10,
+        "endLine": 499,
+        "endChar": 27
+      },
+      "revId": "927dbab601dda3b3cae36e7485d1d3cf5745c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c0c087d_9a407fd2",
