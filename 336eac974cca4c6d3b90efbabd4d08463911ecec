@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc180b4_f9a4ec53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-15T04:56:33Z",
+      "side": 1,
+      "message": "Huh, not sure why I was added as a reviewer here, maybe because the other CL had autosubmit and the CQ+2 added me to this CL?",
+      "revId": "336eac974cca4c6d3b90efbabd4d08463911ecec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
