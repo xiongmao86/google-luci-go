@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f51f1e_b7ed1332",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7334b3_223d2511",
+      "range": {
+        "startLine": 43,
+        "startChar": 81,
+        "endLine": 43,
+        "endChar": 84
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d14141ac_9af2ca49",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-14T05:33:46Z",
       "side": 1,
       "message": "nit: errors should be lowercase without punctuation,\n\n`unsupported file type`",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419aaca4_d493f5b8",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14141ac_9af2ca49",
       "range": {
         "startLine": 48,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9669f58_32a52b77",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745341fb_26939e36",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "522273ef_c4e6302a",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fb9aec_519154ec",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "522273ef_c4e6302a",
+      "range": {
+        "startLine": 272,
+        "startChar": 49,
+        "endLine": 272,
+        "endChar": 56
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf79f6c_31bf8cc4",
@@ -106,6 +202,24 @@
       "writtenOn": "2024-05-14T05:33:46Z",
       "side": 1,
       "message": "I suppose we do not care to support artifacts in GCS here?",
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea4d19e_f1d08513",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "Do we have artifacts here that would be n\u003din GCS? I thought the artifacts we had in ResultDB always corresponded to an artifact in RBE-CAS. I got this understanding from the artifactcontent readers which only support RBE-CAS",
+      "parentUuid": "7bf79f6c_31bf8cc4",
       "revId": "3423951abe18b313047ac841f2a718f19e3df815",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "234aeba4_eb0a4c24",
+        "filename": "resultdb/internal/services/resultdb/list_artifact_lines_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "Added more tests.",
+      "parentUuid": "3b793cb0_9f05f9d4",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 90
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "530ade99_225ed49c",
@@ -174,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a5c0c1_f4f7586c",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "530ade99_225ed49c",
+      "range": {
+        "startLine": 106,
+        "startChar": 75,
+        "endLine": 106,
+        "endChar": 76
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05115ebe_9d100a3a",
@@ -187,6 +349,30 @@
       "writtenOn": "2024-05-14T05:33:46Z",
       "side": 1,
       "message": "We have pRPC response size limits, so the the RPC will fail on artifacts that are too large. It may be better to truncate to some reasonable length?",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 48
+      },
+      "revId": "3423951abe18b313047ac841f2a718f19e3df815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ebd3a3_fc5f5e59",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-15T04:34:05Z",
+      "side": 1,
+      "message": "I will set the limit to 10 mb.",
+      "parentUuid": "05115ebe_9d100a3a",
       "range": {
         "startLine": 419,
         "startChar": 0,
