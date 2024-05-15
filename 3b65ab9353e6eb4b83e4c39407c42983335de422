@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068b3bd6_92b5234d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-15T07:26:39Z",
+      "side": 1,
+      "message": "Demo for this and the two chained CLs after it:\n* https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/ip_allowlists\n* https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/change_log\n* https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups\n    * note: the spinner is only for the list of groups; the group details section on the right will need its own spinner",
+      "revId": "3b65ab9353e6eb4b83e4c39407c42983335de422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
