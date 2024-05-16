@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d8ad053_65153634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-05-16T07:21:47Z",
+      "side": 1,
+      "message": "This CL currently adds a lot of complexity - let\u0027s see if we can polish it a bit to reduce that.\n\n1) In the feature request I was thinking of adding a simple boolean `-json` flag, and the commit message also mentions adding a `-json` flag. But what actually happens is that it adds a `-json-output` flag which now takes an output path (or `-` for stdout). What\u0027s the reason for the change? A lot of complexity in the code seems to come from having to handle writing JSON output to a file.\n\n2) I see that there was a question about the output format (specifically, how to handle ID tokens vs. access tokens). In the current code, the user has to explicitly pass the `-use-id-token` flag to `luci-auth`. That means the caller knows whether they expect the output to be about an ID token, or an access token.\n\nI\u0027d propose the output should contain just what the current human-readable output also contains.\n\nFor access tokens:\n\n```\n{\n  \"email\": \"philwo@chromium.org\",          # info.Email\n  \"client_id\": \"1234-foobar.example.com\",  # info.Aud\n  \"scopes\": [\"scope1\", \"scope2\"]           # info.Scope\n}\n```\n\nIf `info.Email` is empty, the code prints `info.Sub` instead, so:\n\n```\n{\n  \"subject\": \"foobar\"  # info.Sub,\n  \"client_id\": ...\n}\n```\n\nIf `-use-id-token` is set:\n\n```\n{\n  \"email\": \"philwo@chromium.org\",  # claims.Email\n  \"issuer\": \"foo\",                 # claims.Iss\n  \"subject\": \"bar\",                # claims.Sub\n  \"audience\": \"baz\"                # claims.Aud\n}\n```\n\nIn the case of an error:\n\n```\n{\n  \"error\": \"Not logged in.\"\n}\n```\n\n3) Regarding the question in the feature request: \"If it were a struct, there\u0027s no tagged unions in Go so we can\u0027t cleanly map that the output could be one of: a) An error, b) ID token info (email, issuer, subject, audience), c) OAuth token info (client ID, scopes)\"\n\nCan we just use three separate structs then? I\u0027d try to implement this by only changing the `checkToken` function as little as possible, and nothing else, unless we find a good reason why that would result in more rather than less complexity. Basic idea: We don\u0027t want to refactor how the whole file works, but just print the same info that `checkToken` already prints, just in a slightly different format if the `-json` flag is true. :)",
+      "revId": "b1436d50a2472f968d5399fc5a2bc61fbf567c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795dfe99_096a62e8",
         "filename": "auth/client/authcli/authcli.go",
         "patchSetId": 19
