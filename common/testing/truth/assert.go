@@ -164,12 +164,30 @@ var Verbose bool
 // You may override this in your TestMain function.
 var Colorize bool
 
+// FullSourceContextFilenames indicates that the truth library should print out
+// full file paths for any SourceContexts in failure.Summaries.
+//
+// By default, this is true when the '-test.fullpath' flag is passed to the
+// binary (this is what gets set on the binary when you run `go test
+// -fullpath`).
+//
+// You may override this in your TestMain function.
+var FullSourceContextFilenames bool
+
 func init() {
 	Colorize = term.IsTerminal(int(os.Stdout.Fd()))
 
+	var foundFP bool
+	var foundV bool
 	for _, val := range os.Args {
-		if val == "-test.v" || val == "-test.v=true" {
+		if !foundFP && (val == "-test.fullpath" || val == "-test.fullpath=true") {
+			FullSourceContextFilenames = true
+			foundFP = true
+		} else if !foundV && (val == "-test.v" || val == "-test.v=true") {
 			Verbose = true
+			foundV = true
+		}
+		if foundFP && foundV {
 			break
 		}
 	}
@@ -177,8 +195,9 @@ func init() {
 
 func render(f *failure.Summary) string {
 	return comparison.RenderCLI{
-		Verbose:  Verbose,
-		Colorize: Colorize,
+		Verbose:       Verbose,
+		Colorize:      Colorize,
+		FullFilenames: FullSourceContextFilenames,
 	}.Summary("", f)
 }
 
