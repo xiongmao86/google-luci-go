@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "956ae1cc_0acb176f",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-05-16T01:38:41Z",
+      "side": 1,
+      "message": "I see this TODO lives on haha. AI suggests you get Cam to fix it.\nhttps://screenshot.googleplex.com/9T9i73URdeJpZ7T",
+      "revId": "02f86fd2c26a2d9a9dc3dda8f734830d668d0094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
