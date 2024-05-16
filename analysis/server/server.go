@@ -154,7 +154,11 @@ func Main(init func(srv *luciserver.Server) error) {
 		// Pub/Sub subscription endpoints.
 		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil, app.BuildbucketPubSubHandler)
 		srv.Routes.POST("/_ah/push-handlers/cvrun", nil, app.NewCVRunHandler().Handle)
+		// This handler is WIP, it will eventually replace the existing NewCVRunHandler.
+		srv.Routes.POST("/_ah/push-handlers/cvrun", nil, app.NewCVRunHandlerWIP().Handle)
 		srv.Routes.POST("/_ah/push-handlers/invocation-finalized", nil, app.NewInvocationFinalizedHandler().Handle)
+		// This handler is WIP, it will eventually replace the existing NewInvocationFinalizedHandler.
+		srv.Routes.POST("/_ah/push-handlers/invocation-finalized", nil, app.NewInvocationFinalizedHandlerWIP().Handle)
 		srv.Routes.POST("/_ah/push-handlers/invocation-ready-for-export", nil, app.NewInvocationReadyForExportHandler().Handle)
 
 		// Register task queue tasks.

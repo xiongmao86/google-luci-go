@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	"go.chromium.org/luci/analysis/internal/ingestion/join"
+	"go.chromium.org/luci/analysis/internal/ingestion/joinwip"
 )
 
 var (
@@ -57,6 +58,13 @@ type InvocationFinalizedHandler struct {
 func NewInvocationFinalizedHandler() *InvocationFinalizedHandler {
 	return &InvocationFinalizedHandler{
 		handleInvocation: join.JoinInvocation,
+	}
+}
+
+// NewInvocationFinalizedHandlerWIP initialises a new InvocationFinalizedHandler.
+func NewInvocationFinalizedHandlerWIP() *InvocationFinalizedHandler {
+	return &InvocationFinalizedHandler{
+		handleInvocation: joinwip.JoinInvocation,
 	}
 }
 
