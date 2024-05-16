@@ -11,11 +11,22 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
+import {GroupsList} from '@/authdb/components/groups_list';
+import Grid from '@mui/material/Grid';
 
 export function GroupsPage() {
   return (
-    <div>Groups Page</div>
+    <Grid container>
+      <Grid item xs={1}>
+      </Grid>
+      <Grid item xs={4}>
+        <GroupsList />
+      </Grid>
+      <Grid item xs={6}>
+      </Grid>
+      <Grid item xs={1}>
+      </Grid>
+    </Grid>
   );
 }
 
