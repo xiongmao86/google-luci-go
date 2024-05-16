@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdd75f5_83c47983",
+        "filename": "common/testing/truth/assert.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-16T18:01:52Z",
+      "side": 1,
+      "message": "I\u0027m sad that there isn\u0027t a semantic way to get the `-fullpath` flag.",
+      "fixSuggestions": [
+        {
+          "fixId": "251ed5b2_aa76b670",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/assert.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(crbug.com/1423190): This is a hack to get the -fullpath flag.\n"
+            },
+            {
+              "path": "common/testing/truth/assert.go",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(crbug.com/1423190): This is a hack to get the -v flag.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbf675f5458be64e0fc1f839c4dfbad98b6bfd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcc633c_af9adbcb",
+        "filename": "common/testing/truth/comparison/render_cli.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-16T18:01:52Z",
+      "side": 1,
+      "message": "This function needs a docstring.",
+      "fixSuggestions": [
+        {
+          "fixId": "5598b3af_33d3c648",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/comparison/render_cli.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "// Comparison pretty-prints a failure.Comparison.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbf675f5458be64e0fc1f839c4dfbad98b6bfd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefdab94_fafa2893",
+        "filename": "common/testing/truth/failure/summary.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-16T18:01:52Z",
+      "side": 1,
+      "message": "x",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "134857a6_80aa2441",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/failure/summary.proto",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "    int64 lineno \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbf675f5458be64e0fc1f839c4dfbad98b6bfd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
