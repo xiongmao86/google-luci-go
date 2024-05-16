@@ -22,6 +22,30 @@
       },
       "revId": "84d95f90573cedd6c01bd545a221af150551c62b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec9768b_b5c23401",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-16T00:24:35Z",
+      "side": 1,
+      "message": "The behaviour did not change really, it\u0027s just that previously we used a fake method in testing that returned the signed url as the same url, where as the real implementation adds a token parameter at the end [1], and because I have switched the resultdb service to just use the method from the content server that I am now providing in the struct, the tests are also using the real implementation. This change just ignores the token parameter.\n\nFor example, the generated url would now be `https://signed-url.example.com/invocations/inv1/artifacts/a?token\u003d12234` which is closer to the real implementation.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/artifactcontent/server.go;l\u003d238",
+      "parentUuid": "e8d056e6_70e64614",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 121
+      },
+      "revId": "84d95f90573cedd6c01bd545a221af150551c62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
