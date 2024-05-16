@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2796c91_753c54e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-05-16T10:48:39Z",
+      "side": 1,
+      "message": "Thanks for pointing that out! I see.. if it\u0027s a requirement to implement it via a `-json-output \u003cfile\u003e` flag, then let\u0027s do that.\n\nWe discussed a couple of ideas today how to refactor the code to be simpler (a couple have already been implemented - thanks!), let me know when you think it\u0027s done and I\u0027ll take another look. 👍",
+      "parentUuid": "dd830e30_e043bcc4",
+      "revId": "b1436d50a2472f968d5399fc5a2bc61fbf567c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795dfe99_096a62e8",
         "filename": "auth/client/authcli/authcli.go",
         "patchSetId": 19
