@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd830e30_e043bcc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-16T07:42:59Z",
+      "side": 1,
+      "message": "1) The CL was previously introducing a `-json` bool flag, but this was revised to its current state after feedback in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5467900/comments/42ee2dd7_e06d7e81. While I agree simplicity is ideal, it makes sense to me to prefer consistency with existing subcommands rather than introducing inconsistent behavior between each.\n\n2) No strong opinions on this. Happy to implement this.\n\n3) This seems like halfway an elaboration of 2 and then the rest an elaboration of 1, so see my comments above.",
+      "parentUuid": "6d8ad053_65153634",
+      "revId": "b1436d50a2472f968d5399fc5a2bc61fbf567c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795dfe99_096a62e8",
         "filename": "auth/client/authcli/authcli.go",
         "patchSetId": 19
