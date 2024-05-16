@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a7de2d_a89787d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-16T23:37:38Z",
+      "side": 1,
+      "message": "\u003e \"workarouds\" is a possible misspelling of \"workarounds\".\n\nPlease fix.",
+      "parentUuid": "fc46127c_cf27a025",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "f342bea727478d5607fb5f7ad22884033aba341d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76456034_08b6fce7",
+        "filename": "cipkg/core/specs.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-16T23:37:38Z",
+      "side": 1,
+      "message": "call it win_attrs?",
+      "range": {
+        "startLine": 63,
+        "startChar": 16,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "f342bea727478d5607fb5f7ad22884033aba341d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
