@@ -57,6 +57,30 @@
       },
       "revId": "b1436d50a2472f968d5399fc5a2bc61fbf567c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7453f1_05b90411",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-16T09:09:51Z",
+      "side": 1,
+      "message": "removed for consistency with token subcommand, which prints errors straight to stderr",
+      "parentUuid": "795dfe99_096a62e8",
+      "range": {
+        "startLine": 495,
+        "startChar": 3,
+        "endLine": 495,
+        "endChar": 15
+      },
+      "revId": "b1436d50a2472f968d5399fc5a2bc61fbf567c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
