@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc6be1b_74f59b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-16T05:18:11Z",
+      "side": 1,
+      "message": "Insert a blank line after line 7 to separate it from the full description. That will make the title of your CL `\"Display initial group list\"`",
+      "revId": "2b33c047c18f4c5521b3db51957a382695fd579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e81c776_aa969394",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-16T05:18:11Z",
+      "side": 1,
+      "message": "Maybe this variable can be `allGroups`? It\u0027s just a bit tough to read `listGroups` within the `GroupsList` component, calling `client.ListGroups`.",
+      "revId": "2b33c047c18f4c5521b3db51957a382695fd579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6ff4b9_ce87d28c",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-16T05:18:11Z",
+      "side": 1,
+      "message": "Very soon, `groups.ListGroups` won\u0027t be the only call we make. Perhaps you can define a `useAuthServiceClient` in `milo/ui/src/authdb/hooks/prpc_clients.tsx`?\n\ne.g. this [file](https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/bisection/hooks/prpc_clients.tsx) for LUCI Bisection.",
+      "revId": "2b33c047c18f4c5521b3db51957a382695fd579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
