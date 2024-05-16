@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	"go.chromium.org/luci/analysis/internal/ingestion/join"
+	"go.chromium.org/luci/analysis/internal/ingestion/joinwip"
 )
 
 var (
@@ -54,6 +55,13 @@ type CVRunHandler struct {
 func NewCVRunHandler() *CVRunHandler {
 	return &CVRunHandler{
 		handleCVRun: join.JoinCVRun,
+	}
+}
+
+// NewCVRunHandlerWIP initialises a new CVRunHandler.
+func NewCVRunHandlerWIP() *CVRunHandler {
+	return &CVRunHandler{
+		handleCVRun: joinwip.JoinCVRun,
 	}
 }
 
