@@ -18,7 +18,7 @@ require (
 	cloud.google.com/go/bigquery v1.59.1
 	cloud.google.com/go/bigtable v1.21.0
 	cloud.google.com/go/cloudtasks v1.12.6
-	cloud.google.com/go/compute/metadata v0.2.3
+	cloud.google.com/go/compute/metadata v0.3.0
 	cloud.google.com/go/datastore v1.15.0
 	cloud.google.com/go/errorreporting v0.3.0
 	cloud.google.com/go/iam v1.1.6
@@ -39,7 +39,7 @@ require (
 	github.com/armon/go-radix v1.0.0
 	github.com/bazelbuild/buildtools v0.0.0-20221004120235-7186f635531b
 	github.com/bazelbuild/remote-apis v0.0.0-20240215191509-9ff14cecffe5
-	github.com/bazelbuild/remote-apis-sdks v0.0.0-20240508160443-20c1af50b823
+	github.com/bazelbuild/remote-apis-sdks v0.0.0-20240516144943-e74bc3da2efc
 	github.com/danjacques/gofslock v0.0.0-20240212154529-d899e02bfe22
 	github.com/dgraph-io/badger/v3 v3.2103.2
 	github.com/dustin/go-humanize v1.0.1
@@ -83,7 +83,7 @@ require (
 	golang.org/x/crypto v0.21.0
 	golang.org/x/exp v0.0.0-20231006140011-7918f672742d
 	golang.org/x/net v0.23.0
-	golang.org/x/oauth2 v0.17.0
+	golang.org/x/oauth2 v0.20.0
 	golang.org/x/sync v0.6.0
 	golang.org/x/sys v0.18.0
 	golang.org/x/term v0.18.0
