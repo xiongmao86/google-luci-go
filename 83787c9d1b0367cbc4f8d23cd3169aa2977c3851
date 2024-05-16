@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016bc489_5080f55d",
+        "filename": "analysis/internal/ingestion/controlwip/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-16T07:36:18Z",
+      "side": 1,
+      "message": "This is the main change compare to ingestion/control/span.go",
+      "fixSuggestions": [
+        {
+          "fixId": "c686122c_b75704ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\tIngestionID string\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "func Read(ctx context.Context, ingestionIDs []string) ([]*Entry, error) {\n\tuniqueIDs :\u003d make(map[string]struct{})\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "\t\tkeys \u003d append(keys, spanner.Key{ingestionID})\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\tentryByIngestionID :\u003d make(map[string]*Entry)\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "\t\tingestionID :\u003d ingestionIDString\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 257,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"IngestionID\":          e.IngestionID,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83787c9d1b0367cbc4f8d23cd3169aa2977c3851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
