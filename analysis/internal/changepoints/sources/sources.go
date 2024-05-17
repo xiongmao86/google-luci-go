@@ -16,7 +16,7 @@
 package sources
 
 import (
-	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	controlpb "go.chromium.org/luci/analysis/internal/ingestion/controllegacy/proto"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 

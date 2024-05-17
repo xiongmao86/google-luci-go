@@ -1,4 +1,4 @@
-// Copyright 2022 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package join contains methods for joining buildbucket build completions
+// Package joinwip contains methods for joining buildbucket build completions
 // with LUCI CV completions and ResultDB invocation finalizations.
 package join
 
@@ -23,19 +23,20 @@ import (
 
 	"cloud.google.com/go/spanner"
 	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
-	"go.chromium.org/luci/common/tsmon/field"
-	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/analysis/internal/ingestion/control"
-	ctlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
-	"go.chromium.org/luci/analysis/internal/services/verdictingester"
-	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
+	ctlpb "go.chromium.org/luci/analysis/internal/ingestion/controllegacy/proto"
+)
+
+const (
+	// TODO: Removing the hosts after ResultDB PubSub, CVPubSub and GetRun RPC added them.
+	// Host name of ResultDB.
+	rdbHost = "results.api.cr.dev"
 )
 
 var (
@@ -44,63 +45,7 @@ var (
 	buildInvocationRE = regexp.MustCompile(`^build-([0-9]+)$`)
 )
 
-var (
-	cvBuildInputCounter = metric.NewCounter(
-		"analysis/ingestion/join/cv_builds_input",
-		"The number of builds for which CV Run completion was received."+
-			" Broken down by project of the CV run.",
-		nil,
-		// The LUCI Project of the CV run.
-		field.String("project"))
-
-	cvBuildOutputCounter = metric.NewCounter(
-		"analysis/ingestion/join/cv_builds_output",
-		"The number of builds associated with a presubmit run which were successfully joined and for which ingestion was queued."+
-			" Broken down by project of the CV run.",
-		nil,
-		// The LUCI Project of the CV run.
-		field.String("project"))
-
-	bbBuildInputCounter = metric.NewCounter(
-		"analysis/ingestion/join/bb_builds_input",
-		"The number of builds for which buildbucket build completion was received."+
-			" Broken down by project of the buildbucket build, whether the build"+
-			" is part of a presubmit run, and whether the build has a ResultDB invocation.",
-		nil,
-		// The LUCI Project of the buildbucket run.
-		field.String("project"),
-		field.Bool("is_presubmit"),
-		field.Bool("has_invocation"))
-
-	bbBuildOutputCounter = metric.NewCounter(
-		"analysis/ingestion/join/bb_builds_output",
-		"The number of builds which were successfully joined and for which ingestion was queued."+
-			" Broken down by project of the buildbucket build, whether the build"+
-			" is part of a presubmit run, and whether the build has a ResultDB invocation.",
-		nil,
-		// The LUCI Project of the buildbucket run.
-		field.String("project"),
-		field.Bool("is_presubmit"),
-		field.Bool("has_invocation"))
-
-	rdbBuildInputCounter = metric.NewCounter(
-		"analysis/ingestion/join/rdb_builds_input",
-		"The number of builds for which ResultDB invocation finalization was received."+
-			" Broken down by project of the ResultDB invocation.",
-		nil,
-		// The LUCI Project of the ResultDB invocation.
-		field.String("project"))
-
-	rdbBuildOutputCounter = metric.NewCounter(
-		"analysis/ingestion/join/rdb_builds_output",
-		"The number of builds associated with an invocation which were successfully joined and for which ingestion was queued."+
-			" Broken down by project of the ResultDB invocation.",
-		nil,
-		// The LUCI Project of the ResultDB invocation.
-		field.String("project"))
-)
-
-// JoinBuildResult sets the build result for the given build.
+// JoinBuildResult sets the build result for the ingestion.
 //
 // An ingestion task is created if all required data for the
 // ingestion is available.
@@ -115,10 +60,17 @@ var (
 //
 // If the build result has already been provided for a build,
 // this method has no effect.
-func JoinBuildResult(ctx context.Context, buildID, buildProject string, isPresubmit, hasInvocation bool, br *ctlpb.BuildResult) error {
+func JoinBuildResult(ctx context.Context, buildID int64, buildProject string, isPresubmit, hasInvocation bool, br *ctlpb.BuildResult) error {
 	if br == nil {
 		return errors.New("build result must be specified")
 	}
+	resultdbHost := br.ResultdbHost
+	if resultdbHost == "" {
+		// Assign a default rdbhost when the the resultdbHost from the build is empty.
+		// This happens when the build doesn't have an invocation.
+		resultdbHost = rdbHost
+	}
+	ingestionID := control.IngestionIDFromBuildID(resultdbHost, buildID)
 	var saved bool
 	var createdTask *taskDetails
 	f := func(ctx context.Context) error {
@@ -127,8 +79,7 @@ func JoinBuildResult(ctx context.Context, buildID, buildProject string, isPresub
 		// leaks forward.
 		saved = false
 		createdTask = nil
-
-		entries, err := control.Read(ctx, []string{buildID})
+		entries, err := control.Read(ctx, []control.IngestionID{ingestionID})
 		if err != nil {
 			return err
 		}
@@ -136,24 +87,29 @@ func JoinBuildResult(ctx context.Context, buildID, buildProject string, isPresub
 		if entry == nil {
 			// Record does not exist. Create it.
 			entry = &control.Entry{
-				BuildID: buildID,
+				IngestionID: ingestionID,
 			}
 		}
 		// IsPresubmit should be populated and valid if either the build result
 		// or presubmit result has been populated.
 		if (entry.BuildResult != nil || entry.PresubmitResult != nil) && entry.IsPresubmit != isPresubmit {
-			return fmt.Errorf("disagreement about whether build %q is part of presubmit run (got %v, want %v)", buildID, isPresubmit, entry.IsPresubmit)
+			return fmt.Errorf("disagreement about whether build %d is part of presubmit run (got %v, want %v)", buildID, isPresubmit, entry.IsPresubmit)
 		}
 		// HasInvocation should be populated if either the build or invocation
 		// result has already been populated.
 		if (entry.BuildResult != nil || entry.InvocationResult != nil) && entry.HasInvocation != hasInvocation {
-			return fmt.Errorf("disagreement about whether build %q has an invocation (got %v, want %v)", buildID, hasInvocation, entry.HasInvocation)
+			return fmt.Errorf("disagreement about whether build %d has an invocation (got %v, want %v)", buildID, hasInvocation, entry.HasInvocation)
+		}
+		// HasBuildBucketBuild should be populated if InvocationResult has been populated.
+		if entry.InvocationResult != nil && !entry.HasBuildBucketBuild {
+			return fmt.Errorf("disagreement about whether build %d has an buildbucket build (got %v, want %v)", buildID, entry.HasBuildBucketBuild, true)
 		}
 		if entry.BuildResult != nil {
 			// Build result already recorded. Do not modify and do not
 			// create a duplicate ingestion.
 			return nil
 		}
+		entry.HasBuildBucketBuild = true
 		entry.IsPresubmit = isPresubmit
 		entry.HasInvocation = hasInvocation
 		entry.BuildProject = buildProject
@@ -179,34 +135,34 @@ func JoinBuildResult(ctx context.Context, buildID, buildProject string, isPresub
 		return err
 	}
 	if !saved {
-		logging.Warningf(ctx, "build result for build %q was dropped as one was already recorded", buildID)
+		logging.Warningf(ctx, "build result for build %d was dropped as one was already recorded", buildID)
 	}
 
-	// Export metrics.
-	if saved {
-		bbBuildInputCounter.Add(ctx, 1, buildProject, isPresubmit, hasInvocation)
-	}
+	// TODO: Export metrics.
+	// if saved {
+	// 	bbBuildInputCounter.Add(ctx, 1, buildProject, isPresubmit, hasInvocation)
+	// }
 	if createdTask != nil {
 		createdTask.reportMetrics(ctx)
 	}
 	return nil
 }
 
-// JoinPresubmitResult sets the presubmit result for the given builds.
+// JoinPresubmitResult sets the presubmit result for an ingestion.
 //
-// Ingestion task(s) are created for builds once all required data
+// Ingestion task(s) are created for invocations once all required data
 // is available.
 //
 // If the presubmit result has already been provided for a build,
 // this method has no effect.
-func JoinPresubmitResult(ctx context.Context, presubmitResultByBuildID map[string]*ctlpb.PresubmitResult, presubmitProject string) error {
+func JoinPresubmitResult(ctx context.Context, presubmitResultByBuildID map[int64]*ctlpb.PresubmitResult, presubmitProject string) error {
 	for id, result := range presubmitResultByBuildID {
 		if result == nil {
 			return errors.Reason("presubmit result for build %q must be specified", id).Err()
 		}
 	}
 
-	var buildIDsSkipped []string
+	var buildIDsSkipped []int64
 	var tasksCreated []*taskDetails
 	f := func(ctx context.Context) error {
 		// Reset variables to clear out anything from a previous
@@ -215,27 +171,31 @@ func JoinPresubmitResult(ctx context.Context, presubmitResultByBuildID map[strin
 		buildIDsSkipped = nil
 		tasksCreated = nil
 
-		var buildIDs []string
+		var ingestionIDs []control.IngestionID
+		var buildIDs []int64
 		for id := range presubmitResultByBuildID {
+			ingestionID := control.IngestionIDFromBuildID(rdbHost, id)
+			ingestionIDs = append(ingestionIDs, ingestionID)
 			buildIDs = append(buildIDs, id)
 		}
 
-		entries, err := control.Read(ctx, buildIDs)
+		entries, err := control.Read(ctx, ingestionIDs)
 		if err != nil {
 			return err
 		}
 		for i, entry := range entries {
+			ingestionID := ingestionIDs[i]
 			buildID := buildIDs[i]
 			if entry == nil {
 				// Record does not exist. Create it.
 				entry = &control.Entry{
-					BuildID: buildID,
+					IngestionID: ingestionID,
 				}
 			}
 			// IsPresubmit should be populated and valid if either the build result
 			// or presubmit result has been populated.
 			if (entry.BuildResult != nil || entry.PresubmitResult != nil) && !entry.IsPresubmit {
-				return errors.Reason("attempt to save presubmit result on build %q not marked as presubmit", buildID).Err()
+				return errors.Reason("attempt to save presubmit result on build %d not marked as presubmit", buildID).Err()
 			}
 			if entry.PresubmitResult != nil {
 				// Presubmit result already recorded. Do not modify and do not
@@ -269,22 +229,22 @@ func JoinPresubmitResult(ctx context.Context, presubmitResultByBuildID map[strin
 		logging.Warningf(ctx, "presubmit result for builds %v were dropped as one was already recorded", buildIDsSkipped)
 	}
 
-	// Export metrics.
-	cvBuildInputCounter.Add(ctx, int64(len(presubmitResultByBuildID)-len(buildIDsSkipped)), presubmitProject)
+	// TODO: Export metrics.
+	// cvBuildInputCounter.Add(ctx, int64(len(presubmitResultByBuildID)-len(buildIDsSkipped)), presubmitProject)
 	for _, task := range tasksCreated {
 		task.reportMetrics(ctx)
 	}
 	return nil
 }
 
-// JoinInvocationResult sets the invocation result for the given builds.
+// JoinInvocationResult sets the invocation result for the ingestion.
 //
 // Ingestion task(s) are created for builds once all required data
 // is available.
 //
 // If the invocation result has already been provided for a build,
 // this method has no effect.
-func JoinInvocationResult(ctx context.Context, buildID, invocationProject string, ir *ctlpb.InvocationResult) error {
+func JoinInvocationResult(ctx context.Context, invocationID, invocationProject string, ir *ctlpb.InvocationResult, buildBucketInvocation bool) error {
 	if ir == nil {
 		return errors.New("invocation result must be specified")
 	}
@@ -297,7 +257,8 @@ func JoinInvocationResult(ctx context.Context, buildID, invocationProject string
 		saved = false
 		createdTask = nil
 
-		entries, err := control.Read(ctx, []string{buildID})
+		ingestionID := control.IngestionIDFromInvocationID(rdbHost, invocationID)
+		entries, err := control.Read(ctx, []control.IngestionID{ingestionID})
 		if err != nil {
 			return err
 		}
@@ -305,19 +266,24 @@ func JoinInvocationResult(ctx context.Context, buildID, invocationProject string
 		if entry == nil {
 			// Record does not exist. Create it.
 			entry = &control.Entry{
-				BuildID: buildID,
+				IngestionID: ingestionID,
 			}
 		}
 		// HasInvocation should be populated if either the build or invocation
 		// result has already been populated.
 		if (entry.BuildResult != nil || entry.InvocationResult != nil) && !entry.HasInvocation {
-			return fmt.Errorf("attempt to save invocation result on build %q marked as not having invocation", buildID)
+			return fmt.Errorf("attempt to save invocation result on invocation %q marked as not having invocation", invocationID)
+		}
+		// HasBuildBucketBuild should be populated if InvocationResult or BuildResult has been populated.
+		if (entry.InvocationResult != nil || entry.BuildResult != nil) && entry.HasBuildBucketBuild != buildBucketInvocation {
+			return fmt.Errorf("disagreement about whether invocation %s has an buildbucket build (got %v, want %v)", invocationID, buildBucketInvocation, entry.HasBuildBucketBuild)
 		}
 		if entry.InvocationResult != nil {
 			// Invocation result already recorded. Do not modify and
 			// do not create a duplicate ingestion.
 			return nil
 		}
+		entry.HasBuildBucketBuild = buildBucketInvocation
 		entry.HasInvocation = true
 		entry.InvocationProject = invocationProject
 		entry.InvocationResult = ir
@@ -342,13 +308,13 @@ func JoinInvocationResult(ctx context.Context, buildID, invocationProject string
 		return err
 	}
 	if !saved {
-		logging.Warningf(ctx, "invocation result for build %q was dropped as one was already recorded", buildID)
+		logging.Warningf(ctx, "invocation result for invocatoin %q was dropped as one was already recorded", invocationID)
 	}
 
-	// Export metrics.
-	if saved {
-		rdbBuildInputCounter.Add(ctx, 1, invocationProject)
-	}
+	// TODO: Export metrics.
+	// if saved {
+	// 	rdbInvocationInputCounter.Add(ctx, 1, invocationProject, buildBucketInvocation)
+	// }
 	if createdTask != nil {
 		createdTask.reportMetrics(ctx)
 	}
@@ -358,14 +324,16 @@ func JoinInvocationResult(ctx context.Context, buildID, invocationProject string
 // taskDetails contains information about a result-ingestion task
 // that was created (if any).
 type taskDetails struct {
+	// HasInvocation is whether this ingestion has a Buildbucket build.
+	HasBuildBucketBuild bool
 	// BuildProject is the LUCI Project that contained the build.
 	BuildProject string
-	// IsPresubmit is whether this build was part of a LUCI CV Run.
+	// IsPresubmit is whether this ingestion has a LUCI CV Run.
 	IsPresubmit bool
 	// PresubmitProject is the LUCI Project that contained the CV Run.
 	// Only set if IsPresubmit is set.
 	PresubmitProject string
-	// HasInvocation is whether this build has a ResultDB invocation.
+	// HasInvocation is whether this ingestion has a ResultDB invocation.
 	HasInvocation bool
 	// BuildProject is the LUCI Project that contained the invocation
 	// (should be the same as the build).
@@ -374,54 +342,30 @@ type taskDetails struct {
 
 func newTaskDetails(e *control.Entry) *taskDetails {
 	return &taskDetails{
-		BuildProject:      e.BuildProject,
-		IsPresubmit:       e.IsPresubmit,
-		PresubmitProject:  e.PresubmitProject,
-		HasInvocation:     e.HasInvocation,
-		InvocationProject: e.InvocationProject,
+		HasBuildBucketBuild: e.HasBuildBucketBuild,
+		BuildProject:        e.BuildProject,
+		IsPresubmit:         e.IsPresubmit,
+		PresubmitProject:    e.PresubmitProject,
+		HasInvocation:       e.HasInvocation,
+		InvocationProject:   e.InvocationProject,
 	}
 }
 
 func (t *taskDetails) reportMetrics(ctx context.Context) {
-	bbBuildOutputCounter.Add(ctx, 1, t.BuildProject, t.IsPresubmit, t.HasInvocation)
-	if t.IsPresubmit {
-		cvBuildOutputCounter.Add(ctx, 1, t.PresubmitProject)
-	}
-	if t.HasInvocation {
-		rdbBuildOutputCounter.Add(ctx, 1, t.InvocationProject)
-	}
+	// TODO(beining@): report metrics when the old joining pipeline is deprecated.
 }
 
 // createTaskIfNeeded transactionally creates a result-ingestion task
 // if all necessary data for the ingestion is available. Returns true if the
 // task was created.
 func createTasksIfNeeded(ctx context.Context, e *control.Entry) bool {
-	joinComplete := e.BuildResult != nil &&
+	joinComplete := (!e.HasBuildBucketBuild || e.BuildResult != nil) &&
 		(!e.IsPresubmit || e.PresubmitResult != nil) &&
 		(!e.HasInvocation || e.InvocationResult != nil)
 	if !joinComplete {
 		return false
 	}
 
-	var itvTask *taskspb.IngestTestVerdicts
-	if e.IsPresubmit {
-		itvTask = &taskspb.IngestTestVerdicts{
-			PartitionTime: e.PresubmitResult.CreationTime,
-			Build:         e.BuildResult,
-			PresubmitRun:  e.PresubmitResult,
-		}
-	} else {
-		itvTask = &taskspb.IngestTestVerdicts{
-			PartitionTime: e.BuildResult.CreationTime,
-			Build:         e.BuildResult,
-		}
-	}
-
-	// Copy the task to avoid aliasing issues if the caller ever
-	// decides the modify e.PresubmitResult or e.BuildResult
-	// after we return.
-	itvTask = proto.Clone(itvTask).(*taskspb.IngestTestVerdicts)
-	verdictingester.Schedule(ctx, itvTask)
-
+	// TODO(beining@): schedule verdict ingestion task.
 	return true
 }
