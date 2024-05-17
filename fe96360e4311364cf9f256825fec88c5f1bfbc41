@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcd3752_31a70cd3",
+        "filename": "milo/ui/src/authdb/components/groups_list_item.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-17T03:56:48Z",
+      "side": 1,
+      "message": "Some groups just don\u0027t have a description, but they aren\u0027t necessarily external.\n\nExternal groups will have a `/` in the group name.\n\nAlso, would be nice if the description was truncated if it\u0027s particularly long.",
+      "revId": "fe96360e4311364cf9f256825fec88c5f1bfbc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
