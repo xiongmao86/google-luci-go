@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0dce93_572c5c39",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-17T18:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da5dc64_98e2c814",
+      "range": {
+        "startLine": 518,
+        "startChar": 5,
+        "endLine": 518,
+        "endChar": 94
+      },
+      "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "483f6413_3d1c02ec",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da63968c_8021eb06",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-17T18:31:51Z",
+      "side": 1,
+      "message": "Updated to mention they are examples. And I\u0027d argue that to keep this closer to code would reduce the chance of having stale documentations.",
+      "parentUuid": "483f6413_3d1c02ec",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 47
+      },
+      "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6199c81c_ae7fbfad",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-05-17T18:06:44Z",
       "side": 1,
       "message": "Same. I\u0027d consider putting a short summary here and move the details to doc.go.",
+      "range": {
+        "startLine": 538,
+        "startChar": 7,
+        "endLine": 538,
+        "endChar": 59
+      },
+      "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bfcbdf_b0fb0437",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-17T18:31:51Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "6199c81c_ae7fbfad",
       "range": {
         "startLine": 538,
         "startChar": 7,
