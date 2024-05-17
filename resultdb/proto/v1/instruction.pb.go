@@ -362,6 +362,9 @@ type InstructionFilterByInvocationID struct {
 	InvocationIds []string `protobuf:"bytes,1,rep,name=invocation_ids,json=invocationIds,proto3" json:"invocation_ids,omitempty"`
 	// Whether the check is recursive (i.e. whether it applies to test results
 	// in included invocation).
+	// At the mean time, setting this flag has no effect. We do not support
+	// recursive check in the first version, as there is currently no use case
+	// for it. We can support it down the road if required.
 	Recursive bool `protobuf:"varint,2,opt,name=recursive,proto3" json:"recursive,omitempty"`
 }
 

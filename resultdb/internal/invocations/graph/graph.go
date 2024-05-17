@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/tracing"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/resultdb/util"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/span"
 )
@@ -146,6 +147,9 @@ func reachableUncached(ctx context.Context, roots invocations.IDSet) (ri Reachab
 	// parent graph).
 	reachableInvocationToParent := make(map[invocations.ID]invocations.ID)
 
+	// Map back from parent to child invocations.
+	includedMap := map[invocations.ID][]invocations.ID{}
+
 	// Find all reachable invocations traversing the graph one level at a time.
 	nextLevel := invocations.NewIDSet()
 	nextLevel.Union(roots)
@@ -157,6 +161,12 @@ func reachableUncached(ctx context.Context, roots invocations.IDSet) (ri Reachab
 
 		nextLevel = invocations.NewIDSet()
 		for inv, invParent := range includedInvs {
+			// Store the parent-child relationship in includedMap.
+			if _, ok := includedMap[invParent]; !ok {
+				includedMap[invParent] = []invocations.ID{}
+			}
+			includedMap[invParent] = append(includedMap[invParent], inv)
+
 			// Avoid duplicate lookups and cycles.
 			if _, ok := reachableInvocations[inv]; ok {
 				continue
@@ -201,15 +211,16 @@ func reachableUncached(ctx context.Context, roots invocations.IDSet) (ri Reachab
 		return ReachableInvocations{}, err
 	}
 
-	// Limit the returned reachable invocations to those that exist in the
+	// Limit the returned reachable invs to those that exist in the
 	// Invocations table; they will have a realm.
-	invocations := make(map[invocations.ID]ReachableInvocation, len(reachableInvocations))
+	invs := make(map[invocations.ID]ReachableInvocation, len(reachableInvocations))
 	distinctSources := make(map[SourceHash]*pb.Sources)
 	for id, details := range invDetails {
 		inv := ReachableInvocation{
 			HasTestResults:      withTestResults.Has(id),
 			HasTestExonerations: withExonerations.Has(id),
 			Realm:               details.Realm,
+			Instructions:        details.Instructions,
 		}
 
 		sources := resolveSources(id, reachableInvocationToParent, invDetails)
@@ -218,11 +229,13 @@ func reachableUncached(ctx context.Context, roots invocations.IDSet) (ri Reachab
 			distinctSources[sourceHash] = sources
 			inv.SourceHash = sourceHash
 		}
-		invocations[id] = inv
+		invs[id] = inv
 	}
+
 	return ReachableInvocations{
-		Invocations: invocations,
+		Invocations: invs,
 		Sources:     distinctSources,
+		IncludedMap: includedMap,
 	}, nil
 }
 
@@ -257,6 +270,8 @@ type invocationDetails struct {
 	Realm          string
 	InheritSources bool
 	Sources        *pb.Sources
+	// Instructions will have its content set to empty string.
+	Instructions *pb.Instructions
 }
 
 // queryInvocationDetails reads realm and source information
@@ -268,6 +283,7 @@ func queryInvocationDetails(ctx context.Context, ids invocations.IDSet) (map[inv
 			i.Realm,
 			i.InheritSources,
 			i.Sources,
+			i.Instructions,
 		FROM UNNEST(@invIDs) inv
 		JOIN Invocations i
 		ON i.InvocationId = inv`)
@@ -281,7 +297,8 @@ func queryInvocationDetails(ctx context.Context, ids invocations.IDSet) (map[inv
 		var realm spanner.NullString
 		var inheritSources spanner.NullBool
 		var sources spanutil.Compressed
-		if err := b.FromSpanner(r, &invocationID, &realm, &inheritSources, &sources); err != nil {
+		var instructions spanutil.Compressed
+		if err := b.FromSpanner(r, &invocationID, &realm, &inheritSources, &sources, &instructions); err != nil {
 			return err
 		}
 		var sourcesProto *pb.Sources
@@ -292,10 +309,20 @@ func queryInvocationDetails(ctx context.Context, ids invocations.IDSet) (map[inv
 				return err
 			}
 		}
+		var instructionsProto *pb.Instructions
+		if len(instructions) > 0 {
+			instructionsProto = &pb.Instructions{}
+			err := proto.Unmarshal(sources, instructionsProto)
+			if err != nil {
+				return err
+			}
+			instructionsProto = util.RemoveInstructionsContent(instructionsProto)
+		}
 		results[invocationID] = invocationDetails{
 			Realm:          realm.StringVal,
 			InheritSources: inheritSources.Valid && inheritSources.Bool,
 			Sources:        sourcesProto,
+			Instructions:   instructionsProto,
 		}
 		return nil
 	})

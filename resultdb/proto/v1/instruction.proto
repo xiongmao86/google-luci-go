@@ -71,6 +71,9 @@ message InstructionFilterByInvocationID {
 
   // Whether the check is recursive (i.e. whether it applies to test results
   // in included invocation).
+  // At the mean time, setting this flag has no effect. We do not support
+  // recursive check in the first version, as there is currently no use case
+  // for it. We can support it down the road if required.
   bool recursive = 2;
 }
 
