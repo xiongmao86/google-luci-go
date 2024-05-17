@@ -25,7 +25,7 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/bqutil"
-	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	controlpb "go.chromium.org/luci/analysis/internal/ingestion/controllegacy/proto"
 	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
 	"go.chromium.org/luci/analysis/internal/perms"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"

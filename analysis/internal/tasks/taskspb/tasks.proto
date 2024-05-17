@@ -17,7 +17,7 @@ syntax = "proto3";
 package luci.analysis.internal.tasks;
 
 import "google/protobuf/timestamp.proto";
-import "go.chromium.org/luci/analysis/internal/ingestion/control/proto/control.proto";
+import "go.chromium.org/luci/analysis/internal/ingestion/controllegacy/proto/control.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/notification.proto";
 
 option go_package = "go.chromium.org/luci/analysis/internal/tasks/taskspb";
