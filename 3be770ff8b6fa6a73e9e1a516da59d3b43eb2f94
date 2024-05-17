@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80bf0aa_d5a43e63",
+        "filename": "common/testing/ftt/rewriter/rewriter.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-17T21:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03019bf_2101d304",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "3be770ff8b6fa6a73e9e1a516da59d3b43eb2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4412f6e8_246fa45b",
@@ -72,6 +96,24 @@
       "writtenOn": "2024-05-10T00:51:35Z",
       "side": 1,
       "message": "Please document what this thing is.",
+      "revId": "3be770ff8b6fa6a73e9e1a516da59d3b43eb2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e9cb36_b8756b3f",
+        "filename": "common/testing/ftt/rewriter/rewriter.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-17T21:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4412f6e8_246fa45b",
       "revId": "3be770ff8b6fa6a73e9e1a516da59d3b43eb2f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63dcce26_33c7eeb0",
+        "filename": "common/testing/ftt/rewriter/rewriter.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-17T21:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c9e12bf_6eac8c46",
+      "revId": "3be770ff8b6fa6a73e9e1a516da59d3b43eb2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb19a7f_c4edb47c",
@@ -106,6 +166,24 @@
       "writtenOn": "2024-05-10T00:51:35Z",
       "side": 1,
       "message": "This function is also too long",
+      "revId": "3be770ff8b6fa6a73e9e1a516da59d3b43eb2f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec1cdc7_bb7dad63",
+        "filename": "common/testing/ftt/rewriter/rewriter.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-17T21:00:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6cb19a7f_c4edb47c",
       "revId": "3be770ff8b6fa6a73e9e1a516da59d3b43eb2f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
