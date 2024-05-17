@@ -18,13 +18,13 @@ import (
 	"time"
 )
 
-func Verdicts(positions, total, hasUnexpected []int) []PositionVerdict {
+func Verdicts(positions, total, hasUnexpected []int) []Run {
 	retried := make([]int, len(total))
 	unexpectedAfterRetry := make([]int, len(total))
 	return VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry)
 }
 
-func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) []PositionVerdict {
+func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) []Run {
 	if len(total) != len(hasUnexpected) {
 		panic("length mismatch between total and hasUnexpected")
 	}
@@ -34,7 +34,7 @@ func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 	if len(total) != len(unexpectedAfterRetry) {
 		panic("length mismatch between total and unexpectedAfterRetry")
 	}
-	result := make([]PositionVerdict, 0, len(total))
+	result := make([]Run, 0, len(total))
 	for i := range total {
 		// From top to bottom, these are increasingly restrictive.
 		totalCount := total[i]                          // Total number of test runs in this verdict.
@@ -42,7 +42,7 @@ func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 		retriedCount := retried[i]                      // As above, plus at least two results in total.
 		unexpectedAfterRetry := unexpectedAfterRetry[i] // As above, plus all test runs have only unexpected results.
 
-		verdict := PositionVerdict{
+		verdict := Run{
 			CommitPosition: positions[i],
 			Hour:           time.Unix(int64(3600*(positions[i])), 0),
 		}

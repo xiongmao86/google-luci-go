@@ -50,7 +50,7 @@ type counts struct {
 	UnexpectedAfterRetry int
 }
 
-func (h counts) addVerdict(cp inputbuffer.PositionVerdict) counts {
+func (h counts) addVerdict(cp inputbuffer.Run) counts {
 	if cp.IsSimpleExpectedPass {
 		h.Runs += 1
 		return h

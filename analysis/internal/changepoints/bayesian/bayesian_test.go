@@ -189,11 +189,11 @@ func BenchmarkBayesianAnalysisConsistentPass(b *testing.B) {
 		},
 	}
 
-	var vs []inputbuffer.PositionVerdict
+	var vs []inputbuffer.Run
 
 	// Consistently passing test. This represents ~99% of tests.
 	for i := 0; i < 2000; i++ {
-		vs = append(vs, inputbuffer.PositionVerdict{
+		vs = append(vs, inputbuffer.Run{
 			CommitPosition:       i,
 			IsSimpleExpectedPass: true,
 		})
@@ -221,15 +221,15 @@ func BenchmarkBayesianAnalysisFlaky(b *testing.B) {
 		},
 	}
 	// Flaky test.
-	var vs []inputbuffer.PositionVerdict
+	var vs []inputbuffer.Run
 	for i := 0; i < 2000; i++ {
 		if i%2 == 0 {
-			vs = append(vs, inputbuffer.PositionVerdict{
+			vs = append(vs, inputbuffer.Run{
 				CommitPosition:       i,
 				IsSimpleExpectedPass: true,
 			})
 		} else {
-			vs = append(vs, inputbuffer.PositionVerdict{
+			vs = append(vs, inputbuffer.Run{
 				CommitPosition: i,
 				Details: inputbuffer.VerdictDetails{
 					Runs: []inputbuffer.Run{

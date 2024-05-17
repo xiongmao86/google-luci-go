@@ -158,14 +158,14 @@ func TestBQExporter(t *testing.T) {
 			},
 			InputBufferSegments: []*inputbuffer.Segment{
 				{
-					HasStartChangepoint:         false,
-					StartPosition:               31,
-					StartPositionLowerBound99Th: 29,
-					StartPositionUpperBound99Th: 33,
-					EndPosition:                 40,
-					StartHour:                   timestamppb.New(time.Unix(3600, 0)),
-					EndHour:                     timestamppb.New(time.Unix(6*3600, 0)),
-					MostRecentUnexpectedResultHourAllVerdicts: timestamppb.New(time.Unix(9000*3600, 0)),
+					HasStartChangepoint:            false,
+					StartPosition:                  31,
+					StartPositionLowerBound99Th:    29,
+					StartPositionUpperBound99Th:    33,
+					EndPosition:                    40,
+					StartHour:                      timestamppb.New(time.Unix(3600, 0)),
+					EndHour:                        timestamppb.New(time.Unix(6*3600, 0)),
+					MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(9000*3600, 0)),
 					Counts: &cpb.Counts{
 						TotalVerdicts:            5,
 						UnexpectedVerdicts:       1,
@@ -213,7 +213,7 @@ func TestBQExporter(t *testing.T) {
 					StartHour:                   timestamppb.New(time.Unix(3600, 0)),
 					EndHour:                     timestamppb.New(time.Unix(6*3600, 0)),
 					// More than 90 days ago.
-					MostRecentUnexpectedResultHourAllVerdicts: timestamppb.New(time.Unix(7000*3600, 0)),
+					MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(7000*3600, 0)),
 					Counts: &cpb.Counts{
 						TotalResults:      9,
 						UnexpectedResults: 4,

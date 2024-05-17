@@ -37,7 +37,7 @@ func TestSegmentizeInputBuffer(t *testing.T) {
 			ib := genInputBuffer(10, 200, Verdicts(positions, total, hasUnexpected))
 			cps := []ChangePoint{}
 
-			var merged []PositionVerdict
+			var merged []Run
 			ib.MergeBuffer(&merged)
 			sib := ib.Segmentize(merged, cps)
 			ibSegments := sib.Segments
@@ -61,7 +61,7 @@ func TestSegmentizeInputBuffer(t *testing.T) {
 					ExpectedPassedResults:   6,
 					UnexpectedFailedResults: 3,
 				},
-				MostRecentUnexpectedResultHourAllVerdicts: timestamppb.New(time.Unix(4*3600, 0)),
+				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(4*3600, 0)),
 			})
 		})
 
@@ -91,7 +91,7 @@ func TestSegmentizeInputBuffer(t *testing.T) {
 					UpperBound99ThIndex: 10,
 				},
 			}
-			var merged []PositionVerdict
+			var merged []Run
 			ib.MergeBuffer(&merged)
 			sib := ib.Segmentize(merged, cps)
 			ibSegments := sib.Segments
@@ -132,7 +132,7 @@ func TestSegmentizeInputBuffer(t *testing.T) {
 					UnexpectedFailedResults:  6,
 					UnexpectedCrashedResults: 6,
 				},
-				MostRecentUnexpectedResultHourAllVerdicts: timestamppb.New(time.Unix(6*3600, 0)),
+				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(6*3600, 0)),
 			})
 
 			So(ibSegments[2], ShouldResembleProto, &Segment{
@@ -155,7 +155,7 @@ func TestSegmentizeInputBuffer(t *testing.T) {
 					ExpectedPassedResults:   6,
 					UnexpectedFailedResults: 6,
 				},
-				MostRecentUnexpectedResultHourAllVerdicts: timestamppb.New(time.Unix(9*3600, 0)),
+				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(9*3600, 0)),
 			})
 
 			So(ibSegments[3], ShouldResembleProto, &Segment{
@@ -177,7 +177,7 @@ func TestSegmentizeInputBuffer(t *testing.T) {
 					UnexpectedVerdicts:      3,
 					UnexpectedFailedResults: 3,
 				},
-				MostRecentUnexpectedResultHourAllVerdicts: timestamppb.New(time.Unix(12*3600, 0)),
+				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(12*3600, 0)),
 			})
 		})
 	})
@@ -274,7 +274,7 @@ func TestEvictSegments(t *testing.T) {
 				},
 				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(51*3600, 0)),
 			},
-			Verdicts: simpleVerdicts(100, 1, []int{50}),
+			Runs: simpleVerdicts(100, 1, []int{50}),
 		})
 
 		So(remaining[0], ShouldResembleProto, &Segment{
@@ -292,7 +292,7 @@ func TestEvictSegments(t *testing.T) {
 				ExpectedPassedResults:   1949,
 				UnexpectedFailedResults: 1,
 			},
-			MostRecentUnexpectedResultHourAllVerdicts: timestamppb.New(time.Unix(1901*3600, 0)),
+			MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(1901*3600, 0)),
 		})
 
 		So(remaining[1], ShouldResembleProto, &Segment{
@@ -406,7 +406,7 @@ func TestEvictSegments(t *testing.T) {
 					ExpectedPassedResults: 40,
 				},
 			},
-			Verdicts: simpleVerdicts(40, 1, []int{}),
+			Runs: simpleVerdicts(40, 1, []int{}),
 		})
 
 		So(evicted[1], ShouldResembleProto, EvictedSegment{
@@ -426,7 +426,7 @@ func TestEvictSegments(t *testing.T) {
 					ExpectedPassedResults: 40,
 				},
 			},
-			Verdicts: simpleVerdicts(40, 41, []int{}),
+			Runs: simpleVerdicts(40, 41, []int{}),
 		})
 
 		So(evicted[2], ShouldResembleProto, EvictedSegment{
@@ -444,7 +444,7 @@ func TestEvictSegments(t *testing.T) {
 					ExpectedPassedResults: 20,
 				},
 			},
-			Verdicts: simpleVerdicts(20, 81, []int{}),
+			Runs: simpleVerdicts(20, 81, []int{}),
 		})
 
 		So(remaining[0], ShouldResembleProto, &Segment{
@@ -480,7 +480,7 @@ func TestEvictSegments(t *testing.T) {
 	Convey("Evict all hot buffer", t, func() {
 		ib := genInputBuffer(100, 2000, simpleVerdicts(2000, 1, []int{}))
 		ib.HotBuffer = History{
-			Verdicts: []PositionVerdict{
+			Runs: []Run{
 				{
 					CommitPosition: 10,
 				},
@@ -532,10 +532,10 @@ func TestEvictSegments(t *testing.T) {
 		So(sib.InputBuffer.IsColdBufferDirty, ShouldBeTrue)
 
 		// Hot bufffer should be empty.
-		So(len(sib.InputBuffer.HotBuffer.Verdicts), ShouldEqual, 0)
-		So(len(sib.InputBuffer.ColdBuffer.Verdicts), ShouldEqual, 1961)
+		So(len(sib.InputBuffer.HotBuffer.Runs), ShouldEqual, 0)
+		So(len(sib.InputBuffer.ColdBuffer.Runs), ShouldEqual, 1961)
 
-		expectedVerdicts := []PositionVerdict{
+		expectedVerdicts := []Run{
 			// The verdict in the hot buffer.
 			{CommitPosition: 10},
 		}
@@ -557,7 +557,7 @@ func TestEvictSegments(t *testing.T) {
 					ExpectedPassedResults: 40,
 				},
 			},
-			Verdicts: expectedVerdicts,
+			Runs: expectedVerdicts,
 		})
 
 		So(evicted[1], ShouldResembleProto, EvictedSegment{
@@ -570,14 +570,14 @@ func TestEvictSegments(t *testing.T) {
 				StartPositionUpperBound_99Th: 50,
 				FinalizedCounts:              &cpb.Counts{},
 			},
-			Verdicts: []PositionVerdict{},
+			Runs: []Run{},
 		})
 
 		So(remaining[0], ShouldResembleProto, segments[1])
 	})
 }
 
-func simpleVerdicts(verdictCount int, startPos int, unexpectedIndices []int) []PositionVerdict {
+func simpleVerdicts(verdictCount int, startPos int, unexpectedIndices []int) []Run {
 	positions := make([]int, verdictCount)
 	total := make([]int, verdictCount)
 	hasUnexpected := make([]int, verdictCount)
@@ -591,13 +591,13 @@ func simpleVerdicts(verdictCount int, startPos int, unexpectedIndices []int) []P
 	return Verdicts(positions, total, hasUnexpected)
 }
 
-func genInputBuffer(hotCap int, coldCap int, history []PositionVerdict) *Buffer {
+func genInputBuffer(hotCap int, coldCap int, history []Run) *Buffer {
 	return &Buffer{
 		HotBufferCapacity:  hotCap,
 		ColdBufferCapacity: coldCap,
 		HotBuffer:          History{},
 		ColdBuffer: History{
-			Verdicts: history,
+			Runs: history,
 		},
 	}
 }
@@ -610,7 +610,7 @@ func genInputbufferWithRetries(hotCap int, coldCap int, positions, total, hasUne
 		ColdBufferCapacity: coldCap,
 		HotBuffer:          History{},
 		ColdBuffer: History{
-			Verdicts: history,
+			Runs: history,
 		},
 	}
 }
@@ -625,9 +625,9 @@ func BenchmarkEncode(b *testing.B) {
 	hs.ensureAndClearBuf()
 	ib := &Buffer{
 		HotBufferCapacity:  100,
-		HotBuffer:          History{Verdicts: simpleVerdicts(100, 1, []int{5})},
+		HotBuffer:          History{Runs: simpleVerdicts(100, 1, []int{5})},
 		ColdBufferCapacity: 2000,
-		ColdBuffer:         History{Verdicts: simpleVerdicts(2000, 1, []int{102, 174, 872, 971})},
+		ColdBuffer:         History{Runs: simpleVerdicts(2000, 1, []int{102, 174, 872, 971})},
 	}
 	b.StartTimer()
 
@@ -649,9 +649,9 @@ func BenchmarkDecode(b *testing.B) {
 
 	ib := &Buffer{
 		HotBufferCapacity:  100,
-		HotBuffer:          History{Verdicts: simpleVerdicts(100, 1, []int{5})},
+		HotBuffer:          History{Runs: simpleVerdicts(100, 1, []int{5})},
 		ColdBufferCapacity: 2000,
-		ColdBuffer:         History{Verdicts: simpleVerdicts(2000, 1, []int{102, 174, 872, 971})},
+		ColdBuffer:         History{Runs: simpleVerdicts(2000, 1, []int{102, 174, 872, 971})},
 	}
 	encodedColdBuffer := hs.Encode(ib.ColdBuffer) // 62 bytes compressed
 	encodedHotBuffer := hs.Encode(ib.HotBuffer)   // 38 bytes compressed

@@ -29,7 +29,7 @@ import (
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
 
-	"go.chromium.org/luci/analysis/internal/changepoints/bayesian"
+	"go.chromium.org/luci/analysis/internal/changepoints/analyzer"
 	"go.chromium.org/luci/analysis/internal/changepoints/bqexporter"
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	"go.chromium.org/luci/analysis/internal/changepoints/sources"
@@ -161,7 +161,7 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 		// Buffers allocated once and re-used for processing
 		// all test variant branches.
 		var hs inputbuffer.HistorySerializer
-		var analysis Analyzer
+		var analysis analyzer.Analyzer
 
 		// Handle each read test variant branch.
 		f := func(i int, tvb *testvariantbranch.Entry) error {
@@ -176,14 +176,14 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 			if err != nil {
 				return errors.Annotate(err, "insert into input buffer").Err()
 			}
-			inputSegments := analysis.Run(tvb)
+			segments := analysis.Run(tvb)
 			tvb.ApplyRetentionPolicyForFinalizedSegments(payload.PartitionTime.AsTime())
 			mut, err := tvb.ToMutation(&hs)
 			if err != nil {
 				return errors.Annotate(err, "test variant branch to mutation").Err()
 			}
 			mutations = append(mutations, mut)
-			bqRow, err := bqexporter.ToPartialBigQueryRow(tvb, inputSegments)
+			bqRow, err := bqexporter.ToPartialBigQueryRow(tvb, segments)
 			if err != nil {
 				return errors.Annotate(err, "test variant branch to bigquery row").Err()
 			}
@@ -268,9 +268,9 @@ func isOutOfOrderAndShouldBeDiscarded(tvb *testvariantbranch.Entry, src *pb.Sour
 		return false
 	}
 	position := sources.CommitPosition(src)
-	hotVerdicts := tvb.InputBuffer.HotBuffer.Verdicts
-	coldVerdicts := tvb.InputBuffer.ColdBuffer.Verdicts
-	minPos := math.MaxInt
+	hotVerdicts := tvb.InputBuffer.HotBuffer.Runs
+	coldVerdicts := tvb.InputBuffer.ColdBuffer.Runs
+	minPos := int64(math.MaxInt64)
 	if len(hotVerdicts) > 0 && minPos > hotVerdicts[0].CommitPosition {
 		minPos = hotVerdicts[0].CommitPosition
 	}
@@ -278,36 +278,6 @@ func isOutOfOrderAndShouldBeDiscarded(tvb *testvariantbranch.Entry, src *pb.Sour
 		minPos = coldVerdicts[0].CommitPosition
 	}
 	return position < minPos
-}
-
-type Analyzer struct {
-	// MergeBuffer is a preallocated buffer used to store the result of
-	// merging hot and cold input buffers. Reusing the same buffer avoids
-	// allocating a new buffer for each test variant branch processed.
-	mergeBuffer []inputbuffer.PositionVerdict
-}
-
-// Run runs change point analysis and returns the
-// remaining segment in the input buffer after eviction.
-func (a *Analyzer) Run(tvb *testvariantbranch.Entry) []*inputbuffer.Segment {
-	predictor := bayesian.ChangepointPredictor{
-		ChangepointLikelihood: 0.0001,
-		// We are leaning toward consistently passing test results.
-		HasUnexpectedPrior: bayesian.BetaDistribution{
-			Alpha: 0.3,
-			Beta:  0.5,
-		},
-		UnexpectedAfterRetryPrior: bayesian.BetaDistribution{
-			Alpha: 0.5,
-			Beta:  0.5,
-		},
-	}
-	tvb.InputBuffer.MergeBuffer(&a.mergeBuffer)
-	changePoints := predictor.ChangePoints(a.mergeBuffer, bayesian.ConfidenceIntervalTail)
-	sib := tvb.InputBuffer.Segmentize(a.mergeBuffer, changePoints)
-	evictedSegment := sib.EvictSegments()
-	tvb.UpdateOutputBuffer(evictedSegment)
-	return sib.Segments
 }
 
 // insertIntoInputBuffer inserts the new test variant tv into the input buffer
@@ -333,11 +303,13 @@ func insertIntoInputBuffer(tvb *testvariantbranch.Entry, tv *rdbpb.TestVariant, 
 		}
 	}
 
-	pv, err := testvariantbranch.ToPositionVerdict(tv, payload, duplicateMap, src)
+	runs, err := testvariantbranch.ToRuns(tv, payload, duplicateMap, src)
 	if err != nil {
 		return nil, err
 	}
-	tvb.InsertToInputBuffer(pv)
+	for _, run := range runs {
+		tvb.InsertToInputBuffer(run)
+	}
 	return tvb, nil
 }
 

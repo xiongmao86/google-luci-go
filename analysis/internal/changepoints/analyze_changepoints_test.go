@@ -395,7 +395,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
 							CommitPosition:       10,
 							IsSimpleExpectedPass: true,
@@ -404,7 +404,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -432,7 +432,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
 							CommitPosition:       10,
 							IsSimpleExpectedPass: false,
@@ -460,7 +460,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -584,10 +584,10 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: vs,
+					Runs: vs,
 				},
 				IsColdBufferDirty: true,
 			},
@@ -676,10 +676,10 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: vs[100:],
+					Runs: vs[100:],
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -749,7 +749,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
 							CommitPosition:       1,
 							IsSimpleExpectedPass: true,
@@ -757,7 +757,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				IsColdBufferDirty: true,
 			},
@@ -831,7 +831,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
 							CommitPosition:       1,
 							IsSimpleExpectedPass: true,
@@ -844,7 +844,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -944,13 +944,13 @@ func finalizingTvbWithPositions(hotPositions []int, coldPositions []int) *testva
 		InputBuffer:       &inputbuffer.Buffer{},
 	}
 	for _, pos := range hotPositions {
-		tvb.InputBuffer.HotBuffer.Verdicts = append(tvb.InputBuffer.HotBuffer.Verdicts, inputbuffer.PositionVerdict{
+		tvb.InputBuffer.HotBuffer.Runs = append(tvb.InputBuffer.HotBuffer.Runs, inputbuffer.Run{
 			CommitPosition: pos,
 		})
 	}
 
 	for _, pos := range coldPositions {
-		tvb.InputBuffer.ColdBuffer.Verdicts = append(tvb.InputBuffer.ColdBuffer.Verdicts, inputbuffer.PositionVerdict{
+		tvb.InputBuffer.ColdBuffer.Runs = append(tvb.InputBuffer.ColdBuffer.Runs, inputbuffer.Run{
 			CommitPosition: pos,
 		})
 	}

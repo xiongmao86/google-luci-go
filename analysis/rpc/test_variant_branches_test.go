@@ -156,7 +156,7 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 					},
 					InputBuffer: &inputbuffer.Buffer{
 						HotBuffer: inputbuffer.History{
-							Verdicts: []inputbuffer.PositionVerdict{
+							Runs: []inputbuffer.Run{
 								{
 									CommitPosition:       20,
 									IsSimpleExpectedPass: true,
@@ -165,7 +165,7 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 							},
 						},
 						ColdBuffer: inputbuffer.History{
-							Verdicts: []inputbuffer.PositionVerdict{
+							Runs: []inputbuffer.Run{
 								{
 									CommitPosition: 30,
 									Hour:           time.Unix(7200, 0),
@@ -391,7 +391,7 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 					},
 					InputBuffer: &inputbuffer.Buffer{
 						HotBuffer: inputbuffer.History{
-							Verdicts: []inputbuffer.PositionVerdict{
+							Runs: []inputbuffer.Run{
 								{
 									CommitPosition:       200,
 									IsSimpleExpectedPass: true,
@@ -400,7 +400,7 @@ func TestTestVariantAnalysesServer(t *testing.T) {
 							},
 						},
 						ColdBuffer: inputbuffer.History{
-							Verdicts: []inputbuffer.PositionVerdict{},
+							Runs: []inputbuffer.Run{},
 						},
 					},
 					FinalizingSegment: &cpb.Segment{
@@ -1031,7 +1031,7 @@ func (b *testVariantBranchBuilder) buildEntry() *testvariantbranch.Entry {
 		},
 		InputBuffer: &inputbuffer.Buffer{
 			HotBuffer: inputbuffer.History{
-				Verdicts: []inputbuffer.PositionVerdict{
+				Runs: []inputbuffer.Run{
 					{
 						CommitPosition:       200,
 						IsSimpleExpectedPass: true,
@@ -1040,7 +1040,7 @@ func (b *testVariantBranchBuilder) buildEntry() *testvariantbranch.Entry {
 				},
 			},
 			ColdBuffer: inputbuffer.History{
-				Verdicts: []inputbuffer.PositionVerdict{},
+				Runs: []inputbuffer.Run{},
 			},
 		},
 		FinalizingSegment: &cpb.Segment{
