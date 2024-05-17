@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7bb34b_606463b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-05-17T03:53:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc6be1b_74f59b6f",
+      "revId": "2b33c047c18f4c5521b3db51957a382695fd579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e81c776_aa969394",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec33469d_c84fb298",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-05-17T03:53:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e81c776_aa969394",
+      "revId": "2b33c047c18f4c5521b3db51957a382695fd579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d6ff4b9_ce87d28c",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-05-16T05:18:11Z",
       "side": 1,
       "message": "Very soon, `groups.ListGroups` won\u0027t be the only call we make. Perhaps you can define a `useAuthServiceClient` in `milo/ui/src/authdb/hooks/prpc_clients.tsx`?\n\ne.g. this [file](https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/bisection/hooks/prpc_clients.tsx) for LUCI Bisection.",
+      "revId": "2b33c047c18f4c5521b3db51957a382695fd579d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ea520b_c6790ca0",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-05-17T03:53:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6ff4b9_ce87d28c",
       "revId": "2b33c047c18f4c5521b3db51957a382695fd579d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
