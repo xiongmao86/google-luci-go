@@ -3,6 +3,87 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aba43458_8d5c7f33",
+        "filename": "analysis/internal/ingestion/controlwip/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-17T01:04:05Z",
+      "side": 1,
+      "message": "nit: 2024?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "83787c9d1b0367cbc4f8d23cd3169aa2977c3851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c8c853_02688cce",
+        "filename": "analysis/internal/ingestion/controlwip/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-17T01:04:05Z",
+      "side": 1,
+      "message": "To help me review these changes:\nAny chance you can name the package for the new join \u0027control\u0027 and rename the old one something else, e.g. `controllegacy`.\nThis means this CL will have a ~verbatim copy of the old join (with the package renamed) code plus your modifications to the existing `control` package visible.\nAnd the final CL will then be more or less a straight deletion of the copied files.",
+      "fixSuggestions": [
+        {
+          "fixId": "57a1f12e_f4c2f8d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/controlwip/span.go",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "package control\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83787c9d1b0367cbc4f8d23cd3169aa2977c3851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b1198c_1da8db67",
+        "filename": "analysis/internal/ingestion/controlwip/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-17T01:04:05Z",
+      "side": 1,
+      "message": "Maybe move to above `type Entry struct` as this is not directly relevant to the ID?\n\nInstead insert here the format of the IngestionID, i.e. `{RDB_HOST}/{INVOCATION_ID}` ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 84
+      },
+      "revId": "83787c9d1b0367cbc4f8d23cd3169aa2977c3851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "016bc489_5080f55d",
         "filename": "analysis/internal/ingestion/controlwip/span.go",
         "patchSetId": 5
@@ -92,6 +173,68 @@
           ]
         }
       ],
+      "revId": "83787c9d1b0367cbc4f8d23cd3169aa2977c3851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2051dde8_970605a1",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-17T01:04:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we can have two handlers for the same endpoint, you might need to make the one handler do two things?",
+      "fixSuggestions": [
+        {
+          "fixId": "9a051b1a_7d292bbc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/server/server.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/server/server.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "83787c9d1b0367cbc4f8d23cd3169aa2977c3851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4a3a5a_8efd773b",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-17T01:04:05Z",
+      "side": 1,
+      "message": "Ditto here",
       "revId": "83787c9d1b0367cbc4f8d23cd3169aa2977c3851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
