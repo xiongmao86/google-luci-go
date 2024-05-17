@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81320e2d_e5115516",
+        "filename": "milo/ui/src/authdb/components/groups_list_item.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-17T04:13:48Z",
+      "side": 1,
+      "message": "Oh lol I dunno why that\u0027s in the `v2` UI function. I\u0027ll remove it from there. Can you remove this from here?\n\nOtherwise LGTM",
+      "revId": "1c0abdeac6385b41d4e569472f1624f19b9f8b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
