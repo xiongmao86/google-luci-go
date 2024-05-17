@@ -21,7 +21,7 @@
 package taskspb
 
 import (
-	proto "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	proto "go.chromium.org/luci/analysis/internal/ingestion/controllegacy/proto"
 	v1 "go.chromium.org/luci/resultdb/proto/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"

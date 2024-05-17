@@ -62,6 +62,9 @@ func TestCVRunHandler(t *testing.T) {
 				called = true
 				return "cvproject", processed, nil
 			}
+			h.handleCVRunLegacy = func(ctx context.Context, psRun *cvv1.PubSubRun) (project string, wasProcessed bool, err error) {
+				return "cvproject", processed, nil
+			}
 
 			Convey(`Processed`, func() {
 				processed = true

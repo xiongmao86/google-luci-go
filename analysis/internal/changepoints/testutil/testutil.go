@@ -20,7 +20,7 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	controlpb "go.chromium.org/luci/analysis/internal/ingestion/controllegacy/proto"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	configpb "go.chromium.org/luci/analysis/proto/config"
 	pb "go.chromium.org/luci/analysis/proto/v1"

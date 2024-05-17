@@ -34,7 +34,7 @@ import (
 	tu "go.chromium.org/luci/analysis/internal/changepoints/testutil"
 	"go.chromium.org/luci/analysis/internal/changepoints/testvariantbranch"
 	"go.chromium.org/luci/analysis/internal/config"
-	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
+	controlpb "go.chromium.org/luci/analysis/internal/ingestion/controllegacy/proto"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/analysis/internal/testutil"
