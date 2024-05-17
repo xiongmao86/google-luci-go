@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "925ddf8f_bd9445c5",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-17T18:06:44Z",
+      "side": 1,
+      "message": "sgtm; resolving",
+      "parentUuid": "a2e4ee7f_f0ac32cc",
+      "range": {
+        "startLine": 499,
+        "startChar": 10,
+        "endLine": 499,
+        "endChar": 27
+      },
+      "revId": "927dbab601dda3b3cae36e7485d1d3cf5745c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c0c087d_9a407fd2",
         "filename": "buildbucket/proto/project_config.proto",
         "patchSetId": 5

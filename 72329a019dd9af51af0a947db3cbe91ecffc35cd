@@ -16,6 +16,98 @@
       "message": "gentle ping",
       "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da5dc64_98e2c814",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-17T18:06:44Z",
+      "side": 1,
+      "message": "please update this line and the below lines to keep 80 columns.",
+      "range": {
+        "startLine": 518,
+        "startChar": 5,
+        "endLine": 518,
+        "endChar": 94
+      },
+      "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483f6413_3d1c02ec",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-17T18:06:44Z",
+      "side": 1,
+      "message": "1. I feel like this would fit better in doc.go or a separate doc, like go/buildbucket-cel.\n2. I would just call them as example predicates. By having L520, I feel like they are the only supported cel expressions in predicates. However, I believe that it could be any boolean cel expressions. Or, what you meant was to list all the accessible cel variables in predicates. Even if so, I\u0027d provide a link or move them to doc.go",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 47
+      },
+      "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6199c81c_ae7fbfad",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-17T18:06:44Z",
+      "side": 1,
+      "message": "Same. I\u0027d consider putting a short summary here and move the details to doc.go.",
+      "range": {
+        "startLine": 538,
+        "startChar": 7,
+        "endLine": 538,
+        "endChar": 59
+      },
+      "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a5d2fa_b2c09a9b",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-17T18:06:44Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 546,
+        "startChar": 7,
+        "endLine": 548,
+        "endChar": 48
+      },
+      "revId": "72329a019dd9af51af0a947db3cbe91ecffc35cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
