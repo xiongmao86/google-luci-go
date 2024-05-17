@@ -34,6 +34,24 @@
       "parentUuid": "42dd2240_79815bde",
       "revId": "8c357d7fe67adb91b75a9f9bf8af0ffa2b9a1f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f779c472_f562d7fb",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/blamelist_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-17T03:41:21Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "c5d63f50_e2f2e67f",
+      "revId": "8c357d7fe67adb91b75a9f9bf8af0ffa2b9a1f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
