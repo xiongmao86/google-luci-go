@@ -15,10 +15,8 @@
 import { OutputCommit } from '@/gitiles/types';
 import { QueryBlamelistResponse } from '@/proto/go.chromium.org/luci/milo/proto/v1/rpc.pb';
 
-export type OutputQueryBlamelistResponse = Omit<
-  QueryBlamelistResponse,
-  'commits' | 'precedingCommit'
-> & {
+export interface OutputQueryBlamelistResponse
+  extends Omit<QueryBlamelistResponse, 'commits' | 'precedingCommit'> {
   readonly commits: readonly OutputCommit[];
   readonly precedingCommit?: OutputCommit;
-};
+}
