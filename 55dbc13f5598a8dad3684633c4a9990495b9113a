@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8230fdc6_f8594d12",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/parse.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-20T21:49:38Z",
+      "side": 1,
+      "message": "Yes... for better or worse, when you :\u003d at the function level, it will do the right thing. The go compiler will fail out if `err` was aliased and we did a bare return.",
+      "parentUuid": "e0d98dac_fe3b7b09",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f247b264_f4630046",
@@ -100,6 +118,24 @@
       "writtenOn": "2024-05-20T21:46:42Z",
       "side": 1,
       "message": "Please break up this function.",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f79016a_2934a28d",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/rewrite.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-20T21:49:38Z",
+      "side": 1,
+      "message": "I already did... this is mostly comments now :/",
+      "parentUuid": "70e9558d_e4d75765",
       "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
