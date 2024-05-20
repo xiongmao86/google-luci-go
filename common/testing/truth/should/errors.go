@@ -72,8 +72,9 @@ func ErrLikeError(target error) comparison.Func[error] {
 				return nil
 			}
 			return comparison.NewSummaryBuilder(cmpName).
-				Because("Actual is not nil").
+				AddComparisonArgs("nil").
 				Actual(actual).
+				AddFindingf("actual.Error()", actual.Error()).
 				Summary
 		}
 	}
@@ -83,6 +84,7 @@ func ErrLikeError(target error) comparison.Func[error] {
 			return comparison.NewSummaryBuilder(cmpName, target).
 				Because("Actual is nil but target is not").
 				Expected(target).
+				AddFindingf("target.Error()", target.Error()).
 				Summary
 		}
 		if errors.Is(actual, target) {
