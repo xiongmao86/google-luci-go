@@ -289,6 +289,9 @@ func (s *State) makePCL(ctx context.Context, cl *changelist.CL) *prjpb.PCL {
 		}
 	}
 
+	// cl.Snapshot.IsSubmittable() returns an error if it's not a Gerrit CL.
+	// It's ok to makr it as not submittable, if so.
+	pcl.Submittable, _ = cl.Snapshot.IsSubmittable()
 	ci := cl.Snapshot.GetGerrit().GetInfo()
 	if ci.GetStatus() == gerritpb.ChangeStatus_MERGED {
 		pcl.Submitted = true
