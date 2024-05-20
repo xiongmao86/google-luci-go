@@ -16,6 +16,24 @@
       "message": "I feel like even if it is not a Gerrit CL, we\u0027d still have concept of isSubmittable. Therefore, I prefer we just fail loudly here (i.e. panic on error) instead of silently make the submittable false.",
       "revId": "d43e80ef75144043e5ccf13fa56ea4673e7017a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1acb22f_1d85c892",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-20T17:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed45a7a_e199aefd",
+      "revId": "d43e80ef75144043e5ccf13fa56ea4673e7017a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
