@@ -1,0 +1,687 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c093969c_21f606aa",
+        "filename": "analysis/app/commitverifier.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "tiny nit: insert \u0027:\u0027",
+      "range": {
+        "startLine": 102,
+        "startChar": 67,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7613c567_4cc6595c",
+        "filename": "analysis/app/resultdb_finalized.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "tiny nit: insert \u0027:\u0027",
+      "range": {
+        "startLine": 110,
+        "startChar": 71,
+        "endLine": 110,
+        "endChar": 72
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb43e106_73abd751",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "optional: Maybe copy this method to near where CheckPoint is defined as  the one in controlllegacy will be deleted soon.",
+      "range": {
+        "startLine": 124,
+        "startChar": 23,
+        "endLine": 124,
+        "endChar": 56
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c59d9c9_4d9cf835",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "See comment on proto move below, I believe all of these renamings should be able to be reverted as the protos will be kept?",
+      "fixSuggestions": [
+        {
+          "fixId": "9d931fac_9dcd25a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/analyze_changepoints_test.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\tcontrolpb \"go.chromium.org/luci/analysis/internal/ingestion/control/proto\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b684a49_aafdf0c7",
+        "filename": "analysis/internal/ingestion/join/build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "optional: To keep things simple and avoid oversights when we delete controllegacy, we may prefer switch the metrics reporting to the new pipeline immediately and turn down metrics reporting in the old pipeline now.\n\n(Sometimes it is easy to miss TODOs as a reviewer.)",
+      "fixSuggestions": [
+        {
+          "fixId": "913ecd8d_853e9cb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/build.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO: report metrics. See cl/532651111.\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/build.go",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: report metrics. See cl/532651111.\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/build.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO: report metrics. See cl/532651111.\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/build.go",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO: report metrics. See cl/532651111.\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/build.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: report metrics. See cl/532651111.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b682ee_35b0b92a",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "nit: this is inconsistent with the check we have in JoinInvocationResult.\n\nsuggestion: strengthen this all the way to:\n(entry.BuildResult !\u003d nil || entry.PresubmitResult !\u003d nil || entry.InvocationResult !\u003d nil)\n(i.e. if the record existed in the DB, HasBuildbucketBuild must be populated).",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "830a5695_17f617ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (entry.BuildResult !\u003d nil || entry.PresubmitResult !\u003d nil || entry.InvocationResult !\u003d nil) \u0026\u0026 !entry.HasBuildBucketBuild {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260d959c_4eaf209d",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "optional: See above, entry.HasBuildbucketBuild can be set here and a conflict check introduced as well.\n\nIt is not needed for functional reasons per-se but it already known that the entry has a buildbucket build at this point so it seems a bit odd not to set it?",
+      "fixSuggestions": [
+        {
+          "fixId": "766917cc_cd63a29c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// HasBuildBucketBuild should be populated if PresubmitResult has been populated.\n\t\t\tif entry.PresubmitResult !\u003d nil \u0026\u0026 !entry.HasBuildBucketBuild {\n\t\t\t\treturn errors.Reason(\"disagreement about whether build %d has an buildbucket build (got %v, want %v)\", buildID, entry.HasBuildBucketBuild, true).Err()\n\t\t\t}\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tentry.HasBuildBucketBuild \u003d true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb593a5c_f3a5f6af",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "nit: isBuildbucketBuildInvocation may be more readable. \n\noptional: It may be cleaner to move extract the whole \u0027isBuildbucketInvocation\u0027 detection from JoinInvocation into a new method and call it from inside here, deleting this parameter entirely.",
+      "range": {
+        "startLine": 247,
+        "startChar": 115,
+        "endLine": 247,
+        "endChar": 136
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae514aea_20e76629",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "func JoinInvocationResult(ctx context.Context, invocationID, invocationProject string, ir *ctlpb.InvocationResult, isBuildbucketBuildInvocation bool) error {\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (entry.InvocationResult !\u003d nil || entry.BuildResult !\u003d nil) \u0026\u0026 entry.HasBuildBucketBuild !\u003d isBuildbucketBuildInvocation {\n\t\t\treturn fmt.Errorf(\"disagreement about whether invocation %s has an buildbucket build (got %v, want %v)\", invocationID, isBuildbucketBuildInvocation, entry.HasBuildBucketBuild)\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "\t\tentry.HasBuildBucketBuild \u003d isBuildbucketBuildInvocation\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "\t// \trdbInvocationInputCounter.Add(ctx, 1, invocationProject, isBuildbucketBuildInvocation)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c96773_0f1e1c89",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "See above",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 64
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46f5447_da4deb4a",
+        "filename": "analysis/internal/metrics/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "optional: See discussion above, we may prefer to already switch metrics reporting over to the new logic, as it makes this CL smaller and the next CL a simple deletion.",
+      "range": {
+        "startLine": 52,
+        "startChar": 46,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6acdc650_77829c84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/analysis/internal/ingestion/control\"\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\" presubmit runs to buildbucket builds.\", control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t\tdistribution.FixedWidthBucketer(1, control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\" builds to presubmit runs.\", control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\t\tdistribution.FixedWidthBucketer(1, control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\" invocations to buildbucket builds.\", control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\t\tdistribution.FixedWidthBucketer(1, control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\" builds to invocations.\", control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\tdistribution.FixedWidthBucketer(1, control.JoinStatsHours),\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "\tpsToBuildJoinStats, err :\u003d control.ReadPresubmitToBuildJoinStatistics(span.Single(ctx))\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "\tbuildToPSJoinStats, err :\u003d control.ReadBuildToPresubmitRunJoinStatistics(span.Single(ctx))\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "\tinvToBuildJoinStats, err :\u003d control.ReadInvocationToBuildJoinStatistics(span.Single(ctx))\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\tbuildToInvJoinStats, err :\u003d control.ReadBuildToInvocationJoinStatistics(span.Single(ctx))\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "func reportJoinStats(ctx context.Context, metric metric.NonCumulativeDistribution, resultsByProject map[string]control.JoinStatistics) {\n"
+            },
+            {
+              "path": "analysis/internal/metrics/cron.go",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "\t\tfor hoursAgo :\u003d 0; hoursAgo \u003c control.JoinStatsHours; hoursAgo++ {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6def5507_680b0a23",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "optional: This might need a replacement, as we want to delete controllegacy in a follow-up.",
+      "range": {
+        "startLine": 249,
+        "startChar": 11,
+        "endLine": 249,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ccd8e371_8ff0f205",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": "\tinvName :\u003d resultdb.BuildInvocationName(payload.Build.Id)\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 388,
+                "startChar": 0,
+                "endLine": 389,
+                "endChar": 0
+              },
+              "replacement": "\tinvID :\u003d resultdb.BuildInvocationID(task.Build.Id)\n"
+            },
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 586,
+                "startChar": 0,
+                "endLine": 587,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d resultdb.ValidateBuildResult(payload.Build); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2313a9d_9a8529a9",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "IngestionJoins might be a better name?",
+      "range": {
+        "startLine": 293,
+        "startChar": 13,
+        "endLine": 293,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "724b4186_3c4f0760",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/span/init_db.sql",
+              "range": {
+                "startLine": 293,
+                "startChar": 0,
+                "endLine": 294,
+                "endChar": 0
+              },
+              "replacement": "CREATE TABLE IngestionJoins (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402d5dd0_c28b30f0",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T00:45:07Z",
+      "side": 1,
+      "message": "suggestion: DNS names restricted to ~255 ASCII characters, \u0027/\u0027 is one, InvocationID is limited to 100 [1], so 356 might be a more appropriate number?\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/pbutil/invocation.go;l\u003d28?q\u003dinvocationIDRe\u0026type\u003dcs",
+      "range": {
+        "startLine": 297,
+        "startChar": 21,
+        "endLine": 297,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ec9a603_c39ea4bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/span/init_db.sql",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "  IngestionID STRING(356) NOT NULL,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
