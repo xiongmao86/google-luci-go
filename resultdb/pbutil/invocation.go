@@ -15,6 +15,8 @@
 package pbutil
 
 import (
+	"strings"
+
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
@@ -142,8 +144,13 @@ func ValidateInvocationExtendedProperties(extendedProperties map[string]*structp
 		if !schemaExist {
 			return errors.Reason("[%q] should have a key \"@type\"", key).Err()
 		}
-		if err := validateWithRe(invocationExtendedPropertySchemaRe, schemaVal.GetStringValue()); err != nil {
-			return errors.Annotate(err, "[%q][\"@type\"]", key).Err()
+		schemaStr := schemaVal.GetStringValue()
+		// Remove the potential type URL and keep the type name after the last "/" in the URL
+		if slashIndex := strings.LastIndex(schemaStr, "/"); slashIndex != -1 {
+			schemaStr = schemaStr[slashIndex+1:]
+		}
+		if err := validateWithRe(invocationExtendedPropertySchemaRe, schemaStr); err != nil {
+			return errors.Annotate(err, "type name %q in [%q][\"@type\"]", schemaStr, key).Err()
 		}
 	}
 	internalExtendedProperties := &invocationspb.ExtendedProperties{
