@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a222881_7c23587e",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T21:46:42Z",
+      "side": 1,
+      "message": "consider making `argStateInvalid` the zero value of this type.",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c9a532_d6ea451c",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/parse.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T21:46:42Z",
+      "side": 1,
+      "message": "I don\u0027t think named returns are needed for this function.",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d98dac_fe3b7b09",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/parse.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T21:46:42Z",
+      "side": 1,
+      "message": "Honest question. If you do this (\"this\" being `dat, err :\u003d ...`) here instead of the following snippet, will the named return value get set correctly?\n\n```\nvar dat [whatever the type of dat is supposed to be]\ndat, err \u003d os.ReadFile(...)\nif err !\u003d nil {\n   ...\n}\n...\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "8f1c617b_8e7e1415",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/ftt/rewriter/rewriteimpl/parse.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\tvar dat []byte\n\tdat, err \u003d os.ReadFile(fname)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f247b264_f4630046",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/rewrite.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T21:46:42Z",
+      "side": 1,
+      "message": "This function could be rewritten with a couple of guard clauses that lead to returning nil rather than having the happy path being indented six times.",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e9558d_e4d75765",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/rewrite.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T21:46:42Z",
+      "side": 1,
+      "message": "Please break up this function.",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
