@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d28dea_a8d92f40",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-20T23:09:56Z",
+      "side": 1,
+      "message": "I am fine to align with protobuf Any\u0027s schema for the @type parameter.\n\nIf we do so, let\u0027s update the docs here:\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/invocation.proto;l\u003d247?q\u003dextended_properties%20lang:proto\n\nAnd implement a validation for the whole @type parameter (i.e. including the domain name part). Easiest would be if we can craft a regex that can match the whole string, e.g. a regex for a valid DNS name followed by \u0027/\u0027 followed by a valid proto message path.\n\nA reference that may be useful:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/protobuf/src/google/protobuf/any.proto;l\u003d154?q\u003dprotobuf%20Any\u0026type\u003dcs\n\nI am OK if we only wish to support a subset of the schema here, e.g. scheme-less  (without http:// or https://) urls.\n\nWe can drop support for the domain name less @type parameters.",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f863e5b_b9264bb0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/pbutil/invocation.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "\t\tschema :\u003d schemaVal.GetStringValue()\n\t\tif err :\u003d validateWithRe(invocationExtendedPropertySchemaRe, schema); err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"type name %q in [%q][\\\"@type\\\"]\", schema, key).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc617a9bc5b5d51a8122b8ece6af7025e13ca71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
