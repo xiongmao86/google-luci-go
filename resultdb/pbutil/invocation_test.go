@@ -316,7 +316,31 @@ func TestValidateInvocation(t *testing.T) {
 				},
 			}
 			err := ValidateInvocationExtendedProperties(extendedProperties)
-			So(err, ShouldErrLike, `["mykey"]["@type"]: does not match`)
+			So(err, ShouldErrLike, `type name "_some.package.MyMessage" in ["mykey"]["@type"]: does not match`)
+		})
+		Convey(`Valid @type with type URL`, func() {
+			extendedProperties := map[string]*structpb.Struct{
+				"mykey": &structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						"@type":       structpb.NewStringValue("foo.bar.com/x/some.package.MyMessage"),
+						"child_key_1": structpb.NewStringValue("child_value_1"),
+					},
+				},
+			}
+			err := ValidateInvocationExtendedProperties(extendedProperties)
+			So(err, ShouldBeNil)
+		})
+		Convey(`Invalid @type with type URL`, func() {
+			extendedProperties := map[string]*structpb.Struct{
+				"mykey": &structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						"@type":       structpb.NewStringValue("foo.bar.com/x/_some.package.MyMessage"),
+						"child_key_1": structpb.NewStringValue("child_value_1"),
+					},
+				},
+			}
+			err := ValidateInvocationExtendedProperties(extendedProperties)
+			So(err, ShouldErrLike, `type name "_some.package.MyMessage" in ["mykey"]["@type"]: does not match`)
 		})
 		Convey(`Max size of extended properties`, func() {
 			structValueLong := &structpb.Struct{
