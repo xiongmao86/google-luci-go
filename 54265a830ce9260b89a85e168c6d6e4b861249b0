@@ -16,6 +16,24 @@
       "message": "I believe in the next CL we will just be moving these back? It may be simpler to leave these where they are.",
       "revId": "54265a830ce9260b89a85e168c6d6e4b861249b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47524dae_b0dd1a04",
+        "filename": "analysis/internal/ingestion/control/proto/control.pb.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 0,
+      "message": "moved this to /control.",
+      "parentUuid": "320baaf7_8c8fc2c1",
+      "revId": "54265a830ce9260b89a85e168c6d6e4b861249b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

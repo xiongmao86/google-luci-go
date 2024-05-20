@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4dcbeb_aaff7647",
+        "filename": "analysis/app/commitverifier.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c093969c_21f606aa",
+      "range": {
+        "startLine": 102,
+        "startChar": 67,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7613c567_4cc6595c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05bc646_a444484a",
+        "filename": "analysis/app/resultdb_finalized.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7613c567_4cc6595c",
+      "range": {
+        "startLine": 110,
+        "startChar": 71,
+        "endLine": 110,
+        "endChar": 72
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb43e106_73abd751",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-05-20T00:45:07Z",
       "side": 1,
       "message": "optional: Maybe copy this method to near where CheckPoint is defined as  the one in controlllegacy will be deleted soon.",
+      "range": {
+        "startLine": 124,
+        "startChar": 23,
+        "endLine": 124,
+        "endChar": 56
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "947a89d3_70177aa0",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Noted: I will do this in the next CL.",
+      "parentUuid": "fb43e106_73abd751",
       "range": {
         "startLine": 124,
         "startChar": 23,
@@ -101,6 +173,24 @@
           ]
         }
       ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3520a4_bb0af851",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c59d9c9_4d9cf835",
       "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46293111_2b9134e9",
+        "filename": "analysis/internal/ingestion/join/build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "I prefer make this change in the next CL when we deprecate the old pipeline, so that the old pipeline is not changed in this CL.",
+      "parentUuid": "5b684a49_aafdf0c7",
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59b682ee_35b0b92a",
@@ -217,6 +325,30 @@
           ]
         }
       ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8d7a31_0feeb6b4",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b682ee_35b0b92a",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 35
+      },
       "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +394,24 @@
           ]
         }
       ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fe56ed_74d9c65f",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "260d959c_4eaf209d",
       "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -337,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baa24ff_a11b4aad",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb593a5c_f3a5f6af",
+      "range": {
+        "startLine": 247,
+        "startChar": 115,
+        "endLine": 247,
+        "endChar": 136
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94c96773_0f1e1c89",
@@ -350,6 +524,30 @@
       "writtenOn": "2024-05-20T00:45:07Z",
       "side": 1,
       "message": "See above",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 64
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68080359_6393fabc",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c96773_0f1e1c89",
       "range": {
         "startLine": 278,
         "startChar": 2,
@@ -541,6 +739,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94bb652b_c67b58ea",
+        "filename": "analysis/internal/metrics/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "do this in next CL.",
+      "parentUuid": "e46f5447_da4deb4a",
+      "range": {
+        "startLine": 52,
+        "startChar": 46,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6def5507_680b0a23",
@@ -602,6 +824,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d897e30d_005b3364",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Noted: I will update this in the next CL.",
+      "parentUuid": "6def5507_680b0a23",
+      "range": {
+        "startLine": 249,
+        "startChar": 11,
+        "endLine": 249,
+        "endChar": 63
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2313a9d_9a8529a9",
@@ -643,6 +889,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c81da7_8fe8fccc",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done. SGTM.",
+      "parentUuid": "f2313a9d_9a8529a9",
+      "range": {
+        "startLine": 293,
+        "startChar": 13,
+        "endLine": 293,
+        "endChar": 27
+      },
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "402d5dd0_c28b30f0",
@@ -680,6 +950,30 @@
           ]
         }
       ],
+      "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf08d43f_35aa1723",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-20T03:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "402d5dd0_c28b30f0",
+      "range": {
+        "startLine": 297,
+        "startChar": 21,
+        "endLine": 297,
+        "endChar": 25
+      },
       "revId": "6d97f5ac9e73572ce70882d6b3595b06ba0bbd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
