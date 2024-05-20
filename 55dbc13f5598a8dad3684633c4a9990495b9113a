@@ -138,6 +138,24 @@
       "parentUuid": "70e9558d_e4d75765",
       "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5fcab6_613d6ca7",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/rewrite.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-20T21:53:46Z",
+      "side": 1,
+      "message": "Oh okay. I\u0027m wrong then lol. Comment withdrawn.",
+      "parentUuid": "9f79016a_2934a28d",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
