@@ -1,4 +1,4 @@
-// Copyright 2022 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,7 +18,6 @@ import (
 	"context"
 	"fmt"
 	"sort"
-	"strings"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	"google.golang.org/genproto/protobuf/field_mask"
@@ -29,13 +28,9 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/retry/transient"
-	"go.chromium.org/luci/common/tsmon/field"
-	"go.chromium.org/luci/common/tsmon/metric"
 
 	"go.chromium.org/luci/analysis/internal/buildbucket"
-	"go.chromium.org/luci/analysis/internal/gerrit"
 	"go.chromium.org/luci/analysis/internal/gerritchangelists"
 	"go.chromium.org/luci/analysis/internal/ingestion/control"
 	ctlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
@@ -55,32 +50,9 @@ const (
 	maximumCLs = 10
 )
 
-var (
-	buildProcessingOutcomeCounter = metric.NewCounter(
-		"analysis/ingestion/pubsub/buildbucket_build_processing_outcome",
-		"The number of buildbucket builds processed by LUCI Analysis,"+
-			" by processing outcome (e.g. success, permission denied).",
-		nil,
-		// The LUCI Project.
-		field.String("project"),
-		// "success", "permission_denied".
-		field.String("status"))
-
-	ancestorCounter = metric.NewCounter(
-		"analysis/ingestion/ancestor_build_status",
-		"The status retrieving ancestor builds in ingestion tasks, by build project.",
-		nil,
-		// The LUCI Project.
-		field.String("project"),
-		// "no_bb_access_to_ancestor",
-		// "no_resultdb_invocation_on_ancestor",
-		// "ok".
-		field.String("ancestor_status"))
-)
-
 // JoinBuild notifies ingestion that the given buildbucket build has finished.
-// Ingestion tasks are created for buildbucket builds when all required data
-// for a build (including any associated LUCI CV run) is available.
+// Ingestion tasks are created when all required data for this build
+// (including any associated LUCI CV run and invocation) is available.
 func JoinBuild(ctx context.Context, bbHost, project string, buildID int64) (processed bool, err error) {
 	buildReadMask := &field_mask.FieldMask{
 		Paths: []string{"ancestor_ids", "builder", "create_time", "infra.resultdb", "input", "output", "status", "tags"},
@@ -91,7 +63,8 @@ func JoinBuild(ctx context.Context, bbHost, project string, buildID int64) (proc
 		// Build not found, handle gracefully.
 		logging.Warningf(ctx, "Buildbucket build %s/%d for project %s not found (or LUCI Analysis does not have access to read it).",
 			bbHost, buildID, project)
-		buildProcessingOutcomeCounter.Add(ctx, 1, project, "permission_denied")
+		// TODO: report metrics.
+		// buildProcessingOutcomeCounter.Add(ctx, 1, project, "permission_denied")
 		return false, nil
 	}
 	if err != nil {
@@ -105,8 +78,6 @@ func JoinBuild(ctx context.Context, bbHost, project string, buildID int64) (proc
 	userAgents := extractTagValues(build.Tags, userAgentTagKey)
 	isPresubmit := len(userAgents) == 1 && userAgents[0] == userAgentCQ
 
-	id := control.BuildID(bbHost, buildID)
-
 	hasInvocation := false
 	invocationName := build.GetInfra().GetResultdb().GetInvocation()
 	rdbHostName := build.GetInfra().GetResultdb().GetHostname()
@@ -116,7 +87,7 @@ func JoinBuild(ctx context.Context, bbHost, project string, buildID int64) (proc
 			// If a build does not have an invocation of this form, it will never
 			// be successfully joined by our implementation. It is better to
 			// fail now in an obvious manner than fail later silently.
-			return false, errors.Reason("build %v had unexpected ResultDB invocation (got %v, want %v)", id, invocationName, wantInvocationName).Err()
+			return false, errors.Reason("build %v had unexpected ResultDB invocation (got %v, want %v)", buildID, invocationName, wantInvocationName).Err()
 		}
 		hasInvocation = true
 	}
@@ -189,10 +160,12 @@ func JoinBuild(ctx context.Context, bbHost, project string, buildID int64) (proc
 		IsIncludedByAncestor: isIncludedByAncestor,
 		GardenerRotations:    gardenerRotations(build.Input.GetProperties()),
 	}
-	if err := JoinBuildResult(ctx, id, project, isPresubmit, hasInvocation, result); err != nil {
+
+	if err := JoinBuildResult(ctx, buildID, project, isPresubmit, hasInvocation, result); err != nil {
 		return false, errors.Annotate(err, "joining build result").Err()
 	}
-	buildProcessingOutcomeCounter.Add(ctx, 1, project, "success")
+	// TODO: report metrics.
+	// buildProcessingOutcomeCounter.Add(ctx, 1, project, "success")
 	return true, nil
 }
 
@@ -267,7 +240,8 @@ func includedByAncestorBuild(ctx context.Context, buildID, ancestorBuildID int64
 			rdbHost, ancestorBuildID, project)
 		// Invocation on the ancestor build not found or permission denied.
 		// Continue ingestion of this build.
-		ancestorCounter.Add(ctx, 1, project, "resultdb_invocation_on_ancestor_not_found")
+		// TODO: report metrics.
+		//ancestorCounter.Add(ctx, 1, project, "resultdb_invocation_on_ancestor_not_found")
 		return false, nil
 	}
 	if err != nil {
@@ -286,14 +260,16 @@ func includedByAncestorBuild(ctx context.Context, buildID, ancestorBuildID int64
 	if !containsThisBuild {
 		// The ancestor build's invocation does not contain the ResultDB
 		// invocation of this build. Continue ingestion of this build.
-		ancestorCounter.Add(ctx, 1, project, "resultdb_invocation_on_ancestor_does_not_contain")
+		// TODO: report metrics.
+		// ancestorCounter.Add(ctx, 1, project, "resultdb_invocation_on_ancestor_does_not_contain")
 		return false, nil
 	}
 
 	// The ancestor build also has a ResultDB invocation, and it
 	// contains this invocation. We will ingest the ancestor build
 	// only to avoid ingesting the same test results multiple times.
-	ancestorCounter.Add(ctx, 1, project, "ok")
+	// TODO: report metrics.
+	// ancestorCounter.Add(ctx, 1, project, "ok")
 	return true, nil
 }
 
@@ -324,50 +300,6 @@ func retrieveBuild(ctx context.Context, bbHost, project string, id int64, readMa
 		return nil, err
 	}
 	return b, nil
-}
-
-func retrieveChangelistOwnerKind(ctx context.Context, luciProject string, change *bbpb.GerritChange) (pb.ChangelistOwnerKind, error) {
-	if !strings.HasSuffix(change.Host, "-review.googlesource.com") {
-		// Do not try and retrieve CL information from a gerrit host other
-		// than those hosted on .googlesource.com. The CL hostname
-		// could come from an untrusted source, and we don't want to leak
-		// our authentication tokens to arbitrary hosts on the internet.
-		return pb.ChangelistOwnerKind_CHANGELIST_OWNER_UNSPECIFIED, nil
-	}
-
-	client, err := gerrit.NewClient(ctx, change.Host, luciProject)
-	if err != nil {
-		return pb.ChangelistOwnerKind_CHANGELIST_OWNER_UNSPECIFIED, err
-	}
-	req := &gerritpb.GetChangeRequest{
-		Number: change.Change,
-		Options: []gerritpb.QueryOption{
-			gerritpb.QueryOption_DETAILED_ACCOUNTS,
-		},
-		Project: change.Project,
-	}
-	fullChange, err := client.GetChange(ctx, req)
-	code := status.Code(err)
-	if code == codes.NotFound {
-		logging.Warningf(ctx, "Patchset %s/%v for project %s not found.",
-			change.Host, change.Change, luciProject)
-		return pb.ChangelistOwnerKind_CHANGELIST_OWNER_UNSPECIFIED, nil
-	}
-	if code == codes.PermissionDenied {
-		logging.Warningf(ctx, "LUCI Analysis does not have permission to read patchset %s/%v for project %s.",
-			change.Host, change.Change, luciProject)
-		return pb.ChangelistOwnerKind_CHANGELIST_OWNER_UNSPECIFIED, nil
-	}
-	if err != nil {
-		return pb.ChangelistOwnerKind_CHANGELIST_OWNER_UNSPECIFIED, transient.Tag.Apply(err)
-	}
-	ownerEmail := fullChange.Owner.GetEmail()
-	if automationAccountRE.MatchString(ownerEmail) {
-		return pb.ChangelistOwnerKind_AUTOMATION, nil
-	} else if ownerEmail != "" {
-		return pb.ChangelistOwnerKind_HUMAN, nil
-	}
-	return pb.ChangelistOwnerKind_CHANGELIST_OWNER_UNSPECIFIED, nil
 }
 
 // gardenerRotations extracts the gardener rotations monitoring
