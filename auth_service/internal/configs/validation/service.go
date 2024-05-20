@@ -409,7 +409,7 @@ func GetSubnets(allowlists []*configspb.IPAllowlistConfig_IPAllowlist) (map[stri
 		allowlistsByName[al.GetName()] = al
 	}
 
-	subnetMap := make(map[string][]string, len(allowlists))
+	subnetMap := make(map[string]stringset.Set, len(allowlists))
 	for _, al := range allowlists {
 		subnets, err := getSubnetsRecursive(al, make([]string, 0, len(allowlists)), allowlistsByName, subnetMap)
 		if err != nil {
@@ -417,11 +417,17 @@ func GetSubnets(allowlists []*configspb.IPAllowlistConfig_IPAllowlist) (map[stri
 		}
 		subnetMap[al.GetName()] = subnets
 	}
-	return subnetMap, nil
+
+	// Return the subnets in sorted order.
+	sortedMap := make(map[string][]string, len(allowlists))
+	for allowlist, subnets := range subnetMap {
+		sortedMap[allowlist] = subnets.ToSortedSlice()
+	}
+	return sortedMap, nil
 }
 
 // getSubnetsRecursive does a depth first search traversal to find all transitively included subnets for a given allowlist.
-func getSubnetsRecursive(al *configspb.IPAllowlistConfig_IPAllowlist, visiting []string, allowlistsByName map[string]*configspb.IPAllowlistConfig_IPAllowlist, subnetMap map[string][]string) ([]string, error) {
+func getSubnetsRecursive(al *configspb.IPAllowlistConfig_IPAllowlist, visiting []string, allowlistsByName map[string]*configspb.IPAllowlistConfig_IPAllowlist, subnetMap map[string]stringset.Set) (stringset.Set, error) {
 	alName := al.GetName()
 
 	// If we've already seen this allowlist before.
@@ -456,9 +462,9 @@ func getSubnetsRecursive(al *configspb.IPAllowlistConfig_IPAllowlist, visiting [
 		if err != nil {
 			return nil, err
 		}
-		subnets.AddAll(resolved)
+		subnets.Union(resolved)
 	}
-	return subnets.ToSortedSlice(), nil
+	return subnets, nil
 }
 
 // normalizeSubnet attempts to normalize the given raw subnet string.
