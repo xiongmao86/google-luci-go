@@ -94,6 +94,30 @@
       },
       "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73662a49_989601d0",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-21T06:45:05Z",
+      "side": 1,
+      "message": "\u003e You only need it if switching to another \"render path\" does not the error boundary instance is not discarded (therefore keeping the error state).\n\nedit: You only need it if switching to another \"render path\" does not discard the error boundary instance (therefore keeping the error state).",
+      "parentUuid": "e08e1e4d_f3837ae5",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
