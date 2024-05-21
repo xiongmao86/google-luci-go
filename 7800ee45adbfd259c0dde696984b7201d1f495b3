@@ -70,6 +70,30 @@
       },
       "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08e1e4d_f3837ae5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-21T06:43:01Z",
+      "side": 1,
+      "message": "If you don\u0027t want to share any state between test result tabs, maybe the best place to add a key is on the test result tabs themselves.\n\nThen you won\u0027t need a key here. All states will be discarded when switching between test result tabs.",
+      "parentUuid": "7d09661c_945a57c3",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
