@@ -46,6 +46,30 @@
       },
       "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d09661c_945a57c3",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-21T06:41:42Z",
+      "side": 1,
+      "message": "Oh. In other cases this was because when we switch to another page, we want to reset the state in the error boundary. Without the key, we will get a new page, but the error boundary is the same instance and it will not get reset.\n\nYou only need it if switching to another \"render path\" does not the error boundary instance is not discarded (therefore keeping the error state).\n\nI\u0027m not sure if you need it here (maybe yes).\nBut even if you do, you likely need to ensure that the key is different between test result tabs.\n\nWhen I made that component, I only intended to use it to wrap routes. Maybe we should extend it so it works better for normal components.",
+      "parentUuid": "8de850f4_6164fc44",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
