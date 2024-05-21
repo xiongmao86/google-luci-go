@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package luci.resultdb.internal;
 
+import "go.chromium.org/luci/resultdb/proto/v1/instruction.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/invocation.proto";
 
 option go_package = "go.chromium.org/luci/resultdb/internal/proto;internalpb";
@@ -40,6 +41,9 @@ message ReachableInvocations {
         // sources are at ReachableInvocations.sources[0], 2 indicates
         // the sources are at ReachableInvocations.sources[1] and so on.
         int64 source_offset = 5;
+        // The instructions for this invocation.
+        // It only contains test result instruction, with all content removed.
+        luci.resultdb.v1.Instructions instructions = 6;
     }
     // The invocations reachable. This includes the root invocation
     // (the invocation for which this cache entry is) itself.
@@ -49,4 +53,14 @@ message ReachableInvocations {
     // As many invocations will have the same sources, this
     // is used to reduce the stored size.
     repeated luci.resultdb.v1.Sources sources = 2;
+
+    // Captures the relationship from parent invocation -> child invocations.
+    message InvocationEdges {
+      string parent_invocation_id = 1;
+      repeated string child_invocation_ids = 2;
+    }
+    // The mapping from parent invocation ID to included invocation IDs.
+    repeated InvocationEdges graph = 3;
 }
+
+
