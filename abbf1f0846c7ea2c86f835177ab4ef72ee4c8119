@@ -50,6 +50,30 @@
       ],
       "revId": "abbf1f0846c7ea2c86f835177ab4ef72ee4c8119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5485203d_db30590c",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-21T06:28:30Z",
+      "side": 1,
+      "message": "Done\n\nI think the way it\u0027s merged right now using ifs is clearer",
+      "parentUuid": "38a39a22_c37d8c8f",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 2
+      },
+      "revId": "abbf1f0846c7ea2c86f835177ab4ef72ee4c8119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
