@@ -30,7 +30,7 @@ export function GroupsList() {
 
   return (
     <Box className="groups-list-container">
-        <List >
+        <List data-testid="groups-list-list">
             {allGroups && allGroups.map((group) => (
                 <GroupsListItem key={group.name} group={group} />
             ))}
