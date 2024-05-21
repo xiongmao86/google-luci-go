@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "199cfbaf_8999d70b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-21T23:43:20Z",
+      "side": 1,
+      "message": "Perhaps we should update\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/artifact.proto?q\u003d254\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fresultdb%2F\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/bq/artifact_row.proto;l\u003d48?q\u003d254\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fresultdb%2F\n\nas well?",
+      "revId": "6a10971d9582b71286e1c0d812cf5696d8185193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8acf267_57fb214d",
         "filename": "resultdb/pbutil/artifact_test.go",
         "patchSetId": 1
