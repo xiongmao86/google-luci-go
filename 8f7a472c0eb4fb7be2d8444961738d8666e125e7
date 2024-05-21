@@ -603,6 +603,30 @@
       },
       "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd205a9_16eb56c3",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T08:03:03Z",
+      "side": 1,
+      "message": "Fair enough, so long as we have a reason it is okay. No need to change anything, just the snake case 😊",
+      "parentUuid": "774c6ae3_6951a7a6",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
