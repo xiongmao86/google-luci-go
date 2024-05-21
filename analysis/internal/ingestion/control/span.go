@@ -458,6 +458,9 @@ func validateEntry(e *Entry) error {
 		if !e.HasInvocation {
 			return errors.New("invocation result must not be set unless HasInvocation is set")
 		}
+		if err := ValidateInvocationResult(e.InvocationResult); err != nil {
+			return errors.Annotate(err, "invocation result").Err()
+		}
 		if err := pbutil.ValidateProject(e.InvocationProject); err != nil {
 			return errors.Annotate(err, "invocation project").Err()
 		}
@@ -504,6 +507,16 @@ func ValidateBuildResult(r *ctlpb.BuildResult) error {
 		return errors.New("builder must be specified")
 	case r.Status == analysispb.BuildStatus_BUILD_STATUS_UNSPECIFIED:
 		return errors.New("build status must be specified")
+	}
+	return nil
+}
+
+func ValidateInvocationResult(r *ctlpb.InvocationResult) error {
+	switch {
+	case r.InvocationId == "":
+		return errors.New("invocation ID must be specified")
+	case r.RdbHost == "":
+		return errors.New("host must be specified")
 	}
 	return nil
 }
