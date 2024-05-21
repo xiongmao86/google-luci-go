@@ -785,6 +785,10 @@ func (x *CipdSettings) GetSource() *CipdSettings_Source {
 //
 // Builders can then reference a custom metric by name to report their build
 // metrics.
+//
+// Note: if you ever want to remove a custom metric, the best practice is to
+// remove its references from builders first, then remove it from the service
+// config.
 type CustomMetric struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
