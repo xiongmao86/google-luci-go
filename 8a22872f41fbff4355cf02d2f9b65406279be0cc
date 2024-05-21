@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148bec40_18a3f4d3",
+        "filename": "common/testing/truth/should/errors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-21T05:31:46Z",
+      "side": 1,
+      "message": "this will look like `Check should.ErrLikeError(nil) FAILED` when rendered",
+      "revId": "8a22872f41fbff4355cf02d2f9b65406279be0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
