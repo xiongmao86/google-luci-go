@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fbdeba_a70e3950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-21T23:35:31Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "a4c7fea0d98a89aa57e48c16fee701a8161db66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b109ab73_64728d8c",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-21T23:35:31Z",
+      "side": 1,
+      "message": "I will submit another CL to handle the case of removing a custom metric from service config. With that, this should never happen.",
+      "fixSuggestions": [
+        {
+          "fixId": "a9f50bff_059bfbfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/schedule_build.go",
+              "range": {
+                "startLine": 1522,
+                "startChar": 0,
+                "endLine": 1523,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO(crbug/1042991): Should not happen.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a4c7fea0d98a89aa57e48c16fee701a8161db66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
