@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8acf267_57fb214d",
+        "filename": "resultdb/pbutil/artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-21T23:37:55Z",
+      "side": 1,
+      "message": "I see the artifact ID in the bug contain \"%\", from reading the regex, I guess we allows \"%\", but perhaps we should add a test for it just to make sure.",
+      "fixSuggestions": [
+        {
+          "fixId": "55e03d92_9169b624",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/pbutil/artifact_test.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tConvey(`With a percent sign`, func() {\n\t\t\t\t_, _, _, artifactID, err :\u003d ParseArtifactName(\"invocations/inv/artifacts/a%25\")\n\t\t\t\tSo(err, ShouldBeNil)\n\t\t\t\tSo(artifactID, ShouldEqual, \"a%\")\n\t\t\t})\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6a10971d9582b71286e1c0d812cf5696d8185193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
