@@ -146,44 +146,40 @@ message InputBuffer {
   // The number of test verdicts in the input buffer.
   int64 length = 1;
 
-  // Verdicts, sorted by commit position (oldest first), and
+  // Runs, sorted by commit position (oldest first), and
   // then result time (oldest first).
-  repeated PositionVerdict verdicts = 2;
-}
+  repeated Run runs = 2;
 
-// PositionVerdict represents a test verdict at a commit position.
-message PositionVerdict {
-  // The commit position for the verdict.
-  int64 commitPosition = 1;
-
-  // The time that this verdict is produced, truncated to the nearest hour.
-  google.protobuf.Timestamp hour = 2;
-
-  // Whether the verdict is exonerated or not.
-  bool is_exonerated = 3;
-
+  // Run represents a test run at a commit position.
   message Run {
-    // Number of expectedly passed results in the run.
-    int64 expected_pass_count = 1;
-    // Number of expectedly failed results in the run.
-    int64 expected_fail_count = 2;
-    // Number of expectedly crashed results in the run.
-    int64 expected_crash_count = 3;
-    // Number of expectedly aborted results in the run.
-    int64 expected_abort_count = 4;
-    // Number of unexpectedly passed results in the run.
-    int64 unexpected_pass_count = 5;
-    // Number of unexpectedly failed results in the run.
-    int64 unexpected_fail_count = 6;
-    // Number of unexpectedly crashed results in the run.
-    int64 unexpected_crash_count = 7;
-    // Number of unexpectedly aborted results in the run.
-    int64 unexpected_abort_count = 8;
-    // Whether this run is a duplicate run.
-    bool is_duplicate = 9;
+    // The commit position for the verdict.
+    int64 commitPosition = 1;
+
+    // The time that this verdict is produced, truncated to the nearest hour.
+    google.protobuf.Timestamp hour = 2;
+
+    message Counts {
+      // Number of expectedly passed results in the run.
+      int64 expected_pass_count = 1;
+      // Number of expectedly failed results in the run.
+      int64 expected_fail_count = 2;
+      // Number of expectedly crashed results in the run.
+      int64 expected_crash_count = 3;
+      // Number of expectedly aborted results in the run.
+      int64 expected_abort_count = 4;
+      // Number of unexpectedly passed results in the run.
+      int64 unexpected_pass_count = 5;
+      // Number of unexpectedly failed results in the run.
+      int64 unexpected_fail_count = 6;
+      // Number of unexpectedly crashed results in the run.
+      int64 unexpected_crash_count = 7;
+      // Number of unexpectedly aborted results in the run.
+      int64 unexpected_abort_count = 8;
+    }
+    Counts counts = 3;
   }
-  repeated Run runs = 4;
 }
+
 
 // A request message for `TestVariantBranches.BatchGet` RPC.
 message BatchGetTestVariantBranchRequest {

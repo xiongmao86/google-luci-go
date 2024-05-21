@@ -395,16 +395,18 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       10,
-							IsSimpleExpectedPass: true,
-							Hour:                 payload.PartitionTime.AsTime(),
+							CommitPosition: 10,
+							Hour:           payload.PartitionTime.AsTime(),
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -432,35 +434,27 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       10,
-							IsSimpleExpectedPass: false,
-							Hour:                 payload.PartitionTime.AsTime(),
-							Details: inputbuffer.VerdictDetails{
-								IsExonerated: false,
-								Runs: []inputbuffer.Run{
-									{
-										Expected: inputbuffer.ResultCounts{
-											PassCount:  1,
-											FailCount:  1,
-											CrashCount: 1,
-											AbortCount: 1,
-										},
-										Unexpected: inputbuffer.ResultCounts{
-											PassCount:  1,
-											FailCount:  1,
-											CrashCount: 1,
-											AbortCount: 1,
-										},
-									},
-								},
+							CommitPosition: 10,
+							Hour:           payload.PartitionTime.AsTime(),
+							Expected: inputbuffer.ResultCounts{
+								PassCount:  1,
+								FailCount:  1,
+								CrashCount: 1,
+								AbortCount: 1,
+							},
+							Unexpected: inputbuffer.ResultCounts{
+								PassCount:  1,
+								FailCount:  1,
+								CrashCount: 1,
+								AbortCount: 1,
 							},
 						},
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -568,7 +562,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				hasUnexpected[i] = 1
 			}
 		}
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := inputbuffer.SourceVerdicts(positions, total, hasUnexpected)
 		ref := pbutil.SourceRefFromSources(sourcesMap["sources_id"])
 		tvb := &testvariantbranch.Entry{
 			IsNew:       true,
@@ -584,10 +578,10 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: vs,
+					Runs: vs,
 				},
 				IsColdBufferDirty: true,
 			},
@@ -676,10 +670,10 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: vs[100:],
+					Runs: vs[100:],
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -705,7 +699,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 						FinalizedCounts: &cpb.Counts{
 							TotalResults:          101,
 							TotalRuns:             101,
-							TotalVerdicts:         101,
+							TotalSourceVerdicts:   101,
 							ExpectedPassedResults: 101,
 						},
 					},
@@ -749,15 +743,17 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       1,
-							IsSimpleExpectedPass: true,
+							CommitPosition: 1,
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				IsColdBufferDirty: true,
 			},
@@ -831,20 +827,24 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       1,
-							IsSimpleExpectedPass: true,
+							CommitPosition: 1,
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 						{
-							CommitPosition:       10,
-							IsSimpleExpectedPass: true,
-							Hour:                 payload.PartitionTime.AsTime(),
+							CommitPosition: 10,
+							Hour:           payload.PartitionTime.AsTime(),
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 					},
 				},
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{},
+					Runs: []inputbuffer.Run{},
 				},
 				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
 				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
@@ -944,14 +944,14 @@ func finalizingTvbWithPositions(hotPositions []int, coldPositions []int) *testva
 		InputBuffer:       &inputbuffer.Buffer{},
 	}
 	for _, pos := range hotPositions {
-		tvb.InputBuffer.HotBuffer.Verdicts = append(tvb.InputBuffer.HotBuffer.Verdicts, inputbuffer.PositionVerdict{
-			CommitPosition: pos,
+		tvb.InputBuffer.HotBuffer.Runs = append(tvb.InputBuffer.HotBuffer.Runs, inputbuffer.Run{
+			CommitPosition: int64(pos),
 		})
 	}
 
 	for _, pos := range coldPositions {
-		tvb.InputBuffer.ColdBuffer.Verdicts = append(tvb.InputBuffer.ColdBuffer.Verdicts, inputbuffer.PositionVerdict{
-			CommitPosition: pos,
+		tvb.InputBuffer.ColdBuffer.Runs = append(tvb.InputBuffer.ColdBuffer.Runs, inputbuffer.Run{
+			CommitPosition: int64(pos),
 		})
 	}
 	return tvb

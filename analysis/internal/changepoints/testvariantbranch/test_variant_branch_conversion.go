@@ -27,102 +27,109 @@ import (
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
-func ToPositionVerdict(tv *rdbpb.TestVariant, payload *taskspb.IngestTestVerdicts, duplicateMap map[string]bool, src *pb.Sources) (inputbuffer.PositionVerdict, error) {
-	isSimpleExpectedPassed := (tv.Status == rdbpb.TestVariantStatus_EXPECTED && len(tv.Results) == 1 && tv.Results[0].Result.Status == rdbpb.TestStatus_PASS)
-
-	verdict := inputbuffer.PositionVerdict{
-		CommitPosition:       sources.CommitPosition(src),
-		IsSimpleExpectedPass: isSimpleExpectedPassed,
-		Hour:                 payload.PartitionTime.AsTime(),
-	}
-
-	// Add verdict details only if verdict is not simple expected passed.
-	if !isSimpleExpectedPassed {
-		vd, err := toVerdictDetails(tv, duplicateMap)
-		if err != nil {
-			return inputbuffer.PositionVerdict{}, errors.Annotate(err, "to verdict details").Err()
-		}
-		verdict.Details = vd
-	}
-	return verdict, nil
-}
-
-// toVerdictDetails converts a test variant to verdict details.
+// ToRuns converts a test verdict to a set of runs for the
+// input buffer.
 // The runs in verdict details are ordered by:
-// - IsDuplicate, in which non-duplicate runs come first, then
 // - UnexpectedCount, descendingly, then
 // - ExpectedCount, descendingly.
-func toVerdictDetails(tv *rdbpb.TestVariant, duplicateMap map[string]bool) (inputbuffer.VerdictDetails, error) {
-	isExonerated := (tv.Status == rdbpb.TestVariantStatus_EXONERATED)
-	vd := inputbuffer.VerdictDetails{
-		IsExonerated: isExonerated,
-	}
+func ToRuns(tv *rdbpb.TestVariant, payload *taskspb.IngestTestVerdicts, duplicateMap map[string]bool, src *pb.Sources) ([]inputbuffer.Run, error) {
+	commitPosition := sources.CommitPosition(src)
+	hour := payload.PartitionTime.AsTime()
+
 	// runData maps invocation name to run data.
-	runData := map[string]*inputbuffer.Run{}
+	runData := map[string]inputbuffer.Run{}
 	for _, r := range tv.Results {
 		tr := r.GetResult()
 		invocationName, err := resultdb.InvocationFromTestResultName(tr.Name)
 		if err != nil {
-			return vd, errors.Annotate(err, "invocation from test result name").Err()
+			return nil, errors.Annotate(err, "invocation from test result name").Err()
 		}
-		if _, ok := runData[invocationName]; !ok {
-			_, isDuplicate := duplicateMap[invocationName]
-			runData[invocationName] = &inputbuffer.Run{
-				IsDuplicate: isDuplicate,
+		_, isDuplicate := duplicateMap[invocationName]
+		if isDuplicate {
+			// Do not ingest duplicate runs. They cannot be used for changepoint analysis
+			// as they distort counts of independent events in the segment statistics.
+			continue
+		}
+
+		var run inputbuffer.Run
+		run, ok := runData[invocationName]
+		if !ok {
+			run = inputbuffer.Run{
+				CommitPosition: commitPosition,
+				Hour:           hour,
 			}
 		}
+
 		if tr.Expected {
 			if tr.Status == rdbpb.TestStatus_PASS {
-				runData[invocationName].Expected.PassCount++
+				run.Expected.PassCount++
 			}
 			if tr.Status == rdbpb.TestStatus_FAIL {
-				runData[invocationName].Expected.FailCount++
+				run.Expected.FailCount++
 			}
 			if tr.Status == rdbpb.TestStatus_CRASH {
-				runData[invocationName].Expected.CrashCount++
+				run.Expected.CrashCount++
 			}
 			if tr.Status == rdbpb.TestStatus_ABORT {
-				runData[invocationName].Expected.AbortCount++
+				run.Expected.AbortCount++
 			}
 		} else {
 			if tr.Status == rdbpb.TestStatus_PASS {
-				runData[invocationName].Unexpected.PassCount++
+				run.Unexpected.PassCount++
 			}
 			if tr.Status == rdbpb.TestStatus_FAIL {
-				runData[invocationName].Unexpected.FailCount++
+				run.Unexpected.FailCount++
 			}
 			if tr.Status == rdbpb.TestStatus_CRASH {
-				runData[invocationName].Unexpected.CrashCount++
+				run.Unexpected.CrashCount++
 			}
 			if tr.Status == rdbpb.TestStatus_ABORT {
-				runData[invocationName].Unexpected.AbortCount++
+				run.Unexpected.AbortCount++
 			}
 		}
+		runData[invocationName] = run
 	}
 
-	vd.Runs = make([]inputbuffer.Run, len(runData))
-	i := 0
+	result := make([]inputbuffer.Run, 0, len(runData))
 	for _, run := range runData {
-		vd.Runs[i] = *run
-		i++
+		result = append(result, run)
 	}
-	// Sort the run to make a fixed order.
-	// Sort by duplicate (non-duplicate first), then by unexpected count (desc),
-	// then by expected count.
-	sort.Slice(vd.Runs, func(i, j int) bool {
-		if !vd.Runs[i].IsDuplicate && vd.Runs[j].IsDuplicate {
-			return true
+	// Sort the run to make a stable order.
+	sort.Slice(result, func(i, j int) bool {
+		runI, runJ := result[i], result[j]
+
+		// Then sort by any differences in unexpected counts.
+		if runI.Unexpected != runJ.Unexpected {
+			return isCountSortLess(runI.Unexpected, runJ.Unexpected)
 		}
-		if vd.Runs[i].IsDuplicate && !vd.Runs[j].IsDuplicate {
-			return false
+		// Then sort by any differences in expected counts.
+		if runI.Expected != runJ.Expected {
+			return isCountSortLess(runI.Expected, runJ.Expected)
 		}
-		if vd.Runs[i].Unexpected.Count() < vd.Runs[j].Unexpected.Count() {
-			return false
-		}
-		if vd.Runs[i].Unexpected.Count() > vd.Runs[j].Unexpected.Count() {
-			return true
-		}
-		return vd.Runs[i].Expected.Count() > vd.Runs[j].Expected.Count()
+		// Equal.
+		return false
 	})
-	return vd, nil
+	return result, nil
+}
+
+// isCountSortLess defines a sort order over ResultCounts
+// by:
+// - PassCount, then
+// - FailCount, then
+// - CrashCount, then
+// - AbortCount.
+func isCountSortLess(a, b inputbuffer.ResultCounts) bool {
+	if a.PassCount != b.PassCount {
+		return a.PassCount < b.PassCount
+	}
+	if a.FailCount != b.FailCount {
+		return a.FailCount < b.FailCount
+	}
+	if a.CrashCount != b.CrashCount {
+		return a.CrashCount < b.CrashCount
+	}
+	if a.AbortCount != b.AbortCount {
+		return a.AbortCount < b.AbortCount
+	}
+	return false
 }
