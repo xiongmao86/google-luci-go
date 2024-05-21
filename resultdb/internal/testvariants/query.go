@@ -751,6 +751,11 @@ func (q *Query) fetchTestVariantsWithOnlyExpectedResults(ctx context.Context) (P
 	// Sources referenced from each test variant's source_id.
 	distinctSources := make(map[string]*pb.Sources)
 
+	instructionMap, err := q.ReachableInvocations.InstructionMap()
+	if err != nil {
+		return Page{}, errors.Annotate(err, "instruction map").Err()
+	}
+
 	// The last test variant we have completely processed.
 	var lastProcessedTestID string
 	var lastProcessedVariantHash string
@@ -776,6 +781,17 @@ func (q *Query) fetchTestVariantsWithOnlyExpectedResults(ctx context.Context) (P
 				if err := q.toLimitedData(ctx, tv, resultPerms, exonerationPerms); err != nil {
 					return err
 				}
+			}
+
+			// Get instruction of the invocation of the first test result.
+			resultName := tv.Results[0].Result.Name
+			invID, _, _, err := pbutil.ParseTestResultName(resultName)
+			if err != nil {
+				return errors.Annotate(err, "parse test result name").Err()
+			}
+			invocationID := invocations.ID(invID)
+			if instruction, ok := instructionMap[invocationID]; ok {
+				tv.Instruction = instruction
 			}
 
 			// Apply field mask.
