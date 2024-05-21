@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebd1019_0aafbafe",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-21T21:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a222881_7c23587e",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c9a532_d6ea451c",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-20T21:46:42Z",
       "side": 1,
       "message": "I don\u0027t think named returns are needed for this function.",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbac9bd_fe943897",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/parse.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-21T21:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8c9a532_d6ea451c",
       "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +137,24 @@
       "writtenOn": "2024-05-20T21:46:42Z",
       "side": 1,
       "message": "This function could be rewritten with a couple of guard clauses that lead to returning nil rather than having the happy path being indented six times.",
+      "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a88a2a3_e5832c86",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/rewrite.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-21T21:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f247b264_f4630046",
       "revId": "55dbc13f5598a8dad3684633c4a9990495b9113a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
