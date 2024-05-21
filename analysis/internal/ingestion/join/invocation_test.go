@@ -28,42 +28,67 @@ import (
 	"go.chromium.org/luci/analysis/internal/testutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 
-	_ "go.chromium.org/luci/analysis/internal/services/verdictingester" // Needed to ensure task class is registered.
-
 	. "github.com/smartystreets/goconvey/convey"
+	_ "go.chromium.org/luci/analysis/internal/services/verdictingester" // Needed to ensure task class is registered.
+	"go.chromium.org/luci/common/clock/testclock"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestHandleInvocationFinalization(t *testing.T) {
 	Convey(`Test InvocationFinalizedPubSubHandler`, t, func() {
 		ctx := testutil.IntegrationTestContext(t)
 		ctx, skdr := tq.TestingContext(ctx, nil)
-
-		// Buildbucket timestamps are only in microsecond precision.
-		t := time.Now().Truncate(time.Nanosecond * 1000)
-
-		build := newBuildBuilder(6363636363).
-			WithCreateTime(t).
-			WithInvocation()
-
-		expectedTask := &taskspb.IngestTestVerdicts{
-			PartitionTime: timestamppb.New(t),
-			Build:         build.ExpectedResult(),
-		}
-
-		assertTasksExpected := func() {
-			// TODO: assert ingestion task has been scheduled.
+		now := time.Date(2024, time.April, 4, 4, 4, 4, 4, time.UTC)
+		ctx, _ = testclock.UseTime(ctx, now)
+		assertTasksExpected := func(expectedTask *taskspb.IngestTestVerdicts) {
+			// assert ingestion task has been scheduled.
 			// Verify exactly one ingestion has been created.
-			// So(len(skdr.Tasks().Payloads()), ShouldEqual, 1)
-			// resultsTask := skdr.Tasks().Payloads()[0].(*taskspb.IngestTestVerdicts)
-			// So(resultsTask, ShouldResembleProto, expectedTask)
+			So(len(skdr.Tasks().Payloads()), ShouldEqual, 1)
+			resultsTask := skdr.Tasks().Payloads()[0].(*taskspb.IngestTestVerdicts)
+			So(resultsTask, ShouldResembleProto, expectedTask)
 		}
 		Convey(`does not have buildbucket build`, func() {
 			So(ingestFinalization(ctx, "inv-123", true), ShouldBeNil)
 
-			assertTasksExpected()
+			// Check metrics were reported correctly for this sequence.
+			isPresubmit := false
+			hasInvocation := true
+			hasBuildBucketBuild := false
+			So(bbBuildInputCounter.Get(ctx, "buildproject", isPresubmit, hasInvocation), ShouldEqual, 0)
+			So(bbBuildOutputCounter.Get(ctx, "buildproject", isPresubmit, hasInvocation), ShouldEqual, 0)
+			So(cvBuildInputCounter.Get(ctx, "cvproject"), ShouldEqual, 0)
+			So(cvBuildOutputCounter.Get(ctx, "cvproject"), ShouldEqual, 0)
+			So(rdbInvocationInputCounter.Get(ctx, "invproject", hasBuildBucketBuild), ShouldEqual, 1)
+			So(rdbInvocationOutputCounter.Get(ctx, "invproject", hasBuildBucketBuild), ShouldEqual, 1)
+			// Task has been scheduled.
+			expectedTask := &taskspb.IngestTestVerdicts{
+				PartitionTime: timestamppb.New(now),
+				IngestionID:   fmt.Sprintf("%s/inv-123", rdbHost),
+				Project:       "invproject",
+				Invocation: &controlpb.InvocationResult{
+					RdbHost:      rdbHost,
+					InvocationId: "inv-123",
+				},
+			}
+			assertTasksExpected(expectedTask)
 		})
 		Convey(`has buildbucket build`, func() {
+			// Buildbucket timestamps are only in microsecond precision.
+			t := time.Now().Truncate(time.Nanosecond * 1000)
+			build := newBuildBuilder(6363636363).
+				WithCreateTime(t).
+				WithInvocation()
 			invocationID := fmt.Sprintf("build-%d", build.buildID)
+			expectedTask := &taskspb.IngestTestVerdicts{
+				PartitionTime: timestamppb.New(t),
+				Build:         build.ExpectedResult(),
+				IngestionID:   fmt.Sprintf("%s/%s", rdbHost, invocationID),
+				Project:       "buildproject",
+				Invocation: &controlpb.InvocationResult{
+					RdbHost:      rdbHost,
+					InvocationId: invocationID,
+				},
+			}
 			Convey(`Without build ingested previously`, func() {
 				So(ingestFinalization(ctx, invocationID, false), ShouldBeNil)
 
@@ -76,12 +101,12 @@ func TestHandleInvocationFinalization(t *testing.T) {
 
 				So(ingestFinalization(ctx, invocationID, false), ShouldBeNil)
 
-				assertTasksExpected()
+				assertTasksExpected(expectedTask)
 
 				// Repeated messages should not trigger new ingestions.
 				So(ingestFinalization(ctx, invocationID, false), ShouldBeNil)
 
-				assertTasksExpected()
+				assertTasksExpected(expectedTask)
 			})
 			Convey(`With presubmit build ingested previously`, func() {
 				build = build.WithTags([]string{"user_agent:cq"})
@@ -109,17 +134,18 @@ func TestHandleInvocationFinalization(t *testing.T) {
 
 					So(ingestFinalization(ctx, invocationID, false), ShouldBeNil)
 
-					assertTasksExpected()
+					assertTasksExpected(expectedTask)
 
-					// TODO: Check metrics were reported correctly for this sequence.
-					// isPresubmit := true
-					// hasInvocation := true
-					// So(bbBuildInputCounter.Get(ctx, "buildproject", isPresubmit, hasInvocation), ShouldEqual, 1)
-					// So(bbBuildOutputCounter.Get(ctx, "buildproject", isPresubmit, hasInvocation), ShouldEqual, 1)
-					// So(cvBuildInputCounter.Get(ctx, "cvproject"), ShouldEqual, 1)
-					// So(cvBuildOutputCounter.Get(ctx, "cvproject"), ShouldEqual, 1)
-					// So(rdbBuildInputCounter.Get(ctx, "invproject"), ShouldEqual, 1)
-					// So(rdbBuildOutputCounter.Get(ctx, "invproject"), ShouldEqual, 1)
+					// Check metrics were reported correctly for this sequence.
+					isPresubmit := true
+					hasInvocation := true
+					hasBuildBucketBuild := true
+					So(bbBuildInputCounter.Get(ctx, "buildproject", isPresubmit, hasInvocation), ShouldEqual, 1)
+					So(bbBuildOutputCounter.Get(ctx, "buildproject", isPresubmit, hasInvocation), ShouldEqual, 1)
+					So(cvBuildInputCounter.Get(ctx, "cvproject"), ShouldEqual, 1)
+					So(cvBuildOutputCounter.Get(ctx, "cvproject"), ShouldEqual, 1)
+					So(rdbInvocationInputCounter.Get(ctx, "invproject", hasBuildBucketBuild), ShouldEqual, 1)
+					So(rdbInvocationOutputCounter.Get(ctx, "invproject", hasBuildBucketBuild), ShouldEqual, 1)
 				})
 				Convey(`Without LUCI CV run ingested previously`, func() {
 					So(ingestFinalization(ctx, invocationID, false), ShouldBeNil)

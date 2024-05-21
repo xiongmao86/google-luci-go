@@ -30,7 +30,14 @@ message IngestTestVerdicts {
   // builds must be the same.
   google.protobuf.Timestamp partition_time = 1;
 
-  // The build that is being ingested.
+  string ingestionID = 6;
+  // LUCI project 
+  string project = 7;
+
+  luci.analysis.internal.ingestion.control.InvocationResult invocation = 8;
+
+  // The build that is being ingested. Only
+  // populated if the ingestion has a build.
   luci.analysis.internal.ingestion.control.BuildResult build = 2;
 
   // Context about the presubmit run the build was a part of. Only
