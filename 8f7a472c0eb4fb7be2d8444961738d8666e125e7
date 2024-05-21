@@ -1,0 +1,368 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a887a16_9a09ce9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "Rollout of this change may cause us to lose a few tasks which are in flight.\nThis is okay with me (the compatibility work seems not worth it), but as a precaution, we might want to check the queue is not backed up before we roll out, and check that there are no errors after we roll out.",
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09b69a3_56500dd2",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix analysis/internal/changepoints` to fix this.\n\nPlease fix.",
+      "parentUuid": "98deb646_d543e6a5",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7603de_22d11560",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "Now that this is a dead field (replaced by payload.Project), maybe we should remove it from the proto definition?",
+      "range": {
+        "startLine": 201,
+        "startChar": 40,
+        "endLine": 201,
+        "endChar": 62
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58d250d_fae1ae02",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "See below.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ae6bf8_aede3ba7",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "Is this a new field?\n\nIf so, we will need to purge the old metric definition in monarch. Let\u0027s chat offline.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c403468e_56863305",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\" Broken down by project of the ResultDB invocation.\",\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\tfield.String(\"project\"))\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\" Broken down by project of the ResultDB invocation.\",\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\t\tfield.String(\"project\"))\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "\t\trdbInvocationsInputCounter.Add(ctx, 1, invocationProject)\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 441,
+                "endChar": 0
+              },
+              "replacement": "\t\trdbInvocationsOutputCounter.Add(ctx, 1, t.InvocationProject)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835986ce_e82a9a28",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "Great, thanks for adding this 😊",
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313452d6_1d1eca91",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "I believe this is implicit from the presence of a row. If you want to check this, maybe better done as an assertion (e.g. if not met panic) rather than a conditional, as a conditional suggests it is normal and valid for this to be false.",
+      "range": {
+        "startLine": 455,
+        "startChar": 50,
+        "endLine": 456,
+        "endChar": 81
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a71f1e1c_25529e85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 456,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b711b7fc_49f88b4d",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "If you set this up in ResultDB, any chance you can also do it for the other pub-sub? We have the same issue 😊",
+      "range": {
+        "startLine": 483,
+        "startChar": 3,
+        "endLine": 484,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af24e97c_49e7756c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 483,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO: return the invocation creation time from pubsub and use it here. b/289151111\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4be83b_c14ceef4",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "This will be a bit noisy, I think it is okay to do nothing silently.",
+      "range": {
+        "startLine": 442,
+        "startChar": 2,
+        "endLine": 442,
+        "endChar": 90
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eaa9f6e_88b45fc7",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "Ditto here",
+      "range": {
+        "startLine": 542,
+        "startChar": 2,
+        "endLine": 542,
+        "endChar": 111
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fcfd46_c1482e90",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-21T05:52:27Z",
+      "side": 1,
+      "message": "nit: please use lower snake case for proto field names.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5242f7ed_c658902f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/tasks/taskspb/tasks.proto",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  string ingestion_id \u003d 7;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
