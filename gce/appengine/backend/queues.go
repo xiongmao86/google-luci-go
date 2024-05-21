@@ -203,6 +203,7 @@ func createVM(c context.Context, payload proto.Message) error {
 	} else {
 		hostname = fmt.Sprintf("%s-%d-%s", task.Prefix, task.Index, getSuffix(c))
 	}
+	logging.Debugf(c, "Staring create VM: hostname:%q, task ID:%q, prefix:%q", hostname, task.GetId(), task.GetPrefix())
 	vm := &model.VM{
 		ID:             task.Id,
 		Config:         task.Config,
@@ -226,9 +227,11 @@ func createVM(c context.Context, payload proto.Message) error {
 	// In most cases, this will skip the more expensive transactional check.
 	switch err := datastore.Get(c, vm); {
 	case err == datastore.ErrNoSuchEntity:
+		logging.Debugf(c, "VM not exists, so proceed with creation: hostname:%q, task ID:%q, prefix:%q", hostname, task.GetId(), task.GetPrefix())
 	case err != nil:
 		return errors.Annotate(err, "failed to fetch VM").Err()
 	default:
+		logging.Debugf(c, "VM already exists: hostname:%q, task ID:%q, prefix:%q", hostname, task.GetId(), task.GetPrefix())
 		return nil
 	}
 	return datastore.RunInTransaction(c, func(c context.Context) error {
@@ -242,6 +245,7 @@ func createVM(c context.Context, payload proto.Message) error {
 		if err := datastore.Put(c, vm); err != nil {
 			return errors.Annotate(err, "failed to store VM").Err()
 		}
+		logging.Debugf(c, "VM created: hostname:%q, task ID:%q, prefix:%q", hostname, task.GetId(), task.GetPrefix())
 		return nil
 	}, nil)
 }
@@ -340,7 +344,7 @@ func expandConfig(c context.Context, payload proto.Message) error {
 
 	logging.Debugf(c, "for config %s, creating %d VMs", cfg.Config.Prefix, len(t))
 	if err := getDispatcher(c).AddTask(c, t...); err != nil {
-		return errors.Annotate(err, "failed to schedule tasks").Err()
+		return errors.Annotate(err, "expend config: failed to schedule tasks").Err()
 	}
 	return nil
 }
