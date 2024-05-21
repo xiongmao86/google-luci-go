@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a39a22_c37d8c8f",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2024-05-21T05:51:47Z",
+      "side": 1,
+      "message": "It seems like the middle part of this function doesn\u0027t use the `jsonOut` variable, so we could merge this into the last part (where we check for the value of `c.jsonOutput` again). Could you try if that makes the code even simpler?\n\nAlso I think a `switch` statement might make the distinction between the three cases easier.",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a1aeeee_f61d0d7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 473,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "auth/client/authcli/authcli.go",
+              "range": {
+                "startLine": 514,
+                "startChar": 0,
+                "endLine": 514,
+                "endChar": 0
+              },
+              "replacement": "\t\tvar jsonOut *os.File\n\t\tif c.jsonOutput !\u003d \"\" {\n\t\t\tjsonOut \u003d os.Stdout\n\t\t\tif c.jsonOutput !\u003d \"-\" {\n\t\t\t\tjsonOut, err \u003d os.Create(c.jsonOutput)\n\t\t\t\tif err !\u003d nil {\n\t\t\t\t\tfmt.Fprintln(os.Stderr, err)\n\t\t\t\t\treturn ExitCodeInvalidInput\n\t\t\t\t}\n\t\t\t\tdefer func() {\n\t\t\t\t\tif err :\u003d jsonOut.Close(); err !\u003d nil {\n\t\t\t\t\t\tfmt.Fprintln(os.Stderr, err)\n\t\t\t\t\t\texitCode \u003d ExitCodeInternalError\n\t\t\t\t\t}\n\t\t\t\t}()\n\t\t\t}\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "abbf1f0846c7ea2c86f835177ab4ef72ee4c8119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
