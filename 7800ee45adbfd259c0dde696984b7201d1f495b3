@@ -118,6 +118,30 @@
       },
       "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667f4749_e550ab5f",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_basic_info/result_summary/result_summary.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-21T06:59:32Z",
+      "side": 1,
+      "message": "The tabs would already be keyed anyway as a list. I will remove this key.",
+      "parentUuid": "73662a49_989601d0",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "7800ee45adbfd259c0dde696984b7201d1f495b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
