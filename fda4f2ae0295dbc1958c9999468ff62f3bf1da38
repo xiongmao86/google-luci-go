@@ -16,6 +16,24 @@
       "message": "We should defer this deletion until a later point (after all the rollouts land), do you want to create a ticket to remind yourself?",
       "revId": "fda4f2ae0295dbc1958c9999468ff62f3bf1da38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "691ae729_7a928e0d",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 0,
+      "message": "Done. Added this back.",
+      "parentUuid": "7eadf9ae_370950a9",
+      "revId": "fda4f2ae0295dbc1958c9999468ff62f3bf1da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c06b08_4eeb0dc0",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09b69a3_56500dd2",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b7603de_22d11560",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7784e9c4_d4c1d391",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "sounds good. I will do it in a separate CL.",
+      "parentUuid": "5b7603de_22d11560",
+      "range": {
+        "startLine": 201,
+        "startChar": 40,
+        "endLine": 201,
+        "endChar": 62
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c58d250d_fae1ae02",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-05-21T05:52:27Z",
       "side": 1,
       "message": "See below.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5748bf2_232c6309",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58d250d_fae1ae02",
       "range": {
         "startLine": 101,
         "startChar": 2,
@@ -179,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aad5548_465930b5",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "Adding a new field is automatically applied by monarch. go/monarch-user-guide#streamz-trouble\nBut I am also updating the metrics name. This is same as creating a new metrics. \n\nI will need to update the dashboard to use this new metrics. Leave this comment open to remind me it.",
+      "parentUuid": "c5ae6bf8_aede3ba7",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "835986ce_e82a9a28",
@@ -237,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a505d4a_193be66b",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "Yes. This should never happen. I removed this check.",
+      "parentUuid": "313452d6_1d1eca91",
+      "range": {
+        "startLine": 455,
+        "startChar": 50,
+        "endLine": 456,
+        "endChar": 81
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b711b7fc_49f88b4d",
@@ -278,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77355bb5_96fb91fe",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "Sure. Noted.",
+      "parentUuid": "b711b7fc_49f88b4d",
+      "range": {
+        "startLine": 483,
+        "startChar": 3,
+        "endLine": 484,
+        "endChar": 50
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4be83b_c14ceef4",
@@ -301,6 +445,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dec06c_900bd7b1",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4be83b_c14ceef4",
+      "range": {
+        "startLine": 442,
+        "startChar": 2,
+        "endLine": 442,
+        "endChar": 90
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eaa9f6e_88b45fc7",
@@ -314,6 +482,30 @@
       "writtenOn": "2024-05-21T05:52:27Z",
       "side": 1,
       "message": "Ditto here",
+      "range": {
+        "startLine": 542,
+        "startChar": 2,
+        "endLine": 542,
+        "endChar": 111
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c3fdbc_6928db57",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eaa9f6e_88b45fc7",
       "range": {
         "startLine": 542,
         "startChar": 2,
@@ -379,6 +571,30 @@
       "side": 1,
       "message": "(Also, why do we need this?)",
       "parentUuid": "27fcfd46_c1482e90",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "8f7a472c0eb4fb7be2d8444961738d8666e125e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774c6ae3_6951a7a6",
+        "filename": "analysis/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T07:48:16Z",
+      "side": 1,
+      "message": "This is to give each task a sensible title. Because neither invocation nor build are guaranteed to exist. Alternatively, we can derive the title from invocation or build? WDYT? https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/services/verdictingester/ingest_test_verdicts.go;l\u003d209?q\u003dingest_test_verdic\u0026ss\u003dchromium",
+      "parentUuid": "855a5703_b78a19df",
       "range": {
         "startLine": 39,
         "startChar": 9,
