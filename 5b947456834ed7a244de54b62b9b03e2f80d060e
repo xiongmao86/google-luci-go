@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c025be_3ecaed7c",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-21T06:36:07Z",
+      "side": 1,
+      "message": "Any reason why this can\u0027t just be `groups-list`?",
+      "revId": "5b947456834ed7a244de54b62b9b03e2f80d060e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b03cad_c76ce63f",
+        "filename": "milo/ui/src/authdb/components/groups_list_item.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-21T06:36:07Z",
+      "side": 1,
+      "message": "nit: it\u0027d be nice if the `data-testid`\u0027s were consistent in naming style, so this could be `groups-item-list-item-text`, or even, `groups-list-item-text`.",
+      "revId": "5b947456834ed7a244de54b62b9b03e2f80d060e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99549d9f_8d201ec9",
+        "filename": "milo/ui/src/authdb/testing_tools/mocks/authdb_mock.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-21T06:36:07Z",
+      "side": 1,
+      "message": "The `etag` is for update collision checking, and isn\u0027t displayed to the user. Better variable would be the group name:\n```\nexport function createMockAuthGroup(name: string) {\n  return AuthGroup.fromPartial({\n  name: name,\n  description: \u0027description for \u0027 + name,\n  owners: \u0027testOwner\u0027,\n  createdTs: \"1972-01-01T10:00:20.021Z\",\n  createdBy: \"user:test@example.com\",\n  callerCanModify: true,\n  etag: \u0027123abc\u0027+name,\n  });\n```",
+      "revId": "5b947456834ed7a244de54b62b9b03e2f80d060e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
