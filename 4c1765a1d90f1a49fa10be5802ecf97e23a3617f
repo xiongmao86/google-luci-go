@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2005db9b_c50c94a0",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-21T05:20:52Z",
+      "side": 1,
+      "message": "FYI. I changed this metrics and the one below to also capture the invocations without build.",
+      "fixSuggestions": [
+        {
+          "fixId": "23894763_fb149688",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"analysis/ingestion/join/rdb_invocations_input\",\n"
+            },
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"analysis/ingestion/join/rdb_invocations_output\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c1765a1d90f1a49fa10be5802ecf97e23a3617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
