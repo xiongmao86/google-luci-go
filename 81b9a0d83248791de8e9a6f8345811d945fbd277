@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63722a5_8bc496b6",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-22T22:35:27Z",
+      "side": 1,
+      "message": "Created https://g-issues.chromium.org/issues/342249968",
+      "parentUuid": "6755516f_8a141a98",
+      "range": {
+        "startLine": 1513,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 2
+      },
+      "revId": "81b9a0d83248791de8e9a6f8345811d945fbd277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14121d24_221ebb58",
