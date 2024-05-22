@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c98ae9_ebdf6194",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-22T22:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14121d24_221ebb58",
+      "range": {
+        "startLine": 1524,
+        "startChar": 2,
+        "endLine": 1524,
+        "endChar": 3
+      },
+      "revId": "81b9a0d83248791de8e9a6f8345811d945fbd277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a0f15ad_53f12e51",
@@ -84,6 +108,30 @@
           ]
         }
       ],
+      "revId": "81b9a0d83248791de8e9a6f8345811d945fbd277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e406b6b0_c05b56c0",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-22T22:20:34Z",
+      "side": 1,
+      "message": "If we remove the metric from service config first, then any change to a builder config refers to this metric would fail validation. Let me add that to the comment.",
+      "parentUuid": "9a0f15ad_53f12e51",
+      "range": {
+        "startLine": 372,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 10
+      },
       "revId": "81b9a0d83248791de8e9a6f8345811d945fbd277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
