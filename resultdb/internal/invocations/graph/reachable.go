@@ -16,9 +16,13 @@
 package graph
 
 import (
+	"fmt"
+	"sort"
+
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
+
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	internalpb "go.chromium.org/luci/resultdb/internal/proto"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
@@ -38,6 +42,10 @@ type ReachableInvocation struct {
 	// ReachableInvocations.Sources.
 	// If no sources could be resolved, this is EmptySourceHash.
 	SourceHash SourceHash
+	// The instructions associated with this invocation.
+	// Note that all contents will be set to empty string "", to reduce
+	// the memory footprint when we load the invocation tree.
+	Instructions *pb.Instructions
 }
 
 // ReachableInvocations is a set of reachable invocations,
@@ -53,12 +61,18 @@ type ReachableInvocations struct {
 	// simplify deduplicating sources objects as many will be the
 	// same between invocations.
 	Sources map[SourceHash]*pb.Sources
+	// The mapping from parent invocation ID to included invocation IDs
+	// when we traverse the invocation graph.
+	// For each key, the slice is sorted ascendingly.
+	// Used for calculating instructions.
+	IncludedMap map[invocations.ID][]invocations.ID
 }
 
 func NewReachableInvocations() ReachableInvocations {
 	return ReachableInvocations{
 		Invocations: make(map[invocations.ID]ReachableInvocation),
 		Sources:     make(map[SourceHash]*pb.Sources),
+		IncludedMap: make(map[invocations.ID][]invocations.ID),
 	}
 }
 
@@ -70,6 +84,41 @@ func (r *ReachableInvocations) Union(other ReachableInvocations) {
 	for id, sources := range other.Sources {
 		r.Sources[id] = sources
 	}
+	for id, childIDs := range other.IncludedMap {
+		if _, ok := r.IncludedMap[id]; !ok {
+			r.IncludedMap[id] = childIDs
+		} else {
+			r.IncludedMap[id] = append(r.IncludedMap[id], childIDs...)
+		}
+	}
+	r.removeIncludedMapDuplicates()
+}
+
+func (r *ReachableInvocations) sortIncludedMap() {
+	for invID, childrenInvIDs := range r.IncludedMap {
+		sort.Slice(r.IncludedMap[invID], func(i, j int) bool {
+			return childrenInvIDs[i] < childrenInvIDs[j]
+		})
+	}
+}
+
+func (r *ReachableInvocations) removeIncludedMapDuplicates() {
+	for invID, childrenInvIDs := range r.IncludedMap {
+		r.IncludedMap[invID] = removeDuplicates(childrenInvIDs)
+	}
+	r.sortIncludedMap()
+}
+
+func removeDuplicates(slice []invocations.ID) []invocations.ID {
+	encountered := make(map[invocations.ID]bool)
+	result := []invocations.ID{}
+	for _, v := range slice {
+		if _, ok := encountered[v]; !ok {
+			encountered[v] = true
+			result = append(result, v)
+		}
+	}
+	return result
 }
 
 // Batches splits s into batches.
@@ -141,6 +190,69 @@ func (r ReachableInvocations) WithExonerationsIDSet() (invocations.IDSet, error)
 	return result, nil
 }
 
+// InstructionMap returns a mapping invocation_id => VerdictInstruction.
+// It tells where the instructions for each invocation locates.
+// If an invocation does not have instruction, it will not have an entry in the map.
+func (r ReachableInvocations) InstructionMap() (map[invocations.ID]*pb.VerdictInstruction, error) {
+	instructionMap := map[invocations.ID]*pb.VerdictInstruction{}
+	for invID, inv := range r.Invocations {
+		if inv.Instructions != nil {
+			for _, instruction := range inv.Instructions.GetInstructions() {
+				// We don't care about step instructions.
+				if instruction.Type != pb.InstructionType_TEST_RESULT_INSTRUCTION {
+					continue
+				}
+				instructionName := fmt.Sprintf("invocations/%s/instructions/%s", invID, instruction.Id)
+				filter := instruction.InstructionFilter
+				// If there is no filter, the instruction is for this invocation and
+				// all included invocations (recursively).
+				if filter == nil {
+					r.applyInstruction(instructionName, instructionMap, invID, true)
+				} else {
+					switch filterType := filter.FilterType.(type) {
+					case *pb.InstructionFilter_InvocationIds:
+						invIDs := filterType.InvocationIds.InvocationIds
+						for _, invID := range invIDs {
+							r.applyInstruction(instructionName, instructionMap, invocations.ID(invID), filterType.InvocationIds.Recursive)
+						}
+					default:
+						return nil, errors.Reason("invalid filter type %v", filter.FilterType).Err()
+					}
+				}
+			}
+		}
+	}
+	return instructionMap, nil
+}
+
+func (r ReachableInvocations) applyInstruction(instructionName string, instructionMap map[invocations.ID]*pb.VerdictInstruction, root invocations.ID, recursive bool) {
+	// We have processed this. Exit early.
+	if _, ok := instructionMap[root]; ok {
+		return
+	}
+	// Invocation not in reachable invocations. Exit early.
+	if _, ok := r.Invocations[root]; !ok {
+		return
+	}
+	instructionMap[root] = &pb.VerdictInstruction{
+		InstructionName: instructionName,
+	}
+	if !recursive {
+		return
+	}
+	childInvIDs, ok := r.IncludedMap[root]
+	// No children, exit.
+	if !ok {
+		return
+	}
+	for _, childID := range childInvIDs {
+		r.applyInstruction(instructionName, instructionMap, childID, true)
+	}
+}
+
+// batches breaks ReachableInvocations into batches.
+// We don't batching for IncludedMap at the moment, since there are
+// no use for it.
 func (r ReachableInvocations) batches(size int) []ReachableInvocations {
 	ids := r.idSetNoLimit().SortByRowID()
 	batches := make([]ReachableInvocations, 0, 1+len(ids)/size)
@@ -183,15 +295,31 @@ func (r ReachableInvocations) marshal() ([]byte, error) {
 			HasTestResults:      inv.HasTestResults,
 			HasTestExonerations: inv.HasTestExonerations,
 			Realm:               inv.Realm,
+			Instructions:        inv.Instructions,
 		}
 		if inv.SourceHash != EmptySourceHash {
 			proto.SourceOffset = int64(indexBySourceHash[inv.SourceHash]) + 1
 		}
 		invocations = append(invocations, proto)
 	}
+
+	graph := []*internalpb.ReachableInvocations_InvocationEdges{}
+	for parentInvocationID, childInvocationIDs := range r.IncludedMap {
+		ids := make([]string, len(childInvocationIDs))
+		for i, childInvID := range childInvocationIDs {
+			ids[i] = string(childInvID)
+		}
+		edges := &internalpb.ReachableInvocations_InvocationEdges{
+			ParentInvocationId: string(parentInvocationID),
+			ChildInvocationIds: ids,
+		}
+		graph = append(graph, edges)
+	}
+
 	message := &internalpb.ReachableInvocations{
 		Invocations: invocations,
 		Sources:     distinctSources,
+		Graph:       graph,
 	}
 	result, err := proto.Marshal(message)
 	if err != nil {
@@ -210,7 +338,13 @@ func unmarshalReachableInvocations(value []byte) (ReachableInvocations, error) {
 	}
 
 	message := &internalpb.ReachableInvocations{}
-	if err := proto.Unmarshal(decompressed, message); err != nil {
+
+	// Set discard unknown so we can roll out to canary for the new "Instructions" field.
+	// Otherwise, marshaling may fail when we read a canary redis value to stable.
+	unMarshalOption := proto.UnmarshalOptions{
+		DiscardUnknown: true,
+	}
+	if err := unMarshalOption.Unmarshal(decompressed, message); err != nil {
 		return ReachableInvocations{}, err
 	}
 
@@ -229,14 +363,25 @@ func unmarshalReachableInvocations(value []byte) (ReachableInvocations, error) {
 			HasTestExonerations: entry.HasTestExonerations,
 			Realm:               entry.Realm,
 			SourceHash:          EmptySourceHash,
+			Instructions:        entry.Instructions,
 		}
 		if entry.SourceOffset > 0 {
 			inv.SourceHash = sourceHashByIndex[entry.SourceOffset-1]
 		}
 		invs[invocations.ID(entry.InvocationId)] = inv
 	}
+
+	includedMap := map[invocations.ID][]invocations.ID{}
+	for _, edges := range message.Graph {
+		childInvIDs := make([]invocations.ID, len(edges.ChildInvocationIds))
+		for i, childInvID := range edges.ChildInvocationIds {
+			childInvIDs[i] = invocations.ID(childInvID)
+		}
+		includedMap[invocations.ID(edges.ParentInvocationId)] = childInvIDs
+	}
 	return ReachableInvocations{
 		Invocations: invs,
 		Sources:     sources,
+		IncludedMap: includedMap,
 	}, nil
 }
