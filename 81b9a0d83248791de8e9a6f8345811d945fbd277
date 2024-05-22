@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6755516f_8a141a98",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-22T21:11:06Z",
+      "side": 1,
+      "message": "Strictly speaking this can be precalculated (and updated only when the service config changes). But this will require big refactoring of buildbucket config system and definitely not worth it just for this change.\n\nGenerally I find it very useful to wrap raw service configs into a struct that also carries various precalculated data, derived from the config. Such struct than lives in the process memory and gets updated whenever new service config is found. E.g. swarming\u0027s https://pkg.go.dev/go.chromium.org/luci/swarming/server/cfg",
+      "range": {
+        "startLine": 1513,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 2
+      },
+      "revId": "81b9a0d83248791de8e9a6f8345811d945fbd277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14121d24_221ebb58",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-22T21:11:06Z",
+      "side": 1,
+      "message": "`continue` ?",
+      "range": {
+        "startLine": 1524,
+        "startChar": 2,
+        "endLine": 1524,
+        "endChar": 3
+      },
+      "revId": "81b9a0d83248791de8e9a6f8345811d945fbd277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0f15ad_53f12e51",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-22T21:11:06Z",
+      "side": 1,
+      "message": "Maybe worth mentioning that referring to a missing metric in builder configs is not a hard error (i.e. it will be silently ignored).\n\nIt may not be trivial to update all builders definitions (e.g. Chromium has multiple forks of LUCI configs, all of them would have to be updated)",
+      "range": {
+        "startLine": 372,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bdf073b9_51b1be9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/service_config.proto",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "// config. It may not be trivial to update all builders definitions (e.g.\n// Chromium has multiple forks of LUCI configs, all of them would have to be\n// updated).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81b9a0d83248791de8e9a6f8345811d945fbd277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
