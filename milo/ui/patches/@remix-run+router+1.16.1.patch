@@ -1,0 +1,31 @@
+diff --git a/node_modules/@remix-run/router/dist/router.js b/node_modules/@remix-run/router/dist/router.js
+index d70796d..bcf7bec 100644
+--- a/node_modules/@remix-run/router/dist/router.js
++++ b/node_modules/@remix-run/router/dist/router.js
+@@ -533,8 +533,11 @@ function matchRoutes(routes, locationArg, basename) {
+     // encoded here but there also shouldn't be anything to decode so this
+     // should be a safe operation.  This avoids needing matchRoutes to be
+     // history-aware.
+-    let decoded = decodePath(pathname);
+-    matches = matchRouteBranch(branches[i], decoded);
++    //
++    // PATCH by weiweilin: the whole purpose of URL encoding is to avoid the
++    // encoded character to be treated as special characters. Therefore we must
++    // use the original pathname when matching against routes.
++    matches = matchRouteBranch(branches[i], pathname);
+   }
+   return matches;
+ }
+@@ -793,7 +796,11 @@ function matchPath(pattern, pathname) {
+     if (isOptional && !value) {
+       memo[paramName] = undefined;
+     } else {
+-      memo[paramName] = (value || "").replace(/%2F/g, "/");
++      // PATCH by weiweilin: there's no reason to replace '%2F' with '/'.
++      // It makes it impossible to tell whether a '/' was encoded or not.
++      // Also '%2f' is not replaced even though it should have the same meaining
++      // as '%2F'.
++      memo[paramName] = value || "";
+     }
+     return memo;
+   }, {});
