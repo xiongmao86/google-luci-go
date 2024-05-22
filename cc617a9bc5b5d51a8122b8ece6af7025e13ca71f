@@ -40,6 +40,30 @@
       ],
       "revId": "cc617a9bc5b5d51a8122b8ece6af7025e13ca71f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc322dfc_ed6de954",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-22T20:31:56Z",
+      "side": 1,
+      "message": "Done.\nValidating the URL turns out to be quite complicated so I used the built-in function `url.Parse` from \"net/url\" which covers a good number of [test cases](https://github.com/golang/go/blob/master/src/net/url/url_test.go#L1604).",
+      "parentUuid": "49d28dea_a8d92f40",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 3
+      },
+      "revId": "cc617a9bc5b5d51a8122b8ece6af7025e13ca71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
