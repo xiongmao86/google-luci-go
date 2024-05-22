@@ -46,6 +46,30 @@
       },
       "revId": "acd04d14c5217de03a4961dc776bf8ea366161b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2315a47c_72cd8669",
+        "filename": "gce/api/quotas/v1/quotas.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-05-22T22:18:59Z",
+      "side": 1,
+      "message": "One type of quota per row, i.e.\n```\nmessage Quota {\n  string type \u003d1;\n  string subtype\u003d2;\n  int32 value \u003d 3;\n}\n\nmessage AssignedQuota {\n  string project  \u003d 1;\n  ...\n  repeated Quota quota \u003d X;\n}\n```",
+      "parentUuid": "a9c86fb3_c925d06b",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "acd04d14c5217de03a4961dc776bf8ea366161b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
