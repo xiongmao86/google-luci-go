@@ -16,6 +16,47 @@
       "message": "PTAL",
       "revId": "5e7bc838408f36373b11225074a953f07467e07b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218a93c1_9c91bea0",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-22T20:59:04Z",
+      "side": 1,
+      "message": "nit: add a comment, maybe mention it is copied from the builder config when the build is created",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20ab420e_549edfb7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/model/build.go",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "\t// CustomMetrics is a list of custom metrics this build may report to.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e7bc838408f36373b11225074a953f07467e07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
