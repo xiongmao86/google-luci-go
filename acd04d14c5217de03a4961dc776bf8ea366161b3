@@ -22,6 +22,30 @@
       },
       "revId": "acd04d14c5217de03a4961dc776bf8ea366161b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c86fb3_c925d06b",
+        "filename": "gce/api/quotas/v1/quotas.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-22T20:49:55Z",
+      "side": 1,
+      "message": "do you mean make it one type quota per row? or create records to describe quota details?",
+      "parentUuid": "eb9dc44b_4a7824fb",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "acd04d14c5217de03a4961dc776bf8ea366161b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
