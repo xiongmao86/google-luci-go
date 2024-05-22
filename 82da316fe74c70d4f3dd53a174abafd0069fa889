@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebee9c2_041ea5fe",
+        "filename": "milo/ui/.npmrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-22T02:02:28Z",
+      "side": 1,
+      "message": "added this here so I don\u0027t have to find this in the package-lock.json next time.\nI can just use this to do a global search \u0026 replace.",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 37
+      },
+      "revId": "82da316fe74c70d4f3dd53a174abafd0069fa889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
