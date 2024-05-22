@@ -30,6 +30,7 @@ import (
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
 	"go.chromium.org/luci/swarming/server/acls"
+	"go.chromium.org/luci/swarming/server/cursor/cursorpb"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -706,6 +707,7 @@ func TestTaskResultSummaryQueries(t *testing.T) {
 			TaskResultSummaryQuery(),
 			testTime,
 			testTime.Add(1*time.Hour),
+			nil,
 		)
 		So(err, ShouldBeNil)
 		fq, err := q.Finalize()
@@ -723,6 +725,7 @@ func TestTaskResultSummaryQueries(t *testing.T) {
 			TaskResultSummaryQuery(),
 			testTime,
 			time.Time{},
+			nil,
 		)
 		So(err, ShouldBeNil)
 		fq, err := q.Finalize()
@@ -739,8 +742,41 @@ func TestTaskResultSummaryQueries(t *testing.T) {
 			TaskResultSummaryQuery(),
 			time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
 			time.Time{},
+			nil,
 		)
 		So(err, ShouldErrLike, "invalid start time")
+	})
+
+	Convey("FilterTasksByCreationTime: with cursor", t, func() {
+		q, err := FilterTasksByCreationTime(ctx,
+			TaskResultSummaryQuery(),
+			testTime,
+			testTime.Add(1*time.Hour),
+			&cursorpb.TasksCursor{
+				LastTaskRequestEntityId: 8793206122828796666, // larger than the original end age
+			},
+		)
+		So(err, ShouldBeNil)
+		fq, err := q.Finalize()
+		So(err, ShouldBeNil)
+		So(fq.GQL(), ShouldEqual,
+			"SELECT * FROM `TaskResultSummary` WHERE "+
+				"`__key__` > KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793206122828796666, \"TaskResultSummary\", 1) AND "+
+				"`__key__` <= KEY(DATASET(\"dev~app\"), \"TaskRequest\", 8793209897702391806, \"TaskResultSummary\", 1) "+
+				"ORDER BY `__key__`",
+		)
+	})
+
+	Convey("FilterTasksByCreationTime: with cursor past the start time", t, func() {
+		_, err := FilterTasksByCreationTime(ctx,
+			TaskResultSummaryQuery(),
+			testTime,
+			testTime.Add(1*time.Hour),
+			&cursorpb.TasksCursor{
+				LastTaskRequestEntityId: 8793209897702391807, // larger than the start age
+			},
+		)
+		So(err, ShouldEqual, datastore.ErrNullQuery)
 	})
 
 	Convey("FilterTasksByState: running", t, func() {
