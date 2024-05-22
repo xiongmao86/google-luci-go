@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb477d6_954b5ed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-22T00:13:42Z",
+      "side": 1,
+      "message": "I ran into some issue generating the protos, will take a look later, it should be a nit thing.",
+      "parentUuid": "199cfbaf_8999d70b",
+      "revId": "6a10971d9582b71286e1c0d812cf5696d8185193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8acf267_57fb214d",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "6a10971d9582b71286e1c0d812cf5696d8185193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c69d0d_69acfc22",
+        "filename": "resultdb/pbutil/artifact_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-22T00:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8acf267_57fb214d",
       "revId": "6a10971d9582b71286e1c0d812cf5696d8185193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
