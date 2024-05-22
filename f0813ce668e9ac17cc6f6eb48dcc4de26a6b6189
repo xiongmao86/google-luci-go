@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f96f22_01e8cdf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-22T23:27:59Z",
+      "side": 1,
+      "message": "Uploaded a new patch. Thanks for the review!",
+      "parentUuid": "d7714e1b_1e149f78",
+      "revId": "f0813ce668e9ac17cc6f6eb48dcc4de26a6b6189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3c6793b_a4316d93",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd67c30_a98b7209",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-22T23:27:59Z",
+      "side": 1,
+      "message": "Obsolete after validating the while typeStr",
+      "parentUuid": "b3c6793b_a4316d93",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 0
+      },
+      "revId": "f0813ce668e9ac17cc6f6eb48dcc4de26a6b6189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d228e95_44823ec8",
@@ -72,6 +114,30 @@
       "writtenOn": "2024-05-22T23:16:27Z",
       "side": 1,
       "message": "clar: Can we validate the whole typeStr as a URL (not just the bit before the slash), but keep the current type name validation in place? It seems to me that this will be a slightly stronger validation, maybe catching cases like \"http://a.com//my.proto\" or overall too long URLs as invalid.",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "f0813ce668e9ac17cc6f6eb48dcc4de26a6b6189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a30e75f_36d0a614",
+        "filename": "resultdb/pbutil/invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-22T23:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d228e95_44823ec8",
       "range": {
         "startLine": 168,
         "startChar": 1,
