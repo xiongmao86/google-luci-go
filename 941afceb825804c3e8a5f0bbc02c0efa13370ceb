@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf13d30c_c02ef803",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-22T00:10:44Z",
+      "side": 1,
+      "message": "I noticed that we never calls `reachable(...)` function with `useRootCache\u003d\u003dtrue`. Perhaps we only write to Redis but never read from it?",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
