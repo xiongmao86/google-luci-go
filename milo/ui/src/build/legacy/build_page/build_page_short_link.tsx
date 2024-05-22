@@ -25,7 +25,7 @@ import { getBuildURLPathFromBuildData } from '@/common/tools/url_utils';
 import { GetBuildRequest } from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
 
 export function BuildPageShortLink() {
-  const { buildId, ['__luci_ui__-raw-*']: pathSuffix } = useParams();
+  const { buildId, '*': pathSuffix } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
 
