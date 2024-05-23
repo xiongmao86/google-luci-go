@@ -104,6 +104,8 @@ require (
 	gopkg.in/yaml.v2 v2.4.0
 )
 
+require github.com/dgryski/go-farm v0.0.0-20200201041132-a6ae2369ad13
+
 require (
 	cloud.google.com/go v0.112.0 // indirect
 	cloud.google.com/go/longrunning v0.5.5 // indirect
