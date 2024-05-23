@@ -421,6 +421,12 @@ message ListArtifactLinesRequest {
   // If unspecified or is equal to 0, a max of 10MB of lines will be returned.
   // Negative page sizes are not allowed.
   int32 page_size = 2;
+
+  // The number of past test results to compare with to gather information on whether a 
+  // line in a failure also appears in a passing run of the test.
+  // This comparison adds latency to the call so it will be disabled if this is zero.
+  // Ignored if the log belongs to a passing test result.
+  int32 num_passes_to_compare = 3;
 }
 
 // A response for ListArtifactLines RPC

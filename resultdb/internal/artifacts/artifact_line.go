@@ -30,6 +30,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	farm "github.com/dgryski/go-farm"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
@@ -41,7 +42,13 @@ import (
 // the log line's timestamp.
 // The max specified the maximum number of results to return,
 // if the max <= 0 it will return all lines.
-func ToLogLines(artifactID string, contentType string, content []byte, year, maxLines, maxBytes int) ([]*pb.ArtifactLine, error) {
+func ToLogLines(artifactID string, contentType string, content []byte, year, maxLines, maxBytes int, passingHashes []int64) ([]*pb.ArtifactLine, error) {
+
+	// TODO: use passingHashes!
+	hashSet := map[int64]struct{}{}
+	for _, h := range passingHashes {
+		hashSet[h] = struct{}{}
+	}
 
 	isSupported := isLogSupportedArtifact(artifactID, contentType)
 
@@ -64,11 +71,14 @@ func ToLogLines(artifactID string, contentType string, content []byte, year, max
 		lineContentStr := string(lineContent)
 		timestamp, _ := extractTimestamp(lineContentStr, year)
 		severity := extractSeverity(lineContentStr)
+		h := hashLine(lineContentStr)
+		_, inPasses := hashSet[h]
 		line := &pb.ArtifactLine{
 			Number:    int64(index) + 1,
 			Timestamp: timestamp,
 			Severity:  severity,
 			Content:   lineContent,
+			InPasses:  inPasses,
 		}
 		totalSize += proto.Size(line)
 
@@ -340,4 +350,11 @@ func extractSeverity(logLine string) pb.ArtifactLine_Severity {
 		}
 	}
 	return pb.ArtifactLine_SEVERITY_UNSPECIFIED
+}
+
+var normalizeRegex = regexp.MustCompile(`(?:(?:(Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|UTC|PDT|PST)[,\s]+))|(?:(?:([A-Fa-f0-9]{1,4}::?){1,7}[A-Fa-f0-9]{1,4}))|(?:(?:([A-Fa-f0-9]{2}[:-]){5}[A-Fa-f0-9]{2}))|(?:(?:https?\:\S*))|(?:(?:\/[user|usr|tmp|dev|home|run|devices|lib|root]+\/\S*))|(?:(?:chromeos\d+-row\d+-\S*|chrome-bot@\S*))|(?:(?:SSID=\S*))|(?:(?:hexdump\(len=.*))|(?:(?:\w{32,}))|(?:(?:0x[A-Fa-f0-9]+|[A-Fa-f0-9x]{8,}|[A-Fa-f0-9]{4,}[\-\_\'\]+|\:[A-Fa-f0-9]{4,}))|(?:(?:(-)?[0-9]+))`)
+
+func hashLine(line string) int64 {
+	normalized := normalizeRegex.ReplaceAllString(line, "")
+	return int64(farm.Fingerprint64([]byte(normalized)))
 }
