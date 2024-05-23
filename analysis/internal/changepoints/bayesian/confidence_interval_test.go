@@ -39,10 +39,10 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 1, 1, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 1, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := inputbuffer.SourceVerdicts(positions, total, hasUnexpected)
 		min, max := a.changePointPositionConfidenceInterval(vs, 0.005)
-		So(min, ShouldEqual, 1)
-		So(max, ShouldEqual, 4)
+		So(min, ShouldEqual, sum(total[:1]))
+		So(max, ShouldEqual, sum(total[:4]))
 	})
 
 	Convey("4 commit positions, 2 verdict each", t, func() {
@@ -51,10 +51,10 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 0, 1, 1, 1, 1}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := inputbuffer.SourceVerdicts(positions, total, hasUnexpected)
 		min, max := a.changePointPositionConfidenceInterval(vs, 0.005)
-		So(min, ShouldEqual, 2)
-		So(max, ShouldEqual, 6)
+		So(min, ShouldEqual, sum(total[:2]))
+		So(max, ShouldEqual, sum(total[:6]))
 	})
 
 	Convey("2 commit position with multiple verdicts each", t, func() {
@@ -63,11 +63,11 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{3, 3, 1, 2, 3, 3}
 			hasUnexpected = []int{0, 0, 0, 2, 3, 3}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := inputbuffer.SourceVerdicts(positions, total, hasUnexpected)
 		min, max := a.changePointPositionConfidenceInterval(vs, 0.005)
 		// There is only 1 possible position for change point
-		So(min, ShouldEqual, 2)
-		So(max, ShouldEqual, 2)
+		So(min, ShouldEqual, sum(total[:2]))
+		So(max, ShouldEqual, sum(total[:2]))
 	})
 
 	Convey("Pass to flake transition", t, func() {
@@ -76,10 +76,10 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := inputbuffer.SourceVerdicts(positions, total, hasUnexpected)
 		min, max := a.changePointPositionConfidenceInterval(vs, 0.005)
-		So(min, ShouldEqual, 1)
-		So(max, ShouldEqual, 13)
+		So(min, ShouldEqual, sum(total[:1]))
+		So(max, ShouldEqual, sum(total[:13]))
 	})
 
 	Convey("Flake to fail transition", t, func() {
@@ -88,10 +88,10 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := inputbuffer.SourceVerdicts(positions, total, hasUnexpected)
 		min, max := a.changePointPositionConfidenceInterval(vs, 0.005)
-		So(min, ShouldEqual, 1)
-		So(max, ShouldEqual, 13)
+		So(min, ShouldEqual, sum(total[:1]))
+		So(max, ShouldEqual, sum(total[:13]))
 	})
 
 	Convey("(Fail, Pass after retry) to (Fail, Fail after retry)", t, func() {
@@ -102,10 +102,10 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			retries              = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			unexpectedAfterRetry = []int{0, 0, 0, 0, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
+		vs := inputbuffer.SourceVerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
 		min, max := a.changePointPositionConfidenceInterval(vs, 0.005)
-		So(min, ShouldEqual, 2)
-		So(max, ShouldEqual, 5)
+		So(min, ShouldEqual, sum(total[:2]))
+		So(max, ShouldEqual, sum(total[:5]))
 	})
 
 	Convey("(Fail, Fail after retry) to (Fail, Flaky on retry)", t, func() {
@@ -116,11 +116,19 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			retries              = []int{3, 3, 3, 1, 3, 3, 3, 3}
 			unexpectedAfterRetry = []int{3, 3, 3, 1, 0, 0, 1, 1}
 		)
-		vs := inputbuffer.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
+		vs := inputbuffer.SourceVerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
 		min, max := a.changePointPositionConfidenceInterval(vs, 0.005)
-		So(min, ShouldEqual, 1)
-		So(max, ShouldEqual, 3)
+		So(min, ShouldEqual, sum(total[:1]))
+		So(max, ShouldEqual, sum(total[:3]))
 	})
+}
+
+func sum(totals []int) int {
+	total := 0
+	for _, v := range totals {
+		total += v
+	}
+	return total
 }
 
 // Output as of March 2023 on Cloudtop CPU AMD EPYC 7B12
@@ -138,27 +146,18 @@ func BenchmarkChangePointPositionConfidenceInterval(b *testing.B) {
 		},
 	}
 
-	var vs []inputbuffer.PositionVerdict
+	var vs []inputbuffer.Run
 
 	for i := 0; i <= 1000; i++ {
-		vs = append(vs, inputbuffer.PositionVerdict{
-			CommitPosition:       i,
-			IsSimpleExpectedPass: true,
+		vs = append(vs, inputbuffer.Run{
+			CommitPosition: int64(i),
+			Expected:       inputbuffer.ResultCounts{PassCount: 1},
 		})
 	}
 	for i := 1001; i < 2000; i++ {
-		vs = append(vs, inputbuffer.PositionVerdict{
-			CommitPosition:       i,
-			IsSimpleExpectedPass: false,
-			Details: inputbuffer.VerdictDetails{
-				Runs: []inputbuffer.Run{
-					{
-						Unexpected: inputbuffer.ResultCounts{
-							FailCount: 1,
-						},
-					},
-				},
-			},
+		vs = append(vs, inputbuffer.Run{
+			CommitPosition: int64(i),
+			Unexpected:     inputbuffer.ResultCounts{FailCount: 1},
 		})
 	}
 
@@ -194,7 +193,7 @@ func TestChangePoints(t *testing.T) {
 			}
 		}
 
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := inputbuffer.SourceVerdicts(positions, total, hasUnexpected)
 		cps := a.ChangePoints(vs, ConfidenceIntervalTail)
 		So(cps, ShouldResemble, []inputbuffer.ChangePoint{
 			{
