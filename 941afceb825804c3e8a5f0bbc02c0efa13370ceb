@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "346916a8_2bd9ec0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "Have not reviewed the tests yet, mainly tried to focus reviewing the high-level approach.",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf13d30c_c02ef803",
@@ -32,6 +49,607 @@
       "side": 1,
       "message": "very astute observation, I think Reachable(...) and was supposed to set this parameter to true and ReachableSkipRootCache leave it as false...",
       "parentUuid": "cf13d30c_c02ef803",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f04954_f9684f88",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "Can you please fix? 😊",
+      "parentUuid": "f52fac75_9c3a2421",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6751b563_696a835c",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "FYI, this is actually not required, append(nil, ...) will allocate a new slice.",
+      "range": {
+        "startLine": 366,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d730320c_bfaabc27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/graph.go",
+              "range": {
+                "startLine": 366,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4c7cfc_13630766",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "High-level observation.\n- This design has elected to store instructions and the graph, and then compute the the instruction inheritances at runtime.\n- An alternative design might have been to store the resolved instruction names for each invocation.\n\nThis current design is probably overall more flexible if Instructions gain additional filters (e.g. on the test name).",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df47c26e_67fdb36a",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "clar: Looking at this in isolation, the most obvious solution might be for this to be another field in ReachableInvocation. We decided not to do this, because it was more ergonomic for the implementation to have the graph represented separately?",
+      "range": {
+        "startLine": 68,
+        "startChar": 32,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a9df1c_95c21e54",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "maybe: `IncludedInvocations` would be a better name?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2766131d_16af452d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\t// The mapping from parent invocation ID to included invocation IDs.\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\tIncludedInvocations map[invocations.ID][]invocations.ID\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\t\tIncludedInvocations: make(map[invocations.ID][]invocations.ID),\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\tfor id, childIDs :\u003d range other.IncludedInvocations {\n\t\tif _, ok :\u003d r.IncludedInvocations[id]; !ok {\n\t\t\tr.IncludedInvocations[id] \u003d childIDs\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tr.IncludedInvocations[id] \u003d append(r.IncludedInvocations[id], childIDs...)\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\tr.removeIncludedInvocationsDuplicates()\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "func (r *ReachableInvocations) sortIncludedInvocations() {\n\tfor invID, childrenInvIDs :\u003d range r.IncludedInvocations {\n\t\tsort.Slice(r.IncludedInvocations[invID], func(i, j int) bool {\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "func (r *ReachableInvocations) removeIncludedInvocationsDuplicates() {\n\tfor invID, childrenInvIDs :\u003d range r.IncludedInvocations {\n\t\tr.IncludedInvocations[invID] \u003d removeDuplicates(childrenInvIDs)\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\tr.sortIncludedInvocations()\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "// We don\u0027t batching for IncludedInvocations at the moment, since there are\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "\tfor parentInvocationID, childInvocationIDs :\u003d range r.IncludedInvocations {\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "\tincludedInvocations :\u003d map[invocations.ID][]invocations.ID{}\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 380,
+                "startChar": 0,
+                "endLine": 381,
+                "endChar": 0
+              },
+              "replacement": "\t\tincludedInvocations[invocations.ID(edges.ParentInvocationId)] \u003d childInvIDs\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 385,
+                "startChar": 0,
+                "endLine": 386,
+                "endChar": 0
+              },
+              "replacement": "\t\tIncludedInvocations: includedInvocations,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88472a87_0913e9f4",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "Will we ever want such merging logic? I would either:\n- Keep the existing approach (other overrides r if they both have the same key)\n- Detect if the the two collections disagree and panic\n\nThen we can delete removeIncludedMapDuplicates, removeDuplicates below.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f83b0481_85887212",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\t\tr.IncludedMap[id] \u003d append(r.IncludedMap[id], childIDs...)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2815f3fe_bf2d69d8",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "small thing: suggest having this method take a map directly, and not be a member function of *ReachableInvocations as it can stand by itself. Then have folks constructing ReachableInvocations call this method before they construct it. This seems slightly nicer, in that then the documented invariant on IncludedMap always holds.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01278faa_f6479711",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "func sortIncludedMap(includedMap map[invocations.ID][]invocations.ID) {\n\tfor invID, childrenInvIDs :\u003d range includedMap {\n\t\tsort.Slice(includedMap[invID], func(i, j int) bool {\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\tsortIncludedMap(r.IncludedMap)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d870f07_a815e227",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "Note: This is iterating over a map, the order of this loop is inherently non-deterministic. Besides the non-determinism, I believe this means there is no order of preference between instructions if multiple apply, e.g. one in the immediate invocation and one in its parent.\n\nYou could try an approach similar to the source resolution:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/invocations/graph/graph.go;l\u003d230?q\u003dresolveSources\u0026type\u003dcs\nThis forces the graph to look like a tree, where each invocation only has one parent. Then for each invocation, we traverse towards the root, finding the first instruction that applies. Basically all ResultDB graphs in real life look like trees (IIRC), so this gives some simplicity to the problem rather than having to worry about inheritances through multiple paths.",
+      "range": {
+        "startLine": 198,
+        "startChar": 25,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "930a467b_a78f9214",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, inv :\u003d range r.Invocations.SortByRowID() {\n\t\tinvID :\u003d inv.ID\n"
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7577780_f3429eb0",
+        "filename": "resultdb/internal/proto/redis.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "optional: Consider move this into the `message ReachableInvocation`, deleting InvocationEdges and the graph field, this seems simpler for a stored data format.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29fdeb26_c96af4d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/proto/redis.proto",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "        // The child invocations of this invocation.\n        repeated string child_invocation_ids \u003d 7;\n"
+            },
+            {
+              "path": "resultdb/internal/proto/redis.proto",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5d1ed7_03bd272e",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "clar: Why the nested message?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d37b2d87_cb1e208f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_variant.proto",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  // The instruction for the test verdict.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/test_variant.proto",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/proto/v1/test_variant.proto",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "  string instruction_name \u003d 10;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24d8d78_47b75ef2",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "See aip.dev/122, \"Fields representing another resource\". The _name suffix should not be used unless the field would be ambiguous without it.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5cf2e079_a02c6e07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/test_variant.proto",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "  string name \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dcfa5aa_55b75224",
+        "filename": "resultdb/util/instructions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-23T02:51:08Z",
+      "side": 1,
+      "message": "Do these methods need to be outside /internal/ ? Currently the result seems to be kept only in invocationDetails.",
+      "fixSuggestions": [
+        {
+          "fixId": "9de17948_7c16c8a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/util/instructions.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// TODO(chanli): move this to internal/util.go\n"
+            },
+            {
+              "path": "resultdb/util/instructions.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "// TODO(chanli): move this to internal/util.go\n"
+            }
+          ]
+        }
+      ],
       "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
