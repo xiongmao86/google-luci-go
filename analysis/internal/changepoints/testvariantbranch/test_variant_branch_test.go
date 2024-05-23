@@ -74,34 +74,28 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       15,
-							IsSimpleExpectedPass: true,
-							Hour:                 time.Unix(0, 0),
+							CommitPosition: 15,
+							Hour:           time.Unix(0, 0),
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 						{
-							CommitPosition:       18,
-							IsSimpleExpectedPass: false,
-							Hour:                 time.Unix(0, 0),
-							Details: inputbuffer.VerdictDetails{
-								IsExonerated: true,
-								Runs: []inputbuffer.Run{
-									{
-										Expected: inputbuffer.ResultCounts{
-											PassCount:  1,
-											FailCount:  2,
-											CrashCount: 3,
-											AbortCount: 4,
-										},
-										Unexpected: inputbuffer.ResultCounts{
-											PassCount:  5,
-											FailCount:  6,
-											CrashCount: 7,
-											AbortCount: 8,
-										},
-									},
-								},
+							CommitPosition: 18,
+							Hour:           time.Unix(0, 0),
+							Expected: inputbuffer.ResultCounts{
+								PassCount:  1,
+								FailCount:  2,
+								CrashCount: 3,
+								AbortCount: 4,
+							},
+							Unexpected: inputbuffer.ResultCounts{
+								PassCount:  5,
+								FailCount:  6,
+								CrashCount: 7,
+								AbortCount: 8,
 							},
 						},
 					},
@@ -128,11 +122,13 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       20,
-							IsSimpleExpectedPass: true,
-							Hour:                 time.Unix(0, 0),
+							CommitPosition: 20,
+							Hour:           time.Unix(0, 0),
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 					},
 				},
@@ -158,14 +154,14 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		// After inserting, the record should not be new anymore.
 		tvb1.IsNew = false
 		// After decoding, cold buffer should be empty.
-		tvb1.InputBuffer.ColdBuffer = inputbuffer.History{Verdicts: []inputbuffer.PositionVerdict{}}
+		tvb1.InputBuffer.ColdBuffer = inputbuffer.History{Runs: []inputbuffer.Run{}}
 
 		So(tvbs[0], ShouldResembleProto, tvb1)
 
 		So(tvbs[1], ShouldBeNil)
 
 		tvb3.IsNew = false
-		tvb3.InputBuffer.ColdBuffer = inputbuffer.History{Verdicts: []inputbuffer.PositionVerdict{}}
+		tvb3.InputBuffer.ColdBuffer = inputbuffer.History{Runs: []inputbuffer.Run{}}
 
 		So(tvbs[2], ShouldResembleProto, tvb3)
 	})
@@ -198,11 +194,13 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       15,
-							IsSimpleExpectedPass: true,
-							Hour:                 time.Unix(0, 0),
+							CommitPosition: 15,
+							Hour:           time.Unix(0, 0),
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 					},
 				},
@@ -239,39 +237,33 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
 				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       16,
-							IsSimpleExpectedPass: true,
-							Hour:                 time.Unix(0, 0),
+							CommitPosition: 16,
+							Hour:           time.Unix(0, 0),
+							Expected: inputbuffer.ResultCounts{
+								PassCount: 1,
+							},
 						},
 					},
 				},
 				ColdBufferCapacity: 2000,
 				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+					Runs: []inputbuffer.Run{
 						{
-							CommitPosition:       15,
-							IsSimpleExpectedPass: false,
-							Hour:                 time.Unix(0, 0),
-							Details: inputbuffer.VerdictDetails{
-								IsExonerated: false,
-								Runs: []inputbuffer.Run{
-									{
-										Expected: inputbuffer.ResultCounts{
-											PassCount:  1,
-											FailCount:  2,
-											CrashCount: 3,
-											AbortCount: 4,
-										},
-										Unexpected: inputbuffer.ResultCounts{
-											PassCount:  5,
-											FailCount:  6,
-											CrashCount: 7,
-											AbortCount: 8,
-										},
-									},
-								},
+							CommitPosition: 15,
+							Hour:           time.Unix(0, 0),
+							Expected: inputbuffer.ResultCounts{
+								PassCount:  1,
+								FailCount:  2,
+								CrashCount: 3,
+								AbortCount: 4,
+							},
+							Unexpected: inputbuffer.ResultCounts{
+								PassCount:  5,
+								FailCount:  6,
+								CrashCount: 7,
+								AbortCount: 8,
 							},
 						},
 					},
@@ -316,6 +308,12 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 							UnexpectedFailedResults:  6,
 							UnexpectedCrashedResults: 7,
 							UnexpectedAbortedResults: 8,
+							PartialSourceVerdict: &cpb.PartialSourceVerdict{
+								CommitPosition:    987654321987654321,
+								LastHour:          timestamppb.New(time.Date(2222, time.February, 2, 22, 0, 0, 0, time.UTC)),
+								ExpectedResults:   66666,
+								UnexpectedResults: 11111,
+							},
 						},
 					},
 				},
@@ -328,6 +326,12 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 					FlakyVerdicts:      2,
 					TotalVerdicts:      4,
 				}},
+				PartialSourceVerdict: &cpb.PartialSourceVerdict{
+					CommitPosition:    1234567890123456789,
+					LastHour:          timestamppb.New(time.Date(2123, time.January, 1, 15, 0, 0, 0, time.UTC)),
+					ExpectedResults:   777,
+					UnexpectedResults: 888,
+				},
 			},
 			IsStatisticsDirty: true,
 		}
@@ -367,6 +371,7 @@ func TestInsertToInputBuffer(t *testing.T) {
 			Results: []*rdbpb.TestResultBundle{
 				{
 					Result: &rdbpb.TestResult{
+						Name:     "invocations/run-1/tests/abc",
 						Expected: true,
 						Status:   rdbpb.TestStatus_PASS,
 					},
@@ -374,15 +379,18 @@ func TestInsertToInputBuffer(t *testing.T) {
 			},
 			SourcesId: "sources_id",
 		}
-		pv, err := ToPositionVerdict(tv, payload, map[string]bool{}, sourcesMap["sources_id"])
+		runs, err := ToRuns(tv, payload, map[string]bool{}, sourcesMap["sources_id"])
 		So(err, ShouldBeNil)
-		tvb.InsertToInputBuffer(pv)
-		So(len(tvb.InputBuffer.HotBuffer.Verdicts), ShouldEqual, 1)
+		So(runs, ShouldHaveLength, 1)
+		tvb.InsertToInputBuffer(runs[0])
+		So(len(tvb.InputBuffer.HotBuffer.Runs), ShouldEqual, 1)
 
-		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, inputbuffer.PositionVerdict{
-			CommitPosition:       12,
-			IsSimpleExpectedPass: true,
-			Hour:                 payload.PartitionTime.AsTime(),
+		So(tvb.InputBuffer.HotBuffer.Runs[0], ShouldResemble, inputbuffer.Run{
+			CommitPosition: 12,
+			Hour:           payload.PartitionTime.AsTime(),
+			Expected: inputbuffer.ResultCounts{
+				PassCount: 1,
+			},
 		})
 	})
 
@@ -455,52 +463,63 @@ func TestInsertToInputBuffer(t *testing.T) {
 						Status:   rdbpb.TestStatus_ABORT,
 					},
 				},
+				{
+					Result: &rdbpb.TestResult{
+						Name:     "invocations/run-5/tests/abc",
+						Expected: true,
+						Status:   rdbpb.TestStatus_PASS,
+					},
+				},
 			},
 		}
 		duplicateMap := map[string]bool{
-			"run-1": true,
-			"run-3": true,
+			"run-5": true,
 		}
-		pv, err := ToPositionVerdict(tv, payload, duplicateMap, sourcesMap["sources_id"])
+		runs, err := ToRuns(tv, payload, duplicateMap, sourcesMap["sources_id"])
 		So(err, ShouldBeNil)
-		tvb.InsertToInputBuffer(pv)
-		So(len(tvb.InputBuffer.HotBuffer.Verdicts), ShouldEqual, 1)
+		So(runs, ShouldHaveLength, 4)
+		for _, run := range runs {
+			tvb.InsertToInputBuffer(run)
+		}
+		So(len(tvb.InputBuffer.HotBuffer.Runs), ShouldEqual, 4)
 
-		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, inputbuffer.PositionVerdict{
-			CommitPosition:       12,
-			IsSimpleExpectedPass: false,
-			Hour:                 payload.PartitionTime.AsTime(),
-			Details: inputbuffer.VerdictDetails{
-				IsExonerated: false,
-				Runs: []inputbuffer.Run{
-					{
-						Unexpected: inputbuffer.ResultCounts{
-							CrashCount: 1,
-							AbortCount: 1,
-						},
-						IsDuplicate: false,
-					},
-					{
-						Expected: inputbuffer.ResultCounts{
-							AbortCount: 1,
-						},
-						IsDuplicate: false,
-					},
-					{
-						Unexpected: inputbuffer.ResultCounts{
-							PassCount: 1,
-							FailCount: 1,
-						},
-						IsDuplicate: true,
-					},
-					{
-						Expected: inputbuffer.ResultCounts{
-							PassCount:  1,
-							FailCount:  1,
-							CrashCount: 1,
-						},
-						IsDuplicate: true,
-					},
+		// Insertion reverses the order of runs as they are preferentially
+		// added to the end of of the buffer.
+		So(tvb.InputBuffer.HotBuffer.Runs, ShouldResemble, []inputbuffer.Run{
+			{
+				// run-4
+				CommitPosition: 12,
+				Hour:           payload.PartitionTime.AsTime(),
+				Unexpected: inputbuffer.ResultCounts{
+					CrashCount: 1,
+					AbortCount: 1,
+				},
+			},
+			{
+				// run-3
+				CommitPosition: 12,
+				Hour:           payload.PartitionTime.AsTime(),
+				Unexpected: inputbuffer.ResultCounts{
+					PassCount: 1,
+					FailCount: 1,
+				},
+			},
+			{
+				// run-2
+				CommitPosition: 12,
+				Hour:           payload.PartitionTime.AsTime(),
+				Expected: inputbuffer.ResultCounts{
+					AbortCount: 1,
+				},
+			},
+			{
+				// run-1
+				CommitPosition: 12,
+				Hour:           payload.PartitionTime.AsTime(),
+				Expected: inputbuffer.ResultCounts{
+					PassCount:  1,
+					FailCount:  1,
+					CrashCount: 1,
 				},
 			},
 		})
@@ -512,83 +531,67 @@ func TestUpdateOutputBuffer(t *testing.T) {
 		tvb := Entry{}
 		evictedSegments := []inputbuffer.EvictedSegment{
 			{
-				Segment: &cpb.Segment{
-					State:         cpb.SegmentState_FINALIZED,
-					StartPosition: 1,
-					EndPosition:   10,
-					FinalizedCounts: &cpb.Counts{
-						TotalResults:             10,
-						TotalRuns:                10,
-						TotalVerdicts:            10,
-						ExpectedPassedResults:    1,
-						ExpectedFailedResults:    2,
-						ExpectedCrashedResults:   3,
-						ExpectedAbortedResults:   4,
-						UnexpectedPassedResults:  5,
-						UnexpectedFailedResults:  6,
-						UnexpectedCrashedResults: 7,
-						UnexpectedAbortedResults: 8,
-					},
-				},
-				Verdicts: []inputbuffer.PositionVerdict{
+				State:         cpb.SegmentState_FINALIZED,
+				StartPosition: 1,
+				StartHour:     time.Unix(1*3600, 0),
+				EndPosition:   10,
+				EndHour:       time.Unix(10*3600, 0),
+				Runs: []inputbuffer.Run{
 					{
-						CommitPosition:       2,
-						Hour:                 time.Unix(10*3600, 0),
-						IsSimpleExpectedPass: true,
+						CommitPosition: 2,
+						Hour:           time.Unix(10*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							PassCount:  1,
+							FailCount:  2,
+							CrashCount: 3,
+							AbortCount: 4,
+						},
+						Unexpected: inputbuffer.ResultCounts{
+							PassCount:  5,
+							FailCount:  6,
+							CrashCount: 7,
+							AbortCount: 8,
+						},
 					},
 				},
+				MostRecentUnexpectedResultHour: time.Unix(7*3600, 0),
 			},
 			{
-				Segment: &cpb.Segment{
-					State:         cpb.SegmentState_FINALIZING,
-					StartPosition: 11,
-					EndPosition:   30,
-					FinalizedCounts: &cpb.Counts{
-						TotalResults:  20,
-						TotalRuns:     20,
-						TotalVerdicts: 20,
-					},
-				},
-				Verdicts: []inputbuffer.PositionVerdict{
+				State:                          cpb.SegmentState_FINALIZING,
+				HasStartChangepoint:            true,
+				StartPosition:                  11,
+				StartHour:                      time.Unix(11*3600, 0),
+				MostRecentUnexpectedResultHour: time.Unix((100000-StatisticsRetentionDays*24)*3600, 0),
+				Runs: []inputbuffer.Run{
 					{
-						CommitPosition:       11,
-						Hour:                 time.Unix(11*3600, 0),
-						IsSimpleExpectedPass: true,
-					},
-					{
-						CommitPosition:       12,
-						Hour:                 time.Unix((100000-StatisticsRetentionDays*24)*3600, 0),
-						IsSimpleExpectedPass: true,
-					},
-					{
-						CommitPosition:       13,
-						Hour:                 time.Unix((100000-StatisticsRetentionDays*24+1)*3600, 0),
-						IsSimpleExpectedPass: false,
-						Details: inputbuffer.VerdictDetails{
-							Runs: []inputbuffer.Run{
-								{
-									Expected: inputbuffer.ResultCounts{
-										PassCount: 1,
-									},
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-							},
+						CommitPosition: 11,
+						Hour:           time.Unix(11*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							PassCount: 1,
 						},
 					},
 					{
-						CommitPosition:       11,
-						Hour:                 time.Unix(100000*3600, 0),
-						IsSimpleExpectedPass: false,
-						Details: inputbuffer.VerdictDetails{
-							Runs: []inputbuffer.Run{
-								{
-									Unexpected: inputbuffer.ResultCounts{
-										CrashCount: 1,
-									},
-								},
-							},
+						CommitPosition: 11,
+						Hour:           time.Unix(100000*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							CrashCount: 1,
+						},
+					},
+					{
+						CommitPosition: 12,
+						Hour:           time.Unix((100000-StatisticsRetentionDays*24)*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							PassCount: 1,
+						},
+					},
+					{
+						CommitPosition: 13,
+						Hour:           time.Unix((100000-StatisticsRetentionDays*24+1)*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							PassCount: 1,
+						},
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
 						},
 					},
 				},
@@ -597,11 +600,70 @@ func TestUpdateOutputBuffer(t *testing.T) {
 		tvb.UpdateOutputBuffer(evictedSegments)
 
 		So(tvb.FinalizingSegment, ShouldNotBeNil)
-		So(tvb.FinalizingSegment, ShouldResembleProto, evictedSegments[1].Segment)
+		So(tvb.FinalizingSegment, ShouldResembleProto, &cpb.Segment{
+			State:               cpb.SegmentState_FINALIZING,
+			HasStartChangepoint: true,
+			StartPosition:       11,
+			StartHour:           timestamppb.New(time.Unix(11*3600, 0)),
+			FinalizedCounts: &cpb.Counts{
+				UnexpectedResults:        2,
+				TotalResults:             5,
+				ExpectedPassedResults:    3,
+				ExpectedFailedResults:    0,
+				ExpectedCrashedResults:   0,
+				ExpectedAbortedResults:   0,
+				UnexpectedPassedResults:  0,
+				UnexpectedFailedResults:  1,
+				UnexpectedCrashedResults: 1,
+				UnexpectedAbortedResults: 0,
+
+				TotalRuns:                4,
+				UnexpectedUnretriedRuns:  1,
+				UnexpectedAfterRetryRuns: 0,
+				FlakyRuns:                1,
+
+				TotalSourceVerdicts:      2,
+				FlakySourceVerdicts:      1,
+				UnexpectedSourceVerdicts: 0,
+				PartialSourceVerdict: &cpb.PartialSourceVerdict{
+					CommitPosition:    13,
+					LastHour:          timestamppb.New(time.Unix((100000-StatisticsRetentionDays*24+1)*3600, 0)),
+					UnexpectedResults: 1,
+					ExpectedResults:   1,
+				},
+			},
+			MostRecentUnexpectedResultHour: timestamppb.New(time.Unix((100000-StatisticsRetentionDays*24)*3600, 0)),
+		})
 		So(tvb.IsFinalizingSegmentDirty, ShouldBeTrue)
 
 		So(len(tvb.FinalizedSegments.Segments), ShouldEqual, 1)
-		So(tvb.FinalizedSegments.Segments[0], ShouldResembleProto, evictedSegments[0].Segment)
+		So(tvb.FinalizedSegments.Segments[0], ShouldResembleProto, &cpb.Segment{
+			State:               cpb.SegmentState_FINALIZED,
+			StartPosition:       1,
+			StartHour:           timestamppb.New(time.Unix(1*3600, 0)),
+			EndPosition:         10,
+			EndHour:             timestamppb.New(time.Unix(10*3600, 0)),
+			HasStartChangepoint: false,
+			FinalizedCounts: &cpb.Counts{
+				TotalResults:             36,
+				UnexpectedResults:        26,
+				ExpectedPassedResults:    1,
+				ExpectedFailedResults:    2,
+				ExpectedCrashedResults:   3,
+				ExpectedAbortedResults:   4,
+				UnexpectedPassedResults:  5,
+				UnexpectedFailedResults:  6,
+				UnexpectedCrashedResults: 7,
+				UnexpectedAbortedResults: 8,
+
+				TotalRuns: 1,
+				FlakyRuns: 1,
+
+				TotalSourceVerdicts: 1,
+				FlakySourceVerdicts: 1,
+			},
+			MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(7*3600, 0)),
+		}) // evictedSegments[0].Segment
 		So(tvb.IsFinalizedSegmentsDirty, ShouldBeTrue)
 
 		So(tvb.Statistics, ShouldResembleProto, &cpb.Statistics{
@@ -609,15 +671,16 @@ func TestUpdateOutputBuffer(t *testing.T) {
 				// Confirm that buckets for hours 11 and (100000 - StatisticsRetentionDays*24)
 				// are not present due to retention policies.
 				{
-					Hour:          (100000 - StatisticsRetentionDays*24 + 1),
+					Hour:          100000,
 					TotalVerdicts: 1,
-					FlakyVerdicts: 1,
+					FlakyVerdicts: 1, // commit position 11.
 				},
-				{
-					Hour:               100000,
-					TotalVerdicts:      1,
-					UnexpectedVerdicts: 1,
-				},
+			},
+			PartialSourceVerdict: &cpb.PartialSourceVerdict{
+				CommitPosition:    13,
+				LastHour:          timestamppb.New(time.Unix((100000-StatisticsRetentionDays*24+1)*3600, 0)),
+				ExpectedResults:   1,
+				UnexpectedResults: 1,
 			},
 		})
 		So(tvb.IsStatisticsDirty, ShouldBeTrue)
@@ -635,13 +698,6 @@ func TestUpdateOutputBuffer(t *testing.T) {
 				FinalizedCounts: &cpb.Counts{
 					TotalResults:             30,
 					UnexpectedResults:        5,
-					TotalRuns:                20,
-					UnexpectedUnretriedRuns:  2,
-					UnexpectedAfterRetryRuns: 3,
-					FlakyRuns:                4,
-					TotalVerdicts:            10,
-					UnexpectedVerdicts:       1,
-					FlakyVerdicts:            2,
 					ExpectedPassedResults:    1,
 					ExpectedFailedResults:    2,
 					ExpectedCrashedResults:   3,
@@ -650,43 +706,59 @@ func TestUpdateOutputBuffer(t *testing.T) {
 					UnexpectedFailedResults:  6,
 					UnexpectedCrashedResults: 7,
 					UnexpectedAbortedResults: 8,
+
+					TotalRuns:                20,
+					UnexpectedUnretriedRuns:  2,
+					UnexpectedAfterRetryRuns: 3,
+					FlakyRuns:                4,
+
+					TotalSourceVerdicts:      10,
+					UnexpectedSourceVerdicts: 1,
+					FlakySourceVerdicts:      2,
+					PartialSourceVerdict: &cpb.PartialSourceVerdict{
+						CommitPosition:    200,
+						LastHour:          timestamppb.New(time.Unix(3*3600, 0)),
+						UnexpectedResults: 1,
+						ExpectedResults:   2,
+					},
 				},
 				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(7*3600, 0)),
 			},
 		}
 		evictedSegments := []inputbuffer.EvictedSegment{
 			{
-				Segment: &cpb.Segment{
-
-					State:                        cpb.SegmentState_FINALIZING,
-					StartPosition:                200,
-					StartHour:                    timestamppb.New(time.Unix(100*3600, 0)),
-					HasStartChangepoint:          false,
-					StartPositionLowerBound_99Th: 190,
-					StartPositionUpperBound_99Th: 210,
-					FinalizedCounts: &cpb.Counts{
-						TotalResults:             50,
-						UnexpectedResults:        3,
-						TotalRuns:                40,
-						UnexpectedUnretriedRuns:  5,
-						UnexpectedAfterRetryRuns: 6,
-						FlakyRuns:                7,
-						TotalVerdicts:            20,
-						UnexpectedVerdicts:       3,
-						FlakyVerdicts:            2,
-						ExpectedPassedResults:    1,
-						ExpectedFailedResults:    2,
-						ExpectedCrashedResults:   3,
-						ExpectedAbortedResults:   4,
-						UnexpectedPassedResults:  5,
-						UnexpectedFailedResults:  6,
-						UnexpectedCrashedResults: 7,
-						UnexpectedAbortedResults: 8,
+				State:                          cpb.SegmentState_FINALIZING,
+				StartPosition:                  200,
+				StartHour:                      time.Unix(100*3600, 0),
+				HasStartChangepoint:            false,
+				StartPositionLowerBound99Th:    190,
+				StartPositionUpperBound99Th:    210,
+				MostRecentUnexpectedResultHour: time.Unix(10*3600, 0),
+				Runs: []inputbuffer.Run{
+					{
+						CommitPosition: 200,
+						Hour:           time.Unix(5*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							PassCount:  100,
+							FailCount:  200,
+							CrashCount: 300,
+							AbortCount: 400,
+						},
+						Unexpected: inputbuffer.ResultCounts{
+							PassCount:  500,
+							FailCount:  600,
+							CrashCount: 700,
+							AbortCount: 800,
+						},
 					},
-					MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
+					{
+						CommitPosition: 250,
+						Hour:           time.Unix(15*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							FailCount: 1,
+						},
+					},
 				},
-				// Verdicts are not relevant to this test.
-				Verdicts: []inputbuffer.PositionVerdict{},
 			},
 		}
 		tvb.UpdateOutputBuffer(evictedSegments)
@@ -701,23 +773,31 @@ func TestUpdateOutputBuffer(t *testing.T) {
 			StartPositionLowerBound_99Th: 90,
 			StartPositionUpperBound_99Th: 110,
 			FinalizedCounts: &cpb.Counts{
-				TotalResults:             80,
-				UnexpectedResults:        8,
-				TotalRuns:                60,
-				UnexpectedUnretriedRuns:  7,
-				UnexpectedAfterRetryRuns: 9,
-				FlakyRuns:                11,
-				TotalVerdicts:            30,
-				UnexpectedVerdicts:       4,
-				FlakyVerdicts:            4,
-				ExpectedPassedResults:    2,
-				ExpectedFailedResults:    4,
-				ExpectedCrashedResults:   6,
-				ExpectedAbortedResults:   8,
-				UnexpectedPassedResults:  10,
-				UnexpectedFailedResults:  12,
-				UnexpectedCrashedResults: 14,
-				UnexpectedAbortedResults: 16,
+				TotalResults:             3631, // 30+(100+200+300+400+500+600+700+800)+1
+				UnexpectedResults:        2605, // 5+500+600+700+800
+				ExpectedPassedResults:    101,
+				ExpectedFailedResults:    203, // 2+200+1
+				ExpectedCrashedResults:   303,
+				ExpectedAbortedResults:   404,
+				UnexpectedPassedResults:  505,
+				UnexpectedFailedResults:  606,
+				UnexpectedCrashedResults: 707,
+				UnexpectedAbortedResults: 808,
+
+				TotalRuns:                22, // 20+2
+				UnexpectedUnretriedRuns:  2,  // unchanged
+				UnexpectedAfterRetryRuns: 3,  // unchanged
+				FlakyRuns:                5,  // 4+1
+
+				TotalSourceVerdicts:      11, // one more, for commit position 200.
+				UnexpectedSourceVerdicts: 1,
+				FlakySourceVerdicts:      3, // one more, for commit position 200.
+
+				PartialSourceVerdict: &cpb.PartialSourceVerdict{
+					CommitPosition:  250,
+					LastHour:        timestamppb.New(time.Unix(15*3600, 0)),
+					ExpectedResults: 1,
+				},
 			},
 			MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
 		}
@@ -737,12 +817,6 @@ func TestUpdateOutputBuffer(t *testing.T) {
 					TotalResults:             30,
 					UnexpectedResults:        5,
 					TotalRuns:                20,
-					UnexpectedUnretriedRuns:  2,
-					UnexpectedAfterRetryRuns: 3,
-					FlakyRuns:                4,
-					TotalVerdicts:            10,
-					UnexpectedVerdicts:       1,
-					FlakyVerdicts:            2,
 					ExpectedPassedResults:    1,
 					ExpectedFailedResults:    2,
 					ExpectedCrashedResults:   3,
@@ -751,65 +825,91 @@ func TestUpdateOutputBuffer(t *testing.T) {
 					UnexpectedFailedResults:  6,
 					UnexpectedCrashedResults: 7,
 					UnexpectedAbortedResults: 8,
+
+					UnexpectedUnretriedRuns:  2,
+					UnexpectedAfterRetryRuns: 3,
+					FlakyRuns:                4,
+
+					TotalSourceVerdicts:      10,
+					UnexpectedSourceVerdicts: 1,
+					FlakySourceVerdicts:      2,
+					PartialSourceVerdict: &cpb.PartialSourceVerdict{
+						CommitPosition:    200,
+						LastHour:          timestamppb.New(time.Unix(3*3600, 0)),
+						UnexpectedResults: 1,
+						ExpectedResults:   2,
+					},
 				},
 				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(7*3600, 0)),
 			},
 		}
 		evictedSegments := []inputbuffer.EvictedSegment{
 			{
-				Segment: &cpb.Segment{
-					State:                        cpb.SegmentState_FINALIZED,
-					StartPosition:                200,
-					StartHour:                    timestamppb.New(time.Unix(100*3600, 0)),
-					HasStartChangepoint:          false,
-					StartPositionLowerBound_99Th: 190,
-					StartPositionUpperBound_99Th: 210,
-					EndPosition:                  400,
-					EndHour:                      timestamppb.New(time.Unix(400*3600, 0)),
-					FinalizedCounts: &cpb.Counts{
-						TotalResults:             50,
-						UnexpectedResults:        3,
-						TotalRuns:                40,
-						UnexpectedUnretriedRuns:  5,
-						UnexpectedAfterRetryRuns: 6,
-						FlakyRuns:                7,
-						TotalVerdicts:            20,
-						UnexpectedVerdicts:       3,
-						FlakyVerdicts:            2,
-						ExpectedPassedResults:    1,
-						ExpectedFailedResults:    2,
-						ExpectedCrashedResults:   3,
-						ExpectedAbortedResults:   4,
-						UnexpectedPassedResults:  5,
-						UnexpectedFailedResults:  6,
-						UnexpectedCrashedResults: 7,
-						UnexpectedAbortedResults: 8,
+				State:                          cpb.SegmentState_FINALIZED,
+				StartPosition:                  200,
+				StartHour:                      time.Unix(100*3600, 0),
+				HasStartChangepoint:            false,
+				StartPositionLowerBound99Th:    190,
+				StartPositionUpperBound99Th:    210,
+				EndPosition:                    400,
+				EndHour:                        time.Unix(400*3600, 0),
+				MostRecentUnexpectedResultHour: time.Unix(10*3600, 0),
+				Runs: []inputbuffer.Run{
+					{
+						CommitPosition: 200,
+						Hour:           time.Unix(5*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							PassCount:  100,
+							FailCount:  200,
+							CrashCount: 300,
+							AbortCount: 400,
+						},
+						Unexpected: inputbuffer.ResultCounts{
+							PassCount:  500,
+							FailCount:  600,
+							CrashCount: 700,
+							AbortCount: 800,
+						},
 					},
-					MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
+					{
+						CommitPosition: 250,
+						Hour:           time.Unix(15*3600, 0),
+						Expected: inputbuffer.ResultCounts{
+							FailCount: 1,
+						},
+					},
 				},
-				// Verdicts are not relevant to this test.
-				Verdicts: []inputbuffer.PositionVerdict{},
 			},
 			{
-				Segment: &cpb.Segment{
-					State:         cpb.SegmentState_FINALIZING,
-					StartPosition: 500,
-					EndPosition:   800,
-					FinalizedCounts: &cpb.Counts{
-						TotalResults:  20,
-						TotalRuns:     20,
-						TotalVerdicts: 20,
+				State:                       cpb.SegmentState_FINALIZING,
+				HasStartChangepoint:         true,
+				StartPosition:               500,
+				StartHour:                   time.Unix(20*3600, 0),
+				StartPositionLowerBound99Th: 490,
+				StartPositionUpperBound99Th: 510,
+				EndPosition:                 800,
+				Runs: []inputbuffer.Run{
+					{
+						CommitPosition: 500,
+						Hour:           time.Unix(20*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							CrashCount: 2,
+						},
+					},
+					{
+						CommitPosition: 510,
+						Hour:           time.Unix(25*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							CrashCount: 4,
+						},
 					},
 				},
-				// Verdicts are not relevant to this test.
-				Verdicts: []inputbuffer.PositionVerdict{},
+				MostRecentUnexpectedResultHour: time.Unix(25*3600, 0),
 			},
 		}
 		tvb.UpdateOutputBuffer(evictedSegments)
-		So(len(tvb.FinalizedSegments.Segments), ShouldEqual, 1)
-		So(tvb.FinalizingSegment, ShouldNotBeNil)
-		So(tvb.FinalizingSegment, ShouldResembleProto, evictedSegments[1].Segment)
-		expected := &cpb.Segment{
+
+		expectedFinalizedSegment := &cpb.Segment{
 			State:                        cpb.SegmentState_FINALIZED,
 			StartPosition:                100,
 			StartHour:                    timestamppb.New(time.Unix(3600, 0)),
@@ -819,30 +919,60 @@ func TestUpdateOutputBuffer(t *testing.T) {
 			EndPosition:                  400,
 			EndHour:                      timestamppb.New(time.Unix(400*3600, 0)),
 			FinalizedCounts: &cpb.Counts{
-				TotalResults:             80,
-				UnexpectedResults:        8,
-				TotalRuns:                60,
-				UnexpectedUnretriedRuns:  7,
-				UnexpectedAfterRetryRuns: 9,
-				FlakyRuns:                11,
-				TotalVerdicts:            30,
-				UnexpectedVerdicts:       4,
-				FlakyVerdicts:            4,
-				ExpectedPassedResults:    2,
-				ExpectedFailedResults:    4,
-				ExpectedCrashedResults:   6,
-				ExpectedAbortedResults:   8,
-				UnexpectedPassedResults:  10,
-				UnexpectedFailedResults:  12,
-				UnexpectedCrashedResults: 14,
-				UnexpectedAbortedResults: 16,
+				TotalResults:             3631, // 30+(100+200+300+400+500+600+700+800)+1
+				UnexpectedResults:        2605, // 5+500+600+700+800,
+				ExpectedPassedResults:    101,
+				ExpectedFailedResults:    203, // 2 (original segment) + 200+1 (runs from evicted segment).
+				ExpectedCrashedResults:   303,
+				ExpectedAbortedResults:   404,
+				UnexpectedPassedResults:  505,
+				UnexpectedFailedResults:  606,
+				UnexpectedCrashedResults: 707,
+				UnexpectedAbortedResults: 808,
+
+				TotalRuns:                22, // 20+2
+				UnexpectedUnretriedRuns:  2,  // unchanged
+				UnexpectedAfterRetryRuns: 3,  // unchanged
+				FlakyRuns:                5,  // 4+1
+
+				TotalSourceVerdicts:      12, // two more, for commit position 200 and 250.
+				UnexpectedSourceVerdicts: 1,
+				FlakySourceVerdicts:      3, // one more, for commit position 200.
 			},
 			MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
 		}
-		So(tvb.FinalizedSegments.Segments[0], ShouldResembleProto, expected)
+		So(len(tvb.FinalizedSegments.Segments), ShouldEqual, 1)
+		So(tvb.FinalizedSegments.Segments[0], ShouldResembleProto, expectedFinalizedSegment)
+
+		expectedFinalizingSegment := &cpb.Segment{
+			State:                        cpb.SegmentState_FINALIZING,
+			HasStartChangepoint:          true,
+			StartPosition:                500,
+			StartHour:                    timestamppb.New(time.Unix(20*3600, 0)),
+			StartPositionLowerBound_99Th: 490,
+			StartPositionUpperBound_99Th: 510,
+			FinalizedCounts: &cpb.Counts{
+				TotalResults:             6,
+				UnexpectedResults:        6,
+				UnexpectedCrashedResults: 6,
+
+				TotalRuns:                2,
+				UnexpectedAfterRetryRuns: 2,
+
+				TotalSourceVerdicts:      1,
+				UnexpectedSourceVerdicts: 1,
+				PartialSourceVerdict: &cpb.PartialSourceVerdict{
+					CommitPosition:    510,
+					LastHour:          timestamppb.New(time.Unix(25*3600, 0)),
+					UnexpectedResults: 4,
+				},
+			},
+			MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(25*3600, 0)),
+		}
+		So(tvb.FinalizingSegment, ShouldResembleProto, expectedFinalizingSegment)
 	})
 
-	Convey("Combine finalizing segment with finalized segment, with a token of finalizing segment in input buffer", t, func() {
+	Convey("Combine finalizing segment with finalized segment, with a token finalizing segment in input buffer", t, func() {
 		tvb := Entry{
 			FinalizingSegment: &cpb.Segment{
 				State:                        cpb.SegmentState_FINALIZING,
@@ -854,13 +984,6 @@ func TestUpdateOutputBuffer(t *testing.T) {
 				FinalizedCounts: &cpb.Counts{
 					TotalResults:             30,
 					UnexpectedResults:        5,
-					TotalRuns:                20,
-					UnexpectedUnretriedRuns:  2,
-					UnexpectedAfterRetryRuns: 3,
-					FlakyRuns:                4,
-					TotalVerdicts:            10,
-					UnexpectedVerdicts:       1,
-					FlakyVerdicts:            2,
 					ExpectedPassedResults:    1,
 					ExpectedFailedResults:    2,
 					ExpectedCrashedResults:   3,
@@ -869,55 +992,64 @@ func TestUpdateOutputBuffer(t *testing.T) {
 					UnexpectedFailedResults:  6,
 					UnexpectedCrashedResults: 7,
 					UnexpectedAbortedResults: 8,
+
+					TotalRuns:                20,
+					UnexpectedUnretriedRuns:  2,
+					UnexpectedAfterRetryRuns: 3,
+					FlakyRuns:                4,
+
+					TotalSourceVerdicts:      10,
+					UnexpectedSourceVerdicts: 1,
+					FlakySourceVerdicts:      2,
+					PartialSourceVerdict: &cpb.PartialSourceVerdict{
+						CommitPosition:    200,
+						LastHour:          timestamppb.New(time.Unix(3*3600, 0)),
+						UnexpectedResults: 0,
+						ExpectedResults:   2,
+					},
 				},
 				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(7*3600, 0)),
 			},
 		}
 		evictedSegments := []inputbuffer.EvictedSegment{
 			{
-				Segment: &cpb.Segment{
-					State:                        cpb.SegmentState_FINALIZED,
-					StartPosition:                200,
-					StartHour:                    timestamppb.New(time.Unix(100*3600, 0)),
-					HasStartChangepoint:          false,
-					StartPositionLowerBound_99Th: 190,
-					StartPositionUpperBound_99Th: 210,
-					EndPosition:                  400,
-					EndHour:                      timestamppb.New(time.Unix(400*3600, 0)),
-					FinalizedCounts: &cpb.Counts{
-						TotalResults:             50,
-						UnexpectedResults:        3,
-						TotalRuns:                40,
-						UnexpectedUnretriedRuns:  5,
-						UnexpectedAfterRetryRuns: 6,
-						FlakyRuns:                7,
-						TotalVerdicts:            20,
-						UnexpectedVerdicts:       3,
-						FlakyVerdicts:            2,
+				State:                          cpb.SegmentState_FINALIZED,
+				StartPosition:                  200,
+				StartHour:                      time.Unix(100*3600, 0),
+				HasStartChangepoint:            false,
+				EndPosition:                    400,
+				EndHour:                        time.Unix(400*3600, 0),
+				MostRecentUnexpectedResultHour: time.Unix(10*3600, 0),
+				Runs: []inputbuffer.Run{
+					{
+						CommitPosition: 200,
+						Hour:           time.Unix(100*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							CrashCount: 1,
+						},
 					},
-					MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
+					{
+						CommitPosition: 400,
+						Hour:           time.Unix(90*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							CrashCount: 1,
+						},
+					},
 				},
-				// Verdicts are not relevant to this test.
-				Verdicts: []inputbuffer.PositionVerdict{},
 			},
 			{
-				Segment: &cpb.Segment{
-					State:                        cpb.SegmentState_FINALIZING,
-					StartPosition:                500,
-					StartHour:                    timestamppb.New(time.Unix(500*3600, 0)),
-					HasStartChangepoint:          true,
-					StartPositionLowerBound_99Th: 490,
-					StartPositionUpperBound_99Th: 510,
-					FinalizedCounts:              &cpb.Counts{},
-				},
-				// Verdicts are not relevant to this test.
-				Verdicts: []inputbuffer.PositionVerdict{},
+				State:                       cpb.SegmentState_FINALIZING,
+				StartPosition:               500,
+				StartHour:                   time.Unix(500*3600, 0),
+				HasStartChangepoint:         true,
+				StartPositionLowerBound99Th: 490,
+				StartPositionUpperBound99Th: 510,
+				Runs:                        []inputbuffer.Run{},
 			},
 		}
 		tvb.UpdateOutputBuffer(evictedSegments)
-		So(len(tvb.FinalizedSegments.Segments), ShouldEqual, 1)
-		So(tvb.FinalizingSegment, ShouldNotBeNil)
-		expected := &cpb.Segment{
+
+		expectedFinalized := &cpb.Segment{
 			State:                        cpb.SegmentState_FINALIZED,
 			StartPosition:                100,
 			StartHour:                    timestamppb.New(time.Unix(3600, 0)),
@@ -927,28 +1059,44 @@ func TestUpdateOutputBuffer(t *testing.T) {
 			EndPosition:                  400,
 			EndHour:                      timestamppb.New(time.Unix(400*3600, 0)),
 			FinalizedCounts: &cpb.Counts{
-				TotalResults:             80,
-				UnexpectedResults:        8,
-				TotalRuns:                60,
-				UnexpectedUnretriedRuns:  7,
-				UnexpectedAfterRetryRuns: 9,
-				FlakyRuns:                11,
-				TotalVerdicts:            30,
-				UnexpectedVerdicts:       4,
-				FlakyVerdicts:            4,
+				TotalResults:             32, // 30 (existing) + 2 (positions 200 and 400)
+				UnexpectedResults:        7,  // 5 (existing) + 2 (positions 200 and 400)
 				ExpectedPassedResults:    1,
 				ExpectedFailedResults:    2,
 				ExpectedCrashedResults:   3,
 				ExpectedAbortedResults:   4,
 				UnexpectedPassedResults:  5,
 				UnexpectedFailedResults:  6,
-				UnexpectedCrashedResults: 7,
+				UnexpectedCrashedResults: 9, // 7 (existing) + 2 (positions 200 and 400)
 				UnexpectedAbortedResults: 8,
+
+				TotalRuns:                22, // 20 (existing) + 2 (positions 200 and 400)
+				UnexpectedUnretriedRuns:  4,  // 2 (existing) + 2 (positions 200 and 400)
+				UnexpectedAfterRetryRuns: 3,
+				FlakyRuns:                4,
+
+				TotalSourceVerdicts:      12, // 10 (existing) + 2 (positions 200 and 400)
+				UnexpectedSourceVerdicts: 2,  // 1 (existing) + 1 (position 400)
+				FlakySourceVerdicts:      3,  // 2 (existing) + 1 (position 200)
 			},
 			MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
 		}
-		So(tvb.FinalizedSegments.Segments[0], ShouldResembleProto, expected)
-		So(tvb.FinalizingSegment, ShouldResembleProto, evictedSegments[1].Segment)
+		So(len(tvb.FinalizedSegments.Segments), ShouldEqual, 1)
+		So(tvb.FinalizedSegments.Segments[0], ShouldResembleProto, expectedFinalized)
+
+		expectedFinalizing := &cpb.Segment{
+			State:                          cpb.SegmentState_FINALIZING,
+			StartPosition:                  500,
+			StartHour:                      timestamppb.New(time.Unix(500*3600, 0)),
+			HasStartChangepoint:            true,
+			StartPositionLowerBound_99Th:   490,
+			StartPositionUpperBound_99Th:   510,
+			FinalizedCounts:                &cpb.Counts{},
+			MostRecentUnexpectedResultHour: timestamppb.New(time.Time{}),
+		}
+
+		So(tvb.FinalizingSegment, ShouldNotBeNil)
+		So(tvb.FinalizingSegment, ShouldResembleProto, expectedFinalizing)
 	})
 
 	Convey("Should panic if no finalizing segment in evicted segments", t, func() {
@@ -961,45 +1109,34 @@ func TestUpdateOutputBuffer(t *testing.T) {
 				StartPositionLowerBound_99Th: 90,
 				StartPositionUpperBound_99Th: 110,
 				FinalizedCounts: &cpb.Counts{
-					TotalResults:             30,
-					UnexpectedResults:        5,
+					TotalResults:      30,
+					UnexpectedResults: 5,
+
 					TotalRuns:                20,
 					UnexpectedUnretriedRuns:  2,
 					UnexpectedAfterRetryRuns: 3,
 					FlakyRuns:                4,
-					TotalVerdicts:            10,
-					UnexpectedVerdicts:       1,
-					FlakyVerdicts:            2,
+
+					TotalSourceVerdicts:      10,
+					UnexpectedSourceVerdicts: 1,
+					FlakySourceVerdicts:      2,
 				},
 				MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(7*3600, 0)),
 			},
 		}
 		evictedSegments := []inputbuffer.EvictedSegment{
 			{
-				Segment: &cpb.Segment{
-					State:                        cpb.SegmentState_FINALIZED,
-					StartPosition:                200,
-					StartHour:                    timestamppb.New(time.Unix(100*3600, 0)),
-					HasStartChangepoint:          false,
-					StartPositionLowerBound_99Th: 190,
-					StartPositionUpperBound_99Th: 210,
-					EndPosition:                  400,
-					EndHour:                      timestamppb.New(time.Unix(400*3600, 0)),
-					FinalizedCounts: &cpb.Counts{
-						TotalResults:             50,
-						UnexpectedResults:        3,
-						TotalRuns:                40,
-						UnexpectedUnretriedRuns:  5,
-						UnexpectedAfterRetryRuns: 6,
-						FlakyRuns:                7,
-						TotalVerdicts:            20,
-						UnexpectedVerdicts:       3,
-						FlakyVerdicts:            2,
-					},
-					MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
-				},
+				State:                          cpb.SegmentState_FINALIZED,
+				StartPosition:                  200,
+				StartHour:                      time.Unix(100*3600, 0),
+				HasStartChangepoint:            false,
+				StartPositionLowerBound99Th:    190,
+				StartPositionUpperBound99Th:    210,
+				EndPosition:                    400,
+				EndHour:                        time.Unix(400*3600, 0),
+				MostRecentUnexpectedResultHour: time.Unix(10*3600, 0),
 				// Verdicts are not relevant to this test.
-				Verdicts: []inputbuffer.PositionVerdict{},
+				Runs: []inputbuffer.Run{},
 			},
 		}
 		f := func() { tvb.UpdateOutputBuffer(evictedSegments) }
@@ -1026,108 +1163,77 @@ func TestUpdateOutputBuffer(t *testing.T) {
 		}
 		evictedSegments := []inputbuffer.EvictedSegment{
 			{
-				Segment: &cpb.Segment{
-
-					State:                          cpb.SegmentState_FINALIZING,
-					StartPosition:                  200,
-					StartHour:                      timestamppb.New(time.Unix(100*3600, 0)),
-					HasStartChangepoint:            false,
-					StartPositionLowerBound_99Th:   190,
-					StartPositionUpperBound_99Th:   210,
-					FinalizedCounts:                &cpb.Counts{},
-					MostRecentUnexpectedResultHour: timestamppb.New(time.Unix(10*3600, 0)),
-				},
-				Verdicts: []inputbuffer.PositionVerdict{
-					// Expected verdict.
+				State:                          cpb.SegmentState_FINALIZING,
+				StartPosition:                  200,
+				StartHour:                      time.Unix(100*3600, 0),
+				HasStartChangepoint:            false,
+				MostRecentUnexpectedResultHour: time.Unix(10*3600, 0),
+				Runs: []inputbuffer.Run{
+					// Expected source verdict.
 					{
-						CommitPosition:       190,
-						Hour:                 time.Unix(1000*3600, 0),
-						IsSimpleExpectedPass: true,
+						CommitPosition: 190,
+						Hour:           time.Unix(1000*3600, 0),
+						Expected:       inputbuffer.ResultCounts{PassCount: 1},
 					},
-					// Expected verdict.
+					// Expected source verdict.
 					{
 						CommitPosition: 191,
 						Hour:           time.Unix(1000*3600, 0),
-						Details: inputbuffer.VerdictDetails{
-							Runs: []inputbuffer.Run{
-								{
-									Expected: inputbuffer.ResultCounts{
-										PassCount: 2,
-									},
-								},
-							},
-						},
+						Expected:       inputbuffer.ResultCounts{PassCount: 2},
 					},
-					// Flaky verdict.
+					// Flaky source verdict.
 					{
 						CommitPosition: 192,
 						Hour:           time.Unix(992*3600, 0),
-						Details: inputbuffer.VerdictDetails{
-							Runs: []inputbuffer.Run{
-								{
-									Expected: inputbuffer.ResultCounts{
-										PassCount: 1,
-									},
-								},
-								{
-									IsDuplicate: true,
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-							},
+						Expected: inputbuffer.ResultCounts{
+							PassCount: 1,
 						},
 					},
-					// Unexpected verdict.
+					{
+						CommitPosition: 192,
+						Hour:           time.Unix(992*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
+						},
+					},
+					// Unexpected source verdict which is too old for the retention policy.
 					{
 						CommitPosition: 193,
-						Hour:           time.Unix(991*3600, 0),
-						Details: inputbuffer.VerdictDetails{
-							Runs: []inputbuffer.Run{
-								{
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-								{
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-							},
+						Hour:           time.Unix(1*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
 						},
 					},
-					// Verdict which is (just) within the retention policy.
+					{
+						CommitPosition: 193,
+						Hour:           time.Unix((1000-StatisticsRetentionDays*24)*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
+						},
+					},
+					// Unexpected source verdict which is (just) within the retention policy.
+					{
+						CommitPosition: 194,
+						Hour:           time.Unix(1*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
+						},
+					},
 					{
 						CommitPosition: 194,
 						Hour:           time.Unix((1000-StatisticsRetentionDays*24+1)*3600, 0),
-						Details: inputbuffer.VerdictDetails{
-							Runs: []inputbuffer.Run{
-								{
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-								{
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-							},
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
 						},
 					},
-					// Verdict which is from too old a bucket.
+					// Partial source verdict. While the runs we know about so far suggest
+					// the verdict will be too old to be retained in a bucket, this can change
+					// if a recent run is obtained at this commit position.
 					{
-						CommitPosition: 194,
-						Hour:           time.Unix((1000-StatisticsRetentionDays*24)*3600, 0),
-						Details: inputbuffer.VerdictDetails{
-							Runs: []inputbuffer.Run{
-								{
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-							},
+						CommitPosition: 195,
+						Hour:           time.Unix(10*3600, 0),
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
 						},
 					},
 				},
@@ -1139,11 +1245,6 @@ func TestUpdateOutputBuffer(t *testing.T) {
 			HourlyBuckets: []*cpb.Statistics_HourBucket{
 				{
 					Hour:               (1000 - StatisticsRetentionDays*24 + 1),
-					UnexpectedVerdicts: 1,
-					TotalVerdicts:      1,
-				},
-				{
-					Hour:               991,
 					UnexpectedVerdicts: 1,
 					TotalVerdicts:      1,
 				},
@@ -1163,6 +1264,11 @@ func TestUpdateOutputBuffer(t *testing.T) {
 					FlakyVerdicts: 10,
 					TotalVerdicts: 12,
 				},
+			},
+			PartialSourceVerdict: &cpb.PartialSourceVerdict{
+				CommitPosition:    195,
+				LastHour:          timestamppb.New(time.Unix(10*3600, 0)),
+				UnexpectedResults: 1,
 			},
 		}
 		So(tvb.Statistics, ShouldResembleProto, expected)
@@ -1290,9 +1396,9 @@ func testSegments() *cpb.Segments {
 				FlakyRuns:                int64(i + 4),
 				TotalRuns:                int64(4*i + 5),
 
-				UnexpectedVerdicts: int64(i + 6),
-				FlakyVerdicts:      int64(i + 7),
-				TotalVerdicts:      int64(2*i + 8),
+				UnexpectedSourceVerdicts: int64(i + 6),
+				FlakySourceVerdicts:      int64(i + 7),
+				TotalSourceVerdicts:      int64(2*i + 8),
 			},
 		})
 	}

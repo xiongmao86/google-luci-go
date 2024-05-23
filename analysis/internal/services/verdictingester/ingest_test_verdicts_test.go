@@ -438,10 +438,10 @@ func setupTestVariantAnalysis(ctx context.Context, partitionTime time.Time) {
 			HotBufferCapacity:  100,
 			ColdBufferCapacity: 2000,
 			HotBuffer: inputbuffer.History{
-				Verdicts: []inputbuffer.PositionVerdict{},
+				Runs: []inputbuffer.Run{},
 			},
 			ColdBuffer: inputbuffer.History{
-				Verdicts: []inputbuffer.PositionVerdict{},
+				Runs: []inputbuffer.Run{},
 			},
 		},
 		Statistics: &changepointspb.Statistics{
@@ -487,25 +487,18 @@ func verifyTestVariantAnalysis(ctx context.Context, partitionTime time.Time, cli
 			HotBufferCapacity:  100,
 			ColdBufferCapacity: 2000,
 			HotBuffer: inputbuffer.History{
-				Verdicts: []inputbuffer.PositionVerdict{
+				Runs: []inputbuffer.Run{
 					{
 						CommitPosition: 16801,
 						Hour:           hour,
-						Details: inputbuffer.VerdictDetails{
-							IsExonerated: true,
-							Runs: []inputbuffer.Run{
-								{
-									Unexpected: inputbuffer.ResultCounts{
-										FailCount: 1,
-									},
-								},
-							},
+						Unexpected: inputbuffer.ResultCounts{
+							FailCount: 1,
 						},
 					},
 				},
 			},
 			ColdBuffer: inputbuffer.History{
-				Verdicts: []inputbuffer.PositionVerdict{},
+				Runs: []inputbuffer.Run{},
 			},
 		},
 		Statistics: &changepointspb.Statistics{

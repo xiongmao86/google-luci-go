@@ -17,8 +17,6 @@ package inputbuffer
 import (
 	"time"
 
-	"google.golang.org/protobuf/types/known/timestamppb"
-
 	cpb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 )
 
@@ -26,22 +24,13 @@ import (
 // It is only use in-memory. It will not be stored in spanner or bigquery.
 type Segment struct {
 	// Start index in the input buffer history, inclusively.
-	// As in the history slice, verdicts are store oldest first, so StartIndex
-	// corresponds to the oldest verdict in the segment.
+	// As in the history slice, runs are store oldest first, so StartIndex
+	// corresponds to the oldest run in the segment.
 	StartIndex int
 	// End index in the input buffer history, inclusively.
-	// As in the history slice, verdicts are store oldest first, so EndIndex
-	// corresponds to the newest verdict in the segment.
+	// As in the history slice, runs are stored oldest first, so EndIndex
+	// corresponds to the newest run in the segment.
 	EndIndex int
-	// Counts the statistics of the segment.
-	// Note that this includes all verdicts, as opposed to Segment.FinalizedCount
-	// which only includes finalized verdicts.
-	Counts *cpb.Counts
-	// The hour the most recent verdict with an unexpected test result
-	// was produced.
-	// Note that this includes all verdicts, as opposed to Segment.FinalizedCount
-	// which only includes finalized verdicts.
-	MostRecentUnexpectedResultHourAllVerdicts *timestamppb.Timestamp
 
 	// The following fields are copied from the Segment proto.
 
@@ -49,25 +38,29 @@ type Segment struct {
 	HasStartChangepoint bool
 	// The earliest commit position included in the segment.
 	StartPosition int64
-	// The earliest hour a verdict with the given start_position was recorded.
-	StartHour *timestamppb.Timestamp
-	// The end commit position of the segment.
-	// If set, the invariant end_position >= start_position holds.
+	// The earliest hour a run with the given StartPosition was recorded.
+	StartHour time.Time
+	// The end commit position of the segment. Always set.
+	// The invariant EndPosition >= StartPosition holds.
 	EndPosition int64
-	// The latest hour a verdict with the last commit position in the segment
+	// The latest hour a run with the last commit position in the segment
 	// was recorded.
-	EndHour *timestamppb.Timestamp
+	EndHour time.Time
 	// The lower bound of the change point position at the start of the segment
 	// in a 99% two-tailed confidence interval. Inclusive.
-	// Only set if has_start_changepoint is set. If set, the invariant
-	// previous_segment.start_position <= start_position_lower_bound_99th <= start_position.
+	// Only set if HasStartChangepoint is set. If set, the invariant
+	// previous_segment.StartPosition <= StartPositionLowerBound99Th <= StartPosition.
 	StartPositionLowerBound99Th int64
 	// The upper bound of the change point position at the start of the segment
 	// in a 99% two-tailed confidence interval. Inclusive.
-	// Only set if has_start_changepoint is set. If set, the invariant
-	// start_position <= start_position_upper_bound_99th <= end_position
+	// Only set if HasStartChangepoint is set. If set, the invariant
+	// StartPosition <= StartPositionUpperBound99Th <= EndPosition
 	// holds.
 	StartPositionUpperBound99Th int64
+
+	// The hour the most recent verdict with an unexpected test result
+	// was produced.
+	MostRecentUnexpectedResultHour time.Time
 }
 
 func (s *Segment) Length() int {
@@ -76,25 +69,55 @@ func (s *Segment) Length() int {
 
 // EvictedSegment represents a segment or segment part which was evicted
 // from the input buffer.
+//
+// A segment may be partial for one or both of the following reasons:
+//   - The eviction is occuring because of limited input buffer space
+//     (not because of a finalized changepoint), so only a fraction
+//     of the segment needs to be evicted.
+//   - Previously, part of the segment was evicted (for the above
+//     reason), so subsequent evictions are necessarily only
+//     in relation to the remaining part of that segment.
+//
+// The consumer generally does not need to be concerned about which
+// of these cases applies, and should always process evicted segments
+// in commit position order, merging them with any previously
+// evicted finalizing segment (if any) (but not any previously
+// evicted FINALIZED segment).
 type EvictedSegment struct {
-	// The segment (either full or partial) which is being evicted.
-	// A segment may be partial for one or both of the following reasons:
-	// - The eviction is occuring because of limited input buffer space
-	//   (not because of a finalized changepoint), so only a fraction
-	//   of the segment needs to be evicted.
-	// - Previously, part of the segment was evicted (for the above
-	//   reason), so subsequent evictions are necessarily only
-	//   in relation to the remaining part of that segment.
-	//
-	// The consumer generally does not need to be concerned about which
-	// of these cases applies, and should always process evicted segments
-	// in commit position order, merging them with any previously
-	// evicted finalizing segment (if any).
-	Segment *cpb.Segment
-
-	// The verdicts which are being evicted. These correspond to the
-	// Segment above. Not in any particular order.
-	Verdicts []PositionVerdict
+	// The state of the segment. Will be FINALIZING or FINALIZED.
+	State cpb.SegmentState
+	// Whether the segment is the first segment in the input buffer.
+	HasStartChangepoint bool
+	// The earliest commit position included in the segment.
+	StartPosition int64
+	// The earliest hour a verdict with the given start_position was recorded.
+	StartHour time.Time
+	// The end commit position of the segment.
+	// Only set on FINALIZED segments where the end position is known.
+	// If set, the invariant EndPosition >= StartPosition holds.
+	EndPosition int64
+	// The latest hour a verdict with the last commit position in the segment
+	// was recorded.
+	// Only set if EndPosition is set.
+	EndHour time.Time
+	// The lower bound of the change point position at the start of the segment
+	// in a 99% two-tailed confidence interval. Inclusive.
+	// Only set if HasStartChangepoint is set. If set, the invariant
+	// previous_segment.StartPosition <= StartPositionLowerBound99Th <= StartPosition.
+	StartPositionLowerBound99Th int64
+	// The upper bound of the change point position at the start of the segment
+	// in a 99% two-tailed confidence interval. Inclusive.
+	// Only set if HasStartChangepoint is set. If set, the invariant
+	// StartPosition <= StartPositionUpperBound99Th <= EndPosition
+	// holds.
+	StartPositionUpperBound99Th int64
+	// The hour the most recent run with an unexpected test result
+	// was produced.
+	MostRecentUnexpectedResultHour time.Time
+	// The runs which are being evicted. These correspond to the
+	// Segment above. Runs are ordered oldest commit position first,
+	// then oldest hour first.
+	Runs []Run
 }
 
 // SegmentedInputBuffer wraps the input buffer and the segments it contains.
@@ -123,7 +146,7 @@ type ChangePoint struct {
 // mutating the input buffer or the merge buffer.)
 // changePoints is the change points for history. It is
 // sorted in ascending order (smallest index first).
-func (ib *Buffer) Segmentize(history []PositionVerdict, changePoints []ChangePoint) *SegmentedInputBuffer {
+func (ib *Buffer) Segmentize(history []Run, changePoints []ChangePoint) *SegmentedInputBuffer {
 	// Exit early if we have empty history.
 	if len(history) == 0 {
 		return &SegmentedInputBuffer{
@@ -141,8 +164,8 @@ func (ib *Buffer) Segmentize(history []PositionVerdict, changePoints []ChangePoi
 		segmentStartIndex := changePoint.NominalIndex
 		sw := inputBufferSegment(segmentStartIndex, segmentEndIndex, history)
 		sw.HasStartChangepoint = true
-		sw.StartPositionLowerBound99Th = int64(history[changePoint.LowerBound99ThIndex].CommitPosition)
-		sw.StartPositionUpperBound99Th = int64(history[changePoint.UpperBound99ThIndex].CommitPosition)
+		sw.StartPositionLowerBound99Th = history[changePoint.LowerBound99ThIndex].CommitPosition
+		sw.StartPositionUpperBound99Th = history[changePoint.UpperBound99ThIndex].CommitPosition
 		segments[i+1] = sw
 		segmentEndIndex = segmentStartIndex - 1
 	}
@@ -159,19 +182,18 @@ func (ib *Buffer) Segmentize(history []PositionVerdict, changePoints []ChangePoi
 
 // inputBufferSegment returns a Segment from startIndex (inclusively) to
 // endIndex (inclusively).
-func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Segment {
+func inputBufferSegment(startIndex, endIndex int, history []Run) *Segment {
 	if startIndex > endIndex {
 		panic("invalid segment index: startIndex > endIndex")
 	}
 	return &Segment{
-		StartIndex:    startIndex,
-		EndIndex:      endIndex,
-		StartPosition: int64(history[startIndex].CommitPosition),
-		EndPosition:   int64(history[endIndex].CommitPosition),
-		StartHour:     timestamppb.New(history[startIndex].Hour),
-		EndHour:       timestamppb.New(history[endIndex].Hour),
-		Counts:        segmentCounts(history[startIndex : endIndex+1]),
-		MostRecentUnexpectedResultHourAllVerdicts: mostRecentUnexpectedResultHour(history[startIndex : endIndex+1]),
+		StartIndex:                     startIndex,
+		EndIndex:                       endIndex,
+		StartPosition:                  int64(history[startIndex].CommitPosition),
+		EndPosition:                    int64(history[endIndex].CommitPosition),
+		StartHour:                      history[startIndex].Hour,
+		EndHour:                        history[endIndex].Hour,
+		MostRecentUnexpectedResultHour: mostRecentUnexpectedResultHour(history[startIndex : endIndex+1]),
 	}
 }
 
@@ -201,6 +223,10 @@ func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Se
 // except for the last segment (if any), which is finalizing.
 //
 // The segments remaining after eviction will be in sib.Segments.
+//
+// If eviction occurs, the underlying input buffer will be modified and any
+// cached versions of it (e.g. merged input buffer histories) should be treated
+// as invalid.
 func (sib *SegmentedInputBuffer) EvictSegments() []EvictedSegment {
 	evictedSegments := []EvictedSegment{}
 	remainingSegments := []*Segment{}
@@ -208,43 +234,45 @@ func (sib *SegmentedInputBuffer) EvictSegments() []EvictedSegment {
 	// Evict finalized segments.
 	segmentIndex := 0
 	for ; segmentIndex < len(sib.Segments); segmentIndex++ {
-		inSeg := sib.Segments[segmentIndex]
-		// Update the start and end index of inSeg.
-		// Note that after eviction of previous finalized segments, inSeg is the
-		// first remaining segment of the input buffer.
-		inSeg.EndIndex -= inSeg.StartIndex
-		inSeg.StartIndex = 0
-		if !sib.InputBuffer.isSegmentFinalized(inSeg) {
+		inputSegment := sib.Segments[segmentIndex]
+
+		if inputSegment.StartIndex != 0 {
+			panic("logic error: oldest segment does not have start index 0")
+		}
+		if !sib.InputBuffer.isSegmentFinalized(inputSegment) {
 			break
 		}
-		seg := sib.InputBuffer.evictFinalizedSegment(inSeg)
+		seg := sib.InputBuffer.evictFinalizedSegment(inputSegment)
 		evictedSegments = append(evictedSegments, seg)
+
+		for j := segmentIndex + 1; j < len(sib.Segments); j++ {
+			// Update subsqeuent segments to reflect the eviction.
+			inputSegment := sib.Segments[j]
+			inputSegment.EndIndex -= len(seg.Runs)
+			inputSegment.StartIndex -= len(seg.Runs)
+		}
 	}
 
 	// If the buffer is full, evict part of it to the finalizing segment.
 	shouldEvict, endPos := sib.InputBuffer.EvictionRange()
-	remainingLength := 0
 	if shouldEvict {
-		inSeg := sib.Segments[segmentIndex]
-		evicted, remaining := sib.InputBuffer.evictFinalizingSegment(endPos, inSeg)
+		inputSegment := sib.Segments[segmentIndex]
+
+		evicted, remaining := sib.InputBuffer.evictFinalizingSegment(endPos, inputSegment)
 		evictedSegments = append(evictedSegments, evicted)
 		remainingSegments = append(remainingSegments, remaining)
-		remainingLength = remaining.Length()
+
+		// Update subsqeuent segments to reflect the eviction.
+		for j := segmentIndex + 1; j < len(sib.Segments); j++ {
+			inputSegment := sib.Segments[j]
+			inputSegment.StartIndex -= len(evicted.Runs)
+			inputSegment.EndIndex -= len(evicted.Runs)
+		}
 		segmentIndex++
 	}
 
 	// The remaining segments are active segments.
-	offset := 0
-	if segmentIndex < len(sib.Segments) {
-		offset = sib.Segments[segmentIndex].StartIndex - remainingLength
-	}
-	for ; segmentIndex < len(sib.Segments); segmentIndex++ {
-		inSeg := sib.Segments[segmentIndex]
-		// Offset the indices of the segment due to previously evicted segments.
-		inSeg.StartIndex -= offset
-		inSeg.EndIndex -= offset
-		remainingSegments = append(remainingSegments, inSeg)
-	}
+	remainingSegments = append(remainingSegments, sib.Segments[segmentIndex:]...)
 
 	sib.Segments = remainingSegments
 
@@ -252,19 +280,16 @@ func (sib *SegmentedInputBuffer) EvictSegments() []EvictedSegment {
 	// to the end of the evicted segments, to record the start position
 	// (and confidence interval) of the following segment.
 	l := len(evictedSegments)
-	if l > 0 && evictedSegments[l-1].Segment.State == cpb.SegmentState_FINALIZED {
+	if l > 0 && evictedSegments[l-1].State == cpb.SegmentState_FINALIZED {
 		firstRemainingSeg := remainingSegments[0]
 		evictedSegments = append(evictedSegments, EvictedSegment{
-			Segment: &cpb.Segment{
-				State:                        cpb.SegmentState_FINALIZING,
-				HasStartChangepoint:          true,
-				StartPosition:                firstRemainingSeg.StartPosition,
-				StartHour:                    firstRemainingSeg.StartHour,
-				StartPositionLowerBound_99Th: firstRemainingSeg.StartPositionLowerBound99Th,
-				StartPositionUpperBound_99Th: firstRemainingSeg.StartPositionUpperBound99Th,
-				FinalizedCounts:              &cpb.Counts{},
-			},
-			Verdicts: []PositionVerdict{},
+			State:                       cpb.SegmentState_FINALIZING,
+			HasStartChangepoint:         true,
+			StartPosition:               firstRemainingSeg.StartPosition,
+			StartHour:                   firstRemainingSeg.StartHour,
+			StartPositionLowerBound99Th: firstRemainingSeg.StartPositionLowerBound99Th,
+			StartPositionUpperBound99Th: firstRemainingSeg.StartPositionUpperBound99Th,
+			Runs:                        []Run{},
 		})
 	}
 	return evictedSegments
@@ -276,11 +301,11 @@ func (sib *SegmentedInputBuffer) EvictSegments() []EvictedSegment {
 // It means not much refinement can be made to the segment.
 func (ib *Buffer) isSegmentFinalized(seg *Segment) bool {
 	capacity := ib.HotBufferCapacity + ib.ColdBufferCapacity
-	// The number of verdicts which have commit positions newer than the segment.
-	// Note that verdicts are stored in the input buffer from oldest to newest,
+	// The number of runs which have commit positions newer than the segment.
+	// Note that runs are stored in the input buffer from oldest to newest,
 	// so those after seg.EndIndex are newer than the segment.
-	verdictsNewerThanSegment := (ib.Size() - seg.EndIndex)
-	return verdictsNewerThanSegment >= (capacity / 2)
+	runsNewerThanSegment := (ib.Size() - (seg.EndIndex + 1))
+	return runsNewerThanSegment >= (capacity / 2)
 }
 
 // evictFinalizedSegment removes all verdicts of segment from input buffer.
@@ -288,192 +313,137 @@ func (ib *Buffer) isSegmentFinalized(seg *Segment) bool {
 // of the hot and cold buffers.
 // Returns a segment containing the information about the verdicts being evicted.
 func (ib *Buffer) evictFinalizedSegment(seg *Segment) EvictedSegment {
+	if seg.StartIndex != 0 {
+		panic("may only evict the oldest segment in the buffer")
+	}
+
 	// Evict hot buffer.
 	evictEndIndex := -1
-	for i, v := range ib.HotBuffer.Verdicts {
-		if v.CommitPosition <= int(seg.EndPosition) {
+	for i, v := range ib.HotBuffer.Runs {
+		if v.CommitPosition <= seg.EndPosition {
 			evictEndIndex = i
 		} else {
 			break
 		}
 	}
-	var evictedVerdicts []PositionVerdict
-	// EvictBefore(...) will modify the Verdicts in-place, we should
-	// copy verdicts to a new slice to avoid them being overwritten.
-	evictedVerdicts = append(evictedVerdicts, ib.HotBuffer.Verdicts[:evictEndIndex+1]...)
+	var evictedHotRuns []Run
+	// EvictBefore(...) will modify the Runs slice in-place, we should
+	// copy runs to a new slice to avoid them being overwritten.
+	evictedHotRuns = append(evictedHotRuns, ib.HotBuffer.Runs[:evictEndIndex+1]...)
 
 	ib.HotBuffer.EvictBefore(evictEndIndex + 1)
 
 	// Evict cold buffer.
 	evictEndIndex = -1
-	for i, v := range ib.ColdBuffer.Verdicts {
-		if v.CommitPosition <= int(seg.EndPosition) {
+	for i, v := range ib.ColdBuffer.Runs {
+		if v.CommitPosition <= seg.EndPosition {
 			evictEndIndex = i
 		} else {
 			break
 		}
 	}
+	var evictedColdRuns []Run
 	if evictEndIndex > -1 {
 		ib.IsColdBufferDirty = true
-		// EvictBefore(...) will modify the Verdicts in-place, we should
-		// copy verdicts to a new slice to avoid them being overwritten.
-		evictedVerdicts = append(evictedVerdicts, ib.ColdBuffer.Verdicts[:evictEndIndex+1]...)
+		// EvictBefore(...) will modify the Runs slice in-place, we should
+		// copy runs to a new slice to avoid them being overwritten.
+		evictedColdRuns = append(evictedColdRuns, ib.ColdBuffer.Runs[:evictEndIndex+1]...)
 		ib.ColdBuffer.EvictBefore(evictEndIndex + 1)
 	}
 
+	var evictedRuns []Run
+	MergeOrderedRuns(evictedHotRuns, evictedColdRuns, &evictedRuns)
+
 	// Return evicted segment.
-	segment := &cpb.Segment{
+	return EvictedSegment{
 		State:                          cpb.SegmentState_FINALIZED,
-		FinalizedCounts:                seg.Counts,
 		HasStartChangepoint:            seg.HasStartChangepoint,
 		StartPosition:                  seg.StartPosition,
 		StartHour:                      seg.StartHour,
 		EndPosition:                    seg.EndPosition,
 		EndHour:                        seg.EndHour,
-		StartPositionLowerBound_99Th:   seg.StartPositionLowerBound99Th,
-		StartPositionUpperBound_99Th:   seg.StartPositionUpperBound99Th,
-		MostRecentUnexpectedResultHour: seg.MostRecentUnexpectedResultHourAllVerdicts,
-	}
-	return EvictedSegment{
-		Segment:  segment,
-		Verdicts: evictedVerdicts,
+		StartPositionLowerBound99Th:    seg.StartPositionLowerBound99Th,
+		StartPositionUpperBound99Th:    seg.StartPositionUpperBound99Th,
+		MostRecentUnexpectedResultHour: seg.MostRecentUnexpectedResultHour,
+		Runs:                           evictedRuns,
 	}
 }
 
 // evictFinalizingSegment evicts part of the finalizing segment when
 // there is space pressure in the input buffer.
+//
+// All runs at index 0 to endPos (inclusive) are evicted.
+//
 // Note that space pressure is defined by the cold buffer meeting
 // capacity and can only occur after a compaction from the hot buffer
 // to the cold buffer (i.e. the hot buffer is empty and the cold buffer
 // overflows).
 // Returns evicted and remaining segments.
 func (ib *Buffer) evictFinalizingSegment(endPos int, seg *Segment) (evicted EvictedSegment, remaining *Segment) {
-	if len(ib.HotBuffer.Verdicts) > 0 {
+	if len(ib.HotBuffer.Runs) > 0 {
 		// This indicates a logic error.
 		panic("hot buffer is not empty during eviction")
 	}
-
-	remainingCount := segmentCounts(ib.ColdBuffer.Verdicts[endPos+1 : seg.EndIndex+1])
-	evictedMostRecentHour := mostRecentUnexpectedResultHour(ib.ColdBuffer.Verdicts[:endPos+1])
-	remainingMostRecentHour := mostRecentUnexpectedResultHour(ib.ColdBuffer.Verdicts[endPos+1 : seg.EndIndex+1])
+	if seg.StartIndex != 0 {
+		panic("may only evict from the oldest segment in the buffer")
+	}
+	if endPos >= seg.EndIndex-1 {
+		// The whole segment should have been finalized and evicted if its end index was
+		// in the older half of the buffer. Less than the whole old half of the buffer
+		// is evicted due to space pressure at a time.
+		panic("at least one run should be left in segment if evicting due to space pressure")
+	}
 
 	// EvictBefore(...) will modify the Verdicts in-place, we should
 	// copy verdicts to a new slice to avoid them being overwritten.
-	evictedVerdicts := append([]PositionVerdict(nil), ib.ColdBuffer.Verdicts[:endPos+1]...)
-	evictedCount := segmentCounts(evictedVerdicts)
+	evictedRuns := append([]Run(nil), ib.ColdBuffer.Runs[:endPos+1]...)
+
+	// N.B. The retained runs are: ib.ColdBuffer.Runs[endPos+1 : seg.EndIndex+1].
+	// After EvictBefore, they are ib.ColdBuffer.Runs[0 : (seg.EndIndex+1)-(endPos+1)]
+
 	ib.ColdBuffer.EvictBefore(endPos + 1)
 	ib.IsColdBufferDirty = true
 	// Evicted segment.
 	evicted = EvictedSegment{
-		Segment: &cpb.Segment{
-			State:                          cpb.SegmentState_FINALIZING,
-			FinalizedCounts:                evictedCount,
-			HasStartChangepoint:            seg.HasStartChangepoint,
-			StartPosition:                  seg.StartPosition,
-			StartHour:                      seg.StartHour,
-			StartPositionLowerBound_99Th:   seg.StartPositionLowerBound99Th,
-			StartPositionUpperBound_99Th:   seg.StartPositionUpperBound99Th,
-			MostRecentUnexpectedResultHour: evictedMostRecentHour,
-		},
-		Verdicts: evictedVerdicts,
+		State:                          cpb.SegmentState_FINALIZING,
+		HasStartChangepoint:            seg.HasStartChangepoint,
+		StartPosition:                  seg.StartPosition,
+		StartHour:                      seg.StartHour,
+		StartPositionLowerBound99Th:    seg.StartPositionLowerBound99Th,
+		StartPositionUpperBound99Th:    seg.StartPositionUpperBound99Th,
+		MostRecentUnexpectedResultHour: mostRecentUnexpectedResultHour(evictedRuns),
+		Runs:                           evictedRuns,
 	}
+
+	remainingRuns := ib.ColdBuffer.Runs[0 : (seg.EndIndex+1)-(endPos+1)]
 
 	// Remaining segment.
 	remaining = &Segment{
-		StartIndex:  0,
-		EndIndex:    seg.EndIndex - endPos - 1,
-		Counts:      remainingCount,
-		EndPosition: seg.EndPosition,
-		EndHour:     seg.EndHour,
-		MostRecentUnexpectedResultHourAllVerdicts: remainingMostRecentHour,
+		StartIndex:                     0,
+		StartPosition:                  remainingRuns[0].CommitPosition,
+		StartHour:                      remainingRuns[0].Hour,
+		EndIndex:                       len(remainingRuns) - 1,
+		EndPosition:                    remainingRuns[len(remainingRuns)-1].CommitPosition,
+		EndHour:                        remainingRuns[len(remainingRuns)-1].Hour,
+		MostRecentUnexpectedResultHour: mostRecentUnexpectedResultHour(remainingRuns),
 	}
 
 	return evicted, remaining
 }
 
-// segmentCount counts the statistics of history.
-func segmentCounts(history []PositionVerdict) *cpb.Counts {
-	counts := &cpb.Counts{}
-	for _, verdict := range history {
-		counts.TotalVerdicts++
-		if verdict.IsSimpleExpectedPass {
-			counts.TotalRuns++
-			counts.TotalResults++
-			counts.ExpectedPassedResults++
-		} else {
-			verdictHasExpectedResults := false
-			verdictHasUnexpectedResults := false
-			for _, run := range verdict.Details.Runs {
-				// Verdict-level statistics.
-				verdictHasExpectedResults = verdictHasExpectedResults || (run.Expected.Count() > 0)
-				verdictHasUnexpectedResults = verdictHasUnexpectedResults || (run.Unexpected.Count() > 0)
+// mostRecentUnexpectedResultHour return the hour for the most recent
+// run that contains unexpected result.
+// If no such run was found, returns the zero time.
+func mostRecentUnexpectedResultHour(history []Run) time.Time {
+	var latest time.Time
 
-				if run.IsDuplicate {
-					continue
-				}
-				// Result-level statistics (ignores duplicate runs).
-				counts.TotalResults += int64(run.Expected.Count() + run.Unexpected.Count())
-				counts.UnexpectedResults += int64(run.Unexpected.Count())
-				counts.ExpectedPassedResults += int64(run.Expected.PassCount)
-				counts.ExpectedFailedResults += int64(run.Expected.FailCount)
-				counts.ExpectedCrashedResults += int64(run.Expected.CrashCount)
-				counts.ExpectedAbortedResults += int64(run.Expected.AbortCount)
-				counts.UnexpectedPassedResults += int64(run.Unexpected.PassCount)
-				counts.UnexpectedFailedResults += int64(run.Unexpected.FailCount)
-				counts.UnexpectedCrashedResults += int64(run.Unexpected.CrashCount)
-				counts.UnexpectedAbortedResults += int64(run.Unexpected.AbortCount)
-
-				// Run-level statistics (ignores duplicate runs).
-				counts.TotalRuns++
-				// flaky run.
-				isFlakyRun := run.Expected.Count() > 0 && run.Unexpected.Count() > 0
-				if isFlakyRun {
-					counts.FlakyRuns++
-				}
-				// unexpected unretried run.
-				isUnexpectedUnretried := run.Unexpected.Count() == 1 && run.Expected.Count() == 0
-				if isUnexpectedUnretried {
-					counts.UnexpectedUnretriedRuns++
-				}
-				// unexpected after retries run.
-				isUnexpectedAfterRetries := run.Unexpected.Count() > 1 && run.Expected.Count() == 0
-				if isUnexpectedAfterRetries {
-					counts.UnexpectedAfterRetryRuns++
-				}
-			}
-			if verdictHasUnexpectedResults && !verdictHasExpectedResults {
-				counts.UnexpectedVerdicts++
-			}
-			if verdictHasUnexpectedResults && verdictHasExpectedResults {
-				counts.FlakyVerdicts++
-			}
-		}
-	}
-	return counts
-}
-
-// mostRecentUnexpectedResultHour return the hours for the most recent
-// verdict that contains unexpected result.
-func mostRecentUnexpectedResultHour(history []PositionVerdict) *timestamppb.Timestamp {
-	latest := time.Unix(0, 0)
-	found := false
 	// history is sorted by commit position, not hour, so we need to do a loop.
-	for _, verdict := range history {
-		for _, run := range verdict.Details.Runs {
-			if run.IsDuplicate {
-				continue
-			}
-			if run.Unexpected.Count() > 0 {
-				if verdict.Hour.Unix() > latest.Unix() {
-					latest = verdict.Hour
-					found = true
-				}
-				break
+	for _, run := range history {
+		if run.Unexpected.Count() > 0 {
+			if run.Hour.After(latest) {
+				latest = run.Hour
 			}
 		}
 	}
-	if !found {
-		return nil
-	}
-	return timestamppb.New(latest)
+	return latest
 }
