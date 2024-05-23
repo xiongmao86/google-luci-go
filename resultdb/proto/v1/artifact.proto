@@ -113,4 +113,10 @@ message ArtifactLine {
   // Lines are split on the \n character and the character is included in the line content that immediately precedes it.
   // Empty lines will be included in the response.
   bytes content = 4;
+
+  // in_passes will be true if it is known that this line occurs in a log file for a passing test result.
+  // This will only ever be true if num_passes_to_compare in the request is > 0.
+  // This is best used to hide less important lines from the user to focus their attention on
+  // lines that are highly specific to the failure.
+  bool in_passes = 5;
 }
