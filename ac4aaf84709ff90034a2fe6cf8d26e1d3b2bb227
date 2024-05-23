@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df30fe8_3f975a29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-23T00:48:15Z",
+      "side": 1,
+      "message": "I wonder how could this happen. I think the last page of results should return no cursor, and any other cursor should be within the range.\n\nUnless its \"the query time range has changed between pages\" like you said in a comment. I think it should be disallowed, but it\u0027s hard to check, and we\u0027re returning an error here, so it\u0027s probably fine.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1324e5b_8adebfa5",
@@ -14,6 +37,93 @@
       "writtenOn": "2024-05-22T23:19:20Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740c88ea_0eab4df3",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-23T00:48:15Z",
+      "side": 1,
+      "message": "nit: than",
+      "range": {
+        "startLine": 847,
+        "startChar": 39,
+        "endLine": 847,
+        "endChar": 43
+      },
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049e66c6_63949789",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-23T00:48:15Z",
+      "side": 1,
+      "message": "I think this should be disallowed. So maybe we should return an error here.",
+      "range": {
+        "startLine": 899,
+        "startChar": 29,
+        "endLine": 899,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b87e5f6b_461c464c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/model/taskresult.go",
+              "range": {
+                "startLine": 902,
+                "startChar": 0,
+                "endLine": 904,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t//\n\t\t\t// We can\u0027t ignore the previous cursor value, since it will cause the\n\t\t\t// query to return no results.\n\t\t\treturn nil, errors.Reason(\"cursor is outside of the new time range\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346b9939_95968274",
+        "filename": "swarming/server/rpcs/bots_list_bot_tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-23T00:48:15Z",
+      "side": 1,
+      "message": "nit: Note",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 37
+      },
       "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
