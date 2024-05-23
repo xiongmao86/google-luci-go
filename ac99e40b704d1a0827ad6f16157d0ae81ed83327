@@ -40,6 +40,30 @@
       ],
       "revId": "ac99e40b704d1a0827ad6f16157d0ae81ed83327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d415f1_caf72f39",
+        "filename": "cipd/client/cipd/resolver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-23T19:48:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "84e34481_81324cd6",
+      "range": {
+        "startLine": 61,
+        "startChar": 51,
+        "endLine": 61,
+        "endChar": 89
+      },
+      "revId": "ac99e40b704d1a0827ad6f16157d0ae81ed83327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
