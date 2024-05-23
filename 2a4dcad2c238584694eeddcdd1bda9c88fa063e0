@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "12d08aab_0cec70b4",
+        "filename": "milo/ui/jest.config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-23T01:33:45Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "6df575ca_bcb44948",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "2a4dcad2c238584694eeddcdd1bda9c88fa063e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "af4fa2a6_88ea3da1",
         "filename": "milo/ui/src/test_verdict/legacy/test_history_page/test_id_label.tsx",
         "patchSetId": 1
