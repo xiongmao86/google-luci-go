@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 import {GroupsList} from '@/authdb/components/groups_list';
+
 import Grid from '@mui/material/Grid';
 
 export function GroupsPage() {
@@ -19,10 +20,8 @@ export function GroupsPage() {
     <Grid container>
       <Grid item xs={1}>
       </Grid>
-      <Grid item xs={4}>
+      <Grid item xs={10}>
         <GroupsList />
-      </Grid>
-      <Grid item xs={6}>
       </Grid>
       <Grid item xs={1}>
       </Grid>

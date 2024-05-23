@@ -12,9 +12,13 @@
 ** See the License for the specific language governing permissions and
 ** limitations under the License.
 */
-
 .groups-list-container {
     height: 657px;
     overflow:hidden;
     overflow-y:auto;
+}
+
+.groups-container {
+    display: flex;
+    flex-direction: row;
 }
