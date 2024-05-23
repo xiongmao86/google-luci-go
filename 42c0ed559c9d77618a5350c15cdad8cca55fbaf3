@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcbf04b_3a973d6d",
+        "filename": "cipd/client/cipd/resolver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-23T19:27:35Z",
+      "side": 1,
+      "message": "That is the plan.",
+      "parentUuid": "a8ce7f23_6ce2ac2c",
+      "revId": "42c0ed559c9d77618a5350c15cdad8cca55fbaf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99fe1d05_3f0aa9d5",
