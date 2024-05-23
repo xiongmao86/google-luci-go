@@ -18,6 +18,8 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"regexp"
+	"strings"
 	"time"
 
 	"github.com/golang/protobuf/proto"
@@ -196,10 +198,10 @@ func createVM(c context.Context, payload proto.Message) error {
 	}
 
 	// VMs paired with DUTs cannot rely on index for hostname uniqueness.
-	// Instead, we rely on timestamp see getUniqueID.
+	// Instead, we rely on the DUT name.
 	var hostname string
 	if task.DUT != "" {
-		hostname = task.Id
+		hostname = fmt.Sprintf("%s-%s", task.Id, getSuffix(c))
 	} else {
 		hostname = fmt.Sprintf("%s-%d-%s", task.Prefix, task.Index, getSuffix(c))
 	}
@@ -355,12 +357,6 @@ func expandConfig(c context.Context, payload proto.Message) error {
 	return nil
 }
 
-// getUniqueID returns a unique ID based on Unix time in milliseconds.
-func getUniqueID(c context.Context, prefix string) string {
-	ms := clock.Now(c).UnixMilli()
-	return fmt.Sprintf("%s-%d-%s", prefix, ms, getSuffix(c))
-}
-
 // createTasksPerDUT returns a slice of CreateVM tasks based on config.Duts.
 func createTasksPerDUT(c context.Context, vms []*model.VM, cfg *model.Config, expandTime *timestamppb.Timestamp) ([]*tq.Task, error) {
 	logging.Debugf(c, "CloudBots flow entered for config %s", cfg.Config.Prefix)
@@ -378,9 +374,12 @@ func createTasksPerDUT(c context.Context, vms []*model.VM, cfg *model.Config, ex
 			logging.Debugf(c, "the DUT %s is already assigned to an existing VM %s, skipping", dut, vm)
 			continue
 		}
+		// The max length for VMs name is 63 chars.
+		// Setting abbreviate output to 40 chars max should give us some breathing room.
+		id := fmt.Sprintf("%s-%s", cfg.Config.Prefix, abbreviate(dut, 40))
 		t = append(t, &tq.Task{
 			Payload: &tasks.CreateVM{
-				Id:               getUniqueID(c, cfg.Config.Prefix),
+				Id:               id,
 				Attributes:       cfg.Config.Attributes,
 				Config:           cfg.ID,
 				ConfigExpandTime: expandTime,
@@ -487,4 +486,62 @@ func reportQuota(c context.Context, payload proto.Message) error {
 		}
 	}
 	return nil
+}
+
+// This logic is imported as is from drone-agent.
+// 52964da819cb32f08362c49d12686aea57a33863:go/src/infra/cmd/drone-agent/internal/bot/drone.go;l=106
+
+// abbreviate takes a hostname that is dash-delimited and abbreviates each dash-delimited word.
+// If the hostname contains no dashes at all, we abbreviate the raw hostname.
+// abbreviate will never return a string longer than n.
+//
+// E.g. abbreviate("abc123-def456", ...) === "a123-d456"
+//
+//	abbreviate("aaaaaaaa", ...) === "aaaaaaaa"
+//
+// See b:218349208 for details. Hostnames that are too long cause the generated names of unix domain sockets
+// to exceed the current 104-byte limit.
+func abbreviate(str string, n int) string {
+	if !strings.Contains(str, "-") {
+		return truncate(str, n)
+	}
+	words := strings.Split(str, "-")
+	for i := range words {
+		words[i] = abbreviateWord(words[i])
+	}
+	out := strings.Join(words, "-")
+	return truncate(out, n)
+}
+
+// truncate returns a suffix of a string of length at most n.
+// truncate returns the entire string if given a non-positive value for n.
+func truncate(str string, n int) string {
+	if n <= 0 {
+		return str
+	}
+	stop := len(str)
+	if n < stop {
+		stop = n
+	}
+	return str[:stop]
+}
+
+// numericalSuffixes include numbers like 12 and pseudo-numbers like 14a.
+var numericalSuffix = regexp.MustCompile(`[0-9]+[a-z]?\z`)
+
+// abbreviateWord takes a word and unconditionally takes the first character and takes any
+// numeric suffix.
+//
+// E.g. "chromeos4478" --> "c4478"
+func abbreviateWord(word string) string {
+	if len(word) == 0 {
+		return ""
+	}
+	first := word[0]
+	suffix := numericalSuffix.FindString(word)
+	// The suffix and first character might overlap.
+	if len(suffix) == len(word) {
+		return word
+	}
+	return string(first) + suffix
 }

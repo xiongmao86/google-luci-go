@@ -824,11 +824,5 @@ func TestQueues(t *testing.T) {
 			})
 		})
 
-		Convey("getUniqueID", func() {
-			c, _ = testclock.UseTime(c, testclock.TestRecentTimeUTC)
-			c = mathrand.Set(c, rand.New(rand.NewSource(1)))
-			id := getUniqueID(c, "prefix")
-			So(id, ShouldEqual, "prefix-1454472306000-fpll")
-		})
 	})
 }
