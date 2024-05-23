@@ -71,6 +71,7 @@ require (
 	github.com/smarty/assertions v1.15.1
 	github.com/smartystreets/goconvey v1.8.1
 	github.com/vmihailenco/msgpack/v5 v5.3.5
+	github.com/wamuir/graft v0.8.1
 	github.com/yosuke-furukawa/json5 v0.1.1
 	github.com/yuin/gopher-lua v1.1.0
 	go.opentelemetry.io/contrib/detectors/gcp v1.23.0
@@ -103,6 +104,8 @@ require (
 	google.golang.org/protobuf v1.33.0
 	gopkg.in/yaml.v2 v2.4.0
 )
+
+require github.com/dgryski/go-farm v0.0.0-20200201041132-a6ae2369ad13
 
 require (
 	cloud.google.com/go v0.112.0 // indirect
