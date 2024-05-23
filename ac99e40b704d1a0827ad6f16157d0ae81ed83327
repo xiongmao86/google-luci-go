@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e34481_81324cd6",
+        "filename": "cipd/client/cipd/resolver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-05-23T19:47:46Z",
+      "side": 1,
+      "message": "drop comment (and next line comment)",
+      "range": {
+        "startLine": 61,
+        "startChar": 51,
+        "endLine": 61,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac2c2c81_2a1ce067",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cipd/client/cipd/resolver.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\tresolving promise.Map[unresolvedPkg, common.Pin]\n\tverifying promise.Map[common.Pin, struct{}]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac99e40b704d1a0827ad6f16157d0ae81ed83327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
