@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a6c682_1a056a26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-23T18:13:48Z",
+      "side": 1,
+      "message": "PTAL.\n\nFor some reason (maybe I made a mistake when changing branch parents?), the actual duplication check has been added in https://crrev.com/c/5556304/4/buildbucket/appengine/internal/config/config.go#120. So this CL now only adds a test and a comment in proto.",
+      "revId": "2c813955689c5dcaba35af0dc65f84583237cd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
