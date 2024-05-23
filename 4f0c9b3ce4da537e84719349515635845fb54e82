@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41384484_5b7b1933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-23T23:24:06Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "4f0c9b3ce4da537e84719349515635845fb54e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fc932f_10eb0af9",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-23T23:24:06Z",
+      "side": 1,
+      "message": "nits: just alternative code which can be easier to read and cover cases where we have later after numbers.\n\ntested on \nabc123-def456 - \u003ea123-d456\nabc123 - \u003ea123\ncrossk-chromeos8-row10-rack2-host32-labstation1as - \u003ec-c8-r10-r2-h32-l1a\ncrossk-chromeos---row10-rack2-host32-labstation1as - \u003ec-c-r10-r2-h32-l1a\n\n```\nfunc abbreviate(str string, n int) string {\n\tvar r []rune\n\tll :\u003d false // last append letter\n\tld :\u003d false // last append dash\n\tfor _, e :\u003d range str {\n\t\tif len(r) \u003d\u003d n {\n\t\t\tbreak\n\t\t}\n\t\tif e \u003e\u003d 48 \u0026\u0026 e \u003c\u003d 57 {\n\t\t\tld \u003d false\n\t\t\tll \u003d false\n\t\t\t// that is  number\n\t\t\tr \u003d append(r, e)\n\n\t\t} else if e \u003d\u003d \u0027-\u0027 {\n\t\t\tll \u003d false\n\t\t\tif ld {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tr \u003d append(r, e)\n\t\t\tld \u003d true\n\t\t} else if !ll {\n\t\t\tld \u003d false\n\t\t\tr \u003d append(r, e)\n\t\t\tll \u003d true\n\t\t}\n\n\t}\n\treturn string(r)\t\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "5895aaf7_d9e2aef1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gce/appengine/backend/queues.go",
+              "range": {
+                "startLine": 505,
+                "startChar": 0,
+                "endLine": 545,
+                "endChar": 0
+              },
+              "replacement": "\tvar r []rune\n\tll :\u003d false // last append letter\n\tld :\u003d false // last digit\n\tfor _, c :\u003d range str {\n\t\tif c \u003d\u003d \u0027-\u0027 {\n\t\t\tif ll {\n\t\t\t\tr \u003d append(r, \u0027-\u0027)\n\t\t\t}\n\t\t\tll \u003d false\n\t\t\tld \u003d false\n\t\t\tcontinue\n\t\t}\n\t\tif c \u003e\u003d \u00270\u0027 \u0026\u0026 c \u003c\u003d \u00279\u0027 {\n\t\t\tif !ld {\n\t\t\t\tr \u003d append(r, c)\n\t\t\t}\n\t\t\tld \u003d true\n\t\t\tll \u003d false\n\t\t\tcontinue\n\t\t}\n\t\tif c \u003e\u003d \u0027a\u0027 \u0026\u0026 c \u003c\u003d \u0027z\u0027 {\n\t\t\tr \u003d append(r, c)\n\t\t\tll \u003d true\n\t\t\tld \u003d false\n\t\t\tcontinue\n\t\t}\n\t\tif c \u003e\u003d \u0027A\u0027 \u0026\u0026 c \u003c\u003d \u0027Z\u0027 {\n\t\t\tr \u003d append(r, c)\n\t\t\tll \u003d true\n\t\t\tld \u003d false\n\t\t\tcontinue\n\t\t}\n"
+            },
+            {
+              "path": "gce/appengine/backend/queues.go",
+              "range": {
+                "startLine": 546,
+                "startChar": 0,
+                "endLine": 547,
+                "endChar": 0
+              },
+              "replacement": "\treturn string(r)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f0c9b3ce4da537e84719349515635845fb54e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f7eb1a_4c05b1be",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-23T23:24:06Z",
+      "side": 1,
+      "message": "nits:  not really needed as we do not have this cases.",
+      "range": {
+        "startLine": 505,
+        "startChar": 1,
+        "endLine": 507,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0969295_a0b02d82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gce/appengine/backend/queues.go",
+              "range": {
+                "startLine": 505,
+                "startChar": 0,
+                "endLine": 508,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4f0c9b3ce4da537e84719349515635845fb54e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
