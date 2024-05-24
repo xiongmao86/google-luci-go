@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86466e0_9986ac56",
+        "filename": "milo/ui/src/authdb/testing_tools/mocks/group_individual_mock.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-24T05:40:13Z",
+      "side": 1,
+      "message": "This should be test data, e.g. `user:joe.bloggs@example.com`",
+      "revId": "0f7fd4df3ec29947cd5aff2bd0899c05af361d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
