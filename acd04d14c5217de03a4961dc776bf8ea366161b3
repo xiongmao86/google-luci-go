@@ -70,6 +70,30 @@
       },
       "revId": "acd04d14c5217de03a4961dc776bf8ea366161b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "720990df_f500a461",
+        "filename": "gce/api/quotas/v1/quotas.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-05-24T00:11:25Z",
+      "side": 1,
+      "message": "addressed by https://crrev.com/c/5563930",
+      "parentUuid": "2315a47c_72cd8669",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "acd04d14c5217de03a4961dc776bf8ea366161b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
