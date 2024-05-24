@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0d80a2_3e189dfb",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "I think it has a reasonable risk, since it goes into the code flow that we didn\u0027t execute before.\n\nI can do this, but I would prefer to add a TODO now and fix it in a different CL, since this CL also carries some risks.",
+      "parentUuid": "64f04954_f9684f88",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6751b563_696a835c",
@@ -112,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3749e597_9721ac6d",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "Thanks. I didn\u0027t know that.",
+      "parentUuid": "6751b563_696a835c",
+      "range": {
+        "startLine": 366,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 0
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e4c7cfc_13630766",
@@ -125,6 +167,24 @@
       "writtenOn": "2024-05-23T02:51:08Z",
       "side": 1,
       "message": "High-level observation.\n- This design has elected to store instructions and the graph, and then compute the the instruction inheritances at runtime.\n- An alternative design might have been to store the resolved instruction names for each invocation.\n\nThis current design is probably overall more flexible if Instructions gain additional filters (e.g. on the test name).",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16cc3090_36973ca8",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "The main reason why I chose to store intermediate result (i.e. instructions and graph) instead of the end result (resolved instruction name) was because there is possibility that we need to do union of 2 ReachableInvocations.\n\n- If we have ReachableInvocations a -\u003e c\n- We need to union with the ReachableInvocations b-\u003ec\n\nStoring the end result will make it hard to do union for intructions, if it is through multiple paths.\n\nAlso as you mentioned, it is easier to support more filter in the future.",
+      "parentUuid": "0e4c7cfc_13630766",
       "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -323,6 +383,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc979ee_1d98324b",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8a9df1c_95c21e54",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32aea59_81d5bfb2",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "Yes, another alternative was to add\n\n```\nIncludedInvocationIDs []invocations.ID\n```\n\nto ReachableInvocation. I think both approach works and it does not makes much of a difference in implementation details.\n\nI chose storing the map separately for the ease of seeing the complete graph and testing, but I think storing in the ReachableInvocation may have better readability. Let me update to store in ReachableInvocation.",
+      "parentUuid": "df47c26e_67fdb36a",
+      "range": {
+        "startLine": 68,
+        "startChar": 32,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88472a87_0913e9f4",
@@ -360,6 +468,30 @@
           ]
         }
       ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f71e99_18c71d16",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "I think I will store the \"edges\" in ReachableInvocation, then we will not have this problem.",
+      "parentUuid": "88472a87_0913e9f4",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 3
+      },
       "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -417,6 +549,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16ec50e1_f765b881",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "I think I will store the \"edges\" in ReachableInvocation, then we will not have this problem.",
+      "parentUuid": "2815f3fe_bf2d69d8",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d870f07_a815e227",
         "filename": "resultdb/internal/invocations/graph/reachable.go",
         "patchSetId": 10
@@ -452,6 +608,30 @@
           ]
         }
       ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5e59cb_fbfde43c",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T02:51:00Z",
+      "side": 1,
+      "message": "Agreed that we should introduce determinism here.\n\nDo you know if a child invocation always have a higher invocation ID than its parent invocation ID? (since it is created later)\n\nI think we will not guarantee which instruction we will pick if an invocation has many instruction (we\u0027ll push that responsibility to the user to make sure only at most 1 instruction per invocation).",
+      "parentUuid": "0d870f07_a815e227",
+      "range": {
+        "startLine": 198,
+        "startChar": 25,
+        "endLine": 198,
+        "endChar": 38
+      },
       "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
