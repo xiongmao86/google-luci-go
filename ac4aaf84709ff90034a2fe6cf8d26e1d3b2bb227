@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c4aaa5e6_7fd79915",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-24T22:03:26Z",
+      "side": 1,
+      "message": "My comment was not entirely correct, but this complication still exists. It happens when the length of the full result set is an integer number of pages.\n\nLet\u0027s forget about timestamps and details of Swarming entity keys for a moment. What we are doing (essentially) is just listing entities by ID, changing the range of the query with every page.\n\nImagine we have entities 1, 2, 3, 4, 5, 6. And the original query is `2 \u003c ID \u003c\u003d 6`, and we use the page size \u003d 2.\n\nThe first query would be `2 \u003c ID \u003c\u003d 6` and we\u0027ll pick first 2 results: 3, 4.\nThe second query would now be `4 \u003c ID \u003c\u003d 6` and we\u0027ll pick first 2 results: 5, 6.\n\nThis is the last page, but the fetching client doesn\u0027t know about it yet [1], so it makes the next query: `6 \u003c ID \u003c\u003d 6`. This query fails with ErrNullQuery (because an ID can\u0027t be more that 6 and less or equal to 6 at the same time). Instead it should return an empty list of results, indicating to the client this is the end.\n\nNote that client doesn\u0027t \"see\" this so clearly on the client side. They see opaque encrypted cursor. They also don\u0027t know how entity IDs relate to the timestamp.\n\nI\u0027ve added a unit test that exercises this situation.\n\n[1]: it seems all our Go datastore cursors work this way, even \"normal\" ones. Python does something differently and it manages to notice the last page sooner (it probably fetches +1 result or something). We can probably improve this in Go as well, but:\n1. As far as I can tell, it worked like that for ages and no one noticed.\n2. I think empty pages are technically allowed. They also also inevitable if deletions are allowed.\n3. Improving it will likely be non-trivial.",
+      "parentUuid": "5df30fe8_3f975a29",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1324e5b_8adebfa5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-23T00:48:15Z",
       "side": 1,
       "message": "nit: than",
+      "range": {
+        "startLine": 847,
+        "startChar": 39,
+        "endLine": 847,
+        "endChar": 43
+      },
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3998d9df_39267d9b",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-24T22:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "740c88ea_0eab4df3",
       "range": {
         "startLine": 847,
         "startChar": 39,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0dd65b_15e57b6f",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-24T22:03:26Z",
+      "side": 1,
+      "message": "I think original datastore cursor API allows this kind of stuff, but this is rarely used feature. Changed to return an error.",
+      "parentUuid": "049e66c6_63949789",
+      "range": {
+        "startLine": 899,
+        "startChar": 29,
+        "endLine": 899,
+        "endChar": 71
+      },
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "346b9939_95968274",
@@ -118,6 +190,30 @@
       "writtenOn": "2024-05-23T00:48:15Z",
       "side": 1,
       "message": "nit: Note",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "ac4aaf84709ff90034a2fe6cf8d26e1d3b2bb227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48555e85_20b0a81f",
+        "filename": "swarming/server/rpcs/bots_list_bot_tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-24T22:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346b9939_95968274",
       "range": {
         "startLine": 108,
         "startChar": 34,
