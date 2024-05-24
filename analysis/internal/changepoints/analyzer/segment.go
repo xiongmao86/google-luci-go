@@ -86,11 +86,14 @@ type Counts struct {
 	// The total number of test runs.
 	TotalRuns int64
 
-	// The number of verdicts which had only unexpected test results.
-	UnexpectedVerdicts int64
-	// The number of verdicts that had both unexpected and expected
+	// The number of source verdicts which had only unexpected test results.
+	// Excludes pending_source_verdict (if any).
+	UnexpectedSourceVerdicts int64
+	// The number of source verdicts that had both unexpected and expected
 	// test results.
-	FlakyVerdicts int64
-	// The total number of verdicts.
-	TotalVerdicts int64
+	// Excludes pending_source_verdict (if any).
+	FlakySourceVerdicts int64
+	// The total number of source verdicts.
+	// Excludes pending_source_verdict (if any).
+	TotalSourceVerdicts int64
 }
