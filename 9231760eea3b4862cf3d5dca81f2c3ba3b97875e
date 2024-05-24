@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d165b5_4e59fbf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T03:08:04Z",
+      "side": 1,
+      "message": "nit: typo",
+      "revId": "9231760eea3b4862cf3d5dca81f2c3ba3b97875e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58f4979_3c7ed189",
+        "filename": "analysis/internal/ingestion/join/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T03:08:04Z",
+      "side": 1,
+      "message": "confirming we rolled out the ResultDB side changes that pass this? (does not block this CL, but does block code depending on this value)",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bdeaddf4_1abce171",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/invocation.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\tResultdbHost: conf.ResultDBHost,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9231760eea3b4862cf3d5dca81f2c3ba3b97875e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
