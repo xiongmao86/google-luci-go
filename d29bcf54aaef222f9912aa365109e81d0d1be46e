@@ -104,6 +104,24 @@
       "parentUuid": "cdc6c354_a5bcdf66",
       "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbba79c_123cede6",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-24T02:22:13Z",
+      "side": 1,
+      "message": "yes, I use it now, I can navigate between milo and luci analysis UIs and it respects all of them. IT also works with Testhaus and all other projects. It was recommended for mono-repo\u0027s",
+      "parentUuid": "ad8256f3_b6390c0b",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
