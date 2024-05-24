@@ -268,9 +268,9 @@ func isOutOfOrderAndShouldBeDiscarded(tvb *testvariantbranch.Entry, src *pb.Sour
 		return false
 	}
 	position := sources.CommitPosition(src)
-	hotVerdicts := tvb.InputBuffer.HotBuffer.Verdicts
-	coldVerdicts := tvb.InputBuffer.ColdBuffer.Verdicts
-	minPos := math.MaxInt
+	hotVerdicts := tvb.InputBuffer.HotBuffer.Runs
+	coldVerdicts := tvb.InputBuffer.ColdBuffer.Runs
+	minPos := int64(math.MaxInt64)
 	if len(hotVerdicts) > 0 && minPos > hotVerdicts[0].CommitPosition {
 		minPos = hotVerdicts[0].CommitPosition
 	}
@@ -303,11 +303,13 @@ func insertIntoInputBuffer(tvb *testvariantbranch.Entry, tv *rdbpb.TestVariant, 
 		}
 	}
 
-	pv, err := testvariantbranch.ToPositionVerdict(tv, payload, duplicateMap, src)
+	runs, err := testvariantbranch.ToRuns(tv, payload, duplicateMap, src)
 	if err != nil {
 		return nil, err
 	}
-	tvb.InsertToInputBuffer(pv)
+	for _, run := range runs {
+		tvb.InsertToInputBuffer(run)
+	}
 	return tvb, nil
 }
 
