@@ -16,6 +16,7 @@ package graph
 
 import (
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 	"testing"
@@ -23,14 +24,15 @@ import (
 	"cloud.google.com/go/spanner"
 	"github.com/gomodule/redigo/redis"
 
+	"go.chromium.org/luci/server/redisconn"
+	"go.chromium.org/luci/server/span"
+
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
-	"go.chromium.org/luci/server/redisconn"
-	"go.chromium.org/luci/server/span"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -68,7 +70,8 @@ func TestReachable(t *testing.T) {
 			expected := ReachableInvocations{
 				Invocations: map[invocations.ID]ReachableInvocation{
 					"a": {
-						Realm: insert.TestRealm,
+						Realm:                 insert.TestRealm,
+						IncludedInvocationIDs: []invocations.ID{},
 					},
 				},
 				Sources: make(map[SourceHash]*pb.Sources),
@@ -87,8 +90,9 @@ func TestReachable(t *testing.T) {
 				testutil.MustApply(ctx, node("a", withSources(1))...)
 
 				expected.Invocations["a"] = ReachableInvocation{
-					Realm:      insert.TestRealm,
-					SourceHash: HashSources(sources(1)),
+					Realm:                 insert.TestRealm,
+					SourceHash:            HashSources(sources(1)),
+					IncludedInvocationIDs: []invocations.ID{},
 				}
 				expected.Sources[HashSources(sources(1))] = sources(1)
 
@@ -109,18 +113,21 @@ func TestReachable(t *testing.T) {
 			expected := ReachableInvocations{
 				Invocations: map[invocations.ID]ReachableInvocation{
 					"a": {
-						HasTestExonerations: true,
-						Realm:               insert.TestRealm,
-						SourceHash:          HashSources(sources(1)),
+						HasTestExonerations:   true,
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{"b", "c"},
 					},
 					"b": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(1)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{},
 					},
 					"c": {
-						HasTestResults:      true,
-						HasTestExonerations: true,
-						Realm:               insert.TestRealm,
+						HasTestResults:        true,
+						HasTestExonerations:   true,
+						Realm:                 insert.TestRealm,
+						IncludedInvocationIDs: []invocations.ID{},
 					},
 				},
 				Sources: map[SourceHash]*pb.Sources{
@@ -143,19 +150,22 @@ func TestReachable(t *testing.T) {
 			expected := ReachableInvocations{
 				Invocations: map[invocations.ID]ReachableInvocation{
 					"a": {
-						HasTestExonerations: true,
-						Realm:               insert.TestRealm,
-						SourceHash:          HashSources(sources(1)),
+						HasTestExonerations:   true,
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{"b"},
 					},
 					"b": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(1)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{"c"},
 					},
 					"c": {
-						HasTestResults:      true,
-						HasTestExonerations: true,
-						Realm:               insert.TestRealm,
-						SourceHash:          HashSources(sources(1)),
+						HasTestResults:        true,
+						HasTestExonerations:   true,
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{},
 					},
 				},
 				Sources: map[SourceHash]*pb.Sources{
@@ -194,28 +204,34 @@ func TestReachable(t *testing.T) {
 			expected := ReachableInvocations{
 				Invocations: map[invocations.ID]ReachableInvocation{
 					"a": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(1)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{"b1", "c", "d"},
 					},
 					"b1": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(1)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{"b2"},
 					},
 					"b2": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(1)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(1)),
+						IncludedInvocationIDs: []invocations.ID{"e"},
 					},
 					"c": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(2)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(2)),
+						IncludedInvocationIDs: []invocations.ID{"e"},
 					},
 					"d": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(3)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(3)),
+						IncludedInvocationIDs: []invocations.ID{"e"},
 					},
 					"e": {
-						Realm:      insert.TestRealm,
-						SourceHash: HashSources(sources(2)),
+						Realm:                 insert.TestRealm,
+						SourceHash:            HashSources(sources(2)),
+						IncludedInvocationIDs: []invocations.ID{},
 					},
 				},
 				Sources: map[SourceHash]*pb.Sources{
@@ -238,10 +254,12 @@ func TestReachable(t *testing.T) {
 			expected := ReachableInvocations{
 				Invocations: map[invocations.ID]ReachableInvocation{
 					"a": {
-						Realm: insert.TestRealm,
+						Realm:                 insert.TestRealm,
+						IncludedInvocationIDs: []invocations.ID{"b"},
 					},
 					"b": {
-						Realm: insert.TestRealm,
+						Realm:                 insert.TestRealm,
+						IncludedInvocationIDs: []invocations.ID{"a"},
 					},
 				},
 				Sources: map[SourceHash]*pb.Sources{},
@@ -253,8 +271,10 @@ func TestReachable(t *testing.T) {
 		Convey(`a -> [100 invocations]`, func() {
 			nodes := [][]*spanner.Mutation{}
 			nodeSet := []invocations.ID{}
+			childInvs := []invocations.ID{}
 			for i := 0; i < 100; i++ {
 				name := invocations.ID("b" + strconv.FormatInt(int64(i), 10))
+				childInvs = append(childInvs, name)
 				nodes = append(nodes, node(name, nil))
 				nodes = append(nodes, insert.TestResults(string(name), "testID", nil, pb.TestStatus_SKIP))
 				nodes = append(nodes, insert.TestExonerations(name, "testID", nil, pb.ExonerationReason_NOT_CRITICAL))
@@ -264,15 +284,22 @@ func TestReachable(t *testing.T) {
 			testutil.MustApply(ctx, testutil.CombineMutations(
 				nodes...,
 			)...)
+
+			sort.Slice(childInvs, func(i, j int) bool {
+				return childInvs[i] < childInvs[j]
+			})
 			expectedInvs := NewReachableInvocations()
 			expectedInvs.Invocations["a"] = ReachableInvocation{
-				Realm: insert.TestRealm,
+				Realm:                 insert.TestRealm,
+				IncludedInvocationIDs: childInvs,
 			}
+
 			for _, id := range nodeSet {
 				expectedInvs.Invocations[id] = ReachableInvocation{
-					HasTestResults:      true,
-					HasTestExonerations: true,
-					Realm:               insert.TestRealm,
+					HasTestResults:        true,
+					HasTestExonerations:   true,
+					Realm:                 insert.TestRealm,
+					IncludedInvocationIDs: []invocations.ID{},
 				}
 			}
 			So(mustRead("a"), ShouldResembleReachable, expectedInvs)
@@ -381,15 +408,35 @@ func TestReachCache(t *testing.T) {
 			HasTestResults:      true,
 			HasTestExonerations: true,
 			Realm:               insert.TestRealm,
+			Instructions: &pb.Instructions{
+				Instructions: []*pb.Instruction{
+					{
+						Id:   "instruction0",
+						Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+						InstructionFilter: &pb.InstructionFilter{
+							FilterType: &pb.InstructionFilter_InvocationIds{
+								InvocationIds: &pb.InstructionFilterByInvocationID{
+									InvocationIds: []string{
+										"inv1",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			IncludedInvocationIDs: []invocations.ID{"a", "b"},
 		}
 		invs.Invocations["a"] = ReachableInvocation{
-			HasTestResults: true,
-			Realm:          insert.TestRealm,
-			SourceHash:     HashSources(source1),
+			HasTestResults:        true,
+			Realm:                 insert.TestRealm,
+			SourceHash:            HashSources(source1),
+			IncludedInvocationIDs: []invocations.ID{},
 		}
 		invs.Invocations["b"] = ReachableInvocation{
-			HasTestExonerations: true,
-			Realm:               insert.TestRealm,
+			HasTestExonerations:   true,
+			Realm:                 insert.TestRealm,
+			IncludedInvocationIDs: []invocations.ID{},
 		}
 
 		Convey(`Read`, func() {
@@ -398,7 +445,7 @@ func TestReachCache(t *testing.T) {
 			So(err, ShouldBeNil)
 			actual, err := cache.Read(ctx)
 			So(err, ShouldBeNil)
-			So(actual, ShouldResemble, invs)
+			So(actual, ShouldResembleProto, invs)
 			So(conn.received, ShouldResemble, [][]any{
 				{"GET", "reach4:inv"},
 			})
@@ -420,7 +467,7 @@ func TestReachCache(t *testing.T) {
 			})
 			actual, err := unmarshalReachableInvocations(conn.received[0][2].([]byte))
 			So(err, ShouldBeNil)
-			So(actual, ShouldResemble, invs)
+			So(actual, ShouldResembleProto, invs)
 		})
 	})
 }
