@@ -250,6 +250,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d00aefe_80133d8f",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T04:08:55Z",
+      "side": 1,
+      "message": "Agree, going to artifact_id and then dropping artifact_shard column seems like the way to go.\n\n\u003e Question for Patrick: Can we change the cluster columns without dropping the whole table?\n\nYes, we can make changes to cluster columns after table creation. I even added support to schema applier for it (although you will be the first to test it 😊).\nTo do this:\n- Update your clustering settings on your bigquery.TableMetadata object passed to schema applier [1]\n- Increment the MetadataVersionKey label on the same object. This versioning scheme avoids canary and stable deployments fighting with each other about table schema, the later schema version will always win.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/artifactexporter/schema.go;l\u003d56",
+      "parentUuid": "3401cc16_04a51446",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "193a4cdb_3c5be7c5",
         "filename": "resultdb/internal/artifacts/passing_hashes.go",
         "patchSetId": 5
