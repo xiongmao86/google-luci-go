@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780ef417_c5d6219b",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-24T01:35:48Z",
+      "side": 1,
+      "message": "what does this one do?",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc6c354_a5bcdf66",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-24T01:35:48Z",
+      "side": 1,
+      "message": "I like this action in conjunction to this one:\n\n```\n    \"editor.codeActionsOnSave\": {\n        \"source.fixAll.eslint\": \"explicit\"\n    },\n```",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196f1cdd_c5499443",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-24T01:35:48Z",
+      "side": 1,
+      "message": "this is a better one actually:\n\n```\n    \"eslint.workingDirectories\": [\n        { \n            \"mode\": \"auto\"\n        }\n    ],\n```\n\nThe directories are detected based on the closest eslint config",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
