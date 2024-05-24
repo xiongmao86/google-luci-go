@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "365f4a97_5081a5b5",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-24T02:12:03Z",
+      "side": 1,
+      "message": "In prevents automated test execution.\nIn our case this is not great because we have a slow transpilation step.\nThis is explained above.",
+      "parentUuid": "780ef417_c5d6219b",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc6c354_a5bcdf66",
@@ -48,6 +66,42 @@
       "writtenOn": "2024-05-24T01:35:48Z",
       "side": 1,
       "message": "this is a better one actually:\n\n```\n    \"eslint.workingDirectories\": [\n        { \n            \"mode\": \"auto\"\n        }\n    ],\n```\n\nThe directories are detected based on the closest eslint config",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8256f3_b6390c0b",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-24T02:12:03Z",
+      "side": 1,
+      "message": "I haven\u0027t tried that one. Does it work when you open luci as the root directory?",
+      "parentUuid": "196f1cdd_c5499443",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed98e987_e5c0527b",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-24T02:12:03Z",
+      "side": 1,
+      "message": "forgot to mention that. added.",
+      "parentUuid": "cdc6c354_a5bcdf66",
       "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
