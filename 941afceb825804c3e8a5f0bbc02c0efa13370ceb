@@ -656,6 +656,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f79ea563_e3f8fbb1",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T03:05:13Z",
+      "side": 1,
+      "message": "\u003e Do you know if a child invocation always have a higher invocation ID than its parent invocation ID? (since it is created later)\n\nI do not think so, the most obvious reasons are that:\n- invocations can come from different namespaces (e.g. build and task) and even if order is incrementing inside a namespace, this need not hold between them... (although task \u003e build)\n- recycled invocations in chrome mean that the child may have been a task that ran in the past.",
+      "parentUuid": "5a5e59cb_fbfde43c",
+      "range": {
+        "startLine": 198,
+        "startChar": 25,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7577780_f3429eb0",
         "filename": "resultdb/internal/proto/redis.proto",
         "patchSetId": 10
