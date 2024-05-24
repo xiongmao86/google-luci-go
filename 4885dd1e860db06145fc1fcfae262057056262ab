@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf92563_0817b717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-24T16:25:36Z",
+      "side": 1,
+      "message": "Cheers, thanks for the heads up. This will help our query performance as well.",
+      "parentUuid": "791b5cbd_88570890",
+      "revId": "4885dd1e860db06145fc1fcfae262057056262ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5173019e_26ef0e4f",
