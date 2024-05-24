@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9a9581_94f3db93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T05:28:34Z",
+      "side": 1,
+      "message": "Thanks! 😊",
+      "revId": "1b8207a79de785b6fb985c9cdeee62d8fe12c743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72cef4e_11e83d84",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T05:28:34Z",
+      "side": 1,
+      "message": "tiny nit: Please add a comment for exported public structs.",
+      "range": {
+        "startLine": 422,
+        "startChar": 5,
+        "endLine": 422,
+        "endChar": 30
+      },
+      "revId": "1b8207a79de785b6fb985c9cdeee62d8fe12c743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629444a9_fef31eae",
+        "filename": "resultdb/internal/services/exportnotifier/notifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T05:28:34Z",
+      "side": 1,
+      "message": "Can we make this the create time of the root invocation, and name the field RootCreateTime or something like that? 😊\n\nIt is more useful use the invocation root as the partition time, this gets all of its test results in the same partition...",
+      "range": {
+        "startLine": 181,
+        "startChar": 25,
+        "endLine": 181,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ffb8f881_fca279e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/exportnotifier/notifier.go",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tRootCreateTime:      root.CreateTime,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b8207a79de785b6fb985c9cdeee62d8fe12c743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd25ad7_7b36c27c",
+        "filename": "resultdb/internal/services/finalizer/finalizer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T05:28:34Z",
+      "side": 1,
+      "message": "nit: maybe just \u0027inv\u0027 for readability (scope of the variable is pretty modest and I am not sure there is much ambiguity about which invocation we are talking about in this context...)",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 29
+      },
+      "revId": "1b8207a79de785b6fb985c9cdeee62d8fe12c743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
