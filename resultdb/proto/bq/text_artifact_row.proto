@@ -93,4 +93,3 @@ message TextArtifactRow {
   // For invocation-level artifact, an this will be an empty string.
   string test_status = 15;
 }
-
