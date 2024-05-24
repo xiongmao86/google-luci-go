@@ -202,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9432f10_5d0a74a3",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T01:46:46Z",
+      "side": 1,
+      "message": "I think people are already using \":\" in their artifact ID, so tightening the artifact ID validation may be tough.\n\nI am wondering whether we should use clustered column \"artifact_shard\", or we should use only artifact_id. Surely artifact_shard can help a bit with the compression, but it is only better than artifact_id if the artifact size is bigger than a shard. Last time we checked it is only 0.01% of the cases.\n\nSo switching to artifact_id cluster column, we trade a bit of compression performance with the ease and query performance. This I think may be worthwhile.",
+      "parentUuid": "40f7a445_198afae0",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "193a4cdb_3c5be7c5",
         "filename": "resultdb/internal/artifacts/passing_hashes.go",
         "patchSetId": 5
