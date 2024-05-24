@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27dcced_eade1923",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-24T03:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d165b5_4e59fbf9",
+      "revId": "9231760eea3b4862cf3d5dca81f2c3ba3b97875e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e58f4979_3c7ed189",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "9231760eea3b4862cf3d5dca81f2c3ba3b97875e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b17256_1b83f260",
+        "filename": "analysis/internal/ingestion/join/invocation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-24T03:15:16Z",
+      "side": 1,
+      "message": "This value haven\u0027t been added to finalization pubsub yet. This rdbhost is hardcoded here https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/ingestion/join/join.go;l\u003d39?q\u003djoin.go\u0026ss\u003dchromium",
+      "parentUuid": "e58f4979_3c7ed189",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 14
+      },
       "revId": "9231760eea3b4862cf3d5dca81f2c3ba3b97875e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
