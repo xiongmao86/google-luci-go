@@ -207,6 +207,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86495b9c_e299c7d4",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16cc3090_36973ca8",
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df47c26e_67fdb36a",
@@ -449,6 +467,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cf2d67_fc134891",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d32aea59_81d5bfb2",
+      "range": {
+        "startLine": 68,
+        "startChar": 32,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88472a87_0913e9f4",
@@ -504,6 +546,30 @@
       "side": 1,
       "message": "I think I will store the \"edges\" in ReachableInvocation, then we will not have this problem.",
       "parentUuid": "88472a87_0913e9f4",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2ab51b_694edae8",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f71e99_18c71d16",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -579,6 +645,30 @@
       "side": 1,
       "message": "I think I will store the \"edges\" in ReachableInvocation, then we will not have this problem.",
       "parentUuid": "2815f3fe_bf2d69d8",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aed727e_81b63a20",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16ec50e1_f765b881",
       "range": {
         "startLine": 97,
         "startChar": 0,
@@ -678,6 +768,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fca1c2e_47da4289",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Added the determinism, however I think we can leave the priority for now and added later if really needed.",
+      "parentUuid": "f79ea563_e3f8fbb1",
+      "range": {
+        "startLine": 198,
+        "startChar": 25,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7577780_f3429eb0",
@@ -725,6 +839,30 @@
           ]
         }
       ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5457f6e2_9523e80a",
+        "filename": "resultdb/internal/proto/redis.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7577780_f3429eb0",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 47
+      },
       "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -790,6 +928,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93589b51_1e7de3b8",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "It\u0027s just because in case we need to add more information to the instruction later. I don\u0027t have anything specific in mind at the moment, but I\u0027d prefer having a separate message capturing the instruction information.",
+      "parentUuid": "2b5d1ed7_03bd272e",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 20
+      },
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e24d8d78_47b75ef2",
@@ -827,6 +989,30 @@
           ]
         }
       ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a556055_cd601e6b",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e24d8d78_47b75ef2",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 25
+      },
       "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -872,6 +1058,24 @@
           ]
         }
       ],
+      "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ece3086_3cc21322",
+        "filename": "resultdb/util/instructions.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T05:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dcfa5aa_55b75224",
       "revId": "941afceb825804c3e8a5f0bbc02c0efa13370ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
