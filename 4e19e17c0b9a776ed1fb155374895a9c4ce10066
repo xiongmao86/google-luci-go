@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa467ecb_be863bb1",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-24T04:06:50Z",
+      "side": 1,
+      "message": "Q: why do we need this?",
+      "range": {
+        "startLine": 175,
+        "startChar": 48,
+        "endLine": 175,
+        "endChar": 64
+      },
+      "revId": "4e19e17c0b9a776ed1fb155374895a9c4ce10066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b093a2ff_3f1a2e69",
+        "filename": "milo/ui/src/monitoring/util/server_json.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-24T04:06:50Z",
+      "side": 1,
+      "message": "Q: does the server now return objects with both snake_case and camelCase properties?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "4e19e17c0b9a776ed1fb155374895a9c4ce10066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
