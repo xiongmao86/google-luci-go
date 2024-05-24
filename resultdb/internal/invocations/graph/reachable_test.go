@@ -17,11 +17,12 @@ package graph
 import (
 	"testing"
 
-	. "github.com/smartystreets/goconvey/convey"
-
-	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/testutil"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestReachableInvocations(t *testing.T) {
@@ -90,6 +91,166 @@ func TestReachableInvocations(t *testing.T) {
 			invIDs, err := invs.WithExonerationsIDSet()
 			So(err, ShouldBeNil)
 			So(invIDs, ShouldResemble, invocations.NewIDSet("0", "2", "4"))
+		})
+	})
+	Convey(`Union`, t, func() {
+		a := NewReachableInvocations()
+		a.Invocations = map[invocations.ID]ReachableInvocation{
+			"inv1": {},
+		}
+		a.Sources = map[SourceHash]*pb.Sources{
+			"hash1": {},
+		}
+		a.IncludedInvocations = map[invocations.ID][]invocations.ID{
+			"a": {"b", "c"},
+			"b": {"d"},
+		}
+		b := NewReachableInvocations()
+		b.Invocations = map[invocations.ID]ReachableInvocation{
+			"inv2": {},
+		}
+		b.Sources = map[SourceHash]*pb.Sources{
+			"hash2": {},
+		}
+		b.IncludedInvocations = map[invocations.ID][]invocations.ID{
+			"a": {"e", "b"},
+			"c": {"f"},
+		}
+		a.Union(b)
+		So(a, ShouldResembleProto, ReachableInvocations{
+			Invocations: map[invocations.ID]ReachableInvocation{
+				"inv1": {},
+				"inv2": {},
+			},
+			Sources: map[SourceHash]*pb.Sources{
+				"hash1": {},
+				"hash2": {},
+			},
+			IncludedInvocations: map[invocations.ID][]invocations.ID{
+				"a": {"b", "c", "e"},
+				"b": {"d"},
+				"c": {"f"},
+			},
+		})
+	})
+	Convey(`InstructionMap`, t, func() {
+		invs := NewReachableInvocations()
+
+		invs.IncludedInvocations = map[invocations.ID][]invocations.ID{
+			invocations.ID("inv0"): {
+				invocations.ID("inv1"),
+				invocations.ID("inv2"),
+				invocations.ID("inv6"),
+				invocations.ID("inv8"),
+			},
+			invocations.ID("inv1"): {
+				invocations.ID("inv3"),
+			},
+			invocations.ID("inv2"): {
+				invocations.ID("inv4"),
+				invocations.ID("inv5"),
+			},
+			invocations.ID("inv6"): {
+				invocations.ID("inv7"),
+			},
+		}
+
+		invs.Invocations["inv0"] = ReachableInvocation{
+			Instructions: &pb.Instructions{
+				Instructions: []*pb.Instruction{
+					{
+						Id:   "instruction0",
+						Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+						InstructionFilter: &pb.InstructionFilter{
+							FilterType: &pb.InstructionFilter_InvocationIds{
+								InvocationIds: &pb.InstructionFilterByInvocationID{
+									InvocationIds: []string{
+										"inv1",
+									},
+									// Recursive. Should affect inv1, inv3.
+									Recursive: true,
+								},
+							},
+						},
+					},
+					{
+						Id:   "instruction1",
+						Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+						InstructionFilter: &pb.InstructionFilter{
+							FilterType: &pb.InstructionFilter_InvocationIds{
+								InvocationIds: &pb.InstructionFilterByInvocationID{
+									InvocationIds: []string{
+										// Not recursive. Should only affect inv6, not inv7.
+										"inv6",
+									},
+								},
+							},
+						},
+					},
+					{
+						Id: "instruction2",
+						// Step instruction should have no effect
+						Type: pb.InstructionType_STEP_INSTRUCTION,
+					},
+					{
+						Id:   "instruction3",
+						Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+						InstructionFilter: &pb.InstructionFilter{
+							FilterType: &pb.InstructionFilter_InvocationIds{
+								InvocationIds: &pb.InstructionFilterByInvocationID{
+									InvocationIds: []string{
+										"some non existent instruction",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		}
+
+		invs.Invocations["inv1"] = ReachableInvocation{}
+
+		invs.Invocations["inv2"] = ReachableInvocation{
+			Instructions: &pb.Instructions{
+				Instructions: []*pb.Instruction{
+					{
+						Id:   "instruction0",
+						Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+						// No filter. Should affect inv2, inv4, inv5.
+					},
+				},
+			},
+		}
+
+		invs.Invocations["inv3"] = ReachableInvocation{}
+		invs.Invocations["inv4"] = ReachableInvocation{}
+		invs.Invocations["inv5"] = ReachableInvocation{}
+		invs.Invocations["inv6"] = ReachableInvocation{}
+		invs.Invocations["inv7"] = ReachableInvocation{}
+		invs.Invocations["inv8"] = ReachableInvocation{}
+
+		instructionMap, err := invs.InstructionMap()
+		So(err, ShouldBeNil)
+		So(instructionMap, ShouldResembleProto, map[invocations.ID]*pb.VerdictInstruction{
+			"inv1": {
+				InstructionName: "invocations/inv0/instructions/instruction0",
+			},
+			"inv3": {
+				InstructionName: "invocations/inv0/instructions/instruction0",
+			},
+			"inv6": {
+				InstructionName: "invocations/inv0/instructions/instruction1",
+			},
+			"inv2": {
+				InstructionName: "invocations/inv2/instructions/instruction0",
+			},
+			"inv4": {
+				InstructionName: "invocations/inv2/instructions/instruction0",
+			},
+			"inv5": {
+				InstructionName: "invocations/inv2/instructions/instruction0",
+			},
 		})
 	})
 }
