@@ -122,6 +122,24 @@
       "parentUuid": "ad8256f3_b6390c0b",
       "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3a4444_e88aa1c7",
+        "filename": "milo/ui/guides/vscode_setup_recommendation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-24T03:56:18Z",
+      "side": 1,
+      "message": "nice! didn\u0027t know that. updated.",
+      "parentUuid": "cfbba79c_123cede6",
+      "revId": "d29bcf54aaef222f9912aa365109e81d0d1be46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
