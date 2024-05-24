@@ -19,6 +19,7 @@ import (
 	"testing"
 
 	"cloud.google.com/go/spanner"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/span"
@@ -47,7 +48,7 @@ func TestPropagate(t *testing.T) {
 
 		sources := testutil.TestSourcesWithChangelistNumbers(1)
 
-		_, err := span.Apply(ctx, testutil.CombineMutations(
+		t, err := span.Apply(ctx, testutil.CombineMutations(
 			insert.InvocationWithInclusions("inv-root-a", pb.Invocation_ACTIVE, map[string]any{
 				"Realm":        "projecta:root",
 				"IsExportRoot": true,
@@ -135,6 +136,7 @@ func TestPropagate(t *testing.T) {
 						Invocation:          "invocations/inv-a",
 						InvocationRealm:     "testproject:testrealm",
 						Sources:             sources,
+						CreateTime:          timestamppb.New(t),
 					},
 					{
 						ResultdbHost:        testHostname,
@@ -143,6 +145,7 @@ func TestPropagate(t *testing.T) {
 						Invocation:          "invocations/inv-a1",
 						InvocationRealm:     "testproject:testrealm",
 						Sources:             sources,
+						CreateTime:          timestamppb.New(t),
 					},
 				})
 
@@ -218,6 +221,7 @@ func TestPropagate(t *testing.T) {
 					Invocation:          "invocations/inv-a",
 					InvocationRealm:     "testproject:testrealm",
 					Sources:             sources,
+					CreateTime:          timestamppb.New(t),
 				},
 				{
 					ResultdbHost:        testHostname,
@@ -226,6 +230,7 @@ func TestPropagate(t *testing.T) {
 					Invocation:          "invocations/inv-a1",
 					InvocationRealm:     "testproject:testrealm",
 					Sources:             sources,
+					CreateTime:          timestamppb.New(t),
 				},
 			})
 
@@ -287,7 +292,7 @@ func TestPropagate(t *testing.T) {
 			})
 		})
 		Convey(`Directed propagation works`, func() {
-			_, err := span.Apply(ctx, testutil.CombineMutations(
+			t, err := span.Apply(ctx, testutil.CombineMutations(
 				insert.InvocationWithInclusions("inv-root-d", pb.Invocation_FINALIZING, map[string]any{
 					"IsExportRoot": true,
 					"Sources":      spanutil.Compressed(pbutil.MustMarshal(sources)),
@@ -324,6 +329,7 @@ func TestPropagate(t *testing.T) {
 					Invocation:          "invocations/inv-root-d",
 					InvocationRealm:     "testproject:testrealm",
 					Sources:             sources,
+					CreateTime:          timestamppb.New(t),
 				},
 				{
 					ResultdbHost:        testHostname,
@@ -332,6 +338,7 @@ func TestPropagate(t *testing.T) {
 					Invocation:          "invocations/inv-d1",
 					InvocationRealm:     "testproject:testrealm",
 					Sources:             sources,
+					CreateTime:          timestamppb.New(t),
 				},
 				{
 					ResultdbHost:        testHostname,
@@ -340,6 +347,7 @@ func TestPropagate(t *testing.T) {
 					Invocation:          "invocations/inv-d1a",
 					InvocationRealm:     "testproject:testrealm",
 					Sources:             sources,
+					CreateTime:          timestamppb.New(t),
 				},
 			})
 
@@ -355,7 +363,7 @@ func TestPropagate(t *testing.T) {
 			So(got, ShouldResembleProto, expectedRoots)
 		})
 		Convey(`Invocation with explicit sources`, func() {
-			_, err := span.Apply(ctx, testutil.CombineMutations(
+			t, err := span.Apply(ctx, testutil.CombineMutations(
 				insert.InvocationWithInclusions("inv-root-e", pb.Invocation_ACTIVE, map[string]any{
 					"IsExportRoot": true,
 					"Realm":        "projecte:root",
@@ -389,6 +397,7 @@ func TestPropagate(t *testing.T) {
 					Invocation:          "invocations/inv-e",
 					InvocationRealm:     "projecte:included",
 					Sources:             sources,
+					CreateTime:          timestamppb.New(t),
 				},
 			})
 

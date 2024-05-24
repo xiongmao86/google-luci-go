@@ -22,6 +22,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
@@ -372,6 +373,8 @@ type ExportInfo struct {
 	IsInheritingSources bool
 	// Sources are the concrete sources specific on the invocation (if any).
 	Sources *pb.Sources
+	// When the invocation was created.
+	CreateTime *timestamppb.Timestamp
 }
 
 // ReadExportInfo reads information pertinent to exporting an invocation.
@@ -381,6 +384,7 @@ func ReadExportInfo(ctx context.Context, invID ID) (ExportInfo, error) {
 	var inheritingSources spanner.NullBool
 	var isSourceSpecFinal spanner.NullBool
 	var sourceCmp spanutil.Compressed
+	var createTime *timestamppb.Timestamp
 
 	// Read invocation source spec, invocation finalization and source finalization.
 	err := ReadColumns(ctx, invID, map[string]any{
@@ -389,6 +393,7 @@ func ReadExportInfo(ctx context.Context, invID ID) (ExportInfo, error) {
 		"InheritSources":    &inheritingSources,
 		"Sources":           &sourceCmp,
 		"IsSourceSpecFinal": &isSourceSpecFinal,
+		"CreateTime":        &createTime,
 	})
 	if err != nil {
 		return ExportInfo{}, errors.Annotate(err, "read columns").Err()
@@ -397,6 +402,7 @@ func ReadExportInfo(ctx context.Context, invID ID) (ExportInfo, error) {
 	var result ExportInfo
 	result.IsInvocationFinal = state == pb.Invocation_FINALIZING || state == pb.Invocation_FINALIZED
 	result.Realm = realm
+	result.CreateTime = createTime
 	if result.IsInvocationFinal || (isSourceSpecFinal.Valid && isSourceSpecFinal.Bool) {
 		result.IsSourceSpecFinalEffective = true
 	}
@@ -411,4 +417,28 @@ func ReadExportInfo(ctx context.Context, invID ID) (ExportInfo, error) {
 	}
 
 	return result, nil
+}
+
+type FinalizedNotificationInfo struct {
+	// The realm of the invocation.
+	Realm string
+	// Whether this invocation is a root of the invocation graph for export purposes.
+	IsExportRoot bool
+	// When the invocation was created.
+	CreateTime *timestamppb.Timestamp
+}
+
+func ReadFinalizedNotificationInfo(ctx context.Context, invID ID) (FinalizedNotificationInfo, error) {
+	var isExportRoot spanner.NullBool
+	var info FinalizedNotificationInfo
+
+	if err := ReadColumns(ctx, invID, map[string]any{
+		"Realm":        &info.Realm,
+		"IsExportRoot": &isExportRoot,
+		"CreateTime":   &info.CreateTime,
+	}); err != nil {
+		return FinalizedNotificationInfo{}, errors.Annotate(err, "read columns").Err()
+	}
+	info.IsExportRoot = isExportRoot.Valid && isExportRoot.Bool
+	return info, nil
 }
