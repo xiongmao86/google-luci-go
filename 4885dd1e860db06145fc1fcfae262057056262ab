@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fcbc1b5_84e7e681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T06:51:01Z",
+      "side": 1,
+      "message": "I think I overlooked something. If we remove the column in the same CL, the stable version may complain that it no longer see the ArtifactShard column.\n\nI\u0027m going to do it in separate CL instead.",
+      "revId": "4885dd1e860db06145fc1fcfae262057056262ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5173019e_26ef0e4f",
         "filename": "resultdb/internal/services/artifactexporter/schema.go",
         "patchSetId": 2
