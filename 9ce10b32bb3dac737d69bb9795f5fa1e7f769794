@@ -1,0 +1,341 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5b2a96_bde22432",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "Can we force it to match by re-using the same string constant in both?",
+      "range": {
+        "startLine": 349,
+        "startChar": 18,
+        "endLine": 349,
+        "endChar": 60
+      },
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be3d25d_4d02ee00",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "methods starting with: Get ... are not idiomatic go.\ngo/go-style/decisions#getters\n\nMaybe use Fetch or Query instead.",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5a36c4a_89e6d74c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "func FetchPassingHashes(ctx context.Context, client *bigquery.Client, realm string, testID string, artifactID string, numPassesToCompare int32) (map[int64]struct{}, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1958aacb_e5aa2fde",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "tiny nit: move this declaration down to below the query, closer to where it is used",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1304c51_6bd6c818",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "Prefer to use realms.Split(...)\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/auth/realms/realms.go?q\u003drealms.split\u0026type\u003dcs",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b906dae_62a04666",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/resultdb/internal/spanutil\"\n"
+            },
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\tproject, _, _ :\u003d spanutil.ParseRealm(realm)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f7a445_198afae0",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "Once upon a time STARTS_WITH(artifact_shard, \u0027prefix:\u0027) gave better query performance than LIKE because it interacted with the file/block pruning better. Suggest doing the same here unless we know LIKE works well.\n\nAlso, artifact IDs can contain colons (:)? [1] so this is possibly not matching exactly the artifact_id. Can we do escaping or tighten the artifact ID validation? cc: @nqmtuan@google.com\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/artifact.go;l\u003d43?q\u003dvalidateArtifactID",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "637638d8_d26d8565",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tAND STARTS_WITH(artifact_shard, @artifactShard)\n"
+            },
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\t\t{Name: \"artifactShard\", Value: fmt.Sprintf(\"%s:\", artifactID)},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193a4cdb_3c5be7c5",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "optional: ORDER BY before LIMIT for determinism, or leave as is for best performance at cost of some non-determinism.",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb861f3_53b756da",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "optional: in_passing_results may be slightly clearer",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f6b2fe3_ed65ad42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "  // in_passing_results will be true if it is known that this line occurs in a log file for a passing test result.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "  bool in_passing_results \u003d 5;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fcb63d_5689fcf3",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "nit: With the comparison to passing results, this RPC is no longer really conforming to the behaviours of a \u0027List\u0027 RPC in the sense of https://google.aip.dev/132 . While we still can, it may make sense to make it an AIP-136 custom method and name it QueryArtifactLines or similar.",
+      "range": {
+        "startLine": 407,
+        "startChar": 8,
+        "endLine": 407,
+        "endChar": 32
+      },
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a31a7d5_2dfca44a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-24T01:31:22Z",
+      "side": 1,
+      "message": "nit: delete trailing space",
+      "range": {
+        "startLine": 425,
+        "startChar": 87,
+        "endLine": 425,
+        "endChar": 88
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6727321_490c7834",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 425,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": "  // The number of past test results to compare with to gather information on whether a\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ce10b32bb3dac737d69bb9795f5fa1e7f769794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
