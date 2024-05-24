@@ -178,6 +178,7 @@ func propagate(ctx context.Context, task *taskspb.RunExportNotifications, opts O
 				Invocation:          root.Invocation.Name(),
 				InvocationRealm:     inv.Realm,
 				Sources:             sources,
+				CreateTime:          inv.CreateTime,
 			}
 			// Transactioncally dispatch it.
 			notifyInvocationReadyForExport(ctx, notification)

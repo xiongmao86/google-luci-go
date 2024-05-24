@@ -21,6 +21,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/resultdb/internal/invocations"
@@ -105,12 +106,15 @@ func TestFinalizeInvocation(t *testing.T) {
 		ctx := testutil.SpannerTestContext(t)
 		ctx, sched := tq.TestingContext(ctx, nil)
 
+		opts := Options{
+			ResultDBHostname: "rdb-host",
+		}
 		Convey(`Changes the state and finalization time`, func() {
 			testutil.MustApply(ctx, testutil.CombineMutations(
 				insert.InvocationWithInclusions("x", pb.Invocation_FINALIZING, nil),
 			)...)
 
-			err := finalizeInvocation(ctx, "x")
+			err := finalizeInvocation(ctx, "x",opts)
 			So(err, ShouldBeNil)
 
 			var state pb.Invocation_State
@@ -131,7 +135,7 @@ func TestFinalizeInvocation(t *testing.T) {
 				insert.InvocationWithInclusions("x", pb.Invocation_FINALIZING, nil),
 			)...)
 
-			err := finalizeInvocation(ctx, "x")
+			err := finalizeInvocation(ctx, "x",opts)
 			So(err, ShouldBeNil)
 
 			// Enqueued TQ tasks.
@@ -148,14 +152,14 @@ func TestFinalizeInvocation(t *testing.T) {
 		})
 
 		Convey(`Enqueues a finalization notification and update test metadata tasks`, func() {
-			testutil.MustApply(ctx,
+			t := testutil.MustApply(ctx,
 				insert.Invocation("x", pb.Invocation_FINALIZING, map[string]any{
 					"Realm":        "myproject:myrealm",
 					"IsExportRoot": true,
 				}),
 			)
 
-			err := finalizeInvocation(ctx, "x")
+			err := finalizeInvocation(ctx, "x",opts)
 			So(err, ShouldBeNil)
 
 			So(sched.Tasks().Payloads(), ShouldHaveLength, 3)
@@ -171,6 +175,8 @@ func TestFinalizeInvocation(t *testing.T) {
 					Invocation:   "invocations/x",
 					Realm:        "myproject:myrealm",
 					IsExportRoot: true,
+					ResultdbHost: "rdb-host",
+					CreateTime: timestamppb.New(t),
 				},
 			})
 		})
@@ -194,7 +200,7 @@ func TestFinalizeInvocation(t *testing.T) {
 				}),
 			)
 
-			err := finalizeInvocation(ctx, "x")
+			err := finalizeInvocation(ctx, "x",opts)
 			So(err, ShouldBeNil)
 			// Enqueued TQ tasks.
 			So(sched.Tasks().Payloads()[0], ShouldResembleProto,
@@ -226,7 +232,7 @@ func TestFinalizeInvocation(t *testing.T) {
 				}),
 			)...)
 
-			err := finalizeInvocation(ctx, "x")
+			err := finalizeInvocation(ctx, "x",opts)
 			So(err, ShouldBeNil)
 			// there should be two tasks ahead, test metadata and notify finalized.
 			So(sched.Tasks().Payloads()[0], ShouldResembleProto,
