@@ -16,6 +16,29 @@
       "message": "Amir, FYI we are planning to deprecate the artifact_shard column and cluster on artifact_id instead.",
       "revId": "4885dd1e860db06145fc1fcfae262057056262ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5173019e_26ef0e4f",
+        "filename": "resultdb/internal/services/artifactexporter/schema.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-24T06:45:35Z",
+      "side": 1,
+      "message": "I am still keeping the invocation_id here, until we decide what to do with it.",
+      "range": {
+        "startLine": 64,
+        "startChar": 58,
+        "endLine": 64,
+        "endChar": 71
+      },
+      "revId": "4885dd1e860db06145fc1fcfae262057056262ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
