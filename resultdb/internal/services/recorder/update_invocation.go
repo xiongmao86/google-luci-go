@@ -367,6 +367,9 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 			case "extended_properties":
 				extendedProperties := in.Invocation.GetExtendedProperties()
 				if len(submask.Children()) > 0 {
+					if ret.ExtendedProperties == nil {
+						ret.ExtendedProperties = make(map[string]*structpb.Struct)
+					}
 					// If the update_mask has masks like "extended_properties.some_key".
 					for extPropKey := range submask.Children() {
 						if _, exist := extendedProperties[extPropKey]; exist {
