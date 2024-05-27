@@ -1,0 +1,449 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d899fef4_d133b7ee",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "clar: I couldn\u0027t find where we test that the instructions are correctly read from Spanner?",
+      "fixSuggestions": [
+        {
+          "fixId": "ca7bce49_e7564621",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tinsert.TestInstructions(\"a\", \"instruction0\", pb.InstructionType_TEST_RESULT_INSTRUCTION, pb.InstructionFilterByInvocationID(\"inv1\")),\n"
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tInstructions: \u0026pb.Instructions{\n\t\t\t\t\t\t\tInstructions: []*pb.Instruction{\n\t\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\tId:   \"instruction0\",\n\t\t\t\t\t\t\t\t\tType: pb.InstructionType_TEST_RESULT_INSTRUCTION,\n\t\t\t\t\t\t\t\t\tInstructionFilter: \u0026pb.InstructionFilter{\n\t\t\t\t\t\t\t\t\t\tFilterType: \u0026pb.InstructionFilter_InvocationIds{\n\t\t\t\t\t\t\t\t\t\t\tInvocationIds: \u0026pb.InstructionFilterByInvocationID{\n\t\t\t\t\t\t\t\t\t\t\t\tInvocationIds: []string{\n\t\t\t\t\t\t\t\t\t\t\t\t\t\"inv1\",\n\t\t\t\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e6ecb2_91652b82",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "optional: a nil slice behaves the same as an empty one (unless you explicitly test for it?) so we can delete the empty slices here for readability I think",
+      "range": {
+        "startLine": 234,
+        "startChar": 29,
+        "endLine": 234,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "07f25fd5_dc3b239b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 434,
+                "startChar": 0,
+                "endLine": 435,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 439,
+                "startChar": 0,
+                "endLine": 440,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60585172_d078c343",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "optional: ditto",
+      "range": {
+        "startLine": 302,
+        "startChar": 29,
+        "endLine": 302,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba8e1a0b_1779d9ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/graph_test.go",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda8eaad_7b8d856e",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 434,
+        "startChar": 26,
+        "endLine": 434,
+        "endChar": 45
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cb1ba2_7eedf026",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "this method could really do with a comment.",
+      "range": {
+        "startLine": 194,
+        "startChar": 30,
+        "endLine": 194,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ae19b35_b4984260",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "// applyInstruction applies the instruction to the instructionMap.\n// If the instruction is for the root invocation, it will be applied to the root invocation.\n// If the instruction is for the root invocation and all included invocations, it will be applied\n// to the root invocation and all included invocations.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e9c6f4_5a95fceb",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "clar: When can this occur?",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0fdb754d_accf559e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c72b75_dfb9284e",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "optional: delete, we will fall through the loop immediately anyway",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 2
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e804804_f39e1cbf",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "I am fairly sure this makes no difference, for binary protos the unknown fields are simply stored as unknown fields in the deserialied proto (only accessible via ProtoReflect().GetUnknown() I think).",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "74eaed40_292b15c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/graph/reachable.go",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d proto.Unmarshal(decompressed, message); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3732273_67ab6839",
+        "filename": "resultdb/internal/invocations/graph/reachable_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 37,
+        "startChar": 159,
+        "endLine": 37,
+        "endChar": 200
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d484cec7_fd987170",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "nit: go/go-style/decisions#getters",
+      "range": {
+        "startLine": 836,
+        "startChar": 5,
+        "endLine": 836,
+        "endChar": 26
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9706b2_179bba39",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T08:05:41Z",
+      "side": 1,
+      "message": "See https://google.aip.dev/122, \"Fields representing another resource\".\n\nI believe this should not be named \"name\", that is reserved for the message representing the instruction resource. It also suggests not appending \"_name\" unless it the response would be ambiguous without it.\n\ni.e. maybe update to:\n```\nstring instruction \u003d 1;\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 13
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
