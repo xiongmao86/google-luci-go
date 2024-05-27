@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896f2c2a_8926b28b",
+        "filename": "resultdb/internal/services/exportnotifier/notifier_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T03:28:44Z",
+      "side": 1,
+      "message": "optional: set \"CreateTime\" in the test here to an explicit value, rather than relying on the commit timestamp?\n\nAll invocations are being created with the same timestamp so we are not checking we have the correct timestamp.",
+      "range": {
+        "startLine": 55,
+        "startChar": 68,
+        "endLine": 55,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee95a443_2babc409",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/exportnotifier/notifier_test.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Realm\":      \"projecta:root\",\n"
+            },
+            {
+              "path": "resultdb/internal/services/exportnotifier/notifier_test.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"Sources\":    spanutil.Compressed(pbutil.MustMarshal(sources)),\n\t\t\t\t\"CreateTime\": spanner.CommitTimestamp,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4627f665879d86bf4505d3e0a6722353bfc7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c69e01_0a3fb022",
+        "filename": "resultdb/internal/services/finalizer/finalizer_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T03:28:44Z",
+      "side": 1,
+      "message": "ditto here, or maybe rename \u0027t\u0027 to something more meaningful?",
+      "range": {
+        "startLine": 157,
+        "startChar": 3,
+        "endLine": 157,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff56cce0_32b43ba2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/finalizer/finalizer_test.go",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcreateTime :\u003d testutil.MustApply(ctx,\n"
+            },
+            {
+              "path": "resultdb/internal/services/finalizer/finalizer_test.go",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tCreateTime:   timestamppb.New(createTime),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4627f665879d86bf4505d3e0a6722353bfc7097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
