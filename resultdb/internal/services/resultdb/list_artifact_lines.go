@@ -21,6 +21,7 @@ import (
 	"google.golang.org/genproto/googleapis/bytestream"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/span"
 
@@ -47,7 +48,7 @@ func (s *resultDBServer) ListArtifactLines(ctx context.Context, in *pb.ListArtif
 		return nil, appstatus.BadRequest(err)
 	}
 
-	invID, _, _, artifactID, err := pbutil.ParseArtifactName(in.Parent)
+	invID, testID, _, artifactID, err := pbutil.ParseArtifactName(in.Parent)
 
 	if err != nil {
 		return nil, errors.Annotate(err, "parse artifact name").Err()
@@ -59,20 +60,42 @@ func (s *resultDBServer) ListArtifactLines(ctx context.Context, in *pb.ListArtif
 		return nil, errors.Annotate(err, "reading invocation").Err()
 	}
 
-	art, err := artifacts.Read(ctx, in.Parent)
+	var art *artifacts.Artifact
+	var content []byte
+	passingHashes := map[int64]struct{}{}
+
+	err = parallel.FanOutIn(func(c chan<- func() error) {
+		c <- func() error {
+			var err error
+			art, err = artifacts.Read(ctx, in.Parent)
+			if err != nil {
+				return err
+			}
+
+			content, err = s.readArtifactData(ctx, art)
+			if err != nil {
+				return errors.Annotate(err, "read artifact").Err()
+			}
+			return nil
+		}
+		c <- func() error {
+			if in.NumPassesToCompare > 0 {
+				// TODO: get the artifact date and test variant for more accurate comparisons.
+				passingHashes, err = artifacts.FetchPassingHashes(ctx, s.bqClient, invocation.Realm, testID, artifactID, in.NumPassesToCompare)
+				if err != nil {
+					return errors.Annotate(err, "get passing hashes").Err()
+				}
+			}
+			return err
+		}
+	})
 	if err != nil {
 		return nil, err
 	}
 
-	content, err := s.readArtifactData(ctx, art)
-
-	if err != nil {
-		return nil, errors.Annotate(err, "read artifact").Err()
-	}
-
 	year := invocation.CreateTime.AsTime().Year()
 
-	lines, err := artifacts.ToLogLines(artifactID, art.ContentType, content, year, int(in.PageSize), maxBytes)
+	lines, err := artifacts.ToLogLines(artifactID, art.ContentType, content, year, int(in.PageSize), maxBytes, passingHashes)
 
 	if err != nil {
 		return nil, errors.Annotate(err, "process lines").Err()

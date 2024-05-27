@@ -15,6 +15,7 @@
 package artifacts
 
 import (
+	"bytes"
 	"testing"
 	"time"
 
@@ -372,10 +373,11 @@ func TestToLogLines(t *testing.T) {
 }`
 
 	Convey(`ToLogLines`, t, func() {
+		emptyHashes := map[int64]struct{}{}
 
 		Convey(`given a list of lines, should return valid line entries`, func() {
 			contentBytes := []byte(contentString)
-			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, -1, 1000000)
+			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, -1, 1000000, emptyHashes)
 			So(err, ShouldBeNil)
 			So(len(lines), ShouldEqual, 6)
 			So(lines[0].Content, ShouldEqual, []byte("2024-05-06T05:58:57.490076Z ERROR test[9617:9617]: log line 1"))
@@ -392,14 +394,14 @@ func TestToLogLines(t *testing.T) {
 
 		Convey(`given a maxLines, should return lines length equal to maxLines`, func() {
 			contentBytes := []byte(contentString)
-			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, 3, 1000000)
+			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, 3, 1000000, emptyHashes)
 			So(err, ShouldBeNil)
 			So(len(lines), ShouldEqual, 3)
 		})
 
 		Convey(`given a maxBytes, then total size should be less than or equal to the maxBytes`, func() {
 			contentBytes := []byte(contentString)
-			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, -1, 100)
+			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, -1, 100, emptyHashes)
 			So(err, ShouldBeNil)
 			So(len(lines), ShouldBeGreaterThan, 0)
 			total := 0
@@ -411,10 +413,26 @@ func TestToLogLines(t *testing.T) {
 
 		Convey(`given initial line exceeding max bytes, then should return error`, func() {
 			contentBytes := []byte(contentString)
-			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, -1, 5)
+			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, -1, 5, emptyHashes)
 			So(lines, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err, ShouldErrLike, `first file line content exceeds maximum size limit: 5 bytes`)
+		})
+
+		Convey(`given a list of passing hashes, should return correct in_passes fields`, func() {
+			contentBytes := []byte(contentString)
+			passingHashes := map[int64]struct{}{}
+			for i, line := range bytes.Split(contentBytes, []byte("\n")) {
+				if i%2 == 0 {
+					passingHashes[HashLine(string(line))] = struct{}{}
+				}
+			}
+			lines, err := ToLogLines("log.text", "text/log", contentBytes, 2024, -1, 1000000, passingHashes)
+			So(err, ShouldBeNil)
+			So(len(lines), ShouldEqual, 6)
+			for i, line := range lines {
+				So(line.InPasses, ShouldEqual, i%2 == 0)
+			}
 		})
 	})
 }

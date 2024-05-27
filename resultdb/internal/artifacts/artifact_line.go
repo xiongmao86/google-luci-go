@@ -41,8 +41,7 @@ import (
 // the log line's timestamp.
 // The max specified the maximum number of results to return,
 // if the max <= 0 it will return all lines.
-func ToLogLines(artifactID string, contentType string, content []byte, year, maxLines, maxBytes int) ([]*pb.ArtifactLine, error) {
-
+func ToLogLines(artifactID string, contentType string, content []byte, year, maxLines, maxBytes int, passingHashes map[int64]struct{}) ([]*pb.ArtifactLine, error) {
 	isSupported := isLogSupportedArtifact(artifactID, contentType)
 
 	if !isSupported {
@@ -64,11 +63,14 @@ func ToLogLines(artifactID string, contentType string, content []byte, year, max
 		lineContentStr := string(lineContent)
 		timestamp, _ := extractTimestamp(lineContentStr, year)
 		severity := extractSeverity(lineContentStr)
+		h := HashLine(lineContentStr)
+		_, inPasses := passingHashes[h]
 		line := &pb.ArtifactLine{
 			Number:    int64(index) + 1,
 			Timestamp: timestamp,
 			Severity:  severity,
 			Content:   lineContent,
+			InPasses:  inPasses,
 		}
 		totalSize += proto.Size(line)
 
