@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072385a8_98f4c1b3",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-27T06:45:08Z",
+      "side": 1,
+      "message": "I think this could be `sx\u003d{{ pb: 1.5 }}`",
+      "revId": "ce4acaa4d403e43041760f9d216d5c882dcb06ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377498c5_2b937d35",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-27T06:45:08Z",
+      "side": 1,
+      "message": "Ah, I see - the `groups-form-row` and `form-label` CSS classes are for the `Description` and `Owners` fields to be shown as two rows, with two aligned columns.\n\nWhy not create a table with these elements instead? Then the column alignment is done from table styling, and not through the custom stylesheet.",
+      "revId": "ce4acaa4d403e43041760f9d216d5c882dcb06ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
