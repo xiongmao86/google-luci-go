@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5336cc_4acec9bd",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-27T06:25:43Z",
+      "side": 1,
+      "message": "What about `disablePadding\u003dfalse`? And in the `List` element below.\n\nSee https://mui.com/material-ui/api/list/#list-prop-disablePadding",
+      "revId": "328d152c26dfd8274f520435698b194d72e477dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6e1746_aef77ce9",
+        "filename": "milo/ui/src/authdb/components/groups_list.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-27T06:25:43Z",
+      "side": 1,
+      "message": "Have you tried using the space utility? See https://mui.com/system/spacing/\n\nI think it would be easier to see where spacing is coming from if it\u0027s part of the element definition, instead of in a separate stylesheet, especially if it\u0027s custom for the element and won\u0027t be used again.",
+      "revId": "328d152c26dfd8274f520435698b194d72e477dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
