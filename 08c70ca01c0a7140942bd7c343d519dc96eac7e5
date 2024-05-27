@@ -61,6 +61,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c973aa0_0e610db9",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T23:19:13Z",
+      "side": 1,
+      "message": "nit: delete trailing space",
+      "range": {
+        "startLine": 467,
+        "startChar": 63,
+        "endLine": 467,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8669c4de_df043f73",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 467,
+                "startChar": 0,
+                "endLine": 468,
+                "endChar": 0
+              },
+              "replacement": "  // appear versions of the artifact from passing test results.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b16ff003_e42d0dfa",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 6
