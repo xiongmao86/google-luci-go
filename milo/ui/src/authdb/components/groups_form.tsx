@@ -15,6 +15,11 @@ import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import List from '@mui/material/List';
+import ListItemText from '@mui/material/ListItemText';
+
 import { FormControl } from '@mui/material';
 import { FormLabel } from '@mui/material';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
@@ -71,16 +76,38 @@ export function GroupsForm({ name } : GroupsFormProps) {
       }
 
   return (
-    <FormControl data-testid="groups-form">
-        <h2> {name} </h2>
-        <FormLabel>Description</FormLabel>
-        <span> {description} </span>
-        <FormLabel>Owners</FormLabel>
-        <span> {owners} </span>
-        <FormLabel>Members</FormLabel>
-        {members.map((member, index) => <span key={index}>{member}</span>)}
-        <FormLabel>Subgroups</FormLabel>
-        {subgroups.map((subgroup, index) => <span key={index}>{subgroup}</span>)}
-    </FormControl>
-);
+    <Paper elevation={3} className="groups-form-container" sx={{minHeight:'500px'}}>
+      <FormControl data-testid="groups-form">
+        <Typography variant="h4" sx={{paddingBottom:'10px'}}> {name} </Typography>
+        <div className="groups-form-row">
+          <FormLabel className="form-label">
+            <Typography variant="h6"> Description</Typography>
+          </FormLabel>
+          <Typography variant="body1"> {description} </Typography>
+        </div>
+        <div className="groups-form-row">
+          <FormLabel className="form-label">
+            <Typography variant="h6"> Owners</Typography>
+          </FormLabel>
+          <Typography variant="body1"> {owners} </Typography>
+        </div>
+        <div>
+          <FormLabel>
+            <Typography variant="h6"> Members</Typography>
+          </FormLabel>
+          <List sx={{paddingTop:0}}>
+            {members.map((member, index) => <ListItemText key={index}>{member}</ListItemText>)}
+          </List>
+        </div>
+        <div>
+          <FormLabel>
+            <Typography variant="h6"> Subgroups</Typography>
+          </FormLabel>
+          <List sx={{paddingTop:0}}>
+            {subgroups.map((subgroup, index) => <ListItemText key={index}>{subgroup}</ListItemText>)}
+          </List>
+        </div>
+      </FormControl>
+    </Paper>
+  );
 }
