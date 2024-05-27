@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78585f12_8df52a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T23:18:47Z",
+      "side": 1,
+      "message": "New proto LGTM, some minor comments.",
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bad1fc1_d16186c6",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T23:18:47Z",
+      "side": 1,
+      "message": "insert space",
+      "range": {
+        "startLine": 466,
+        "startChar": 32,
+        "endLine": 466,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e97aa74a_3b74e2dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 466,
+                "startChar": 0,
+                "endLine": 467,
+                "endChar": 0
+              },
+              "replacement": "  // Line ranges [start, end) in the requested artifact that do not typically\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16ff003_e42d0dfa",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T23:18:47Z",
+      "side": 1,
+      "message": "optional: Specify that ranges will be sorted in ascending order, clients might find it useful to depend on this.",
+      "fixSuggestions": [
+        {
+          "fixId": "9d471776_6881e352",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 466,
+                "startChar": 0,
+                "endLine": 468,
+                "endChar": 0
+              },
+              "replacement": "  // Line ranges [start, end) in the requested artifact that do not typically\n  // appear versions of the artifact from passing test results.\n  // The ranges are sorted in ascending order.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df304981_bb63ae91",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-27T23:18:47Z",
+      "side": 1,
+      "message": "Specify limit on response? (or implement pagination).\n(e.g. processes at most first x MB of artifact...)\n\nUnless we are confident we can handle the largest artifacts we allow to be uploaded (what is our size limit?)",
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
