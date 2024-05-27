@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9270521d_060cb64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-27T05:24:43Z",
+      "side": 1,
+      "message": "Hi Patrick, I lost the CR stamp after adding the test case. Can you help review again?",
+      "revId": "68396a72b376c1b3f95ffbcd92d7eb46490eee30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

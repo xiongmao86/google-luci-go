@@ -16,6 +16,24 @@
       "message": "Maybe add a small test case to verify the fix as well?",
       "revId": "53ee19503e9eb3b187b9dc02deb0fa4fb845f568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f20d419_7ebccdb6",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-05-27T05:24:43Z",
+      "side": 1,
+      "message": "Thanks. Added two test cases for it, and also refactor the test cases by moving common test code to a function variable `run`.",
+      "parentUuid": "64b4701d_7614cb21",
+      "revId": "53ee19503e9eb3b187b9dc02deb0fa4fb845f568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
