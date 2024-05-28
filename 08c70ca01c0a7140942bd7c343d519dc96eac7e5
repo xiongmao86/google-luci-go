@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bca42b_ea780260",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-28T07:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bad1fc1_d16186c6",
+      "range": {
+        "startLine": 466,
+        "startChar": 32,
+        "endLine": 466,
+        "endChar": 34
+      },
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c973aa0_0e610db9",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc1b571_ebf6bbde",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-28T07:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c973aa0_0e610db9",
+      "range": {
+        "startLine": 467,
+        "startChar": 63,
+        "endLine": 467,
+        "endChar": 64
+      },
       "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -148,6 +196,42 @@
       "writtenOn": "2024-05-27T23:18:47Z",
       "side": 1,
       "message": "Specify limit on response? (or implement pagination).\n(e.g. processes at most first x MB of artifact...)\n\nUnless we are confident we can handle the largest artifacts we allow to be uploaded (what is our size limit?)",
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bed9133_e2fe3633",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-28T07:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16ff003_e42d0dfa",
+      "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f7cca2_8cf7ef3a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-28T07:31:55Z",
+      "side": 1,
+      "message": "Added it to the RPC, but it is not yet implemented.  Will do in a follow up CL.",
+      "parentUuid": "df304981_bb63ae91",
       "revId": "08c70ca01c0a7140942bd7c343d519dc96eac7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
