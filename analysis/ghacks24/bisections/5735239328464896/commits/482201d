@@ -1,0 +1,27 @@
+Roll Depot Tools from 7d95eb2eb054 to 450c36420de2 (1 revision)
+
+https://chromium.googlesource.com/chromium/tools/depot_tools.git/+log/7d95eb2eb054..450c36420de2
+
+2024-05-27 jwata@google.com autoninja: Remove autosiso
+
+If this roll has caused a breakage, revert this CL and stop the roller
+using the controls here:
+https://autoroll.skia.org/r/depot-tools-chromium-autoroll
+Please CC chops-source-team@google.com on the revert to ensure that a human
+is aware of the problem.
+
+To file a bug in Chromium: https://bugs.chromium.org/p/chromium/issues/entry
+
+To report a problem with the AutoRoller itself, please file a bug:
+https://issues.skia.org/issues/new?component=1389291&template=1850622
+
+Documentation for the AutoRoller is here:
+https://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md
+
+Bug: chromium:342038479
+Tbr: 
+Change-Id: I5081f61e9d6abd0e3b8c16b2f68ea3a1045d41c3
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5572877
+Commit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>
+Bot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>
+Cr-Commit-Position: refs/heads/main@{#1306273}

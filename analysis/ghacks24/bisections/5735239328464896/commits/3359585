@@ -1,0 +1,19 @@
+Fix DanglingUntriaged pointer in net::WebSocket.
+
+The class has a raw pointer to the HttpServer that created it.
+The HttpServer owns HttpConnections, and HttpConnections own WebSockets,
+so this looks safe, but on close, the HttpServer posts a task to destroy
+the affected HttpConnection. If the HttpServer happens to be destroyed
+before that task runs, the WebSocket has a dangling pointer.
+
+This CL fixes that by making the HttpServer own HttpConnections whose
+destruction is pending (in a vector separate from live connections), so
+if the HttpServer is destroyed before the deletion task runs, the
+WebSockets are still destroyed first.
+
+Bug: 40212619
+Change-Id: Idc5122d6e33db0d61392391980700ad8a083e5ca
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5570147
+Reviewed-by: Adam Rice <ricea@chromium.org>
+Commit-Queue: mmenke <mmenke@chromium.org>
+Cr-Commit-Position: refs/heads/main@{#1306278}
