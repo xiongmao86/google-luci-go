@@ -34,6 +34,24 @@
       "parentUuid": "24eea5e0_14762e87",
       "revId": "9adee4038d91cab45947d84b103bcbacdf6f9d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554704a8_ec55ca78",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-28T06:02:41Z",
+      "side": 1,
+      "message": "can we put the parseInvId in the common utils until we make that move?",
+      "parentUuid": "853b4ffc_c953a3fb",
+      "revId": "9adee4038d91cab45947d84b103bcbacdf6f9d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
