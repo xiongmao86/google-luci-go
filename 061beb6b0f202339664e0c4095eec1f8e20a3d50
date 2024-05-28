@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2938dbaa_799982d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-05-28T23:12:33Z",
+      "side": 1,
+      "message": "I deleted the hashtags and set a topic. (I would have set a hashtag, but I don\u0027t know how to add a hashtag if all of them have been deleted)",
+      "parentUuid": "f1b8d650_82988649",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "061beb6b0f202339664e0c4095eec1f8e20a3d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ec5b4cb_ebd240d8",
