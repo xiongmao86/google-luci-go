@@ -1,0 +1,8 @@
+Media app: Populate the pdfMahi flag in Media app's load time data.
+
+Bug: b/342513833
+Change-Id: Id6b2bcc19c7d989d6e5af47ce7a4ab37d6a6da80
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5569364
+Commit-Queue: Callistus Tan <callistus@google.com>
+Reviewed-by: Patti Lor <patricialor@chromium.org>
+Cr-Commit-Position: refs/heads/main@{#1306270}
