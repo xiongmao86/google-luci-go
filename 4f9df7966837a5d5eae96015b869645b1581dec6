@@ -16,6 +16,46 @@
       "message": "Thank you, it looks great to me now.",
       "revId": "4f9df7966837a5d5eae96015b869645b1581dec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c0052c_479f678c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-28T21:41:07Z",
+      "side": 1,
+      "message": "nice, thanks, one nit",
+      "revId": "4f9df7966837a5d5eae96015b869645b1581dec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2c4a4f_cf8d1f55",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-28T21:41:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is allowed. fmt.Errorf errors can wrap at most one error (since they return only one error from `Unwrap()` method). It should be `fmt.Errorf(\"%w: %s\", errTokenInternal, err)` (since we check for errTokenInternal up the stack).",
+      "range": {
+        "startLine": 906,
+        "startChar": 26,
+        "endLine": 906,
+        "endChar": 32
+      },
+      "revId": "4f9df7966837a5d5eae96015b869645b1581dec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
