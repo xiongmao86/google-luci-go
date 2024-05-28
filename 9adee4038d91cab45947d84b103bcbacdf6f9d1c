@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24eea5e0_14762e87",
+        "filename": "milo/ui/src/common/components/result_entry/result_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-28T04:18:49Z",
+      "side": 1,
+      "message": "should the invocation parseInvId be in common? The design was such that common does not depend on pages but pages can depend on common?",
+      "revId": "9adee4038d91cab45947d84b103bcbacdf6f9d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
