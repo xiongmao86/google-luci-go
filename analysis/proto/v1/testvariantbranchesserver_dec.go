@@ -90,3 +90,20 @@ func (s *DecoratedTestVariantBranches) QuerySourcePositions(ctx context.Context,
 	}
 	return
 }
+
+func (s *DecoratedTestVariantBranches) QueryChangepointAnalysis(ctx context.Context, req *QueryChangepointAnalysisRequest) (rsp *QueryChangepointAnalysisResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryChangepointAnalysis", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryChangepointAnalysis(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryChangepointAnalysis", rsp, err)
+	}
+	return
+}
