@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39229832_f91f7d32",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-28T01:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45769067_a90e5c73",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "f5c59fda83df33e46d3e6a2f4f8ce369a657d0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b735a69_99d787f3",
@@ -93,6 +117,24 @@
           ]
         }
       ],
+      "revId": "f5c59fda83df33e46d3e6a2f4f8ce369a657d0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba329446_cb8787a1",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-28T01:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b735a69_99d787f3",
       "revId": "f5c59fda83df33e46d3e6a2f4f8ce369a657d0e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
