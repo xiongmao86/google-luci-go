@@ -34,6 +34,24 @@
       ],
       "revId": "eef4ca06a797408cfbf327c4904f3ae56717384a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1f59b2_46991f64",
+        "filename": "analysis/internal/changepoints/sorbet/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-28T03:47:23Z",
+      "side": 1,
+      "message": "This uses the new dependency. I will fill in more in a follow-up.",
+      "parentUuid": "984c73f0_927921a8",
+      "revId": "eef4ca06a797408cfbf327c4904f3ae56717384a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
