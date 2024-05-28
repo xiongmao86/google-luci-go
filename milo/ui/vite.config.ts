@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import * as fs from 'fs';
-import * as path from 'path';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
 import replace from '@rollup/plugin-replace';
 import react from '@vitejs/plugin-react';
@@ -21,7 +21,11 @@ import { Plugin, defineConfig, loadEnv } from 'vite';
 import { VitePWA as vitePWA } from 'vite-plugin-pwa';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
-import { AuthState, msToExpire } from './src/common/api/auth_state';
+import {
+  ANONYMOUS_IDENTITY,
+  AuthState,
+  msToExpire,
+} from './src/common/api/auth_state';
 import { regexpsForRoutes } from './src/generic_libs/tools/react_router_utils';
 import { routes } from './src/routes';
 
@@ -281,6 +285,52 @@ export default defineConfig(({ mode }) => {
 
             res.setHeader('content-type', 'application/json');
             res.end(JSON.stringify(authState));
+          });
+
+          // Return a predefined session ID in cookie if a valid
+          // `luci_sid.local.txt` exists. Comparing to `auth_state.local.json`,
+          // This method do not require updating the token every hour.
+          //
+          // Do not share the session ID with anyone since its a long term
+          // token. The `auth_state` object should not be shared either but
+          // at least that's only a short term token.
+          //
+          // TODO(weiweilin): do not advertise this local development auth
+          // workflow just yet. We may improve the workflow with `luci-auth`
+          // once it supports configuring domains. `luci-auth` can manage the
+          // sessions so we don't need to copy paste sensitive tokens around.
+          server.middlewares.use(async (req, res, next) => {
+            const url = new URL(req.url!, 'http://placeholder.com');
+            if (url.pathname !== '/auth/openid/login') {
+              return next();
+            }
+            let luciSID = '';
+            try {
+              luciSID = fs.readFileSync('luci_sid.local.txt', 'utf8');
+              const authStateRes = await fetch(
+                env['VITE_MILO_URL'] + '/auth/openid/state',
+                {
+                  headers: {
+                    'Sec-Fetch-Site': 'none',
+                    Cookie: `LUCISID=${luciSID}`,
+                  },
+                },
+              );
+              const authState: AuthState = await authStateRes.json();
+              if (authState.identity === ANONYMOUS_IDENTITY) {
+                return next();
+              }
+            } catch (_e) {
+              return next();
+            }
+
+            res.setHeader('Location', url.searchParams.get('r') || '/');
+            res.setHeader(
+              'Set-Cookie',
+              `LUCISID=${luciSID}; Path=/; Max-Age=630720000; HttpOnly; Secure`,
+            );
+            res.statusCode = 302;
+            res.end();
           });
 
           // When VitePWA is enabled in -dev mode, the entry files are somehow
