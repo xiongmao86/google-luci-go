@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cd0051_d94c09ba",
+        "filename": "resultdb/sink/artifact_channel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2024-05-28T23:56:29Z",
+      "side": 1,
+      "message": "does this end up in a log somewhere (though only RDB team likely has access to?)",
+      "revId": "fd7d9217fd331904f224e34d73e247bbb0bd1d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
