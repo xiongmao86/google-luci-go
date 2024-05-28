@@ -1832,12 +1832,16 @@ func (s *Server) httpRoot(next http.Handler) http.Handler {
 
 		// Apply per-request HTTP timeout, if any.
 		timeout := s.Options.DefaultRequestTimeout
+		var cause error
 		if strings.HasPrefix(r.URL.Path, "/internal/") {
 			timeout = s.Options.InternalRequestTimeout
+			cause = fmt.Errorf("request hit InternalRequestTimeout %v", timeout)
+		} else {
+			cause = fmt.Errorf("request hit DefaultRequestTimeout %v", timeout)
 		}
 		if timeout != 0 {
 			var cancelCtx context.CancelFunc
-			ctx, cancelCtx = context.WithTimeout(ctx, timeout)
+			ctx, cancelCtx = context.WithTimeoutCause(ctx, timeout, cause)
 			defer cancelCtx()
 		}
 
