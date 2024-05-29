@@ -1,0 +1,11 @@
+[Autofill] Move Autofill settings metrics into own file
+
+Moves Autofill settings metrics (Autofill / CreditCard enabled at page
+load / startup) to their own file. Refactors unit tests.
+
+Change-Id: I7b6cf08ea0ae582b88db80fc62b60b3f805953b2
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5569602
+Code-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>
+Commit-Queue: Wolfgang Billenstein <bwolfgang@google.com>
+Reviewed-by: Christoph Schwering <schwering@google.com>
+Cr-Commit-Position: refs/heads/main@{#1306282}

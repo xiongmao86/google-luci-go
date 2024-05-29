@@ -1,0 +1,20 @@
+Fix DedicatedWorker Ablation study
+
+This CL moved the point to add delay from just after the dedicated
+worker creation to after the script load started.
+The blob script URL can be destroyed soon, and with the previous code,
+it caused the following WPT to fail because the blob URL has been
+destroyed when it is accessed:
+- workers/dedicated-worker-from-blob-url.window.js
+
+Also, considering the effects to existing tests, delay duration has
+been shortened from 50ms to 1ms.
+
+Change-Id: I319dba87dd011c3a3dd3fd4df232d94b72a8e31b
+Bug: 333952112
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5565284
+Reviewed-by: Minoru Chikamune <chikamune@chromium.org>
+Reviewed-by: Shunya Shishido <sisidovski@chromium.org>
+Commit-Queue: Yoshisato Yanagisawa <yyanagisawa@chromium.org>
+Reviewed-by: Hiroki Nakagawa <nhiroki@chromium.org>
+Cr-Commit-Position: refs/heads/main@{#1306271}
