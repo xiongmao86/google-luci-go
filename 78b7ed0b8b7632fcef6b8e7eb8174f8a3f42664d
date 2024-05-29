@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdca081_00369e73",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-05-29T05:53:16Z",
+      "side": 1,
+      "message": "Does this handle casing? e.g. searching `BISECTION` vs `Bisection` vs `bisection`\n\nI think you should be able to transform the raw query string to lowercase first, then filter; group names must be lowercase to be valid.",
+      "revId": "78b7ed0b8b7632fcef6b8e7eb8174f8a3f42664d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
