@@ -829,6 +829,10 @@ type CustomMetric struct {
 	// * build's gitiles commit hash
 	// * build's gerrit change number
 	// * etc
+	//
+	// Also note that fields update will not be applied to the metric with
+	// service config update. Intead it'll have to wait for the next service
+	// start.
 	Fields []string `protobuf:"bytes,3,rep,name=fields,proto3" json:"fields,omitempty"`
 	// True if the metric is disabled.
 	//
