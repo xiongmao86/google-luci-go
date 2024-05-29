@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dd0ecc6_1a6eb2ee",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-29T23:32:41Z",
+      "side": 1,
+      "message": "Consider \"custom_metrics.v2\" or move the changes in this file into a separate file, like custom_metrics.go.",
+      "range": {
+        "startLine": 131,
+        "startChar": 10,
+        "endLine": 131,
+        "endChar": 24
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b900240_9ca7779f",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 3
@@ -84,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef55f5d6_31d1618c",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-29T23:32:41Z",
+      "side": 1,
+      "message": "If the intent is to run a dedicated flush goroutine, a dedicated metric registry isn\u0027t necessary. I guess you may mean to suggest a separate metric store with a dedicated flush goroutine.\n\nThis topic also reminds me that we need to prevent a custom metric from being declared with the name of the BB standard metrics. I don\u0027t remember a check for it.\ne.g.,\n- /chrome/infra/buildbucket/v2/builds/completed",
+      "parentUuid": "394c6f1c_9e240812",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a8df830_ba170c7b",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 3
@@ -129,6 +176,98 @@
           ]
         }
       ],
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa0e1b9_ca3ffd8f",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-29T23:32:41Z",
+      "side": 1,
+      "message": "field",
+      "range": {
+        "startLine": 239,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 36
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb2d8bb_c39dbb85",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-29T23:32:41Z",
+      "side": 1,
+      "message": "Is it the time that an appengine instance will start and pick up the latest service config?",
+      "range": {
+        "startLine": 241,
+        "startChar": 25,
+        "endLine": 241,
+        "endChar": 43
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c27792_736e62f3",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-29T23:32:41Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t// all the other changes will take effect in the next service start.\n```",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 44
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f3f0ea_acd124e8",
+        "filename": "buildbucket/appengine/internal/metrics/v2_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-05-29T23:32:41Z",
+      "side": 1,
+      "message": "can you also add a Convey for `enabled existing disabled`?",
+      "range": {
+        "startLine": 110,
+        "startChar": 10,
+        "endLine": 110,
+        "endChar": 17
+      },
       "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
