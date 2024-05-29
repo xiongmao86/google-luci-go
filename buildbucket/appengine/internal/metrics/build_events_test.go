@@ -15,7 +15,6 @@
 package metrics
 
 import (
-	"context"
 	"testing"
 	"time"
 
@@ -24,6 +23,9 @@ import (
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -47,14 +49,33 @@ func pbTS(t time.Time) *timestamppb.Timestamp {
 	return pbts
 }
 
+func setBuildCustomMetrics(b *model.Build, base pb.CustomBuildMetricBase, name string) {
+	b.CustomMetrics = []model.CustomMetric{
+		{
+			Base: base,
+			Metric: &pb.BuilderConfig_CustomBuildMetric{
+				Name:       name,
+				Predicates: []string{`build.tags.get_value("os")!=""`},
+				Fields: map[string]string{
+					"os": `build.tags.get_value("os")`,
+				},
+			},
+		},
+	}
+}
+
 func TestBuildEvents(t *testing.T) {
 	t.Parallel()
 
 	Convey("Works", t, func() {
-		ctx, _ := tsmon.WithDummyInMemory(context.Background())
+		ctx := memory.Use(testContext)
+		ctx, _ = tsmon.WithDummyInMemory(ctx)
 		ctx = WithServiceInfo(ctx, "svc", "job", "ins")
 		ctx = WithBuilder(ctx, "project", "bucket", "builder")
+		ctx = resetCustomMetrics(ctx)
 		store := tsmon.Store(ctx)
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
 
 		b := &model.Build{
 			ID: 1,
@@ -69,6 +90,7 @@ func TestBuildEvents(t *testing.T) {
 			},
 			CreateTime: testclock.TestRecentTimeUTC,
 		}
+		So(datastore.Put(ctx, b), ShouldBeNil)
 
 		Convey("buildCreated", func() {
 			b.Tags = []string{"os:linux"}
@@ -85,6 +107,49 @@ func TestBuildEvents(t *testing.T) {
 			b.Experiments = []string{"+exp1"}
 			BuildCreated(ctx, b)
 			So(store.Get(ctx, V2.BuildCountCreated, time.Time{}, fv("exp1")), ShouldEqual, 1)
+
+			base := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED
+			name := "/chrome/infra/custom/builds/created"
+			Convey("predicate", func() {
+				setBuildCustomMetrics(b, base, name)
+				Convey("build meets the custome metric predicate", func() {
+					b.Tags = []string{"os:linux"}
+					So(datastore.Put(ctx, b), ShouldBeNil)
+					BuildCreated(ctx, b)
+					v2Custom := getCustomMetrics(ctx)
+					cm := v2Custom[base][name].Metric.(metric.Counter)
+					So(store.Get(ctx, cm, time.Time{}, fv("linux")), ShouldEqual, 1)
+				})
+				Convey("build doesn't meet the custome metric predicate", func() {
+					b.Tags = []string{"other:linux"}
+					So(datastore.Put(ctx, b), ShouldBeNil)
+					BuildCreated(ctx, b)
+					v2Custom := getCustomMetrics(ctx)
+					cm := v2Custom[base][name].Metric.(metric.Counter)
+					So(store.Get(ctx, cm, time.Time{}, fv("linux")), ShouldBeNil)
+				})
+			})
+			Convey("pass predicates but failed to evaluate fields", func() {
+				b.CustomMetrics = []model.CustomMetric{
+					{
+						Base: base,
+						Metric: &pb.BuilderConfig_CustomBuildMetric{
+							Name:       name,
+							Predicates: []string{`has(build.summary_markdown)`},
+							Fields: map[string]string{
+								"os": `build.tags.get_value("os")`,
+							},
+						},
+					},
+				}
+				b.Proto.SummaryMarkdown = "summary"
+				b.Tags = []string{"other:linux"}
+				So(datastore.Put(ctx, b), ShouldBeNil)
+				BuildCreated(ctx, b)
+				v2Custom := getCustomMetrics(ctx)
+				cm := v2Custom[base][name].Metric.(metric.Counter)
+				So(store.Get(ctx, cm, time.Time{}, fv("linux")), ShouldBeNil)
+			})
 		})
 
 		Convey("buildStarted", func() {
@@ -103,6 +168,17 @@ func TestBuildEvents(t *testing.T) {
 				b.Experiments = []string{"+exp1"}
 				BuildStarted(ctx, b)
 				So(store.Get(ctx, V2.BuildCountStarted, time.Time{}, fv("exp1")), ShouldEqual, 1)
+
+				// Custom metrics
+				base := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED
+				name := "/chrome/infra/custom/builds/started"
+				setBuildCustomMetrics(b, base, name)
+				b.Tags = []string{"os:linux"}
+				So(datastore.Put(ctx, b), ShouldBeNil)
+				BuildStarted(ctx, b)
+				v2Custom := getCustomMetrics(ctx)
+				cm := v2Custom[base][name].Metric.(metric.Counter)
+				So(store.Get(ctx, cm, time.Time{}, fv("linux")), ShouldEqual, 1)
 			})
 
 			Convey("build/scheduling_durations", func() {
@@ -160,6 +236,18 @@ func TestBuildEvents(t *testing.T) {
 				v2fs = fv("SUCCESS", "exp1|exp2")
 				BuildCompleted(ctx, b)
 				So(store.Get(ctx, V2.BuildCountCompleted, time.Time{}, v2fs), ShouldEqual, 1)
+
+				// Custom metrics
+				base := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED
+				name := "/chrome/infra/custom/builds/completed"
+				setBuildCustomMetrics(b, base, name)
+				b.Tags = []string{"os:linux"}
+				b.Proto.Status = pb.Status_SUCCESS
+				So(datastore.Put(ctx, b), ShouldBeNil)
+				BuildCompleted(ctx, b)
+				v2Custom := getCustomMetrics(ctx)
+				cm := v2Custom[base][name].Metric.(metric.Counter)
+				So(store.Get(ctx, cm, time.Time{}, fv("linux")), ShouldEqual, 1)
 			})
 
 			b.Status = pb.Status_SUCCESS
