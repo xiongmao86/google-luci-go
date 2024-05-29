@@ -1,0 +1,30 @@
+Roll Skia from 0ac91408b96a to 33234e7c2072 (1 revision)
+
+https://skia.googlesource.com/skia.git/+log/0ac91408b96a..33234e7c2072
+
+2024-05-27 skia-autoroll@skia-public.iam.gserviceaccount.com Roll SwiftShader from 90519141a709 to ec5dbd2dfb46 (1 revision)
+
+If this roll has caused a breakage, revert this CL and stop the roller
+using the controls here:
+https://autoroll.skia.org/r/skia-autoroll
+Please CC bwils@google.com,skiabot@google.com on the revert to ensure that a human
+is aware of the problem.
+
+To file a bug in Skia: https://bugs.chromium.org/p/skia/issues/entry
+To file a bug in Chromium: https://bugs.chromium.org/p/chromium/issues/entry
+
+To report a problem with the AutoRoller itself, please file a bug:
+https://issues.skia.org/issues/new?component=1389291&template=1850622
+
+Documentation for the AutoRoller is here:
+https://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md
+
+Cq-Include-Trybots: luci.chromium.try:android_optional_gpu_tests_rel;luci.chromium.try:linux-blink-rel;luci.chromium.try:linux-chromeos-compile-dbg;luci.chromium.try:linux_optional_gpu_tests_rel;luci.chromium.try:mac_optional_gpu_tests_rel;luci.chromium.try:win_optional_gpu_tests_rel
+Cq-Do-Not-Cancel-Tryjobs: true
+Bug: None
+Tbr: bwils@google.com
+Change-Id: If49db820ab5bcd1b4d27e241d7800a8aa4743845
+Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5572750
+Bot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>
+Commit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>
+Cr-Commit-Position: refs/heads/main@{#1306275}
