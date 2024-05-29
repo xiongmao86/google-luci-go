@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1138bb_da5d19cf",
+        "filename": "analysis/internal/changepoints/sorbet/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T06:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ec547f_8d00cf93",
+      "range": {
+        "startLine": 285,
+        "startChar": 34,
+        "endLine": 285,
+        "endChar": 39
+      },
+      "revId": "b58fec7bf738e3e068ecf9b954b5669dfa223429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb3e75bb_3226a7cd",
@@ -65,6 +89,24 @@
           ]
         }
       ],
+      "revId": "b58fec7bf738e3e068ecf9b954b5669dfa223429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1317f4e4_19210d10",
+        "filename": "analysis/internal/changepoints/sorbet/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T06:28:57Z",
+      "side": 1,
+      "message": "req.RefHash is a set of bytes (it was decoded by the top-level request handler), it needs to be-reencoded.",
+      "parentUuid": "fb3e75bb_3226a7cd",
       "revId": "b58fec7bf738e3e068ecf9b954b5669dfa223429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
