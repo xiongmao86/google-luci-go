@@ -22,6 +22,51 @@
       },
       "revId": "b58fec7bf738e3e068ecf9b954b5669dfa223429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3e75bb_3226a7cd",
+        "filename": "analysis/internal/changepoints/sorbet/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-29T06:27:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we need encoding here, just `req.RefHash`",
+      "fixSuggestions": [
+        {
+          "fixId": "74ec3d0c_43f39bc6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/sorbet/query.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/internal/changepoints/sorbet/query.go",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "\t\tRefHash:            req.RefHash,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b58fec7bf738e3e068ecf9b954b5669dfa223429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
