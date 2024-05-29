@@ -1,0 +1,284 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9546de1_8f76152a",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "this declaration can be made private and moved inside func FetchPassingHashes as it is only used locally.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6fe021b_8fa885ab",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "optional: a brief comment may be useful.\noptional: wrap some of the args into a struct for readability and to avoid possibly confusing realm, testID, artifactID when calling",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7bf33c_22f4bbac",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "optional: `int` should work just as well here",
+      "range": {
+        "startLine": 40,
+        "startChar": 137,
+        "endLine": 40,
+        "endChar": 142
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd03fdc5_580d5939",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "func FetchPassingHashes(ctx context.Context, client *bigquery.Client, realm string, testID string, artifactID string, numPassesToCompare int) (map[int64]struct{}, error) {\n"
+            },
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\t\t{Name: \"numPassesToCompare\", Value: int64(numPassesToCompare)},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d7b6e1_c8728820",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "nit: does not match method name",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc03e284_75b557a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/passing_hashes.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "// ToFailureOnlyLineRanges retrieves and processes an artifact and returns\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46054a63_5474054d",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "does not match signature, can you update this doc to explain what this method does and what the parameters mean?",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf731c0b_0b0240f5",
+        "filename": "resultdb/internal/artifacts/passing_hashes_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "in the file above, this also takes a bool, does this compile?",
+      "range": {
+        "startLine": 42,
+        "startChar": 91,
+        "endLine": 42,
+        "endChar": 94
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0ed586_246a79ad",
+        "filename": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "can drop the size here, it does nothing as int constants automatically convert to whatever type they are assigned",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "124de790_ee584145",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "const numPassesToCompare \u003d 10\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1ae266_0257a0c2",
+        "filename": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T03:52:20Z",
+      "side": 1,
+      "message": "N.B. aside from the pagination, there are response size limits, currently will fail non-gracefully if an artifact is large and has many lines only occurring in failures.\n\noptional: enforce a response limit or add TODO to do so",
+      "fixSuggestions": [
+        {
+          "fixId": "66b20718_ec11e863",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\t\"math\"\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "// The maximum number of lines to return in a single response.\nconst maxLinesPerResponse \u003d 10000\n\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO: implement paging.  For now we will just return everything.  This\n\t// will fail non-gracefully if an artifact is large and has many lines only\n\t// occurring in failures.\n\tif len(ranges) \u003e maxLinesPerResponse {\n\t\tranges \u003d ranges[:maxLinesPerResponse]\n\t}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
