@@ -185,6 +185,45 @@ export interface BatchGetTestVariantBranchResponse {
   readonly testVariantBranches: readonly TestVariantBranch[];
 }
 
+/** A request message for `TestVariantBranches.Query` RPC. */
+export interface QueryTestVariantBranchRequest {
+  /** Required. The LUCI project of the test variant branch. */
+  readonly project: string;
+  /** Required. The test id of test variant branches. */
+  readonly testId: string;
+  /** Required. The source ref of test variant branches. */
+  readonly ref:
+    | SourceRef
+    | undefined;
+  /**
+   * The maximum number of entries to return.
+   *
+   * The service may return fewer than this value.
+   * If unspecified, at most 100 variants will be returned.
+   * The maximum value is 1000; values above 1000 will be coerced to 1000.
+   */
+  readonly pageSize: number;
+  /**
+   * A page token, received from a previous call.
+   * Provide this to retrieve the subsequent page.
+   *
+   * When paginating, all other parameters provided to the next call MUST
+   * match the call that provided the page token.
+   */
+  readonly pageToken: string;
+}
+
+export interface QueryTestVariantBranchResponse {
+  /** The list of test variant branches ordered by `variant_hash` ASC. */
+  readonly testVariantBranch: readonly TestVariantBranch[];
+  /**
+   * This field will be set if there are more results to return.
+   * To get the next page of data, send the same request again, but include this
+   * token.
+   */
+  readonly nextPageToken: string;
+}
+
 /** Represents changepoint analysis for a particular (project, test, variant, ref). */
 export interface TestVariantBranch {
   /**
@@ -375,6 +414,54 @@ export interface SourcePosition {
    * Most of time, a test variant at the same source position has less than 20 verdicts.
    */
   readonly verdicts: readonly TestVerdict[];
+}
+
+export interface QueryChangepointAIAnalysisRequest {
+  /** The LUCI project. */
+  readonly project: string;
+  /** The identifier of a test. */
+  readonly testId: string;
+  /** The hash of the variant. */
+  readonly variantHash: string;
+  /** Hash of the source branch, as 16 lowercase hexadecimal characters. */
+  readonly refHash: string;
+  /**
+   * The nominal starting source position of the changepoint to query.
+   * As the change point analysis is constantly changing and the current
+   * nominal start position of the changepoint may have moved, the changepoint
+   * nearest the queried position is returned.
+   * If no changepoint is found near the given position, the error NOT_FOUND
+   * is returned.
+   */
+  readonly startSourcePosition: string;
+  /**
+   * Settings to control the prompt used. To assist experimentation.
+   * Optional.
+   */
+  readonly promptOptions: QueryChangepointAIAnalysisRequest_PromptOptions | undefined;
+}
+
+export interface QueryChangepointAIAnalysisRequest_PromptOptions {
+  /**
+   * The prompt prefix to use. If set, replaces the
+   * default prompt prefix. Optional.
+   */
+  readonly prefix: string;
+  /**
+   * The prompt suffix to use. If set, replaces the
+   * default prompt suffix. Optional.
+   */
+  readonly suffix: string;
+}
+
+export interface QueryChangepointAIAnalysisResponse {
+  /**
+   * The AI-generated analysis markdown. This content is produced by
+   * generative AI and is experimental.
+   */
+  readonly analysisMarkdown: string;
+  /** The prompt provided to generative AI. For debugging purposes only. */
+  readonly prompt: string;
 }
 
 function createBaseGetRawTestVariantBranchRequest(): GetRawTestVariantBranchRequest {
@@ -1180,6 +1267,205 @@ export const BatchGetTestVariantBranchResponse = {
   },
 };
 
+function createBaseQueryTestVariantBranchRequest(): QueryTestVariantBranchRequest {
+  return { project: "", testId: "", ref: undefined, pageSize: 0, pageToken: "" };
+}
+
+export const QueryTestVariantBranchRequest = {
+  encode(message: QueryTestVariantBranchRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.project !== "") {
+      writer.uint32(10).string(message.project);
+    }
+    if (message.testId !== "") {
+      writer.uint32(18).string(message.testId);
+    }
+    if (message.ref !== undefined) {
+      SourceRef.encode(message.ref, writer.uint32(26).fork()).ldelim();
+    }
+    if (message.pageSize !== 0) {
+      writer.uint32(32).int32(message.pageSize);
+    }
+    if (message.pageToken !== "") {
+      writer.uint32(42).string(message.pageToken);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTestVariantBranchRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryTestVariantBranchRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.project = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.testId = reader.string();
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.ref = SourceRef.decode(reader, reader.uint32());
+          continue;
+        case 4:
+          if (tag !== 32) {
+            break;
+          }
+
+          message.pageSize = reader.int32();
+          continue;
+        case 5:
+          if (tag !== 42) {
+            break;
+          }
+
+          message.pageToken = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryTestVariantBranchRequest {
+    return {
+      project: isSet(object.project) ? globalThis.String(object.project) : "",
+      testId: isSet(object.testId) ? globalThis.String(object.testId) : "",
+      ref: isSet(object.ref) ? SourceRef.fromJSON(object.ref) : undefined,
+      pageSize: isSet(object.pageSize) ? globalThis.Number(object.pageSize) : 0,
+      pageToken: isSet(object.pageToken) ? globalThis.String(object.pageToken) : "",
+    };
+  },
+
+  toJSON(message: QueryTestVariantBranchRequest): unknown {
+    const obj: any = {};
+    if (message.project !== "") {
+      obj.project = message.project;
+    }
+    if (message.testId !== "") {
+      obj.testId = message.testId;
+    }
+    if (message.ref !== undefined) {
+      obj.ref = SourceRef.toJSON(message.ref);
+    }
+    if (message.pageSize !== 0) {
+      obj.pageSize = Math.round(message.pageSize);
+    }
+    if (message.pageToken !== "") {
+      obj.pageToken = message.pageToken;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<QueryTestVariantBranchRequest>, I>>(base?: I): QueryTestVariantBranchRequest {
+    return QueryTestVariantBranchRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<QueryTestVariantBranchRequest>, I>>(
+    object: I,
+  ): QueryTestVariantBranchRequest {
+    const message = createBaseQueryTestVariantBranchRequest() as any;
+    message.project = object.project ?? "";
+    message.testId = object.testId ?? "";
+    message.ref = (object.ref !== undefined && object.ref !== null) ? SourceRef.fromPartial(object.ref) : undefined;
+    message.pageSize = object.pageSize ?? 0;
+    message.pageToken = object.pageToken ?? "";
+    return message;
+  },
+};
+
+function createBaseQueryTestVariantBranchResponse(): QueryTestVariantBranchResponse {
+  return { testVariantBranch: [], nextPageToken: "" };
+}
+
+export const QueryTestVariantBranchResponse = {
+  encode(message: QueryTestVariantBranchResponse, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    for (const v of message.testVariantBranch) {
+      TestVariantBranch.encode(v!, writer.uint32(10).fork()).ldelim();
+    }
+    if (message.nextPageToken !== "") {
+      writer.uint32(18).string(message.nextPageToken);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryTestVariantBranchResponse {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryTestVariantBranchResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.testVariantBranch.push(TestVariantBranch.decode(reader, reader.uint32()));
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.nextPageToken = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryTestVariantBranchResponse {
+    return {
+      testVariantBranch: globalThis.Array.isArray(object?.testVariantBranch)
+        ? object.testVariantBranch.map((e: any) => TestVariantBranch.fromJSON(e))
+        : [],
+      nextPageToken: isSet(object.nextPageToken) ? globalThis.String(object.nextPageToken) : "",
+    };
+  },
+
+  toJSON(message: QueryTestVariantBranchResponse): unknown {
+    const obj: any = {};
+    if (message.testVariantBranch?.length) {
+      obj.testVariantBranch = message.testVariantBranch.map((e) => TestVariantBranch.toJSON(e));
+    }
+    if (message.nextPageToken !== "") {
+      obj.nextPageToken = message.nextPageToken;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<QueryTestVariantBranchResponse>, I>>(base?: I): QueryTestVariantBranchResponse {
+    return QueryTestVariantBranchResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<QueryTestVariantBranchResponse>, I>>(
+    object: I,
+  ): QueryTestVariantBranchResponse {
+    const message = createBaseQueryTestVariantBranchResponse() as any;
+    message.testVariantBranch = object.testVariantBranch?.map((e) => TestVariantBranch.fromPartial(e)) || [];
+    message.nextPageToken = object.nextPageToken ?? "";
+    return message;
+  },
+};
+
 function createBaseTestVariantBranch(): TestVariantBranch {
   return {
     name: "",
@@ -1949,6 +2235,307 @@ export const SourcePosition = {
   },
 };
 
+function createBaseQueryChangepointAIAnalysisRequest(): QueryChangepointAIAnalysisRequest {
+  return { project: "", testId: "", variantHash: "", refHash: "", startSourcePosition: "0", promptOptions: undefined };
+}
+
+export const QueryChangepointAIAnalysisRequest = {
+  encode(message: QueryChangepointAIAnalysisRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.project !== "") {
+      writer.uint32(10).string(message.project);
+    }
+    if (message.testId !== "") {
+      writer.uint32(18).string(message.testId);
+    }
+    if (message.variantHash !== "") {
+      writer.uint32(26).string(message.variantHash);
+    }
+    if (message.refHash !== "") {
+      writer.uint32(34).string(message.refHash);
+    }
+    if (message.startSourcePosition !== "0") {
+      writer.uint32(40).int64(message.startSourcePosition);
+    }
+    if (message.promptOptions !== undefined) {
+      QueryChangepointAIAnalysisRequest_PromptOptions.encode(message.promptOptions, writer.uint32(50).fork()).ldelim();
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryChangepointAIAnalysisRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryChangepointAIAnalysisRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.project = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.testId = reader.string();
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.variantHash = reader.string();
+          continue;
+        case 4:
+          if (tag !== 34) {
+            break;
+          }
+
+          message.refHash = reader.string();
+          continue;
+        case 5:
+          if (tag !== 40) {
+            break;
+          }
+
+          message.startSourcePosition = longToString(reader.int64() as Long);
+          continue;
+        case 6:
+          if (tag !== 50) {
+            break;
+          }
+
+          message.promptOptions = QueryChangepointAIAnalysisRequest_PromptOptions.decode(reader, reader.uint32());
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryChangepointAIAnalysisRequest {
+    return {
+      project: isSet(object.project) ? globalThis.String(object.project) : "",
+      testId: isSet(object.testId) ? globalThis.String(object.testId) : "",
+      variantHash: isSet(object.variantHash) ? globalThis.String(object.variantHash) : "",
+      refHash: isSet(object.refHash) ? globalThis.String(object.refHash) : "",
+      startSourcePosition: isSet(object.startSourcePosition) ? globalThis.String(object.startSourcePosition) : "0",
+      promptOptions: isSet(object.promptOptions)
+        ? QueryChangepointAIAnalysisRequest_PromptOptions.fromJSON(object.promptOptions)
+        : undefined,
+    };
+  },
+
+  toJSON(message: QueryChangepointAIAnalysisRequest): unknown {
+    const obj: any = {};
+    if (message.project !== "") {
+      obj.project = message.project;
+    }
+    if (message.testId !== "") {
+      obj.testId = message.testId;
+    }
+    if (message.variantHash !== "") {
+      obj.variantHash = message.variantHash;
+    }
+    if (message.refHash !== "") {
+      obj.refHash = message.refHash;
+    }
+    if (message.startSourcePosition !== "0") {
+      obj.startSourcePosition = message.startSourcePosition;
+    }
+    if (message.promptOptions !== undefined) {
+      obj.promptOptions = QueryChangepointAIAnalysisRequest_PromptOptions.toJSON(message.promptOptions);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<QueryChangepointAIAnalysisRequest>, I>>(
+    base?: I,
+  ): QueryChangepointAIAnalysisRequest {
+    return QueryChangepointAIAnalysisRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<QueryChangepointAIAnalysisRequest>, I>>(
+    object: I,
+  ): QueryChangepointAIAnalysisRequest {
+    const message = createBaseQueryChangepointAIAnalysisRequest() as any;
+    message.project = object.project ?? "";
+    message.testId = object.testId ?? "";
+    message.variantHash = object.variantHash ?? "";
+    message.refHash = object.refHash ?? "";
+    message.startSourcePosition = object.startSourcePosition ?? "0";
+    message.promptOptions = (object.promptOptions !== undefined && object.promptOptions !== null)
+      ? QueryChangepointAIAnalysisRequest_PromptOptions.fromPartial(object.promptOptions)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseQueryChangepointAIAnalysisRequest_PromptOptions(): QueryChangepointAIAnalysisRequest_PromptOptions {
+  return { prefix: "", suffix: "" };
+}
+
+export const QueryChangepointAIAnalysisRequest_PromptOptions = {
+  encode(
+    message: QueryChangepointAIAnalysisRequest_PromptOptions,
+    writer: _m0.Writer = _m0.Writer.create(),
+  ): _m0.Writer {
+    if (message.prefix !== "") {
+      writer.uint32(10).string(message.prefix);
+    }
+    if (message.suffix !== "") {
+      writer.uint32(18).string(message.suffix);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryChangepointAIAnalysisRequest_PromptOptions {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryChangepointAIAnalysisRequest_PromptOptions() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.prefix = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.suffix = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryChangepointAIAnalysisRequest_PromptOptions {
+    return {
+      prefix: isSet(object.prefix) ? globalThis.String(object.prefix) : "",
+      suffix: isSet(object.suffix) ? globalThis.String(object.suffix) : "",
+    };
+  },
+
+  toJSON(message: QueryChangepointAIAnalysisRequest_PromptOptions): unknown {
+    const obj: any = {};
+    if (message.prefix !== "") {
+      obj.prefix = message.prefix;
+    }
+    if (message.suffix !== "") {
+      obj.suffix = message.suffix;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<QueryChangepointAIAnalysisRequest_PromptOptions>, I>>(
+    base?: I,
+  ): QueryChangepointAIAnalysisRequest_PromptOptions {
+    return QueryChangepointAIAnalysisRequest_PromptOptions.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<QueryChangepointAIAnalysisRequest_PromptOptions>, I>>(
+    object: I,
+  ): QueryChangepointAIAnalysisRequest_PromptOptions {
+    const message = createBaseQueryChangepointAIAnalysisRequest_PromptOptions() as any;
+    message.prefix = object.prefix ?? "";
+    message.suffix = object.suffix ?? "";
+    return message;
+  },
+};
+
+function createBaseQueryChangepointAIAnalysisResponse(): QueryChangepointAIAnalysisResponse {
+  return { analysisMarkdown: "", prompt: "" };
+}
+
+export const QueryChangepointAIAnalysisResponse = {
+  encode(message: QueryChangepointAIAnalysisResponse, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.analysisMarkdown !== "") {
+      writer.uint32(10).string(message.analysisMarkdown);
+    }
+    if (message.prompt !== "") {
+      writer.uint32(18).string(message.prompt);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryChangepointAIAnalysisResponse {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryChangepointAIAnalysisResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.analysisMarkdown = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.prompt = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryChangepointAIAnalysisResponse {
+    return {
+      analysisMarkdown: isSet(object.analysisMarkdown) ? globalThis.String(object.analysisMarkdown) : "",
+      prompt: isSet(object.prompt) ? globalThis.String(object.prompt) : "",
+    };
+  },
+
+  toJSON(message: QueryChangepointAIAnalysisResponse): unknown {
+    const obj: any = {};
+    if (message.analysisMarkdown !== "") {
+      obj.analysisMarkdown = message.analysisMarkdown;
+    }
+    if (message.prompt !== "") {
+      obj.prompt = message.prompt;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<QueryChangepointAIAnalysisResponse>, I>>(
+    base?: I,
+  ): QueryChangepointAIAnalysisResponse {
+    return QueryChangepointAIAnalysisResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<QueryChangepointAIAnalysisResponse>, I>>(
+    object: I,
+  ): QueryChangepointAIAnalysisResponse {
+    const message = createBaseQueryChangepointAIAnalysisResponse() as any;
+    message.analysisMarkdown = object.analysisMarkdown ?? "";
+    message.prompt = object.prompt ?? "";
+    return message;
+  },
+};
+
 /**
  * Provide methods to read data for test variant branches including
  * results from changepoint analysis, and test verdicts.
@@ -1965,8 +2552,15 @@ export interface TestVariantBranches {
   GetRaw(request: GetRawTestVariantBranchRequest): Promise<TestVariantBranchRaw>;
   /** Retrieves the current state of segments of test variant branch analysis in batches. */
   BatchGet(request: BatchGetTestVariantBranchRequest): Promise<BatchGetTestVariantBranchResponse>;
+  /** Query queries test variant branches for a given test id and ref. */
+  Query(request: QueryTestVariantBranchRequest): Promise<QueryTestVariantBranchResponse>;
   /** Lists commits and the test verdicts at these commits, starting from a source position. */
   QuerySourcePositions(request: QuerySourcePositionsRequest): Promise<QuerySourcePositionsResponse>;
+  /**
+   * Query for AI analysis of the possible culprits of a test changepoint.
+   * Note: to use this RPC, you must be a member of the group `googlers`.
+   */
+  QueryChangepointAIAnalysis(request: QueryChangepointAIAnalysisRequest): Promise<QueryChangepointAIAnalysisResponse>;
 }
 
 export const TestVariantBranchesServiceName = "luci.analysis.v1.TestVariantBranches";
@@ -1979,7 +2573,9 @@ export class TestVariantBranchesClientImpl implements TestVariantBranches {
     this.rpc = rpc;
     this.GetRaw = this.GetRaw.bind(this);
     this.BatchGet = this.BatchGet.bind(this);
+    this.Query = this.Query.bind(this);
     this.QuerySourcePositions = this.QuerySourcePositions.bind(this);
+    this.QueryChangepointAIAnalysis = this.QueryChangepointAIAnalysis.bind(this);
   }
   GetRaw(request: GetRawTestVariantBranchRequest): Promise<TestVariantBranchRaw> {
     const data = GetRawTestVariantBranchRequest.toJSON(request);
@@ -1993,10 +2589,22 @@ export class TestVariantBranchesClientImpl implements TestVariantBranches {
     return promise.then((data) => BatchGetTestVariantBranchResponse.fromJSON(data));
   }
 
+  Query(request: QueryTestVariantBranchRequest): Promise<QueryTestVariantBranchResponse> {
+    const data = QueryTestVariantBranchRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "Query", data);
+    return promise.then((data) => QueryTestVariantBranchResponse.fromJSON(data));
+  }
+
   QuerySourcePositions(request: QuerySourcePositionsRequest): Promise<QuerySourcePositionsResponse> {
     const data = QuerySourcePositionsRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "QuerySourcePositions", data);
     return promise.then((data) => QuerySourcePositionsResponse.fromJSON(data));
+  }
+
+  QueryChangepointAIAnalysis(request: QueryChangepointAIAnalysisRequest): Promise<QueryChangepointAIAnalysisResponse> {
+    const data = QueryChangepointAIAnalysisRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "QueryChangepointAIAnalysis", data);
+    return promise.then((data) => QueryChangepointAIAnalysisResponse.fromJSON(data));
   }
 }
 

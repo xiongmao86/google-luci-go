@@ -13,7 +13,7 @@ export const protobufPackage = "luci.resultdb.v1";
  * An invocation-level artifact might be related to tests, or it might not, for
  * example it may be used to store build step logs when streaming support is
  * added.
- * Next id: 10.
+ * Next id: 11.
  */
 export interface Artifact {
   /**
@@ -77,6 +77,103 @@ export interface Artifact {
    * Having the test status here allows setting the correct status of artifact in BigQuery.
    */
   readonly testStatus: TestStatus;
+}
+
+export interface ArtifactLine {
+  /**
+   * The position of this line in the artifact.
+   * The numbers start from 1.
+   */
+  readonly number: string;
+  /** The extracted timestamp of the log line. Extraction is best effort only. */
+  readonly timestamp:
+    | string
+    | undefined;
+  /** The extracted severity of the line. Extraction is best effort only. */
+  readonly severity: ArtifactLine_Severity;
+  /**
+   * The content of the line as it is found in the log file.
+   * Lines are split on the \n character and the character is included in the line content that immediately precedes it.
+   * Empty lines will be included in the response.
+   */
+  readonly content: Uint8Array;
+}
+
+export enum ArtifactLine_Severity {
+  UNSPECIFIED = 0,
+  VERBOSE = 10,
+  TRACE = 20,
+  DEBUG = 30,
+  INFO = 40,
+  NOTICE = 50,
+  WARNING = 60,
+  ERROR = 70,
+  CRITICAL = 80,
+  FATAL = 90,
+}
+
+export function artifactLine_SeverityFromJSON(object: any): ArtifactLine_Severity {
+  switch (object) {
+    case 0:
+    case "SEVERITY_UNSPECIFIED":
+      return ArtifactLine_Severity.UNSPECIFIED;
+    case 10:
+    case "VERBOSE":
+      return ArtifactLine_Severity.VERBOSE;
+    case 20:
+    case "TRACE":
+      return ArtifactLine_Severity.TRACE;
+    case 30:
+    case "DEBUG":
+      return ArtifactLine_Severity.DEBUG;
+    case 40:
+    case "INFO":
+      return ArtifactLine_Severity.INFO;
+    case 50:
+    case "NOTICE":
+      return ArtifactLine_Severity.NOTICE;
+    case 60:
+    case "WARNING":
+      return ArtifactLine_Severity.WARNING;
+    case 70:
+    case "ERROR":
+      return ArtifactLine_Severity.ERROR;
+    case 80:
+    case "CRITICAL":
+      return ArtifactLine_Severity.CRITICAL;
+    case 90:
+    case "FATAL":
+      return ArtifactLine_Severity.FATAL;
+    default:
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum ArtifactLine_Severity");
+  }
+}
+
+export function artifactLine_SeverityToJSON(object: ArtifactLine_Severity): string {
+  switch (object) {
+    case ArtifactLine_Severity.UNSPECIFIED:
+      return "SEVERITY_UNSPECIFIED";
+    case ArtifactLine_Severity.VERBOSE:
+      return "VERBOSE";
+    case ArtifactLine_Severity.TRACE:
+      return "TRACE";
+    case ArtifactLine_Severity.DEBUG:
+      return "DEBUG";
+    case ArtifactLine_Severity.INFO:
+      return "INFO";
+    case ArtifactLine_Severity.NOTICE:
+      return "NOTICE";
+    case ArtifactLine_Severity.WARNING:
+      return "WARNING";
+    case ArtifactLine_Severity.ERROR:
+      return "ERROR";
+    case ArtifactLine_Severity.CRITICAL:
+      return "CRITICAL";
+    case ArtifactLine_Severity.FATAL:
+      return "FATAL";
+    default:
+      throw new globalThis.Error("Unrecognized enum value " + object + " for enum ArtifactLine_Severity");
+  }
 }
 
 function createBaseArtifact(): Artifact {
@@ -264,6 +361,110 @@ export const Artifact = {
     message.contents = object.contents ?? new Uint8Array(0);
     message.gcsUri = object.gcsUri ?? "";
     message.testStatus = object.testStatus ?? 0;
+    return message;
+  },
+};
+
+function createBaseArtifactLine(): ArtifactLine {
+  return { number: "0", timestamp: undefined, severity: 0, content: new Uint8Array(0) };
+}
+
+export const ArtifactLine = {
+  encode(message: ArtifactLine, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.number !== "0") {
+      writer.uint32(8).int64(message.number);
+    }
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(18).fork()).ldelim();
+    }
+    if (message.severity !== 0) {
+      writer.uint32(24).int32(message.severity);
+    }
+    if (message.content.length !== 0) {
+      writer.uint32(34).bytes(message.content);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): ArtifactLine {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseArtifactLine() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 8) {
+            break;
+          }
+
+          message.number = longToString(reader.int64() as Long);
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        case 3:
+          if (tag !== 24) {
+            break;
+          }
+
+          message.severity = reader.int32() as any;
+          continue;
+        case 4:
+          if (tag !== 34) {
+            break;
+          }
+
+          message.content = reader.bytes();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ArtifactLine {
+    return {
+      number: isSet(object.number) ? globalThis.String(object.number) : "0",
+      timestamp: isSet(object.timestamp) ? globalThis.String(object.timestamp) : undefined,
+      severity: isSet(object.severity) ? artifactLine_SeverityFromJSON(object.severity) : 0,
+      content: isSet(object.content) ? bytesFromBase64(object.content) : new Uint8Array(0),
+    };
+  },
+
+  toJSON(message: ArtifactLine): unknown {
+    const obj: any = {};
+    if (message.number !== "0") {
+      obj.number = message.number;
+    }
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp;
+    }
+    if (message.severity !== 0) {
+      obj.severity = artifactLine_SeverityToJSON(message.severity);
+    }
+    if (message.content.length !== 0) {
+      obj.content = base64FromBytes(message.content);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ArtifactLine>, I>>(base?: I): ArtifactLine {
+    return ArtifactLine.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ArtifactLine>, I>>(object: I): ArtifactLine {
+    const message = createBaseArtifactLine() as any;
+    message.number = object.number ?? "0";
+    message.timestamp = object.timestamp ?? undefined;
+    message.severity = object.severity ?? 0;
+    message.content = object.content ?? new Uint8Array(0);
     return message;
   },
 };

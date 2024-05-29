@@ -1017,6 +1017,14 @@ export interface Groups {
    * either an identity, a group or a glob (see PrincipalKind enum).
    */
   GetSubgraph(request: GetSubgraphRequest): Promise<Subgraph>;
+  /**
+   * GetExpandedGroup returns the requested AuthGroup, with subgroups fully
+   * expanded, i.e.
+   * - `members` will include direct and indirect members;
+   * - `globs` will include direct and indirect globs; and
+   * - `nested` will include direct and indirect subgroups.
+   */
+  GetExpandedGroup(request: GetGroupRequest): Promise<AuthGroup>;
 }
 
 export const GroupsServiceName = "auth.service.Groups";
@@ -1033,6 +1041,7 @@ export class GroupsClientImpl implements Groups {
     this.UpdateGroup = this.UpdateGroup.bind(this);
     this.DeleteGroup = this.DeleteGroup.bind(this);
     this.GetSubgraph = this.GetSubgraph.bind(this);
+    this.GetExpandedGroup = this.GetExpandedGroup.bind(this);
   }
   ListGroups(request: Empty): Promise<ListGroupsResponse> {
     const data = Empty.toJSON(request);
@@ -1068,6 +1077,12 @@ export class GroupsClientImpl implements Groups {
     const data = GetSubgraphRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "GetSubgraph", data);
     return promise.then((data) => Subgraph.fromJSON(data));
+  }
+
+  GetExpandedGroup(request: GetGroupRequest): Promise<AuthGroup> {
+    const data = GetGroupRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "GetExpandedGroup", data);
+    return promise.then((data) => AuthGroup.fromJSON(data));
   }
 }
 

@@ -83,7 +83,10 @@ export function testVariantStatusToJSON(object: TestVariantStatus): string {
   }
 }
 
-/** Represents a matching test variant with its outcomes. */
+/**
+ * Represents a matching test variant with its outcomes.
+ * Also known as a test verdict.
+ */
 export interface TestVariant {
   /**
    * A unique identifier of the test in a LUCI project.
@@ -156,6 +159,42 @@ export interface TestResultBundle {
 export interface TestVariantPredicate {
   /** A test variant must have this status. */
   readonly status: TestVariantStatus;
+}
+
+/**
+ * The outcome of a test variant in a test run (a single invocation,
+ * excluding any included invocations).
+ */
+export interface RunTestVerdict {
+  /**
+   * A unique identifier of the test in a LUCI project.
+   * Regex: ^[[::print::]]{1,256}$
+   *
+   * Refer to TestResult.test_id for details.
+   */
+  readonly testId: string;
+  /**
+   * Description of one specific way of running the test,
+   * e.g. a specific bucket, builder and a test suite.
+   */
+  readonly variant:
+    | Variant
+    | undefined;
+  /**
+   * Hash of the variant.
+   * hex(sha256(sorted(''.join('%s:%s\n' for k, v in variant.items())))).
+   */
+  readonly variantHash: string;
+  /** Outcomes of the test variant. */
+  readonly results: readonly TestResultBundle[];
+  /**
+   * Information about the test at the time of its execution.
+   *
+   * All test results of the same test variant should report the same test
+   * metadata. This RPC relies on this rule and returns test metadata from
+   * *arbitrary* result of the test variant.
+   */
+  readonly testMetadata: TestMetadata | undefined;
 }
 
 function createBaseTestVariant(): TestVariant {
@@ -467,6 +506,131 @@ export const TestVariantPredicate = {
   fromPartial<I extends Exact<DeepPartial<TestVariantPredicate>, I>>(object: I): TestVariantPredicate {
     const message = createBaseTestVariantPredicate() as any;
     message.status = object.status ?? 0;
+    return message;
+  },
+};
+
+function createBaseRunTestVerdict(): RunTestVerdict {
+  return { testId: "", variant: undefined, variantHash: "", results: [], testMetadata: undefined };
+}
+
+export const RunTestVerdict = {
+  encode(message: RunTestVerdict, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.testId !== "") {
+      writer.uint32(10).string(message.testId);
+    }
+    if (message.variant !== undefined) {
+      Variant.encode(message.variant, writer.uint32(18).fork()).ldelim();
+    }
+    if (message.variantHash !== "") {
+      writer.uint32(26).string(message.variantHash);
+    }
+    for (const v of message.results) {
+      TestResultBundle.encode(v!, writer.uint32(34).fork()).ldelim();
+    }
+    if (message.testMetadata !== undefined) {
+      TestMetadata.encode(message.testMetadata, writer.uint32(42).fork()).ldelim();
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): RunTestVerdict {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseRunTestVerdict() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.testId = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.variant = Variant.decode(reader, reader.uint32());
+          continue;
+        case 3:
+          if (tag !== 26) {
+            break;
+          }
+
+          message.variantHash = reader.string();
+          continue;
+        case 4:
+          if (tag !== 34) {
+            break;
+          }
+
+          message.results.push(TestResultBundle.decode(reader, reader.uint32()));
+          continue;
+        case 5:
+          if (tag !== 42) {
+            break;
+          }
+
+          message.testMetadata = TestMetadata.decode(reader, reader.uint32());
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): RunTestVerdict {
+    return {
+      testId: isSet(object.testId) ? globalThis.String(object.testId) : "",
+      variant: isSet(object.variant) ? Variant.fromJSON(object.variant) : undefined,
+      variantHash: isSet(object.variantHash) ? globalThis.String(object.variantHash) : "",
+      results: globalThis.Array.isArray(object?.results)
+        ? object.results.map((e: any) => TestResultBundle.fromJSON(e))
+        : [],
+      testMetadata: isSet(object.testMetadata) ? TestMetadata.fromJSON(object.testMetadata) : undefined,
+    };
+  },
+
+  toJSON(message: RunTestVerdict): unknown {
+    const obj: any = {};
+    if (message.testId !== "") {
+      obj.testId = message.testId;
+    }
+    if (message.variant !== undefined) {
+      obj.variant = Variant.toJSON(message.variant);
+    }
+    if (message.variantHash !== "") {
+      obj.variantHash = message.variantHash;
+    }
+    if (message.results?.length) {
+      obj.results = message.results.map((e) => TestResultBundle.toJSON(e));
+    }
+    if (message.testMetadata !== undefined) {
+      obj.testMetadata = TestMetadata.toJSON(message.testMetadata);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<RunTestVerdict>, I>>(base?: I): RunTestVerdict {
+    return RunTestVerdict.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<RunTestVerdict>, I>>(object: I): RunTestVerdict {
+    const message = createBaseRunTestVerdict() as any;
+    message.testId = object.testId ?? "";
+    message.variant = (object.variant !== undefined && object.variant !== null)
+      ? Variant.fromPartial(object.variant)
+      : undefined;
+    message.variantHash = object.variantHash ?? "";
+    message.results = object.results?.map((e) => TestResultBundle.fromPartial(e)) || [];
+    message.testMetadata = (object.testMetadata !== undefined && object.testMetadata !== null)
+      ? TestMetadata.fromPartial(object.testMetadata)
+      : undefined;
     return message;
   },
 };
