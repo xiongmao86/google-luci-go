@@ -49,11 +49,11 @@ func newGitilesClient(ctx context.Context, host string, as auth.RPCAuthorityKind
 	return gitiles.NewRESTClient(&http.Client{Transport: t}, host, false)
 }
 
-func NewClient(ctx context.Context, host string) (*Client, error) {
+func NewClient(ctx context.Context, host string, as auth.RPCAuthorityKind) (*Client, error) {
 	if err := validHostname(host); err != nil {
 		return nil, err
 	}
-	gitilesClient, err := newGitilesClient(ctx, host, auth.AsCredentialsForwarder)
+	gitilesClient, err := newGitilesClient(ctx, host, as)
 	if err != nil {
 		return nil, errors.Annotate(err, "creating Gitiles client for host %s", host).Err()
 	}
