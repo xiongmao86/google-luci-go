@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0473af88_f3dc0309",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9546de1_8f76152a",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6fe021b_8fa885ab",
@@ -98,6 +122,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cb9992_4c017fb9",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6fe021b_8fa885ab",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "149c2cf5_2db5c713",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7bf33c_22f4bbac",
+      "range": {
+        "startLine": 40,
+        "startChar": 137,
+        "endLine": 40,
+        "endChar": 142
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02d7b6e1_c8728820",
@@ -139,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf30304c_0333a4ab",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d7b6e1_c8728820",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46054a63_5474054d",
@@ -162,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b6ac74_8b66e454",
+        "filename": "resultdb/internal/artifacts/passing_hashes.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46054a63_5474054d",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf731c0b_0b0240f5",
@@ -175,6 +295,30 @@
       "writtenOn": "2024-05-29T03:52:20Z",
       "side": 1,
       "message": "in the file above, this also takes a bool, does this compile?",
+      "range": {
+        "startLine": 42,
+        "startChar": 91,
+        "endLine": 42,
+        "endChar": 94
+      },
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c191ffb9_4a5a6fcd",
+        "filename": "resultdb/internal/artifacts/passing_hashes_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf731c0b_0b0240f5",
       "range": {
         "startLine": 42,
         "startChar": 91,
@@ -222,6 +366,30 @@
           ]
         }
       ],
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c5f889_b568eaaa",
+        "filename": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0ed586_246a79ad",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 30
+      },
       "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -330,6 +498,24 @@
           ]
         }
       ],
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd339f5_58547dc9",
+        "filename": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-29T06:28:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4b69273_4ffb98ec",
       "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
