@@ -281,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a40b742_255f9c4e",
+        "filename": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T05:49:56Z",
+      "side": 1,
+      "message": "Actually, I think I commented as much before so I will close this.",
+      "parentUuid": "db1ae266_0257a0c2",
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b69273_4ffb98ec",
