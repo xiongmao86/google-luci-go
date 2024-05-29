@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b90b9f_bee0c4f1",
+        "filename": "milo/ui/src/proto/go.chromium.org/luci/analysis/proto/v1/changepoints.pb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-29T07:06:57Z",
+      "side": 0,
+      "message": "I just landed the CL to upgrade the dependencies. Please rebase and run `npm run gen-proto` again.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "e3f777496b5c9e4c03d08f6fe15df7c4c56271e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
