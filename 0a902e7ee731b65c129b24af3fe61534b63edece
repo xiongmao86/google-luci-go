@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd621d6e_de453002",
+        "filename": "go.mod",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-05-29T06:55:36Z",
+      "side": 1,
+      "message": "I found another, but old farm hash library. \nhttps://github.com/leemcloughlin/gofarmhash\n\nI don\u0027t know which one is better.\nHowever, this go-farm package doesn\u0027t seem a problem because it\u0027s used to calculate finger prints of log lines. The hash function itself isn\u0027t designed for cryptography.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 69
+      },
+      "revId": "0a902e7ee731b65c129b24af3fe61534b63edece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
