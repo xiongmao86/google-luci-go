@@ -56,6 +56,30 @@
       },
       "revId": "4f9df7966837a5d5eae96015b869645b1581dec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccfac73_d2f77f8a",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2024-05-29T04:45:22Z",
+      "side": 1,
+      "message": "Good point, just double checked. We\u0027re running Go 1.22 and multiple `%w` has been supported since 1.20 https://tip.golang.org/doc/go1.20#errors so this should work.\n\n\u003e If there is more than one %w verb, the returned error will implement an Unwrap method returning a []error containing all the %w operands in the order they appear in the arguments.\n\nhttps://pkg.go.dev/fmt@master#Errorf",
+      "parentUuid": "fc2c4a4f_cf8d1f55",
+      "range": {
+        "startLine": 906,
+        "startChar": 26,
+        "endLine": 906,
+        "endChar": 32
+      },
+      "revId": "4f9df7966837a5d5eae96015b869645b1581dec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
