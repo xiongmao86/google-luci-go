@@ -279,6 +279,41 @@
       ],
       "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b69273_4ffb98ec",
+        "filename": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-29T04:24:31Z",
+      "side": 1,
+      "message": "optional: A test that tests the happy path would be good... (does not need to be done as part of hackathon though...)",
+      "fixSuggestions": [
+        {
+          "fixId": "24613d0a_dcbf93b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_artifact_failure_only_lines_test.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\n\t\tConvey(\"given a test result level artifact, then should return the failure only lines\", func() {\n\t\t\t// Insert a Artifact.\n\t\t\ttestutil.MustApply(ctx,\n\t\t\t\tinsert.Invocation(\"inv\", pb.Invocation_ACTIVE, map[string]any{\"Realm\": \"testproject:testrealm\"}),\n\t\t\t\tinsert.TestResult(\"inv\", \"test\", pb.TestStatus_FAIL, map[string]any{\n\t\t\t\t\t\"expected\": false,\n\t\t\t\t}, nil, map[string]any{\n\t\t\t\t\t\"name\": \"a\",\n\t\t\t\t}),\n\t\t\t\tinsert.Artifact(\"inv\", \"test\", \"a\", nil),\n\t\t\t)\n\t\t\treq :\u003d \u0026pb.QueryArtifactFailureOnlyLinesRequest{Parent: \"invocations/inv/tests/test/results/0/artifacts/a\"}\n\t\t\tres, err :\u003d srv.QueryArtifactFailureOnlyLines(ctx, req)\n\t\t\tSo(err, ShouldBeNil)\n\t\t\tSo(res, ShouldResembleProto, \u0026pb.QueryArtifactFailureOnlyLinesResponse{\n\t\t\t\tLines: []*pb.QueryArtifactFailureOnlyLinesResponse_Line{\n\t\t\t\t\t{Text: \"log line 1\"},\n\t\t\t\t\t{Text: \"log line 3.\"},\n\t\t\t\t},\n\t\t\t})\n\t\t})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da59bd0754069ce5858e70262d7257ead2437a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
