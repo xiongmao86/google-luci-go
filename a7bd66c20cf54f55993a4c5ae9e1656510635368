@@ -16,6 +16,144 @@
       "message": "PTAL",
       "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b900240_9ca7779f",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-29T19:05:29Z",
+      "side": 1,
+      "message": "I think they are all go.chromium.org/luci/common/tsmon/types.Metric",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10fe9415_66bb3f95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/v2.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\tMetric   types.Metric\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394c6f1c_9e240812",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-29T19:05:29Z",
+      "side": 1,
+      "message": "I think it might be wise to use a dedicated metric registry for this (not the default process one), and just recreate it (between flushes to avoid losing any pending state). I think it will require some refactorings in tsmon to expose the registry somehow. This will also require running dedicated flush goroutine (which is not bad and actually has a benefit that we can put a metric on top of it to see how bad it is).\n\nAnother benefit of this approach is that if someone messes with custom metrics, resulting in hitting some limits, our main service metrics will be unaffected.",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8df830_ba170c7b",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-29T19:05:29Z",
+      "side": 1,
+      "message": "is it protecting `v2Custom`? If so, it should live in the context together with it (as part of a single struct), not be a standalone global.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0ecc7dc_329e4aba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/v2.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/appengine/internal/metrics/v2.go",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0180b619_374b4c22",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-29T19:05:29Z",
+      "side": 1,
+      "message": "Instead",
+      "range": {
+        "startLine": 415,
+        "startChar": 28,
+        "endLine": 415,
+        "endChar": 34
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
