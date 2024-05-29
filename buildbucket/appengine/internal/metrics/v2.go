@@ -151,7 +151,9 @@ func getCustomMetrics(ctx context.Context) map[pb.CustomBuildMetricBase]map[stri
 type CustomMetric struct {
 	Metric   any
 	Disabled bool
-	Fields   []string
+	// Metric fields.
+	// Keep it here so that we could report the correct fields with correct order.
+	Fields []string
 }
 
 func newMetric(cm *pb.CustomMetric) (any, error) {

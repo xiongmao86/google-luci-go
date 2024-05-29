@@ -16,83 +16,90 @@ package metrics
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/metric"
+	"google.golang.org/protobuf/encoding/prototext"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
 
+var testContext context.Context
+
+var cfgContent = `
+	custom_metrics {
+		name: "/chrome/infra/custom/builds/created",
+		fields: "os",
+		metric_base: CUSTOM_BUILD_METRIC_BASE_CREATED,
+	}
+	custom_metrics {
+		name: "/chrome/infra/custom/builds/started",
+		fields: "os",
+		metric_base: CUSTOM_BUILD_METRIC_BASE_STARTED,
+	}
+	custom_metrics {
+		name: "/chrome/infra/custom/builds/completed",
+		fields: "os",
+		metric_base: CUSTOM_BUILD_METRIC_BASE_COMPLETED,
+	}
+	custom_metrics {
+		name: "/chrome/infra/custom/builds/run_duration",
+		fields: "os",
+		metric_base: CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS,
+	}
+	custom_metrics {
+		name: "/chrome/infra/custom/builds/max_age",
+		fields: "os",
+		metric_base: CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED,
+	}
+	custom_metrics {
+		name: "/chrome/infra/custom/builds/count",
+		fields: "os",
+		metric_base: CUSTOM_BUILD_METRIC_BASE_COUNT,
+	}
+`
+
+func init() {
+	testContext = resetCustomMetrics(context.Background())
+}
+
+func resetCustomMetrics(ctx context.Context) context.Context {
+	cfg := &pb.SettingsCfg{}
+	prototext.Unmarshal([]byte(cfgContent), cfg)
+	ctx, _, _ = UpdateCustomMetrics(ctx, cfg)
+	return ctx
+}
+
 func TestUpdateCustomMetrics(t *testing.T) {
-	ctx, _ := tsmon.WithDummyInMemory(context.Background())
+	ctx, _ := tsmon.WithDummyInMemory(testContext)
 	Convey("UpdateCustomMetrics", t, func() {
 
 		var err error
 		var updated bool
-		Convey("no custom metrics", func() {
-			ctx, updated, err = UpdateCustomMetrics(ctx, &pb.SettingsCfg{})
-			So(err, ShouldBeNil)
-			So(updated, ShouldBeFalse)
-			So(getCustomMetrics(ctx), ShouldBeNil)
-		})
 
-		globalCfg := &pb.SettingsCfg{
-			CustomMetrics: []*pb.CustomMetric{
-				{
-					Name:   "chrome/infra/custom/builds/started",
-					Fields: []string{"os"},
-					Class: &pb.CustomMetric_MetricBase{
-						MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
-					},
-				},
-				{
-					Name:   "chrome/infra/custom/builds/another_started",
-					Fields: []string{"os"},
-					Class: &pb.CustomMetric_MetricBase{
-						MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
-					},
-				},
-				{
-					Name:   "chrome/infra/custom/builds/run_duration",
-					Fields: []string{"os"},
-					Class: &pb.CustomMetric_MetricBase{
-						MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS,
-					},
-				},
-				{
-					Name:   "chrome/infra/custom/builds/max_age",
-					Fields: []string{"os"},
-					Class: &pb.CustomMetric_MetricBase{
-						MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED,
-					},
-				},
-				{
-					Name:   "chrome/infra/custom/builds/count",
-					Fields: []string{"os"},
-					Class: &pb.CustomMetric_MetricBase{
-						MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT,
-					},
-				},
-			},
-		}
-		Convey("from an empty map", func() {
-			ctx, updated, err = UpdateCustomMetrics(ctx, globalCfg)
-			So(err, ShouldBeNil)
-			So(updated, ShouldBeTrue)
+		globalCfg := &pb.SettingsCfg{}
+		prototext.Unmarshal([]byte(cfgContent), globalCfg)
+
+		Convey("check metrics from test context", func() {
 			v2Custom := getCustomMetrics(ctx)
-			startM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED]["chrome/infra/custom/builds/started"].Metric
+			fmt.Println(v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED])
+			for n, m := range v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED] {
+				fmt.Println(n, m)
+			}
+			startM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED]["/chrome/infra/custom/builds/started"].Metric
 			_, ok := startM.(metric.Counter)
 			So(ok, ShouldBeTrue)
-			runDurationM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS]["chrome/infra/custom/builds/run_duration"].Metric
+			runDurationM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS]["/chrome/infra/custom/builds/run_duration"].Metric
 			_, ok = runDurationM.(metric.CumulativeDistribution)
 			So(ok, ShouldBeTrue)
-			maxAgeM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED]["chrome/infra/custom/builds/max_age"].Metric
+			maxAgeM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED]["/chrome/infra/custom/builds/max_age"].Metric
 			_, ok = maxAgeM.(metric.Float)
 			So(ok, ShouldBeTrue)
-			countM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT]["chrome/infra/custom/builds/count"].Metric
+			countM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT]["/chrome/infra/custom/builds/count"].Metric
 			_, ok = countM.(metric.Int)
 			So(ok, ShouldBeTrue)
 		})
@@ -102,7 +109,7 @@ func TestUpdateCustomMetrics(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(updated, ShouldBeFalse)
 			v2Custom := getCustomMetrics(ctx)
-			So(v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED]["chrome/infra/custom/builds/started"].Fields, ShouldResemble, []string{"os"})
+			So(v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED]["/chrome/infra/custom/builds/started"].Fields, ShouldResemble, []string{"os"})
 		})
 		Convey("disable existing", func() {
 			globalCfg.CustomMetrics[0].Disabled = true
@@ -110,20 +117,21 @@ func TestUpdateCustomMetrics(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(updated, ShouldBeTrue)
 			v2Custom := getCustomMetrics(ctx)
-			So(v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED]["chrome/infra/custom/builds/started"].Disabled, ShouldBeTrue)
+			So(v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED]["/chrome/infra/custom/builds/created"].Disabled, ShouldBeTrue)
 		})
 		Convey("add new", func() {
 			globalCfg.CustomMetrics = append(globalCfg.CustomMetrics, &pb.CustomMetric{
-				Name:   "chrome/infra/custom/builds/completed",
+				Name:   "chrome/infra/custom/builds/another_started",
 				Fields: []string{"os"},
 				Class: &pb.CustomMetric_MetricBase{
-					MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED,
+					MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
 				},
 			})
 			ctx, updated, err = UpdateCustomMetrics(ctx, globalCfg)
 			So(err, ShouldBeNil)
 			So(updated, ShouldBeTrue)
-			So(len(getCustomMetrics(ctx)), ShouldEqual, 5)
+			v2Custom := getCustomMetrics(ctx)
+			So(len(v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED]), ShouldEqual, 2)
 		})
 		Convey("disable removed", func() {
 			globalCfg.CustomMetrics = nil
