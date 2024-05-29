@@ -16,6 +16,24 @@
       "message": "does this end up in a log somewhere (though only RDB team likely has access to?)",
       "revId": "fd7d9217fd331904f224e34d73e247bbb0bd1d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966e0424_0f8cb18b",
+        "filename": "resultdb/sink/artifact_channel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2024-05-29T01:23:21Z",
+      "side": 1,
+      "message": "In the code the error is propagated to the result sink caller, so i think it will be logged when result_adapter calls it in the resultdb build step. There, we will bypass the error and just log a warning for now so it doesnt crash the build.",
+      "parentUuid": "04cd0051_d94c09ba",
+      "revId": "fd7d9217fd331904f224e34d73e247bbb0bd1d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
