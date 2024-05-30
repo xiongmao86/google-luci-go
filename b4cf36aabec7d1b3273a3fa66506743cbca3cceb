@@ -1,0 +1,230 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f18055_69170529",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "Nits: Add a new line here",
+      "fixSuggestions": [
+        {
+          "fixId": "55f3d984_81dae694",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/analyzer/analyzer.go",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c296bd1f_bd97638b",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "Nits: changepoint (to make it consistent with others)",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "875c3fb1_c01aa5fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/analyzer/analyzer.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "// Run runs changepoint analysis, performs any required\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a9ebe6_995f8f0e",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "As there are many type of segments, maybe change the name to inputSegment?",
+      "range": {
+        "startLine": 108,
+        "startChar": 27,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4423c430_e4c15c88",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "Nits: A function comment here would be nice.\n\nAlso, would `finalizedSegmentToSegment` makes the function a bit clearer?",
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6f50e0_e2a65600",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "Do you mean \"partially evicted\"?",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241ab49c_de946e52",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "As we are in the context of inputbuffer, maybe put finalizing segment in the output buffer to make it clearer?",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "552aeb1f_10ed26e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "// evicted finalizing segment in the output buffer (if any) (but not\n// any previously evicted FINALIZED segment).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289b2f30_2bbced0a",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "Just for my own information, what does N.B. mean?",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 384,
+        "endChar": 8
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ff05f4_087b8f99",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T01:10:15Z",
+      "side": 1,
+      "message": "This is a bit confusing, I forgot that we moved the items in the slice forward when we evictBefore. Perhaps we should mention that for the readability?",
+      "range": {
+        "startLine": 385,
+        "startChar": 32,
+        "endLine": 385,
+        "endChar": 83
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
