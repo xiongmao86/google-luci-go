@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc4b086_997c139e",
+        "filename": "milo/ui/src/monitoring/components/reason_section/ai_analysis.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-30T05:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6084e4cb_b6f0ff43",
+      "revId": "d1483401a7bbd5109842b2aa693a9c24127f1bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c70b39_c4dd12e5",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-05-29T07:12:48Z",
       "side": 1,
       "message": "This is going to be really long - possibly thousands of lines.  It should probably be in a readonly textarea or some other scrollable fixed height container.",
+      "range": {
+        "startLine": 123,
+        "startChar": 25,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "d1483401a7bbd5109842b2aa693a9c24127f1bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1213fca_6bae1416",
+        "filename": "milo/ui/src/monitoring/components/reason_section/ai_analysis.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-30T05:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c70b39_c4dd12e5",
       "range": {
         "startLine": 123,
         "startChar": 25,
