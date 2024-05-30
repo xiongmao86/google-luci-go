@@ -1,0 +1,67 @@
+{
+    "duration": "4.362s",
+    "failureReason": {
+        "primaryErrorMessage": "androidx.test.espresso.base.DefaultFailureHandler$AssertionFailedWithCauseError: View is present in the hierarchy: MaterialCardViewNoShadow{id=2130773038, res-name=identity_error_card, visibility=VISIBLE, width=996, height=342, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@fb81a5d, tag=null, root-is-layout-requested=false, has-input-connection=false, x=42.0, y=42.0, child-count=1}\nExpected: is <false>\n     Got: <true>\n"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-698a9a1fb4437511/tests/ninja:%2F%2Fchrome%2Fandroid:chrome_public_test_apk%2Forg.chromium.chrome.browser.sync.AccountManagementFragmentTest%23testActionForAuthError/results/073495b3-00019",
+    "resultId": "073495b3-00019",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F698a9a1fb4437511%2F%2B%2Flogcat_logcat_org.chromium.chrome.browser.sync.AccountManagementFragmentTest.testActionForAuthError_shard11_20240513T115137-UTC_HT7B71A00233>logcat</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Services>Sync"
+        },
+        {
+            "key": "os",
+            "value": "ANDROID"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457192"
+        },
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "site_per_process_chrome_public_test_apk on Android device Pixel 2"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "clank-dev@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError"
+        }
+    ],
+    "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457192"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/android/javatests/src/org/chromium/chrome/browser/sync/AccountManagementFragmentTest.java",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError"
+    },
+    "variant": {
+        "def": {
+            "builder": "Site Isolation Android",
+            "device_os": "PQ3A.190801.002",
+            "device_type": "walleye",
+            "os": "Android",
+            "test_suite": "site_per_process_chrome_public_test_apk"
+        }
+    },
+    "variantHash": "b2c725c8472dc924"
+}

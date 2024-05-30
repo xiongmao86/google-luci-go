@@ -1,0 +1,851 @@
+{
+    "analysisId": "5725962341711872",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Site Isolation Android",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-16T07:19:25.413366Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "142d6dd741de539b296f544e33b3787bb9d4a2d5",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "REVERT_OWNED_BY_BISECTION",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542932"
+            }
+        ],
+        "reviewTitle": "Add FieldTrial config for CCTPrewarmTab",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5503169",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747796475451327025",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "541e3b133e63fa22d93886e046890e705f32cbeb",
+                    "position": 1301568,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T08:29:58.420168Z",
+                "endTime": "2024-05-16T09:05:58.928341Z",
+                "index": "49",
+                "reportTime": "2024-05-16T09:05:39.033545Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T08:30:08.780474Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747796476156113905",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "142d6dd741de539b296f544e33b3787bb9d4a2d5",
+                    "position": 1301569,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T08:29:57.748573Z",
+                "endTime": "2024-05-16T09:04:06.836125Z",
+                "index": "48",
+                "reportTime": "2024-05-16T09:03:49.468612Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T08:30:17.960016Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "d0fc6d3a09d2445ca37c21a511dc2c1fb251d9bd",
+        "position": 1301617,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-16T09:05:39.473146Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "d0fc6d3a09d2445ca37c21a511dc2c1fb251d9bd",
+                    "commitTime": "2024-05-15T22:10:03Z",
+                    "position": "1301617",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542315"
+                },
+                {
+                    "commit": "5fb6d77a73b50105e782bae628dd25cbd465c277",
+                    "commitTime": "2024-05-15T22:09:55Z",
+                    "position": "1301616",
+                    "reviewTitle": "Roll src-internal from 63a4d09540e1 to d900178af9c4 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542416"
+                },
+                {
+                    "commit": "024ee11557a095b4c12e31a1289b23338ad7f6cd",
+                    "commitTime": "2024-05-15T22:07:39Z",
+                    "position": "1301615",
+                    "reviewTitle": "Add function to verify rekor signature.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531848"
+                },
+                {
+                    "commit": "a15c1fe044007ec270657ea01e8eb4bdc74a7ea1",
+                    "commitTime": "2024-05-15T22:04:51Z",
+                    "position": "1301614",
+                    "reviewTitle": "[Mahi] Implement `ShowDisclaimerUi` in the `MagicBoostController`",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538094"
+                },
+                {
+                    "commit": "c5a063c19514f6963b4742f331cc2ca96868b86f",
+                    "commitTime": "2024-05-15T22:03:26Z",
+                    "position": "1301613",
+                    "reviewTitle": "[tab group v2] Make the everything button square",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542331"
+                },
+                {
+                    "commit": "3c3a9d186cad4f42745237659037e5cb3a8db631",
+                    "commitTime": "2024-05-15T22:00:57Z",
+                    "position": "1301612",
+                    "reviewTitle": "crosier: exclude all flaky Crosier tests from ChromeOS CQ.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541049"
+                },
+                {
+                    "commit": "0101e0b3eaa5aad2f027c020b425a5072edf4ff2",
+                    "commitTime": "2024-05-15T22:00:31Z",
+                    "position": "1301611",
+                    "reviewTitle": "Remove duplicate V8SetReturnValue overrides in v8_bindings.h",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538597"
+                },
+                {
+                    "commit": "c326cb4f333018b9fa2d22122c57955ddac122e0",
+                    "commitTime": "2024-05-15T21:59:41Z",
+                    "position": "1301610",
+                    "reviewTitle": "Use absl::Cleanup to sync with debugger at end of viz::Display::DrawAndSwap",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536271"
+                },
+                {
+                    "commit": "927a082f89b106cc06b452da5dfe7a9a6177a864",
+                    "commitTime": "2024-05-15T21:57:28Z",
+                    "position": "1301609",
+                    "reviewTitle": "[ipc] Add feature to report possible skipped message in ChannelAssociatedGroupController.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5521936"
+                },
+                {
+                    "commit": "47b7dcc46be8adfa9b693b3f91a1f770e6068bc0",
+                    "commitTime": "2024-05-15T21:57:08Z",
+                    "position": "1301608",
+                    "reviewTitle": "[WiFi Direct] Add WiFi P2P operation metrics",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532567"
+                },
+                {
+                    "commit": "75184bbfe534908abf9d67ff6b30c5b59eeed29d",
+                    "commitTime": "2024-05-15T21:56:20Z",
+                    "position": "1301607",
+                    "reviewTitle": "crabbyavif: Disable tests under msan",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542623"
+                },
+                {
+                    "commit": "fac4891f76c2cc480288434eb58f4dd40532e28f",
+                    "commitTime": "2024-05-15T21:55:42Z",
+                    "position": "1301606",
+                    "reviewTitle": "[image search] Fix crash when typing characters with control menu open",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540198"
+                },
+                {
+                    "commit": "ddf2f2ec4e7eeeecd6f1d1a8788078d7127d51e5",
+                    "commitTime": "2024-05-15T21:54:59Z",
+                    "position": "1301605",
+                    "reviewTitle": "Initialize all fields of IndexedDBPendingConnection",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540218"
+                },
+                {
+                    "commit": "d80d105c94cd83b61523e8f81902b2903e17b6ce",
+                    "commitTime": "2024-05-15T21:54:35Z",
+                    "position": "1301604",
+                    "reviewTitle": "Enable sheriff and tree_closing for \"ci/android-13-x64-rel\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542324"
+                },
+                {
+                    "commit": "0a4f2f57e48d1724f5468e2ffcae42f7d7e5fc94",
+                    "commitTime": "2024-05-15T21:53:53Z",
+                    "position": "1301603",
+                    "reviewTitle": "Roll Perfetto Trace Processor Win from 37870badc57f to 42e00a565937",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542805"
+                },
+                {
+                    "commit": "a1704cb361eec14e56377a3130e2e4d4dc1deb63",
+                    "commitTime": "2024-05-15T21:53:27Z",
+                    "position": "1301602",
+                    "reviewTitle": "Add OWNERS for performance_controls histograms",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535662"
+                },
+                {
+                    "commit": "8c21960b420ddb00d24a8ce5d0e9f7f83f442171",
+                    "commitTime": "2024-05-15T21:50:56Z",
+                    "position": "1301601",
+                    "reviewTitle": "Roll Perfetto from 42e00a565937 to bec58cd456bf (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542612"
+                },
+                {
+                    "commit": "570e9fa69a8f4f561e3704124b405681efa433ef",
+                    "commitTime": "2024-05-15T21:50:17Z",
+                    "position": "1301600",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542536"
+                },
+                {
+                    "commit": "d7add3b40cc3ce64a975026a9fb5178a5cc5afdd",
+                    "commitTime": "2024-05-15T21:47:49Z",
+                    "position": "1301599",
+                    "reviewTitle": "nudge-migration: Remove expired chrome flag",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540938"
+                },
+                {
+                    "commit": "eb128237364f77f3c14d699957af6a7c6826f702",
+                    "commitTime": "2024-05-15T21:47:09Z",
+                    "position": "1301598",
+                    "reviewTitle": "Enable Lacros to use the Ash bundled Widevine CDM",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5524095"
+                },
+                {
+                    "commit": "321919428d6594d082a34f2ece850c8cb55731e6",
+                    "commitTime": "2024-05-15T21:46:09Z",
+                    "position": "1301597",
+                    "reviewTitle": "Roll clank/internal/apps from d62d148caf14 to 4ea0ed5c9b07 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542983"
+                },
+                {
+                    "commit": "e4e50bedc902692e110d91c4561eeb28c6d8a1b7",
+                    "commitTime": "2024-05-15T21:46:00Z",
+                    "position": "1301596",
+                    "reviewTitle": "Handle page restore when post commit error page is shown",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540237"
+                },
+                {
+                    "commit": "4b150ff8cfbbd88c467a560f12505cc772834455",
+                    "commitTime": "2024-05-15T21:44:52Z",
+                    "position": "1301595",
+                    "reviewTitle": "Set minimum target size of 24px for appearance:base-select",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5503502"
+                },
+                {
+                    "commit": "5d7b148ad95694ad744486206d0fa558568bf107",
+                    "commitTime": "2024-05-15T21:44:16Z",
+                    "position": "1301594",
+                    "reviewTitle": "Revert \"[Uno-D] Create IPH for remembering explicit browser signin preference\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542685"
+                },
+                {
+                    "commit": "d2317b843096bab5ac0cc76b3011c97e79315a1d",
+                    "commitTime": "2024-05-15T21:43:45Z",
+                    "position": "1301593",
+                    "reviewTitle": "Reland \"Enable SafeBrowsingAsyncRealTimeCheck by default on Desktop\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539814"
+                },
+                {
+                    "commit": "9246edc6de4bcce3abf19db70bbe67653e52ab01",
+                    "commitTime": "2024-05-15T21:42:59Z",
+                    "position": "1301592",
+                    "reviewTitle": "[DiRT WebView] Disabling WebViewEnableCrash by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5402991"
+                },
+                {
+                    "commit": "31d04ef1a0a02549bc2a8d3c5882fc1b5d89b44e",
+                    "commitTime": "2024-05-15T21:37:18Z",
+                    "position": "1301591",
+                    "reviewTitle": "[MediaRouter] Use ChromeRefresh2023 logic by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542489"
+                },
+                {
+                    "commit": "40bb941c2bece1bd328447ca6fdb07c68059dbe4",
+                    "commitTime": "2024-05-15T21:35:37Z",
+                    "position": "1301590",
+                    "reviewTitle": "Roll clank/internal/apps from b7a4642f8bab to d62d148caf14 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542782"
+                },
+                {
+                    "commit": "5da60476deca6c3514c4c7380719e17388d3e258",
+                    "commitTime": "2024-05-15T21:34:30Z",
+                    "position": "1301589",
+                    "reviewTitle": "Log the histograms for InitiatePayment and InvokePurchaseAction",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540426"
+                },
+                {
+                    "commit": "43828b09165f41717b6f63145f08237d8c15890d",
+                    "commitTime": "2024-05-15T21:32:43Z",
+                    "position": "1301588",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from 196b35247a17 to 42e00a565937",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542941"
+                },
+                {
+                    "commit": "041333873857b6cbc98a2daf33e2f1d43881447d",
+                    "commitTime": "2024-05-15T21:32:14Z",
+                    "position": "1301587",
+                    "reviewTitle": "HTML Mode Removal: Finishes leftover work for removing aria-dropeffect",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539534"
+                },
+                {
+                    "commit": "32b0b1707ea153e61372b1074b1620665d055e83",
+                    "commitTime": "2024-05-15T21:31:28Z",
+                    "position": "1301586",
+                    "reviewTitle": "Disable testSwitchFromIFrame",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542725"
+                },
+                {
+                    "commit": "3e12163a68acff55efb2cafedde7624c2327d26d",
+                    "commitTime": "2024-05-15T21:31:03Z",
+                    "position": "1301585",
+                    "reviewTitle": "Rename position-anchor:implicit to position-anchor:auto",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540275"
+                },
+                {
+                    "commit": "4167fc03dc9aafa67ae0bf6fe03e6cdcb5cc5040",
+                    "commitTime": "2024-05-15T21:30:17Z",
+                    "position": "1301584",
+                    "reviewTitle": "ozone/drm: Add some more tracing around pageflips",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538978"
+                },
+                {
+                    "commit": "b5c6726e7158b4ec140e07260ba62b2869a01a07",
+                    "commitTime": "2024-05-15T21:24:01Z",
+                    "position": "1301583",
+                    "reviewTitle": "Enforce formatting of all py files under //testing/",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540460"
+                },
+                {
+                    "commit": "ed4add002d0322cb110f30ce41bdd58145a2bee6",
+                    "commitTime": "2024-05-15T21:23:02Z",
+                    "position": "1301582",
+                    "reviewTitle": "[Tab Groups] Launch Android Tab Group Stable IDs",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538672"
+                },
+                {
+                    "commit": "75e371d9f5964496b49e628e28281d4fe4a90d11",
+                    "commitTime": "2024-05-15T21:22:54Z",
+                    "position": "1301581",
+                    "reviewTitle": "Roll Fuchsia SDK from 20.20240507.3.1 to 20.20240515.2.1",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542505"
+                },
+                {
+                    "commit": "e8ef0e430327582f3aab67c630b22aea8b08cb7a",
+                    "commitTime": "2024-05-15T21:21:55Z",
+                    "position": "1301580",
+                    "reviewTitle": "Roll clank/internal/apps from 6db24244ba3c to b7a4642f8bab (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542896"
+                },
+                {
+                    "commit": "e54f6c05b3fbb8e94a426834f52abacb18007e7f",
+                    "commitTime": "2024-05-15T21:21:46Z",
+                    "position": "1301579",
+                    "reviewTitle": "GCC: returning an std::optional of a value requires move operator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5514838"
+                },
+                {
+                    "commit": "2c93696583b77d001f951bc0fbdca8d1bf36b1a6",
+                    "commitTime": "2024-05-15T21:20:31Z",
+                    "position": "1301578",
+                    "reviewTitle": "Remove unused include from supported_types.cc",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527575"
+                },
+                {
+                    "commit": "22f4aa622545bffbfa568eb9c6395f6c1fe8d470",
+                    "commitTime": "2024-05-15T21:19:34Z",
+                    "position": "1301577",
+                    "reviewTitle": "[Blink] Add flaky tests failing on Mac14-Tests dbg",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541743"
+                },
+                {
+                    "commit": "709db9b162ce68d9c191c35f633515036ff0be2f",
+                    "commitTime": "2024-05-15T21:17:11Z",
+                    "position": "1301576",
+                    "reviewTitle": "[lensoverlay] Use query params to trigger translate onebox.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540734"
+                },
+                {
+                    "commit": "b32fdf1670e189c625b68978191b08b00658e46b",
+                    "commitTime": "2024-05-15T21:17:02Z",
+                    "position": "1301575",
+                    "reviewTitle": "Add AvoidEntryCreationForNoStoreCacheSize to field trial config",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538517"
+                },
+                {
+                    "commit": "e112959ae27dad4c0fa474faf72a15168ae69e98",
+                    "commitTime": "2024-05-15T21:12:45Z",
+                    "position": "1301574",
+                    "reviewTitle": "Ship CSSContentMultiArgAltText",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542347"
+                },
+                {
+                    "commit": "025ab45411d3c37bc67e37e6c2b3abb795bbd1b8",
+                    "commitTime": "2024-05-15T21:11:58Z",
+                    "position": "1301573",
+                    "reviewTitle": "Fix TRACKING_PROTECTION explanation formatting",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539637"
+                },
+                {
+                    "commit": "40598f1154580d7af5bf168fa8bf96289b79b9dd",
+                    "commitTime": "2024-05-15T21:09:16Z",
+                    "position": "1301572",
+                    "reviewTitle": "[Omnibox] Use ChromeRefresh2023 logic by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540153"
+                },
+                {
+                    "commit": "d4813061109acf264325804a931771b181a20922",
+                    "commitTime": "2024-05-15T21:07:40Z",
+                    "position": "1301571",
+                    "reviewTitle": "Harden FocusManagerEventHandler against Widget destruction",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541703"
+                },
+                {
+                    "commit": "7e45ba6caa0907abe77625614f4efa2e25b38bf4",
+                    "commitTime": "2024-05-15T21:06:03Z",
+                    "position": "1301570",
+                    "reviewTitle": "Explicitly get the PerformanceManager task runner in QueryScheduler",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539398"
+                },
+                {
+                    "commit": "142d6dd741de539b296f544e33b3787bb9d4a2d5",
+                    "commitTime": "2024-05-15T21:05:48Z",
+                    "position": "1301569",
+                    "reviewTitle": "Add FieldTrial config for CCTPrewarmTab",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5503169"
+                },
+                {
+                    "commit": "541e3b133e63fa22d93886e046890e705f32cbeb",
+                    "commitTime": "2024-05-15T21:04:38Z",
+                    "position": "1301568",
+                    "reviewTitle": "Add PwaRestoreUi to field trial config.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540032"
+                },
+                {
+                    "commit": "6b86631e51b2aeac72109b8469df1b768970f7c2",
+                    "commitTime": "2024-05-15T21:03:49Z",
+                    "position": "1301567",
+                    "reviewTitle": "Add vi-VN and ru-RU to the LiveCaptionExperimentalLanguages field trial config",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527257"
+                },
+                {
+                    "commit": "2624015513bd4a7eadefc5692df8a6628c48ff33",
+                    "commitTime": "2024-05-15T21:03:28Z",
+                    "position": "1301566",
+                    "reviewTitle": "[WebView] Add troubleshooting tip for x86 WebView on x86_64 emulator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539013"
+                },
+                {
+                    "commit": "ed9455f052e94a4b8964ea8cd0a0c338756966b3",
+                    "commitTime": "2024-05-15T21:02:32Z",
+                    "position": "1301565",
+                    "reviewTitle": "[lensoverlay] Fix tab dragging.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541136"
+                },
+                {
+                    "commit": "0d1437dd29180fe131ff7cc563e522e7990a3979",
+                    "commitTime": "2024-05-15T21:02:22Z",
+                    "position": "1301564",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542644"
+                },
+                {
+                    "commit": "6fc323a150ab260b4d2b8ca42ba0c58dca44e46d",
+                    "commitTime": "2024-05-15T20:56:38Z",
+                    "position": "1301563",
+                    "reviewTitle": "[ChromeVox] Convert OutputFormatter to TypeScript",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536156"
+                },
+                {
+                    "commit": "ccd20c4ac39a67050da9f65af5835833dc1374fa",
+                    "commitTime": "2024-05-15T20:54:49Z",
+                    "position": "1301562",
+                    "reviewTitle": "ongoing-processes: Add icon button update capability",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530529"
+                },
+                {
+                    "commit": "a5df9939573f0e3535485e5e9e751bf9d7d195b2",
+                    "commitTime": "2024-05-15T20:53:05Z",
+                    "position": "1301561",
+                    "reviewTitle": "Update field trial configs for remote metadata studies.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540731"
+                },
+                {
+                    "commit": "b5f9bff49d4ea92e186cffcfeb1e068a2d96d022",
+                    "commitTime": "2024-05-15T20:52:43Z",
+                    "position": "1301560",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542646"
+                },
+                {
+                    "commit": "493681e1d01325176d9a8128ea01ed9ff7ff8a15",
+                    "commitTime": "2024-05-15T20:51:49Z",
+                    "position": "1301559",
+                    "reviewTitle": "[Sheriff] Disable broken tests/inspector-protocol/tracing/runtime-stats.js test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542838"
+                },
+                {
+                    "commit": "07a0b0f1de5717db7d7c9d4a8f2349493770c849",
+                    "commitTime": "2024-05-15T20:51:35Z",
+                    "position": "1301558",
+                    "reviewTitle": "webcodecs: Enable RGB conversion in VideoFrame.copyTo()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530463"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "bc97f6cd2bcb178b2cef20ae18e3e56853782918",
+                "commitTime": "2024-05-15T20:48:45Z",
+                "position": "1301557",
+                "reviewTitle": "[ChromeVox] Move describeTextChanged to EditableText",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5499561"
+            }
+        },
+        "endTime": "2024-05-16T08:29:57.511080Z",
+        "reruns": [
+            {
+                "bbid": "8747800908877889473",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "eb128237364f77f3c14d699957af6a7c6826f702",
+                    "position": 1301598,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T07:19:30.375524Z",
+                "endTime": "2024-05-16T07:44:30.074107Z",
+                "index": "19",
+                "reportTime": "2024-05-16T07:44:04.518273Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T07:19:36.657286Z"
+            },
+            {
+                "bbid": "8747800908294231025",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "22f4aa622545bffbfa568eb9c6395f6c1fe8d470",
+                    "position": 1301577,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T07:19:30.932505Z",
+                "endTime": "2024-05-16T07:45:34.671072Z",
+                "index": "40",
+                "reportTime": "2024-05-16T07:45:14.810581Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T07:19:37.100507Z"
+            },
+            {
+                "bbid": "8747799362948426625",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "041333873857b6cbc98a2daf33e2f1d43881447d",
+                    "position": 1301587,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T07:44:04.689874Z",
+                "endTime": "2024-05-16T07:57:09.320467Z",
+                "index": "30",
+                "reportTime": "2024-05-16T07:56:52.352108Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T07:44:37.715511Z"
+            },
+            {
+                "bbid": "8747799289256627617",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "6b86631e51b2aeac72109b8469df1b768970f7c2",
+                    "position": 1301567,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T07:45:14.967126Z",
+                "endTime": "2024-05-16T07:58:44.403195Z",
+                "index": "50",
+                "reportTime": "2024-05-16T07:58:28.592048Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T07:45:54.804262Z"
+            },
+            {
+                "bbid": "8747798557852848689",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "40598f1154580d7af5bf168fa8bf96289b79b9dd",
+                    "position": 1301572,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T07:56:52.488Z",
+                "endTime": "2024-05-16T08:10:45.532060Z",
+                "index": "45",
+                "reportTime": "2024-05-16T08:10:28.696542Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T07:57:17.032944Z"
+            },
+            {
+                "bbid": "8747798456934323569",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e112959ae27dad4c0fa474faf72a15168ae69e98",
+                    "position": 1301574,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T07:58:28.731959Z",
+                "endTime": "2024-05-16T08:10:58.397732Z",
+                "index": "43",
+                "reportTime": "2024-05-16T08:10:42.467363Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T07:58:52.136717Z"
+            },
+            {
+                "bbid": "8747797701770714129",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "142d6dd741de539b296f544e33b3787bb9d4a2d5",
+                    "position": 1301569,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T08:10:28.911511Z",
+                "endTime": "2024-05-16T08:18:19.299113Z",
+                "index": "48",
+                "reportTime": "2024-05-16T08:18:01.558432Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T08:10:53.449501Z"
+            },
+            {
+                "bbid": "8747797687267199425",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7e45ba6caa0907abe77625614f4efa2e25b38bf4",
+                    "position": 1301570,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T08:10:42.743617Z",
+                "endTime": "2024-05-16T08:19:01.929243Z",
+                "index": "47",
+                "reportTime": "2024-05-16T08:18:45.748198Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T08:11:06.799652Z"
+            },
+            {
+                "bbid": "8747797226910360929",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "541e3b133e63fa22d93886e046890e705f32cbeb",
+                    "position": 1301568,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T08:18:01.773871Z",
+                "endTime": "2024-05-16T08:30:12.680428Z",
+                "index": "49",
+                "reportTime": "2024-05-16T08:29:57.333999Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T08:18:27.877624Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-16T07:19:25.930211Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "142d6dd741de539b296f544e33b3787bb9d4a2d5",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "REVERT_OWNED_BY_BISECTION",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542932"
+                }
+            ],
+            "reviewTitle": "Add FieldTrial config for CCTPrewarmTab",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5503169",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747796475451327025",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "541e3b133e63fa22d93886e046890e705f32cbeb",
+                        "position": 1301568,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T08:29:58.420168Z",
+                    "endTime": "2024-05-16T09:05:58.928341Z",
+                    "index": "49",
+                    "reportTime": "2024-05-16T09:05:39.033545Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                                "variantHash": "b2c725c8472dc924"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T08:30:08.780474Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747796476156113905",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "142d6dd741de539b296f544e33b3787bb9d4a2d5",
+                        "position": 1301569,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T08:29:57.748573Z",
+                    "endTime": "2024-05-16T09:04:06.836125Z",
+                    "index": "48",
+                    "reportTime": "2024-05-16T09:03:49.468612Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+                                "unexpectedCount": "1",
+                                "variantHash": "b2c725c8472dc924"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T08:30:17.960016Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747835356643409377",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "bc97f6cd2bcb178b2cef20ae18e3e56853782918",
+        "position": 1301557,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-16T07:19:25.624125Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-15T22:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+            "variant": {
+                "def": {
+                    "builder": "Site Isolation Android",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "site_per_process_chrome_public_test_apk"
+                }
+            },
+            "variantHash": "b2c725c8472dc924"
+        }
+    ]
+}

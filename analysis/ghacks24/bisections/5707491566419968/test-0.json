@@ -1,0 +1,67 @@
+{
+    "duration": "6.127s",
+    "failureReason": {
+        "primaryErrorMessage": "java.lang.AssertionError: org.chromium.base.test.util.CriteriaNotSatisfiedException: org.chromium.base.test.util.CriteriaNotSatisfiedException: Expected: is <-1>\n     but: was <-854533>"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-699bdc696a4ea011/tests/ninja:%2F%2Fchrome%2Fandroid:chrome_public_test_apk%2Forg.chromium.chrome.browser.ui.system.StatusBarColorControllerTest%23testStatusBarColorNtp/results/b7df2612-00069",
+    "resultId": "b7df2612-00069",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F699bdc696a4ea011%2F%2B%2Flogcat_logcat_org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest.testStatusBarColorNtp_batch_shard10_20240516T201859-UTC_FA8191A00807>logcat</a></li>\n<li><a target=\"_blank\" href=https://storage.cloud.google.com/chromium-result-details/305b9703af0e945ad0eee76c0ded5a396a3c785f>post_test_screenshot</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Mobile"
+        },
+        {
+            "key": "os",
+            "value": "ANDROID"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457074"
+        },
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "chrome_public_test_apk on Android device Pixel 2"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "clank-dev@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp"
+        }
+    ],
+    "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457074"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/android/javatests/src/org/chromium/chrome/browser/ui/system/StatusBarColorControllerTest.java",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-arm64-proguard-rel",
+            "device_os": "PQ3A.190801.002",
+            "device_type": "walleye",
+            "os": "Android",
+            "test_suite": "chrome_public_test_apk"
+        }
+    },
+    "variantHash": "e75c87873ad71234"
+}

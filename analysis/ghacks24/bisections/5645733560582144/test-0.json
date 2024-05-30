@@ -1,0 +1,33 @@
+{
+    "duration": "2.010s",
+    "name": "invocations/task-chromium-swarm.appspot.com-698c28cf02366211/tests/ninja:%2F%2Fcontent%2Ftest:content_browsertests%2FFoldableAPIsOriginTrialBrowserTest.ValidOriginTrialToken/results/facb318f-00576",
+    "resultId": "facb318f-00576",
+    "status": "FAIL",
+    "summaryHtml": "<text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "step_name",
+            "value": "content_browsertests iPhone 14 17.5 on Mac-13 or Mac-14"
+        },
+        {
+            "key": "target_platform",
+            "value": "ios"
+        },
+        {
+            "key": "test_name",
+            "value": "FoldableAPIsOriginTrialBrowserTest.ValidOriginTrialToken"
+        }
+    ],
+    "testId": "ninja://content/test:content_browsertests/FoldableAPIsOriginTrialBrowserTest.ValidOriginTrialToken",
+    "testMetadata": {
+        "name": "FoldableAPIsOriginTrialBrowserTest.ValidOriginTrialToken"
+    },
+    "variant": {
+        "def": {
+            "builder": "ios-blink-dbg-fyi",
+            "os": "Mac-13|Mac-14",
+            "test_suite": "content_browsertests iPhone 14 17.5"
+        }
+    },
+    "variantHash": "6171f888e3547dfb"
+}

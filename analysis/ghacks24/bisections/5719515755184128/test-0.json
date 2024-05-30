@@ -1,0 +1,83 @@
+{
+    "duration": "8.413s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "storage_service_restart_browsertest.cc(142): Expected equality of these values:\n  \"42\"\n    Which is: 0x17a3d3a4d09\n  EvalJs(shell()->web_contents(), R\"(getLocalStorageValue(\"foo\"))\")\n    Which is: \"\""
+            }
+        ],
+        "primaryErrorMessage": "storage_service_restart_browsertest.cc(142): Expected equality of these values:\n  \"42\"\n    Which is: 0x17a3d3a4d09\n  EvalJs(shell()->web_contents(), R\"(getLocalStorageValue(\"foo\"))\")\n    Which is: \"\""
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69b6137dac47b511/tests/ninja:%2F%2Fcontent%2Ftest:content_browsertests%2FStorageServiceRestartBrowserTest.LocalStorageRecovery/results/2a6a36f5-00775",
+    "resultId": "2a6a36f5-00775",
+    "status": "FAIL",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_DEBUG"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_FUCHSIA"
+        },
+        {
+            "key": "gtest_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Internals>Core"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456128"
+        },
+        {
+            "key": "step_name",
+            "value": "content_browsertests on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "fuchsia"
+        },
+        {
+            "key": "test_name",
+            "value": "StorageServiceRestartBrowserTest.LocalStorageRecovery"
+        }
+    ],
+    "testId": "ninja://content/test:content_browsertests/StorageServiceRestartBrowserTest.LocalStorageRecovery",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456128"
+            }
+        },
+        "location": {
+            "fileName": "//content/browser/storage_service_restart_browsertest.cc",
+            "line": 127,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "StorageServiceRestartBrowserTest.LocalStorageRecovery"
+    },
+    "variant": {
+        "def": {
+            "builder": "fuchsia-x64-cast-receiver-dbg",
+            "os": "Ubuntu-22.04",
+            "test_suite": "content_browsertests"
+        }
+    },
+    "variantHash": "3fafa3c13ffa31b7"
+}

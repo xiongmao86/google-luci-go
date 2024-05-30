@@ -1,0 +1,11 @@
+java.lang.AssertionError: 
+WebView does not expose the Blink interfaces below. Add them to
+//android_webview/tools/system_webview_shell/test/data/webexposed/not-webview-exposed.txt
+to resolve this error.
+	- interface MutationEvent : Event
+ expected:<0> but was:<213>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.chromium.webview_shell.test.WebViewLayoutTest.testWebViewIncludedStableInterfaces(WebViewLayoutTest.java:388)
+

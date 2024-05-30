@@ -1,0 +1,1519 @@
+{
+    "analysisId": "5686515910836224",
+    "builder": {
+        "bucket": "ci",
+        "builder": "ios-asan",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-21T13:29:28.324935Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "ba5fd508a811a9051439513075c1706d17e05b5f",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "[iOS][TG] Update tab grid tab count logic",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5521573",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747315968874273105",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "a6bc3706eff21175ddd25c91ff3e69e22fa2213c",
+                    "position": 1303677,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T15:47:25.202044Z",
+                "endTime": "2024-05-21T17:47:34.185561Z",
+                "index": "3",
+                "reportTime": "2024-05-21T17:46:09.463540Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "variantHash": "a200e10edfe21c8f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T17:12:39.402549Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747315970042880593",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ba5fd508a811a9051439513075c1706d17e05b5f",
+                    "position": 1303678,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T15:47:24.087101Z",
+                "endTime": "2024-05-21T18:28:45.964848Z",
+                "index": "2",
+                "reportTime": "2024-05-21T18:27:20.188032Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T17:15:02.553390Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "bb7bb3fa466b98718e70d1a729a5b5bdd639b6d7",
+        "position": 1303680,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-21T18:27:20.470802Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "bb7bb3fa466b98718e70d1a729a5b5bdd639b6d7",
+                    "commitTime": "2024-05-21T11:33:07Z",
+                    "position": "1303680",
+                    "reviewTitle": "Roll V8 from 3b70eeb6218c to 4481e4d3224f (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554399"
+                },
+                {
+                    "commit": "ab768fe067bb5ca5e6aff6329165b0a571ccd5c7",
+                    "commitTime": "2024-05-21T11:29:14Z",
+                    "position": "1303679",
+                    "reviewTitle": "Roll WebRTC from 2d035a2121cf to 44e63aaf0aae (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554127"
+                },
+                {
+                    "commit": "ba5fd508a811a9051439513075c1706d17e05b5f",
+                    "commitTime": "2024-05-21T11:27:38Z",
+                    "position": "1303678",
+                    "reviewTitle": "[iOS][TG] Update tab grid tab count logic",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5521573"
+                },
+                {
+                    "commit": "a6bc3706eff21175ddd25c91ff3e69e22fa2213c",
+                    "commitTime": "2024-05-21T11:22:19Z",
+                    "position": "1303677",
+                    "reviewTitle": "Roll Dawn from 04c9b16e36f7 to d25761da20b4 (4 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554470"
+                },
+                {
+                    "commit": "4139bcb437268a5cf830a5a00b056038bd2d3bae",
+                    "commitTime": "2024-05-21T11:15:43Z",
+                    "position": "1303676",
+                    "reviewTitle": "Split Equal weighted buttons metric on sync screen by source.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540604"
+                },
+                {
+                    "commit": "dbe815499a75906220e76191aefd653f61ff058d",
+                    "commitTime": "2024-05-21T11:09:15Z",
+                    "position": "1303675",
+                    "reviewTitle": "[android/ios/presubmit] Warn about deprecated sync consent predicates",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553534"
+                },
+                {
+                    "commit": "cd6139d8058679bf9cff8874be2002c1e45e087b",
+                    "commitTime": "2024-05-21T11:08:00Z",
+                    "position": "1303674",
+                    "reviewTitle": "Eliminate JavaScriptDialogManager",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545630"
+                },
+                {
+                    "commit": "be0fd528bdc3aa17c96f07c2cea646b3f3bb5b9e",
+                    "commitTime": "2024-05-21T11:06:29Z",
+                    "position": "1303673",
+                    "reviewTitle": "Roll clank/internal/apps from 9de9659485a0 to f644df8e134d (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554472"
+                },
+                {
+                    "commit": "740ecf11bd35dcaccc8cc6e0a457902aab0ac1bc",
+                    "commitTime": "2024-05-21T10:57:28Z",
+                    "position": "1303672",
+                    "reviewTitle": "Roll clank/internal/apps from ab07fe1decad to 9de9659485a0 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553251"
+                },
+                {
+                    "commit": "fb254156fb7fcfec3dff2a932a53b982e3bd7784",
+                    "commitTime": "2024-05-21T10:51:33Z",
+                    "position": "1303671",
+                    "reviewTitle": "kiosk: Create lacros browser tests for NewWindowsInKioskAllowed",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5547984"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "13e0260cb058df657453f61b5bd1fe80b4b68f79",
+                "commitTime": "2024-05-21T10:35:21Z",
+                "position": "1303670",
+                "reviewTitle": "[DevTools] Remove obsolete `DevTools.PanelClosed` histogram.",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553952"
+            }
+        },
+        "endTime": "2024-05-21T15:47:23.707719Z",
+        "reruns": [
+            {
+                "bbid": "8747324634517948561",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "a6bc3706eff21175ddd25c91ff3e69e22fa2213c",
+                    "position": 1303677,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T13:29:41.000375Z",
+                "endTime": "2024-05-21T13:55:10.814497Z",
+                "index": "3",
+                "reportTime": "2024-05-21T13:53:40.242601Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "variantHash": "a200e10edfe21c8f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T13:29:46.940590Z"
+            },
+            {
+                "bbid": "8747324633528348289",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "cd6139d8058679bf9cff8874be2002c1e45e087b",
+                    "position": 1303674,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T13:29:41.944760Z",
+                "endTime": "2024-05-21T13:56:59.443168Z",
+                "index": "6",
+                "reportTime": "2024-05-21T13:55:27.236486Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "variantHash": "a200e10edfe21c8f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T13:29:50.028467Z"
+            },
+            {
+                "bbid": "8747323125032342321",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ab768fe067bb5ca5e6aff6329165b0a571ccd5c7",
+                    "position": 1303679,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T13:53:40.558546Z",
+                "endTime": "2024-05-21T14:53:51.563452Z",
+                "index": "1",
+                "reportTime": "2024-05-21T14:52:21.122151Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T13:55:20.389983Z"
+            },
+            {
+                "bbid": "8747323012961924737",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "bb7bb3fa466b98718e70d1a729a5b5bdd639b6d7",
+                    "position": 1303680,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T13:55:27.436183Z",
+                "endTime": "2024-05-21T14:47:53.802870Z",
+                "index": "0",
+                "reportTime": "2024-05-21T14:46:23.874600Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T13:57:14.585221Z"
+            },
+            {
+                "bbid": "8747319807831483153",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ba5fd508a811a9051439513075c1706d17e05b5f",
+                    "position": 1303678,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T14:46:24.087875Z",
+                "endTime": "2024-05-21T15:48:53.274446Z",
+                "index": "2",
+                "reportTime": "2024-05-21T15:47:23.533161Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "1d40527046d30dc0"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                            "unexpectedCount": "1",
+                            "variantHash": "a200e10edfe21c8f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T14:48:02.793901Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-21T13:29:28.856905Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "ba5fd508a811a9051439513075c1706d17e05b5f",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "[iOS][TG] Update tab grid tab count logic",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5521573",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747315968874273105",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "a6bc3706eff21175ddd25c91ff3e69e22fa2213c",
+                        "position": 1303677,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-21T15:47:25.202044Z",
+                    "endTime": "2024-05-21T17:47:34.185561Z",
+                    "index": "3",
+                    "reportTime": "2024-05-21T17:46:09.463540Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                                "variantHash": "a200e10edfe21c8f"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-21T17:12:39.402549Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747315970042880593",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "ba5fd508a811a9051439513075c1706d17e05b5f",
+                        "position": 1303678,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-21T15:47:24.087101Z",
+                    "endTime": "2024-05-21T18:28:45.964848Z",
+                    "index": "2",
+                    "reportTime": "2024-05-21T18:27:20.188032Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                                "unexpectedCount": "1",
+                                "variantHash": "1d40527046d30dc0"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+                                "unexpectedCount": "1",
+                                "variantHash": "a200e10edfe21c8f"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-21T17:15:02.553390Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747331896297584113",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "13e0260cb058df657453f61b5bd1fe80b4b68f79",
+        "position": 1303670,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-21T13:29:28.700501Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "startUnexpectedResultRate": 0.0014084507,
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+                }
+            },
+            "variantHash": "1d40527046d30dc0"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TimeSpentInTabGrid",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SizeTabGridCoordinatorViewController",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabSwitcherTwice",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerAfterTabSwitcher",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.tabGridActive",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.InitialActiveViewController",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.SwapTabViewControllers",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.ShowTabViewControllerTwice",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T11:34:15.627158Z",
+            "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.TabViewControllerBeforeTabSwitcher",
+            "variant": {
+                "def": {
+                    "builder": "ios-asan",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_unittests iPhone X 16.4"
+                }
+            },
+            "variantHash": "a200e10edfe21c8f"
+        }
+    ]
+}

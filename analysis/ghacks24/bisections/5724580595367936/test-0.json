@@ -1,0 +1,86 @@
+{
+    "name": "invocations/task-chromium-swarm.appspot.com-69c35293db75fa11/tests/ninja:%2F%2Fchrome%2Ftest:unit_tests%2FChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions/results/7a3932ec-04873",
+    "resultId": "7a3932ec-04873",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_CHROMEOS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Autofill"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456764"
+        },
+        {
+            "key": "step_name",
+            "value": "unit_tests on Ubuntu-20.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "chromeos"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions"
+        }
+    ],
+    "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456764"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/ui/autofill/chrome_autofill_client_unittest.cc",
+            "line": 479,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions"
+    },
+    "variant": {
+        "def": {
+            "builder": "Linux ChromiumOS MSan Tests",
+            "os": "Ubuntu-20.04",
+            "test_suite": "unit_tests"
+        }
+    },
+    "variantHash": "c12d89892f8f0ee5"
+}

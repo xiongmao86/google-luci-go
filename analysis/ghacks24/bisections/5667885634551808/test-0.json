@@ -1,0 +1,83 @@
+{
+    "duration": "1.844s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69d94ea4f9933811/tests/ninja:%2F%2Fchrome%2Ftest:sync_integration_tests%2FSingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled/results/5722b78d-00118",
+    "resultId": "5722b78d-00118",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Services>Sync"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457192"
+        },
+        {
+            "key": "step_name",
+            "value": "sync_integration_tests on Ubuntu-20.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "linux"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled"
+        }
+    ],
+    "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457192"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/sync/test/integration/single_client_product_specifications_sync_test.cc",
+            "line": 72,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled"
+    },
+    "variant": {
+        "def": {
+            "builder": "Linux MSan Tests",
+            "os": "Ubuntu-20.04",
+            "test_suite": "sync_integration_tests"
+        }
+    },
+    "variantHash": "39d03f5b13bb7160"
+}

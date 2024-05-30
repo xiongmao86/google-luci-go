@@ -1,0 +1,956 @@
+{
+    "analysisId": "5951118980939776",
+    "builder": {
+        "bucket": "ci",
+        "builder": "linux-chromeos-dbg",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-23T06:54:26.920391Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "11ea6b176c4e46873f837edef1144c73c084ede7",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-23T09:07:50.906651Z",
+                "actionType": "REVERT_CL_CREATED",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562371"
+            }
+        ],
+        "reviewTitle": "Redirect to the APPS page for direct navigation",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529844",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747164569118034705",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "129bd5154c6112d80e0975698f60927338e0b8ba",
+                    "position": 1304791,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:53:51.261269Z",
+                "endTime": "2024-05-23T09:07:51.753711Z",
+                "index": "62",
+                "reportTime": "2024-05-23T09:07:26.873841Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:54:00.292915Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747164569940969073",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "11ea6b176c4e46873f837edef1144c73c084ede7",
+                    "position": 1304792,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:53:50.476609Z",
+                "endTime": "2024-05-23T09:05:38.744762Z",
+                "index": "61",
+                "reportTime": "2024-05-23T09:05:09.485152Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:53:57.132801Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "b1fdfeb0605d47efa254c42b91950f950513f3d4",
+        "position": 1304853,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-23T09:07:27.117861Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "b1fdfeb0605d47efa254c42b91950f950513f3d4",
+                    "commitTime": "2024-05-23T03:23:54Z",
+                    "position": "1304853",
+                    "reviewTitle": "Roll Chrome Win ARM64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560451"
+                },
+                {
+                    "commit": "c5b6f08e95ba0205ff7a458e106bf319c3ab7803",
+                    "commitTime": "2024-05-23T03:23:38Z",
+                    "position": "1304852",
+                    "reviewTitle": "Create AV1 builder",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5406697"
+                },
+                {
+                    "commit": "283c5e39adadfec3503888abf44ab874c555efe5",
+                    "commitTime": "2024-05-23T03:19:45Z",
+                    "position": "1304851",
+                    "reviewTitle": "Automated Commit: LKGM 15896.0.0 for chromeos.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552824"
+                },
+                {
+                    "commit": "760b0f5a9ab8ceade2f03d2f792b1496cf1c3434",
+                    "commitTime": "2024-05-23T03:17:29Z",
+                    "position": "1304850",
+                    "reviewTitle": "Migrate DeviceLocalAccount::Type in device_local_account_policy_*",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529026"
+                },
+                {
+                    "commit": "b11cee05dcd989c57e9e9143cd36591e835b3ac0",
+                    "commitTime": "2024-05-23T03:17:14Z",
+                    "position": "1304849",
+                    "reviewTitle": "Roll Fuchsia SDK from 20.20240515.2.1 to 20.20240522.3.1",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561384"
+                },
+                {
+                    "commit": "3dca9e907a965585646933728284cde1461b6208",
+                    "commitTime": "2024-05-23T03:13:41Z",
+                    "position": "1304848",
+                    "reviewTitle": "[mahi] Show/hide the refresh banner with media app focus event",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546711"
+                },
+                {
+                    "commit": "97bd29f29c2142a4163142100428a7fc222650a5",
+                    "commitTime": "2024-05-23T03:09:32Z",
+                    "position": "1304847",
+                    "reviewTitle": "Roll SwiftShader from e9aa7aada8bd to bf0c5d6b9d00 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561399"
+                },
+                {
+                    "commit": "605b09b5a43088204b7bf03c5e7d98435bb9c173",
+                    "commitTime": "2024-05-23T03:03:49Z",
+                    "position": "1304846",
+                    "reviewTitle": "Extend expiration for ARC AppInstall policy success metric",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555621"
+                },
+                {
+                    "commit": "81eebdfc6c8da007aa4e97548e03f930e4ca5154",
+                    "commitTime": "2024-05-23T03:01:30Z",
+                    "position": "1304845",
+                    "reviewTitle": "Roll Dawn from 985b81ea3f2a to 7f081d88a6c1 (9 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561221"
+                },
+                {
+                    "commit": "3be43a54034708f64ed43bc18b8b3ec9ba71cf1b",
+                    "commitTime": "2024-05-23T03:00:37Z",
+                    "position": "1304844",
+                    "reviewTitle": "Updating trunk VERSION from 6496.0 to 6497.0",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560065"
+                },
+                {
+                    "commit": "ef2a402c3112eb9024630d00dd0c735e85e67ae1",
+                    "commitTime": "2024-05-23T02:58:40Z",
+                    "position": "1304843",
+                    "reviewTitle": "Roll src-internal from f875ba459d0d to 81954334c4a2 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561398"
+                },
+                {
+                    "commit": "263706a2822e06b2a52dd8f3101f7448714277dc",
+                    "commitTime": "2024-05-23T02:57:50Z",
+                    "position": "1304842",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561745"
+                },
+                {
+                    "commit": "c92364816826ccba78a98f26a5370844bdabc520",
+                    "commitTime": "2024-05-23T02:57:32Z",
+                    "position": "1304841",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561864"
+                },
+                {
+                    "commit": "9182382a35d5f58f8adff1ba6f6d282bf7c1d3b1",
+                    "commitTime": "2024-05-23T02:56:39Z",
+                    "position": "1304840",
+                    "reviewTitle": "[page image service] Add java-oriented caching metrics",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556381"
+                },
+                {
+                    "commit": "b8599f37989dc877b0055a74c787826144dcfb5f",
+                    "commitTime": "2024-05-23T02:53:52Z",
+                    "position": "1304839",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561395"
+                },
+                {
+                    "commit": "2d6cd89219e4075e4199aa07fbe3c2515dddaab8",
+                    "commitTime": "2024-05-23T02:52:58Z",
+                    "position": "1304838",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561239"
+                },
+                {
+                    "commit": "e146a05202836524ff651e0af5f854ed3c259c3a",
+                    "commitTime": "2024-05-23T02:51:43Z",
+                    "position": "1304837",
+                    "reviewTitle": "Roll Chrome Lacros Amd64 Generic PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561871"
+                },
+                {
+                    "commit": "8b531e3ab880ae47deda409fd93e26aa8c3baebc",
+                    "commitTime": "2024-05-23T02:46:28Z",
+                    "position": "1304836",
+                    "reviewTitle": "Add devtools support for SW static routing API timing information",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5547043"
+                },
+                {
+                    "commit": "ff53c27c1d9a706eb738e9af4d2559770786f549",
+                    "commitTime": "2024-05-23T02:43:49Z",
+                    "position": "1304835",
+                    "reviewTitle": "storage: propagate local file enum errors more often",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553381"
+                },
+                {
+                    "commit": "7ab6175da13673b73e7d0dde4e0b589763528d46",
+                    "commitTime": "2024-05-23T02:31:13Z",
+                    "position": "1304834",
+                    "reviewTitle": "[URL] Make CSPSourceTest pass with non-special URL feature",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528336"
+                },
+                {
+                    "commit": "69c9abc7ff220d454479e6d8f6e4ce49a4ed8cbe",
+                    "commitTime": "2024-05-23T02:28:09Z",
+                    "position": "1304833",
+                    "reviewTitle": "[odfs] rename ResponseCode -> ResponseCodeSparse",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553412"
+                },
+                {
+                    "commit": "b04be1d798aa66bba52a4249d6a73d3aa4787d2b",
+                    "commitTime": "2024-05-23T02:27:46Z",
+                    "position": "1304832",
+                    "reviewTitle": "Roll TFLite to Next Green Version",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550385"
+                },
+                {
+                    "commit": "82a87f3536447e17e7781511652a0fd194fd8e81",
+                    "commitTime": "2024-05-23T02:26:33Z",
+                    "position": "1304831",
+                    "reviewTitle": "Image Loader: Change concurrent number of tasks on low end device",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561803"
+                },
+                {
+                    "commit": "177fa19f6f175c95a5ebe1198db7dbcf7f5dc5af",
+                    "commitTime": "2024-05-23T02:13:27Z",
+                    "position": "1304830",
+                    "reviewTitle": "Add a CHECK in render_process_host_impl.cc to validate process",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552575"
+                },
+                {
+                    "commit": "2adda06f9612880cabc6c606e8031cde261974f6",
+                    "commitTime": "2024-05-23T02:11:51Z",
+                    "position": "1304829",
+                    "reviewTitle": "Roll libunwind from c6e0c0519bc3 to 0906c4a31502 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561863"
+                },
+                {
+                    "commit": "7e66b4571e71b02b29611ef02738573516159e2b",
+                    "commitTime": "2024-05-23T02:07:09Z",
+                    "position": "1304828",
+                    "reviewTitle": "launcher: defer LSS access - personalization [1/4]",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553410"
+                },
+                {
+                    "commit": "352765d6d489933b5e3c31b94731b110247cf93f",
+                    "commitTime": "2024-05-23T02:05:38Z",
+                    "position": "1304827",
+                    "reviewTitle": "Roll ANGLE from 9d124c35f63f to 1a9a703b592b (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561744"
+                },
+                {
+                    "commit": "d934bf37456735d9bc03107c577804f439f8a986",
+                    "commitTime": "2024-05-23T02:02:45Z",
+                    "position": "1304826",
+                    "reviewTitle": "Use the new \"dcb\" and \"dcz\" content encodings of Compressed Dictionary",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552563"
+                },
+                {
+                    "commit": "3152449b79f22a5cfc3dcd81cd5ca19fdca8e49e",
+                    "commitTime": "2024-05-23T02:00:19Z",
+                    "position": "1304825",
+                    "reviewTitle": "[DNR] Return allow actions from previous request stages (priority based)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536402"
+                },
+                {
+                    "commit": "685dfb8bb784b76b60e59640e388d27bb6ac403e",
+                    "commitTime": "2024-05-23T01:59:20Z",
+                    "position": "1304824",
+                    "reviewTitle": "[Viewport Segments] Fix unneeded checks for the ExecutionContext",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558191"
+                },
+                {
+                    "commit": "6e7fc9166c1ceecf9e6889b6250d3354c58231dc",
+                    "commitTime": "2024-05-23T01:59:11Z",
+                    "position": "1304823",
+                    "reviewTitle": "focus-mode: Check task completion status",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556544"
+                },
+                {
+                    "commit": "d05f981d791da9474653d5c16e2df6d9b45eb6c4",
+                    "commitTime": "2024-05-23T01:55:44Z",
+                    "position": "1304822",
+                    "reviewTitle": "Enable Reading Mode Docs support on local side panels.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528085"
+                },
+                {
+                    "commit": "0e3cea53cd65bbc1ca983ce93cebff8117443535",
+                    "commitTime": "2024-05-23T01:54:16Z",
+                    "position": "1304821",
+                    "reviewTitle": "Roll goldctl (linux) from 7-DrXBcE9_d-PP6NO... to WMIZj5iCtXaIDiOhz...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561234"
+                },
+                {
+                    "commit": "a8fbe81aefdbf9a65d995ae6ab523e485df2a2c1",
+                    "commitTime": "2024-05-23T01:51:37Z",
+                    "position": "1304820",
+                    "reviewTitle": "growth: compare active tab URL and page changed.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540780"
+                },
+                {
+                    "commit": "cb2aba266333f27874292a6db910a74f4561fecc",
+                    "commitTime": "2024-05-23T01:49:01Z",
+                    "position": "1304819",
+                    "reviewTitle": "Roll Depot Tools from 3699e0df54ff to 4071d0d7282e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561746"
+                },
+                {
+                    "commit": "4db302422097d602eb6fae34bc8b3ce60c0a7db6",
+                    "commitTime": "2024-05-23T01:46:22Z",
+                    "position": "1304818",
+                    "reviewTitle": "Add ServiceEndpointRequest::ChangeRequestPriority()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553478"
+                },
+                {
+                    "commit": "6138578ca9e50b054b12bac93c1f7eb4dadda98b",
+                    "commitTime": "2024-05-23T01:46:11Z",
+                    "position": "1304817",
+                    "reviewTitle": "Roll optimization-guide from f80cc1dd6d53 to aead1bc58636",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561233"
+                },
+                {
+                    "commit": "62fe6b12b8ba3564974b0cc77628bfb2b98868e6",
+                    "commitTime": "2024-05-23T01:41:33Z",
+                    "position": "1304816",
+                    "reviewTitle": "Roll Media App from P4FPxrqADFh0_jZwX... to NOUfHK_KLngwCs5ha...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558164"
+                },
+                {
+                    "commit": "64b99f283e66a9f982d4bdaa4ee6b5fc77c853c2",
+                    "commitTime": "2024-05-23T01:40:43Z",
+                    "position": "1304815",
+                    "reviewTitle": "Fix UAF in ContainerQueryParser.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554455"
+                },
+                {
+                    "commit": "1aa600e99b3bc17e4dcad19ab2b967547e34eeac",
+                    "commitTime": "2024-05-23T01:37:13Z",
+                    "position": "1304814",
+                    "reviewTitle": "[a11y] Add support for drag and drop to Mouse Keys",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554149"
+                },
+                {
+                    "commit": "c139b2edbb9363e8da15af729ab30bacbc7a434a",
+                    "commitTime": "2024-05-23T01:33:43Z",
+                    "position": "1304813",
+                    "reviewTitle": "Roll src-internal from 0ab433884236 to f875ba459d0d (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561392"
+                },
+                {
+                    "commit": "5c0fd9ac8425868294a4e8af931c1d7b118c0ef7",
+                    "commitTime": "2024-05-23T01:30:47Z",
+                    "position": "1304812",
+                    "reviewTitle": "Focus the search field when the language menu is opened",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559454"
+                },
+                {
+                    "commit": "98e873aa3602e72ae9c42d8d0017ddec5f0ab493",
+                    "commitTime": "2024-05-23T01:29:50Z",
+                    "position": "1304811",
+                    "reviewTitle": "Always have move event listener logic in MoveNodeToNewDocument()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546684"
+                },
+                {
+                    "commit": "1524e8027cd1598493ac1129fe6e0c63891228c9",
+                    "commitTime": "2024-05-23T01:29:40Z",
+                    "position": "1304810",
+                    "reviewTitle": "Roll goldctl (mac arm64) from e5gXAjbGt-iz-DoY5... to TtqdFmghiNp8fsnpc...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561393"
+                },
+                {
+                    "commit": "171a953e4184cb4e8888329e615740267655f450",
+                    "commitTime": "2024-05-23T01:28:42Z",
+                    "position": "1304809",
+                    "reviewTitle": "Fix name for policy in enums.xml",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550755"
+                },
+                {
+                    "commit": "e57a0e29a75e4b9e82d25e1a7cf1295b0226f7ab",
+                    "commitTime": "2024-05-23T01:28:29Z",
+                    "position": "1304808",
+                    "reviewTitle": "Lacros-test: Enable TabDragging DragToSeparateWindow test.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561144"
+                },
+                {
+                    "commit": "2adcc29f3eb8264ad9dad99b8f1104fda38f5d0a",
+                    "commitTime": "2024-05-23T01:22:36Z",
+                    "position": "1304807",
+                    "reviewTitle": "Roll goldctl (mac) from _6-QNIubxnbUvaf2R... to 88_YxpnUWyvy_qTnp...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561232"
+                },
+                {
+                    "commit": "99f8eeec2759e299649c71a4fb7bcaafead933be",
+                    "commitTime": "2024-05-23T01:22:25Z",
+                    "position": "1304806",
+                    "reviewTitle": "channel: Move chromeos channel_info impl to //chromeos/ash/components",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529115"
+                },
+                {
+                    "commit": "76882dad31a0945059f554527757340c25164ade",
+                    "commitTime": "2024-05-23T01:20:42Z",
+                    "position": "1304805",
+                    "reviewTitle": "Roll nearby-connections from bf9b5ccb915b to 76a99ec94196 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561403"
+                },
+                {
+                    "commit": "d0407d11c867535f1a7872fdd8d070ac51f03c6d",
+                    "commitTime": "2024-05-23T01:19:35Z",
+                    "position": "1304804",
+                    "reviewTitle": "Roll Open Screen from f90b21d85c04 to 2fdf9fc76044 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561213"
+                },
+                {
+                    "commit": "b68b051d9cbbf477dfd504396987734d41d65788",
+                    "commitTime": "2024-05-23T01:18:38Z",
+                    "position": "1304803",
+                    "reviewTitle": "[lacros skew tests] Refresh skew tests for M127",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561344"
+                },
+                {
+                    "commit": "cd06b533c2a8ac58904abdb3d67facd7dee560dc",
+                    "commitTime": "2024-05-23T01:12:28Z",
+                    "position": "1304802",
+                    "reviewTitle": "[Extensions] Show mv2 deprecation panel title if review panel is visible",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553492"
+                },
+                {
+                    "commit": "143e6b8cc4b274124b8d37b11d242a462bb6f93b",
+                    "commitTime": "2024-05-23T01:12:13Z",
+                    "position": "1304801",
+                    "reviewTitle": "Repaint scrollbars on preferredRootScrollbarColorScheme setting change",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541742"
+                },
+                {
+                    "commit": "a21bf13945c8f98b9297acab86f6a4f222d68564",
+                    "commitTime": "2024-05-23T01:05:10Z",
+                    "position": "1304800",
+                    "reviewTitle": "oak birch: fix menu checkbox label style",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560392"
+                },
+                {
+                    "commit": "319c215f0f18b7fb1b06c23962899ab2fec96ffb",
+                    "commitTime": "2024-05-23T01:03:47Z",
+                    "position": "1304799",
+                    "reviewTitle": "[Extensions] Move review panel visibility computation to item list",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552073"
+                },
+                {
+                    "commit": "af2645859104eaea549147b32004cc697344787a",
+                    "commitTime": "2024-05-23T01:03:27Z",
+                    "position": "1304798",
+                    "reviewTitle": "MacOS: Don't CHECK success of GPU sandbox setup",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560634"
+                },
+                {
+                    "commit": "2e411dde4c2176863b0e9e3e8b9a4fc39e873d37",
+                    "commitTime": "2024-05-23T00:58:34Z",
+                    "position": "1304797",
+                    "reviewTitle": "CrOS Settings: fix failing OSAboutPage Tests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561343"
+                },
+                {
+                    "commit": "b60bb01f2a720fde05fac51fbba1f55f1502325b",
+                    "commitTime": "2024-05-23T00:58:23Z",
+                    "position": "1304796",
+                    "reviewTitle": "[LCPP] Add LCP UMA for SpeculationRulesPrerender",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540812"
+                },
+                {
+                    "commit": "14baac495f286d7a61ecaf2789aae1e88b7f22a2",
+                    "commitTime": "2024-05-23T00:56:44Z",
+                    "position": "1304795",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561743"
+                },
+                {
+                    "commit": "70c0908ffa6fa4a75b30ecfc9b2d5d81defa8d59",
+                    "commitTime": "2024-05-23T00:50:09Z",
+                    "position": "1304794",
+                    "reviewTitle": "Revert \"[iOS] Fix small UI bug where the NavBar tintColor is white.\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560317"
+                },
+                {
+                    "commit": "4bb210fb9dc256c02b52577d270416e9ee9b3335",
+                    "commitTime": "2024-05-23T00:45:52Z",
+                    "position": "1304793",
+                    "reviewTitle": "[Read Aloud] Play from the current selection",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556503"
+                },
+                {
+                    "commit": "11ea6b176c4e46873f837edef1144c73c084ede7",
+                    "commitTime": "2024-05-23T00:45:42Z",
+                    "position": "1304792",
+                    "reviewTitle": "Redirect to the APPS page for direct navigation",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529844"
+                },
+                {
+                    "commit": "129bd5154c6112d80e0975698f60927338e0b8ba",
+                    "commitTime": "2024-05-23T00:43:39Z",
+                    "position": "1304791",
+                    "reviewTitle": "Roll clank/internal/apps from ca18d560479f to 43f3996701a6 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561219"
+                },
+                {
+                    "commit": "024aa8b4a1cbb5cda0d20d02d1fbc3d0b681acec",
+                    "commitTime": "2024-05-23T00:37:52Z",
+                    "position": "1304790",
+                    "reviewTitle": "Roll clank/internal/apps from 8b8c001fc209 to ca18d560479f (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561040"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "b59b6058d1a5964a6b4acfdffb8852623de70174",
+                "commitTime": "2024-05-23T00:32:26Z",
+                "position": "1304789",
+                "reviewTitle": "[themes] Extract dependencies (part 1 / N)",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550042"
+            }
+        },
+        "endTime": "2024-05-23T07:53:50.054356Z",
+        "reruns": [
+            {
+                "bbid": "8747168300394078881",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "b04be1d798aa66bba52a4249d6a73d3aa4787d2b",
+                    "position": 1304832,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T06:54:32.839804Z",
+                "endTime": "2024-05-23T07:16:38.400786Z",
+                "index": "21",
+                "reportTime": "2024-05-23T07:16:11.693473Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T06:54:39.363748Z"
+            },
+            {
+                "bbid": "8747168299526224737",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "98e873aa3602e72ae9c42d8d0017ddec5f0ab493",
+                    "position": 1304811,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T06:54:33.666748Z",
+                "endTime": "2024-05-23T07:17:10.631710Z",
+                "index": "42",
+                "reportTime": "2024-05-23T07:16:39.772080Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T06:54:40.010699Z"
+            },
+            {
+                "bbid": "8747166938100549233",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "a21bf13945c8f98b9297acab86f6a4f222d68564",
+                    "position": 1304800,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:16:12.023540Z",
+                "endTime": "2024-05-23T07:30:12.392309Z",
+                "index": "53",
+                "reportTime": "2024-05-23T07:29:56.038744Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:16:45.858076Z"
+            },
+            {
+                "bbid": "8747166908862999937",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "76882dad31a0945059f554527757340c25164ade",
+                    "position": 1304805,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:16:39.906295Z",
+                "endTime": "2024-05-23T07:28:42.502312Z",
+                "index": "48",
+                "reportTime": "2024-05-23T07:28:25.764433Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:17:18.667745Z"
+            },
+            {
+                "bbid": "8747166168559437009",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "70c0908ffa6fa4a75b30ecfc9b2d5d81defa8d59",
+                    "position": 1304794,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:28:25.915326Z",
+                "endTime": "2024-05-23T07:41:39.302685Z",
+                "index": "59",
+                "reportTime": "2024-05-23T07:41:22.527224Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:28:50.277726Z"
+            },
+            {
+                "bbid": "8747166073915706081",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2e411dde4c2176863b0e9e3e8b9a4fc39e873d37",
+                    "position": 1304797,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:29:56.174580Z",
+                "endTime": "2024-05-23T07:41:18.686005Z",
+                "index": "56",
+                "reportTime": "2024-05-23T07:41:02.577267Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:30:20.668004Z"
+            },
+            {
+                "bbid": "8747165374963095633",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "129bd5154c6112d80e0975698f60927338e0b8ba",
+                    "position": 1304791,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:41:02.747211Z",
+                "endTime": "2024-05-23T07:51:13.920327Z",
+                "index": "62",
+                "reportTime": "2024-05-23T07:50:57.839704Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:41:26.072433Z"
+            },
+            {
+                "bbid": "8747165353992907777",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "11ea6b176c4e46873f837edef1144c73c084ede7",
+                    "position": 1304792,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:41:22.746314Z",
+                "endTime": "2024-05-23T07:54:06.660140Z",
+                "index": "61",
+                "reportTime": "2024-05-23T07:53:49.868293Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:41:47.845268Z"
+            },
+            {
+                "bbid": "8747164750727052033",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4bb210fb9dc256c02b52577d270416e9ee9b3335",
+                    "position": 1304793,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T07:50:58.065062Z",
+                "endTime": "2024-05-23T08:03:09.431297Z",
+                "index": "60",
+                "reportTime": "2024-05-23T08:02:47.727023Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1c8ecdb364452a5d"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T07:51:21.470851Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-23T06:54:27.428530Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "11ea6b176c4e46873f837edef1144c73c084ede7",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-23T09:07:50.906651Z",
+                    "actionType": "REVERT_CL_CREATED",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562371"
+                }
+            ],
+            "reviewTitle": "Redirect to the APPS page for direct navigation",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529844",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747164569118034705",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "129bd5154c6112d80e0975698f60927338e0b8ba",
+                        "position": 1304791,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-23T07:53:51.261269Z",
+                    "endTime": "2024-05-23T09:07:51.753711Z",
+                    "index": "62",
+                    "reportTime": "2024-05-23T09:07:26.873841Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                                "variantHash": "1c8ecdb364452a5d"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                                "variantHash": "1c8ecdb364452a5d"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-23T07:54:00.292915Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747164569940969073",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "11ea6b176c4e46873f837edef1144c73c084ede7",
+                        "position": 1304792,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-23T07:53:50.476609Z",
+                    "endTime": "2024-05-23T09:05:38.744762Z",
+                    "index": "61",
+                    "reportTime": "2024-05-23T09:05:09.485152Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+                                "unexpectedCount": "1",
+                                "variantHash": "1c8ecdb364452a5d"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+                                "unexpectedCount": "1",
+                                "variantHash": "1c8ecdb364452a5d"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-23T07:53:57.132801Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747181307477188673",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "b59b6058d1a5964a6b4acfdffb8852623de70174",
+        "position": 1304789,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-23T06:54:27.105649Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T03:27:48.318537Z",
+            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+            "variant": {
+                "def": {
+                    "builder": "linux-chromeos-dbg",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "1c8ecdb364452a5d"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T03:27:48.318537Z",
+            "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingEnabled",
+            "variant": {
+                "def": {
+                    "builder": "linux-chromeos-dbg",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "1c8ecdb364452a5d"
+        }
+    ]
+}

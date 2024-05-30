@@ -1,0 +1,62 @@
+{
+    "duration": "3.905s",
+    "name": "invocations/task-chromium-swarm.appspot.com-6996daf09f2cfa11/tests/ninja:%2F%2F:headless_shell_wpt%2Fexternal%2Fwpt%2Fcredential-management%2Fdigital-identity.https.html/results/99012a87-01871",
+    "resultId": "99012a87-01871",
+    "status": "FAIL",
+    "summaryHtml": "<p><strong>This WPT was run against <code>chrome</code> using <code>chromedriver</code>. See <a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/docs/testing/run_web_platform_tests.md\">these instructions</a> about running these tests locally and triaging failures.</strong></p><p><a href=\"https://wpt.fyi/results/credential-management%2Fdigital-identity.https.html?label=experimental&label=master&aligned\">Latest wpt.fyi results</a></p><h3>command</h3><p><text-artifact artifact-id=\"command\"/></p><h3>stderr</h3><p><text-artifact artifact-id=\"stderr\"/></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Blink"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456176"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "step_name",
+            "value": "headless_shell_wpt_tests (experimental) on Mac-13"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "ecosystem-infra@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "external/wpt/credential-management/digital-identity.https.html"
+        },
+        {
+            "key": "typ_expectation",
+            "value": "PASS"
+        }
+    ],
+    "testId": "ninja://:headless_shell_wpt/external/wpt/credential-management/digital-identity.https.html",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456176"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/external/wpt/credential-management/digital-identity.https.html",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "external/wpt/credential-management/digital-identity.https.html"
+    },
+    "variant": {
+        "def": {
+            "builder": "mac13-wpt-chromium-rel",
+            "os": "Mac-13",
+            "test_suite": "headless_shell_wpt_tests"
+        }
+    },
+    "variantHash": "5e078b1dc24f80bc"
+}

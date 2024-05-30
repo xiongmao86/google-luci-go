@@ -1,0 +1,37 @@
+{
+    "duration": "0s",
+    "name": "invocations/task-chromium-swarm.appspot.com-6997949f1c3f5911/tests/ninja:%2F%2Fcontent%2Ftest:content_browsertests%2FTouchActionBrowserTest.PanXYAtXAreaMainThreadJanky/results/61919dbb-00350",
+    "resultId": "61919dbb-00350",
+    "status": "CRASH",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F6997949f1c3f5911%2F%2B%2Flogcat_logcat_-2667674472152738847_shard5_20240516T003613-UTC_emulator-5554>logcat</a></li>\n<li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F6997949f1c3f5911%2F%2B%2Ftombstones_20240515T175458_emulator-5554>tombstones</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "raw_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "step_name",
+            "value": "content_browsertests on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "test_name",
+            "value": "TouchActionBrowserTest.PanXYAtXAreaMainThreadJanky"
+        }
+    ],
+    "testId": "ninja://content/test:content_browsertests/TouchActionBrowserTest.PanXYAtXAreaMainThreadJanky",
+    "testMetadata": {
+        "name": "TouchActionBrowserTest.PanXYAtXAreaMainThreadJanky"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-14-x64-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "content_browsertests"
+        }
+    },
+    "variantHash": "a6ff66558645a6cc"
+}

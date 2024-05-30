@@ -1,0 +1,283 @@
+{
+    "analysisId": "5713100323946496",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Mac10.15 Tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-13T13:20:52.691734Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "c30bc8141248e7fb14b0e8a59bbed2cd41cb394f",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-13T14:17:37.795749Z",
+                "actionType": "REVERT_CL_CREATED",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535228"
+            }
+        ],
+        "reviewTitle": "Roll src/third_party/harfbuzz-ng/src/ 155015f4b..bba0c0e27 (164 commits)",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526366",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8748047879753547953",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c4b36b9e1eb62f788c74ff181d5bb936d5120264",
+                    "position": 1299975,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T13:54:00.594138Z",
+                "endTime": "2024-05-13T14:18:12.847357Z",
+                "index": "1",
+                "reportTime": "2024-05-13T14:17:12.873719Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+                            "variantHash": "dcf5ac6806f65268"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T13:55:25.660181Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8748047880504114385",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c30bc8141248e7fb14b0e8a59bbed2cd41cb394f",
+                    "position": 1299976,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T13:53:59.879982Z",
+                "endTime": "2024-05-13T14:17:31.187134Z",
+                "index": "0",
+                "reportTime": "2024-05-13T14:16:39.923502Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "dcf5ac6806f65268"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T13:55:04.015094Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "c30bc8141248e7fb14b0e8a59bbed2cd41cb394f",
+        "position": 1299976,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-13T14:17:13.119176Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "c30bc8141248e7fb14b0e8a59bbed2cd41cb394f",
+                    "commitTime": "2024-05-13T11:39:25Z",
+                    "position": "1299976",
+                    "reviewTitle": "Roll src/third_party/harfbuzz-ng/src/ 155015f4b..bba0c0e27 (164 commits)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526366"
+                },
+                {
+                    "commit": "c4b36b9e1eb62f788c74ff181d5bb936d5120264",
+                    "commitTime": "2024-05-13T11:31:52Z",
+                    "position": "1299975",
+                    "reviewTitle": "CSS highlight pseudos: parse ::search-text and ::search-text:current",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515107"
+                },
+                {
+                    "commit": "926eb09b1152e1c58c2b4ec4eef5a681ee1053f9",
+                    "commitTime": "2024-05-13T11:28:22Z",
+                    "position": "1299974",
+                    "reviewTitle": "Roll Chromium Variations from 3097b9057e20 to 1545704ff52c (7 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534204"
+                },
+                {
+                    "commit": "ff55ff9ac58094666551bc299b8af3ad7d15845c",
+                    "commitTime": "2024-05-13T11:26:46Z",
+                    "position": "1299973",
+                    "reviewTitle": "[UNOp2][Android] UI update for the account picker selected account view",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5473630"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "64378caacc3362060ac569f3ab32c5bbcb5092a8",
+                "commitTime": "2024-05-13T11:16:54Z",
+                "position": "1299972",
+                "reviewTitle": "Revert \"[Tab Group Sync] Change undo snackbar message for group deletion\"",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527127"
+            }
+        },
+        "endTime": "2024-05-13T13:53:59.513398Z",
+        "reruns": [
+            {
+                "bbid": "8748049933827361169",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c4b36b9e1eb62f788c74ff181d5bb936d5120264",
+                    "position": 1299975,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T13:21:21.677704Z",
+                "endTime": "2024-05-13T13:54:54.814328Z",
+                "index": "1",
+                "reportTime": "2024-05-13T13:53:59.292111Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+                            "variantHash": "dcf5ac6806f65268"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T13:21:34.774250Z"
+            },
+            {
+                "bbid": "8748049932818909153",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "926eb09b1152e1c58c2b4ec4eef5a681ee1053f9",
+                    "position": 1299974,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T13:21:22.639817Z",
+                "endTime": "2024-05-13T13:55:15.865471Z",
+                "index": "2",
+                "reportTime": "2024-05-13T13:54:19.993771Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+                            "variantHash": "dcf5ac6806f65268"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T13:21:28.605847Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-13T13:20:53.106170Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "c30bc8141248e7fb14b0e8a59bbed2cd41cb394f",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-13T14:17:37.795749Z",
+                    "actionType": "REVERT_CL_CREATED",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535228"
+                }
+            ],
+            "reviewTitle": "Roll src/third_party/harfbuzz-ng/src/ 155015f4b..bba0c0e27 (164 commits)",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526366",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8748047879753547953",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "c4b36b9e1eb62f788c74ff181d5bb936d5120264",
+                        "position": 1299975,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-13T13:54:00.594138Z",
+                    "endTime": "2024-05-13T14:18:12.847357Z",
+                    "index": "1",
+                    "reportTime": "2024-05-13T14:17:12.873719Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+                                "variantHash": "dcf5ac6806f65268"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-13T13:55:25.660181Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8748047880504114385",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "c30bc8141248e7fb14b0e8a59bbed2cd41cb394f",
+                        "position": 1299976,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-13T13:53:59.879982Z",
+                    "endTime": "2024-05-13T14:17:31.187134Z",
+                    "index": "0",
+                    "reportTime": "2024-05-13T14:16:39.923502Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+                                "unexpectedCount": "1",
+                                "variantHash": "dcf5ac6806f65268"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-13T13:55:04.015094Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8748054571652883617",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "64378caacc3362060ac569f3ab32c5bbcb5092a8",
+        "position": 1299972,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-13T13:20:52.918924Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T12:00:00Z",
+            "startUnexpectedResultRate": 0.00067430886,
+            "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+            "variant": {
+                "def": {
+                    "builder": "Mac10.15 Tests",
+                    "os": "Mac-10.15",
+                    "test_suite": "blink_web_tests"
+                }
+            },
+            "variantHash": "dcf5ac6806f65268"
+        }
+    ]
+}

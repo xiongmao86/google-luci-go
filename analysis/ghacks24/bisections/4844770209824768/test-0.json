@@ -1,0 +1,95 @@
+{
+    "duration": "3.388s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "partition_alloc_support.cc(807): Detected dangling raw_ptr in unretained with id=0x000001380b842abc:"
+            }
+        ],
+        "primaryErrorMessage": "partition_alloc_support.cc(807): Detected dangling raw_ptr in unretained with id=0x000001380b842abc:"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-698f93034d419011/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs/results/b539a688-02999",
+    "resultId": "b539a688-02999",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_APPLE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_MAC"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Profiles"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457509"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests_no_field_trial on Mac-13"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "chrome-signin-team@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457509"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/profiles/profile_browsertest.cc",
+            "line": 775,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs"
+    },
+    "variant": {
+        "def": {
+            "builder": "mac-fieldtrial-tester",
+            "os": "Mac-13",
+            "test_suite": "browser_tests_no_field_trial"
+        }
+    },
+    "variantHash": "d9b4bfaa64998e61"
+}

@@ -1,0 +1,62 @@
+{
+    "duration": "0.968s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69c4ed8eb05ba211/tests/ninja:%2F%2F:headless_shell_wpt%2Fexternal%2Fwpt%2Fnotifications%2Flang.https.html/results/4f24a72b-03965",
+    "resultId": "4f24a72b-03965",
+    "status": "FAIL",
+    "summaryHtml": "<p><strong>This WPT was run against <code>chrome</code> using <code>chromedriver</code>. See <a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/docs/testing/run_web_platform_tests.md\">these instructions</a> about running these tests locally and triaging failures.</strong></p><p><a href=\"https://wpt.fyi/results/notifications%2Flang.https.html?label=experimental&label=master&aligned\">Latest wpt.fyi results</a></p><h3>command</h3><p><text-artifact artifact-id=\"command\"/></p><h3>stderr</h3><p><text-artifact artifact-id=\"stderr\"/></p><h3>crash_log</h3><p><text-artifact artifact-id=\"crash_log\"/></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "UI>Notifications"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457361"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "step_name",
+            "value": "headless_shell_wpt_tests (experimental) on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "linux"
+        },
+        {
+            "key": "team_email",
+            "value": "platform-capabilities@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "external/wpt/notifications/lang.https.html"
+        },
+        {
+            "key": "typ_expectation",
+            "value": "PASS"
+        }
+    ],
+    "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457361"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/external/wpt/notifications/lang.https.html",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "external/wpt/notifications/lang.https.html"
+    },
+    "variant": {
+        "def": {
+            "builder": "linux-wpt-chromium-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "headless_shell_wpt_tests"
+        }
+    },
+    "variantHash": "4320550e9f4dc1e6"
+}

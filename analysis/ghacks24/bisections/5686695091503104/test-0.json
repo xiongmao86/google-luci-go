@@ -1,0 +1,95 @@
+{
+    "duration": "1.990s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "show_notification_action_performer_unittest.cc(137): Expected equality of these values:\n  chromeos::kRedeemIcon.name\n    Which is: 0x5576d01633a0\n  notification->vector_small_image().name\n    Which is: 0x7f9e024829c0"
+            }
+        ],
+        "primaryErrorMessage": "show_notification_action_performer_unittest.cc(137): Expected equality of these values:\n  chromeos::kRedeemIcon.name\n    Which is: 0x5576d01633a0\n  notification->vector_small_image().name\n    Which is: 0x7f9e024829c0"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69b170ef86ded211/tests/ninja:%2F%2Fchrome%2Ftest:unit_tests%2FShowNotificationActionPerformerTest.TestValidParams/results/c490cd6c-00161",
+    "resultId": "c490cd6c-00161",
+    "status": "FAIL",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_DEBUG"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_CHROMEOS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457469"
+        },
+        {
+            "key": "step_name",
+            "value": "unit_tests (retry shards) on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "chromeos"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "ShowNotificationActionPerformerTest.TestValidParams"
+        }
+    ],
+    "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457469"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/ash/growth/show_notification_action_performer_unittest.cc",
+            "line": 111,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "ShowNotificationActionPerformerTest.TestValidParams"
+    },
+    "variant": {
+        "def": {
+            "builder": "linux-chromeos-dbg",
+            "os": "Ubuntu-22.04",
+            "test_suite": "unit_tests"
+        }
+    },
+    "variantHash": "76e84ec9730e5ff8"
+}

@@ -1,0 +1,24 @@
+<html>
+<head>
+<style>
+table { white-space: pre-wrap; font-family: monospace; border-collapse: collapse; }
+th { color: #444; background: #eed; text-align: right; vertical-align: baseline; padding: 1px 4px 1px 4px; }
+.del { background: #faa; }
+.add { background: #afa; }
+</style>
+</head>
+<body><table><tr><th><th>1<td class="add">This is a testharness.js-based test.
+</tr><tr><th><th>2<td class="add">[FAIL] After re-appending the last over element to outside the deepest mouseenter target (but keeps it as under the cursor) at mouseover, mouse boundary events should be fired on it again to correct the following mouseleave targets
+</tr><tr><th><th>3<td class="add">  assert_equals: expected &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseleave@div#parent, mouseover@div#child, mouseenter@div#child&quot; but got &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child&quot;
+</tr><tr><th><th>4<td class="add">[FAIL] After re-appending the last over element to outside the deepest mouseenter target at mouseover, mouse boundary events should be fired only on the element under the cursor
+</tr><tr><th><th>5<td class="add">  assert_equals: expected &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseover@div#parent&quot; but got &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseout@div#child, mouseleave@div#child, mouseover@div#parent, mouseenter@div#parent&quot;
+</tr><tr><th><th>6<td class="add">[FAIL] After re-appending the last over element to outside the deepest mouseenter target (but keeps under the cursor) after mouseover, mouse boundary events should be fired on it again to correct the following mouseleave event targets
+</tr><tr><th><th>7<td class="add">  assert_equals: expected &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseleave@div#parent, mouseover@div#child, mouseenter@div#child&quot; but got &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child&quot;
+</tr><tr><th><th>8<td class="add">[FAIL] After re-appending the last over element to outside the deepest mouseenter target after mouseover, mouse boundary events should be fired only on the element under the cursor
+</tr><tr><th><th>9<td class="add">  assert_equals: expected &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseover@div#parent&quot; but got &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseout@div#child, mouseleave@div#child, mouseover@div#parent, mouseenter@div#parent&quot;
+</tr><tr><th><th>10<td class="add">[FAIL] After removing after mouseover and re-appending the last over element at next animation frame, mouse boundary events should be fired
+</tr><tr><th><th>11<td class="add">  assert_equals: expected &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseover@div#parent, mouseout@div#parent, mouseover@div#child, mouseenter@div#child&quot; but got &quot;mouseover@div#child, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseenter@div#child, mousemove@div#child, mouseover@div#parent, mouseenter@body, mouseenter@div#grandparent, mouseenter@div#parent, mouseout@div#parent, mouseover@div#child, mouseenter@div#child&quot;
+</tr><tr><th><th>12<td class="add">Harness: the test ran to completion.
+</tr><tr><th><th>13<td class="add">
+</tr></table></body>
+</html>

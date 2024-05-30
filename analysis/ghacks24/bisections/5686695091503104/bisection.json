@@ -1,0 +1,835 @@
+{
+    "analysisId": "5686695091503104",
+    "builder": {
+        "bucket": "ci",
+        "builder": "linux-chromeos-dbg",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-21T00:59:18.306045Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "c55f59edf0a9401c15c186998e3ac9bdcaeb3516",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-21T02:48:23.543240Z",
+                "actionType": "REVERT_CL_CREATED",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552510"
+            }
+        ],
+        "reviewTitle": "Add image support to Notification.",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546680",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747367800058444833",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "100854e404b2ddb29a921a157b6ce00eb6bff1ea",
+                    "position": 1303432,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T02:03:35.133261Z",
+                "endTime": "2024-05-21T02:45:25.205811Z",
+                "index": "54",
+                "reportTime": "2024-05-21T02:45:09.563799Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T02:03:45.738029Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747367800998297857",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c55f59edf0a9401c15c186998e3ac9bdcaeb3516",
+                    "position": 1303433,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T02:03:34.236146Z",
+                "endTime": "2024-05-21T02:48:13.218781Z",
+                "index": "53",
+                "reportTime": "2024-05-21T02:47:54.647071Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "unexpectedCount": "1",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T02:03:41.088521Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "6e1ffb9b1d056645a13c164fb948791be47782d1",
+        "position": 1303486,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-21T02:47:54.871920Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "6e1ffb9b1d056645a13c164fb948791be47782d1",
+                    "commitTime": "2024-05-20T22:16:14Z",
+                    "position": "1303486",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551635"
+                },
+                {
+                    "commit": "bca67c4bada8f99e3b98e4ec19376f5c0e1d3c04",
+                    "commitTime": "2024-05-20T22:13:02Z",
+                    "position": "1303485",
+                    "reviewTitle": "[Nearby Presence] Add BleV2GattClient disconnect handler for Device",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5447032"
+                },
+                {
+                    "commit": "f9e52a02bc9ccbeb318542f2e9cedfd6abf57a71",
+                    "commitTime": "2024-05-20T22:10:12Z",
+                    "position": "1303484",
+                    "reviewTitle": "Enable compose on-device model adaptation support features",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551419"
+                },
+                {
+                    "commit": "a2e6601093ae02e91939c4e04f313fc47264d93a",
+                    "commitTime": "2024-05-20T22:08:26Z",
+                    "position": "1303483",
+                    "reviewTitle": "Roll V8 from 607b2c422c47 to dbccf5638033 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551636"
+                },
+                {
+                    "commit": "ece3f8252729d3c6858e0f0d7b80a05da68f8af2",
+                    "commitTime": "2024-05-20T22:06:19Z",
+                    "position": "1303482",
+                    "reviewTitle": "Rename chrome_views_delegate_chromeos to align with CrOS naming rules",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544973"
+                },
+                {
+                    "commit": "88b120bdc24358d2d717cd58ee565f31b47cea80",
+                    "commitTime": "2024-05-20T22:02:12Z",
+                    "position": "1303481",
+                    "reviewTitle": "IndexedDB: add more debugging code for locking failures.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551420"
+                },
+                {
+                    "commit": "6077aa33667856cea4eeb4f69120c2b84de28b82",
+                    "commitTime": "2024-05-20T21:59:41Z",
+                    "position": "1303480",
+                    "reviewTitle": "p13n: test cases for UserImageManagerImpl",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527784"
+                },
+                {
+                    "commit": "3a1767665f082d516af62002e1716766c20e601e",
+                    "commitTime": "2024-05-20T21:59:31Z",
+                    "position": "1303479",
+                    "reviewTitle": "[Nearby Presence] Add ChangedToMediumV3 metric",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5512351"
+                },
+                {
+                    "commit": "d76ee1b9b1a54a0fb61dd67793077b82d65f3488",
+                    "commitTime": "2024-05-20T21:54:02Z",
+                    "position": "1303478",
+                    "reviewTitle": "Update feed header background and radii for feed contaiment",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551061"
+                },
+                {
+                    "commit": "ad143949e23aac442d3037ebd946bab65cb4d308",
+                    "commitTime": "2024-05-20T21:53:35Z",
+                    "position": "1303477",
+                    "reviewTitle": "Roll devtools-internal from 701f4784e9e7 to 454bc68b8461 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551693"
+                },
+                {
+                    "commit": "c3c8c6d64826bbdd6a7696486c0247cb6e685444",
+                    "commitTime": "2024-05-20T21:52:54Z",
+                    "position": "1303476",
+                    "reviewTitle": "[lensoverlay] Fix escape key not working sometimes",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5547788"
+                },
+                {
+                    "commit": "c16e03060dca4f770a06c9fe978b7f0024fd1956",
+                    "commitTime": "2024-05-20T21:44:12Z",
+                    "position": "1303475",
+                    "reviewTitle": "Roll Depot Tools from 1b70611e2a74 to 0dd502813398 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551637"
+                },
+                {
+                    "commit": "ff98090e3543393bddf4b9518f4f251f3f91d1cb",
+                    "commitTime": "2024-05-20T21:38:21Z",
+                    "position": "1303474",
+                    "reviewTitle": "Roll WebRTC from 3643acbd7786 to fa4128eedbe4 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551364"
+                },
+                {
+                    "commit": "d82a3eb12904e7d9c66e40cfd5924c16d470bfe8",
+                    "commitTime": "2024-05-20T21:35:07Z",
+                    "position": "1303473",
+                    "reviewTitle": "[omnibox][ml] Fix downranking of URL_WHAT_YOU_TYPED due to deduping.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542560"
+                },
+                {
+                    "commit": "07d31db1b611d8c900ea4294ff0fa03a511d4715",
+                    "commitTime": "2024-05-20T21:34:29Z",
+                    "position": "1303472",
+                    "reviewTitle": "webnn: Use TFLite (not XNNPACK) for CPU execution on Windows",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533026"
+                },
+                {
+                    "commit": "9cce0c95e740f637e1436cfa472b532c9ec35bfd",
+                    "commitTime": "2024-05-20T21:29:09Z",
+                    "position": "1303471",
+                    "reviewTitle": "Fix container overflow when reloading multiple tabs.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545011"
+                },
+                {
+                    "commit": "600166f2e7765a0a8ae2e60d148cc3f7bbc366d0",
+                    "commitTime": "2024-05-20T21:23:56Z",
+                    "position": "1303470",
+                    "reviewTitle": "Remove unneeded adaptation model override",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551577"
+                },
+                {
+                    "commit": "e60501b908141f737c7b1781aaef5db17f4b0146",
+                    "commitTime": "2024-05-20T21:21:41Z",
+                    "position": "1303469",
+                    "reviewTitle": "Add histograms for invalid passage embedder model metadata.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546988"
+                },
+                {
+                    "commit": "8fcc53215ba0dc53de9c0fb1f79e1ac864521716",
+                    "commitTime": "2024-05-20T21:15:01Z",
+                    "position": "1303468",
+                    "reviewTitle": "[Files] Remove files-app-experimental flag",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550409"
+                },
+                {
+                    "commit": "95cd8d9cb2ed08ac2cdd511b6e7e1a174deff54d",
+                    "commitTime": "2024-05-20T21:14:46Z",
+                    "position": "1303467",
+                    "reviewTitle": "Revert \"Make NOTREACHED() without parameters [[noreturn]]\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551621"
+                },
+                {
+                    "commit": "d55e97f7a3c535cc29639d4ec11bbc51c58b09e8",
+                    "commitTime": "2024-05-20T21:12:55Z",
+                    "position": "1303466",
+                    "reviewTitle": "Roll clank/internal/apps from 6b5e51c0c059 to 65a264221235 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551753"
+                },
+                {
+                    "commit": "dc91cf26783a198558922bfdbc8b3efc3414a30b",
+                    "commitTime": "2024-05-20T21:12:11Z",
+                    "position": "1303465",
+                    "reviewTitle": "[User Education] End web context menu entries using New Badge 1.0",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546282"
+                },
+                {
+                    "commit": "d4f7f2c0d05aadc9ef96369a2fed2c4c25ea760e",
+                    "commitTime": "2024-05-20T21:09:42Z",
+                    "position": "1303464",
+                    "reviewTitle": "app-controls: Add parental controls icon to settings row",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550756"
+                },
+                {
+                    "commit": "98613cb7d3a1a12160466d99441e168d6b054b7d",
+                    "commitTime": "2024-05-20T21:04:25Z",
+                    "position": "1303463",
+                    "reviewTitle": "[lensoverlay] Adds darkMode WebUI loadtime boolean",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548754"
+                },
+                {
+                    "commit": "652f9b8f7db0998c6bfd225fa41bdbba733fbcf5",
+                    "commitTime": "2024-05-20T20:59:32Z",
+                    "position": "1303462",
+                    "reviewTitle": "Remove optional from FIDO request options (1/2)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542027"
+                },
+                {
+                    "commit": "6d303da03575637c52eafc901b90415a848e6f13",
+                    "commitTime": "2024-05-20T20:58:08Z",
+                    "position": "1303461",
+                    "reviewTitle": "[gbb-cct] changing imageview to button",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544959"
+                },
+                {
+                    "commit": "1688299d8f1238c763887d86f9b68ead2af88dcd",
+                    "commitTime": "2024-05-20T20:54:22Z",
+                    "position": "1303460",
+                    "reviewTitle": "Roll Dawn from 7ffb6e957321 to 538f02eecf1a (4 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551631"
+                },
+                {
+                    "commit": "ccfd82ffe2acc624987b3b35450289e3244f755b",
+                    "commitTime": "2024-05-20T20:48:46Z",
+                    "position": "1303459",
+                    "reviewTitle": "WebUI Gallery: Migrate to Lit, part 3.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548665"
+                },
+                {
+                    "commit": "772f5aeb8dd1cdc60b681a4f8638f7da5ee3be7d",
+                    "commitTime": "2024-05-20T20:45:29Z",
+                    "position": "1303458",
+                    "reviewTitle": "[User Education] Always use accelerated help bubbles on Linux",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540191"
+                },
+                {
+                    "commit": "7034935f816e0cd52d06fd1141432482c8c08f0b",
+                    "commitTime": "2024-05-20T20:42:02Z",
+                    "position": "1303457",
+                    "reviewTitle": "[ios] Fix misspellings of receive",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546985"
+                },
+                {
+                    "commit": "3398621daf5b535ff5c637ca751388dcc4e1aa20",
+                    "commitTime": "2024-05-20T20:40:50Z",
+                    "position": "1303456",
+                    "reviewTitle": "Disable 2 crosier Lacros tests that are blocking ChromeOS uprev",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551578"
+                },
+                {
+                    "commit": "717852fb48f92bca103067507073adfb92ede896",
+                    "commitTime": "2024-05-20T20:38:36Z",
+                    "position": "1303455",
+                    "reviewTitle": "Roll clank/internal/apps from 6a3020f26ad7 to 6b5e51c0c059 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550952"
+                },
+                {
+                    "commit": "4bf582faec85a1d970d416bc18ca383d62a418d5",
+                    "commitTime": "2024-05-20T20:29:53Z",
+                    "position": "1303454",
+                    "reviewTitle": "Shortcut: Fix shortcut banner display error",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550072"
+                },
+                {
+                    "commit": "96038c116b9194494a3f561adb8ee7b0eeeaaa97",
+                    "commitTime": "2024-05-20T20:29:44Z",
+                    "position": "1303453",
+                    "reviewTitle": "webui: update missing WebUIUrlHashes",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550058"
+                },
+                {
+                    "commit": "8069fe66759c78ed4c53b7541fc38ed74c2603f4",
+                    "commitTime": "2024-05-20T20:24:31Z",
+                    "position": "1303452",
+                    "reviewTitle": "Remove obsolete Download.DownloadsPageDangerousWarningWasShownBefore",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550933"
+                },
+                {
+                    "commit": "52da1a6f841c8b04fea76206b4f85f5889cd2194",
+                    "commitTime": "2024-05-20T20:24:22Z",
+                    "position": "1303451",
+                    "reviewTitle": "Plumb through available product spec mojo data",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542655"
+                },
+                {
+                    "commit": "93a354dbe42b13f249eeb9714a431f4e3bd19af7",
+                    "commitTime": "2024-05-20T20:23:22Z",
+                    "position": "1303450",
+                    "reviewTitle": "Fix quic_network_transaction_unittest.cc when",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545144"
+                },
+                {
+                    "commit": "5afdd6889daf0e6b11375cdf7803e59448850d94",
+                    "commitTime": "2024-05-20T20:23:13Z",
+                    "position": "1303449",
+                    "reviewTitle": "Roll src-internal from 244d53d8e939 to a27000f66937 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551499"
+                },
+                {
+                    "commit": "51b4539b4f156a370afdb787e4e4fc649363f1da",
+                    "commitTime": "2024-05-20T20:20:26Z",
+                    "position": "1303448",
+                    "reviewTitle": "Add product selection menu item for removing column",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538646"
+                },
+                {
+                    "commit": "098b3a9b67f2fdcaef71769aae93cc994c71ec59",
+                    "commitTime": "2024-05-20T20:20:14Z",
+                    "position": "1303447",
+                    "reviewTitle": "Revert \"Disable EGL validation when GL validation is disabled.\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551670"
+                },
+                {
+                    "commit": "d9057523848ed1d3e282562c721d8f833f71ccbc",
+                    "commitTime": "2024-05-20T20:18:11Z",
+                    "position": "1303446",
+                    "reviewTitle": "Revert \"use in memory download for pdf in incognito mode\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551616"
+                },
+                {
+                    "commit": "cb3341c61dec4f88df70cafe9d89d2972cf29257",
+                    "commitTime": "2024-05-20T20:06:43Z",
+                    "position": "1303445",
+                    "reviewTitle": "Roll src/third_party/libvpx/source/libvpx/ 611d9ba0a..5b4cfe88e (1 commit)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551613"
+                },
+                {
+                    "commit": "3a5cc3d36806a5d223d22bd50ff63e561282d405",
+                    "commitTime": "2024-05-20T20:06:27Z",
+                    "position": "1303444",
+                    "reviewTitle": "[Fast Pair] Update and unify histogram",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551459"
+                },
+                {
+                    "commit": "f227f6bd8149d08fcf572b830cd73cc94e0cd5ba",
+                    "commitTime": "2024-05-20T20:01:48Z",
+                    "position": "1303443",
+                    "reviewTitle": "Roll Chrome Win ARM64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551363"
+                },
+                {
+                    "commit": "9a6aa2e7e1199ebb242affc42cfaef7cff66fe54",
+                    "commitTime": "2024-05-20T20:00:49Z",
+                    "position": "1303442",
+                    "reviewTitle": "Consolidate LogResponseHasRepeats.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529645"
+                },
+                {
+                    "commit": "dcf3174bd36f3b8c2553f2f45f78edde22021b0a",
+                    "commitTime": "2024-05-20T20:00:03Z",
+                    "position": "1303441",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551461"
+                },
+                {
+                    "commit": "7b5558c2e438fe32b470fdf7f3bd2644914412df",
+                    "commitTime": "2024-05-20T19:58:35Z",
+                    "position": "1303440",
+                    "reviewTitle": "Roll Chromite from 8a31c4e2f341 to 8199e2bbaef8 (6 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550168"
+                },
+                {
+                    "commit": "fdeac78ccd92e2cc578d8cfa04219599520138b4",
+                    "commitTime": "2024-05-20T19:54:16Z",
+                    "position": "1303439",
+                    "reviewTitle": "Make NOTREACHED() without parameters [[noreturn]]",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548908"
+                },
+                {
+                    "commit": "0cc26e2b517e84e599540c2f13260726c7c6c159",
+                    "commitTime": "2024-05-20T19:54:08Z",
+                    "position": "1303438",
+                    "reviewTitle": "Update enablement approach for sec-ch-width tests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548997"
+                },
+                {
+                    "commit": "81d0c99613fe1a341ccf245a46079546478bab99",
+                    "commitTime": "2024-05-20T19:53:10Z",
+                    "position": "1303437",
+                    "reviewTitle": "Roll V8 from 2a06d4e3534d to 607b2c422c47 (3 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551437"
+                },
+                {
+                    "commit": "6370f92c83ceaca332314ce050df65f02ecac698",
+                    "commitTime": "2024-05-20T19:53:00Z",
+                    "position": "1303436",
+                    "reviewTitle": "Roll clank/internal/apps from 92ef33722340 to 6a3020f26ad7 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5549899"
+                },
+                {
+                    "commit": "2e9bce2a0367ab4d097ec8b66772c9f9c3e54954",
+                    "commitTime": "2024-05-20T19:52:02Z",
+                    "position": "1303435",
+                    "reviewTitle": "Remove non-ChromeRefresh2023 code paths from ash, chromeos, and ui.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546309"
+                },
+                {
+                    "commit": "8d26a3ade44e73a18fb4b5554c70e76d8e7f97e9",
+                    "commitTime": "2024-05-20T19:51:51Z",
+                    "position": "1303434",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551571"
+                },
+                {
+                    "commit": "c55f59edf0a9401c15c186998e3ac9bdcaeb3516",
+                    "commitTime": "2024-05-20T19:50:52Z",
+                    "position": "1303433",
+                    "reviewTitle": "Add image support to Notification.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546680"
+                },
+                {
+                    "commit": "100854e404b2ddb29a921a157b6ce00eb6bff1ea",
+                    "commitTime": "2024-05-20T19:50:44Z",
+                    "position": "1303432",
+                    "reviewTitle": "app-controls: Persist blocked apps",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545949"
+                },
+                {
+                    "commit": "3fb79e6afd513eace1085a0a194b481ce2f11b0a",
+                    "commitTime": "2024-05-20T19:49:44Z",
+                    "position": "1303431",
+                    "reviewTitle": "Roll Open Screen from 17661211decc to d77735d9e5ef (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551458"
+                },
+                {
+                    "commit": "a9b88f830085a3afd78b87206db1625ef4df9cf2",
+                    "commitTime": "2024-05-20T19:49:37Z",
+                    "position": "1303430",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551413"
+                },
+                {
+                    "commit": "51ff023aa19d450c1733af4892c24adfc26c4efa",
+                    "commitTime": "2024-05-20T19:47:39Z",
+                    "position": "1303429",
+                    "reviewTitle": "Revert \"Convert Chromium ci/Mac ASan 64 Builder, ci/Mac ASan 64 Tests (1) to arm\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551059"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "97f4a3836bf2b7a41e2a1929ee37d142e37abd0a",
+                "commitTime": "2024-05-20T19:26:36Z",
+                "position": "1303428",
+                "reviewTitle": "Roll Depot Tools from d32e1cb57178 to 1b70611e2a74 (1 revision)",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551083"
+            }
+        },
+        "endTime": "2024-05-21T02:03:33.782045Z",
+        "reruns": [
+            {
+                "bbid": "8747371838831274417",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "95cd8d9cb2ed08ac2cdd511b6e7e1a174deff54d",
+                    "position": 1303467,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T00:59:23.459135Z",
+                "endTime": "2024-05-21T01:26:09.074873Z",
+                "index": "19",
+                "reportTime": "2024-05-21T01:25:33.239496Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "unexpectedCount": "1",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T00:59:30.261478Z"
+            },
+            {
+                "bbid": "8747371838085175313",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "51b4539b4f156a370afdb787e4e4fc649363f1da",
+                    "position": 1303448,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T00:59:24.170568Z",
+                "endTime": "2024-05-21T01:24:52.766393Z",
+                "index": "38",
+                "reportTime": "2024-05-21T01:24:28.094647Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "unexpectedCount": "1",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T00:59:30.813721Z"
+            },
+            {
+                "bbid": "8747370260950363281",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0cc26e2b517e84e599540c2f13260726c7c6c159",
+                    "position": 1303438,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T01:24:28.243768Z",
+                "endTime": "2024-05-21T01:39:51.885397Z",
+                "index": "48",
+                "reportTime": "2024-05-21T01:39:33.796753Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "unexpectedCount": "1",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T01:25:00.194130Z"
+            },
+            {
+                "bbid": "8747370192619188961",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "f227f6bd8149d08fcf572b830cd73cc94e0cd5ba",
+                    "position": 1303443,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T01:25:33.409067Z",
+                "endTime": "2024-05-21T01:39:07.791700Z",
+                "index": "43",
+                "reportTime": "2024-05-21T01:38:50.349368Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "unexpectedCount": "1",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T01:26:17.843517Z"
+            },
+            {
+                "bbid": "8747369356680760721",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c55f59edf0a9401c15c186998e3ac9bdcaeb3516",
+                    "position": 1303433,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T01:38:50.622783Z",
+                "endTime": "2024-05-21T01:51:18.490813Z",
+                "index": "53",
+                "reportTime": "2024-05-21T01:51:00.285268Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "unexpectedCount": "1",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T01:39:15.871657Z"
+            },
+            {
+                "bbid": "8747369311269702161",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2e9bce2a0367ab4d097ec8b66772c9f9c3e54954",
+                    "position": 1303435,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T01:39:33.929201Z",
+                "endTime": "2024-05-21T01:48:19.678043Z",
+                "index": "51",
+                "reportTime": "2024-05-21T01:48:02.345101Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "unexpectedCount": "1",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T01:40:01.537568Z"
+            },
+            {
+                "bbid": "8747368777975522417",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "a9b88f830085a3afd78b87206db1625ef4df9cf2",
+                    "position": 1303430,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T01:48:02.518830Z",
+                "endTime": "2024-05-21T01:56:10.976497Z",
+                "index": "56",
+                "reportTime": "2024-05-21T01:55:53.176587Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T01:48:27.094106Z"
+            },
+            {
+                "bbid": "8747368591358969761",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "3fb79e6afd513eace1085a0a194b481ce2f11b0a",
+                    "position": 1303431,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T01:51:00.490170Z",
+                "endTime": "2024-05-21T01:58:38.993918Z",
+                "index": "55",
+                "reportTime": "2024-05-21T01:58:21.283226Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T01:51:25.477709Z"
+            },
+            {
+                "bbid": "8747368284326027985",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "100854e404b2ddb29a921a157b6ce00eb6bff1ea",
+                    "position": 1303432,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T01:55:53.299456Z",
+                "endTime": "2024-05-21T02:03:50.825603Z",
+                "index": "54",
+                "reportTime": "2024-05-21T02:03:33.593541Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                            "variantHash": "76e84ec9730e5ff8"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T01:56:19.146826Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-21T00:59:18.808039Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "c55f59edf0a9401c15c186998e3ac9bdcaeb3516",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-21T02:48:23.543240Z",
+                    "actionType": "REVERT_CL_CREATED",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552510"
+                }
+            ],
+            "reviewTitle": "Add image support to Notification.",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546680",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747367800058444833",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "100854e404b2ddb29a921a157b6ce00eb6bff1ea",
+                        "position": 1303432,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-21T02:03:35.133261Z",
+                    "endTime": "2024-05-21T02:45:25.205811Z",
+                    "index": "54",
+                    "reportTime": "2024-05-21T02:45:09.563799Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                                "variantHash": "76e84ec9730e5ff8"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-21T02:03:45.738029Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747367800998297857",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "c55f59edf0a9401c15c186998e3ac9bdcaeb3516",
+                        "position": 1303433,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-21T02:03:34.236146Z",
+                    "endTime": "2024-05-21T02:48:13.218781Z",
+                    "index": "53",
+                    "reportTime": "2024-05-21T02:47:54.647071Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+                                "unexpectedCount": "1",
+                                "variantHash": "76e84ec9730e5ff8"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-21T02:03:41.088521Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747381530232560609",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "97f4a3836bf2b7a41e2a1929ee37d142e37abd0a",
+        "position": 1303428,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-21T00:59:18.532641Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-20T22:25:21.018628Z",
+            "testId": "ninja://chrome/test:unit_tests/ShowNotificationActionPerformerTest.TestValidParams",
+            "variant": {
+                "def": {
+                    "builder": "linux-chromeos-dbg",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "76e84ec9730e5ff8"
+        }
+    ]
+}

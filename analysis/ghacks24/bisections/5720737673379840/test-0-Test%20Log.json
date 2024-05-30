@@ -1,0 +1,1044 @@
+[ RUN      ] TouchActionBrowserTest.PanXYAtXAreaMainThreadJanky
+[29205:29243:0516/003614.678511:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name localCoord
+s_glBindAttribLocation: bind attrib 0 name inPosition
+s_glBindAttribLocation: bind attrib 1 name inColor
+s_glBindAttribLocation: bind attrib 2 name inTextureCoords
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+[29205:29205:0516/003615.905773:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003615.905835:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 1 time(s)
+[29205:29205:0516/003615.906448:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003616.137948:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 75 ms
+[29205:29205:0516/003616.484136:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003616.484213:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 2 time(s)
+[29205:29205:0516/003616.484720:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003616.701314:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 65 ms
+[29205:29205:0516/003616.979742:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003616.981708:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003616.981771:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 3 time(s)
+[29205:29205:0516/003617.167317:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003617.443787:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003617.444175:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003617.444213:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 4 time(s)
+[29205:29205:0516/003617.633657:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003617.912535:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003617.913419:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003617.913454:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 5 time(s)
+[29205:29205:0516/003618.083194:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003618.350965:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003618.352023:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003618.352089:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 6 time(s)
+[29205:29205:0516/003618.521373:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003618.794503:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003618.794572:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 7 time(s)
+[29205:29205:0516/003618.795554:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003618.968854:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003619.248612:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003619.249277:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003619.249335:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 8 time(s)
+[29205:29205:0516/003619.436709:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003619.725566:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003619.726079:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 9 time(s)
+[29205:29205:0516/003619.728591:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003619.915432:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003620.230348:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003620.230692:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 10 time(s)
+[29205:29205:0516/003620.232389:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003620.399957:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003620.727324:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003620.730159:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 11 time(s)
+[29205:29205:0516/003620.730505:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003620.924845:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003621.250779:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003621.252191:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003621.252412:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 12 time(s)
+[29205:29205:0516/003621.431507:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003621.745229:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003621.745670:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 13 time(s)
+[29205:29205:0516/003621.746737:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003621.924435:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003622.241952:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003622.242001:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 14 time(s)
+[29205:29205:0516/003622.242882:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003622.420309:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003622.732742:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003622.734059:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 15 time(s)
+[29205:29205:0516/003622.734526:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003622.920741:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003623.243064:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003623.249050:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003623.249214:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 16 time(s)
+[29205:29205:0516/003623.440598:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003623.768936:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003623.769114:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 17 time(s)
+[29205:29205:0516/003623.770753:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003623.948263:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003624.263502:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003624.264460:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 18 time(s)
+[29205:29205:0516/003624.265907:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003624.448387:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003624.763985:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003624.764374:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003624.764407:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 19 time(s)
+[29205:29205:0516/003624.922150:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003625.243585:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003625.243634:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 20 time(s)
+[29205:29205:0516/003625.245226:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003625.441850:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003625.764616:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003625.765527:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003625.765595:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 21 time(s)
+[29205:29205:0516/003625.922169:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003626.258878:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003626.259599:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003626.259640:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 22 time(s)
+[29205:29205:0516/003626.427749:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003626.749428:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003626.749481:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 23 time(s)
+[29205:29205:0516/003626.750492:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003626.937528:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003627.244253:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003627.244665:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003627.244703:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 24 time(s)
+[29205:29205:0516/003627.426617:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003627.747264:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003627.747339:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 25 time(s)
+[29205:29205:0516/003627.748194:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003627.925551:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003628.251200:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003628.254135:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 26 time(s)
+[29205:29205:0516/003628.254767:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003628.448338:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003628.756852:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003628.757054:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 27 time(s)
+[29205:29205:0516/003628.757964:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003628.935943:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003629.254763:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003629.254824:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 28 time(s)
+[29205:29205:0516/003629.256758:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003629.443452:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003629.761689:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003629.762410:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 29 time(s)
+[29205:29205:0516/003629.763167:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003629.948597:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003630.258174:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003630.259655:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003630.259751:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 30 time(s)
+[29205:29205:0516/003630.420899:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003630.729287:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003630.729354:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 31 time(s)
+[29205:29205:0516/003630.731020:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003630.889837:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003631.205189:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003631.205240:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 32 time(s)
+[29205:29205:0516/003631.214867:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003631.395524:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003631.716767:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003631.717359:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003631.717429:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 33 time(s)
+[29205:29205:0516/003631.893376:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003632.222861:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003632.223630:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003632.223664:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 34 time(s)
+[29205:29205:0516/003632.401655:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003632.720546:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003632.721434:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003632.721494:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 35 time(s)
+[29205:29205:0516/003632.882404:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003633.190996:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003633.191044:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 36 time(s)
+[29205:29205:0516/003633.191817:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003633.349186:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003633.667893:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003633.667956:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 37 time(s)
+[29205:29205:0516/003633.668989:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003633.842480:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003634.159048:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003634.161403:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003634.161477:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 38 time(s)
+[29205:29205:0516/003634.331518:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003634.637711:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003634.637783:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 39 time(s)
+[29205:29205:0516/003634.639674:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003634.827540:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003635.139009:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003635.139974:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 40 time(s)
+[29205:29205:0516/003635.140684:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003635.308707:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003635.641593:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003635.642164:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003635.642215:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 41 time(s)
+[29205:29205:0516/003635.817220:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003636.133935:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003636.134009:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 42 time(s)
+[29205:29205:0516/003636.135663:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003636.316113:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003636.643354:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003636.643971:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003636.644002:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 43 time(s)
+[29205:29205:0516/003636.828382:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003637.147564:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003637.147827:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 44 time(s)
+[29205:29205:0516/003637.148735:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003637.332435:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003637.647417:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003637.647521:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 45 time(s)
+[29205:29205:0516/003637.649535:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003637.813966:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003638.128397:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003638.129746:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003638.129782:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 46 time(s)
+[29205:29205:0516/003638.308253:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003638.630269:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003638.630330:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 47 time(s)
+[29205:29205:0516/003638.631665:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003638.791541:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003639.105361:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003639.105909:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003639.105973:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 48 time(s)
+[29205:29205:0516/003639.273279:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003639.586512:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003639.586979:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 49 time(s)
+[29205:29205:0516/003639.587492:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003639.779628:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003640.084843:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003640.084921:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 50 time(s)
+[29205:29205:0516/003640.086353:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003640.246983:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003640.561182:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003640.561241:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 51 time(s)
+[29205:29205:0516/003640.563349:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003640.740473:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003641.063201:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003641.063261:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 52 time(s)
+[29205:29205:0516/003641.064558:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003641.237270:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003641.564405:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003641.564474:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 53 time(s)
+[29205:29205:0516/003641.565793:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003641.735216:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003642.047453:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003642.047588:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 54 time(s)
+[29205:29205:0516/003642.048214:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003642.221918:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003642.550246:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003642.552889:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003642.553012:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 55 time(s)
+[29205:29205:0516/003642.729283:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003643.051805:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003643.052266:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003643.052332:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 56 time(s)
+[29205:29205:0516/003643.229240:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003643.554186:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003643.555221:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003643.555284:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 57 time(s)
+[29205:29205:0516/003643.739965:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003644.059064:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003644.059467:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003644.059500:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 58 time(s)
+[29205:29205:0516/003644.230415:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003644.546096:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003644.546148:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 59 time(s)
+[29205:29205:0516/003644.547453:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003644.724141:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 62 ms
+[29205:29205:0516/003645.056898:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003645.057178:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 60 time(s)
+[29205:29205:0516/003645.057908:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003645.228689:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003645.544830:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003645.544927:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 61 time(s)
+[29205:29205:0516/003645.546357:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+content/browser/renderer_host/input/touch_action_browsertest.cc:431: Failure
+Failed
+RunLoop::Run() timed out. Timeout set at ProxyRunTestOnMainThreadLoop@content/public/test/browser_test_base.cc:853.
+Stack trace:
+
+[29205:29205:0516/003645.725823:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003646.055571:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003646.056080:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 62 time(s)
+[29205:29205:0516/003646.057888:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003646.249706:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003646.565898:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003646.565947:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 63 time(s)
+[29205:29205:0516/003646.566416:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003646.757165:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003647.071947:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003647.072549:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 64 time(s)
+[29205:29205:0516/003647.074255:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003647.268553:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 63 ms
+[29205:29205:0516/003647.577605:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003647.579401:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003647.579470:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 65 time(s)
+[29205:29205:0516/003647.755372:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003648.078679:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003648.079440:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003648.079516:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 66 time(s)
+[29205:29205:0516/003648.239242:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003648.571050:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003648.571686:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003648.571739:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 67 time(s)
+[29205:29205:0516/003648.733918:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003649.037008:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003649.037052:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 68 time(s)
+[29205:29205:0516/003649.037552:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003649.214352:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003649.524541:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003649.525139:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003649.525198:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 69 time(s)
+[29205:29205:0516/003649.686803:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003650.003441:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003650.004028:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003650.004091:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 70 time(s)
+[29205:29205:0516/003650.178885:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003650.490003:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003650.491229:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003650.491434:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 71 time(s)
+[29205:29205:0516/003650.660520:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003650.969585:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003650.970221:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003650.970351:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 72 time(s)
+[29205:29205:0516/003651.141434:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003651.453516:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003651.453585:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 73 time(s)
+[29205:29205:0516/003651.454344:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003651.613940:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003651.930201:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003651.930993:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 74 time(s)
+[29205:29205:0516/003651.932127:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003652.102291:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003652.422303:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003652.422600:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 75 time(s)
+[29205:29205:0516/003652.423517:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003652.597874:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003652.923594:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003652.923655:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 76 time(s)
+[29205:29205:0516/003652.924322:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003653.103813:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003653.418186:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003653.418291:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 77 time(s)
+[29205:29205:0516/003653.418870:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003653.581125:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003653.898586:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003653.898637:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 78 time(s)
+[29205:29205:0516/003653.899076:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003654.058776:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003654.396138:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003654.396717:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003654.396763:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 79 time(s)
+[29205:29205:0516/003654.571862:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003654.892375:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003654.892455:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 80 time(s)
+[29205:29205:0516/003654.894127:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003655.057111:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003655.391336:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003655.391427:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 81 time(s)
+[29205:29205:0516/003655.392666:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003655.553754:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003655.893929:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003655.894754:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003655.894864:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 82 time(s)
+[29205:29205:0516/003656.075128:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003656.401179:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003656.402805:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003656.402872:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 83 time(s)
+[29205:29205:0516/003656.577396:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003656.899760:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003656.899822:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 84 time(s)
+[29205:29205:0516/003656.901065:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003657.096878:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003657.412599:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003657.412652:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 85 time(s)
+[29205:29205:0516/003657.413306:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003657.585414:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003657.903894:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003657.903945:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 86 time(s)
+[29205:29205:0516/003657.904424:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003658.080131:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003658.406358:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003658.406429:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 87 time(s)
+[29205:29205:0516/003658.407885:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003658.573731:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003658.897278:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003658.897355:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 88 time(s)
+[29205:29205:0516/003658.897753:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003659.076329:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003659.397819:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003659.398410:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 89 time(s)
+[29205:29205:0516/003659.399044:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003659.557786:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003659.871813:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003659.872169:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 90 time(s)
+[29205:29205:0516/003659.872815:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003700.053138:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 70 ms
+[29205:29205:0516/003700.373561:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003700.374683:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003700.374736:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 91 time(s)
+[29205:29205:0516/003700.532469:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003700.847050:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003700.847712:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003700.847753:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 92 time(s)
+[29205:29205:0516/003701.023879:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003701.345869:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003701.346231:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003701.346272:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 93 time(s)
+[29205:29205:0516/003701.513572:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003701.826228:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003701.826297:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 94 time(s)
+[29205:29205:0516/003701.826853:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003702.001720:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003702.322014:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003702.322517:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003702.322550:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 95 time(s)
+[29205:29205:0516/003702.487663:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003702.824892:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003702.825789:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003702.825827:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 96 time(s)
+[29205:29205:0516/003703.002823:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003703.326896:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003703.327720:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003703.327946:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 97 time(s)
+[29205:29205:0516/003703.500616:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003703.825572:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003703.825684:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 98 time(s)
+[29205:29205:0516/003703.826438:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003704.009961:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003704.326991:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003704.327114:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 99 time(s)
+[29205:29205:0516/003704.328725:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003704.484716:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003704.793756:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003704.795606:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 100 time(s)
+[29205:29205:0516/003704.796334:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003704.965003:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003705.295375:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003705.295437:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 101 time(s)
+[29205:29205:0516/003705.296219:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003705.471935:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003705.811194:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003705.811266:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 102 time(s)
+[29205:29205:0516/003705.812704:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003705.977392:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003706.303942:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003706.304020:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 103 time(s)
+[29205:29205:0516/003706.305011:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003706.480212:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003706.794839:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003706.794968:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 104 time(s)
+[29205:29205:0516/003706.796095:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003706.956170:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003707.288653:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003707.289941:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003707.290012:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 105 time(s)
+[29205:29205:0516/003707.464026:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003707.784846:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003707.785553:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003707.785615:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 106 time(s)
+[29205:29205:0516/003707.952251:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 62 ms
+[29205:29205:0516/003708.261836:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003708.261920:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 107 time(s)
+[29205:29205:0516/003708.262475:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003708.416089:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003708.726167:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003708.726891:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003708.726954:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 108 time(s)
+[29205:29205:0516/003708.905877:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003709.232708:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003709.233205:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003709.233296:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 109 time(s)
+[29205:29205:0516/003709.429779:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003709.757796:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003709.757917:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 110 time(s)
+[29205:29205:0516/003709.758705:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003709.909821:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003710.228355:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003710.228432:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 111 time(s)
+[29205:29205:0516/003710.228926:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003710.399220:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003710.711837:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003710.712107:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 112 time(s)
+[29205:29205:0516/003710.712583:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003710.884666:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003711.189870:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003711.190549:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 113 time(s)
+[29205:29205:0516/003711.192053:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003711.355957:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003711.686487:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003711.686565:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 114 time(s)
+[29205:29205:0516/003711.687597:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003711.854002:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003712.169247:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003712.169290:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 115 time(s)
+[29205:29205:0516/003712.170100:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003712.342099:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003712.669508:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003712.671077:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003712.671616:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 116 time(s)
+[29205:29205:0516/003712.846058:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003713.169696:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003713.169781:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 117 time(s)
+[29205:29205:0516/003713.171189:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003713.353370:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003713.678207:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003713.678700:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003713.678764:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 118 time(s)
+[29205:29205:0516/003713.855393:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003714.182064:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003714.182147:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 119 time(s)
+[29205:29205:0516/003714.183651:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003714.365114:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003714.684196:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003714.685150:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003714.685212:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 120 time(s)
+[29205:29205:0516/003714.851202:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003715.158317:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003715.158794:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003715.158852:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 121 time(s)
+[29205:29205:0516/003715.347486:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003715.660849:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003715.661253:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 122 time(s)
+[29205:29205:0516/003715.662502:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+content/browser/renderer_host/input/touch_action_browsertest.cc:336: Failure
+Failed
+RunLoop::Run() timed out. Timeout set at ProxyRunTestOnMainThreadLoop@content/public/test/browser_test_base.cc:853.
+Stack trace:
+
+[29205:29205:0516/003715.848101:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003716.160877:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003716.161029:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 123 time(s)
+[29205:29205:0516/003716.161802:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003716.345133:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003716.657326:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003716.657397:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 124 time(s)
+[29205:29205:0516/003716.658367:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003716.823751:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003717.150848:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003717.150927:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 125 time(s)
+[29205:29205:0516/003717.153124:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003717.327823:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003717.636772:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003717.637958:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003717.638064:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 126 time(s)
+[29205:29205:0516/003717.806277:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003718.129792:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003718.130219:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003718.130254:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 127 time(s)
+[29205:29205:0516/003718.284769:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003718.596773:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003718.597633:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003718.597675:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 128 time(s)
+[29205:29205:0516/003718.767660:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003719.080673:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003719.080750:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 129 time(s)
+[29205:29205:0516/003719.081365:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003719.265348:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003719.565912:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003719.566510:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 130 time(s)
+[29205:29205:0516/003719.568211:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003719.729696:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003720.037192:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003720.037264:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 131 time(s)
+[29205:29205:0516/003720.037723:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003720.220230:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003720.526797:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003720.526897:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 132 time(s)
+[29205:29205:0516/003720.528612:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003720.703658:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003721.035465:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003721.036187:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003721.036324:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 133 time(s)
+[29205:29205:0516/003721.197490:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003721.507351:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003721.507763:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003721.507839:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 134 time(s)
+[29205:29205:0516/003721.660292:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003721.972934:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003721.973028:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 135 time(s)
+[29205:29205:0516/003721.974721:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003722.141649:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003722.466762:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003722.466862:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 136 time(s)
+[29205:29205:0516/003722.467486:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003722.636233:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003722.952136:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003722.952819:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003722.952869:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 137 time(s)
+[29205:29205:0516/003723.109786:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003723.427857:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003723.429705:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003723.429762:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 138 time(s)
+[29205:29205:0516/003723.590140:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003723.910039:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003723.910907:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003723.910971:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 139 time(s)
+[29205:29205:0516/003724.067314:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003724.392338:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003724.392829:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003724.393256:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 140 time(s)
+[29205:29205:0516/003724.548606:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003724.864282:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003724.864326:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 141 time(s)
+[29205:29205:0516/003724.864851:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003725.043581:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003725.364424:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003725.364557:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 142 time(s)
+[29205:29205:0516/003725.366019:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003725.528401:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003725.838757:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003725.840009:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003725.840066:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 143 time(s)
+[29205:29205:0516/003726.013921:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003726.326462:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003726.327216:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003726.327280:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 144 time(s)
+[29205:29205:0516/003726.489310:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003726.807458:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003726.808294:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003726.808368:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 145 time(s)
+[29205:29205:0516/003726.966109:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003727.274909:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003727.275463:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003727.275508:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 146 time(s)
+[29205:29205:0516/003727.432351:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003727.736765:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003727.737449:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 147 time(s)
+[29205:29205:0516/003727.737850:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003727.905828:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003728.226109:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003728.227157:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003728.227225:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 148 time(s)
+[29205:29205:0516/003728.411166:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003728.745370:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003728.746186:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003728.746231:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 149 time(s)
+[29205:29205:0516/003728.899860:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003729.217705:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003729.219422:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003729.219476:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 150 time(s)
+[29205:29205:0516/003729.394974:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003729.726676:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003729.726868:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 151 time(s)
+[29205:29205:0516/003729.727356:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003729.882629:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003730.190630:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003730.191131:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003730.191189:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 152 time(s)
+[29205:29205:0516/003730.360283:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003730.673270:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003730.674312:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 153 time(s)
+[29205:29205:0516/003730.674705:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003730.838790:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003731.160536:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003731.160821:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 154 time(s)
+[29205:29205:0516/003731.161491:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003731.318004:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003731.621522:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003731.623066:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003731.623188:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 155 time(s)
+[29205:29205:0516/003731.789553:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003732.107596:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003732.107660:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 156 time(s)
+[29205:29205:0516/003732.107996:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003732.269639:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003732.586487:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003732.586567:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 157 time(s)
+[29205:29205:0516/003732.587014:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003732.766188:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003733.069881:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003733.069921:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 158 time(s)
+[29205:29205:0516/003733.070326:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003733.246069:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003733.554835:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003733.555929:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003733.556043:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 159 time(s)
+[29205:29205:0516/003733.731586:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003734.048369:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003734.048412:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 160 time(s)
+[29205:29205:0516/003734.049288:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003734.210824:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003734.522586:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003734.522638:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 161 time(s)
+[29205:29205:0516/003734.523135:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003734.697712:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003735.011938:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003735.011999:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 162 time(s)
+[29205:29205:0516/003735.012746:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003735.201060:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003735.511674:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003735.512032:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 163 time(s)
+[29205:29205:0516/003735.512414:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003735.697191:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003736.005251:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003736.005882:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003736.005929:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 164 time(s)
+[29205:29205:0516/003736.193077:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003736.508197:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003736.508279:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 165 time(s)
+[29205:29205:0516/003736.508914:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003736.659331:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003736.968387:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003736.968898:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003736.968992:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 166 time(s)
+[29205:29205:0516/003737.142868:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003737.463236:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003737.464241:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003737.464297:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 167 time(s)
+[29205:29205:0516/003737.614896:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 62 ms
+[29205:29205:0516/003737.927621:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003737.927660:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 168 time(s)
+[29205:29205:0516/003737.928682:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003738.104008:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003738.410868:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003738.410914:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 169 time(s)
+[29205:29205:0516/003738.411581:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003738.568456:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003738.876356:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003738.877285:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003738.877325:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 170 time(s)
+[29205:29205:0516/003739.035965:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003739.337829:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003739.339598:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003739.339659:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 171 time(s)
+[29205:29205:0516/003739.524793:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 55 ms
+[29205:29205:0516/003739.843345:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003739.843592:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 172 time(s)
+[29205:29205:0516/003739.844070:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003740.001832:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003740.304601:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003740.304642:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 173 time(s)
+[29205:29205:0516/003740.305037:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003740.460774:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003740.768331:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003740.768381:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 174 time(s)
+[29205:29205:0516/003740.769418:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003740.941629:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003741.255467:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003741.255569:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 175 time(s)
+[29205:29205:0516/003741.257878:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003741.432534:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003741.737177:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003741.737227:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 176 time(s)
+[29205:29205:0516/003741.737805:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003741.894728:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003742.208649:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003742.208721:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 177 time(s)
+[29205:29205:0516/003742.209681:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003742.356135:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003742.679631:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003742.681178:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003742.681417:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 178 time(s)
+[29205:29205:0516/003742.842874:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003743.160686:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003743.160774:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 179 time(s)
+[29205:29205:0516/003743.161288:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003743.337593:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003743.647912:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003743.647967:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 180 time(s)
+[29205:29205:0516/003743.648376:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003743.795830:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003744.102305:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003744.103197:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003744.103329:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 181 time(s)
+[29205:29205:0516/003744.263341:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003744.571948:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003744.572015:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 182 time(s)
+[29205:29205:0516/003744.573173:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003744.762643:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003745.091878:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003745.092637:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003745.092697:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 183 time(s)
+[29205:29205:0516/003745.257807:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003745.575362:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003745.575965:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003745.576065:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 184 time(s)
+[29205:29205:0516/003745.753299:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003746.061227:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003746.061290:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 185 time(s)
+[29205:29205:0516/003746.061586:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003746.223079:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003746.557070:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003746.557139:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 186 time(s)
+[29205:29205:0516/003746.557793:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003746.725594:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003747.036710:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003747.036773:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 187 time(s)
+[29205:29205:0516/003747.037718:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003747.212216:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003747.534746:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003747.535285:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 188 time(s)
+[29205:29205:0516/003747.536066:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003747.705162:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 62 ms
+[29205:29205:0516/003748.024609:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003748.024724:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 189 time(s)
+[29205:29205:0516/003748.026204:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003748.176466:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003748.503828:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003748.504540:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003748.504580:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 190 time(s)
+[29205:29205:0516/003748.676211:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 62 ms
+[29205:29205:0516/003748.988414:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003748.988473:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 191 time(s)
+[29205:29205:0516/003748.988764:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003749.153578:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003749.468483:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003749.468786:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 192 time(s)
+[29205:29205:0516/003749.469694:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003749.645337:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003749.955469:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003749.955949:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003749.955979:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 193 time(s)
+[29205:29205:0516/003750.131038:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003750.462030:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003750.462087:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 194 time(s)
+[29205:29205:0516/003750.462708:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003750.635192:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003750.945901:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003750.946459:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003750.946597:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 195 time(s)
+[29205:29205:0516/003751.125234:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003751.449854:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003751.450258:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 196 time(s)
+[29205:29205:0516/003751.450760:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003751.605123:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003751.928939:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003751.929335:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 197 time(s)
+[29205:29205:0516/003751.929991:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003752.100589:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003752.414390:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003752.414462:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 198 time(s)
+[29205:29205:0516/003752.415372:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003752.583370:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 55 ms
+[29205:29205:0516/003752.886046:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003752.886101:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 199 time(s)
+[29205:29205:0516/003752.888590:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003753.072278:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003753.388020:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003753.388384:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 200 time(s)
+[29205:29205:0516/003753.388816:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003753.574261:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003753.888838:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003753.890205:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003753.890270:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 201 time(s)
+[29205:29205:0516/003754.092064:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003754.426145:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003754.426823:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003754.426870:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 202 time(s)
+[29205:29205:0516/003754.582848:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003754.889700:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003754.890370:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003754.890415:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 203 time(s)
+[29205:29205:0516/003755.052771:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003755.357178:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003755.357993:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 204 time(s)
+[29205:29205:0516/003755.358428:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003755.542040:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003755.867630:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003755.869151:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003755.869294:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 205 time(s)
+[29205:29205:0516/003756.031050:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003756.340881:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003756.341291:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 206 time(s)
+[29205:29205:0516/003756.342877:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003756.526576:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 55 ms
+[29205:29205:0516/003756.847642:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003756.848230:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003756.848320:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 207 time(s)
+[29205:29205:0516/003757.025527:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003757.343670:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003757.343917:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 208 time(s)
+[29205:29205:0516/003757.345293:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003757.494854:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003757.807971:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003757.808793:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003757.808831:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 209 time(s)
+[29205:29205:0516/003757.963371:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 61 ms
+[29205:29205:0516/003758.272748:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003758.272793:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 210 time(s)
+[29205:29205:0516/003758.273714:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003758.455823:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003758.787524:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003758.788253:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003758.788354:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 211 time(s)
+[29205:29205:0516/003758.967164:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003759.270617:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003759.270706:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 212 time(s)
+[29205:29205:0516/003759.272006:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003759.441122:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003759.769633:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003759.770429:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003759.770614:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 213 time(s)
+[29205:29205:0516/003759.945039:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003800.262745:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003800.262795:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 214 time(s)
+[29205:29205:0516/003800.264019:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003800.430666:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003800.740130:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003800.741149:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003800.741210:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 215 time(s)
+[29205:29205:0516/003800.900077:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003801.197616:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003801.197700:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 216 time(s)
+[29205:29205:0516/003801.198727:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003801.365210:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003801.674366:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003801.675066:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003801.675135:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 217 time(s)
+[29205:29205:0516/003801.835932:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003802.145157:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003802.145196:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 218 time(s)
+[29205:29205:0516/003802.145697:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003802.299948:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003802.605031:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003802.605616:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003802.606464:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 219 time(s)
+[29205:29205:0516/003802.801950:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003803.100442:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003803.100549:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 220 time(s)
+[29205:29205:0516/003803.101564:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003803.270388:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 60 ms
+[29205:29205:0516/003803.599288:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003803.599335:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 221 time(s)
+[29205:29205:0516/003803.600150:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003803.778260:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003804.087202:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003804.087828:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003804.087889:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 222 time(s)
+[29205:29205:0516/003804.277753:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003804.609176:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003804.609220:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 223 time(s)
+[29205:29205:0516/003804.610368:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003804.773051:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003805.099145:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003805.099642:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 224 time(s)
+[29205:29205:0516/003805.100189:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003805.259348:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 64 ms
+[29205:29205:0516/003805.607862:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003805.608326:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003805.608456:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 225 time(s)
+[29205:29205:0516/003805.778115:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003806.082453:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003806.083237:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003806.083299:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 226 time(s)
+[29205:29205:0516/003806.250046:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003806.557208:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003806.557977:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003806.558271:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 227 time(s)
+[29205:29205:0516/003806.735183:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 55 ms
+[29205:29205:0516/003807.045819:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003807.046217:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003807.046377:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 228 time(s)
+[29205:29205:0516/003807.212889:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003807.531179:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003807.531786:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003807.531856:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 229 time(s)
+[29205:29205:0516/003807.685143:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003807.994345:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003807.995201:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003807.995251:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 230 time(s)
+[29205:29205:0516/003808.158019:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003808.477648:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003808.478154:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003808.478217:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 231 time(s)
+[29205:29205:0516/003808.631207:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003808.938112:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003808.939952:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 232 time(s)
+[29205:29205:0516/003808.940517:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003809.109395:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003809.423982:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003809.424080:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 233 time(s)
+[29205:29205:0516/003809.425274:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003809.596377:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 58 ms
+[29205:29205:0516/003809.921685:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003809.921749:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 234 time(s)
+[29205:29205:0516/003809.923316:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003810.090449:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003810.413268:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003810.413549:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 235 time(s)
+[29205:29205:0516/003810.414186:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003810.613029:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 59 ms
+[29205:29205:0516/003810.927189:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003810.927269:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 236 time(s)
+[29205:29205:0516/003810.927688:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003811.090973:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003811.426828:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003811.426949:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 237 time(s)
+[29205:29205:0516/003811.428725:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003811.597398:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003811.908514:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003811.909249:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 238 time(s)
+[29205:29205:0516/003811.909721:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003812.068322:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 55 ms
+[29205:29205:0516/003812.368939:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003812.369328:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 239 time(s)
+[29205:29205:0516/003812.370574:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003812.528685:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003812.834424:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003812.834715:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003812.834797:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 240 time(s)
+[29205:29205:0516/003812.995456:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 56 ms
+[29205:29205:0516/003813.308005:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003813.309039:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003813.309214:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 241 time(s)
+[29205:29205:0516/003813.462386:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+[29205:29205:0516/003813.772404:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[29205:29205:0516/003813.772519:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 242 time(s)
+[29205:29205:0516/003813.772940:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[29205:29205:0516/003813.933852:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 57 ms
+>>ScopedMainEntryLogger
+Note: Google Test filter = All/SitePerProcessBrowserTest.RecreateMainFrameAfterCancelPending/0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from All/SitePerProcessBrowserTest
+
+Stack Trace:
+  RELADDR   FUNCTION                                                                          FILE:LINE
+  000000000795645d  base::test::(anonymous namespace)::TimeoutCallbackWithGtestFailure(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)  scoped_run_loop_timeout.cc:0:0
+  0000000007956770  base::internal::Invoker<base::internal::FunctorTraits<void (* const&)(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>, base::internal::BindState<false, true, false, void (*)(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>, void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>::Run(base::internal::BindStateBase*, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>&&, base::Location const&)  scoped_run_loop_timeout.cc:0:0
+  0000000007956647  base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>::Run(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&) const &  scoped_run_loop_timeout.cc:0:0
+  00000000079565e6  void base::internal::DecayedFunctorTraits<base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()> const&>::Invoke<base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)> const&, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()> const&, base::Location const&>(base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)> const&, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()> const&, base::Location const&)  scoped_run_loop_timeout.cc:0:0
+  0000000007bbb532  base::(anonymous namespace)::OnRunLoopTimeout(base::RunLoop*, base::Location const&, base::OnceCallback<void (base::Location const&)>)  run_loop.cc:0:0
+  0000000007bbc90c  base::internal::Invoker<base::internal::FunctorTraits<void (*&&)(base::RunLoop*, base::Location const&, base::OnceCallback<void (base::Location const&)>), base::RunLoop*, base::Location&&, base::RepeatingCallback<void (base::Location const&)>&&>, base::internal::BindState<false, true, false, void (*)(base::RunLoop*, base::Location const&, base::OnceCallback<void (base::Location const&)>), base::internal::UnretainedWrapper<base::RunLoop, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>, base::Location, base::RepeatingCallback<void (base::Location const&)>>, void ()>::RunOnce(base::internal::BindStateBase*)  run_loop.cc:0:0
+  0000000003fd01c8  base::OnceCallback<void ()>::Run() &&                                             attribution_internals_browsertest.cc:0:0
+  0000000007bd82ff  base::TaskAnnotator::RunTaskImpl(base::PendingTask&)                              task_annotator.cc:0:0
+  0000000007bf32a3  base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl(base::LazyNow*)  thread_controller_with_message_pump_impl.cc:0:0
+  0000000007bf2ca0  base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()   thread_controller_with_message_pump_impl.cc:0:0
+  0000000007bf370f  non-virtual thunk to base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()  thread_controller_with_message_pump_impl.cc:0:0
+  0000000007c396be  base::MessagePumpAndroid::DoDelayedLooperWork()                                   message_pump_android.cc:0:0
+  0000000007b63a61  content::NestedMessagePumpAndroid::Run(base::MessagePump::Delegate*)              nested_message_pump_android.cc:0:0
+  0000000007bf3aaf  base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta)  thread_controller_with_message_pump_impl.cc:0:0
+  0000000007bbb087  base::RunLoop::Run(base::Location const&)                                         run_loop.cc:0:0
+  00000000047c4a20  content::TouchActionBrowserTest::EnsureInitializedForSyntheticGestures()          touch_action_browsertest.cc:0:0
+  00000000047c2553  content::TouchActionBrowserTest::DoTouchScroll(gfx::Point const&, gfx::Vector2d const&, bool, gfx::Vector2d const&, base::TimeDelta const&)  touch_action_browsertest.cc:0:0
+  00000000047c095e  content::TouchActionBrowserTest::DoTouchScrollAndCheckScrollHeight(gfx::Point const&, gfx::Vector2d const&, bool, int, gfx::Vector2d const&, base::TimeDelta const&)  touch_action_browsertest.cc:0:0
+  00000000047c1352  content::TouchActionBrowserTest_PanXYAtXAreaMainThreadJanky_Test::RunTestOnMainThread()  touch_action_browsertest.cc:0:0
+  0000000007908446  content::BrowserTestBase::ProxyRunTestOnMainThreadLoop()                          browser_test_base.cc:0:0
+  0000000003fd01c8  base::OnceCallback<void ()>::Run() &&                                             attribution_internals_browsertest.cc:0:0
+  000000000790797e  content::BrowserTestBase::SetUp()                                                 browser_test_base.cc:0:0
+
+-----------------------------------------------------
+
+
+Stack Trace:
+  RELADDR   FUNCTION                                                                          FILE:LINE
+  000000000795645d  base::test::(anonymous namespace)::TimeoutCallbackWithGtestFailure(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)  scoped_run_loop_timeout.cc:0:0
+  0000000007956770  base::internal::Invoker<base::internal::FunctorTraits<void (* const&)(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>, base::internal::BindState<false, true, false, void (*)(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>, void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>::Run(base::internal::BindStateBase*, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>&&, base::Location const&)  scoped_run_loop_timeout.cc:0:0
+  0000000007956647  base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>::Run(base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&) const &  scoped_run_loop_timeout.cc:0:0
+  00000000079565e6  void base::internal::DecayedFunctorTraits<base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)>, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()> const&>::Invoke<base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)> const&, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()> const&, base::Location const&>(base::RepeatingCallback<void (base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()>, base::Location const&)> const&, base::Location const&, base::RepeatingCallback<std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> ()> const&, base::Location const&)  scoped_run_loop_timeout.cc:0:0
+  0000000007bbb532  base::(anonymous namespace)::OnRunLoopTimeout(base::RunLoop*, base::Location const&, base::OnceCallback<void (base::Location const&)>)  run_loop.cc:0:0
+  0000000007bbc90c  base::internal::Invoker<base::internal::FunctorTraits<void (*&&)(base::RunLoop*, base::Location const&, base::OnceCallback<void (base::Location const&)>), base::RunLoop*, base::Location&&, base::RepeatingCallback<void (base::Location const&)>&&>, base::internal::BindState<false, true, false, void (*)(base::RunLoop*, base::Location const&, base::OnceCallback<void (base::Location const&)>), base::internal::UnretainedWrapper<base::RunLoop, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>, base::Location, base::RepeatingCallback<void (base::Location const&)>>, void ()>::RunOnce(base::internal::BindStateBase*)  run_loop.cc:0:0
+  0000000003fd01c8  base::OnceCallback<void ()>::Run() &&                                             attribution_internals_browsertest.cc:0:0
+  0000000007bd82ff  base::TaskAnnotator::RunTaskImpl(base::PendingTask&)                              task_annotator.cc:0:0
+  0000000007bf32a3  base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl(base::LazyNow*)  thread_controller_with_message_pump_impl.cc:0:0
+  0000000007bf2ca0  base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()   thread_controller_with_message_pump_impl.cc:0:0
+  0000000007bf370f  non-virtual thunk to base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()  thread_controller_with_message_pump_impl.cc:0:0
+  0000000007c396be  base::MessagePumpAndroid::DoDelayedLooperWork()                                   message_pump_android.cc:0:0
+  0000000007b63a61  content::NestedMessagePumpAndroid::Run(base::MessagePump::Delegate*)              nested_message_pump_android.cc:0:0
+  0000000007bf3aaf  base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta)  thread_controller_with_message_pump_impl.cc:0:0
+  0000000007bbb087  base::RunLoop::Run(base::Location const&)                                         run_loop.cc:0:0
+  00000000047c26de  content::TouchActionBrowserTest::DoTouchScroll(gfx::Point const&, gfx::Vector2d const&, bool, gfx::Vector2d const&, base::TimeDelta const&)  touch_action_browsertest.cc:0:0
+  00000000047c095e  content::TouchActionBrowserTest::DoTouchScrollAndCheckScrollHeight(gfx::Point const&, gfx::Vector2d const&, bool, int, gfx::Vector2d const&, base::TimeDelta const&)  touch_action_browsertest.cc:0:0
+  00000000047c1352  content::TouchActionBrowserTest_PanXYAtXAreaMainThreadJanky_Test::RunTestOnMainThread()  touch_action_browsertest.cc:0:0
+  0000000007908446  content::BrowserTestBase::ProxyRunTestOnMainThreadLoop()                          browser_test_base.cc:0:0
+  0000000003fd01c8  base::OnceCallback<void ()>::Run() &&                                             attribution_internals_browsertest.cc:0:0
+  000000000790797e  content::BrowserTestBase::SetUp()                                                 browser_test_base.cc:0:0

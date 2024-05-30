@@ -1,0 +1,28 @@
+[ RUN      ] PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase
+[77639:259:0516/091505.821615:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6483.0 (not a warning)
+[77639:259:0516/091506.020717:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.devicetrust
+[77639:259:0516/091506.045157:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+../../components/policy/core/browser/policy_pref_mapping_test.cc:646: Failure
+Value of: has_test_case_or_reason_for_this_os || has_reason_for_all_os
+  Actual: false
+Expected: true
+Policy ExtensibleEnterpriseSSOEnabled should either provide a test case for all supported operating systems (see policy_templates.json) or provide a reason_for_missing_test.
+Stack trace:
+0   browser_tests                       0x0000000105267404 policy::VerifyAllPoliciesHaveATestCase(base::FilePath const&) + 1472
+1   browser_tests                       0x000000010353f6a4 policy::PolicyPrefsTestCoverageTest_AllPoliciesHaveATestCase_Test::RunTestOnMainThread() + 28
+2   browser_tests                       0x0000000109ff55bc content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 828
+3   browser_tests                       0x0000000107b14590 content::BrowserMainLoop::InterceptMainMessageLoopRun() + 92
+4   browser_tests                       0x0000000107b1460c content::BrowserMainLoop::RunMainMessageLoop() + 24
+5   browser_tests                       0x0000000107b15e7c content::BrowserMainRunnerImpl::Run() + 24
+6   browser_tests                       0x0000000107b11f88 content::BrowserMain(content::MainFunctionParams) + 152
+7   browser_tests                       0x0000000108d94ff0 content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 168
+8   browser_tests                       0x0000000108d96260 content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 948
+9   browser_tests                       0x0000000108d95e3c content::ContentMainRunnerImpl::Run() + 728
+10  browser_tests                       0x0000000108d944dc content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 824
+11  browser_tests                       0x0000000108d948e4 content::ContentMain(content::ContentMainParams) + 112
+12  browser_tests                       0x0000000109ff4bb8 content::BrowserTestBase::SetUp() + 1784
+13  browser_tests                       0x00000001094ab5a0 InProcessBrowserTest::SetUp() + 356
+
+[77639:34819:0516/091506.848117:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.unexportable-keys
+[77639:259:0516/091507.438872:WARNING:pref_notifier_impl.cc(41)] Pref observer for media_router.cast_allow_all_ips found at shutdown.
+[  FAILED  ] PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase, where TypeParam =  and GetParam() =  (1690 ms)

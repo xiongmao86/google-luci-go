@@ -1,0 +1,83 @@
+[ RUN      ] ExtensionRequestNotificationTest/ExtensionRequestNotificationTest.NoExtension/0
+VERBOSE1 unit_tests[316595:316595]: [power_event_observer.cc(252)] PowerEventObserver::PowerEventObserver lock=0, can_lock=0
+INFO unit_tests[316595:316595]: [retroactive_pairing_detector_impl.cc(72)] RetroactivePairingDetectorImpl: No logged in user to enable retroactive pairing scenario
+ERROR unit_tests[316595:316595]: [geolocation_controller.cc(335)] No valid current geoposition and no valid cached geoposition are available. Will use default times for sunset / sunrise.
+ERROR unit_tests[316595:316595]: [camera_hal_dispatcher_impl.cc(419)] CameraProxyThread is not started. SetCameraSWPrivacySwitchState request was aborted
+VERBOSE1 unit_tests[316595:316595]: [power_event_observer.cc(406)] PowerEventObserver::OnLoginStatusChanged
+ERROR unit_tests[316595:316595]: [geolocation_controller.cc(335)] No valid current geoposition and no valid cached geoposition are available. Will use default times for sunset / sunrise.
+ERROR unit_tests[316595:316595]: [camera_hal_dispatcher_impl.cc(419)] CameraProxyThread is not started. SetCameraSWPrivacySwitchState request was aborted
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+WARNING unit_tests[316595:316595]: [merge_session_throttling_utils.cc(141)] Loading content for a profile without session restore?
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+ERROR unit_tests[316595:316595]: [local_printer_ash.cc(274)] CupsPrintersManagerFactory object not found
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(136)] AccountId is not annotated
+ERROR unit_tests[316595:316595]: [browser_context_helper.cc(155)] AccountId is mismatched
+FATAL unit_tests[316595:316595]: [extension_request_notification.cc(62)] Check failed: false. 
+#0 0x57f393707c02 base::debug::CollectStackTrace()
+#1 0x57f3936f35de base::debug::StackTrace::StackTrace()
+#2 0x57f3936465c7 logging::LogMessage::Flush()
+#3 0x57f3936464ad logging::LogMessage::~LogMessage()
+#4 0x57f393633180 logging::(anonymous namespace)::NotReachedLogMessage::~NotReachedLogMessage()
+#5 0x57f3936331de logging::(anonymous namespace)::NotReachedLogMessage::~NotReachedLogMessage()
+#6 0x57f393632c93 logging::CheckError::~CheckError()
+#7 0x57f393efeb56 enterprise_reporting::ExtensionRequestNotification::Show()
+#8 0x57f38ac378cb enterprise_reporting::ExtensionRequestNotificationTest_NoExtension_Test::TestBody()
+#9 0x57f38ed7ae3c testing::Test::Run()
+#10 0x57f38ed7b6e6 testing::TestInfo::Run()
+#11 0x57f38ed7c01a testing::TestSuite::Run()
+#12 0x57f38ed856ee testing::internal::UnitTestImpl::RunAllTests()
+#13 0x57f38ed85387 testing::UnitTest::Run()
+#14 0x57f392a49ca8 base::TestSuite::Run()
+#15 0x57f392d355ea content::UnitTestTestSuite::Run()
+#16 0x57f38a1ed13a base::OnceCallback<>::Run()
+#17 0x57f392a4d48b base::(anonymous namespace)::LaunchUnitTestsInternal()
+#18 0x57f392a4d2ad base::LaunchUnitTests()
+#19 0x57f392a389d0 main
+#20 0x734ce4029d90 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+#21 0x734ce4029e40 __libc_start_main
+#22 0x57f38a1e67ea _start
+

@@ -1,0 +1,62 @@
+{
+    "duration": "1.403s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69b7040b07be3a11/tests/ninja:%2F%2Fandroid_webview%2Ftest:system_webview_wpt%2Fexternal%2Fwpt%2Fmediacapture-streams%2Fidlharness.https.window.html/results/5e7849b7-00031",
+    "resultId": "5e7849b7-00031",
+    "status": "FAIL",
+    "summaryHtml": "<p><strong>This WPT was run against <code>chrome</code> using <code>chromedriver</code>. See <a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/docs/testing/run_web_platform_tests.md\">these instructions</a> about running these tests locally and triaging failures.</strong></p><p><a href=\"https://wpt.fyi/results/mediacapture-streams%2Fidlharness.https.window.html?label=experimental&label=master&aligned\">Latest wpt.fyi results</a></p><h3>stderr</h3><p><text-artifact artifact-id=\"stderr\"/></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Blink>MediaStream"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456148"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "step_name",
+            "value": "system_webview_wpt on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "ecosystem-infra@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "external/wpt/mediacapture-streams/idlharness.https.window.html"
+        },
+        {
+            "key": "typ_expectation",
+            "value": "PASS"
+        }
+    ],
+    "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/mediacapture-streams/idlharness.https.window.html",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456148"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/external/wpt/mediacapture-streams/idlharness.https.window.js",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "external/wpt/mediacapture-streams/idlharness.https.window.html"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-chrome-pie-x86-wpt-android-specific",
+            "os": "Ubuntu-22.04",
+            "test_suite": "system_webview_wpt"
+        }
+    },
+    "variantHash": "96e62c1748ff769c"
+}

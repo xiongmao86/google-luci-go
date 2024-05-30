@@ -1,0 +1,37 @@
+{
+    "duration": "0s",
+    "name": "invocations/task-chromium-swarm.appspot.com-697d67ca856ac311/tests/ninja:%2F%2Fcontent%2Ftest:content_browsertests%2FAll%2FNavigationEntryScreenshotBrowserTestWithPrerender.PrerenderActivation%2FSameOrigin_BFCacheEnabled/results/b9b18880-00412",
+    "resultId": "b9b18880-00412",
+    "status": "CRASH",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F697d67ca856ac311%2F%2B%2Flogcat_logcat_5603340426299307040_shard1_20240510T222138-UTC_emulator-5554>logcat</a></li>\n<li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F697d67ca856ac311%2F%2B%2Ftombstones_20240510T154346_emulator-5554>tombstones</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "raw_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "step_name",
+            "value": "content_browsertests on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "test_name",
+            "value": "All/NavigationEntryScreenshotBrowserTestWithPrerender.PrerenderActivation/SameOrigin_BFCacheEnabled"
+        }
+    ],
+    "testId": "ninja://content/test:content_browsertests/All/NavigationEntryScreenshotBrowserTestWithPrerender.PrerenderActivation/SameOrigin_BFCacheEnabled",
+    "testMetadata": {
+        "name": "All/NavigationEntryScreenshotBrowserTestWithPrerender.PrerenderActivation/SameOrigin_BFCacheEnabled"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-14-x64-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "content_browsertests"
+        }
+    },
+    "variantHash": "a6ff66558645a6cc"
+}

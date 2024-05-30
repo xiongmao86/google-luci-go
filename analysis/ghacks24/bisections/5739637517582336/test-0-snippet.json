@@ -1,0 +1,108 @@
+[ RUN      ] VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames
+
+GMOCK WARNING:
+Uninteresting mock function call - taking default action specified at:
+../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:47:
+    Function call: Activate()
+NOTE: You can safely ignore the above warning unless this call should not happen.  Do not suppress it by blindly adding an EXPECT_CALL() if you don't mean to enforce the call.  See https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md#knowing-when-to-expect-useoncall for details.
+==69632==WARNING: MemorySanitizer: use-of-uninitialized-value
+    #0 0x562e1748083d in SkPaint::nothingToDraw() const ./../../third_party/skia/src/core/SkPaint.cpp:284:17
+    #1 0x562e17215781 in SkCanvas::internalQuickReject(SkRect const&, SkPaint const&, SkMatrix const*) ./../../third_party/skia/src/core/SkCanvas.cpp:1897:37
+    #2 0x562e17223f9b in SkCanvas::onDrawRRect(SkRRect const&, SkPaint const&) ./../../third_party/skia/src/core/SkCanvas.cpp:2445:15
+    #3 0x562e172171f9 in SkCanvas::drawRRect(SkRRect const&, SkPaint const&) ./../../third_party/skia/src/core/SkCanvas.cpp:2031:11
+    #4 0x562e17230186 in SkCanvas::drawRoundRect(SkRect const&, float, float, SkPaint const&) ./../../third_party/skia/src/core/SkCanvas.cpp:3150:15
+    #5 0x562e39418fa2 in operator() ./../../cc/paint/skia_paint_canvas.cc:291:12
+    #6 0x562e39418fa2 in DrawToSk<(lambda at ../../cc/paint/skia_paint_canvas.cc:290:16)> ./../../cc/paint/paint_flags.h:241:7
+    #7 0x562e39418fa2 in cc::SkiaPaintCanvas::drawRoundRect(SkRect const&, float, float, cc::PaintFlags const&) ./../../cc/paint/skia_paint_canvas.cc:289:25
+    #8 0x562e3900bef4 in gfx::Canvas::DrawRoundRect(gfx::RectF const&, float, cc::PaintFlags const&) ./../../ui/gfx/canvas.cc:276:12
+    #9 0x562e510ac114 in VideoStreamView::OnPaint(gfx::Canvas*) ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_view.cc:79:11
+    #10 0x562e0eaf64fc in VideoStreamCoordinatorTest::TriggerPaint() ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:178:24
+    #11 0x562e0eaf4dc5 in VideoStreamCoordinatorTest_ConnectToFrameHandlerAndReceiveFrames_Test::TestBody() ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:208:7
+    #12 0x562e16194390 in HandleExceptionsInMethodIfSupported<testing::Test, void> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:0
+    #13 0x562e16194390 in testing::Test::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2710:5
+    #14 0x562e16198863 in testing::TestInfo::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2856:11
+    #15 0x562e1619ca43 in testing::TestSuite::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:3034:30
+    #16 0x562e161e0219 in testing::internal::UnitTestImpl::RunAllTests() ./../../third_party/googletest/src/googletest/src/gtest.cc:5964:44
+    #17 0x562e161de339 in HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:3
+    #18 0x562e161de339 in testing::UnitTest::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:5543:10
+    #19 0x562e2ce5976b in base::TestSuite::Run() ./../../base/test/test_suite.cc:451:16
+    #20 0x562e2e6ff063 in content::UnitTestTestSuite::Run() ./../../content/public/test/unittest_test_suite.cc:195:23
+    #21 0x562e2ce70847 in Run ./../../base/functional/callback.h:156:12
+    #22 0x562e2ce70847 in RunTestSuite ./../../base/test/launcher/unit_test_launcher.cc:183:38
+    #23 0x562e2ce70847 in base::(anonymous namespace)::LaunchUnitTestsInternal(base::OnceCallback<int ()>, unsigned long, int, unsigned long, bool, base::RepeatingCallback<void ()>, base::OnceCallback<void ()>) ./../../base/test/launcher/unit_test_launcher.cc:263:10
+    #24 0x562e2ce6fb43 in base::LaunchUnitTests(int, char**, base::OnceCallback<int ()>, unsigned long) ./../../base/test/launcher/unit_test_launcher.cc:311:10
+    #25 0x562e2cde0204 in main ./../../chrome/test/base/run_all_unittests.cc:83:10
+    #26 0x7fc313f7a082 in __libc_start_main /build/glibc-e2p3jK/glibc-2.31/csu/../csu/libc-start.c:308:16
+    #27 0x562dff59e029 in _start ??:0:0
+
+  Uninitialized value was stored to memory at
+    #0 0x562e1747c2b2 in SkPaint::setColor(SkRGBA4f<(SkAlphaType)3> const&, SkColorSpace*) ./../../third_party/skia/src/core/SkPaint.cpp:126:14
+    #1 0x562e392dd338 in cc::PaintFlags::ToSkPaint() const ./../../cc/paint/paint_flags.cc:160:9
+    #2 0x562e39418ad6 in DrawToSk<(lambda at ../../cc/paint/skia_paint_canvas.cc:290:16)> ./../../cc/paint/paint_flags.h:237:21
+    #3 0x562e39418ad6 in cc::SkiaPaintCanvas::drawRoundRect(SkRect const&, float, float, cc::PaintFlags const&) ./../../cc/paint/skia_paint_canvas.cc:289:25
+    #4 0x562e3900bef4 in gfx::Canvas::DrawRoundRect(gfx::RectF const&, float, cc::PaintFlags const&) ./../../ui/gfx/canvas.cc:276:12
+    #5 0x562e510ac114 in VideoStreamView::OnPaint(gfx::Canvas*) ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_view.cc:79:11
+    #6 0x562e0eaf64fc in VideoStreamCoordinatorTest::TriggerPaint() ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:178:24
+    #7 0x562e0eaf4dc5 in VideoStreamCoordinatorTest_ConnectToFrameHandlerAndReceiveFrames_Test::TestBody() ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:208:7
+    #8 0x562e16194390 in HandleExceptionsInMethodIfSupported<testing::Test, void> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:0
+    #9 0x562e16194390 in testing::Test::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2710:5
+    #10 0x562e16198863 in testing::TestInfo::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2856:11
+    #11 0x562e1619ca43 in testing::TestSuite::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:3034:30
+    #12 0x562e161e0219 in testing::internal::UnitTestImpl::RunAllTests() ./../../third_party/googletest/src/googletest/src/gtest.cc:5964:44
+    #13 0x562e161de339 in HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:3
+    #14 0x562e161de339 in testing::UnitTest::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:5543:10
+    #15 0x562e2ce5976b in base::TestSuite::Run() ./../../base/test/test_suite.cc:451:16
+    #16 0x562e2e6ff063 in content::UnitTestTestSuite::Run() ./../../content/public/test/unittest_test_suite.cc:195:23
+    #17 0x562e2ce70847 in Run ./../../base/functional/callback.h:156:12
+    #18 0x562e2ce70847 in RunTestSuite ./../../base/test/launcher/unit_test_launcher.cc:183:38
+    #19 0x562e2ce70847 in base::(anonymous namespace)::LaunchUnitTestsInternal(base::OnceCallback<int ()>, unsigned long, int, unsigned long, bool, base::RepeatingCallback<void ()>, base::OnceCallback<void ()>) ./../../base/test/launcher/unit_test_launcher.cc:263:10
+    #20 0x562e2ce6fb43 in base::LaunchUnitTests(int, char**, base::OnceCallback<int ()>, unsigned long) ./../../base/test/launcher/unit_test_launcher.cc:311:10
+    #21 0x562e2cde0204 in main ./../../chrome/test/base/run_all_unittests.cc:83:10
+    #22 0x7fc313f7a082 in __libc_start_main /build/glibc-e2p3jK/glibc-2.31/csu/../csu/libc-start.c:308:16
+
+  Uninitialized value was stored to memory at
+    #0 0x562e510ac976 in setColor ./../../cc/paint/paint_flags.h:65:12
+    #1 0x562e510ac976 in VideoStreamView::OnPaint(gfx::Canvas*) ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_view.cc:78:20
+    #2 0x562e0eaf64fc in VideoStreamCoordinatorTest::TriggerPaint() ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:178:24
+    #3 0x562e0eaf4dc5 in VideoStreamCoordinatorTest_ConnectToFrameHandlerAndReceiveFrames_Test::TestBody() ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:208:7
+    #4 0x562e16194390 in HandleExceptionsInMethodIfSupported<testing::Test, void> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:0
+    #5 0x562e16194390 in testing::Test::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2710:5
+    #6 0x562e16198863 in testing::TestInfo::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2856:11
+    #7 0x562e1619ca43 in testing::TestSuite::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:3034:30
+    #8 0x562e161e0219 in testing::internal::UnitTestImpl::RunAllTests() ./../../third_party/googletest/src/googletest/src/gtest.cc:5964:44
+    #9 0x562e161de339 in HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:3
+    #10 0x562e161de339 in testing::UnitTest::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:5543:10
+    #11 0x562e2ce5976b in base::TestSuite::Run() ./../../base/test/test_suite.cc:451:16
+    #12 0x562e2e6ff063 in content::UnitTestTestSuite::Run() ./../../content/public/test/unittest_test_suite.cc:195:23
+    #13 0x562e2ce70847 in Run ./../../base/functional/callback.h:156:12
+    #14 0x562e2ce70847 in RunTestSuite ./../../base/test/launcher/unit_test_launcher.cc:183:38
+    #15 0x562e2ce70847 in base::(anonymous namespace)::LaunchUnitTestsInternal(base::OnceCallback<int ()>, unsigned long, int, unsigned long, bool, base::RepeatingCallback<void ()>, base::OnceCallback<void ()>) ./../../base/test/launcher/unit_test_launcher.cc:263:10
+    #16 0x562e2ce6fb43 in base::LaunchUnitTests(int, char**, base::OnceCallback<int ()>, unsigned long) ./../../base/test/launcher/unit_test_launcher.cc:311:10
+    #17 0x562e2cde0204 in main ./../../chrome/test/base/run_all_unittests.cc:83:10
+    #18 0x7fc313f7a082 in __libc_start_main /build/glibc-e2p3jK/glibc-2.31/csu/../csu/libc-start.c:308:16
+
+  Uninitialized value was created by a heap allocation
+    #0 0x562dff62716c in operator new(unsigned long) /b/s/w/ir/cache/builder/src/third_party/llvm/compiler-rt/lib/msan/msan_new_delete.cpp:51:35
+    #1 0x562e510a6f98 in operator new ./../../ui/views/view.h:295:3
+    #2 0x562e510a6f98 in make_unique<VideoStreamView> ./../../third_party/libc++/src/include/__memory/unique_ptr.h:620:26
+    #3 0x562e510a6f98 in VideoStreamCoordinator::VideoStreamCoordinator(views::View&, media_preview_metrics::Context) ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator.cc:22:32
+    #4 0x562e0eaf6d9b in make_unique<VideoStreamCoordinator, views::View &, media_preview_metrics::Context> ./../../third_party/libc++/src/include/__memory/unique_ptr.h:620:30
+    #5 0x562e0eaf6d9b in VideoStreamCoordinatorTest::SetUp() ./../../chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc:146:20
+    #6 0x562e16194195 in HandleExceptionsInMethodIfSupported<testing::Test, void> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:3
+    #7 0x562e16194195 in testing::Test::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2705:3
+    #8 0x562e16198863 in testing::TestInfo::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2856:11
+    #9 0x562e1619ca43 in testing::TestSuite::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:3034:30
+    #10 0x562e161e0219 in testing::internal::UnitTestImpl::RunAllTests() ./../../third_party/googletest/src/googletest/src/gtest.cc:5964:44
+    #11 0x562e161de339 in HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:3
+    #12 0x562e161de339 in testing::UnitTest::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:5543:10
+    #13 0x562e2ce5976b in base::TestSuite::Run() ./../../base/test/test_suite.cc:451:16
+    #14 0x562e2e6ff063 in content::UnitTestTestSuite::Run() ./../../content/public/test/unittest_test_suite.cc:195:23
+    #15 0x562e2ce70847 in Run ./../../base/functional/callback.h:156:12
+    #16 0x562e2ce70847 in RunTestSuite ./../../base/test/launcher/unit_test_launcher.cc:183:38
+    #17 0x562e2ce70847 in base::(anonymous namespace)::LaunchUnitTestsInternal(base::OnceCallback<int ()>, unsigned long, int, unsigned long, bool, base::RepeatingCallback<void ()>, base::OnceCallback<void ()>) ./../../base/test/launcher/unit_test_launcher.cc:263:10
+    #18 0x562e2ce6fb43 in base::LaunchUnitTests(int, char**, base::OnceCallback<int ()>, unsigned long) ./../../base/test/launcher/unit_test_launcher.cc:311:10
+    #19 0x562e2cde0204 in main ./../../chrome/test/base/run_all_unittests.cc:83:10
+    #20 0x7fc313f7a082 in __libc_start_main /build/glibc-e2p3jK/glibc-2.31/csu/../csu/libc-start.c:308:16
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value (/b/s/w/ir/out/Release/unit_tests+0x2012183d) (BuildId: fd53155986e8ded8)
+Exiting

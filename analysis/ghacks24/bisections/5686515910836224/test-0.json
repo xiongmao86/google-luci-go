@@ -1,0 +1,57 @@
+{
+    "name": "invocations/task-chromium-swarm.appspot.com-69b3fb588b476711/tests/ninja:%2F%2Fios%2Fchrome%2Ftest:ios_chrome_unittests%2FTabGridCoordinatorTest.CompletionHandlers/results/b55f66a3-00007",
+    "resultId": "b55f66a3-00007",
+    "status": "CRASH",
+    "summaryHtml": "<text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Mobile"
+        },
+        {
+            "key": "os",
+            "value": "IOS"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457074"
+        },
+        {
+            "key": "step_name",
+            "value": "ios_chrome_unittests iPad Air (5th generation) 16.4 (retry shards) on Mac-13 or Mac-14"
+        },
+        {
+            "key": "target_platform",
+            "value": "ios"
+        },
+        {
+            "key": "team_email",
+            "value": "ios-directory-owners@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "TabGridCoordinatorTest.CompletionHandlers"
+        }
+    ],
+    "testId": "ninja://ios/chrome/test:ios_chrome_unittests/TabGridCoordinatorTest.CompletionHandlers",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457074"
+            }
+        },
+        "location": {
+            "fileName": "//ios/chrome/browser/ui/tab_switcher/tab_grid/tab_grid_coordinator_unittest.mm",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "TabGridCoordinatorTest.CompletionHandlers"
+    },
+    "variant": {
+        "def": {
+            "builder": "ios-asan",
+            "os": "Mac-13|Mac-14",
+            "test_suite": "ios_chrome_unittests iPad Air (5th generation) 16.4"
+        }
+    },
+    "variantHash": "1d40527046d30dc0"
+}

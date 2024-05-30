@@ -1,0 +1,87 @@
+{
+    "duration": "191.548s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69bc9ca1dd938a11/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FOSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls%2FRevampParameterized.OsSettingsRevampWayfindingDisabled/results/8e038d69-02029",
+    "resultId": "8e038d69-02029",
+    "status": "ABORT",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_DEBUG"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_CHROMEOS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "TIMEOUT"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>WebUI"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1246152"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "chromeos"
+        },
+        {
+            "key": "team_email",
+            "value": "cros-settings@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "RevampParameterized/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/OsSettingsRevampWayfindingDisabled"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/RevampParameterized.OsSettingsRevampWayfindingDisabled",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1246152"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/test/data/webui/chromeos/settings/os_settings_browsertest.cc",
+            "line": 1372,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "RevampParameterized/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/OsSettingsRevampWayfindingDisabled"
+    },
+    "variant": {
+        "def": {
+            "builder": "linux-chromeos-dbg",
+            "os": "Ubuntu-22.04",
+            "test_suite": "browser_tests"
+        }
+    },
+    "variantHash": "1c8ecdb364452a5d"
+}

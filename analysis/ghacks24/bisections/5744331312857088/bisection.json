@@ -1,0 +1,583 @@
+{
+    "analysisId": "5744331312857088",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Win11 Tests x64",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-15T05:24:25.566284Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "078a016c8047ff865291339ba3cbbeacdb5479dc",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-15T06:53:39.666481Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "Import wpt@9acac680966804bdf62aae74afdbcef6020cf297",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540290",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747895372639790065",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "930ffe168e878a80a5bf315c68c83a1b75fce6c4",
+                    "position": 1301039,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T06:18:02.712758Z",
+                "endTime": "2024-05-15T06:48:08.336575Z",
+                "index": "23",
+                "reportTime": "2024-05-15T06:47:08.484678Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T06:18:16.664247Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747895373284384449",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "078a016c8047ff865291339ba3cbbeacdb5479dc",
+                    "position": 1301040,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T06:18:02.097401Z",
+                "endTime": "2024-05-15T06:54:37.783275Z",
+                "index": "22",
+                "reportTime": "2024-05-15T06:53:32.035446Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T06:18:36.532172Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "bdd58d4c4725fd06bdc2aeff3b4b3343a8aebd01",
+        "position": 1301062,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-15T06:53:32.380258Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "bdd58d4c4725fd06bdc2aeff3b4b3343a8aebd01",
+                    "commitTime": "2024-05-15T02:51:18Z",
+                    "position": "1301062",
+                    "reviewTitle": "[tab group v2] Add separator above saved tab group toggle",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540461"
+                },
+                {
+                    "commit": "dbd8cef840699a7142285f8559475ae58e71fa3f",
+                    "commitTime": "2024-05-15T02:48:42Z",
+                    "position": "1301061",
+                    "reviewTitle": "Add an enterprise policy to disable KeyboardFocusableScrollers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531405"
+                },
+                {
+                    "commit": "e4444d1da4c3a4a94964f361dadedd8dad0663e0",
+                    "commitTime": "2024-05-15T02:47:58Z",
+                    "position": "1301060",
+                    "reviewTitle": "Roll src-internal from e5e2a244238c to 5693440f1a48 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540555"
+                },
+                {
+                    "commit": "45d8ee6b0665e6939493ed62124fc2ed0757855c",
+                    "commitTime": "2024-05-15T02:46:15Z",
+                    "position": "1301059",
+                    "reviewTitle": "[field-diff] Shift visual-overflow logic.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5512329"
+                },
+                {
+                    "commit": "32b1e2da9d304564a94618a058a16b75cc899df1",
+                    "commitTime": "2024-05-15T02:40:59Z",
+                    "position": "1301058",
+                    "reviewTitle": "picker: show recent items in zero state view",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528931"
+                },
+                {
+                    "commit": "02ae13d457bc6244ad054cf52d96d28b419e86cf",
+                    "commitTime": "2024-05-15T02:38:53Z",
+                    "position": "1301057",
+                    "reviewTitle": "Extend the end date of expried flag arc-ignore-hover-event-anr",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541328"
+                },
+                {
+                    "commit": "6d45cdcd25698f4b424253c87912a44c6bae72ba",
+                    "commitTime": "2024-05-15T02:29:10Z",
+                    "position": "1301056",
+                    "reviewTitle": "Revert \"[BRP] Disable the extra OOB checks (the core ones remain)\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5507973"
+                },
+                {
+                    "commit": "3947af8937e2f1783508f145f92b7d1e393b0ad1",
+                    "commitTime": "2024-05-15T02:28:59Z",
+                    "position": "1301055",
+                    "reviewTitle": "FspCache: Check content cache exists before using it",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541308"
+                },
+                {
+                    "commit": "3166dca5ab3f5e107823780be8502ba942c5b105",
+                    "commitTime": "2024-05-15T02:22:07Z",
+                    "position": "1301054",
+                    "reviewTitle": "focus-mode: Select or deselect a playlist before a session",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5446092"
+                },
+                {
+                    "commit": "37c16cb13123f7b20c7748103238fc2e99a69970",
+                    "commitTime": "2024-05-15T02:20:49Z",
+                    "position": "1301053",
+                    "reviewTitle": "Roll Chromium Variations from b09e04bd3002 to 400b0ab61345 (27 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541071"
+                },
+                {
+                    "commit": "7a322bbb960ac5bccc70f9928cbd7b9d13688088",
+                    "commitTime": "2024-05-15T02:19:48Z",
+                    "position": "1301052",
+                    "reviewTitle": "Revert \"Add prefs to monitor whether a user has autofillable credentials stored\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541208"
+                },
+                {
+                    "commit": "dd5446646f8f66b5e1f8cc6a12967de56e0d43fe",
+                    "commitTime": "2024-05-15T02:18:36Z",
+                    "position": "1301051",
+                    "reviewTitle": "Remove misleading \"Keep sorted!\" comment in ui_base_features.h.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540418"
+                },
+                {
+                    "commit": "98098a1ddffd35dd97a9e6ff13a1295b2b3dcdf0",
+                    "commitTime": "2024-05-15T02:09:10Z",
+                    "position": "1301050",
+                    "reviewTitle": "Lacros-Test: Fix a bug in ResetDisplay.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537611"
+                },
+                {
+                    "commit": "974361d90b63959f941ca5328ee6e03d337bbcd6",
+                    "commitTime": "2024-05-15T02:09:02Z",
+                    "position": "1301049",
+                    "reviewTitle": "Roll Chrome Android ARM32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541170"
+                },
+                {
+                    "commit": "0c0346a85754c3d8bc165e15d5d48d07dc79a02a",
+                    "commitTime": "2024-05-15T02:06:27Z",
+                    "position": "1301048",
+                    "reviewTitle": "Roll Skia from d0d87c26b489 to fad584324d85 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540427"
+                },
+                {
+                    "commit": "891465655e871595a8f235ed447882c00b67e4b2",
+                    "commitTime": "2024-05-15T02:03:36Z",
+                    "position": "1301047",
+                    "reviewTitle": "cc: adds support for lite-line to GetBounds()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538607"
+                },
+                {
+                    "commit": "effd6c7c5137d744b412243161d0ef75a16c4665",
+                    "commitTime": "2024-05-15T02:02:43Z",
+                    "position": "1301046",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540363"
+                },
+                {
+                    "commit": "4a41aa52755bd9fe8cf8501a0ce5c45348b03f1c",
+                    "commitTime": "2024-05-15T02:01:39Z",
+                    "position": "1301045",
+                    "reviewTitle": "[Android] Create EntryPointSentinelStation",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535811"
+                },
+                {
+                    "commit": "b3fd11998d643813fd64220f7e50f1b9af2021bf",
+                    "commitTime": "2024-05-15T01:55:29Z",
+                    "position": "1301044",
+                    "reviewTitle": "arc: Update OWNERS of ArcStorageManager",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536660"
+                },
+                {
+                    "commit": "ba61a346701ef312d53b6bc17afbc6dabdf3c69f",
+                    "commitTime": "2024-05-15T01:53:14Z",
+                    "position": "1301043",
+                    "reviewTitle": "Roll V8 from 93690c525a10 to 90dbaf0f0a87 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540789"
+                },
+                {
+                    "commit": "cacf469e1e17bcdbd115f55dc0678808c95c0ed6",
+                    "commitTime": "2024-05-15T01:52:11Z",
+                    "position": "1301042",
+                    "reviewTitle": "Roll clank/internal/apps from 583306cda4c7 to 50916c402a36 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540761"
+                },
+                {
+                    "commit": "39217ff37dcab7ec12dbe87aa6eaef16238cd430",
+                    "commitTime": "2024-05-15T01:51:44Z",
+                    "position": "1301041",
+                    "reviewTitle": "[Verve] Add the BIN ranges for Verve card detection.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528453"
+                },
+                {
+                    "commit": "078a016c8047ff865291339ba3cbbeacdb5479dc",
+                    "commitTime": "2024-05-15T01:50:57Z",
+                    "position": "1301040",
+                    "reviewTitle": "Import wpt@9acac680966804bdf62aae74afdbcef6020cf297",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540290"
+                },
+                {
+                    "commit": "930ffe168e878a80a5bf315c68c83a1b75fce6c4",
+                    "commitTime": "2024-05-15T01:49:10Z",
+                    "position": "1301039",
+                    "reviewTitle": "cros: metrics: shill: Add per-vpn-type datapath metrics",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531321"
+                },
+                {
+                    "commit": "be9957d35c7497cd49685eb287704843636442a8",
+                    "commitTime": "2024-05-15T01:48:30Z",
+                    "position": "1301038",
+                    "reviewTitle": "Roll Depot Tools from 5a86d1cc3934 to 6421eb2eda04 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541068"
+                },
+                {
+                    "commit": "e40e7a57ed19446493730678d403798ba26fd496",
+                    "commitTime": "2024-05-15T01:43:25Z",
+                    "position": "1301037",
+                    "reviewTitle": "Disable DisallowManagedProfileSignoutFeature...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541048"
+                },
+                {
+                    "commit": "a77a9559abb2411d3f7b22c94ee57b6ff74433d7",
+                    "commitTime": "2024-05-15T01:40:30Z",
+                    "position": "1301036",
+                    "reviewTitle": "Roll clank/internal/apps from fbcbc99f5ff3 to 583306cda4c7 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540760"
+                },
+                {
+                    "commit": "ae343e97ec7d9510159a2cab98bc5c28f9f2eb57",
+                    "commitTime": "2024-05-15T01:36:26Z",
+                    "position": "1301035",
+                    "reviewTitle": "Roll WebRTC from f674a9edb053 to 7eff7e6d83a7 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540424"
+                },
+                {
+                    "commit": "7ed00126dede590b3d026310437d12037d303ff5",
+                    "commitTime": "2024-05-15T01:29:10Z",
+                    "position": "1301034",
+                    "reviewTitle": "Revert \"Bubble: remove all SizeToContents() in /chrome/browser/ui/views/global_media_controls\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540913"
+                },
+                {
+                    "commit": "4895a604cb546cfe25d23267f0bf8ab4ee60fca0",
+                    "commitTime": "2024-05-15T01:24:57Z",
+                    "position": "1301033",
+                    "reviewTitle": "[lensoverlay] Highlights object when pointer is inside the object",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535315"
+                },
+                {
+                    "commit": "b5685565a9ea526346c3e52188760ecab4ddaf0b",
+                    "commitTime": "2024-05-15T01:21:52Z",
+                    "position": "1301032",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541070"
+                },
+                {
+                    "commit": "dff6ce46c293515cc6d8af46c48ab44144bfaa21",
+                    "commitTime": "2024-05-15T01:21:22Z",
+                    "position": "1301031",
+                    "reviewTitle": "[FspCache] Rename Start{Read,Write}Bytes to remove the Start",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539090"
+                },
+                {
+                    "commit": "63ad7eaf4378d6af243ab0280961a4b345270d62",
+                    "commitTime": "2024-05-15T01:17:32Z",
+                    "position": "1301030",
+                    "reviewTitle": "[webgpu] Use NoAllocDirectCall in more bindings",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533637"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "948920696743a133526ef9332e8ebe68219826d9",
+                "commitTime": "2024-05-15T01:15:59Z",
+                "position": "1301029",
+                "reviewTitle": "Roll clank/internal/apps from a34f8b01045f to fbcbc99f5ff3 (1 revision)",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540972"
+            }
+        },
+        "endTime": "2024-05-15T06:18:01.691727Z",
+        "reruns": [
+            {
+                "bbid": "8747898739993559953",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7a322bbb960ac5bccc70f9928cbd7b9d13688088",
+                    "position": 1301052,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T05:24:31.353014Z",
+                "endTime": "2024-05-15T05:52:07.562493Z",
+                "index": "10",
+                "reportTime": "2024-05-15T05:51:37.511999Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T05:24:46.625956Z"
+            },
+            {
+                "bbid": "8747898739232570881",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "078a016c8047ff865291339ba3cbbeacdb5479dc",
+                    "position": 1301040,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T05:24:32.079810Z",
+                "endTime": "2024-05-15T05:51:25.880595Z",
+                "index": "22",
+                "reportTime": "2024-05-15T05:50:54.605300Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T05:24:46.913091Z"
+            },
+            {
+                "bbid": "8747897079592856929",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7ed00126dede590b3d026310437d12037d303ff5",
+                    "position": 1301034,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T05:50:54.835127Z",
+                "endTime": "2024-05-15T06:01:55.557708Z",
+                "index": "28",
+                "reportTime": "2024-05-15T06:01:26.597273Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T05:51:34.117393Z"
+            },
+            {
+                "bbid": "8747897034645008849",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e40e7a57ed19446493730678d403798ba26fd496",
+                    "position": 1301037,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T05:51:37.700743Z",
+                "endTime": "2024-05-15T06:05:44.568164Z",
+                "index": "25",
+                "reportTime": "2024-05-15T06:05:17.576894Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T05:52:15.777234Z"
+            },
+            {
+                "bbid": "8747896416958393921",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "be9957d35c7497cd49685eb287704843636442a8",
+                    "position": 1301038,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T06:01:26.772779Z",
+                "endTime": "2024-05-15T06:13:52.350886Z",
+                "index": "24",
+                "reportTime": "2024-05-15T06:13:25.795536Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T06:02:04.388916Z"
+            },
+            {
+                "bbid": "8747896174356339105",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "930ffe168e878a80a5bf315c68c83a1b75fce6c4",
+                    "position": 1301039,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-15T06:05:18.135934Z",
+                "endTime": "2024-05-15T06:18:27.634700Z",
+                "index": "23",
+                "reportTime": "2024-05-15T06:18:01.502012Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                            "variantHash": "8830b88dd58d2bb7"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-15T06:05:53.415707Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-15T05:24:25.953963Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "078a016c8047ff865291339ba3cbbeacdb5479dc",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-15T06:53:39.666481Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "Import wpt@9acac680966804bdf62aae74afdbcef6020cf297",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540290",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747895372639790065",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "930ffe168e878a80a5bf315c68c83a1b75fce6c4",
+                        "position": 1301039,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-15T06:18:02.712758Z",
+                    "endTime": "2024-05-15T06:48:08.336575Z",
+                    "index": "23",
+                    "reportTime": "2024-05-15T06:47:08.484678Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                                "variantHash": "8830b88dd58d2bb7"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-15T06:18:16.664247Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747895373284384449",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "078a016c8047ff865291339ba3cbbeacdb5479dc",
+                        "position": 1301040,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-15T06:18:02.097401Z",
+                    "endTime": "2024-05-15T06:54:37.783275Z",
+                    "index": "22",
+                    "reportTime": "2024-05-15T06:53:32.035446Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+                                "unexpectedCount": "1",
+                                "variantHash": "8830b88dd58d2bb7"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-15T06:18:36.532172Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747903629954528673",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "948920696743a133526ef9332e8ebe68219826d9",
+        "position": 1301029,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-15T05:24:25.764138Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-15T04:06:47.923148Z",
+            "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+            "variant": {
+                "def": {
+                    "builder": "Win11 Tests x64",
+                    "os": "Windows-11-22000",
+                    "test_suite": "blink_wpt_tests"
+                }
+            },
+            "variantHash": "8830b88dd58d2bb7"
+        }
+    ]
+}

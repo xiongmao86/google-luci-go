@@ -1,0 +1,95 @@
+[ RUN      ] ComposeSessionBrowserTest.LifetimeOfBubbleWrapper
+[1627740:1627740:0517/165701.396669:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6486.0 (not a warning)
+[1627740:1627740:0517/165701.912763:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+[1627864:1627864:0517/165702.383826:WARNING:gpu_memory_buffer_support_x11.cc(49)] dri3 extension not supported.
+[1627864:1627864:0517/165702.389945:WARNING:sandbox_linux.cc(430)] InitializeSandbox() called with multiple threads in process gpu-process.
+[1627740:1627740:0517/165702.551826:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+[1627740:1627740:0517/165702.636686:WARNING:bluez_dbus_manager.cc(248)] Floss manager not present, cannot set Floss enable/disable.
+[1627740:1627989:0517/165702.755780:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[1627740:1627989:0517/165702.758416:WARNING:property.cc(144)] DaemonVersion: GetAndBlock: failed.
+[1627740:1627989:0517/165702.761214:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.UPower.GetDisplayDevice: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[1627740:1627989:0517/165702.763724:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.UPower.EnumerateDevices: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[1627740:1627740:0517/165702.880493:WARNING:idle_linux.cc(105)] None of the known D-Bus ScreenSaver services could be used.
+[1627740:1628001:0517/165703.035914:WARNING:embedded_test_server.cc(715)] Request not handled. Returning 404: /favicon.ico
+../../chrome/browser/compose/chrome_compose_client.cc:590:18: runtime error: member call on address 0x13ac004121a8 which does not point to an object of type 'compose::ProactiveNudgeTracker'
+0x13ac004121a8: note: object is of type 'base::CheckedObserver'
+ 00 00 00 00  18 2a 35 07 2d 56 00 00  30 46 3d 07 ac 13 00 00  00 00 00 00 00 00 00 00  00 00 00 00
+              ^~~~~~~~~~~~~~~~~~~~~~~
+              vptr for 'base::CheckedObserver'
+    #0 0x562cf36b6491 in ChromeComposeClient::OnSessionComplete(autofill::FieldRendererId, compose::ComposeSessionCloseReason, compose::ComposeSessionEvents const&) chrome/browser/compose/chrome_compose_client.cc:590:18
+    #1 0x562cf36bcfdc in ComposeSession::~ComposeSession() chrome/browser/compose/compose_session.cc:267:16
+    #2 0x562cf36bef43 in ComposeSession::~ComposeSession() chrome/browser/compose/compose_session.cc:262:35
+    #3 0x562cf36b7e3d in operator() third_party/libc++/src/include/__memory/unique_ptr.h:67:5
+    #4 0x562cf36b7e3d in reset third_party/libc++/src/include/__memory/unique_ptr.h:278:7
+    #5 0x562cf36b7e3d in ~unique_ptr third_party/libc++/src/include/__memory/unique_ptr.h:248:71
+    #6 0x562cf36b7e3d in ~pair third_party/libc++/src/include/__utility/pair.h:63:29
+    #7 0x562cf36b7e3d in __destroy_at<std::__Cr::pair<autofill::internal::GlobalId<autofill::FieldRendererId>, std::__Cr::unique_ptr<ComposeSession, std::__Cr::default_delete<ComposeSession> > >, 0> third_party/libc++/src/include/__memory/construct_at.h:67:11
+    #8 0x562cf36b7e3d in destroy<std::__Cr::pair<autofill::internal::GlobalId<autofill::FieldRendererId>, std::__Cr::unique_ptr<ComposeSession, std::__Cr::default_delete<ComposeSession> > >, void, 0> third_party/libc++/src/include/__memory/allocator_traits.h:339:5
+    #9 0x562cf36b7e3d in __base_destruct_at_end third_party/libc++/src/include/vector:927:7
+    #10 0x562cf36b7e3d in __clear third_party/libc++/src/include/vector:921:5
+    #11 0x562cf36b7e3d in std::__Cr::vector<std::__Cr::pair<autofill::internal::GlobalId<autofill::FieldRendererId>, std::__Cr::unique_ptr<ComposeSession, std::__Cr::default_delete<ComposeSession>>>, std::__Cr::allocator<std::__Cr::pair<autofill::internal::GlobalId<autofill::FieldRendererId>, std::__Cr::unique_ptr<ComposeSession, std::__Cr::default_delete<ComposeSession>>>>>::__destroy_vector::operator()() third_party/libc++/src/include/vector:491:16
+    #12 0x562cf36ade41 in ~vector third_party/libc++/src/include/vector:502:67
+    #13 0x562cf36ade41 in ~flat_tree base/containers/flat_tree.h:175:24
+    #14 0x562cf36ade41 in ChromeComposeClient::~ChromeComposeClient() chrome/browser/compose/chrome_compose_client.cc:115:43
+    #15 0x562cf36ae1ba in ~ChromeComposeClient chrome/browser/compose/chrome_compose_client.cc:115:43
+    #16 0x562cf36ae1ba in non-virtual thunk to ChromeComposeClient::~ChromeComposeClient() chrome/browser/compose/chrome_compose_client.cc
+    #17 0x562cf25dd057 in operator() third_party/libc++/src/include/__memory/unique_ptr.h:67:5
+    #18 0x562cf25dd057 in reset third_party/libc++/src/include/__memory/unique_ptr.h:278:7
+    #19 0x562cf25dd057 in ~unique_ptr third_party/libc++/src/include/__memory/unique_ptr.h:248:71
+    #20 0x562cf25dd057 in ~pair third_party/libc++/src/include/__utility/pair.h:63:29
+    #21 0x562cf25dd057 in __destroy_at<std::__Cr::pair<const void *, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data> > >, 0> third_party/libc++/src/include/__memory/construct_at.h:67:11
+    #22 0x562cf25dd057 in destroy<std::__Cr::pair<const void *, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data> > >, void, 0> third_party/libc++/src/include/__memory/allocator_traits.h:339:5
+    #23 0x562cf25dd057 in destroy<std::__Cr::allocator<std::__Cr::pair<const void *const, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data> > > > > third_party/abseil-cpp/absl/container/internal/container_memory.h:431:7
+    #24 0x562cf25dd057 in destroy<std::__Cr::allocator<std::__Cr::pair<const void *const, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data> > > > > third_party/abseil-cpp/absl/container/flat_hash_map.h:590:12
+    #25 0x562cf25dd057 in destroy<std::__Cr::allocator<std::__Cr::pair<const void *const, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data> > > > > third_party/abseil-cpp/absl/container/internal/common_policy_traits.h:51:12
+    #26 0x562cf25dd057 in destroy third_party/abseil-cpp/absl/container/internal/raw_hash_set.h:3435:5
+    #27 0x562cf25dd057 in operator() third_party/abseil-cpp/absl/container/internal/raw_hash_set.h:3487:50
+    #28 0x562cf25dd057 in IterateOverFullSlots<absl::container_internal::map_slot_type<const void *, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data> > >, (lambda at ../../third_party/abseil-cpp/absl/container/internal/raw_hash_set.h:3486:9)> third_party/abseil-cpp/absl/container/internal/raw_hash_set.h:1878:7
+    #29 0x562cf25dd057 in absl::container_internal::raw_hash_set<absl::container_internal::FlatHashMapPolicy<void const*, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data>>>, absl::container_internal::HashEq<void const*, void>::Hash, absl::container_internal::HashEq<void const*, void>::Eq, std::__Cr::allocator<std::__Cr::pair<void const* const, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data>>>>>::destroy_slots() third_party/abseil-cpp/absl/container/internal/raw_hash_set.h:3484:5
+    #30 0x562cf25dca35 in destructor_impl third_party/abseil-cpp/absl/container/internal/raw_hash_set.h:3508:5
+    #31 0x562cf25dca35 in absl::container_internal::raw_hash_set<absl::container_internal::FlatHashMapPolicy<void const*, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data>>>, absl::container_internal::HashEq<void const*, void>::Hash, absl::container_internal::HashEq<void const*, void>::Eq, std::__Cr::allocator<std::__Cr::pair<void const* const, std::__Cr::unique_ptr<base::SupportsUserData::Data, std::__Cr::default_delete<base::SupportsUserData::Data>>>>>::~raw_hash_set() third_party/abseil-cpp/absl/container/internal/raw_hash_set.h:2792:21
+    #32 0x562cf25dc953 in base::SupportsUserData::~SupportsUserData() base/supports_user_data.cc:108:1
+    #33 0x562cef1dc0ad in ~WebContents content/public/browser/web_contents.h:381:35
+    #34 0x562cef1dc0ad in content::WebContentsImpl::~WebContentsImpl() content/browser/web_contents/web_contents_impl.cc:1349:1
+    #35 0x562cef1dd7a3 in content::WebContentsImpl::~WebContentsImpl() content/browser/web_contents/web_contents_impl.cc:1233:37
+    #36 0x562d031092bc in operator() third_party/libc++/src/include/__memory/unique_ptr.h:67:5
+    #37 0x562d031092bc in reset third_party/libc++/src/include/__memory/unique_ptr.h:278:7
+    #38 0x562d031092bc in ~unique_ptr third_party/libc++/src/include/__memory/unique_ptr.h:248:71
+    #39 0x562d031092bc in tabs::TabModel::~TabModel() chrome/browser/ui/tabs/tab_model.cc:33:21
+    #40 0x562d031169b4 in operator() third_party/libc++/src/include/__memory/unique_ptr.h:67:5
+    #41 0x562d031169b4 in reset third_party/libc++/src/include/__memory/unique_ptr.h:278:7
+    #42 0x562d031169b4 in TabStripModel::SendDetachWebContentsNotifications(TabStripModel::DetachNotifications*) chrome/browser/ui/tabs/tab_strip_model.cc:641:16
+    #43 0x562d0311e91e in TabStripModel::CloseTabs(base::span<content::WebContents* const, 18446744073709551615ul, content::WebContents* const*>, unsigned int) chrome/browser/ui/tabs/tab_strip_model.cc:2267:5
+    #44 0x562d0311f5a2 in TabStripModel::CloseWebContentsAt(int, unsigned int) chrome/browser/ui/tabs/tab_strip_model.cc:840:3
+    #45 0x562ce53b09f7 in compose::ComposeSessionBrowserTest_LifetimeOfBubbleWrapper_Test::RunTestOnMainThread() chrome/browser/compose/compose_dialog_browsertest.cc:74:33
+    #46 0x562cf44f45ec in content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() content/public/test/browser_test_base.cc:943:9
+    #47 0x562cee101de6 in Run base/functional/callback.h:156:12
+    #48 0x562cee101de6 in content::BrowserMainLoop::InterceptMainMessageLoopRun() content/browser/browser_main_loop.cc:1074:36
+    #49 0x562cee101f8a in content::BrowserMainLoop::RunMainMessageLoop() content/browser/browser_main_loop.cc:1086:7
+    #50 0x562cee108490 in content::BrowserMainRunnerImpl::Run() content/browser/browser_main_runner_impl.cc:159:15
+    #51 0x562cee0f9f48 in content::BrowserMain(content::MainFunctionParams) content/browser/browser_main.cc:34:28
+    #52 0x562cf111a406 in content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) content/app/content_main_runner_impl.cc:717:10
+    #53 0x562cf111d670 in content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) content/app/content_main_runner_impl.cc:1309:10
+    #54 0x562cf111d1fb in content::ContentMainRunnerImpl::Run() content/app/content_main_runner_impl.cc:1154:12
+    #55 0x562cf1118025 in content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) content/app/content_main.cc:332:36
+    #56 0x562cf11183fc in content::ContentMain(content::ContentMainParams) content/app/content_main.cc:345:10
+    #57 0x562cf44f319b in content::BrowserTestBase::SetUp() content/public/test/browser_test_base.cc:610:3
+    #58 0x562cf24b4180 in InProcessBrowserTest::SetUp() chrome/test/base/in_process_browser_test.cc:695:20
+    #59 0x562ce53b5533 in compose::ComposeSessionBrowserTest::SetUp() chrome/browser/compose/compose_dialog_browsertest.cc:41:29
+    #60 0x562ce93372da in testing::Test::Run() third_party/googletest/src/googletest/src/gtest.cc:2705:3
+    #61 0x562ce9338fd9 in testing::TestInfo::Run() third_party/googletest/src/googletest/src/gtest.cc:2856:11
+    #62 0x562ce933b621 in testing::TestSuite::Run() third_party/googletest/src/googletest/src/gtest.cc:3034:30
+    #63 0x562ce93550bd in testing::internal::UnitTestImpl::RunAllTests() third_party/googletest/src/googletest/src/gtest.cc:5964:44
+    #64 0x562ce9353de5 in testing::UnitTest::Run() third_party/googletest/src/googletest/src/gtest.cc:5543:10
+    #65 0x562cf2783a7f in base::TestSuite::Run() base/test/test_suite.cc:451:16
+    #66 0x562cf59ad201 in ChromeTestSuiteRunner::RunTestSuiteInternal(ChromeTestSuite*) chrome/test/base/chrome_test_launcher.cc:120:22
+    #67 0x562cf59ad274 in ChromeTestSuiteRunner::RunTestSuite(int, char**) chrome/test/base/chrome_test_launcher.cc:125:10
+    #68 0x562cf45c91c3 in content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**) content/public/test/test_launcher.cc:409:31
+    #69 0x562cf45c9957 in content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**) content/public/test/test_launcher.cc:504:10
+    #70 0x562cf59adcdb in LaunchChromeTests(unsigned long, content::TestLauncherDelegate*, int, char**) chrome/test/base/chrome_test_launcher.cc:392:10
+    #71 0x562cf2345616 in main chrome/test/base/browser_tests_main.cc:60:10
+    #72 0x7f32d6629d8f in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #73 0x7f32d6629e3f in __libc_start_main csu/../csu/libc-start.c:392:3
+    #74 0x562ce1dd0029 in _start (/b/s/w/ir/out/Release/browser_tests+0x12b34029) (BuildId: ced56c446ec99990)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../chrome/browser/compose/chrome_compose_client.cc:590:18 

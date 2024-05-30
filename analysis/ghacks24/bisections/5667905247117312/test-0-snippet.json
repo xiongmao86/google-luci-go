@@ -1,0 +1,172 @@
+[ RUN      ] AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame
+[2861:259:0523/122836.308263:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6498.0 (not a warning)
+[2861:259:0523/122836.408190:WARNING:field_trial_util.cc(104)] Field trial config study skipped: FencedFramesEnableCredentialsForAutomaticBeacons.Enabled (some of its features are already overridden)
+[2861:259:0523/122836.408328:WARNING:field_trial_util.cc(104)] Field trial config study skipped: FencedFramesEnableCrossOriginEventReporting.Enabled (some of its features are already overridden)
+[2861:259:0523/122836.408396:WARNING:field_trial_util.cc(104)] Field trial config study skipped: FencedFramesEnableM120Features.Enabled (some of its features are already overridden)
+[2861:259:0523/122836.415012:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+[2861:259:0523/122836.415878:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PrivacySandboxAdsAPIs.Enabled_Notice_M1_AllAPIs_Expanded_NoOT_Stable (some of its features are already overridden)
+[2861:259:0523/122837.384444:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.devicetrust
+[2861:259:0523/122837.705113:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type
+Warning: SetDeviceLostCallback is deprecated. Pass the callback in the device descriptor instead.
+[2861:33027:0523/122846.770065:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.unexportable-keys
+[2861:109059:0523/122848.724195:WARNING:embedded_test_server.cc(715)] Request not handled. Returning 404: /favicon.ico
+[2861:259:0523/122851.468948:FATAL:optional_voting_channel.h(113)] NOTREACHED hit.
+0   browser_tests                       0x00000001295ea3a2 base::debug::CollectStackTrace(void const**, unsigned long) + 18
+1   browser_tests                       0x00000001295b8d53 base::debug::StackTrace::StackTrace() + 51
+2   browser_tests                       0x00000001292d6e7c logging::LogMessage::Flush() + 1004
+3   browser_tests                       0x00000001292d6920 logging::LogMessage::~LogMessage() + 64
+4   browser_tests                       0x0000000129296270 logging::(anonymous namespace)::NotReachedLogMessage::~NotReachedLogMessage() + 400
+5   browser_tests                       0x000000012929634e logging::(anonymous namespace)::NotReachedLogMessage::~NotReachedLogMessage() + 14
+6   browser_tests                       0x000000012929546b logging::NotReachedNoreturnError::~NotReachedNoreturnError() + 11
+7   browser_tests                       0x0000000129295486 logging::NotReachedNoreturnError::~NotReachedNoreturnError() + 22
+8   browser_tests                       0x000000012badda6c performance_manager::voting::OptionalVotingChannel<performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0>>::ChangeVote(performance_manager::execution_context::ExecutionContext const*, std::__Cr::optional<performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0>> const&) + 1036
+9   browser_tests                       0x000000012baddc6e non-virtual thunk to performance_manager::execution_context_priority::InheritParentPriorityVoter::OnIsAdFrameChanged(performance_manager::FrameNode const*) + 414
+10  browser_tests                       0x000000012ba826cb performance_manager::InitializingFrameNodeObserverManager::OnIsAdFrameChanged(performance_manager::FrameNode const*) + 843
+11  browser_tests                       0x000000012ba354b4 bool performance_manager::ObservedPropertyImpl<performance_manager::FrameNodeImpl, performance_manager::FrameNode, performance_manager::FrameNodeObserver>::NotifiesOnlyOnChanges<bool, &performance_manager::FrameNodeObserver::OnIsAdFrameChanged(performance_manager::FrameNode const*)>::SetAndMaybeNotify<bool&>(performance_manager::FrameNodeImpl*, bool&) + 1108
+12  browser_tests                       0x000000012ba357bf non-virtual thunk to performance_manager::FrameNodeImpl::SetIsAdFrame(bool) + 223
+13  browser_tests                       0x0000000135d93f53 performance_manager::mojom::DocumentCoordinationUnitStubDispatch::Accept(performance_manager::mojom::DocumentCoordinationUnit*, mojo::Message*) + 1587
+14  browser_tests                       0x000000012ec24d24 mojo::InterfaceEndpointClient::HandleValidatedMessage(mojo::Message*) + 3540
+15  browser_tests                       0x000000012ec3eaf4 mojo::MessageDispatcher::Accept(mojo::Message*) + 852
+16  browser_tests                       0x000000012ec2b042 mojo::InterfaceEndpointClient::HandleIncomingMessage(mojo::Message*) + 530
+17  browser_tests                       0x000000012ec4e554 mojo::internal::MultiplexRouter::ProcessIncomingMessage(mojo::internal::MultiplexRouter::MessageWrapper*, mojo::internal::MultiplexRouter::ClientCallBehavior, base::SequencedTaskRunner*) + 2692
+18  browser_tests                       0x000000012ec4c731 mojo::internal::MultiplexRouter::Accept(mojo::Message*) + 1073
+19  browser_tests                       0x000000012ec3eaf4 mojo::MessageDispatcher::Accept(mojo::Message*) + 852
+20  browser_tests                       0x000000012ec0cb4c mojo::Connector::DispatchMessage(mojo::ScopedHandleBase<mojo::MessageHandle>) + 1692
+21  browser_tests                       0x000000012ec0e90a mojo::Connector::ReadAllAvailableMessages() + 746
+22  browser_tests                       0x000000012ec0e247 mojo::Connector::OnWatcherHandleReady(char const*, unsigned int) + 247
+23  browser_tests                       0x000000012ec0fddb base::internal::Invoker<base::internal::FunctorTraits<void (mojo::Connector::* const&)(char const*, unsigned int), mojo::Connector*, char const* const&>, base::internal::BindState<true, true, false, void (mojo::Connector::*)(char const*, unsigned int), base::internal::UnretainedWrapper<mojo::Connector, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>, base::internal::UnretainedWrapper<char const, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>>, void (unsigned int)>::Run(base::internal::BindStateBase*, unsigned int) + 523
+24  browser_tests                       0x00000001162d3eef base::RepeatingCallback<void (unsigned int)>::Run(unsigned int) const & + 447
+25  browser_tests                       0x00000001162d3c6f base::internal::Invoker<base::internal::FunctorTraits<void (* const&)(base::RepeatingCallback<void (unsigned int)> const&, unsigned int, mojo::HandleSignalsState const&), base::RepeatingCallback<void (unsigned int)> const&>, base::internal::BindState<false, true, false, void (*)(base::RepeatingCallback<void (unsigned int)> const&, unsigned int, mojo::HandleSignalsState const&), base::RepeatingCallback<void (unsigned int)>>, void (unsigned int, mojo::HandleSignalsState const&)>::Run(base::internal::BindStateBase*, unsigned int, mojo::HandleSignalsState const&) + 255
+26  browser_tests                       0x00000001267a1d24 base::RepeatingCallback<void (unsigned int, mojo::HandleSignalsState const&)>::Run(unsigned int, mojo::HandleSignalsState const&) const & + 452
+27  browser_tests                       0x000000012c2d2c82 mojo::SimpleWatcher::OnHandleReady(int, unsigned int, mojo::HandleSignalsState const&) + 866
+28  browser_tests                       0x000000012c2d3c30 void base::internal::Invoker<base::internal::FunctorTraits<void (mojo::SimpleWatcher::*&&)(int, unsigned int, mojo::HandleSignalsState const&), base::WeakPtr<mojo::SimpleWatcher>&&, int&&, unsigned int&&, mojo::HandleSignalsState&&>, base::internal::BindState<true, true, false, void (mojo::SimpleWatcher::*)(int, unsigned int, mojo::HandleSignalsState const&), base::WeakPtr<mojo::SimpleWatcher>, int, unsigned int, mojo::HandleSignalsState>, void ()>::RunImpl<void (mojo::SimpleWatcher::*)(int, unsigned int, mojo::HandleSignalsState const&), std::__Cr::tuple<base::WeakPtr<mojo::SimpleWatcher>, int, unsigned int, mojo::HandleSignalsState>, 0ul, 1ul, 2ul, 3ul>(void (mojo::SimpleWatcher::*&&)(int, unsigned int, mojo::HandleSignalsState const&), std::__Cr::tuple<base::WeakPtr<mojo::SimpleWatcher>, int, unsigned int, mojo::HandleSignalsState>&&, std::__Cr::integer_sequence<unsigned long, 0ul, 1ul, 2ul, 3ul>) + 528
+29  browser_tests                       0x000000010e52d804 base::OnceCallback<void ()>::Run() && + 404
+30  browser_tests                       0x000000012941e4eb base::TaskAnnotator::RunTaskImpl(base::PendingTask&) + 747
+31  browser_tests                       0x00000001294b8380 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl(base::LazyNow*) + 4304
+32  browser_tests                       0x00000001294b69ca base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() + 538
+33  browser_tests                       0x00000001294b9955 non-virtual thunk to base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() + 21
+34  browser_tests                       0x000000012960bd37 base::MessagePumpCFRunLoopBase::RunWork() + 583
+35  browser_tests                       0x000000012960805a base::apple::CallWithEHFrame(void () block_pointer) + 10
+36  browser_tests                       0x000000012960995e base::MessagePumpCFRunLoopBase::RunWorkSource(void*) + 238
+37  CoreFoundation                      0x00007ff80b07cf2a __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 17
+38  CoreFoundation                      0x00007ff80b07cecc __CFRunLoopDoSource0 + 157
+39  CoreFoundation                      0x00007ff80b07cca5 __CFRunLoopDoSources0 + 217
+40  CoreFoundation                      0x00007ff80b07b92f __CFRunLoopRun + 916
+41  CoreFoundation                      0x00007ff80b07af31 CFRunLoopRunSpecific + 560
+42  HIToolbox                           0x00007ff814afbf3d RunCurrentEventLoopInMode + 292
+43  HIToolbox                           0x00007ff814afbd4e ReceiveNextEventCommon + 657
+44  HIToolbox                           0x00007ff814afbaa8 _BlockUntilNextEventMatchingListInModeWithFilter + 64
+45  AppKit                              0x00007ff80e11725c _DPSNextEvent + 858
+46  AppKit                              0x00007ff80e116106 -[NSApplication(NSEvent) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 1214
+47  browser_tests                       0x000000012979fb4d __71-[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:]_block_invoke + 333
+48  browser_tests                       0x000000012960805a base::apple::CallWithEHFrame(void () block_pointer) + 10
+49  browser_tests                       0x000000012979f7d7 -[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:] + 487
+50  AppKit                              0x00007ff80e108788 -[NSApplication run] + 586
+51  browser_tests                       0x000000012960de94 base::MessagePumpNSApplication::DoRun(base::MessagePump::Delegate*) + 964
+52  browser_tests                       0x0000000129608374 base::MessagePumpCFRunLoopBase::Run(base::MessagePump::Delegate*) + 772
+53  browser_tests                       0x00000001294baa81 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta) + 1857
+54  browser_tests                       0x00000001293b0691 base::RunLoop::Run(base::Location const&) + 1489
+55  browser_tests                       0x000000012c185493 content::TestFrameNavigationObserver::Wait() + 307
+56  browser_tests                       0x000000012c0ac9de content::test::FencedFrameTestHelper::CreateFencedFrame(content::RenderFrameHost*, GURL const&, net::Error, blink::FencedFrame::DeprecatedFencedFrameMode, bool) + 5902
+57  browser_tests                       0x0000000110f0cdc5 subresource_filter::(anonymous namespace)::AdTaggingFencedFrameBrowserTest_AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame_Test::RunTestOnMainThread() + 997
+58  browser_tests                       0x000000012c047cfd content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 2829
+59  browser_tests                       0x000000012c04c031 base::internal::Invoker<base::internal::FunctorTraits<void (content::BrowserTestBase::*&&)(), content::BrowserTestBase*>, base::internal::BindState<true, true, false, void (content::BrowserTestBase::*)(), base::internal::UnretainedWrapper<content::BrowserTestBase, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>>, void ()>::RunOnce(base::internal::BindStateBase*) + 465
+60  browser_tests                       0x000000010e52d804 base::OnceCallback<void ()>::Run() && + 404
+61  browser_tests                       0x0000000121cbe7aa content::BrowserMainLoop::RunMainMessageLoop() + 346
+62  browser_tests                       0x0000000121cc65ae content::BrowserMainRunnerImpl::Run() + 318
+63  browser_tests                       0x0000000121cb5944 content::BrowserMain(content::MainFunctionParams) + 548
+64  browser_tests                       0x000000012787e2e2 content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 498
+65  browser_tests                       0x0000000127881e53 content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 3043
+66  browser_tests                       0x0000000127880e67 content::ContentMainRunnerImpl::Run() + 1911
+67  browser_tests                       0x000000012787c6dd content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 2717
+68  browser_tests                       0x000000012787ce7d content::ContentMain(content::ContentMainParams) + 461
+69  browser_tests                       0x000000012c045e52 content::BrowserTestBase::SetUp() + 4322
+70  browser_tests                       0x000000012921a107 InProcessBrowserTest::SetUp() + 999
+71  browser_tests                       0x0000000117662fd4 testing::Test::Run() + 340
+72  browser_tests                       0x00000001176650a4 testing::TestInfo::Run() + 692
+73  browser_tests                       0x0000000117666b87 testing::TestSuite::Run() + 1815
+74  browser_tests                       0x0000000117688ac7 testing::internal::UnitTestImpl::RunAllTests() + 3271
+75  browser_tests                       0x0000000117687cec testing::UnitTest::Run() + 412
+76  browser_tests                       0x0000000129726ecb base::TestSuite::Run() + 475
+77  browser_tests                       0x000000012dbe91c0 ChromeTestSuiteRunner::RunTestSuite(int, char**) + 272
+78  browser_tests                       0x000000012c186ef8 content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**) + 1512
+79  browser_tests                       0x000000012c1879d4 content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**) + 644
+80  browser_tests                       0x000000012dbe9a51 LaunchChromeTests(unsigned long, content::TestLauncherDelegate*, int, char**) + 529
+81  browser_tests                       0x00000001290653b9 main + 345
+82  dyld                                0x00007ff80ac4741f start + 1903
+Task trace:
+0   browser_tests                       0x000000012c2d1e86 mojo::SimpleWatcher::ArmOrNotify() + 614
+1   browser_tests                       0x000000012ec0ee50 mojo::Connector::PostDispatchNextMessageFromPipe() + 352
+2   browser_tests                       0x000000012c2d34be mojo::SimpleWatcher::Context::Notify(unsigned int, MojoHandleSignalsState, unsigned int) + 862
+Crash keys:
+  "gpu-glver" = "OpenGL ES 2.0.0 (ANGLE 2.1.23158 git hash: 44d98861bec7)"
+  "gpu-generation-intel" = "9"
+  "gpu-vsver" = "1.00"
+  "gpu-psver" = "1.00"
+  "gpu-driver" = "13.5.2"
+  "gpu_count" = "1"
+  "gpu-devid" = "0x3e9b"
+  "gpu-venid" = "0x8086"
+  "num-extensions" = "0"
+  "amfi-status" = "rv=0 status=0x0 allow_everything=0"
+  "reentry_guard_tls_slot" = "266"
+  "gwp-asan-partitionalloc" = "612000988cc0"
+  "variations" = "db59f83a-3f4a17df,8bccc03b-3f4a17df,b1e6bc36-d34b6670,26665953-9919c3bc,6cd3ae7b-3f4a17df,482d859a-3f4a17df,e43b13da-3f4a17df,a9307cd1-1a821844,4810967e-3f4a17df,ae727645-d13781e7,6b7d6c5-3f4a17df,e135531c-3f4a17df,f3ed486d-3f4a17df,da493d3c-3f4a17df,72bafd3e-cdb4c186,35d20c89-3f4a17df,36d5ee52-3f4a17df,f38ef081-db89b8b9,3dbad317-3f4a17df,ade3efeb-e1cc0f14,3fd33f16-27b09c4c,1d0b1e05-3f4a17df,53fa9d2a-3f4a17df,d3897495-3f4a17df,265c01cc-3f4a17df,a872c765-8cf03b42,e1adfff5-3f4a17df,3bcba8c9-d6781875,1918000d-af12514f,28329b37-17727981,255aa854-6e4db4c1,23226e84-65aafa13,10713630-3f4a17df,26179a49-3f4a17df,ccc5f0aa-3f4a17df,5af3ddb7-3f4a17df,dcceede7-908383eb,999e8980-6ec7edcb,6cfccc3-3f4a17df,49ad328f-3f4a17df,aa540f4f-3f4a17df,bb88d3f2-3f4a17df,f69863c5-3f4a17df,d91dc415-3f4a17df,ef4764d7-c9f4d4ef,e5249c82-b58d8ad4,a779bb20-3f4a17df,d97f772b-c4b8b19c,31a21008-fdca1981,10a5f61f-6cac30ec,669a7db8-3f4a17df,e9844d40-3f4a17df,bcb58f65-3f4a17df,e32803c5-3f4a17df,f7d06457-e9d42fcd,89f2e43d-3f4a17df,b86bee04-3f4a17df,d5d1ebf0-3f4a17df,4d625646-3f4a17df,b4d2c653-faff9ce0,7f0ec8a5-3f4a17df,9850104b-395bafa,e71d02d8-1cc2ce46,62366563-3f4a17df,3c4bd797-3f4a17df,12733ec4-3f4a17df,1b245f0d-bb2a1241,741e95d4-3f4a17df,c94e8e1b-3f4a17df,5abe5347-3f4a17df,17f5c3f5-3f4a17df,886fd002-3f4a17df,44666d99-3f4a17df,3c978b59-3f4a17df,ad4acdda-3f4a17df,c610516d-19361e9e,7fb629a1-60fdb59,3f752d-3f4a17df,d9ab447-b187d1bd,90860314-5ab828e2,eb96e6dd-71519e17,2468d6e5-3f4a17df,d6284ba0-9610fd4e,57d6085b-3f4a17df,6ad21bf6-727a1257,2468be5e-a947358e,c76ebd-49bf2079,a98def31-2a5a8f5d,47be28a0-174c3153,ea9324c5-3f4a17df,e5354680-7e052551,56aa5797-e5fec5a6,5c7c8339-3f4a17df,2c262894-3f4a17df,f9be514e-3f4a17df,4d936449-fd549ada,647bb914-3f4a17df,5eb9e4fc-3f4a17df,3345859c-dbfb7623,bbb8e428-3f4a17df,8b72f842-3f4a17df,8d6c3683-4ca34ce3,1fce7d57-3f4a17df,b9d4cffe-3f4a17df,35a386c3-3f4a17df,258151b3-3f4a17df,e8c68789-49a20295,d990c4ac-3f4a17df,97063883-1f820d08,abaf0db8-3f4a17df,7760b5b2-3f4a17df,dedebdad-3f4a17df,95947c3d-3f4a17df,79662520-3d47f4f4,2ad820b5-642c9997,6b1f3ab8-d16f1562,7ec047c2-3f4a17df,44d0ae84-3f4a17df,3f5c0edb-3f4a17df,9e5c75f1-30e1b12b,82ada734-df5071b7,349863a7-3f4a17df,8fe440e0-3f4a17df,40debc11-3f4a17df,ab57163a-3f4a17df,dc88470b-339f19b3,a12acba6-6cac30ec,cad46b80-3f4a17df,f3b6291d-128494d0,16aa6438-3f4a17df,6e4a21fe-efc28565,4749874c-455e925b,65efd64-3f4a17df,c984ae3d-65bced95,f314f5b9-35ef4d3e,19705a3d-3f4a17df,30cf4980-61673e6,194d8898-3f4a17df,96d006a-c3a49e71,b3a4e30a-3f4a17df,4190c9c9-3f4a17df,b0f15b33-b0f15b33,5e26295f-3f4a17df,f112d133-3f4a17df,8d182722-3f4a17df,5c4d440e-58c8ac88,2c561bd6-3f4a17df,64fc6f03-f716500,3e3d80e8-3f4a17df,ae1581ef-35f6ea04,68fef0c-3f4a17df,b1ceb06f-3f4a17df,91cba98-b3b3bb94,d4754f61-3f4a17df,ca528e70-3f4a17df,d4e26e3f-3f4a17df,a8cfdb40-3f4a17df,54412203-573b100b,c1e0d32e-3f4a17df,dca2449f-3f4a17df,57e6ff6b-3f4a17df,3eabe0b8-3f4a17df,78ce0fb-3f4a17df,5eb745a8-3f4a17df,7c0d937f-3f4a17df,951dcd0c-3f4a17df,83492eae-3f4a17df,c5109773-3f4a17df,7999ec3c-3f4a17df,4076100b-3f4a17df,8d7344de-3f4a17df,72baad2d-3f4a17df,836f1ad3-3f4a17df,7a842d4a-3f4a17df,68c5c41d-7756c203,c75c6bbe-3f4a17df,1d865dc8-3b8fb192,714cb0f6-3f4a17df,1ffefb1a-3f4a17df,18324944-3f4a17df,f2855e3d-de2b6078,b6b8a584-3f4a17df,fd051c38-3f4a17df,87f33ad6-3f4a17df,f659c5ca-6044a910,9dea5087-3f4a17df,77b7ea96-9a159164,4e762e93-cbffbe29,601dc969-3f4a17df,db9da26-6cac30ec,bee81df6-3f4a17df,b524ee7-3f4a17df,e775e1a8-6cac30ec,cba9d35c-6cac30ec,e32097a3-3f4a17df,84423ea8-6cac30ec,db0f7f8d-3f4a17df,df41299a-3f4a17df,77bc3423-3f4a17df,e3449d65-3f4a17df,7e92048c-3f4a17df,965e9c0d-3d47f4f4,ddb8ff70-3f4a17df,b652e8cd-3f4a17df,ba66112c-6cac30ec,c9c04bb5-6cac30ec,6c923542-3f4a17df,6e25cb38-3f4a17df,137f6fe-3f4a17df,1221693f-3f4a17df,4a9cf46e-3f4a17df,ecd9add5-3f4a17df,897d8591-3f4a17df,4620a8f0-3f4a17df,5c835c76-3f4a17df,a3c3aad0-3f4a17df,9982045c-3f4a17df,71c14987-3f4a17df,d2aa7cc-3f4a17df,b1b1e1e7-3f4a17df,b7ff085-3d47f4f4,d29b37b7-3f4a17df,c823d1e9-3d47f4f4,91c5512e-3d47f4f4,e2d38844-3f4a17df,fc0fca39-3f4a17df,19e446cd-3f4a17df,cb85e943-3f4a17df,c49d2b35-3f4a17df,97ef3704-3f4a17df,b0ebc2b4-3f4a17df,e11c0dd9-3586c521,28410024-3f4a17df,3b96a1d-3f4a17df,bea4a9c2-ef4c90a8,53df4f56-3f4a17df,8f3625ce-3f4a17df,1ae0f6fa-bb3e7be,eb7b2235-3f4a17df,2f6dff4a-3f4a17df,c77a0ff0-3f4a17df,216c8a00-3f4a17df,542d15b1-3f4a17df,94e2e18a-3f4a17df,595f5eb0-f23d1dea,5a18fe50-3f4a17df,db55e85b-ecb6e1a6,ff1dade5-9a7bebfa,cef95416-3f4a17df,2fed65b6-3f4a17df,22baf79f-3f4a17df,2e8b9b7-3f4a17df,bb437d9a-3f4a17df,864a51e5-aa32be6,ebca230a-6e91b663,4ea303a6-3f4a17df,e61eae14-3f4a17df,3042ad4b-ad2fa222,b3c54bb3-a058b5d3,47a0a3b2-3f4a17df,dbfa96f6-3f4a17df,569d11c1-d2eecd9e,f2b6a878-3f4a17df,1584cf60-3f4a17df,48732c07-3f4a17df,55ba4cfa-3f4a17df,a2d45efe-2319ef5a,3ab6c1f7-3f4a17df,1e5f09ff-28310c47,b5341829-3f4a17df,c297985a-3f4a17df,f3d990c-3f4a17df,3fc87288-3f4a17df,8a0ecb67-3f4a17df,9db9fba4-3f4a17df,ad9b71e2-a1d7110,377002b7-3f4a17df,9a564e2a-3f4a17df,768eeee-5468bdc5,94f1fa38-889338ae,1130dae-12829759,bb86f2f5-7a726067,d0083347-bd024091,3d908067-3f4a17df,f42905ff-3f4a17df,6d2935ee-3f4a17df,a05c89eb-67c903d4,95a095bd-3f4a17df,147e9ecd-3f4a17df,7627ad7c-3f4a17df,bf213f65-7390700a,2a9d508a-3f4a17df,8ab62623-3f4a17df,c0981e85-ae90dc34,cd9c6915-34a254ad,f992ad01-3f4a17df,ece98647-3f4a17df,1ed88924-3d47f4f4,f6264095-c3f8eab0,206d80d-3f4a17df,186d6e2c-36c0e608,26016f9f-4df4f25e,be9ac099-f9095748,4c3d08ef-3f4a17df,2e7369a1-4aceb943,45b76973-6f345330,9751995b-3f4a17df,de7bb458-3f4a17df,a82a2e14-3f4a17df,b357b792-3f4a17df,9481ce98-3d47f4f4,70678518-dee66fa8,be338734-dee66fa8,5f9907a9-dee66fa8,8eeccb9a-dee66fa8,2b465683-dee66fa8,52fc7926-dee66fa8,a41a7188-dee66fa8,ff71bfdc-dee66fa8,e7cc79d5-dee66fa8,6daa4147-dee66fa8,4b935545-3d47f4f4,9a38bae3-3d47f4f4,2d1e43a3-3d47f4f4,386dc267-3d47f4f4,d69d967d-3695c92e,6c377b0f-a744f381,6b260bea-b31978bc,"
+  "num-experiments" = "328"
+  "switch-31" = "about:blank"
+  "switch-30" = "--force-fieldtrials=scoped_feature_list_trial_for_AdInterestGrou"
+  "switch-29" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-28" = "--force-color-profile=srgb"
+  "switch-27" = "--disable-backgrounding-occluded-windows"
+  "switch-26" = "--log-gpu-control-list-decisions"
+  "switch-25" = "--dom-automation"
+  "switch-24" = "--log-missing-unload-ack"
+  "switch-23" = "--ipc-connection-timeout=60"
+  "switch-22" = "--browser-test"
+  "switch-21" = "--use-fake-device-for-media-stream"
+  "switch-20" = "--disable-zero-browsers-open-for-tests"
+  "switch-19" = "--test-type=browser"
+  "switch-18" = "--disable-component-update"
+  "switch-17" = "--use-mock-keychain"
+  "switch-16" = "--disable-default-apps"
+  "switch-15" = "--no-default-browser-check"
+  "switch-14" = "--no-first-run"
+  "switch-13" = "--disable-auto-reload"
+  "switch-12" = "--user-data-dir=/Volumes/Work/s/w/itfmjnxpge/scoped_dirvZwiPh/us"
+  "switch-11" = "--test-launcher-summary-output=/Volumes/Work/s/w/iot4btd6gx/outp"
+  "switch-10" = "--test-launcher-retries-left=1"
+  "switch-9" = "--test-launcher-print-test-stdio=always"
+  "switch-8" = "--test-launcher-output=/Volumes/Work/s/w/itfmjnxpge/scoped_dirvZ"
+  "switch-7" = "--test-launcher-filter-file=../../testing/buildbot/filters/mac.m"
+  "switch-6" = "--test-launcher-bot-mode"
+  "switch-5" = "--single-process-tests"
+  "switch-4" = "--gtest_filter=AdTaggingFencedFrameBrowserTest.AdClickMetrics_An"
+  "switch-3" = "--gtest_also_run_disabled_tests"
+  "switch-2" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-1" = "--cfi-diag=0"
+  "num-switches" = "36"
+  "commandline-disabled-feature-4" = "TestFeatureForBrowserTest2"
+  "commandline-disabled-feature-3" = "RestartNetworkServiceUnsandboxedForFailedLaunch"
+  "commandline-disabled-feature-2" = "PreconnectToSearch"
+  "commandline-disabled-feature-1" = "HttpsUpgrades"
+  "commandline-enabled-feature-16" = "TestFeatureForBrowserTest1"
+  "commandline-enabled-feature-15" = "*TestBlinkFeatureDefault"
+  "commandline-enabled-feature-14" = "PrivacySandboxAdsAPIsOverride<scoped_feature_list_trial_for_Priv"
+  "commandline-enabled-feature-13" = "InterestGroupStorage<scoped_feature_list_trial_for_InterestGroup"
+  "commandline-enabled-feature-12" = "Fledge<scoped_feature_list_trial_for_Fledge"
+  "commandline-enabled-feature-11" = "FencedFramesM120FeaturesPart2<scoped_feature_list_trial_for_Fenc"
+  "commandline-enabled-feature-10" = "FencedFramesM120FeaturesPart1<scoped_feature_list_trial_for_Fenc"
+  "commandline-enabled-feature-9" = "FencedFramesLocalUnpartitionedDataAccess<scoped_feature_list_tri"
+  "commandline-enabled-feature-8" = "FencedFramesEnforceFocus<scoped_feature_list_trial_for_FencedFra"
+  "commandline-enabled-feature-7" = "FencedFramesDefaultMode<scoped_feature_list_trial_for_FencedFram"
+  "commandline-enabled-feature-6" = "FencedFramesCrossOriginEventReportingUnlabeledTraffic<scoped_fea"
+  "commandline-enabled-feature-5" = "FencedFramesAutomaticBeaconCredentials<scoped_feature_list_trial"
+  "commandline-enabled-feature-4" = "FencedFramesAPIChanges<scoped_feature_list_trial_for_FencedFrame"
+  "commandline-enabled-feature-3" = "FencedFrames<scoped_feature_list_trial_for_FencedFrames"
+  "commandline-enabled-feature-2" = "AdTagging"
+  "commandline-enabled-feature-1" = "AdInterestGroupAPI<scoped_feature_list_trial_for_AdInterestGroup"
+  "osarch" = "x86_64"
+  "pid" = "2861"
+  "ptype" = "browser"
+
+[0523/122857.781755:WARNING:crash_report_exception_handler.cc(235)] UniversalExceptionRaise: (os/kern) failure (5)

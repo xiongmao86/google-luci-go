@@ -1,0 +1,1181 @@
+{
+    "analysisId": "5714340562862080",
+    "builder": {
+        "bucket": "ci",
+        "builder": "linux-blink-web-tests-force-accessibility-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-17T22:24:25.025246Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "066f6305c3af9bd534597844c7321614e2dc30e5",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-17T23:42:29.303695Z",
+                "actionType": "REVERT_CL_CREATED",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548823"
+            }
+        ],
+        "reviewTitle": "[views-ax] Add RootView's ViewAccessibility as a WidgetObserver",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536123",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747650798373400897",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "19177d2b09fd79187e2cd693634a1065349c7f93",
+                    "position": 1302830,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T23:05:26.908365Z",
+                "endTime": "2024-05-17T23:42:27.745458Z",
+                "index": "24",
+                "reportTime": "2024-05-17T23:42:07.097674Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T23:05:33.640566Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747650799113680465",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "066f6305c3af9bd534597844c7321614e2dc30e5",
+                    "position": 1302831,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T23:05:26.202421Z",
+                "endTime": "2024-05-17T23:42:22.801125Z",
+                "index": "23",
+                "reportTime": "2024-05-17T23:42:04.819661Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "unexpectedCount": "1",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T23:05:33.263038Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "523c2f97a96fc58a6a5f2246e36b88f105057c81",
+        "position": 1302854,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-17T23:42:07.339489Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "523c2f97a96fc58a6a5f2246e36b88f105057c81",
+                    "commitTime": "2024-05-17T21:06:48Z",
+                    "position": "1302854",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548763"
+                },
+                {
+                    "commit": "1f432624a3169d3193001df1b58ff5c7a206a270",
+                    "commitTime": "2024-05-17T21:05:48Z",
+                    "position": "1302853",
+                    "reviewTitle": "viz: Update comment for DirectRenderer:current_viewport_size_",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548574"
+                },
+                {
+                    "commit": "7b7d40d63837587095d6567d79cc985e33974f13",
+                    "commitTime": "2024-05-17T21:01:18Z",
+                    "position": "1302852",
+                    "reviewTitle": "win: gpu: Support BGRA for D3DImageBacking initial data",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546349"
+                },
+                {
+                    "commit": "d3b83aa9cd8a0f151b78518bdaa46a9c5729fde7",
+                    "commitTime": "2024-05-17T21:00:41Z",
+                    "position": "1302851",
+                    "reviewTitle": "Use ReceiverSet::GetContext() in PrivateAggregationHost",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535848"
+                },
+                {
+                    "commit": "7e24acfefa34467b0fb29b75f5f28a9753867945",
+                    "commitTime": "2024-05-17T21:00:09Z",
+                    "position": "1302850",
+                    "reviewTitle": "Roll ios_internal from 777169d126a0 to 54145af98bd2",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548686"
+                },
+                {
+                    "commit": "8e9859e1b0e201f64be56aa85ef958a7b78a7e84",
+                    "commitTime": "2024-05-17T20:56:27Z",
+                    "position": "1302849",
+                    "reviewTitle": "Fix WebGPU access on a canvas that has been downgraded to CPU.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532385"
+                },
+                {
+                    "commit": "20bf9f15cba725773c7a2d7599fd34c367b0990d",
+                    "commitTime": "2024-05-17T20:55:23Z",
+                    "position": "1302848",
+                    "reviewTitle": "cros-preview: Initialize to set active destination",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530980"
+                },
+                {
+                    "commit": "b42c677e558b1e184f1c6c5d972485aee3b7f253",
+                    "commitTime": "2024-05-17T20:55:14Z",
+                    "position": "1302847",
+                    "reviewTitle": "brightness: Restore brightness level on focus login",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535953"
+                },
+                {
+                    "commit": "fd7a732bd8024d9182b1d237f1cc45319d0d6757",
+                    "commitTime": "2024-05-17T20:54:14Z",
+                    "position": "1302846",
+                    "reviewTitle": "Remove WebThreadScheduler::CompositorTaskRunner",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545793"
+                },
+                {
+                    "commit": "4978ac5588cb29b82d772239e3ba6cd49aeb3db4",
+                    "commitTime": "2024-05-17T20:54:06Z",
+                    "position": "1302845",
+                    "reviewTitle": "brightness: Restore ambient light sensor setting when account is focused",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529699"
+                },
+                {
+                    "commit": "d8bde6516438157f5295bacc4c45bc4c2168831c",
+                    "commitTime": "2024-05-17T20:51:28Z",
+                    "position": "1302844",
+                    "reviewTitle": "[PDF Ink Signatures] Method for converting inputs to stroke",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540651"
+                },
+                {
+                    "commit": "830b0514de5ef6bc60f9187830ce58d5f4c03e33",
+                    "commitTime": "2024-05-17T20:49:41Z",
+                    "position": "1302843",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548676"
+                },
+                {
+                    "commit": "02cbfc28665c6e19a60bde16d8e3b30315e2fdac",
+                    "commitTime": "2024-05-17T20:48:26Z",
+                    "position": "1302842",
+                    "reviewTitle": "Roll devtools-internal from 7ff0acfea354 to e56d8cfef9bd (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548616"
+                },
+                {
+                    "commit": "9aab5782e624983246c8925faf69e468d637b992",
+                    "commitTime": "2024-05-17T20:47:59Z",
+                    "position": "1302841",
+                    "reviewTitle": "Convert AutoSizeLazyLoadedImages-guarded CSS to @supports",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545061"
+                },
+                {
+                    "commit": "981ea51179c9654de1c0037d4a0db0822d8cd258",
+                    "commitTime": "2024-05-17T20:47:18Z",
+                    "position": "1302840",
+                    "reviewTitle": "Move DigitalIdentityProvider to //chrome",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5547197"
+                },
+                {
+                    "commit": "464bcf95ffac2a82d7ba868db14037dc627c513a",
+                    "commitTime": "2024-05-17T20:46:52Z",
+                    "position": "1302839",
+                    "reviewTitle": "Enable RunPerformanceManagerOnMainThreadSync by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539836"
+                },
+                {
+                    "commit": "dbfc68b918f12e562d5cbc5b67bac9fb37bc3fe6",
+                    "commitTime": "2024-05-17T20:46:11Z",
+                    "position": "1302838",
+                    "reviewTitle": "Roll WebRTC from 833ec4d123fd to eee299d7af74 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548680"
+                },
+                {
+                    "commit": "2cf7306a08ad658206de7a3ca9b99b66d62e6c5b",
+                    "commitTime": "2024-05-17T20:45:42Z",
+                    "position": "1302837",
+                    "reviewTitle": "Only flush TestResultsTracker json on Fuchsia",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545945"
+                },
+                {
+                    "commit": "642bf0820bea1ddc2776be1d5dc1932d7b9cf583",
+                    "commitTime": "2024-05-17T20:44:48Z",
+                    "position": "1302836",
+                    "reviewTitle": "[PwaRestore]: Make dialog consume Android Back button event",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546780"
+                },
+                {
+                    "commit": "30a4d78aba6123d1232611910fc1ef27e5a91fb5",
+                    "commitTime": "2024-05-17T20:44:31Z",
+                    "position": "1302835",
+                    "reviewTitle": "Remove now unused Recover/ResyncEncryptedData",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546427"
+                },
+                {
+                    "commit": "ce4a4fe2a9b4927532d56eb65cca9a7410e414fb",
+                    "commitTime": "2024-05-17T20:42:54Z",
+                    "position": "1302834",
+                    "reviewTitle": "Remove now unused GaiaPasswordChangedScreen implementations",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545346"
+                },
+                {
+                    "commit": "3a84ca9efd010ca4dd3458e86da82df92b2e417c",
+                    "commitTime": "2024-05-17T20:42:08Z",
+                    "position": "1302833",
+                    "reviewTitle": "Roll Chrome Win ARM64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548720"
+                },
+                {
+                    "commit": "75b41cdffc57c7e623cd629c1a7276854930743a",
+                    "commitTime": "2024-05-17T20:41:34Z",
+                    "position": "1302832",
+                    "reviewTitle": "Add keyframe check for the first video frame in WebM muxer.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529348"
+                },
+                {
+                    "commit": "066f6305c3af9bd534597844c7321614e2dc30e5",
+                    "commitTime": "2024-05-17T20:40:58Z",
+                    "position": "1302831",
+                    "reviewTitle": "[views-ax] Add RootView's ViewAccessibility as a WidgetObserver",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536123"
+                },
+                {
+                    "commit": "19177d2b09fd79187e2cd693634a1065349c7f93",
+                    "commitTime": "2024-05-17T20:40:27Z",
+                    "position": "1302830",
+                    "reviewTitle": "Remove auto value from anchor() function",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542337"
+                },
+                {
+                    "commit": "f8c3c5bed49e6742b65e628c9bfa0622da1639ef",
+                    "commitTime": "2024-05-17T20:37:18Z",
+                    "position": "1302829",
+                    "reviewTitle": "Roll Dawn from d5268798a207 to 61d4d888818d (5 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548466"
+                },
+                {
+                    "commit": "075ae13e5024fcc6f4fbd756ffef5512d0314846",
+                    "commitTime": "2024-05-17T20:36:45Z",
+                    "position": "1302828",
+                    "reviewTitle": "Revert \"[lensoverlay] Update segmentation mask UI to use solid mask fill.\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545423"
+                },
+                {
+                    "commit": "6cd0f11afd9e3099421e7af80a59cdd1a3aca2f8",
+                    "commitTime": "2024-05-17T20:31:45Z",
+                    "position": "1302827",
+                    "reviewTitle": "Roll V8 from 20a12ec7940d to 613789fa7a37 (5 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548569"
+                },
+                {
+                    "commit": "4dcd929a2392b3c9dccfbcfcdd60068e4c476de0",
+                    "commitTime": "2024-05-17T20:30:16Z",
+                    "position": "1302826",
+                    "reviewTitle": "Roll Cros Components from b17d398e7b03 to f2d69fd1ec90",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548462"
+                },
+                {
+                    "commit": "128fbf3d206e11b8b1e4cdf518ec1c9907612999",
+                    "commitTime": "2024-05-17T20:27:58Z",
+                    "position": "1302825",
+                    "reviewTitle": "Roll src/third_party/sqlite/src/ 1ee793e63..9e45bccab (1 commit)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545425"
+                },
+                {
+                    "commit": "f939196050891d62394b3236d9b5e6da73722d40",
+                    "commitTime": "2024-05-17T20:25:12Z",
+                    "position": "1302824",
+                    "reviewTitle": "[Autofill]Prevent showing suggestions for contenteditable on right",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5502049"
+                },
+                {
+                    "commit": "62437f4436fd650fac213fcbd19b8ac62b3ed751",
+                    "commitTime": "2024-05-17T20:23:25Z",
+                    "position": "1302823",
+                    "reviewTitle": "mahi: Implement ShowOptInUI function",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541333"
+                },
+                {
+                    "commit": "0920ff8b098fba4de1624180592f40d78af69a94",
+                    "commitTime": "2024-05-17T20:22:29Z",
+                    "position": "1302822",
+                    "reviewTitle": "[ios] Do foregrounding service updates in AppState for each browserState",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5509596"
+                },
+                {
+                    "commit": "af6b6747b04af4902a7a94d76befd1eb23e6ea16",
+                    "commitTime": "2024-05-17T20:21:34Z",
+                    "position": "1302821",
+                    "reviewTitle": "Remove RunPMOnMainThread",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544706"
+                },
+                {
+                    "commit": "054bacece3904eb5b3fd9263701fe58cf53bf47b",
+                    "commitTime": "2024-05-17T20:18:11Z",
+                    "position": "1302820",
+                    "reviewTitle": "[IOS] Remove inspire me flag description",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5490729"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "10372346aa4700e2da306e9925e8568a6b553d43",
+                "commitTime": "2024-05-17T20:15:09Z",
+                "position": "1302819",
+                "reviewTitle": "Remove extra expectation file",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548681"
+            }
+        },
+        "endTime": "2024-05-17T23:05:25.751239Z",
+        "reruns": [
+            {
+                "bbid": "8747653373435709697",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "830b0514de5ef6bc60f9187830ce58d5f4c03e33",
+                    "position": 1302843,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T22:24:31.137025Z",
+                "endTime": "2024-05-17T22:45:36.387804Z",
+                "index": "11",
+                "reportTime": "2024-05-17T22:45:08.744244Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "unexpectedCount": "1",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T22:24:40.477035Z"
+            },
+            {
+                "bbid": "8747653372699899201",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "066f6305c3af9bd534597844c7321614e2dc30e5",
+                    "position": 1302831,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T22:24:31.839706Z",
+                "endTime": "2024-05-17T22:46:08.446064Z",
+                "index": "23",
+                "reportTime": "2024-05-17T22:45:51.103512Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "unexpectedCount": "1",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T22:24:41.988424Z"
+            },
+            {
+                "bbid": "8747652075538394673",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2cf7306a08ad658206de7a3ca9b99b66d62e6c5b",
+                    "position": 1302837,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T22:45:08.909331Z",
+                "endTime": "2024-05-17T22:53:09.315373Z",
+                "index": "17",
+                "reportTime": "2024-05-17T22:52:52.835746Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "unexpectedCount": "1",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "unexpectedCount": "1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T22:45:44.928981Z"
+            },
+            {
+                "bbid": "8747652031059636897",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "128fbf3d206e11b8b1e4cdf518ec1c9907612999",
+                    "position": 1302825,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T22:45:51.327595Z",
+                "endTime": "2024-05-17T22:54:13.879088Z",
+                "index": "29",
+                "reportTime": "2024-05-17T22:53:55.978848Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T22:46:19.288447Z"
+            },
+            {
+                "bbid": "8747651588859198161",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "075ae13e5024fcc6f4fbd756ffef5512d0314846",
+                    "position": 1302828,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T22:52:53.042428Z",
+                "endTime": "2024-05-17T22:59:16.816179Z",
+                "index": "26",
+                "reportTime": "2024-05-17T22:59:00.581928Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T22:53:17.007523Z"
+            },
+            {
+                "bbid": "8747651522703519457",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "f8c3c5bed49e6742b65e628c9bfa0622da1639ef",
+                    "position": 1302829,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T22:53:56.133943Z",
+                "endTime": "2024-05-17T23:01:12.585809Z",
+                "index": "25",
+                "reportTime": "2024-05-17T23:00:55.842056Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T22:54:21.876166Z"
+            },
+            {
+                "bbid": "8747651203286961761",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "19177d2b09fd79187e2cd693634a1065349c7f93",
+                    "position": 1302830,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T22:59:00.752174Z",
+                "endTime": "2024-05-17T23:05:41.850978Z",
+                "index": "24",
+                "reportTime": "2024-05-17T23:05:25.570853Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                            "variantHash": "35458c0f9bf50dc7"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                            "variantHash": "cb86739c8212539b"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T22:59:24.896935Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-17T22:24:25.460469Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "066f6305c3af9bd534597844c7321614e2dc30e5",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-17T23:42:29.303695Z",
+                    "actionType": "REVERT_CL_CREATED",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548823"
+                }
+            ],
+            "reviewTitle": "[views-ax] Add RootView's ViewAccessibility as a WidgetObserver",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536123",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747650798373400897",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "19177d2b09fd79187e2cd693634a1065349c7f93",
+                        "position": 1302830,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-17T23:05:26.908365Z",
+                    "endTime": "2024-05-17T23:42:27.745458Z",
+                    "index": "24",
+                    "reportTime": "2024-05-17T23:42:07.097674Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                                "variantHash": "35458c0f9bf50dc7"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                                "variantHash": "cb86739c8212539b"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-17T23:05:33.640566Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747650799113680465",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "066f6305c3af9bd534597844c7321614e2dc30e5",
+                        "position": 1302831,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-17T23:05:26.202421Z",
+                    "endTime": "2024-05-17T23:42:22.801125Z",
+                    "index": "23",
+                    "reportTime": "2024-05-17T23:42:04.819661Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+                                "unexpectedCount": "1",
+                                "variantHash": "35458c0f9bf50dc7"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+                                "unexpectedCount": "1",
+                                "variantHash": "cb86739c8212539b"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-17T23:05:33.263038Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747658190522473681",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "10372346aa4700e2da306e9925e8568a6b553d43",
+        "position": 1302819,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-17T22:24:25.242745Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "35458c0f9bf50dc7"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_NetError_Redirected_ShouldFallback/All.1",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_CtrlEnter_BadHttps_ShouldFallback/All.1",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "startUnexpectedResultRate": 0.0005994305,
+            "testId": "ninja://chrome/test:interactive_ui_tests/PrerenderOmniboxUIBrowserTest.SameUrlPrerenderingCanBeUsedAgainAfterActivation",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "startUnexpectedResultRate": 0.0005994305,
+            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_BadHttps_Redirected_ShouldFallback/All.1",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "startUnexpectedResultRate": 0.0005994305,
+            "testId": "ninja://chrome/test:interactive_ui_tests/NavigationMetricsRecorderIDNABrowserTest.IDNA2008Metrics",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "startUnexpectedResultRate": 0.0005994305,
+            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_NetError_ShouldFallback/All.1",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "startUnexpectedResultRate": 0.0005994305,
+            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleBrowserTest.UrlTypedWithoutScheme_BadHttps_ShouldFallback/All.1",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T21:00:00Z",
+            "testId": "ninja://chrome/test:interactive_ui_tests/TypedNavigationUpgradeThrottleRedirectBrowserTest.UrlTypedWithoutScheme_GoodHttps_Redirected_ShouldUpgrade/All.1",
+            "variant": {
+                "def": {
+                    "builder": "linux-blink-web-tests-force-accessibility-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "interactive_ui_tests"
+                }
+            },
+            "variantHash": "cb86739c8212539b"
+        }
+    ]
+}

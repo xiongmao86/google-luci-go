@@ -1,0 +1,646 @@
+{
+    "analysisId": "5665007184379904",
+    "builder": {
+        "bucket": "ci",
+        "builder": "mac-osxbeta-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-24T18:44:34.784232Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "cd42ffb1d8dc84aa0bf4df600c1b197faf710dde",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-24T20:16:14.409578Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "Clarify ServiceWorkerClient::context_ is non-null",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564775",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747029303835303569",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "00a9b94075aaa29e6c714902d9d5bc49057b63e7",
+                    "position": 1305541,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:43:50.287618Z",
+                "endTime": "2024-05-24T20:17:01.542667Z",
+                "index": "15",
+                "reportTime": "2024-05-24T20:16:05.068740Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:44:57.021483Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747029304492855681",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "cd42ffb1d8dc84aa0bf4df600c1b197faf710dde",
+                    "position": 1305542,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:43:49.660533Z",
+                "endTime": "2024-05-24T20:16:07.007608Z",
+                "index": "14",
+                "reportTime": "2024-05-24T20:15:12.385402Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "unexpectedCount": "1",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:43:55.548118Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "2f87f942d255018362d63302fc755e400f0a4a0a",
+        "position": 1305556,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-24T20:16:05.368111Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "2f87f942d255018362d63302fc755e400f0a4a0a",
+                    "commitTime": "2024-05-24T07:51:26Z",
+                    "position": "1305556",
+                    "reviewTitle": "[skyvault] Add dummy LocalFilesMigrationMgr class",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554434"
+                },
+                {
+                    "commit": "5ef53c9a2c6c6451d5a98f77a45b832d07b75876",
+                    "commitTime": "2024-05-24T07:45:05Z",
+                    "position": "1305555",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567956"
+                },
+                {
+                    "commit": "62e3a45cabd37b0056a1f3ca8546af952aecb412",
+                    "commitTime": "2024-05-24T07:35:57Z",
+                    "position": "1305554",
+                    "reviewTitle": "Roll V8 from 93b331071e6e to 68b99eadb5c5 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568115"
+                },
+                {
+                    "commit": "9999ef6bdc696e67f48a7ca391388d005e3af9e7",
+                    "commitTime": "2024-05-24T07:34:58Z",
+                    "position": "1305553",
+                    "reviewTitle": "HDR/macOS: Throttle HDR headroom updates",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557783"
+                },
+                {
+                    "commit": "08e69b967ecee1af2b273996a8936c509b7717eb",
+                    "commitTime": "2024-05-24T07:34:49Z",
+                    "position": "1305552",
+                    "reviewTitle": "Roll Catapult from ec40c25bd83f to 6753f1539508 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567481"
+                },
+                {
+                    "commit": "11fbe823bf792e14ab6a1e9e0651a68f37b33edd",
+                    "commitTime": "2024-05-24T07:31:45Z",
+                    "position": "1305551",
+                    "reviewTitle": "Roll Perfetto from c760fc9d7128 to eec08b896c36 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567858"
+                },
+                {
+                    "commit": "099a9069823c0dcbc51efd552e446aac6844e815",
+                    "commitTime": "2024-05-24T07:28:39Z",
+                    "position": "1305550",
+                    "reviewTitle": "Roll devtools-internal from c6c13711b3b1 to fcae0fb80b4e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568114"
+                },
+                {
+                    "commit": "ccb85d887df1cf1785b97c8892ac416b6ca08208",
+                    "commitTime": "2024-05-24T07:25:09Z",
+                    "position": "1305549",
+                    "reviewTitle": "Roll Cros Components from 9463f5ac9c67 to 5de2a5548dad",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567207"
+                },
+                {
+                    "commit": "47c232b9c0a9c24760c98d3958623e35d504cbd0",
+                    "commitTime": "2024-05-24T07:11:30Z",
+                    "position": "1305548",
+                    "reviewTitle": "Roll clank/internal/apps from ca14db269975 to 206db9740f52 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568789"
+                },
+                {
+                    "commit": "0e12f1d2cea96b785c56b69a75049d7262d7ec5e",
+                    "commitTime": "2024-05-24T07:11:12Z",
+                    "position": "1305547",
+                    "reviewTitle": "Roll Amd64 AFDO from 127.0.6485.0_rc-r2-merged to 127.0.6497.0_rc-r1-merged",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568112"
+                },
+                {
+                    "commit": "ab70984b1c6ef1ee224cf95415b8c2f772a804a9",
+                    "commitTime": "2024-05-24T07:04:34Z",
+                    "position": "1305546",
+                    "reviewTitle": "Prerender: Set PreloadingAttemptImpl::is_accurate_prerendering_ when No-Vary-Search is used",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5565290"
+                },
+                {
+                    "commit": "0f201385013f29ec1531e471adbf24bcf6fb77f5",
+                    "commitTime": "2024-05-24T06:59:56Z",
+                    "position": "1305545",
+                    "reviewTitle": "[text-box-trim] Add tests for multi-col",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564105"
+                },
+                {
+                    "commit": "1daa08898eedcd1371baaa095c129cf56bbff3da",
+                    "commitTime": "2024-05-24T06:56:01Z",
+                    "position": "1305544",
+                    "reviewTitle": "Add metrics for TabResumption in magic stack",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515097"
+                },
+                {
+                    "commit": "4f0efe0b616f3fb603ab52a72f77e78b737d74f6",
+                    "commitTime": "2024-05-24T06:53:58Z",
+                    "position": "1305543",
+                    "reviewTitle": "Roll libcxxabi from 5067b87e93fc to ba370858669b (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567486"
+                },
+                {
+                    "commit": "cd42ffb1d8dc84aa0bf4df600c1b197faf710dde",
+                    "commitTime": "2024-05-24T06:53:02Z",
+                    "position": "1305542",
+                    "reviewTitle": "Clarify ServiceWorkerClient::context_ is non-null",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564775"
+                },
+                {
+                    "commit": "00a9b94075aaa29e6c714902d9d5bc49057b63e7",
+                    "commitTime": "2024-05-24T06:52:18Z",
+                    "position": "1305541",
+                    "reviewTitle": "Roll submodule preinstalled_web_apps/internal to head (03fbcb9)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561170"
+                },
+                {
+                    "commit": "3411b03966f3fe65a4c408df2ca82f92b78e6233",
+                    "commitTime": "2024-05-24T06:51:45Z",
+                    "position": "1305540",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567961"
+                },
+                {
+                    "commit": "c21016612246b38a054f5d5e2cc25ca32615ec43",
+                    "commitTime": "2024-05-24T06:49:55Z",
+                    "position": "1305539",
+                    "reviewTitle": "PA: Disable freelist dispatcher on Mac PGO bots",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553656"
+                },
+                {
+                    "commit": "a182e92af0d61caa4ecb061ff4375d5f34a83b88",
+                    "commitTime": "2024-05-24T06:45:49Z",
+                    "position": "1305538",
+                    "reviewTitle": "[lacros skew tests] Refresh skew tests for M127",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564850"
+                },
+                {
+                    "commit": "4ecbc8d3f070bdd8cf3000d734c98dda17d01eee",
+                    "commitTime": "2024-05-24T06:44:00Z",
+                    "position": "1305537",
+                    "reviewTitle": "Roll ash/webui/conch from 670fa8695ce7 to 9e09c30eb224 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567485"
+                },
+                {
+                    "commit": "eeed6a2f079b630d1805a402844bfd0a8be5773c",
+                    "commitTime": "2024-05-24T06:42:26Z",
+                    "position": "1305536",
+                    "reviewTitle": "[Mahi] Extract contents from a11y updates",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561887"
+                },
+                {
+                    "commit": "3b61e5143807d4efd97a67d930e91b54e9c3d2dd",
+                    "commitTime": "2024-05-24T06:42:07Z",
+                    "position": "1305535",
+                    "reviewTitle": "Avoid time zone changes from TimeZoneMonitor in test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542444"
+                },
+                {
+                    "commit": "fde33b7794afe688d6f4f3770758f6305c123d5d",
+                    "commitTime": "2024-05-24T06:32:19Z",
+                    "position": "1305534",
+                    "reviewTitle": "Roll Dawn from b3f3ed0bf2dd to aadd6b7ab7ad (7 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567994"
+                },
+                {
+                    "commit": "25ad0311f1062df4c4d471a35a67575de225f941",
+                    "commitTime": "2024-05-24T06:27:43Z",
+                    "position": "1305533",
+                    "reviewTitle": "Make BlackFullscreenOptimization work with mask candidates",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544710"
+                },
+                {
+                    "commit": "ebb948a6007afaecb459818a5ef2da78ba0d1908",
+                    "commitTime": "2024-05-24T06:25:05Z",
+                    "position": "1305532",
+                    "reviewTitle": "Revert \"RubyLB: Delay appending kFloating InlineItems\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5565289"
+                },
+                {
+                    "commit": "5ccb4175ef1e90523e412fe346c03153ada50555",
+                    "commitTime": "2024-05-24T06:16:44Z",
+                    "position": "1305531",
+                    "reviewTitle": "Roll Manifest Merger from let00MLFVBLhc9quE... to EBQZXvDztclHzavY9...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567957"
+                },
+                {
+                    "commit": "6a60be3ee5ebef64124487770df36b99efae87c3",
+                    "commitTime": "2024-05-24T06:13:21Z",
+                    "position": "1305530",
+                    "reviewTitle": "Roll Android Lint from fO3M-NE8wo3JakGgw... to 802fuDf2tCI5HIcMN...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567854"
+                },
+                {
+                    "commit": "107d40de8d90593d266fcf3d8bd9bca3366d1e1c",
+                    "commitTime": "2024-05-24T06:11:19Z",
+                    "position": "1305529",
+                    "reviewTitle": "Enable run_cft for builders using vmlab.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562207"
+                },
+                {
+                    "commit": "bfe16f8e6f4498808b00ed50f3f77f9066d947d5",
+                    "commitTime": "2024-05-24T06:03:34Z",
+                    "position": "1305528",
+                    "reviewTitle": "Roll Skia from 0a5870c8a4b4 to 447b7a9db1a7 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567998"
+                },
+                {
+                    "commit": "51bc97967075136d23f5dd8970093da2e7123a2a",
+                    "commitTime": "2024-05-24T05:56:08Z",
+                    "position": "1305527",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567852"
+                },
+                {
+                    "commit": "cc68b665f5028de9455b80b2c9ba3d45e6583e4d",
+                    "commitTime": "2024-05-24T05:46:29Z",
+                    "position": "1305526",
+                    "reviewTitle": "Perform different actions for different results in different contexts.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567670"
+                },
+                {
+                    "commit": "b425c496a4657dfa8194279be4666c2481ee90bd",
+                    "commitTime": "2024-05-24T05:44:06Z",
+                    "position": "1305525",
+                    "reviewTitle": "Roll clank/internal/apps from 0f4fe1a0227d to ca14db269975 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568111"
+                },
+                {
+                    "commit": "616779016466f2557b2bf9e99ed80b32642bb276",
+                    "commitTime": "2024-05-24T05:43:59Z",
+                    "position": "1305524",
+                    "reviewTitle": "Roll Arm AFDO from 127.0.6485.0_rc-r2-merged to 127.0.6497.0_rc-r1-merged",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567855"
+                },
+                {
+                    "commit": "982d6aeb6606f80c3b710a1815419c8347fe8de7",
+                    "commitTime": "2024-05-24T05:40:39Z",
+                    "position": "1305523",
+                    "reviewTitle": "Roll devtools-internal from 448c1fe066d2 to c6c13711b3b1 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567995"
+                },
+                {
+                    "commit": "3d987d02f607d884d68ba80b19271bcb9a633d12",
+                    "commitTime": "2024-05-24T05:39:46Z",
+                    "position": "1305522",
+                    "reviewTitle": "[TabStripModelRefactor] Refactor the Remove Workflow to allow for easier migration to using TabCollection.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564714"
+                },
+                {
+                    "commit": "09b7f1d1edeb1e792021e59dc0f02f56eeee1ae3",
+                    "commitTime": "2024-05-24T05:32:51Z",
+                    "position": "1305521",
+                    "reviewTitle": "WebView: Follow-up on the comment of ShouldAllowPartialParamMismatchOfPrerender2",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539109"
+                },
+                {
+                    "commit": "e1c209247fe1da640a02e384578be7c01221ab76",
+                    "commitTime": "2024-05-24T05:31:02Z",
+                    "position": "1305520",
+                    "reviewTitle": "Don't apply visual properties to a widget being detached",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564846"
+                },
+                {
+                    "commit": "3f87ae66cd27dc309ba53fba24eef32cd115a0fb",
+                    "commitTime": "2024-05-24T05:29:49Z",
+                    "position": "1305519",
+                    "reviewTitle": "Refactors helper methods related to rounded-display mask textures",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548658"
+                },
+                {
+                    "commit": "17a0684a37a8513c6e15c4ace064acc9ba48e314",
+                    "commitTime": "2024-05-24T05:28:28Z",
+                    "position": "1305518",
+                    "reviewTitle": "Roll clank/internal/apps from 0e156b9727e1 to 0f4fe1a0227d (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568071"
+                },
+                {
+                    "commit": "36605e49ffd7485062899e5b6da78cfadc15f60f",
+                    "commitTime": "2024-05-24T05:25:19Z",
+                    "position": "1305517",
+                    "reviewTitle": "[gardener] Disable flaky target `DemoIntegrationTest.NewTab`",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564948"
+                },
+                {
+                    "commit": "5edaa3bb2820e346ed3bdb995151896b8bf1ae68",
+                    "commitTime": "2024-05-24T05:22:24Z",
+                    "position": "1305516",
+                    "reviewTitle": "fix link error of optimization_guide_gpu_unittests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567569"
+                },
+                {
+                    "commit": "fc78f643480eee182e2d9242d1b45298b8bdc8e6",
+                    "commitTime": "2024-05-24T05:21:56Z",
+                    "position": "1305515",
+                    "reviewTitle": "Enable MSan eager checks in C++",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5493242"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "877302bbb44a7e2899008bf9415ed0fc5f05a09e",
+                "commitTime": "2024-05-24T05:12:21Z",
+                "position": "1305514",
+                "reviewTitle": "Enable unsafe buffers checks on content/browser/renderer_host",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544943"
+            }
+        },
+        "endTime": "2024-05-24T19:43:49.202175Z",
+        "reruns": [
+            {
+                "bbid": "8747033026295861505",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4f0efe0b616f3fb603ab52a72f77e78b737d74f6",
+                    "position": 1305543,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T18:44:40.272469Z",
+                "endTime": "2024-05-24T19:14:55.198823Z",
+                "index": "13",
+                "reportTime": "2024-05-24T19:13:56.334954Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "unexpectedCount": "1",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T18:44:46.792669Z"
+            },
+            {
+                "bbid": "8747033025590487425",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "bfe16f8e6f4498808b00ed50f3f77f9066d947d5",
+                    "position": 1305528,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T18:44:40.945633Z",
+                "endTime": "2024-05-24T19:14:53.448349Z",
+                "index": "28",
+                "reportTime": "2024-05-24T19:13:54.148647Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T18:44:46.694737Z"
+            },
+            {
+                "bbid": "8747031187036572625",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "3b61e5143807d4efd97a67d930e91b54e9c3d2dd",
+                    "position": 1305535,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:13:54.326118Z",
+                "endTime": "2024-05-24T19:25:09.775301Z",
+                "index": "21",
+                "reportTime": "2024-05-24T19:24:11.183513Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:15:02.353472Z"
+            },
+            {
+                "bbid": "8747031184738718385",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c21016612246b38a054f5d5e2cc25ca32615ec43",
+                    "position": 1305539,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:13:56.518815Z",
+                "endTime": "2024-05-24T19:35:02.811068Z",
+                "index": "17",
+                "reportTime": "2024-05-24T19:34:06.020432Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:15:03.948394Z"
+            },
+            {
+                "bbid": "8747030540064952849",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "00a9b94075aaa29e6c714902d9d5bc49057b63e7",
+                    "position": 1305541,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:24:11.326640Z",
+                "endTime": "2024-05-24T19:34:24.434710Z",
+                "index": "15",
+                "reportTime": "2024-05-24T19:33:23.923151Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:25:18.613477Z"
+            },
+            {
+                "bbid": "8747029960471231105",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "cd42ffb1d8dc84aa0bf4df600c1b197faf710dde",
+                    "position": 1305542,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:33:24.070667Z",
+                "endTime": "2024-05-24T19:44:48.419573Z",
+                "index": "14",
+                "reportTime": "2024-05-24T19:43:48.958166Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                            "unexpectedCount": "1",
+                            "variantHash": "967e818d6e987fd3"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:34:33.166017Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-24T18:44:35.225510Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "cd42ffb1d8dc84aa0bf4df600c1b197faf710dde",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-24T20:16:14.409578Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "Clarify ServiceWorkerClient::context_ is non-null",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564775",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747029303835303569",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "00a9b94075aaa29e6c714902d9d5bc49057b63e7",
+                        "position": 1305541,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T19:43:50.287618Z",
+                    "endTime": "2024-05-24T20:17:01.542667Z",
+                    "index": "15",
+                    "reportTime": "2024-05-24T20:16:05.068740Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                                "variantHash": "967e818d6e987fd3"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T19:44:57.021483Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747029304492855681",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "cd42ffb1d8dc84aa0bf4df600c1b197faf710dde",
+                        "position": 1305542,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T19:43:49.660533Z",
+                    "endTime": "2024-05-24T20:16:07.007608Z",
+                    "index": "14",
+                    "reportTime": "2024-05-24T20:15:12.385402Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+                                "unexpectedCount": "1",
+                                "variantHash": "967e818d6e987fd3"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T19:43:55.548118Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747073784616870721",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "877302bbb44a7e2899008bf9415ed0fc5f05a09e",
+        "position": 1305514,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-24T18:44:34.998991Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-24T07:00:00Z",
+            "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+            "variant": {
+                "def": {
+                    "builder": "mac-osxbeta-rel",
+                    "os": "Mac-14",
+                    "test_suite": "content_unittests"
+                }
+            },
+            "variantHash": "967e818d6e987fd3"
+        }
+    ]
+}

@@ -1,0 +1,62 @@
+{
+    "duration": "1.647s",
+    "name": "invocations/task-chromium-swarm.appspot.com-698c844a9f69db11/tests/ninja:%2F%2F:headless_shell_wpt%2Fexternal%2Fwpt%2Fcss%2Fcss-page%2Fpage-left-right-002-print.html/results/eeb5b05b-00168",
+    "resultId": "eeb5b05b-00168",
+    "status": "FAIL",
+    "summaryHtml": "<p><strong>This WPT was run against <code>chrome</code> using <code>chromedriver</code>. See <a href=\"https://chromium.googlesource.com/chromium/src/+/HEAD/docs/testing/run_web_platform_tests.md\">these instructions</a> about running these tests locally and triaging failures.</strong></p><p><a href=\"https://wpt.fyi/results/css%2Fcss-page%2Fpage-left-right-002-print.html?label=experimental&label=master&aligned\">Latest wpt.fyi results</a></p><h3>crash_log</h3><p><text-artifact artifact-id=\"crash_log\"/></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Blink>Layout>Printing"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456464"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "step_name",
+            "value": "headless_shell_wpt_tests on Mac-13"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "style-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "external/wpt/css/css-page/page-left-right-002-print.html"
+        },
+        {
+            "key": "typ_expectation",
+            "value": "PASS"
+        }
+    ],
+    "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456464"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/external/wpt/css/css-page/page-left-right-002-print.html",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "external/wpt/css/css-page/page-left-right-002-print.html"
+    },
+    "variant": {
+        "def": {
+            "builder": "mac13-wpt-chromium-rel",
+            "os": "Mac-13",
+            "test_suite": "headless_shell_wpt_tests"
+        }
+    },
+    "variantHash": "5e078b1dc24f80bc"
+}

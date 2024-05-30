@@ -1,0 +1,117 @@
+{
+    "duration": "31.225454s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69d1b8e08857e111/tests/ninja:%2F%2F:blink_web_tests%2Finspector-protocol%2Fdebugger%2Fdebugger-evaluate-in-worker-while-pause-in-page.js/results/89910af0-07130",
+    "resultId": "89910af0-07130",
+    "status": "ABORT",
+    "summaryHtml": "<h3>command</h3><p><text-artifact artifact-id=\"command\" /></p>\n<h3>stderr</h3><p><text-artifact artifact-id=\"stderr\" /></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Blink"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456407"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Slow"
+        },
+        {
+            "key": "step_name",
+            "value": "blink_web_tests on Mac-14"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "devtools-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js"
+        },
+        {
+            "key": "typ_tag",
+            "value": "arm64"
+        },
+        {
+            "key": "typ_tag",
+            "value": "mac"
+        },
+        {
+            "key": "typ_tag",
+            "value": "mac14-arm64"
+        },
+        {
+            "key": "typ_tag",
+            "value": "release"
+        },
+        {
+            "key": "web_tests_base_timeout",
+            "value": "6"
+        },
+        {
+            "key": "web_tests_device_failed",
+            "value": "False"
+        },
+        {
+            "key": "web_tests_flag_specific_config_name"
+        },
+        {
+            "key": "web_tests_result_type",
+            "value": "TIMEOUT"
+        },
+        {
+            "key": "web_tests_test_type",
+            "value": "text"
+        },
+        {
+            "key": "web_tests_test_was_slow",
+            "value": "true"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "NeverFixTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "SlowTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "StaleTestExpectations"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "TestExpectations"
+        }
+    ],
+    "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456407"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js"
+    },
+    "variant": {
+        "def": {
+            "builder": "mac14-arm64-rel-tests",
+            "os": "Mac-14",
+            "test_suite": "blink_web_tests"
+        }
+    },
+    "variantHash": "fd4ea9131c944098"
+}

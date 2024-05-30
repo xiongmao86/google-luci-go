@@ -1,0 +1,359 @@
+{
+    "analysisId": "5956831522324480",
+    "builder": {
+        "bucket": "ci",
+        "builder": "win11-arm64-dbg-tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-25T22:19:25.078127Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "69a72962dd0aa509f921627fd4167d381759f752",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-25T23:42:56.917165Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "[lensoverlay] Send filter and platform, and update lns_mode text",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571130",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8746926627484835201",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d8a46201be8c66ee8222c61e2c30acc5cdfbb5a1",
+                    "position": 1306108,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-25T22:55:50.085931Z",
+                "endTime": "2024-05-25T23:43:36.900330Z",
+                "index": "1",
+                "reportTime": "2024-05-25T23:42:49.938494Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                            "variantHash": "95d79e522492cdbb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-25T22:59:01.683791Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8746926628187484065",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "69a72962dd0aa509f921627fd4167d381759f752",
+                    "position": 1306109,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-25T22:55:49.415226Z",
+                "endTime": "2024-05-25T23:39:29.000487Z",
+                "index": "0",
+                "reportTime": "2024-05-25T23:38:38.044690Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                            "unexpectedCount": "1",
+                            "variantHash": "95d79e522492cdbb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-25T22:56:33.874169Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "69a72962dd0aa509f921627fd4167d381759f752",
+        "position": 1306109,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-25T23:42:50.216285Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "69a72962dd0aa509f921627fd4167d381759f752",
+                    "commitTime": "2024-05-25T17:02:06Z",
+                    "position": "1306109",
+                    "reviewTitle": "[lensoverlay] Send filter and platform, and update lns_mode text",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571130"
+                },
+                {
+                    "commit": "d8a46201be8c66ee8222c61e2c30acc5cdfbb5a1",
+                    "commitTime": "2024-05-25T16:56:22Z",
+                    "position": "1306108",
+                    "reviewTitle": "Automatic update from google3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571555"
+                },
+                {
+                    "commit": "3c9c86ff24de631df129fbac440553c25244725f",
+                    "commitTime": "2024-05-25T16:55:51Z",
+                    "position": "1306107",
+                    "reviewTitle": "Roll libcxxabi from ba370858669b to b663b9c4c554 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570097"
+                },
+                {
+                    "commit": "528dee09bbb21db0cb44e0290c13ea0755ca54d0",
+                    "commitTime": "2024-05-25T16:42:10Z",
+                    "position": "1306106",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570098"
+                },
+                {
+                    "commit": "4479d15ed9c3792e33698302d705a552f2c835a4",
+                    "commitTime": "2024-05-25T16:37:38Z",
+                    "position": "1306105",
+                    "reviewTitle": "Roll libunwind from e0a4f3561e7f to 8c5b97194191 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571265"
+                },
+                {
+                    "commit": "7a2064e5228f5be9991a6fc141845a70e652f751",
+                    "commitTime": "2024-05-25T16:37:15Z",
+                    "position": "1306104",
+                    "reviewTitle": "Roll clank/internal/apps from a276aa32d70a to d62b248b84ad (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571984"
+                },
+                {
+                    "commit": "eff0a7badd348a5ace54cba123b0b7a9842daaaf",
+                    "commitTime": "2024-05-25T16:36:14Z",
+                    "position": "1306103",
+                    "reviewTitle": "Roll Help App from -K2k3F-xXYyWr-F2u... to iyraXlzqly3q7btdZ...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571770"
+                },
+                {
+                    "commit": "3e6b6d5141bbc78afc2fccfdfc390f16ca698493",
+                    "commitTime": "2024-05-25T16:36:03Z",
+                    "position": "1306102",
+                    "reviewTitle": "Revert \"Don't apply visual properties to a widget being detached\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571554"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "6c348e3639d35ed16dea2c7428bcc705a07954c3",
+                "commitTime": "2024-05-25T15:15:45Z",
+                "position": "1306101",
+                "reviewTitle": "Roll androidx from GYY2dMQz7UxjAMZC_... to CnRqXy4ZpY6oyJF3w...",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571112"
+            }
+        },
+        "endTime": "2024-05-25T22:55:49.059563Z",
+        "reruns": [
+            {
+                "bbid": "8746928913996397105",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "3c9c86ff24de631df129fbac440553c25244725f",
+                    "position": 1306107,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-25T22:19:29.498857Z",
+                "endTime": "2024-05-25T22:47:25.812860Z",
+                "index": "2",
+                "reportTime": "2024-05-25T22:46:32.418341Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                            "variantHash": "95d79e522492cdbb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-25T22:19:36.118310Z"
+            },
+            {
+                "bbid": "8746928913325671969",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7a2064e5228f5be9991a6fc141845a70e652f751",
+                    "position": 1306104,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-25T22:19:30.138546Z",
+                "endTime": "2024-05-25T22:47:36.324871Z",
+                "index": "5",
+                "reportTime": "2024-05-25T22:47:04.188515Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                            "variantHash": "95d79e522492cdbb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-25T22:19:37.136406Z"
+            },
+            {
+                "bbid": "8746927211896184225",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d8a46201be8c66ee8222c61e2c30acc5cdfbb5a1",
+                    "position": 1306108,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-25T22:46:32.747749Z",
+                "endTime": "2024-05-25T22:56:25.614753Z",
+                "index": "1",
+                "reportTime": "2024-05-25T22:55:48.878347Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                            "variantHash": "95d79e522492cdbb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-25T22:47:34.120682Z"
+            },
+            {
+                "bbid": "8746927178623532545",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "69a72962dd0aa509f921627fd4167d381759f752",
+                    "position": 1306109,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-25T22:47:04.478291Z",
+                "endTime": "2024-05-25T22:58:53.141618Z",
+                "index": "0",
+                "reportTime": "2024-05-25T22:58:20.041578Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                            "variantHash": "95d79e522492cdbb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-25T22:47:44.976937Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-25T22:19:25.403931Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "69a72962dd0aa509f921627fd4167d381759f752",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-25T23:42:56.917165Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "[lensoverlay] Send filter and platform, and update lns_mode text",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571130",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8746926627484835201",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "d8a46201be8c66ee8222c61e2c30acc5cdfbb5a1",
+                        "position": 1306108,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-25T22:55:50.085931Z",
+                    "endTime": "2024-05-25T23:43:36.900330Z",
+                    "index": "1",
+                    "reportTime": "2024-05-25T23:42:49.938494Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                                "variantHash": "95d79e522492cdbb"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-25T22:59:01.683791Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8746926628187484065",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "69a72962dd0aa509f921627fd4167d381759f752",
+                        "position": 1306109,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-25T22:55:49.415226Z",
+                    "endTime": "2024-05-25T23:39:29.000487Z",
+                    "index": "0",
+                    "reportTime": "2024-05-25T23:38:38.044690Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+                                "unexpectedCount": "1",
+                                "variantHash": "95d79e522492cdbb"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-25T22:56:33.874169Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8746940993636275937",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "6c348e3639d35ed16dea2c7428bcc705a07954c3",
+        "position": 1306101,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-25T22:19:25.288295Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-25T19:00:00Z",
+            "startUnexpectedResultRate": 0.0022371365,
+            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+            "variant": {
+                "def": {
+                    "builder": "win11-arm64-dbg-tests",
+                    "os": "Windows-11",
+                    "test_suite": "sync_integration_tests"
+                }
+            },
+            "variantHash": "95d79e522492cdbb"
+        }
+    ]
+}

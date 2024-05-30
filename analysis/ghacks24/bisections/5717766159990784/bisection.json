@@ -1,0 +1,587 @@
+{
+    "analysisId": "5717766159990784",
+    "builder": {
+        "bucket": "ci",
+        "builder": "linux-wpt-chromium-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-24T21:04:27.402365Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "e116a25c491b86baf2482bb96e0aa9bf9dd9096a",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-24T22:12:44.442036Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "Import wpt@a48548e4db69188a390d50dc9b2bc40f41c7f356",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570325",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747021837943990225",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d0faee843114c1abc86878497931437b9826838e",
+                    "position": 1305843,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:42:30.316213Z",
+                "endTime": "2024-05-24T22:13:14.577132Z",
+                "index": "18",
+                "reportTime": "2024-05-24T22:12:35.677786Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:42:37.106976Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747021838775626529",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e116a25c491b86baf2482bb96e0aa9bf9dd9096a",
+                    "position": 1305844,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:42:29.523770Z",
+                "endTime": "2024-05-24T22:10:45.616054Z",
+                "index": "17",
+                "reportTime": "2024-05-24T22:10:15.759017Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:42:35.690501Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "6e791c7af2ae243fbf8764678ba59b87b58db026",
+        "position": 1305861,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-24T22:12:35.970547Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "6e791c7af2ae243fbf8764678ba59b87b58db026",
+                    "commitTime": "2024-05-24T19:24:24Z",
+                    "position": "1305861",
+                    "reviewTitle": "OHTTP key fetch failure should not affect the backoff of hash realtime lookup",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563412"
+                },
+                {
+                    "commit": "9c9a4223f4943e1c6b893712b5d7ae8400845ad9",
+                    "commitTime": "2024-05-24T19:23:17Z",
+                    "position": "1305860",
+                    "reviewTitle": "[Chime] Add metric for token retreival result",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560626"
+                },
+                {
+                    "commit": "fc6e67e18be5bcf70d2d474639a121da364170e1",
+                    "commitTime": "2024-05-24T19:22:23Z",
+                    "position": "1305859",
+                    "reviewTitle": "Fix crash when opening <select> in content_shell.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564193"
+                },
+                {
+                    "commit": "40318fb0e7e3e25d7164f747f54eb059743d5769",
+                    "commitTime": "2024-05-24T19:22:11Z",
+                    "position": "1305858",
+                    "reviewTitle": "Check that app is installed in SetUserDisplayModeCommand.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568877"
+                },
+                {
+                    "commit": "7d2efd6b0d99eaa32776ea2e5449ef22a0a6bb4b",
+                    "commitTime": "2024-05-24T19:21:15Z",
+                    "position": "1305857",
+                    "reviewTitle": "[ios] Add SetUpList Continuation notif strings and enum type",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570009"
+                },
+                {
+                    "commit": "938f1e9716682ad646dfa3144edcd7494ca49e4b",
+                    "commitTime": "2024-05-24T19:21:02Z",
+                    "position": "1305856",
+                    "reviewTitle": "[SubresourceCleanup] Remove request_destination_ from SafeBrowsingUrlCheckerImpl",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556315"
+                },
+                {
+                    "commit": "1b35c32849c3e5b7e68fef12ce46bb1cf71a6324",
+                    "commitTime": "2024-05-24T19:20:07Z",
+                    "position": "1305855",
+                    "reviewTitle": "Enable migrate stale tabs in TabState FlatBuffer field trial",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570932"
+                },
+                {
+                    "commit": "2bca17084256a7a3c5fa1306a7d431561890df9a",
+                    "commitTime": "2024-05-24T19:19:01Z",
+                    "position": "1305854",
+                    "reviewTitle": "Turn off OriginKeyedProcessesByDefault in some VTSs.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569966"
+                },
+                {
+                    "commit": "021531da9908f314196c5a6022d5f2a65e7b680e",
+                    "commitTime": "2024-05-24T19:17:58Z",
+                    "position": "1305853",
+                    "reviewTitle": "[PDF Ink Signatures] Replace PdfInkBrush fields used only for testing",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563510"
+                },
+                {
+                    "commit": "bd80c89d1011978054d0d7c8ff4ea2f26a31394a",
+                    "commitTime": "2024-05-24T19:17:28Z",
+                    "position": "1305852",
+                    "reviewTitle": "[PDF Ink Signatures] Avoid creating empty InkInProgressStrokes",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564241"
+                },
+                {
+                    "commit": "704d9c636f7b675429607c12274688f6838f5155",
+                    "commitTime": "2024-05-24T19:16:42Z",
+                    "position": "1305851",
+                    "reviewTitle": "libgestures_glue: remove deprecated screen_x/y_dpi fields",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564726"
+                },
+                {
+                    "commit": "9c693f1d4cbab075ce4823a2e637b62866f15e26",
+                    "commitTime": "2024-05-24T19:16:18Z",
+                    "position": "1305850",
+                    "reviewTitle": "Fix race in tab group dialog by blocking touch events.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561293"
+                },
+                {
+                    "commit": "62514646226bb812a45ac8955c012dd3a0c48f38",
+                    "commitTime": "2024-05-24T19:15:01Z",
+                    "position": "1305849",
+                    "reviewTitle": "Add LocalStateReportingSettings",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568337"
+                },
+                {
+                    "commit": "b448609f5805b6b1e3b79a6c99f50c8a1108db13",
+                    "commitTime": "2024-05-24T19:14:18Z",
+                    "position": "1305848",
+                    "reviewTitle": "Add metrics for compose",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555661"
+                },
+                {
+                    "commit": "a2dd844ba8c466aa0834fe9d97f4811c9676e754",
+                    "commitTime": "2024-05-24T19:12:58Z",
+                    "position": "1305847",
+                    "reviewTitle": "[media] Add WrapExternalGpuMemoryBuffer variant for wrapping single SI",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570268"
+                },
+                {
+                    "commit": "41a880f5ffdda908c6341d6c5320de1027adaab6",
+                    "commitTime": "2024-05-24T19:12:47Z",
+                    "position": "1305846",
+                    "reviewTitle": "p13n: remove non-jelly code in wallpaper components",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563395"
+                },
+                {
+                    "commit": "48fd1f6c75c81c5caea007d6a674d6ca8d01c68e",
+                    "commitTime": "2024-05-24T19:11:23Z",
+                    "position": "1305845",
+                    "reviewTitle": "Add histogram to record user affiliation status on policy fetches.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564406"
+                },
+                {
+                    "commit": "e116a25c491b86baf2482bb96e0aa9bf9dd9096a",
+                    "commitTime": "2024-05-24T19:10:37Z",
+                    "position": "1305844",
+                    "reviewTitle": "Import wpt@a48548e4db69188a390d50dc9b2bc40f41c7f356",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570325"
+                },
+                {
+                    "commit": "d0faee843114c1abc86878497931437b9826838e",
+                    "commitTime": "2024-05-24T19:09:37Z",
+                    "position": "1305843",
+                    "reviewTitle": "Bump expiry of local sync histograms.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570387"
+                },
+                {
+                    "commit": "29db68f11c12af42382c23fbd407967f5ce15919",
+                    "commitTime": "2024-05-24T19:09:28Z",
+                    "position": "1305842",
+                    "reviewTitle": "[Mahi] Update RefreshBannerView show animation",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5567094"
+                },
+                {
+                    "commit": "35f456abb3f9d256e2a60e8a3a07b7da2365c94e",
+                    "commitTime": "2024-05-24T19:07:47Z",
+                    "position": "1305841",
+                    "reviewTitle": "p13n: remove non-jelly code in avatar components",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564506"
+                },
+                {
+                    "commit": "b5a28d03744d3d2fa193e83d69d46d90b2fb916c",
+                    "commitTime": "2024-05-24T19:06:08Z",
+                    "position": "1305840",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570686"
+                },
+                {
+                    "commit": "a7883fee431fe6a32c887024967e0273b5291b0e",
+                    "commitTime": "2024-05-24T19:00:51Z",
+                    "position": "1305839",
+                    "reviewTitle": "Reland \"Roll V8 from 93b331071e6e to 68b99eadb5c5 (2 revisions)\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570376"
+                },
+                {
+                    "commit": "22084efa368780af0f7ae1e7d99b7773dca4d842",
+                    "commitTime": "2024-05-24T18:57:14Z",
+                    "position": "1305838",
+                    "reviewTitle": "[Fuchsia] Remove content_browsertests ci_only from fuchsia-arm64",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562363"
+                },
+                {
+                    "commit": "45b29f836eca2abba7db93c37b1ae80ae0a5c11e",
+                    "commitTime": "2024-05-24T18:55:06Z",
+                    "position": "1305837",
+                    "reviewTitle": "[iOS] Font adjustment for KA upgrade",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568375"
+                },
+                {
+                    "commit": "040686c3943f5030383a3ee6b0677e957fb5a298",
+                    "commitTime": "2024-05-24T18:52:16Z",
+                    "position": "1305836",
+                    "reviewTitle": "[Android] Disable TabGridDialogTest#testDataSharing",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568935"
+                },
+                {
+                    "commit": "ee1809ecef0ff40f195991971db33308b6248b25",
+                    "commitTime": "2024-05-24T18:51:25Z",
+                    "position": "1305835",
+                    "reviewTitle": "Disable AppHeaderCoordinatorBrowserTest#testRecreateActivitiesInDesktopWindow",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570409"
+                },
+                {
+                    "commit": "f398e3c01a5a17de5f3dd964db63dc590ed785e1",
+                    "commitTime": "2024-05-24T18:46:21Z",
+                    "position": "1305834",
+                    "reviewTitle": "Replace StringPiece with std::string_view in //components/safe_browsing",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553601"
+                },
+                {
+                    "commit": "21ef780a749cbd1f43de6565bff4f5ba14d35325",
+                    "commitTime": "2024-05-24T18:35:44Z",
+                    "position": "1305833",
+                    "reviewTitle": "Roll Media App from cPs0W6yHeN4h0Oj96... to YfyMqOahb3g5D-DiP...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569081"
+                },
+                {
+                    "commit": "ae90da67c28b4f4a45056e6f4cbf89ed04f8cd43",
+                    "commitTime": "2024-05-24T18:35:20Z",
+                    "position": "1305832",
+                    "reviewTitle": "[MappableSI] Update MFVEA to use",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560363"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "79ad0df9417a1f4ca14b38be974f1c6f39279eed",
+                "commitTime": "2024-05-24T18:33:01Z",
+                "position": "1305831",
+                "reviewTitle": "Roll either: 1.11.0 => 1.12.0 in //third_party/rust.",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555783"
+            }
+        },
+        "endTime": "2024-05-24T21:42:29.289890Z",
+        "reruns": [
+            {
+                "bbid": "8747024226602085761",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "bd80c89d1011978054d0d7c8ff4ea2f26a31394a",
+                    "position": 1305852,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:04:32.314961Z",
+                "endTime": "2024-05-24T21:26:43.209733Z",
+                "index": "9",
+                "reportTime": "2024-05-24T21:26:26.501626Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:04:38.829166Z"
+            },
+            {
+                "bbid": "8747024225906748465",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "35f456abb3f9d256e2a60e8a3a07b7da2365c94e",
+                    "position": 1305841,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:04:32.977929Z",
+                "endTime": "2024-05-24T21:27:19.438503Z",
+                "index": "20",
+                "reportTime": "2024-05-24T21:26:56.652026Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:04:39.484316Z"
+            },
+            {
+                "bbid": "8747022848378377105",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "41a880f5ffdda908c6341d6c5320de1027adaab6",
+                    "position": 1305846,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:26:26.690164Z",
+                "endTime": "2024-05-24T21:34:28.702759Z",
+                "index": "15",
+                "reportTime": "2024-05-24T21:34:12.411525Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:26:50.584817Z"
+            },
+            {
+                "bbid": "8747022816791756193",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "62514646226bb812a45ac8955c012dd3a0c48f38",
+                    "position": 1305849,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:26:56.814099Z",
+                "endTime": "2024-05-24T21:34:18.500496Z",
+                "index": "12",
+                "reportTime": "2024-05-24T21:33:57.449336Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:27:27.359235Z"
+            },
+            {
+                "bbid": "8747022375586523297",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d0faee843114c1abc86878497931437b9826838e",
+                    "position": 1305843,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:33:57.580312Z",
+                "endTime": "2024-05-24T21:42:49.875995Z",
+                "index": "18",
+                "reportTime": "2024-05-24T21:42:29.105062Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:34:26.186777Z"
+            },
+            {
+                "bbid": "8747022359854206065",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e116a25c491b86baf2482bb96e0aa9bf9dd9096a",
+                    "position": 1305844,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:34:12.583393Z",
+                "endTime": "2024-05-24T21:40:58.205841Z",
+                "index": "17",
+                "reportTime": "2024-05-24T21:40:42.269529Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:34:36.057103Z"
+            },
+            {
+                "bbid": "8747021950794351329",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "29db68f11c12af42382c23fbd407967f5ce15919",
+                    "position": 1305842,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T21:40:42.693225Z",
+                "endTime": "2024-05-24T21:47:55.780265Z",
+                "index": "19",
+                "reportTime": "2024-05-24T21:47:39.713499Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                            "variantHash": "4320550e9f4dc1e6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T21:41:05.786562Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-24T21:04:27.965476Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "e116a25c491b86baf2482bb96e0aa9bf9dd9096a",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-24T22:12:44.442036Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "Import wpt@a48548e4db69188a390d50dc9b2bc40f41c7f356",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570325",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747021837943990225",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "d0faee843114c1abc86878497931437b9826838e",
+                        "position": 1305843,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T21:42:30.316213Z",
+                    "endTime": "2024-05-24T22:13:14.577132Z",
+                    "index": "18",
+                    "reportTime": "2024-05-24T22:12:35.677786Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                                "variantHash": "4320550e9f4dc1e6"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T21:42:37.106976Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747021838775626529",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "e116a25c491b86baf2482bb96e0aa9bf9dd9096a",
+                        "position": 1305844,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T21:42:29.523770Z",
+                    "endTime": "2024-05-24T22:10:45.616054Z",
+                    "index": "17",
+                    "reportTime": "2024-05-24T22:10:15.759017Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+                                "unexpectedCount": "1",
+                                "variantHash": "4320550e9f4dc1e6"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T21:42:35.690501Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747030400522149169",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "79ad0df9417a1f4ca14b38be974f1c6f39279eed",
+        "position": 1305831,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-24T21:04:27.726617Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-24T19:00:00Z",
+            "testId": "ninja://:headless_shell_wpt/external/wpt/notifications/lang.https.html",
+            "variant": {
+                "def": {
+                    "builder": "linux-wpt-chromium-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "headless_shell_wpt_tests"
+                }
+            },
+            "variantHash": "4320550e9f4dc1e6"
+        }
+    ]
+}

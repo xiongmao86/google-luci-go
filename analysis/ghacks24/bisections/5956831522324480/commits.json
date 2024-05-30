@@ -1,0 +1,299 @@
+{
+    "log": [
+        {
+            "author": {
+                "email": "hujasonx@google.com",
+                "name": "Jason Hu",
+                "time": "Sat May 25 17:02:06 2024"
+            },
+            "commit": "69a72962dd0aa509f921627fd4167d381759f752",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 17:02:06 2024"
+            },
+            "message": "[lensoverlay] Send filter and platform, and update lns_mode text\n\nOnly sends lns_mode=text for Lens selections.\n\nBug: 342663574\nChange-Id: I12805fa75aa6f00f3579ad74b5ba8074f203a89f\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5571130\nReviewed-by: Juan Mojica <juanmojica@google.com>\nCommit-Queue: Jason Hu <hujasonx@google.com>\nCr-Commit-Position: refs/heads/main@{#1306109}\n",
+            "parents": [
+                "d8a46201be8c66ee8222c61e2c30acc5cdfbb5a1"
+            ],
+            "tree": "60c8460960cf4a2652a4331889b875b0c41a3109",
+            "tree_diff": [
+                {
+                    "new_id": "c911114a6a7b7b2720e6c5b027001f1f1de4b60e",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_controller_browsertest.cc",
+                    "old_id": "cc7859eedd660babc489c58f35726de9ae0fde21",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_controller_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "46ad57ec62a9a87cb495d8c98fa90fcb4f68800b",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_query_controller.cc",
+                    "old_id": "5ec544b7f61df0f5fa5331a06a814996b212ac6d",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_query_controller.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "875d3846637bbf4f5533a652ccf5ca4f2f5255e4",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_url_builder.cc",
+                    "old_id": "77692076c998f92d1d7519641520ef8bdbfa1e78",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_url_builder.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "47f99a4e13c887cfcb9f06320d18c358494b32f0",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_url_builder_unittest.cc",
+                    "old_id": "6a626955b913c8d3a6de3cb8568810afec48a6bd",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_url_builder_unittest.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "mdb.chrome-pki-metadata-release-jobs@google.com",
+                "name": "PKI Metadata Updates Bot",
+                "time": "Sat May 25 16:56:22 2024"
+            },
+            "commit": "d8a46201be8c66ee8222c61e2c30acc5cdfbb5a1",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 16:56:22 2024"
+            },
+            "message": "Automatic update from google3\n\nAutomatic update for 2024-05-25 UTC\n\nChange-Id: I78e474690cd908969735d3e9b03c420d62e55fcd\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5571555\nBot-Commit: PKI Metadata Updates Bot <mdb.chrome-pki-metadata-release-jobs@google.com>\nCommit-Queue: PKI Metadata Updates Bot <mdb.chrome-pki-metadata-release-jobs@google.com>\nCr-Commit-Position: refs/heads/main@{#1306108}\n",
+            "parents": [
+                "3c9c86ff24de631df129fbac440553c25244725f"
+            ],
+            "tree": "68497b12a5b84a7befc5c160bc3c6e77a65f4a2a",
+            "tree_diff": [
+                {
+                    "new_id": "a5f2ebc8816b46bae72d606f27a90361cfdb1732",
+                    "new_mode": 33188,
+                    "new_path": "net/http/transport_security_state_static.pins",
+                    "old_id": "7a7ab8040754b3200c6531fea56012b2368ba8b8",
+                    "old_mode": 33188,
+                    "old_path": "net/http/transport_security_state_static.pins",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "7cfc71ac6a2797c142e0ef8a3f932132ea9436e3",
+                    "new_mode": 33188,
+                    "new_path": "net/http/transport_security_state_static_pins.json",
+                    "old_id": "3a64caed72e322d5e456083f027762f20549c5d3",
+                    "old_mode": 33188,
+                    "old_path": "net/http/transport_security_state_static_pins.json",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Sat May 25 16:55:51 2024"
+            },
+            "commit": "3c9c86ff24de631df129fbac440553c25244725f",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 16:55:51 2024"
+            },
+            "message": "Roll libcxxabi from ba370858669b to b663b9c4c554 (1 revision)\n\nhttps://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git/+log/ba370858669b..b663b9c4c554\n\n2024-05-25 llvm-project@meinersbur.de Revise IDE folder structure (#89755)\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/libcxxabi-chromium\nPlease CC hans@chromium.org,thakis@chromium.org on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in Chromium: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nTbr: hans@chromium.org,thakis@chromium.org\nChange-Id: Ibead082cdb2e3cb97ec0d5724ca72d6f62a42dc4\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5570097\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1306107}\n",
+            "parents": [
+                "528dee09bbb21db0cb44e0290c13ea0755ca54d0"
+            ],
+            "tree": "9933552d6cd881c4b81716443ef88aa181501a3e",
+            "tree_diff": [
+                {
+                    "new_id": "35e51cc4571db2e5765b1da0a9af880f58e62bdb",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "8e5bb40af7372964aec49693a3b9dd300d7603a9",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "b663b9c4c554276d0e4c5e23804b6029953c5607",
+                    "new_mode": 57344,
+                    "new_path": "third_party/libc++abi/src",
+                    "old_id": "ba370858669b1e905db5ded82c8887095b61dc14",
+                    "old_mode": 57344,
+                    "old_path": "third_party/libc++abi/src",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Sat May 25 16:42:10 2024"
+            },
+            "commit": "528dee09bbb21db0cb44e0290c13ea0755ca54d0",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 16:42:10 2024"
+            },
+            "message": "Roll Chrome Mac Arm PGO Profile\n\nRoll Chrome Mac Arm PGO profile from chrome-mac-arm-main-1716645371-ef1aa73a8cf99bb2654b881f5887108578fe8aa0-e7315126c96ecbda0712c3ee70dde3a27bb2366b.profdata to chrome-mac-arm-main-1716650145-9882f07393f5152bcf5dfa972390d959c64292b7-6c348e3639d35ed16dea2c7428bcc705a07954c3.profdata\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/pgo-mac-arm-chromium\nPlease CC chrome-brapp-engprod@google.com,pgo-profile-sheriffs@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in Chromium main branch: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nCq-Include-Trybots: luci.chrome.try:mac-chrome\nTbr: pgo-profile-sheriffs@google.com\nChange-Id: I8d4a1ea08371dfb111488b98edaf04b35cf74fb5\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5570098\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1306106}\n",
+            "parents": [
+                "4479d15ed9c3792e33698302d705a552f2c835a4"
+            ],
+            "tree": "dda30c7c89f68e5a8633222a4f346eefd7713a50",
+            "tree_diff": [
+                {
+                    "new_id": "2ee6927e91503be570c0fc9c83e246dd05458c69",
+                    "new_mode": 33188,
+                    "new_path": "chrome/build/mac-arm.pgo.txt",
+                    "old_id": "a3d12d49380020ae58f5196ef762d317fb70c22e",
+                    "old_mode": 33188,
+                    "old_path": "chrome/build/mac-arm.pgo.txt",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Sat May 25 16:37:38 2024"
+            },
+            "commit": "4479d15ed9c3792e33698302d705a552f2c835a4",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 16:37:38 2024"
+            },
+            "message": "Roll libunwind from e0a4f3561e7f to 8c5b97194191 (1 revision)\n\nhttps://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git/+log/e0a4f3561e7f..8c5b97194191\n\n2024-05-25 llvm-project@meinersbur.de Revise IDE folder structure (#89755)\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/libunwind-chromium\nPlease CC hans@chromium.org,thakis@chromium.org on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in Chromium: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nTbr: hans@chromium.org,thakis@chromium.org\nChange-Id: I1a69354f1f9b676c49e5872009be9d7c990d9ffc\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5571265\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1306105}\n",
+            "parents": [
+                "7a2064e5228f5be9991a6fc141845a70e652f751"
+            ],
+            "tree": "e59a956d555c55f3ca6338550b94b438a8ecefb1",
+            "tree_diff": [
+                {
+                    "new_id": "8e5bb40af7372964aec49693a3b9dd300d7603a9",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "710fb3644e9962b08086318add15c732e60da5ba",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "8c5b971941911fff5f8417639fb7582ae0f7e04b",
+                    "new_mode": 57344,
+                    "new_path": "third_party/libunwind/src",
+                    "old_id": "e0a4f3561e7f7ce10573917b60c7027e3b599e65",
+                    "old_mode": 57344,
+                    "old_path": "third_party/libunwind/src",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com",
+                "name": "chromium-internal-autoroll",
+                "time": "Sat May 25 16:37:15 2024"
+            },
+            "commit": "7a2064e5228f5be9991a6fc141845a70e652f751",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 16:37:15 2024"
+            },
+            "message": "Roll clank/internal/apps from a276aa32d70a to d62b248b84ad (1 revision)\n\nhttps://chrome-internal.googlesource.com/clank/internal/apps.git/+log/a276aa32d70a..d62b248b84ad\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://skia-autoroll.corp.goog/r/clank-apps-chromium-autoroll\nPlease CC chrome-brapp-engprod@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nBug: None\nTbr: \nNo-Try: true\nChange-Id: I586186387539937c62e9af8bf5fbd1c727d678d6\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5571984\nCommit-Queue: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nBot-Commit: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1306104}\n",
+            "parents": [
+                "eff0a7badd348a5ace54cba123b0b7a9842daaaf"
+            ],
+            "tree": "43ffb512f2f52999e1028fb5a31ec3c614fe20f2",
+            "tree_diff": [
+                {
+                    "new_id": "710fb3644e9962b08086318add15c732e60da5ba",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "f6c4f99e6763a1cd525d4cea1c8ccd655b3394dd",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d62b248b84ad5ac8254d7e10355bafefde52213b",
+                    "new_mode": 57344,
+                    "new_path": "clank",
+                    "old_id": "a276aa32d70a8dc3babefcff59252cb860154b4d",
+                    "old_mode": 57344,
+                    "old_path": "clank",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com",
+                "name": "chromium-internal-autoroll",
+                "time": "Sat May 25 16:36:14 2024"
+            },
+            "commit": "eff0a7badd348a5ace54cba123b0b7a9842daaaf",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 16:36:14 2024"
+            },
+            "message": "Roll Help App from -K2k3F-xXYyWr-F2u... to iyraXlzqly3q7btdZ...\n\nRelease_Notes: http://go/help_app-x20/relnotes/Main/help_app_nightly_202405250800_RC00.html\n\nhttps://chrome-infra-packages.appspot.com/p/chromeos_internal/apps/help_app/app/+/iyraXlzqly3q7btdZTSzkbYu7o_O0dYtg0tk70HwGH8C\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://skia-autoroll.corp.goog/r/help-app-chromium-autoroll\nPlease CC cros-essential-apps-dev@chromium.org,help-app@grotations.appspotmail.com,jomag@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nCq-Include-Trybots: luci.chrome.try:linux-chromeos-chrome\nBug: None\nTbr: help-app@grotations.appspotmail.com\nChange-Id: I2edb77fa4c8ac140ef4d71382dad77deb60934e9\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5571770\nCommit-Queue: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nBot-Commit: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1306103}\n",
+            "parents": [
+                "3e6b6d5141bbc78afc2fccfdfc390f16ca698493"
+            ],
+            "tree": "bc47f88fd158f76c1bfc76c3e108a2f3dd5177e8",
+            "tree_diff": [
+                {
+                    "new_id": "f6c4f99e6763a1cd525d4cea1c8ccd655b3394dd",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "71f0a9d61ab72e56c2bac614aa0de97f72862cce",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "pbommana@google.com",
+                "name": "Prudhvikumar Bommana",
+                "time": "Sat May 25 16:36:03 2024"
+            },
+            "commit": "3e6b6d5141bbc78afc2fccfdfc390f16ca698493",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Sat May 25 16:36:03 2024"
+            },
+            "message": "Revert \"Don't apply visual properties to a widget being detached\"\n\nThis reverts commit e1c209247fe1da640a02e384578be7c01221ab76.\n\nReason for revert: We are still seeing crash b/338147674\n\nOriginal change's description:\n> Don't apply visual properties to a widget being detached\n>\n> The crash in the linked bug happens when a provisional frame for the\n> local frame root is swapped out before being activated. We must still\n> fully initialize the frame being swapped out, but the frame is in a\n> semi-detached state while the initialization code runs; in particular,\n> it will already have detached its LocalDOMWindow. This creates a bit of\n> a minefield for the widget initialization code, but until recently the\n> code managed to avoid blowing itself up.\n>\n> This recent CL changed that:\n>\n> https://chromium-review.googlesource.com/c/chromium/src/+/5546445\n>\n> Specifically, the widget initialization code calls into\n> WebFrameWidgetImpl::SetZoomLevel, which changed in the above CL.\n> Previously, that call would delegate to the page/WebView, which\n> would propagate it down the local frame tree in a way that would\n> skip the being-swapped-out frame. After the above CL, the call\n> is not delegated to the WebView but instead handled directly by\n> the WebFrameWidgetImpl without checking its attachment status.\n>\n> The fix is to entirely skip the application of visual properties for\n> a frame which is being detached.\n>\n> Bug: chromium:338147674\n> Change-Id: I62b101292de4ec2aacf099b772a3051a262c2e28\n> Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5564846\n> Reviewed-by: Khushal Sagar <khushalsagar@chromium.org>\n> Commit-Queue: Stefan Zager <szager@chromium.org>\n> Reviewed-by: Philip Rogers <pdr@chromium.org>\n> Cr-Commit-Position: refs/heads/main@{#1305520}\n\nBug: chromium:338147674 , 338147674\nChange-Id: Ib7a80c83189d93940aa10bfbedb389b4951505cb\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5571554\nCommit-Queue: Prudhvikumar Bommana <pbommana@google.com>\nReviewed-by: Stefan Zager <szager@chromium.org>\nReviewed-by: Prudhvikumar Bommana <pbommana@google.com>\nBot-Commit: Rubber Stamper <rubber-stamper@appspot.gserviceaccount.com>\nOwners-Override: Prudhvikumar Bommana <pbommana@google.com>\nCr-Commit-Position: refs/heads/main@{#1306102}\n",
+            "parents": [
+                "6c348e3639d35ed16dea2c7428bcc705a07954c3"
+            ],
+            "tree": "3b5dc447ca6778ca8d0255271b1a045cdfcd0484",
+            "tree_diff": [
+                {
+                    "new_id": "f77fc487c386db7b5fa05a687b2b9cf83f52f5b9",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/frame/web_frame_widget_impl.cc",
+                    "old_id": "3c503a4c2be9b00d29cacc0f1b73722118635959",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/frame/web_frame_widget_impl.cc",
+                    "type": "modify"
+                }
+            ]
+        }
+    ]
+}

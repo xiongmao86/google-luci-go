@@ -1,0 +1,25 @@
+--- external/wpt/mediacapture-streams/idlharness.https.window-expected.txt
++++ external/wpt/mediacapture-streams/idlharness.https.window-actual.txt
+@@ -1,7 +1,21 @@
+ This is a testharness.js-based test.
+-Found 2 FAIL, 0 TIMEOUT, 0 NOTRUN.
++Found 9 FAIL, 0 TIMEOUT, 0 NOTRUN.
+ [FAIL] MediaDevices interface: attribute ondevicechange
+   assert_true: The prototype object must have a property "ondevicechange" expected true got false
+ [FAIL] MediaDevices interface: navigator.mediaDevices must inherit property "ondevicechange" with the proper type
+   assert_inherits: property "ondevicechange" not found in prototype chain
++[FAIL] DeviceChangeEvent interface: existence and properties of interface object
++  assert_own_property: self does not have own property "DeviceChangeEvent" expected property "DeviceChangeEvent" missing
++[FAIL] DeviceChangeEvent interface object length
++  assert_own_property: self does not have own property "DeviceChangeEvent" expected property "DeviceChangeEvent" missing
++[FAIL] DeviceChangeEvent interface object name
++  assert_own_property: self does not have own property "DeviceChangeEvent" expected property "DeviceChangeEvent" missing
++[FAIL] DeviceChangeEvent interface: existence and properties of interface prototype object
++  assert_own_property: self does not have own property "DeviceChangeEvent" expected property "DeviceChangeEvent" missing
++[FAIL] DeviceChangeEvent interface: existence and properties of interface prototype object's "constructor" property
++  assert_own_property: self does not have own property "DeviceChangeEvent" expected property "DeviceChangeEvent" missing
++[FAIL] DeviceChangeEvent interface: existence and properties of interface prototype object's @@unscopables property
++  assert_own_property: self does not have own property "DeviceChangeEvent" expected property "DeviceChangeEvent" missing
++[FAIL] DeviceChangeEvent interface: attribute devices
++  assert_own_property: self does not have own property "DeviceChangeEvent" expected property "DeviceChangeEvent" missing
+ Harness: the test ran to completion.

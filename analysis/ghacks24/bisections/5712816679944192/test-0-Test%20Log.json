@@ -1,0 +1,38 @@
+java.lang.AssertionError: org.chromium.base.test.util.CriteriaNotSatisfiedException: org.chromium.base.test.util.CriteriaNotSatisfiedException: Focus change propagated
+Expected: is <true>
+     but: was <false>
+	at org.chromium.base.test.util.CriteriaHelper.pollThreadInternal(CriteriaHelper.java:123)
+	at org.chromium.base.test.util.CriteriaHelper.pollInstrumentationThread(CriteriaHelper.java:85)
+	at org.chromium.base.test.util.CriteriaHelper.pollUiThread(CriteriaHelper.java:259)
+	at org.chromium.base.test.util.CriteriaHelper.pollUiThread(CriteriaHelper.java:293)
+	at org.chromium.chrome.test.util.OmniboxTestUtils.requestFocus(OmniboxTestUtils.java:214)
+	at org.chromium.chrome.browser.NavigateTest.typeInOmniboxAndNavigate(NavigateTest.java:133)
+	at org.chromium.chrome.browser.NavigateTest.testIntentFallbackRedirection(NavigateTest.java:408)
+	... 45 trimmed
+Caused by: org.chromium.base.test.util.CriteriaNotSatisfiedException: org.chromium.base.test.util.CriteriaNotSatisfiedException: Focus change propagated
+Expected: is <true>
+     but: was <false>
+	at org.chromium.base.test.util.CriteriaHelper.lambda$pollUiThread$2(CriteriaHelper.java:273)
+	at org.chromium.base.test.util.CriteriaHelper$$ExternalSyntheticLambda1.run(Unknown Source:2)
+	at org.chromium.base.test.util.CriteriaHelper.pollThreadInternal(CriteriaHelper.java:112)
+	... 52 more
+Caused by: org.chromium.base.test.util.CriteriaNotSatisfiedException: Focus change propagated
+Expected: is <true>
+     but: was <false>
+	at org.chromium.base.test.util.Criteria.checkThat(Criteria.java:54)
+	at org.chromium.chrome.test.util.OmniboxTestUtils.lambda$requestFocus$3(OmniboxTestUtils.java:223)
+	at org.chromium.chrome.test.util.OmniboxTestUtils.$r8$lambda$aoHm8K9kQiEQtta8eH8hg1hmJ-s(Unknown Source:0)
+	at org.chromium.chrome.test.util.OmniboxTestUtils$$ExternalSyntheticLambda7.run(Unknown Source:2)
+	at org.chromium.base.test.util.CriteriaHelper.lambda$pollUiThread$1(CriteriaHelper.java:265)
+	at org.chromium.base.test.util.CriteriaHelper$$ExternalSyntheticLambda3.run(Unknown Source:4)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.os.MessageQueue.nativePollOnce(Native Method)
+	at android.os.MessageQueue.next(MessageQueue.java:335)
+	at android.os.Looper.loopOnce(Looper.java:161)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7870)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+

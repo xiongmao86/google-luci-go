@@ -1,0 +1,206 @@
+Starting Gold auth
+Gold auth took 0.000007s
+Starting Gold initialization
+Gold initialization took 0.000004s
+Starting Gold comparison in shared code
+Starting Gold triage link file clear
+Gold triage link file clear took 0.000151s
+Starting Gold comparison command
+Gold comparison command took 1.138955s
+Starting triage link file read
+Triage link file read took 0.000366s
+Gold comparison in shared code took 1.140933s
+Gold comparison failed: Given image with hash 5230683ebd479a3068f84609e65dcaaf for test Pixel_WebGLSadCanvas
+Expectation for test: 28c476a413e0a837ff71bcea4a189682 (positive)
+Expectation for test: 6eb617630dd80baebadaf3f75ed83801 (positive)
+Expectation for test: 98a9f6105921f06c21a968f2b4e80802 (negative)
+Expectation for test: a83f75c403fdaa936ed9f4f976d377e1 (positive)
+Expectation for test: b737fcd519338b701e408b8d998ab181 (positive)
+Expectation for test: fa97f2d61d16a2754db1ab9859975015 (positive)
+Expectation for test: 13705c55cea4251296cc98c2c6bff420 (negative)
+Expectation for test: 46a1195dbe6a80b8e658b85393b1d97c (positive)
+Expectation for test: d3c8bb27150070046198c4f4a0232aad (negative)
+Expectation for test: fe2b8eb123ef4ee5e215f418026f5a10 (positive)
+Expectation for test: 43e9e5aed84ab7e69faf85708686e76d (positive)
+Expectation for test: 1d496b3cb15b35b222936b96ab68fc85 (positive)
+Expectation for test: 4f20dcf43c830c0be1d0471139262941 (positive)
+Expectation for test: fc9db1484480458a0509b9ebe003d892 (positive)
+Expectation for test: 021c6cc93d094e5ab4837e9962fa8914 (positive)
+Expectation for test: 2df81d174b1a8544be8bccacf94292b1 (negative)
+Expectation for test: 4b1a6d2361c341072ab6dcb9d60651bd (positive)
+Expectation for test: 5652e35f305de23b3dd2423e4c8ccbda (positive)
+Expectation for test: db4096602f66a8a1785d195f42760975 (positive)
+Expectation for test: 1ce4e9692a81591bf53b87a01177abc0 (positive)
+Expectation for test: e4865ef5c3c140e4a3ef77b49b6077e2 (positive)
+Expectation for test: fdf0cee040121f2e453216bd517978ee (positive)
+Expectation for test: 707c0c5f968159b2f03c011b8036a285 (positive)
+Expectation for test: 9ed04a92203c8c492b1cc7db40569a89 (positive)
+Expectation for test: f6e7e0c33633d7089e424732d4a471f0 (positive)
+Expectation for test: 7c1f14b6876f07a85496945ed922fc77 (positive)
+Expectation for test: 7169c5697c7fefac32f57614f3107869 (positive)
+Expectation for test: a3005ea73cf275ebfb5eed833d29a52f (positive)
+Expectation for test: c57b92ce2515f28b34c7c79777f1b489 (positive)
+Expectation for test: ff5da80a4526fdcb09adf98c88591772 (negative)
+Expectation for test: 0ee28c8b767f369225d7438d79407b48 (negative)
+Expectation for test: 5955525f95b461eecf6f52dcdacbcf51 (positive)
+Expectation for test: 7116250a7594f7be94df5029f311afd8 (positive)
+Expectation for test: 9f70b449efec91d1633a512e171e3e36 (negative)
+Expectation for test: b0e0d9b92c5aaa6b089f5a1a42171b3c (negative)
+Expectation for test: 4ddb53a747321830c7f40df60d53c1c7 (positive)
+Expectation for test: abd22800a99a762411a6da39cb1c419e (negative)
+Expectation for test: f56eed082a8b5b636df177defe061fe7 (positive)
+Expectation for test: a88a966313b761d1a510218a6c846375 (positive)
+Expectation for test: 1eee4b1fcf103c952af5afbd3db79e7a (positive)
+Expectation for test: af8731a18b9702a08bc3ed4d36f01d87 (positive)
+Expectation for test: e7fd71f43152ea2853312cc7a7c5e202 (positive)
+Expectation for test: 1883dd08895a31b3a34ddbd617a5ac3f (positive)
+Expectation for test: 1230b1da0ac3cd9c0322f6130a90fa62 (positive)
+Expectation for test: 1a95b749135ac1e418f4072f7c538101 (positive)
+Expectation for test: 3cb07d6e4405d7c42397bbdbc210763b (positive)
+Expectation for test: 5c817f92433ef361e4ceb2a477406c2c (positive)
+Expectation for test: 88e7282643cc45ee78abc90e1cfe8389 (positive)
+Expectation for test: 9c9c392cacb64d9d271666f500be3c42 (positive)
+Expectation for test: ea759f863881007e5b7d32d8515e0488 (positive)
+Expectation for test: 06c0dc8aafe524f912b6322648269eec (positive)
+Expectation for test: 3cb52ee759296831a078b76c7914b6ce (positive)
+Expectation for test: 64d54de54841d07e70454e7e7fed70da (negative)
+Expectation for test: e25631e56c3c66fbd6df1a414a0727a9 (positive)
+Expectation for test: 1830691d89b46d51b403f51120bd1158 (positive)
+Expectation for test: 30f5d5360cd996110f6bc201460efe5d (positive)
+Expectation for test: 38313a2bccc3a361ba0027058defc353 (positive)
+Expectation for test: 7a95c8b6b7d5dc6d916b8fca0c0dc8d8 (positive)
+Expectation for test: 923578d3010219aaa67ef51dcbbafbf2 (positive)
+Expectation for test: aa51b357f5614fe6d7f5f3878418887f (positive)
+Expectation for test: ca7ed0e08cae5bf757c04f4ab5f51ccf (positive)
+Expectation for test: cf3b21698666fb38b139376eefa241e1 (positive)
+Expectation for test: 1d86bc4aa9d40d9b0f9f3f2477e39fbf (positive)
+Expectation for test: fe414dae3a5e3d529284e11e00cd8f61 (positive)
+Expectation for test: 8e91eb4dc1b03a1c13f712a652599572 (positive)
+Expectation for test: d936339f9ab23f79c02fec24e47b385a (positive)
+Expectation for test: f984e0cabecb98f9e0f680b9cca53bdd (positive)
+Expectation for test: 18576604a6ae1bb60646afed4cfe2bcf (positive)
+Expectation for test: 7ab59197cfad906265ee317defab7cb0 (negative)
+Expectation for test: a32c0018a1ccdcfc051f29ec17791dc9 (negative)
+Expectation for test: c80b99a7f805d78ee90483ea3885f538 (positive)
+Expectation for test: de529652d2e13eb4eb8cdf4dfe354adb (positive)
+Expectation for test: e1bb754cd2e724a77b1e9187012416e8 (positive)
+Expectation for test: e6b211c8d1b4f6a3297decd4b92c817f (positive)
+Expectation for test: fea8a76c05a3463b11772dc09907f506 (positive)
+Expectation for test: 5dfcb8d094662536d794440aec748e85 (positive)
+Expectation for test: 3202362fb8334549cfb2a0fcd6b004fd (positive)
+Expectation for test: 63d5be3780c7f74f6d7e1b7a01f1da5b (positive)
+Expectation for test: bb435a9ba8ef3952edc88b5ebe6d5cab (positive)
+Expectation for test: f8716adc8264aadd2cb9071c16dcdb8b (positive)
+Expectation for test: 143e2ac3258a29bf5f07c646f7dbc9c0 (positive)
+Untriaged or negative image: https://chrome-gold.skia.org/detail?grouping=name%3DPixel_WebGLSadCanvas%26source_type%3Dchrome-gpu&digest=5230683ebd479a3068f84609e65dcaaf
+
+Test: Pixel_WebGLSadCanvas FAIL
+
+Unexpected exception while running Pixel_WebGLSadCanvas
+Traceback (most recent call last):
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/gpu_integration_test.py", line 636, in _RunGpuTest
+    self.RunActualGpuTest(url, args)
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/pixel_integration_test.py", line 134, in RunActualGpuTest
+    self._RunSkiaGoldBasedPixelTest(test_case)
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/pixel_integration_test.py", line 207, in _RunSkiaGoldBasedPixelTest
+    self._UploadTestResultToSkiaGold(image_name, screen_shot, test_case)
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/skia_gold_integration_test_base.py", line 511, in _UploadTestResultToSkiaGold
+    raise Exception(
+Exception: goldctl command returned non-zero exit code, see above for details. This probably just means that the test produced an image that has not been triaged as positive.
+Either tab has crashed or browser does not support taking tab screenshot. Skip taking screenshot on failure.
+Failed to capture screenshot
+Platform did not provide a system log
+Terminating web-engine-shell.cm
+Saving stdout as artifact stdout/stdout-2024-05-14-19-45-23-122486.txt
+Attempting to find all minidump files for a suspected Chrome crash. Crashpad minidumps will be searched for first, falling back to Breakpad minidumps if none are found.
+Unable to find crashpad_database_util. This is likely due to running on a platform that does not support Crashpad.
+No minidumps found via crashpad_database_util, falling back to globbing for Breakpad minidumps.
+Failed to find any Breakpad minidumps via globbing.
+Attempting to find the most recent minidump file for a suspected Chrome crash. Crashpad minidumps will be searched for first, falling back to Breakpad minidumps if none are found.
+Unable to find crashpad_database_util. This is likely due to running on a platform that does not support Crashpad.
+No minidump found via crashpad_database_util, falling back to globbing for Breakpad minidump.
+Attempting to find all minidump files for a suspected Chrome crash. Crashpad minidumps will be searched for first, falling back to Breakpad minidumps if none are found.
+Unable to find crashpad_database_util. This is likely due to running on a platform that does not support Crashpad.
+No minidumps found via crashpad_database_util, falling back to globbing for Breakpad minidumps.
+Failed to find any Breakpad minidumps via globbing.
+No unsymbolized minidump paths
+Restarting browser due to unexpected test failure
+Closing browser (pid=3697721) ...
+Terminating web-engine-shell.cm
+Browser is closed.
+Chose browser: PossibleFuchsiaBrowser(app_type=web-engine-shell)
+Printing browser output into stdout is not supported by fuchsia due to the known flakiness caused by tee. More details can be found in http://crbug.com/1280703.
+FuchsiaSshForwarder started between 127.0.0.1:39697 and 31016
+_WaitForConnection raised DevToolsClientUrlError, will retry in 1 second ...
+DevTools agent ready at ws://127.0.0.1:39697/devtools/browser/536e0d8d-ebaf-40e9-a1e3-b85c9320c5e6 (remote=31016)
+Browser information:
+ Browser started (pid=3697810).
+ OS: fuchsia 
+ Detailed OS version: 20.20240507.3.1
+ Browser command line: /pkg/web_engine_exe --force-gpu-mem-available-mb=64 --force-gpu-mem-discardable-limit-mb=32 --force-max-texture-size=2048 --gpu-rasterization-msaa-sample-count=0 --min-height-for-gpu-raster-tile=128 --webgl-msaa-sample-count=0 --max-decoded-image-size-mb=10 --disable-backgrounding-occluded-windows --disable-features=BackForwardCache --disable-metal-test-shaders --double-buffer-compositing --enable-gpu-benchmarking --enable-logging=stderr --ensure-forced-color-profile --force-color-profile=srgb --force-device-scale-factor=1.71875 --gpu-watchdog-timeout-seconds=60 --js-flags=--expose-gc --test-type=gpu --use-cmd-decoder=validating --enable-net-benchmarking --metrics-recording-only --no-default-browser-check --no-first-run --ignore-background-tasks --enable-gpu-benchmarking --deny-permission-prompts --autoplay-policy=no-user-gesture-required --disable-background-networking --disable-component-extensions-with-background-pages --disable-default-apps --disable-search-geolocation-disclosure --trace-startup-owner=devtools --proxy-server=socks://127.0.0.1:45744 --proxy-bypass-list=<-loopback> --remote-debugging-port=0 --use-vulkan --use-gl=angle --enable-features=PrivacySandboxSettings4,Vulkan,KeyboardInput,VirtualKeyboard --cdm-data-directory=/cdm_data --incognito --enable-content-directories
+ GPU device 0: VENDOR = 0x1ae0 (Google Inc. (Google)), DEVICE = 0xc0de (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), Google-5.0.0)), DRIVER_VENDOR = Google, DRIVER_VERSION = 0x1400000
+ GPU Attributes:
+  amd_switchable      : False
+  can_support_threaded_texture_mailbox: False
+  direct_rendering_version: 
+  display_type        : ANGLE_VULKAN
+  gl_extensions       : GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_client_arrays GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_image GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_object_flags GL_ANGLE_memory_object_fuchsia GL_ANGLE_memory_size GL_ANGLE_multi_draw GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_read_only_depth_stencil_feedback_loops GL_ANGLE_relaxed_vertex_attribute_type GL_ANGLE_request_extension GL_ANGLE_rgbx_internal_format GL_ANGLE_robust_client_memory GL_ANGLE_robust_fragment_shader_output GL_ANGLE_semaphore_fuchsia GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_usage GL_ANGLE_translated_shader_source GL_ANGLE_vulkan_image GL_APPLE_clip_distance GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_color_buffer_float_rgb GL_CHROMIUM_color_buffer_float_rgba GL_CHROMIUM_copy_compressed_texture GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_EGL_image_external_wrap_modes GL_EXT_base_instance GL_EXT_blend_minmax GL_EXT_buffer_storage GL_EXT_clip_control GL_EXT_color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_copy_image GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_elements_base_vertex GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_memory_object GL_EXT_multi_draw_indirect GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_robustness GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_semaphore GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_shader_non_constant_global_initializers GL_EXT_shader_texture_lod GL_EXT_shadow_samplers GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_sRGB_decode GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_blend_equation_advanced GL_KHR_debug GL_KHR_texture_compression_astc_ldr GL_NV_depth_buffer_float2 GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_polygon_mode GL_NV_read_depth GL_NV_read_depth_stencil GL_NV_read_stencil GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_sync GL_OES_compressed_EAC_R11_signed_texture GL_OES_compressed_EAC_R11_unsigned_texture GL_OES_compressed_EAC_RG11_signed_texture GL_OES_compressed_EAC_RG11_unsigned_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_compressed_ETC2_RGB8_texture GL_OES_compressed_ETC2_RGBA8_texture GL_OES_compressed_ETC2_punchthroughA_RGBA8_texture GL_OES_compressed_ETC2_punchthroughA_sRGB8_alpha_texture GL_OES_compressed_ETC2_sRGB8_alpha8_texture GL_OES_compressed_ETC2_sRGB8_texture GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_draw_elements_base_vertex GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_primitive_bounding_box GL_OES_rgb8_rgba8 GL_OES_sample_shading GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_vertex_array_object GL_OES_vertex_half_float 
+  gl_implementation_parts: (gl=egl-angle,angle=vulkan)
+  gl_renderer         : ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), Google-5.0.0)
+  gl_reset_notification_strategy: 33362
+  gl_vendor           : Google Inc. (Google)
+  gl_version          : OpenGL ES 2.0.0 (ANGLE 2.1.23106 git hash: e490387de88c)
+  gl_ws_extensions    : EGL_EXT_create_context_robustness EGL_ANGLE_surface_orientation EGL_KHR_create_context EGL_KHR_image EGL_KHR_image_base EGL_EXT_image_gl_colorspace EGL_KHR_gl_colorspace EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_fence_sync EGL_KHR_wait_sync EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_KHR_swap_buffers_with_damage EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_IMG_context_priority EGL_KHR_create_context_no_error EGL_KHR_reusable_sync EGL_EXT_buffer_age EGL_ANGLE_create_surface_swap_interval EGL_ANGLE_vulkan_image EGL_KHR_partial_update EGL_ANGLE_global_fence_sync 
+  gl_ws_vendor        : Google Inc. (Google)
+  gl_ws_version       : 1.5 (ANGLE 2.1.23106 git hash: e490387de88c)
+  in_process_gpu      : False
+  initialization_time : 0.706215
+  is_asan             : False
+  is_clang_coverage   : False
+  jpeg_decode_accelerator_supported: False
+  max_msaa_samples    : 4
+  optimus             : False
+  passthrough_cmd_decoder: True
+  pixel_shader_version: 1.00
+  process_crash_count : 0
+  sandboxed           : False
+  subpixel_font_rendering: True
+  target_cpu_bits     : 64
+  vertex_shader_version: 1.00
+  visibility_callback_call_count: 0
+ Feature Status:
+  2d_canvas           : enabled
+  canvas_oop_rasterization: enabled_on
+  direct_rendering_display_compositor: disabled_off_ok
+  gpu_compositing     : enabled
+  multiple_raster_threads: enabled_on
+  opengl              : enabled_on
+  rasterization       : enabled
+  raw_draw            : disabled_off_ok
+  skia_graphite       : disabled_off
+  video_decode        : enabled
+  video_encode        : enabled
+  vulkan              : enabled_on
+  webgl               : enabled
+  webgl2              : enabled
+  webgpu              : disabled_off
+  webnn               : disabled_off
+ Driver Bug Workarounds:
+  enable_webgl_timer_query_extensions
+  exit_on_context_lost
+  disabled_extension__gl__khr_blend_equation_advanced
+  disabled_extension__gl__khr_blend_equation_advanced_coherent
+  disabled_extension__gl__mesa_framebuffer_flip_y
+The following expectations condition tags were generated ['no-asan', 'target-cpu-64', 'renderer-skia-vulkan', 'web-engine-shell', 'google-0xc0de', 'angle-swiftshader', 'no-clang-coverage', 'fuchsia', 'google', 'passthrough', 'fuchsia-board-qemu-x64', 'graphite-disabled', 'oop-c']
+Traceback (most recent call last):
+  File "/b/s/w/ir/third_party/catapult/telemetry/telemetry/testing/serially_executed_browser_test_case.py", line 331, in <lambda>
+    return lambda self: based_method(self, *args)
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/gpu_integration_test.py", line 636, in _RunGpuTest
+    self.RunActualGpuTest(url, args)
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/pixel_integration_test.py", line 134, in RunActualGpuTest
+    self._RunSkiaGoldBasedPixelTest(test_case)
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/pixel_integration_test.py", line 207, in _RunSkiaGoldBasedPixelTest
+    self._UploadTestResultToSkiaGold(image_name, screen_shot, test_case)
+  File "/b/s/w/ir/content/test/gpu/gpu_tests/skia_gold_integration_test_base.py", line 511, in _UploadTestResultToSkiaGold
+    raise Exception(
+Exception: goldctl command returned non-zero exit code, see above for details. This probably just means that the test produced an image that has not been triaged as positive.

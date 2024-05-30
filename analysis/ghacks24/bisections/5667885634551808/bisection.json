@@ -1,0 +1,3244 @@
+{
+    "analysisId": "5667885634551808",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Linux MSan Tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-28T19:34:30.597612Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "0e2efd8c4b6fa98e3d9ed8ce305f0172a47602aa",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-28T20:52:43.819144Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "Add ProductSpecificationsService observer for URL tracking",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5507054",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8746664457162248641",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e903306569e1e18962bcc73a273f362c8da4f6cd",
+                    "position": 1306822,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T20:22:55.188658Z",
+                "endTime": "2024-05-28T20:49:32.727982Z",
+                "index": "26",
+                "reportTime": "2024-05-28T20:49:19.180409Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T20:23:15.210064Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8746664457941371921",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0e2efd8c4b6fa98e3d9ed8ce305f0172a47602aa",
+                    "position": 1306823,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T20:22:54.445749Z",
+                "endTime": "2024-05-28T20:52:48.676411Z",
+                "index": "25",
+                "reportTime": "2024-05-28T20:52:34.981192Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T20:23:00.637863Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "389bef5cb68bc281d83dc91cabd75d359b72b747",
+        "position": 1306848,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-28T20:52:35.245271Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "389bef5cb68bc281d83dc91cabd75d359b72b747",
+                    "commitTime": "2024-05-28T17:17:40Z",
+                    "position": "1306848",
+                    "reviewTitle": "[ChromeVox] Convert GestureCommandData to TypeScript",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571778"
+                },
+                {
+                    "commit": "6c8ad6bceacd9c3fa72bf7f6a0cbe70ebec95e8d",
+                    "commitTime": "2024-05-28T17:17:18Z",
+                    "position": "1306847",
+                    "reviewTitle": "Roll ios_internal from e46de1abf359 to 08b4830a4b33",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577215"
+                },
+                {
+                    "commit": "5f97edfd496f36e241de96d9c2883ac3d38719d4",
+                    "commitTime": "2024-05-28T17:15:46Z",
+                    "position": "1306846",
+                    "reviewTitle": "WebUI: Use the stricter tsconfig_base_lit.json TS flags in cr_elements.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571757"
+                },
+                {
+                    "commit": "1b71f58cd9ca0e87fae4e61bfb4cfcd143ceb309",
+                    "commitTime": "2024-05-28T17:14:32Z",
+                    "position": "1306845",
+                    "reviewTitle": "Add VerifyEndorserPublicKey function",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568879"
+                },
+                {
+                    "commit": "41ed1c6f92a86b4f6f4c411e79ab8d16cab26f7c",
+                    "commitTime": "2024-05-28T17:13:01Z",
+                    "position": "1306844",
+                    "reviewTitle": "cros-preview: Fix capabilities typo",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575596"
+                },
+                {
+                    "commit": "84394059475a3575413c131fba4bb1ba75fa9f2b",
+                    "commitTime": "2024-05-28T17:12:11Z",
+                    "position": "1306843",
+                    "reviewTitle": "Clean up AutofillTestFormWithDevtools feature",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564323"
+                },
+                {
+                    "commit": "13f10aff76ea5924a8a49b396fa34b0eb14893d1",
+                    "commitTime": "2024-05-28T17:11:38Z",
+                    "position": "1306842",
+                    "reviewTitle": "Fix header guard in //chromeos",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571263"
+                },
+                {
+                    "commit": "d7f7a0a093276f480746e0a494a0bc505beb446a",
+                    "commitTime": "2024-05-28T17:10:38Z",
+                    "position": "1306841",
+                    "reviewTitle": "Remove Regular TabModel Supplier argument from TabList",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560828"
+                },
+                {
+                    "commit": "7a7a7041340c47ff7e1009bef0936d42f7102e1b",
+                    "commitTime": "2024-05-28T17:08:51Z",
+                    "position": "1306840",
+                    "reviewTitle": "Roll src-internal from 26b9e1f99313 to 90cdb474462e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576694"
+                },
+                {
+                    "commit": "8aa5824000c13052aa185105aa9afe6934504441",
+                    "commitTime": "2024-05-28T17:05:11Z",
+                    "position": "1306839",
+                    "reviewTitle": "Add flag into ChromeAutofillClient to guard IBAN shown as BottomSheet",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555151"
+                },
+                {
+                    "commit": "7197266ce075ad15587dbc60006aabed1daea4db",
+                    "commitTime": "2024-05-28T17:04:15Z",
+                    "position": "1306838",
+                    "reviewTitle": "Roll optimization-guide from 9203ad4bbf4f to 215af6a30cac",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576875"
+                },
+                {
+                    "commit": "ebda38efbfc514161762cd37c09cb5a94d3424ab",
+                    "commitTime": "2024-05-28T17:02:39Z",
+                    "position": "1306837",
+                    "reviewTitle": "Roll Skia from 1cd1929e9e88 to d0678c8dd3d6 (5 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575217"
+                },
+                {
+                    "commit": "5f5b98b51feec9668e9997cd0d3f26d37554c30e",
+                    "commitTime": "2024-05-28T17:01:29Z",
+                    "position": "1306836",
+                    "reviewTitle": "Automatic update from google3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576994"
+                },
+                {
+                    "commit": "3ebe02e99828730ff57aca06c1a89bb1476190f7",
+                    "commitTime": "2024-05-28T16:58:16Z",
+                    "position": "1306835",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577156"
+                },
+                {
+                    "commit": "ad951f18b95adbb2f03d38350f546ea50513d513",
+                    "commitTime": "2024-05-28T16:57:14Z",
+                    "position": "1306834",
+                    "reviewTitle": "Roll Perfetto from 307b3ece0c79 to f5c8a1e24f5b (3 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575244"
+                },
+                {
+                    "commit": "95fcbce81ae891db0f2f4dfbdb597079de5cb89c",
+                    "commitTime": "2024-05-28T16:56:13Z",
+                    "position": "1306833",
+                    "reviewTitle": "Roll RE2 from a771d3fbe7c4 to 9d2c82552a6e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576574"
+                },
+                {
+                    "commit": "06fa667bcf9124f599e934d3b5c27f143a171abb",
+                    "commitTime": "2024-05-28T16:55:14Z",
+                    "position": "1306832",
+                    "reviewTitle": "gin: Add features to test variants of V8SingleThreadedGCInBackground",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5574970"
+                },
+                {
+                    "commit": "2eb268eae9b1e640e4d19cec08a316e0bbc5f673",
+                    "commitTime": "2024-05-28T16:53:58Z",
+                    "position": "1306831",
+                    "reviewTitle": "Add histogram for net error code during InstanceID GetToken",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5574972"
+                },
+                {
+                    "commit": "0c27ce6f3901f0c8a837bea58a4d832b79249d76",
+                    "commitTime": "2024-05-28T16:53:35Z",
+                    "position": "1306830",
+                    "reviewTitle": "Support ranking signals from tab model fetcher",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5572073"
+                },
+                {
+                    "commit": "5ff29eaab96e9f06f948af165b28f0edff5bacc7",
+                    "commitTime": "2024-05-28T16:52:50Z",
+                    "position": "1306829",
+                    "reviewTitle": "Use spans in dns_record_fuzzer.cc",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570784"
+                },
+                {
+                    "commit": "c3aefab8f0f492796738d9a4274c106bbf2f7c03",
+                    "commitTime": "2024-05-28T16:51:45Z",
+                    "position": "1306828",
+                    "reviewTitle": "[CC Number Validation Target] Create \":autofill_regex\" target (6/9)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544699"
+                },
+                {
+                    "commit": "7c24eefbb265fbcc753c08bc74b0b69282e1ef54",
+                    "commitTime": "2024-05-28T16:50:02Z",
+                    "position": "1306827",
+                    "reviewTitle": "Roll Media App from JytshavEs6c_Z_R5Z... to E9P2AA_ic6kAoqykt...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575472"
+                },
+                {
+                    "commit": "ffd65c330d1f9d378bd327281e4d1ea37d30b3ed",
+                    "commitTime": "2024-05-28T16:49:54Z",
+                    "position": "1306826",
+                    "reviewTitle": "[iOS][Omnibox] Add tests for removing rich inline",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563450"
+                },
+                {
+                    "commit": "828a90c13bdd737c52d93ce22e5f7a4c9475b9bd",
+                    "commitTime": "2024-05-28T16:46:36Z",
+                    "position": "1306825",
+                    "reviewTitle": "Rework ProductSpecificationsServerProxy for new backend response",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556102"
+                },
+                {
+                    "commit": "85773b9c0d9c80cbc1570a2b3f417dab4a52c3e2",
+                    "commitTime": "2024-05-28T16:46:19Z",
+                    "position": "1306824",
+                    "reviewTitle": "Roll Help App from yqZO7NQ8YxQCedBaR... to cqcWF1blMIYCLVlim...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575473"
+                },
+                {
+                    "commit": "0e2efd8c4b6fa98e3d9ed8ce305f0172a47602aa",
+                    "commitTime": "2024-05-28T16:45:28Z",
+                    "position": "1306823",
+                    "reviewTitle": "Add ProductSpecificationsService observer for URL tracking",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5507054"
+                },
+                {
+                    "commit": "e903306569e1e18962bcc73a273f362c8da4f6cd",
+                    "commitTime": "2024-05-28T16:42:09Z",
+                    "position": "1306822",
+                    "reviewTitle": "Add debug switch for blindauth feature overrides",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575108"
+                },
+                {
+                    "commit": "9c3d51e6086714a9dc82ce5e9dae8d0d283827c6",
+                    "commitTime": "2024-05-28T16:39:57Z",
+                    "position": "1306821",
+                    "reviewTitle": "[Passwords] Send single username votes only on eligible fields",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575754"
+                },
+                {
+                    "commit": "0cb729ac6faf3904e638b47f33908780d5fb88d8",
+                    "commitTime": "2024-05-28T16:39:07Z",
+                    "position": "1306820",
+                    "reviewTitle": "Revert \"[UPMLocalPwd] Don't require migration warning ack on auto\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576934"
+                },
+                {
+                    "commit": "02d5d565d752765b1da59dbae6944ffa287173bc",
+                    "commitTime": "2024-05-28T16:38:17Z",
+                    "position": "1306819",
+                    "reviewTitle": "Allow for multiple instances of WindowOcclusionTracker.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568525"
+                },
+                {
+                    "commit": "634acb107f2c0153aeda12dab3fde11aed869b2b",
+                    "commitTime": "2024-05-28T16:37:51Z",
+                    "position": "1306818",
+                    "reviewTitle": "Remove the ElementGetHTML and DeclarativeShadowDOMSerializable flags",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5571638"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "7b170ddff0cfcb3866a417610e119c14ea72a5a6",
+                "commitTime": "2024-05-28T16:34:19Z",
+                "position": "1306817",
+                "reviewTitle": "Add getSpeculativeLoadingStatus and change setSpeculativeLoadingStatus",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554286"
+            }
+        },
+        "endTime": "2024-05-28T20:22:54.108508Z",
+        "reruns": [
+            {
+                "bbid": "8746667483852065281",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7197266ce075ad15587dbc60006aabed1daea4db",
+                    "position": 1306838,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T19:34:48.712687Z",
+                "endTime": "2024-05-28T20:04:53.695869Z",
+                "index": "10",
+                "reportTime": "2024-05-28T20:04:37.355232Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoLocal",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_OptGuideFalse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse_ApiDisabled/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestWebWrapperSet/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithTitle/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_BothFlags/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycle/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync_SyncActive/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_MaxCount/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyRange/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_MSBB/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestProductInfoJsExecutionTime",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_NoOnDemandCalls/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_DifferentCurrencyCode/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutDiscountCode/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_RegionLaunched/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageNotLoaded/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoLeadImage/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_ChildAccount/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCacheMultipleTabs/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestIsShoppingPage/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SignIn/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_CurrencyMismatch/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityServerDisabledLocalEnabled",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoServer_NoExperimentFlag",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_CallsOnDemandOnce_RefInCache/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_NoFlags/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithLeadImage/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_Policy/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoRecordIfJSNotRun",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_CacheEntriesRetained/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyClusterId/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutId/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_FeatureFlagOff/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheURLCount/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestIncognitoPDPIsNotRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoTitle/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithoutCache/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SyncState/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_FallbackToOnDemand/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_BothServerAndLocal",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoServer",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_CallsOnDemandOnce_RefInCache/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_NoFlags/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithLeadImage/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_Policy/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoLocalImage",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_CacheEntriesRetained/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyClusterId/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutId/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_FeatureFlagOff/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheURLCount/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestFalseOptGuideResponseIsRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoTitle/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithoutCache/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SyncState/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_FallbackToOnDemand/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityServerEnabledLocalDisabled",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestNoExtractionForNonShoppingPage",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_NoOnDemandCalls/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_DifferentCurrencyCode/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutDiscountCode/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_RegionLaunched/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageNotLoaded/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoLeadImage/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_ChildAccount/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCacheMultipleTabs/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestIsShoppingPage/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SignIn/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_CurrencyMismatch/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoServerImage",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync_SyncActive/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_MaxCount/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyRange/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_MSBB/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestNoFlags_NotRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithTitle/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_BothFlags/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycle/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse_ApiDisabled/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestWebWrapperSet/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_OptGuideFalse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_IllegalScheme",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T19:34:54.812320Z"
+            },
+            {
+                "bbid": "8746667483199503601",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c3aefab8f0f492796738d9a4274c106bbf2f7c03",
+                    "position": 1306828,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T19:34:49.334584Z",
+                "endTime": "2024-05-28T20:05:50.225708Z",
+                "index": "20",
+                "reportTime": "2024-05-28T20:05:37.225303Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoLocal",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_OptGuideFalse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse_ApiDisabled/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestWebWrapperSet/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithTitle/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_BothFlags/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycle/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync_SyncActive/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_MaxCount/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyRange/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_MSBB/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestProductInfoJsExecutionTime",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_NoOnDemandCalls/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_DifferentCurrencyCode/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutDiscountCode/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_RegionLaunched/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageNotLoaded/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoLeadImage/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_ChildAccount/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCacheMultipleTabs/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestIsShoppingPage/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SignIn/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_CurrencyMismatch/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityServerDisabledLocalEnabled",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoServer_NoExperimentFlag",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_CallsOnDemandOnce_RefInCache/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_NoFlags/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithLeadImage/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_Policy/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoRecordIfJSNotRun",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_CacheEntriesRetained/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyClusterId/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutId/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_FeatureFlagOff/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheURLCount/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestIncognitoPDPIsNotRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoTitle/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithoutCache/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SyncState/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_FallbackToOnDemand/All.1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_BothServerAndLocal",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoServer",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_CallsOnDemandOnce_RefInCache/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_NoFlags/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithLeadImage/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_Policy/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoLocalImage",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_CacheEntriesRetained/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyClusterId/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutId/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_FeatureFlagOff/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheURLCount/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestFalseOptGuideResponseIsRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoTitle/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithoutCache/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SyncState/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_FallbackToOnDemand/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityServerEnabledLocalDisabled",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestNoExtractionForNonShoppingPage",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_NoOnDemandCalls/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_DifferentCurrencyCode/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutDiscountCode/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_RegionLaunched/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageNotLoaded/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoLeadImage/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_ChildAccount/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCacheMultipleTabs/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestIsShoppingPage/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SignIn/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_CurrencyMismatch/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoServerImage",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync_SyncActive/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_MaxCount/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyRange/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_MSBB/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestNoFlags_NotRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithTitle/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_BothFlags/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycle/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse_ApiDisabled/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestWebWrapperSet/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_OptGuideFalse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_IllegalScheme",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T19:46:14.588829Z"
+            },
+            {
+                "bbid": "8746665607800216913",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e903306569e1e18962bcc73a273f362c8da4f6cd",
+                    "position": 1306822,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T20:04:37.855847Z",
+                "endTime": "2024-05-28T20:15:21.785941Z",
+                "index": "26",
+                "reportTime": "2024-05-28T20:15:09.206196Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_BothServerAndLocal",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T20:05:01.151520Z"
+            },
+            {
+                "bbid": "8746665544973910417",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "828a90c13bdd737c52d93ce22e5f7a4c9475b9bd",
+                    "position": 1306825,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T20:05:37.770275Z",
+                "endTime": "2024-05-28T20:15:25.715673Z",
+                "index": "23",
+                "reportTime": "2024-05-28T20:15:12.918320Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_BothServerAndLocal",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T20:05:57.594973Z"
+            },
+            {
+                "bbid": "8746664945459750273",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ffd65c330d1f9d378bd327281e4d1ea37d30b3ed",
+                    "position": 1306826,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T20:15:09.512825Z",
+                "endTime": "2024-05-28T20:22:52.514198Z",
+                "index": "22",
+                "reportTime": "2024-05-28T20:22:39.703702Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_BothServerAndLocal",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.0",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T20:15:29.205541Z"
+            },
+            {
+                "bbid": "8746664941594257649",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0e2efd8c4b6fa98e3d9ed8ce305f0172a47602aa",
+                    "position": 1306823,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T20:15:13.198035Z",
+                "endTime": "2024-05-28T20:23:07.323389Z",
+                "index": "25",
+                "reportTime": "2024-05-28T20:22:53.899266Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T20:15:33.464410Z"
+            },
+            {
+                "bbid": "8746664473081296593",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "85773b9c0d9c80cbc1570a2b3f417dab4a52c3e2",
+                    "position": 1306824,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T20:22:40.007369Z",
+                "endTime": "2024-05-28T20:30:03.767849Z",
+                "index": "24",
+                "reportTime": "2024-05-28T20:29:49.026619Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "39d03f5b13bb7160"
+                        },
+                        {
+                            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "eaa98741ec41a600"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T20:23:00.623288Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-28T19:34:31.520142Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "0e2efd8c4b6fa98e3d9ed8ce305f0172a47602aa",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-28T20:52:43.819144Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "Add ProductSpecificationsService observer for URL tracking",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5507054",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8746664457162248641",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "e903306569e1e18962bcc73a273f362c8da4f6cd",
+                        "position": 1306822,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-28T20:22:55.188658Z",
+                    "endTime": "2024-05-28T20:49:32.727982Z",
+                    "index": "26",
+                    "reportTime": "2024-05-28T20:49:19.180409Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                                "variantHash": "39d03f5b13bb7160"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                                "variantHash": "eaa98741ec41a600"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-28T20:23:15.210064Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8746664457941371921",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "0e2efd8c4b6fa98e3d9ed8ce305f0172a47602aa",
+                        "position": 1306823,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-28T20:22:54.445749Z",
+                    "endTime": "2024-05-28T20:52:48.676411Z",
+                    "index": "25",
+                    "reportTime": "2024-05-28T20:52:34.981192Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+                                "unexpectedCount": "1",
+                                "variantHash": "39d03f5b13bb7160"
+                            },
+                            {
+                                "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+                                "unexpectedCount": "1",
+                                "variantHash": "eaa98741ec41a600"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-28T20:23:00.637863Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8746671691607637233",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "7b170ddff0cfcb3866a417610e119c14ea72a5a6",
+        "position": 1306817,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-28T19:34:31.192432Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://chrome/test:sync_integration_tests/SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "sync_integration_tests"
+                }
+            },
+            "variantHash": "39d03f5b13bb7160"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoLocal",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_OptGuideFalse/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse_ApiDisabled/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestWebWrapperSet/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithTitle/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_BothFlags/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycle/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync_SyncActive/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_MaxCount/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyRange/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_MSBB/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestPDPIsRecorded",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestProductInfoJsExecutionTime",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_NoOnDemandCalls/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_DifferentCurrencyCode/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutDiscountCode/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_RegionLaunched/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageNotLoaded/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoLeadImage/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_ChildAccount/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCacheMultipleTabs/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestIsShoppingPage/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SignIn/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_CurrencyMismatch/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityServerDisabledLocalEnabled",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoServer_NoExperimentFlag",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_CallsOnDemandOnce_RefInCache/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_NoFlags/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithLeadImage/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_Policy/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoRecordIfJSNotRun",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_CacheEntriesRetained/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyClusterId/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutId/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_FeatureFlagOff/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheURLCount/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestIncognitoPDPIsNotRecorded",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoTitle/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithoutCache/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SyncState/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_FallbackToOnDemand/All.1",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_BothServerAndLocal",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_NoServer",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_CallsOnDemandOnce_RefInCache/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_NoFlags/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageLoaded/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithLeadImage/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_NoDuplicates/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCache/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestGetUpdatedProductInfoForBookmarks/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_Policy/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_ApiDisabled/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoLocalImage",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_CacheEntriesRetained/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyClusterId/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutId/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_FeatureFlagOff/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheURLCount/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestFalseOptGuideResponseIsRecorded",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoTitle/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithoutCache/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SyncState/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_FallbackToOnDemand/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityServerEnabledLocalDisabled",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestNoExtractionForNonShoppingPage",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoWithFallback_NoOnDemandCalls/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_DifferentCurrencyCode/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutDiscountCode/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_RegionLaunched/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycleWithFallback_PageNotLoaded/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithNoLeadImage/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_ChildAccount/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_WithCacheMultipleTabs/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestIsShoppingPage/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_SignIn/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_CurrencyMismatch/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestImageAvailabilityNoServerImage",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceReadyTest.TestServiceReadyDelaysForSync_SyncActive/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestRecentUrls_MaxCount/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestPriceInsightsInfoResponse_EmptyRange/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDiscountInfoResponse_InfoWithoutTerms/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_MSBB/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/PDPMetricsTest.TestNoFlags_NotRecorded",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestDataMergeWithTitle/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestShoppingListEligible_CountryAndLocale_BothFlags/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoCacheFullLifecycle/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestMerchantInfoResponse_ApiDisabled/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestWebWrapperSet/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceTest.TestProductInfoResponse_OptGuideFalse/All.0",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T18:27:55.884257Z",
+            "testId": "ninja://components:components_unittests/ShoppingServiceMetricsTest.TestLocalPDPDetection_IllegalScheme",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "components_unittests"
+                }
+            },
+            "variantHash": "eaa98741ec41a600"
+        }
+    ]
+}

@@ -1,0 +1,710 @@
+{
+    "log": [
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Wed May 22 02:28:32 2024"
+            },
+            "commit": "7c329c0607ea695693db16a23e5b94184214bda4",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Wed May 22 02:28:32 2024"
+            },
+            "message": "Roll Chrome Win32 PGO Profile\n\nRoll Chrome Win32 PGO profile from chrome-win32-main-1716325129-a7c3beb5e1f2ddeeb61852673ee971d7f64cc192-394c763b7aec9e66d737439738350e5c1808b6d0.profdata to chrome-win32-main-1716335848-7649ac748b85f639072dcfcc1e65b31f9c296d3b-8b4297115362e43ac6c599aea496cd8bdfb71f69.profdata\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/pgo-win32-chromium\nPlease CC chrome-brapp-engprod@google.com,pgo-profile-sheriffs@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in Chromium main branch: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nCq-Include-Trybots: luci.chrome.try:win-chrome\nTbr: pgo-profile-sheriffs@google.com\nChange-Id: I355f65c223fe744b9b404f119f4232e5db5dac73\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5556584\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1304207}\n",
+            "parents": [
+                "7a195b0c2d8a7814b944eb50a0060006be57e0f7"
+            ],
+            "tree": "7c34bd3509e40126ce43bc3929cce44e343521c8",
+            "tree_diff": [
+                {
+                    "new_id": "156292a8f25ca48e485e42954674d2c58e97cc41",
+                    "new_mode": 33188,
+                    "new_path": "chrome/build/win32.pgo.txt",
+                    "old_id": "d3704c9d799e3bd17d819001bc16cb73469958fd",
+                    "old_mode": 33188,
+                    "old_path": "chrome/build/win32.pgo.txt",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "shend@chromium.org",
+                "name": "Darren Shen",
+                "time": "Wed May 22 02:16:35 2024"
+            },
+            "commit": "7a195b0c2d8a7814b944eb50a0060006be57e0f7",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Wed May 22 02:16:35 2024"
+            },
+            "message": "Fix flex issue and simplify flex logic for PickerListItemViews.\n\nThere's a bug where PickerListItemViews were being stretched. The bug\nis due because the flex orientation defaults to horizontal, so the\nPickerListItemViews were being flexed horizontally (stretching\nvertically). Fix this by changing the orientation to vertical, so the\nitem stretches horizontally instead.\n\nSimplify the flex logic for PickerListItemViews. Use defaults when they\nare not important. Remove unnecessary flex specifications and axis\nalignments.\n\nIn the new code, it is clearer what the flex logic is trying to achieve.\n\nFixed: b/341847780\nChange-Id: Ia61bbfdcc46065e571abc0f353955e06c501b580\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5553811\nReviewed-by: Michelle Chen <michellegc@google.com>\nCommit-Queue: Darren Shen <shend@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1304206}\n",
+            "parents": [
+                "acda071cb50493d25ab496c392e8c494fa6c7658"
+            ],
+            "tree": "31f305e4ec6fb4f256b1aefae6000bf3baecbff8",
+            "tree_diff": [
+                {
+                    "new_id": "54fa841c93c1772691c7aa8b5354fb3e80990490",
+                    "new_mode": 33188,
+                    "new_path": "ash/picker/views/picker_list_item_container_view.cc",
+                    "old_id": "2a74b2d5d23fc953aad3ffdc44b5e0ce57bf10f3",
+                    "old_mode": 33188,
+                    "old_path": "ash/picker/views/picker_list_item_container_view.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c707c65c77281c34afb1b34b6220fca65f715d62",
+                    "new_mode": 33188,
+                    "new_path": "ash/picker/views/picker_list_item_view.cc",
+                    "old_id": "93dc49a1a0fb8b6e7ecf8364019f7b026b186061",
+                    "old_mode": 33188,
+                    "old_path": "ash/picker/views/picker_list_item_view.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "yrw@chromium.org",
+                "name": "Yiren Wang",
+                "time": "Wed May 22 02:14:44 2024"
+            },
+            "commit": "acda071cb50493d25ab496c392e8c494fa6c7658",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Wed May 22 02:14:44 2024"
+            },
+            "message": "Fix source title and device name for MediaItemUIUpdatedView\n\nCurrently a cast media item always has a source title that combines the\nsource and cast device name, such as \"YouTube \u00b7 Living room TV\". The\nupdated UI requires the source and device name to be shown separately,\nso we need to modify the source title and use another variable to record\nthe device name.\n\nNew UI screenshot: https://screenshot.googleplex.com/AtpKTnYr3Map6y5\n\nBug: 335309106\nChange-Id: I75be6df0b163314e7e8a6a8cca83b104f79ac6b3\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5548984\nReviewed-by: Tommy Steimel <steimel@chromium.org>\nCommit-Queue: Yiren Wang <yrw@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1304205}\n",
+            "parents": [
+                "4f591be084d0d3010e289b64549175ccd02a688b"
+            ],
+            "tree": "347cd52fcae18633f12a211b2247f381c1fae1ea",
+            "tree_diff": [
+                {
+                    "new_id": "a622eb4956e95a524277b0ee0706679d643c60fb",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/global_media_controls/cast_media_notification_item.cc",
+                    "old_id": "74d65032efaee3298779f82566936de70508a226",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/global_media_controls/cast_media_notification_item.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4271faa3ea08ccb9c8dddd0c0b88450d07ec660c",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/global_media_controls/cast_media_notification_item.h",
+                    "old_id": "bbc70724763365c9ba3adacff97c901f7843706c",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/global_media_controls/cast_media_notification_item.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d37b8844b2c942962bea6b10873cb9abaa6249ce",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/global_media_controls/cast_media_notification_item_unittest.cc",
+                    "old_id": "6690ceeec7149a52fa872f9630f3e5909074f9f8",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/global_media_controls/cast_media_notification_item_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "56f719c7b709563f9993f8ab78e67d47e80851c6",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/global_media_controls/cast_device_footer_view.cc",
+                    "old_id": "f72e191a7d2af89fe5252eb3efd3367130948f3f",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/global_media_controls/cast_device_footer_view.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "dd720e93dac1a5191e30ba1a79bc35db8843911d",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/global_media_controls/cast_device_footer_view.h",
+                    "old_id": "429b3b60d9b8cf0dd059bb1fbd6427ab01fb59ff",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/global_media_controls/cast_device_footer_view.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "be41a17fb866ddef7d24c1addc0e3734326f1d77",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/global_media_controls/media_item_ui_helper.cc",
+                    "old_id": "64bc5df23f028fb2c17422d918a780839f2dcb6b",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/global_media_controls/media_item_ui_helper.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "fce0e231c4ab57f26c821f10beeac814d58f4ed1",
+                    "new_mode": 33188,
+                    "new_path": "components/global_media_controls/public/media_session_notification_item.cc",
+                    "old_id": "35e74ac968fc68bf2102437b7a7f642173f230ea",
+                    "old_mode": 33188,
+                    "old_path": "components/global_media_controls/public/media_session_notification_item.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1b3a249efe8ae17040d769b3e6495f4ed21feab0",
+                    "new_mode": 33188,
+                    "new_path": "components/global_media_controls/public/media_session_notification_item.h",
+                    "old_id": "14099440d6ffef7b5567cbc00a089924a4730a90",
+                    "old_mode": 33188,
+                    "old_path": "components/global_media_controls/public/media_session_notification_item.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "0a319b84878bfc019aea6848a9a22c0c2bf621f6",
+                    "new_mode": 33188,
+                    "new_path": "components/global_media_controls/public/media_session_notification_item_unittest.cc",
+                    "old_id": "0282237e209feff857c2c6c26b53e0197d1b8e05",
+                    "old_mode": 33188,
+                    "old_path": "components/global_media_controls/public/media_session_notification_item_unittest.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "wpt-autoroller@chops-service-accounts.iam.gserviceaccount.com",
+                "name": "Chromium WPT Sync",
+                "time": "Wed May 22 02:09:19 2024"
+            },
+            "commit": "4f591be084d0d3010e289b64549175ccd02a688b",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Wed May 22 02:09:19 2024"
+            },
+            "message": "Import wpt@eed6e3324d9d3be0148fa7a5d0e97d19d7866465\n\nhttps://github.com/web-platform-tests/wpt/compare/0fa5e3bc5...eed6e3324\n\nUsing wpt-import in Chromium 75505446dff90a6d95f08309d578ad2f30703c81.\nWith Chromium commits locally applied on WPT:\n  b0c0909f2c \"Cleanup sec-ch-width auto sizes tests\"\n\nNote to gardeners: This CL imports external tests and adds expectations\nfor those tests; if this CL is large and causes a few new failures,\nplease fix the failures by adding new lines to TestExpectations rather\nthan reverting. See:\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/testing/web_platform_tests.md\n\nDirectory owners for changes in this CL:\nandruud@chromium.org:\n  external/wpt/css/css-properties-values-api\nsmcgruer@chromium.org:\n  external/wpt/css/css-position\n\nNOAUTOREVERT=true\nR=rubber-stamper@appspot.gserviceaccount.com\n\nNo-Export: true\nValidate-Test-Flakiness: skip\nCq-Include-Trybots: luci.chromium.try:linux-blink-rel\nChange-Id: If5ab3abae66a2fb13c511588c65236f45236d2c8\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5553433\nCommit-Queue: Rubber Stamper <rubber-stamper@appspot.gserviceaccount.com>\nBot-Commit: Rubber Stamper <rubber-stamper@appspot.gserviceaccount.com>\nAuto-Submit: WPT Autoroller <wpt-autoroller@chops-service-accounts.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1304204}\n",
+            "parents": [
+                "73baf2553b88f323abc53c43809d9b670f273af9"
+            ],
+            "tree": "c779fade91198ba925ca76587159100aae9c5002",
+            "tree_diff": [
+                {
+                    "new_id": "ec8a752717dbff91dd09e781e4440d46f61973fd",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/WPT_BASE_MANIFEST_8.json",
+                    "old_id": "fd088b8093a207bc92d95d713944c70fd3c75c13",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/WPT_BASE_MANIFEST_8.json",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "a32cc33400930dfcfadfe9929b39ef1d7c5bdc40",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/css/css-position/sticky/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "f7a8e1697840225ef871f777c3e6b0f6eca48929",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/css/css-properties-values-api/at-property-animation.html",
+                    "old_id": "233b63239fc3b4a9b8d07cb24e8e4d405ad7c6ca",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/css/css-properties-values-api/at-property-animation.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "7a9f56f6d6a596a010f2cfc9a427d8f0ff47f50b",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/custom-elements/WEB_FEATURES.yml",
+                    "old_id": "37708a919e550d0138374fd2b25b34baddbbb0e5",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/custom-elements/WEB_FEATURES.yml",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c8486615c1e03c1b70d9f22ddbfe2f95b617fd0a",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/custom-elements/custom-element-registry/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "6645507d4b305e5cb34b94cab17ddfc34fc01441",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/custom-elements/htmlconstructor/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "3f84f6e84060c61e59e596aaa2e84d2c1e10891e",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/custom-elements/parser/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "fe4958dd49c703e6dd71cb9720aa70b36e49427c",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/custom-elements/reactions/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "2349d9ad429becd3814f746a84c600ae204bcdbe",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/custom-elements/reactions/customized-builtins/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "3c5cfdc2ea2d3c8167ecfe99eb5b2c3b005d6e53",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/custom-elements/upgrading/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "d2fdc1555e28305b7eb0e6eec3f8726fdd7d3e13",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/dom/abort/WEB_FEATURES.yml",
+                    "old_id": "169de93ae9ce6fcda1b2c660c25d7107aff90e0e",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/dom/abort/WEB_FEATURES.yml",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "dda597657d99bc1547f05860efed3598ecfb4c26",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any-expected.txt",
+                    "old_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any-expected.txt",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "dda597657d99bc1547f05860efed3598ecfb4c26",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any.serviceworker-expected.txt",
+                    "old_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any.serviceworker-expected.txt",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "dda597657d99bc1547f05860efed3598ecfb4c26",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any.sharedworker-expected.txt",
+                    "old_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any.sharedworker-expected.txt",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "dda597657d99bc1547f05860efed3598ecfb4c26",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any.worker-expected.txt",
+                    "old_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/fetch/api/idlharness.any.worker-expected.txt",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "0787db18f81684193cb22fbb6dcf2c9f83d6df94",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/html/canvas/element/reset/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "0787db18f81684193cb22fbb6dcf2c9f83d6df94",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/html/canvas/offscreen/reset/WEB_FEATURES.yml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "4838399405aa93b81e661e437f8fde57de009f9f",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/html/rendering/widgets/input-text-size.html",
+                    "old_id": "fb3008df08f98f08bfa443fe1fb69cdc31a87a43",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/html/rendering/widgets/input-text-size.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "ad579ccc0eaf382d359b791ceac47edf2f66740d",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/html/semantics/selectors/pseudo-classes/readwrite-readonly.html",
+                    "old_id": "fb8a5b9ad70e0e0ffcc402c8ff662fbcda9da00b",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/html/semantics/selectors/pseudo-classes/readwrite-readonly.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "77537feb1066ee61acaa7a751b2eb9b3aa299a21",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/compute-pressure.idl",
+                    "old_id": "a90febffc3b018571c1ae3ff78a8e6a56de7cc90",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/compute-pressure.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "bb42d60600f20c4af537bf0a4081fbc58948e68f",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/css-scroll-snap-2.idl",
+                    "old_id": "a346969c56a0f19edbce73a965b2f34d73d8769e",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/css-scroll-snap-2.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "5c6c2f58a8c1a05b6436ab995f0e703d6f30263b",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/cssom-view.idl",
+                    "old_id": "57e559e7f12fe850adc05cc14d9a29bf3c51c09b",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/cssom-view.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "bbb0c938303dd345da01cc544c207b95c046760e",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/digital-identities.idl",
+                    "old_id": "2d1b7208502e040bbf4080db7ae1404c778e4dba",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/digital-identities.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c034cd0bf0df011d129b4f34e6bc53070af7c543",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/encrypted-media.idl",
+                    "old_id": "f5d5aa8d6c0c649fa64fd804ac9bac50a981610d",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/encrypted-media.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9846d4037e934f8f7927abfbefd0fdf61410bc24",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/fenced-frame.idl",
+                    "old_id": "2107655aa92e09258028f22754cd51ce90312352",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/fenced-frame.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "965a82d13f5ffc9eb86cab7607111b476f6bc1cb",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/fetch.idl",
+                    "old_id": "5038aeba6cd4ccf6113af8dd5d8339f27c68dce2",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/fetch.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "62b846db0b4042d40cb42a68482d6c0be6ee26c0",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/mediacapture-streams.idl",
+                    "old_id": "f2ca21389e921ff29e5c5cb5ccc96278a00d6777",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/mediacapture-streams.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "3683016d0346edee59f58ba10ddfe4423f53ed7a",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/orientation-event.idl",
+                    "old_id": "ffacfe576f2340922176710930f710466b36bc09",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/orientation-event.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "87d48398f72b540b14544165ca7216a0090d79f6",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/service-workers.idl",
+                    "old_id": "1ddc6d71d83d9ffd5acf3ceea52f9fc4c31ba69b",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/service-workers.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "fdaef0268b6f4554680e82adaf9fd72b75064d94",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/turtledove.idl",
+                    "old_id": "39e90ddae19e2bb1a2372cbadd7c15a8e2f7bfe1",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/turtledove.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "00e4493d3c0a957fefbaeeeb95efeaa26afd871c",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/webcodecs-av1-codec-registration.idl",
+                    "old_id": "ab20879728db6ba619600ac82478162ea87a7e6e",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/webcodecs-av1-codec-registration.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "297a2bdbf873b2a7f44be847faffdb86679b7f06",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/webnn.idl",
+                    "old_id": "9af2879214eef64275eeb96c5ca908ef52a28635",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/webnn.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "da3a6f4645e082e66719bcc573fa22ad13708179",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/interfaces/webrtc.idl",
+                    "old_id": "65e7aa622c5381a1e3d888dd2c4aef04b199aeba",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/interfaces/webrtc.idl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "a94354c5efa2bccfff3d002de8d2961ace4a6da8",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/mediacapture-streams/idlharness.https.window-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "0000000000000000000000000000000000000000",
+                    "new_mode": 0,
+                    "new_path": "/dev/null",
+                    "old_id": "428aeee63a2a8a03f720d24edb7d743aa7ceab2e",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/sanitizer-api/WEB_FEATURES.yml",
+                    "type": "delete"
+                },
+                {
+                    "new_id": "3857e59ccc797418d1d158563d3c25d1242ce2b4",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/service-workers/idlharness.https.any.serviceworker-expected.txt",
+                    "old_id": "81b187a52e0d900c732b7ef443852d596902c171",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/service-workers/idlharness.https.any.serviceworker-expected.txt",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "f8c53a6e0c49273c1c04611de2cbc8b868ab585b",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/service-workers/idlharness.https.any.sharedworker-expected.txt",
+                    "old_id": "08113f49e95c62808fd589b635c3ecd33f4230bf",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/service-workers/idlharness.https.any.sharedworker-expected.txt",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "f8c53a6e0c49273c1c04611de2cbc8b868ab585b",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/service-workers/idlharness.https.any.worker-expected.txt",
+                    "old_id": "08113f49e95c62808fd589b635c3ecd33f4230bf",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/service-workers/idlharness.https.any.worker-expected.txt",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/fetch/api/idlharness.any-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/fetch/api/idlharness.any.serviceworker-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/fetch/api/idlharness.any.sharedworker-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "6315dde9975305894bf4f42843f2f1d82da346fa",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/fetch/api/idlharness.any.worker-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "5b37deb49701a7094df6a4dfc1db999c343e1be3",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/mediacapture-streams/idlharness.https.window-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "81b187a52e0d900c732b7ef443852d596902c171",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/service-workers/idlharness.https.any.serviceworker-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "08113f49e95c62808fd589b635c3ecd33f4230bf",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/service-workers/idlharness.https.any.sharedworker-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "08113f49e95c62808fd589b635c3ecd33f4230bf",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/external/wpt/service-workers/idlharness.https.any.worker-expected.txt",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "96ad8674b880f994e5a3c9bce35e6e7412728842",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/virtual/compute-pressure/external/wpt/compute-pressure/idlharness.https.any-expected.txt",
+                    "old_id": "96ad8674b880f994e5a3c9bce35e6e7412728842",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/virtual/compute-pressure/external/wpt/compute-pressure/idlharness.https.any-expected.txt",
+                    "score": 100,
+                    "type": "rename"
+                },
+                {
+                    "new_id": "96ad8674b880f994e5a3c9bce35e6e7412728842",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/virtual/compute-pressure/external/wpt/compute-pressure/idlharness.https.any.sharedworker-expected.txt",
+                    "old_id": "96ad8674b880f994e5a3c9bce35e6e7412728842",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/virtual/compute-pressure/external/wpt/compute-pressure/idlharness.https.any.sharedworker-expected.txt",
+                    "score": 100,
+                    "type": "rename"
+                },
+                {
+                    "new_id": "96ad8674b880f994e5a3c9bce35e6e7412728842",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/platform/win11-arm64/virtual/compute-pressure/external/wpt/compute-pressure/idlharness.https.any.worker-expected.txt",
+                    "old_id": "96ad8674b880f994e5a3c9bce35e6e7412728842",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/virtual/compute-pressure/external/wpt/compute-pressure/idlharness.https.any.worker-expected.txt",
+                    "score": 100,
+                    "type": "rename"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "schwering@google.com",
+                "name": "Christoph Schwering",
+                "time": "Wed May 22 02:03:04 2024"
+            },
+            "commit": "73baf2553b88f323abc53c43809d9b670f273af9",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Wed May 22 02:03:04 2024"
+            },
+            "message": "[Autofill] Remove AutofillDriver::IsPrerendering()\n\nThis CL removes AutofillDriver::IsPrerendering() and two DCHECKs that\nthe driver isn't prerendering.\n\nThe first DCHECK didn't make much sense: the event is broadcast and\nif there was a prerendering frame, then telling it to hide any open\npopups isn't problematic. In any case, there can't be a prerendering\ndriver because the router only knows drivers that sent mojo messages).\n\nThe second DCHECK's purpose was to alert us if for some reason\nrenderer-browser communication is happening. This motivation is\nreasonable, but the place for this DCHECK isn't great: the router\nroutes events between two drivers, and naturally the DCHECK only\nchecks one of them.\n\nIan's followup will introduce a new check at a better place in\nContentAutofillDriver::GetForRenderFrameHost().\n\nBug: 40187346, 40193042, 40284887\nChange-Id: Ib6315cb85dea9217e4ceaceac5ebf4c9150c4f4a\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5555381\nReviewed-by: Ian Vollick <vollick@chromium.org>\nCommit-Queue: Christoph Schwering <schwering@google.com>\nCr-Commit-Position: refs/heads/main@{#1304203}\n",
+            "parents": [
+                "7f8cdd4ae657cb52ef1edfe726768f40297bde04"
+            ],
+            "tree": "0357f0167c968dafdf7db13099964c8f8644f4f6",
+            "tree_diff": [
+                {
+                    "new_id": "c972346c28210967fa93408802eca60383f303bf",
+                    "new_mode": 33188,
+                    "new_path": "components/autofill/content/browser/content_autofill_driver.cc",
+                    "old_id": "bae948a7fc2d0c3d6e9d78191fbf06680770154a",
+                    "old_mode": 33188,
+                    "old_path": "components/autofill/content/browser/content_autofill_driver.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "ad195f91abcb406f0377eb0136e62c294521e5e7",
+                    "new_mode": 33188,
+                    "new_path": "components/autofill/content/browser/content_autofill_driver.h",
+                    "old_id": "7bb676be10920bb8ca5632af8229873fd8061dd2",
+                    "old_mode": 33188,
+                    "old_path": "components/autofill/content/browser/content_autofill_driver.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "18795ba49224d871cc275a6fe4389c8b80a793b1",
+                    "new_mode": 33188,
+                    "new_path": "components/autofill/core/browser/autofill_driver.h",
+                    "old_id": "8e15373d61cf46519902a54544680b10f3f9b2b9",
+                    "old_mode": 33188,
+                    "old_path": "components/autofill/core/browser/autofill_driver.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1cf0f93ec8f8177925f64fd75842e94f562fc975",
+                    "new_mode": 33188,
+                    "new_path": "components/autofill/core/browser/test_autofill_driver.h",
+                    "old_id": "cb68fab45c28a14a3aa3c3d28d91e45331fb538f",
+                    "old_mode": 33188,
+                    "old_path": "components/autofill/core/browser/test_autofill_driver.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "0c156dfa990b047f443807d3a752d4f2fdc31b4a",
+                    "new_mode": 33188,
+                    "new_path": "components/autofill/ios/browser/autofill_driver_ios.h",
+                    "old_id": "6b98bd8c6653f9c29937e29581227edae6157a76",
+                    "old_mode": 33188,
+                    "old_path": "components/autofill/ios/browser/autofill_driver_ios.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "474fe1ec0ba1a8dc523c79441705b6f89bbe6a92",
+                    "new_mode": 33188,
+                    "new_path": "components/autofill/ios/browser/autofill_driver_ios.mm",
+                    "old_id": "6eb62eb2293a826c1a1f9278530cfae57d7e71d1",
+                    "old_mode": 33188,
+                    "old_path": "components/autofill/ios/browser/autofill_driver_ios.mm",
+                    "type": "modify"
+                }
+            ]
+        }
+    ]
+}

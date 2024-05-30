@@ -1,0 +1,115 @@
+[ RUN      ] BackForwardCachePrintBrowserTest.DisableCaching
+[418473:418473:0527/114927.144155:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6506.0 (not a warning)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/browser_tests)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/browser_tests)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatk-bridge-2.0.so.0)
+/b/s/w/ir/out/Release/browser_tests: /lib/x86_64-linux-gnu/libselinux.so.1: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgio-2.0.so.0)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatspi.so.0)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgdk-3.so.0)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libavahi-client.so.3)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libp11-kit.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libnettle.so.8: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libhogweed.so.6: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/browser_tests)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/browser_tests)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatk-bridge-2.0.so.0)
+/b/s/w/ir/out/Release/browser_tests: /lib/x86_64-linux-gnu/libselinux.so.1: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgio-2.0.so.0)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatspi.so.0)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgdk-3.so.0)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libavahi-client.so.3)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libp11-kit.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libnettle.so.8: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/browser_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libhogweed.so.6: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+[418473:418473:0527/114927.764630:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /proc/self/exe)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /proc/self/exe)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatk-bridge-2.0.so.0)
+/proc/self/exe: /lib/x86_64-linux-gnu/libselinux.so.1: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgio-2.0.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatspi.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgdk-3.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libavahi-client.so.3)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libp11-kit.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libnettle.so.8: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libhogweed.so.6: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+[418618:418618:0527/114928.411872:WARNING:gpu_memory_buffer_support_x11.cc(49)] dri3 extension not supported.
+[418618:418618:0527/114928.429854:WARNING:sandbox_linux.cc(430)] InitializeSandbox() called with multiple threads in process gpu-process.
+[418473:418473:0527/114928.742434:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type
+[418473:418473:0527/114928.846470:WARNING:bluez_dbus_manager.cc(248)] Floss manager not present, cannot set Floss enable/disable.
+[418473:418473:0527/114929.399931:WARNING:idle_linux.cc(105)] None of the known D-Bus ScreenSaver services could be used.
+[418473:418760:0527/114932.677412:WARNING:embedded_test_server.cc(720)] Request not handled. Returning 404: /favicon.ico
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /proc/self/exe)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /proc/self/exe)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatk-bridge-2.0.so.0)
+/proc/self/exe: /lib/x86_64-linux-gnu/libselinux.so.1: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgio-2.0.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatspi.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgdk-3.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libavahi-client.so.3)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libp11-kit.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libnettle.so.8: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libhogweed.so.6: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+Uninitialized bytes in strlen at offset 0 inside [0x7fff0ccac3d0, 10)
+==418988==WARNING: MemorySanitizer: use-of-uninitialized-value
+    #0 0x7fd65ce82b35  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0x5bb35)
+    #1 0x7fd65ce796d7  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0x526d7)
+    #2 0x7fd65ce78908  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0x51908)
+    #3 0x7fd65ce79bd8  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0x52bd8)
+    #4 0x7fd65ced71be  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0xb01be)
+    #5 0x7fd65ce58aed  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0x31aed)
+    #6 0x55dcbefc4afe in GetDests ./../../printing/backend/print_backend_cups.cc:312:12
+    #7 0x55dcbefc4afe in printing::PrintBackendCUPS::GetDefaultPrinterName(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>>&) ./../../printing/backend/print_backend_cups.cc:212:19
+    #8 0x55dca65e9713 in printing::PrintBackendServiceImpl::GetDefaultPrinterName(base::OnceCallback<void (mojo::StructPtr<printing::mojom::DefaultPrinterNameResult>)>) ./../../chrome/services/printing/print_backend_service_impl.cc:509:23
+    #9 0x55dcb7343df4 in printing::mojom::PrintBackendServiceStubDispatch::AcceptWithResponder(printing::mojom::PrintBackendService*, mojo::Message*, std::__Cr::unique_ptr<mojo::MessageReceiverWithStatus, std::__Cr::default_delete<mojo::MessageReceiverWithStatus>>) ./gen/chrome/services/printing/public/mojom/print_backend_service.mojom.cc:0:0
+    #10 0x55dcc0414ec6 in mojo::InterfaceEndpointClient::HandleValidatedMessage(mojo::Message*) ./../../mojo/public/cpp/bindings/lib/interface_endpoint_client.cc:990:56
+    #11 0x55dcc0432355 in mojo::MessageDispatcher::Accept(mojo::Message*) ./../../mojo/public/cpp/bindings/lib/message_dispatcher.cc:43:19
+    #12 0x55dcc041aace in mojo::InterfaceEndpointClient::HandleIncomingMessage(mojo::Message*) ./../../mojo/public/cpp/bindings/lib/interface_endpoint_client.cc:721:20
+    #13 0x55dcc0441c99 in mojo::internal::MultiplexRouter::ProcessIncomingMessage(mojo::internal::MultiplexRouter::MessageWrapper*, mojo::internal::MultiplexRouter::ClientCallBehavior, base::SequencedTaskRunner*) ./../../mojo/public/cpp/bindings/lib/multiplex_router.cc:1120:42
+    #14 0x55dcc043f48e in mojo::internal::MultiplexRouter::Accept(mojo::Message*) ./../../mojo/public/cpp/bindings/lib/multiplex_router.cc:733:7
+    #15 0x55dcc0432355 in mojo::MessageDispatcher::Accept(mojo::Message*) ./../../mojo/public/cpp/bindings/lib/message_dispatcher.cc:43:19
+    #16 0x55dcc040b53f in mojo::Connector::DispatchMessage(mojo::ScopedHandleBase<mojo::MessageHandle>) ./../../mojo/public/cpp/bindings/lib/connector.cc:562:49
+    #17 0x55dcc040d2d6 in mojo::Connector::ReadAllAvailableMessages() ./../../mojo/public/cpp/bindings/lib/connector.cc:620:14
+    #18 0x55dcc040cd6a in OnHandleReadyInternal ./../../mojo/public/cpp/bindings/lib/connector.cc:452:3
+    #19 0x55dcc040cd6a in mojo::Connector::OnWatcherHandleReady(char const*, unsigned int) ./../../mojo/public/cpp/bindings/lib/connector.cc:418:3
+    #20 0x55dca59919fe in base::RepeatingCallback<void (unsigned int)>::Run(unsigned int) const & ./../../base/functional/callback.h:344:12
+    #21 0x55dcbd3dd83e in base::RepeatingCallback<void (unsigned int, mojo::HandleSignalsState const&)>::Run(unsigned int, mojo::HandleSignalsState const&) const & ./../../base/functional/callback.h:344:12
+    #22 0x55dcbd3dd083 in mojo::SimpleWatcher::OnHandleReady(int, unsigned int, mojo::HandleSignalsState const&) ./../../mojo/public/cpp/system/simple_watcher.cc:278:14
+    #23 0x55dcbd3de31a in Invoke<void (mojo::SimpleWatcher::*)(int, unsigned int, const mojo::HandleSignalsState &), const base::WeakPtr<mojo::SimpleWatcher> &, int, unsigned int, mojo::HandleSignalsState> ./../../base/functional/bind_internal.h:738:12
+    #24 0x55dcbd3de31a in MakeItSo<void (mojo::SimpleWatcher::*)(int, unsigned int, const mojo::HandleSignalsState &), std::__Cr::tuple<base::WeakPtr<mojo::SimpleWatcher>, int, unsigned int, mojo::HandleSignalsState> > ./../../base/functional/bind_internal.h:954:5
+    #25 0x55dcbd3de31a in RunImpl<void (mojo::SimpleWatcher::*)(int, unsigned int, const mojo::HandleSignalsState &), std::__Cr::tuple<base::WeakPtr<mojo::SimpleWatcher>, int, unsigned int, mojo::HandleSignalsState>, 0UL, 1UL, 2UL, 3UL> ./../../base/functional/bind_internal.h:1067:14
+    #26 0x55dcbd3de31a in base::internal::Invoker<base::internal::FunctorTraits<void (mojo::SimpleWatcher::*&&)(int, unsigned int, mojo::HandleSignalsState const&), base::WeakPtr<mojo::SimpleWatcher>&&, int&&, unsigned int&&, mojo::HandleSignalsState&&>, base::internal::BindState<true, true, false, void (mojo::SimpleWatcher::*)(int, unsigned int, mojo::HandleSignalsState const&), base::WeakPtr<mojo::SimpleWatcher>, int, unsigned int, mojo::HandleSignalsState>, void ()>::RunOnce(base::internal::BindStateBase*) ./../../base/functional/bind_internal.h:980:12
+    #27 0x55dcb9d0ca7e in Run ./../../base/functional/callback.h:156:12
+    #28 0x55dcb9d0ca7e in base::TaskAnnotator::RunTaskImpl(base::PendingTask&) ./../../base/task/common/task_annotator.cc:203:34
+    #29 0x55dcb9d82185 in RunTask<(lambda at ../../base/task/sequence_manager/thread_controller_with_message_pump_impl.cc:478:11)> ./../../base/task/common/task_annotator.h:90:5
+    #30 0x55dcb9d82185 in base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl(base::LazyNow*) ./../../base/task/sequence_manager/thread_controller_with_message_pump_impl.cc:476:23
+    #31 0x55dcb9d80b21 in base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() ./../../base/task/sequence_manager/thread_controller_with_message_pump_impl.cc:338:40
+    #32 0x55dcb9d832ba in non-virtual thunk to base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() ./../../base/task/sequence_manager/thread_controller_with_message_pump_impl.cc:0:0
+    #33 0x55dcb9f3037c in HandleDispatch ./../../base/message_loop/message_pump_glib.cc:649:46
+    #34 0x55dcb9f3037c in base::(anonymous namespace)::WorkSourceDispatch(_GSource*, int (*)(void*), void*) ./../../base/message_loop/message_pump_glib.cc:274:43
+    #27 0x7fd65d531574  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libglib-2.0.so.0+0x15a574)
+    #28 0x7fd65d532321  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libglib-2.0.so.0+0x15b321)
+    #29 0x7fd65d53254c  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libglib-2.0.so.0+0x15b54c)
+    #38 0x55dcb9f2e540 in base::MessagePumpGlib::Run(base::MessagePump::Delegate*) ./../../base/message_loop/message_pump_glib.cc:683:30
+    #39 0x55dcb9d83eb8 in base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta) ./../../base/task/sequence_manager/thread_controller_with_message_pump_impl.cc:646:12
+    #40 0x55dcb9c7715d in base::RunLoop::Run(base::Location const&) ./../../base/run_loop.cc:134:14
+    #41 0x55dcb626c842 in content::UtilityMain(content::MainFunctionParams) ./../../content/utility/utility_main.cc:429:12
+    #42 0x55dcb79a58d4 in content::RunOtherNamedProcessTypeMain(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, content::MainFunctionParams, content::ContentMainDelegate*) ./../../content/app/content_main_runner_impl.cc:780:14
+    #43 0x55dcb79a9538 in content::ContentMainRunnerImpl::Run() ./../../content/app/content_main_runner_impl.cc:1168:10
+    #44 0x55dcb79a085f in content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) ./../../content/app/content_main.cc:332:36
+    #45 0x55dcb79a11fa in content::ContentMain(content::ContentMainParams) ./../../content/app/content_main.cc:345:10
+    #46 0x55dcbd236727 in content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**) ./../../content/public/test/test_launcher.cc:385:12
+    #47 0x55dcbd237648 in content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**) ./../../content/public/test/test_launcher.cc:504:10
+    #48 0x55dcbefefe0c in LaunchChromeTests(unsigned long, content::TestLauncherDelegate*, int, char**) ./../../chrome/test/base/chrome_test_launcher.cc:392:10
+    #49 0x55dcb985672e in main ./../../chrome/test/base/browser_tests_main.cc:60:10
+    #42 0x7fd65a3091c9  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libc.so.6+0x2a1c9) (BuildId: 4d9090d61bf70e6b3225d583f0f08193f54670b2)
+    #43 0x7fd65a30928a  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libc.so.6+0x2a28a) (BuildId: 4d9090d61bf70e6b3225d583f0f08193f54670b2)
+    #52 0x55dc9a90c029 in _start ??:0:0
+
+  Uninitialized value was created by an allocation of 'temp' in the stack frame
+    #0 0x7fd65ce829a5  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0x5b9a5)
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libcups.so.2+0x5bb35)
+Exiting
+[418473:418473:0527/114941.104525:ERROR:device_event_log_impl.cc(196)] [11:49:41.103] Printer: local_printer_handler_default.cc:278 Failure getting default printer via service, result: kFailed
+Warning: disabling flag --expose_wasm due to conflicting flags
+[418473:418760:0527/114949.266247:WARNING:embedded_test_server.cc(720)] Request not handled. Returning 404: /favicon.ico
+[418473:418473:0527/114950.410870:WARNING:pref_notifier_impl.cc(41)] Pref observer for media_router.cast_allow_all_ips found at shutdown.
+[       OK ] BackForwardCachePrintBrowserTest.DisableCaching (23294 ms)

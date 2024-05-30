@@ -1,0 +1,623 @@
+{
+    "analysisId": "5759171657990144",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Mac10.15 Tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-23T21:34:37.529194Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "99a7a8745b8b634f73efadf6665d63ae39e9508e",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "borealis: Attribute launches to a referring source",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5473905",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747108517329674609",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c5c1cdc6c01bc78b2a752974a13989955f435383",
+                    "position": 1305255,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T22:44:46.412055Z",
+                "endTime": "2024-05-24T00:31:41.663463Z",
+                "index": "32",
+                "reportTime": "2024-05-24T00:30:43.866982Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T23:30:52.023819Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747108518438353697",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "99a7a8745b8b634f73efadf6665d63ae39e9508e",
+                    "position": 1305256,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T22:44:45.355420Z",
+                "endTime": "2024-05-24T00:38:14.844582Z",
+                "index": "31",
+                "reportTime": "2024-05-24T00:37:12.637885Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "unexpectedCount": "1",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T23:32:59.139897Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "3e48c0c8f5b8d83ab140cb067251526321f6cf56",
+        "position": 1305287,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-24T00:37:12.854366Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "3e48c0c8f5b8d83ab140cb067251526321f6cf56",
+                    "commitTime": "2024-05-23T19:43:49Z",
+                    "position": "1305287",
+                    "reviewTitle": "Roll Perfetto Trace Processor Win from c547210c0646 to e7d642a71ef9",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564711"
+                },
+                {
+                    "commit": "b372ca544c91884bd2211005b8d86deca3ab4787",
+                    "commitTime": "2024-05-23T19:40:59Z",
+                    "position": "1305286",
+                    "reviewTitle": "[Recent Sessions] Record daily/weekly histograms once per day.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555882"
+                },
+                {
+                    "commit": "1a18b79e4c66469a6f25b1c919806e0eff686683",
+                    "commitTime": "2024-05-23T19:38:31Z",
+                    "position": "1305285",
+                    "reviewTitle": "[shared storage] Bugfix: Use a dedicated CodeCacheHost for the WorkletHost",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561146"
+                },
+                {
+                    "commit": "24b00eda3dceabd28c8f6d3cee03155d9cefff85",
+                    "commitTime": "2024-05-23T19:38:09Z",
+                    "position": "1305284",
+                    "reviewTitle": "Revert \"Android: Refactor hooks-related logic of BaseJUnit4ClassRunner\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564908"
+                },
+                {
+                    "commit": "81e61608f94b70a4f1d228c832a8e27b91ac1705",
+                    "commitTime": "2024-05-23T19:35:30Z",
+                    "position": "1305283",
+                    "reviewTitle": "Rename kTrackingProtectionContentSetting to be specific to UserBypass",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564624"
+                },
+                {
+                    "commit": "8cbc8422399dd06589c2e3d026b28b5a5946b6cb",
+                    "commitTime": "2024-05-23T19:34:46Z",
+                    "position": "1305282",
+                    "reviewTitle": "[User Education] Gate use of SimpleMenuModel::SetIsNewFeatureAt(...)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560627"
+                },
+                {
+                    "commit": "74d2bc951aca6196ac701e085db7377afa2efca5",
+                    "commitTime": "2024-05-23T19:32:54Z",
+                    "position": "1305281",
+                    "reviewTitle": "[Notif] Fix the condition for user eligibility check",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564067"
+                },
+                {
+                    "commit": "9f8516390306bf091015c83180bef9010aee24ec",
+                    "commitTime": "2024-05-23T19:32:06Z",
+                    "position": "1305280",
+                    "reviewTitle": "Set text for lens ActionItem and create ClassProperty for hiding title in side panel.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562986"
+                },
+                {
+                    "commit": "710d94e5df4faeec7970b20f40111cecff1b1708",
+                    "commitTime": "2024-05-23T19:31:28Z",
+                    "position": "1305279",
+                    "reviewTitle": "Reland \"Remove WebThreadScheduler::CompositorTaskRunner\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558487"
+                },
+                {
+                    "commit": "fa61a5b0d1d0e8100809461c5b2b65658ce4424c",
+                    "commitTime": "2024-05-23T19:29:29Z",
+                    "position": "1305278",
+                    "reviewTitle": "[PDF Ink Signatures] Don't create an InkBrush on every stroke",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555170"
+                },
+                {
+                    "commit": "6091c1750360bd0b8edba7d2d253fbdc31dffe9b",
+                    "commitTime": "2024-05-23T19:25:28Z",
+                    "position": "1305277",
+                    "reviewTitle": "[a11y] Testing config for finch trial of PruneRedundantAXInlineTextBoxText",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5473087"
+                },
+                {
+                    "commit": "285da6a901f5acf25dba9718ad3b5b75a0e74566",
+                    "commitTime": "2024-05-23T19:25:09Z",
+                    "position": "1305276",
+                    "reviewTitle": "Migrate third_party/node/<platform> to GCS (Google Cloud Storage) first class deps.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531695"
+                },
+                {
+                    "commit": "93c5f9b977f46fa6012b5ec2ecbe0a40faf1c258",
+                    "commitTime": "2024-05-23T19:24:03Z",
+                    "position": "1305275",
+                    "reviewTitle": "[PDF Ink Signatures] Use PdfInkBrush::Params in CreateInkBrush()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550547"
+                },
+                {
+                    "commit": "b7a8e7f43a3aa2fc43d45e1e6e738c8f733fab36",
+                    "commitTime": "2024-05-23T19:23:42Z",
+                    "position": "1305274",
+                    "reviewTitle": "Android: Fix VERBOSE and DEBUG logs not appearing in debug builds",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559823"
+                },
+                {
+                    "commit": "409181423842e79c40ca9f33f498878af8dfb076",
+                    "commitTime": "2024-05-23T19:22:55Z",
+                    "position": "1305273",
+                    "reviewTitle": "Handle reshow of save card modal in loading state on ios.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526284"
+                },
+                {
+                    "commit": "f406a35f075b5a7b39757721fed5ae9f77ca7919",
+                    "commitTime": "2024-05-23T19:21:55Z",
+                    "position": "1305272",
+                    "reviewTitle": "Update chrome/installer/mac/internal to 504e608fba2b",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564548"
+                },
+                {
+                    "commit": "4afa748a80b6928352c3290e873bec9bae0c0988",
+                    "commitTime": "2024-05-23T19:21:47Z",
+                    "position": "1305271",
+                    "reviewTitle": "Roll Perfetto from e7d642a71ef9 to 035095c2bd44 (4 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564355"
+                },
+                {
+                    "commit": "fc231e2d01f19dc872ae669f0eec84dfa4f75e2d",
+                    "commitTime": "2024-05-23T19:19:37Z",
+                    "position": "1305270",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from 0f0bf7a72b42 to e7d642a71ef9",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564191"
+                },
+                {
+                    "commit": "59a303d908e3838b5a341ad5f3c6426c51d4e63f",
+                    "commitTime": "2024-05-23T19:12:58Z",
+                    "position": "1305269",
+                    "reviewTitle": "[UNOp2][Android] Don't check isSyncFeatureEnabled in AutofillProfilesFragment",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561125"
+                },
+                {
+                    "commit": "4862dc4963ed8132b5c55d3cef57fd2b0f453cbd",
+                    "commitTime": "2024-05-23T19:11:13Z",
+                    "position": "1305268",
+                    "reviewTitle": "webauthn: rework hints a bit",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548977"
+                },
+                {
+                    "commit": "c51464d4ec5ccb01c32fd6b6dc4703227b8080bf",
+                    "commitTime": "2024-05-23T19:10:47Z",
+                    "position": "1305267",
+                    "reviewTitle": "Add business logic to net logs fragment in devUi",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5490690"
+                },
+                {
+                    "commit": "bf42e82699abc38984d07aaac87f2aed3f81728f",
+                    "commitTime": "2024-05-23T19:09:53Z",
+                    "position": "1305266",
+                    "reviewTitle": "Reland \"Lacros-test: Enable HostedOrWebAppTest.CtrlClickLink.\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563544"
+                },
+                {
+                    "commit": "513f2f9b51ce75e5434133b35f769dd911590901",
+                    "commitTime": "2024-05-23T19:08:35Z",
+                    "position": "1305265",
+                    "reviewTitle": "[Android] Assert Condition#buildDescription() returns non-null",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544654"
+                },
+                {
+                    "commit": "7e24b346dd5eefa99a3e35ed4993b3a1781c0660",
+                    "commitTime": "2024-05-23T19:04:18Z",
+                    "position": "1305264",
+                    "reviewTitle": "Shared Storage: Log error when selectURL finishes after page destructs",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542761"
+                },
+                {
+                    "commit": "8cb2e65200a10481952dc9136506805414c5aba6",
+                    "commitTime": "2024-05-23T19:02:14Z",
+                    "position": "1305263",
+                    "reviewTitle": "Revert \"[UNOp2][Android] Make account info acquisition as synchronous as possible\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564550"
+                },
+                {
+                    "commit": "3539fa6a06325835c775ed6fd183901766c5aa66",
+                    "commitTime": "2024-05-23T18:59:08Z",
+                    "position": "1305262",
+                    "reviewTitle": "IDB: fix a broken metric.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564776"
+                },
+                {
+                    "commit": "0a8cf6d10cd939a2305af4c55fb6f85da01e6d50",
+                    "commitTime": "2024-05-23T18:58:24Z",
+                    "position": "1305261",
+                    "reviewTitle": "[themes] Isolate windows dependencies in standalone target.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556318"
+                },
+                {
+                    "commit": "9842e57add3758c6538ee15ac488c865ac43ece5",
+                    "commitTime": "2024-05-23T18:58:00Z",
+                    "position": "1305260",
+                    "reviewTitle": "Add missing enum label",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564724"
+                },
+                {
+                    "commit": "d6df4e39ef791da073ab81d7c134363d11562433",
+                    "commitTime": "2024-05-23T18:56:37Z",
+                    "position": "1305259",
+                    "reviewTitle": "[a11y] Remove feature flag for launched large cursor feature",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535230"
+                },
+                {
+                    "commit": "84074e1e09f17013e6e4e5c057cc5e3bc3cf55a1",
+                    "commitTime": "2024-05-23T18:52:38Z",
+                    "position": "1305258",
+                    "reviewTitle": "[iOS] Enhanced Safe Browsing Infobar Conversion Rate Metric",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558905"
+                },
+                {
+                    "commit": "2b603e1a5d607ab7c7c06be9468c38731c7c112c",
+                    "commitTime": "2024-05-23T18:52:28Z",
+                    "position": "1305257",
+                    "reviewTitle": "Extend dark mode virtual test suites",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564845"
+                },
+                {
+                    "commit": "99a7a8745b8b634f73efadf6665d63ae39e9508e",
+                    "commitTime": "2024-05-23T18:50:37Z",
+                    "position": "1305256",
+                    "reviewTitle": "borealis: Attribute launches to a referring source",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5473905"
+                },
+                {
+                    "commit": "c5c1cdc6c01bc78b2a752974a13989955f435383",
+                    "commitTime": "2024-05-23T18:49:54Z",
+                    "position": "1305255",
+                    "reviewTitle": "[lacros skew tests] Refresh skew tests for M127",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564164"
+                },
+                {
+                    "commit": "19909668710c8e32e7630628a7c439703d3fbb41",
+                    "commitTime": "2024-05-23T18:49:30Z",
+                    "position": "1305254",
+                    "reviewTitle": "cros-preview: Use useFakeProviders to set providers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561164"
+                },
+                {
+                    "commit": "fe709d5965fb9d556d879fafb4a5fd750fb5dcc6",
+                    "commitTime": "2024-05-23T18:46:54Z",
+                    "position": "1305253",
+                    "reviewTitle": "[lensoverlay] Use \"auto\" for source language and Translate language synonyms for target language.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560523"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "59eba39459da0874541262035c1e8dddb86276aa",
+                "commitTime": "2024-05-23T18:46:05Z",
+                "position": "1305252",
+                "reviewTitle": "p13n: enable feedback dialog for text query",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562369"
+            }
+        },
+        "endTime": "2024-05-23T22:44:44.856649Z",
+        "reruns": [
+            {
+                "bbid": "8747112921346745889",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "285da6a901f5acf25dba9718ad3b5b75a0e74566",
+                    "position": 1305276,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T21:34:46.414633Z",
+                "endTime": "2024-05-23T22:21:25.786805Z",
+                "index": "11",
+                "reportTime": "2024-05-23T22:20:27.583683Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "unexpectedCount": "1",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T21:50:12.595951Z"
+            },
+            {
+                "bbid": "8747112920518601697",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7e24b346dd5eefa99a3e35ed4993b3a1781c0660",
+                    "position": 1305264,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T21:34:47.204934Z",
+                "endTime": "2024-05-23T22:19:17.122182Z",
+                "index": "23",
+                "reportTime": "2024-05-23T22:18:18.508469Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "unexpectedCount": "1",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T21:49:37.823349Z"
+            },
+            {
+                "bbid": "8747110182118086609",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "84074e1e09f17013e6e4e5c057cc5e3bc3cf55a1",
+                    "position": 1305258,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T22:18:18.746059Z",
+                "endTime": "2024-05-23T22:29:35.958849Z",
+                "index": "29",
+                "reportTime": "2024-05-23T22:28:38.837431Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "unexpectedCount": "1",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T22:19:25.849488Z"
+            },
+            {
+                "bbid": "8747110046751873617",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0a8cf6d10cd939a2305af4c55fb6f85da01e6d50",
+                    "position": 1305261,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T22:20:27.841323Z",
+                "endTime": "2024-05-23T22:36:34.561470Z",
+                "index": "26",
+                "reportTime": "2024-05-23T22:35:35.305982Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "unexpectedCount": "1",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T22:21:34.007144Z"
+            },
+            {
+                "bbid": "8747109531684183137",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c5c1cdc6c01bc78b2a752974a13989955f435383",
+                    "position": 1305255,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T22:28:39.048610Z",
+                "endTime": "2024-05-23T22:38:49.281209Z",
+                "index": "32",
+                "reportTime": "2024-05-23T22:37:50.539816Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T22:29:44.656630Z"
+            },
+            {
+                "bbid": "8747109094838770513",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "99a7a8745b8b634f73efadf6665d63ae39e9508e",
+                    "position": 1305256,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T22:35:35.656168Z",
+                "endTime": "2024-05-23T22:45:40.239706Z",
+                "index": "31",
+                "reportTime": "2024-05-23T22:44:44.670575Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "unexpectedCount": "1",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T22:36:44.366871Z"
+            },
+            {
+                "bbid": "8747108953171031473",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2b603e1a5d607ab7c7c06be9468c38731c7c112c",
+                    "position": 1305257,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T22:37:50.761315Z",
+                "endTime": "2024-05-23T22:47:47.964154Z",
+                "index": "30",
+                "reportTime": "2024-05-23T22:46:49.593802Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                            "unexpectedCount": "1",
+                            "variantHash": "02685216428c0c22"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T22:38:58.388895Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-23T21:34:38.088852Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "99a7a8745b8b634f73efadf6665d63ae39e9508e",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "borealis: Attribute launches to a referring source",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5473905",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747108517329674609",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "c5c1cdc6c01bc78b2a752974a13989955f435383",
+                        "position": 1305255,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-23T22:44:46.412055Z",
+                    "endTime": "2024-05-24T00:31:41.663463Z",
+                    "index": "32",
+                    "reportTime": "2024-05-24T00:30:43.866982Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                                "variantHash": "02685216428c0c22"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-23T23:30:52.023819Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747108518438353697",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "99a7a8745b8b634f73efadf6665d63ae39e9508e",
+                        "position": 1305256,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-23T22:44:45.355420Z",
+                    "endTime": "2024-05-24T00:38:14.844582Z",
+                    "index": "31",
+                    "reportTime": "2024-05-24T00:37:12.637885Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+                                "unexpectedCount": "1",
+                                "variantHash": "02685216428c0c22"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-23T23:32:59.139897Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747117857059168913",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "59eba39459da0874541262035c1e8dddb86276aa",
+        "position": 1305252,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-23T21:34:37.782299Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T20:00:00Z",
+            "startUnexpectedResultRate": 0.0015108276,
+            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+            "variant": {
+                "def": {
+                    "builder": "Mac10.15 Tests",
+                    "os": "Mac-10.15",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "02685216428c0c22"
+        }
+    ]
+}

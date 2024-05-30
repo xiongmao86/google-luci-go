@@ -1,0 +1,1405 @@
+{
+    "analysisId": "5707491566419968",
+    "builder": {
+        "bucket": "ci",
+        "builder": "android-arm64-proguard-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-17T00:34:38.567170Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "REVERT_OWNED_BY_BISECTION",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546453"
+            }
+        ],
+        "reviewTitle": "[SurfacePolish][CleanUp] Clean up surface polish code for Start and NTP layout params and background.",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538693",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747731192525143873",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "436c1fe88b64ca0dbb4e3a9eae74dcbebd14e4a5",
+                    "position": 1302019,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:47:37.070185Z",
+                "endTime": "2024-05-17T02:19:33.622169Z",
+                "index": "40",
+                "reportTime": "2024-05-17T02:19:16.522009Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:47:43.566673Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747731193129871345",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+                    "position": 1302020,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:47:36.494108Z",
+                "endTime": "2024-05-17T02:20:33.471836Z",
+                "index": "39",
+                "reportTime": "2024-05-17T02:20:13.025092Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:47:43.039336Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "55862b64cdc467c490b8dd0d088f404df94048d0",
+        "position": 1302059,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-17T02:20:13.275691Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "55862b64cdc467c490b8dd0d088f404df94048d0",
+                    "commitTime": "2024-05-16T17:33:51Z",
+                    "position": "1302059",
+                    "reviewTitle": "Add MojoChannelAssociatedCrashesOnSendError to ProductionSupportedFlagList.java.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544638"
+                },
+                {
+                    "commit": "0f12e501878879732fc4a02199dcf7acca00e107",
+                    "commitTime": "2024-05-16T17:31:50Z",
+                    "position": "1302058",
+                    "reviewTitle": "Automatic update from google3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545238"
+                },
+                {
+                    "commit": "3ac3ff7f45a41481a4ee59f1e1dc97e3d501fc37",
+                    "commitTime": "2024-05-16T17:30:35Z",
+                    "position": "1302057",
+                    "reviewTitle": "Promote AMD Macbook 14.4.1 to stable",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542491"
+                },
+                {
+                    "commit": "96f2ce0f7f598e5c729c8edc3acfa22a0446b842",
+                    "commitTime": "2024-05-16T17:30:15Z",
+                    "position": "1302056",
+                    "reviewTitle": "Roll Skia from 0bbcd8152d32 to 320b00b025b8 (3 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544897"
+                },
+                {
+                    "commit": "66cf38d5ec38f75a324eaacc9eadf2cb3b75873f",
+                    "commitTime": "2024-05-16T17:29:06Z",
+                    "position": "1302055",
+                    "reviewTitle": "Run formatter on BUILD.gn",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542636"
+                },
+                {
+                    "commit": "1eff99a01bd7231be49101fbb39932f6a69a548c",
+                    "commitTime": "2024-05-16T17:28:11Z",
+                    "position": "1302054",
+                    "reviewTitle": "WebUI: Use Lit's conditional rendering instead of hidden in a few  cases.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542840"
+                },
+                {
+                    "commit": "f6b7520610e25a9b1135291ac8e6370025457233",
+                    "commitTime": "2024-05-16T17:27:59Z",
+                    "position": "1302053",
+                    "reviewTitle": "History WebUI: Update URL format to omit trivial subdomains",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542687"
+                },
+                {
+                    "commit": "4d16b07f2424ad9bace8cfce2ebbd639d4d010ac",
+                    "commitTime": "2024-05-16T17:27:04Z",
+                    "position": "1302052",
+                    "reviewTitle": "Management UI: Migrate to cr-icon, fix transitive dependency",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542727"
+                },
+                {
+                    "commit": "48a115730c38417922e549c1da0e9d4242a23f1c",
+                    "commitTime": "2024-05-16T17:26:51Z",
+                    "position": "1302051",
+                    "reviewTitle": "[TabGroups] Unnamed groups in the recent tabs menu only show num tabs",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540433"
+                },
+                {
+                    "commit": "4828f80e0ed87309b6de3181f70db60db2eaeb45",
+                    "commitTime": "2024-05-16T17:24:42Z",
+                    "position": "1302050",
+                    "reviewTitle": "Clean up IsChromeRefresh2023 in bookmarks",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539183"
+                },
+                {
+                    "commit": "8f41bd2f20f6221a76ffce7423e4a94d6e0f14be",
+                    "commitTime": "2024-05-16T17:22:41Z",
+                    "position": "1302049",
+                    "reviewTitle": "Add fieldtrial for PumpFastToSleepAndroid",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540497"
+                },
+                {
+                    "commit": "acb46d795f0b19aa9e983671469c2295e297435c",
+                    "commitTime": "2024-05-16T17:22:15Z",
+                    "position": "1302048",
+                    "reviewTitle": "base: MessagePumpAndroid - don't double non-delayed callback on sleep",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5479431"
+                },
+                {
+                    "commit": "f6035443611c2a669c7e4e23dede253d84c7b749",
+                    "commitTime": "2024-05-16T17:21:35Z",
+                    "position": "1302047",
+                    "reviewTitle": "Reland \"[Uno-D] Create IPH for remembering explicit browser signin preference\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541979"
+                },
+                {
+                    "commit": "bb43f970495941d26551757ad36c7758ceb3bd1e",
+                    "commitTime": "2024-05-16T17:20:35Z",
+                    "position": "1302046",
+                    "reviewTitle": "Roll clank/internal/apps from b0e3f3057c97 to 48065dbabcb9 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545134"
+                },
+                {
+                    "commit": "ed349c35b96dd72dbf0277fd548eb64deec82e83",
+                    "commitTime": "2024-05-16T17:20:27Z",
+                    "position": "1302045",
+                    "reviewTitle": "Update field trial config to match experiment",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545197"
+                },
+                {
+                    "commit": "5dd5a34eab6b0ee1c4968cd639920636267de2ed",
+                    "commitTime": "2024-05-16T17:18:58Z",
+                    "position": "1302044",
+                    "reviewTitle": "Roll V8 from f0366cb2215c to 9fdb7edd8736 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544242"
+                },
+                {
+                    "commit": "159df53d97eb980429ef8a60f1f2a080e3ff1363",
+                    "commitTime": "2024-05-16T17:17:43Z",
+                    "position": "1302043",
+                    "reviewTitle": "[WebAuthn] Add flag for enclave and GPM PIN",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538521"
+                },
+                {
+                    "commit": "e1bb601f8b426f7e804bf6c06286927c30c7625f",
+                    "commitTime": "2024-05-16T17:16:19Z",
+                    "position": "1302042",
+                    "reviewTitle": "cros:Extend vc dlc ui flag",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539044"
+                },
+                {
+                    "commit": "7bedaf8e4a6a0e0a56f9b6b275a0a8fef5732d14",
+                    "commitTime": "2024-05-16T17:15:32Z",
+                    "position": "1302041",
+                    "reviewTitle": "Reland \"[Default Nav Transition] Screenshot same-doc navs: content integration\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540031"
+                },
+                {
+                    "commit": "054d1f664d464ee28072062311b15780db865f64",
+                    "commitTime": "2024-05-16T17:15:12Z",
+                    "position": "1302040",
+                    "reviewTitle": "viz-debugger: Update SkiaRenderer logs for RenderPassBackings",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543280"
+                },
+                {
+                    "commit": "7ed0418dbae85e552e79f55c3948c26663ee76fc",
+                    "commitTime": "2024-05-16T17:13:50Z",
+                    "position": "1302039",
+                    "reviewTitle": "Disable flaky ModelExecutionValidationBrowserTest on Mac",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544579"
+                },
+                {
+                    "commit": "25446348fc1c2b37a749b3a3115d22f47ba9b1e1",
+                    "commitTime": "2024-05-16T17:12:27Z",
+                    "position": "1302038",
+                    "reviewTitle": "Roll Chromite from 5ff757e96388 to 8d0f67b603ba (22 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544598"
+                },
+                {
+                    "commit": "ebe2e5bca3f1d04661175e72fd892e4c470a7fb2",
+                    "commitTime": "2024-05-16T17:11:12Z",
+                    "position": "1302037",
+                    "reviewTitle": "Prevent new rows from mistakenly removing existing rows in internals UI",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544979"
+                },
+                {
+                    "commit": "7733d12897d3a9f37247c404ccc75e194803a110",
+                    "commitTime": "2024-05-16T17:09:43Z",
+                    "position": "1302036",
+                    "reviewTitle": "MagicBoost: Add feature flag for Magic Boost",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539450"
+                },
+                {
+                    "commit": "c8eaa98edc7413b56513ab9ac18c63a7acb29b53",
+                    "commitTime": "2024-05-16T17:09:11Z",
+                    "position": "1302035",
+                    "reviewTitle": "Add feature flags for loading and confirmation on ios",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539665"
+                },
+                {
+                    "commit": "d676bb493f7f1d78dfdfb2160d080bc02ca39a8f",
+                    "commitTime": "2024-05-16T17:08:35Z",
+                    "position": "1302034",
+                    "reviewTitle": "Fix AvoidScheduleWorkDuringNativeEventProcessing behavior in nested loops.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527454"
+                },
+                {
+                    "commit": "1d7186a928a30390eb71adc4da740c1c028a722e",
+                    "commitTime": "2024-05-16T17:07:52Z",
+                    "position": "1302033",
+                    "reviewTitle": "Clean up ShortcutsDatabase class",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539396"
+                },
+                {
+                    "commit": "0c67896ebb0b9d2ace4d2a0b2c4d153512bb05e5",
+                    "commitTime": "2024-05-16T17:07:28Z",
+                    "position": "1302032",
+                    "reviewTitle": "Add support lib boundary for enabling preloading",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541904"
+                },
+                {
+                    "commit": "b933eaa1785ad459273868bc5d6bab3dc04ba828",
+                    "commitTime": "2024-05-16T17:02:58Z",
+                    "position": "1302031",
+                    "reviewTitle": "Roll Chromium Variations from 83915e39be4e to c90f785907da (27 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544912"
+                },
+                {
+                    "commit": "f22f6c72c71ccc0e85e898ccf9396c4f0d012c0f",
+                    "commitTime": "2024-05-16T17:02:00Z",
+                    "position": "1302030",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544250"
+                },
+                {
+                    "commit": "8d32d8bc17cad5c37c8e5869501e1e8e3283bc47",
+                    "commitTime": "2024-05-16T17:01:48Z",
+                    "position": "1302029",
+                    "reviewTitle": "Android: Remove remnants of ProfileAndroid",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544637"
+                },
+                {
+                    "commit": "c624d720483e7f47661f2bfa144725b8bc9dad7b",
+                    "commitTime": "2024-05-16T16:59:26Z",
+                    "position": "1302028",
+                    "reviewTitle": "Allow NSString when deserializing a Keystone ticket store.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542694"
+                },
+                {
+                    "commit": "64dacf4a52730824f17d77d39419a35f77d88896",
+                    "commitTime": "2024-05-16T16:58:31Z",
+                    "position": "1302027",
+                    "reviewTitle": "JNI Zero: std::intergral -> std::is_arithmetic_v",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544978"
+                },
+                {
+                    "commit": "9b311c9e5c50cc061a3b18f633aedb54b32abc59",
+                    "commitTime": "2024-05-16T16:56:55Z",
+                    "position": "1302026",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from 26055b167a94 to 3f851caa743d",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545158"
+                },
+                {
+                    "commit": "cef95f2343dbc5174497c28ec8a1a7e8ca368274",
+                    "commitTime": "2024-05-16T16:55:52Z",
+                    "position": "1302025",
+                    "reviewTitle": "Roll Perfetto Trace Processor Win from 44b3d8456c4a to 26055b167a94",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544559"
+                },
+                {
+                    "commit": "915943e06cc9305f2c7c5938f895162e89dddbb4",
+                    "commitTime": "2024-05-16T16:54:34Z",
+                    "position": "1302024",
+                    "reviewTitle": "Add ayag@ to SAML_INTEGRATION_OWNERS",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544200"
+                },
+                {
+                    "commit": "c6061bfc816924b134730434a2fad4eeefc75771",
+                    "commitTime": "2024-05-16T16:54:07Z",
+                    "position": "1302023",
+                    "reviewTitle": "[anchor] Support anchor(inside/outside)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537965"
+                },
+                {
+                    "commit": "4c55046989e46d247f9f0145753a6429eee20174",
+                    "commitTime": "2024-05-16T16:53:12Z",
+                    "position": "1302022",
+                    "reviewTitle": "mac sign: disable executable geometry pinning for --development",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544980"
+                },
+                {
+                    "commit": "64ca8aad3a501a05d6514a7b051d6a899afdaf4e",
+                    "commitTime": "2024-05-16T16:47:34Z",
+                    "position": "1302021",
+                    "reviewTitle": "[Extensions] Refactor pending task tracking in SWTQ.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536110"
+                },
+                {
+                    "commit": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+                    "commitTime": "2024-05-16T16:47:05Z",
+                    "position": "1302020",
+                    "reviewTitle": "[SurfacePolish][CleanUp] Clean up surface polish code for Start and NTP layout params and background.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538693"
+                },
+                {
+                    "commit": "436c1fe88b64ca0dbb4e3a9eae74dcbebd14e4a5",
+                    "commitTime": "2024-05-16T16:46:27Z",
+                    "position": "1302019",
+                    "reviewTitle": "Add field trial config for TabStateFlatBuffer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545037"
+                },
+                {
+                    "commit": "f8ee23e2c7230bd3dd470c27e9a9cc07433f428a",
+                    "commitTime": "2024-05-16T16:42:24Z",
+                    "position": "1302018",
+                    "reviewTitle": "[Tab Switcher][Hub] Don't show messages when the pane is not visible",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540038"
+                },
+                {
+                    "commit": "98de754b9757e9756ddd7e6c7acae14055968791",
+                    "commitTime": "2024-05-16T16:41:29Z",
+                    "position": "1302017",
+                    "reviewTitle": "Add an end-to-end test of HeapProfilerController in child processes.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538669"
+                },
+                {
+                    "commit": "b04f83dbf5e97616b808947da59e273d121fee14",
+                    "commitTime": "2024-05-16T16:41:18Z",
+                    "position": "1302016",
+                    "reviewTitle": "Stop modifying selection colors: Launch",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544378"
+                },
+                {
+                    "commit": "a3bfdce9c069163767e251b986bf392aace17b02",
+                    "commitTime": "2024-05-16T16:40:18Z",
+                    "position": "1302015",
+                    "reviewTitle": "Map invalidation sets back to selectors for tracing",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540914"
+                },
+                {
+                    "commit": "437c6a7c57d2549f600a9bcdfb49d965016ff24b",
+                    "commitTime": "2024-05-16T16:37:45Z",
+                    "position": "1302014",
+                    "reviewTitle": "Start with first authentication method pre-selected.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531834"
+                },
+                {
+                    "commit": "c6aa54ded227962b553c12d14d284cb0793b4323",
+                    "commitTime": "2024-05-16T16:37:32Z",
+                    "position": "1302013",
+                    "reviewTitle": "pine: Containers that should be animated in unlock screen containers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539005"
+                },
+                {
+                    "commit": "71554d0a3849d582117e3983ce86a1a3a5af0340",
+                    "commitTime": "2024-05-16T16:35:30Z",
+                    "position": "1302012",
+                    "reviewTitle": "Add missing `const` qualifiers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544957"
+                },
+                {
+                    "commit": "78c67a18d9719605108d98f6f8f85bffac6cc023",
+                    "commitTime": "2024-05-16T16:32:55Z",
+                    "position": "1302011",
+                    "reviewTitle": "Update Sign-in Screen Test Extension to MV3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527131"
+                },
+                {
+                    "commit": "5ed65dece0c87de450273fc72e76a89ae9d20b67",
+                    "commitTime": "2024-05-16T16:32:09Z",
+                    "position": "1302010",
+                    "reviewTitle": "Roll Chrome Android ARM64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544901"
+                },
+                {
+                    "commit": "95b2ed176100c28f8c9ca28060d1a0c6762e521c",
+                    "commitTime": "2024-05-16T16:31:19Z",
+                    "position": "1302009",
+                    "reviewTitle": "[lensoverlay] Add source query parameter",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539630"
+                },
+                {
+                    "commit": "7ba76700f98a8fcac1e251951344c8aa90860aa9",
+                    "commitTime": "2024-05-16T16:30:51Z",
+                    "position": "1302008",
+                    "reviewTitle": "Cleanup requestFinishedListener call",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538219"
+                },
+                {
+                    "commit": "c2da0a5be9988903bc3934f4560086ad63cd8c83",
+                    "commitTime": "2024-05-16T16:29:51Z",
+                    "position": "1302007",
+                    "reviewTitle": "Raise error when token expiry is beyond supported range",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538757"
+                },
+                {
+                    "commit": "176ab936d9235da3d59b771567a16e2b2be9276e",
+                    "commitTime": "2024-05-16T16:29:44Z",
+                    "position": "1302006",
+                    "reviewTitle": "Reland \"Change machine statistics names to constexpr\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541739"
+                },
+                {
+                    "commit": "1690b9964281b39e771d3be8884d89f547907b56",
+                    "commitTime": "2024-05-16T16:26:59Z",
+                    "position": "1302005",
+                    "reviewTitle": "[TSLO] Avoid kicking off transition before control container layout",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542789"
+                },
+                {
+                    "commit": "672e58b15282c20e2bc894c202183eb0dae85d86",
+                    "commitTime": "2024-05-16T16:26:36Z",
+                    "position": "1302004",
+                    "reviewTitle": "Roll clank/internal/apps from 80eb3ef0928e to b0e3f3057c97 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545125"
+                },
+                {
+                    "commit": "3f339607e303ee7184e3738ddf934264d1991087",
+                    "commitTime": "2024-05-16T16:25:29Z",
+                    "position": "1302003",
+                    "reviewTitle": "Replace RunLoop with TestFuture in c/b/ash/crosapi/ [Part 2]",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537929"
+                },
+                {
+                    "commit": "ea082e096e240a8be3c45db31b20b810047e7f12",
+                    "commitTime": "2024-05-16T16:21:45Z",
+                    "position": "1302002",
+                    "reviewTitle": "Roll Help App from LahA7KBiariHlcVMa... to IrldqhI9fm0-uieXg...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544899"
+                },
+                {
+                    "commit": "f964f07fc95d67e79109c8175a71962d84d8e9d1",
+                    "commitTime": "2024-05-16T16:20:46Z",
+                    "position": "1302001",
+                    "reviewTitle": "Roll clank/internal/apps from fc1c0897381a to 80eb3ef0928e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544913"
+                },
+                {
+                    "commit": "c285aaf0115c0eedc74ce2ded59ad724493a6e6a",
+                    "commitTime": "2024-05-16T16:20:07Z",
+                    "position": "1302000",
+                    "reviewTitle": "[WebUI][Code health] Remove |return| from |chrome.send()| calls",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543932"
+                },
+                {
+                    "commit": "77aabbf9d16757384c9f2d23dc4ff56f7f16f9e8",
+                    "commitTime": "2024-05-16T16:16:19Z",
+                    "position": "1301999",
+                    "reviewTitle": "Roll WebRTC from b25c747d5d31 to a45c7056adf0 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544238"
+                },
+                {
+                    "commit": "58180aed70e44030d0f77ad960db0399a714718a",
+                    "commitTime": "2024-05-16T16:14:08Z",
+                    "position": "1301998",
+                    "reviewTitle": "embedder_support::InputStream: avoid lots of small intermediate copies",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527065"
+                },
+                {
+                    "commit": "431bc75b5ed00450944ced1d0a2e18c58d92c50e",
+                    "commitTime": "2024-05-16T16:14:01Z",
+                    "position": "1301997",
+                    "reviewTitle": "Roll Platform Experience Win from 3d27dce97613 to 203bb990e01a (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544290"
+                },
+                {
+                    "commit": "e44659bc1b2f5d982c7d3c845739ebe0a4e75413",
+                    "commitTime": "2024-05-16T16:12:21Z",
+                    "position": "1301996",
+                    "reviewTitle": "[visited_url_ranking] History fetcher - Wire app_id field",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541741"
+                },
+                {
+                    "commit": "57a6b27f5de8fe24668ac69ebfb06d52cda6edeb",
+                    "commitTime": "2024-05-16T16:11:19Z",
+                    "position": "1301995",
+                    "reviewTitle": "Add extensible enterprise SSO feature flag on Mac",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537925"
+                },
+                {
+                    "commit": "5ce8f4194225090d1f1bc2694cd84b1b72ccd003",
+                    "commitTime": "2024-05-16T16:09:30Z",
+                    "position": "1301994",
+                    "reviewTitle": "Fix several cases of too much browsing data being deleted by accident.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527934"
+                },
+                {
+                    "commit": "c7ff46b506ac3a5a1c5be29b62bd55f8d48e0c67",
+                    "commitTime": "2024-05-16T16:09:21Z",
+                    "position": "1301993",
+                    "reviewTitle": "views: gently tidy DialogClientView",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542352"
+                },
+                {
+                    "commit": "528fec177f028c1bd6774f2f55f33eb09c1e96b9",
+                    "commitTime": "2024-05-16T16:06:59Z",
+                    "position": "1301992",
+                    "reviewTitle": "Add condition that Block All 3p cookies must also be set in the TP settings to block the PS Ads Dialog",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535364"
+                },
+                {
+                    "commit": "e3af93da40f5f4d5bb02338c85753dea45b5bd72",
+                    "commitTime": "2024-05-16T16:06:13Z",
+                    "position": "1301991",
+                    "reviewTitle": "kiosk: Create browser tests for NewWindowsInKioskAllowed",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543931"
+                },
+                {
+                    "commit": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+                    "commitTime": "2024-05-16T16:05:51Z",
+                    "position": "1301990",
+                    "reviewTitle": "Import wpt@044beefe2fe9706c899bd503c5953abf07546fc0",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543561"
+                },
+                {
+                    "commit": "e2ceffa474f0d613e59c820249bd7b3401f8bb19",
+                    "commitTime": "2024-05-16T16:03:41Z",
+                    "position": "1301989",
+                    "reviewTitle": "Migrate in-session confirm password dialog to class-based syntax",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541792"
+                },
+                {
+                    "commit": "976974f2ac7d7c4cdd129fec8b36d4b573a1479d",
+                    "commitTime": "2024-05-16T16:02:27Z",
+                    "position": "1301988",
+                    "reviewTitle": "in_process_fuzzers: single process mode libfuzzer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542427"
+                },
+                {
+                    "commit": "b552ff764337053a87a5ddeff82b082893210f48",
+                    "commitTime": "2024-05-16T16:02:18Z",
+                    "position": "1301987",
+                    "reviewTitle": "[iOS] Signin state needs to trigger reauth dialog",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5499305"
+                },
+                {
+                    "commit": "b066d53be5d561b3536bb6eff5658896fa4e7587",
+                    "commitTime": "2024-05-16T15:58:54Z",
+                    "position": "1301986",
+                    "reviewTitle": "[LHS] Fix blocked on system level overrides in-use indicator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542426"
+                },
+                {
+                    "commit": "c4141e8a430321f72e9650c1fb16d19088272864",
+                    "commitTime": "2024-05-16T15:57:01Z",
+                    "position": "1301985",
+                    "reviewTitle": "Add agale as metrics reviewer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544937"
+                },
+                {
+                    "commit": "b5433bb91a50fb2c105db6835792aab7f016b5c7",
+                    "commitTime": "2024-05-16T15:56:53Z",
+                    "position": "1301984",
+                    "reviewTitle": "Roll Perfetto from 26055b167a94 to 3f851caa743d (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544539"
+                },
+                {
+                    "commit": "8d467e8343ef91545442cdef79492a1c291e609b",
+                    "commitTime": "2024-05-16T15:54:37Z",
+                    "position": "1301983",
+                    "reviewTitle": "Bypass espresso's DefaultFailureHandler on expected failures",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541906"
+                },
+                {
+                    "commit": "b1696d6bbbb25a0660cc105ae5cc525096e856e0",
+                    "commitTime": "2024-05-16T15:52:30Z",
+                    "position": "1301982",
+                    "reviewTitle": "Enable Vulkan on dedede in fieldtrial testing config",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544757"
+                },
+                {
+                    "commit": "cf4a691ab095dc94415d2c7f131048f72da26a45",
+                    "commitTime": "2024-05-16T15:49:43Z",
+                    "position": "1301981",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from 44b3d8456c4a to 26055b167a94",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544423"
+                },
+                {
+                    "commit": "9ab3d85ef0806111368505fd930d1ba22e5765f5",
+                    "commitTime": "2024-05-16T15:49:17Z",
+                    "position": "1301980",
+                    "reviewTitle": "Roll V8 from a94d32165f40 to f0366cb2215c (3 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544289"
+                },
+                {
+                    "commit": "f97ab60f89600edf9068e5a7a87c6413009de5ed",
+                    "commitTime": "2024-05-16T15:44:59Z",
+                    "position": "1301979",
+                    "reviewTitle": "Fix thread safety analysis annotations on base::AutoTryLock",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542379"
+                },
+                {
+                    "commit": "11c51dc6680bc015adcc8a98e13beae2a7cbe114",
+                    "commitTime": "2024-05-16T15:44:03Z",
+                    "position": "1301978",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544282"
+                },
+                {
+                    "commit": "57b3fac6e8de87fecb789a43fdb3964bfde80748",
+                    "commitTime": "2024-05-16T15:43:04Z",
+                    "position": "1301977",
+                    "reviewTitle": "Trigger android-cronet-x64-rel on CQ for cronet changes",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540498"
+                },
+                {
+                    "commit": "33aa91870725a429b9bf8ffba2f20c362181b3f7",
+                    "commitTime": "2024-05-16T15:38:49Z",
+                    "position": "1301976",
+                    "reviewTitle": "Roll WebGPU CTS from bf58e8352600 to 789c2834ebb5 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544557"
+                },
+                {
+                    "commit": "6f07e3c0e40c6ea4e110f2f0417a1e748742aa55",
+                    "commitTime": "2024-05-16T15:34:41Z",
+                    "position": "1301975",
+                    "reviewTitle": "JNI Zero: Fix C++ concepts and add tests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539197"
+                },
+                {
+                    "commit": "6c26b75770d5dd8a94160b2772816c85f9615955",
+                    "commitTime": "2024-05-16T15:31:24Z",
+                    "position": "1301974",
+                    "reviewTitle": "Automatic update from google3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544338"
+                },
+                {
+                    "commit": "3fe557c10274f89e6ddf360bff20d3410dbeafc9",
+                    "commitTime": "2024-05-16T15:24:34Z",
+                    "position": "1301973",
+                    "reviewTitle": "Remove flag that disables srcdoc navigation blocking.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5482686"
+                },
+                {
+                    "commit": "d5fae2977f2d2af8597b3d1a817ac62cddb488b7",
+                    "commitTime": "2024-05-16T15:22:06Z",
+                    "position": "1301972",
+                    "reviewTitle": "Fix updating snap containers on loss/gain of focus",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527253"
+                },
+                {
+                    "commit": "1d6aa1660305f663240c3647a72f4626d32accc6",
+                    "commitTime": "2024-05-16T15:21:32Z",
+                    "position": "1301971",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544298"
+                },
+                {
+                    "commit": "d6be5547ab9f39b4db79ed07900bdd2c8b54981d",
+                    "commitTime": "2024-05-16T15:19:56Z",
+                    "position": "1301970",
+                    "reviewTitle": "[Compose] Proactive suggestion obeys contentsuggestions attribute.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5472392"
+                },
+                {
+                    "commit": "04c6d3b5654df10400ba0e306ddb20650bc01a86",
+                    "commitTime": "2024-05-16T15:13:26Z",
+                    "position": "1301969",
+                    "reviewTitle": "Roll WebRTC from e0e5e3f727f4 to b25c747d5d31 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544285"
+                },
+                {
+                    "commit": "f07c739f0c6f1b750ba5b8c4353a85c86bcec2dc",
+                    "commitTime": "2024-05-16T15:12:33Z",
+                    "position": "1301968",
+                    "reviewTitle": "Roll androidx from Ty-FkQYJkE8Gjsihh... to 9PwiGvhcGGwBje-X2...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544419"
+                },
+                {
+                    "commit": "eb53d46c96ae99f902d545720ba7c5c41bd526f8",
+                    "commitTime": "2024-05-16T15:12:06Z",
+                    "position": "1301967",
+                    "reviewTitle": "Revert \"Gardening: disable flaky test for linux ubsan\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540037"
+                },
+                {
+                    "commit": "25fadfcf409ca9d86779f99f514a2da6c30a0f98",
+                    "commitTime": "2024-05-16T15:11:18Z",
+                    "position": "1301966",
+                    "reviewTitle": "[waffle]Add query param for choice screen selection",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541892"
+                },
+                {
+                    "commit": "13c717580f2f170071d953618e672fdc361c4c5a",
+                    "commitTime": "2024-05-16T15:10:34Z",
+                    "position": "1301965",
+                    "reviewTitle": "[css-anchor-position] Last successful position option",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515131"
+                },
+                {
+                    "commit": "2243a30428c9fc6011cf48c60531092021866f80",
+                    "commitTime": "2024-05-16T15:10:08Z",
+                    "position": "1301964",
+                    "reviewTitle": "[ipc] Add MojoChannelAssociatedCrashesOnSendError to testing config.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540896"
+                },
+                {
+                    "commit": "769fc19433cdf24005b71a0425af411bef737086",
+                    "commitTime": "2024-05-16T15:08:14Z",
+                    "position": "1301963",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543849"
+                },
+                {
+                    "commit": "f0e48627a874a75ff702a7c5aaf90b9dc33a6119",
+                    "commitTime": "2024-05-16T15:06:12Z",
+                    "position": "1301962",
+                    "reviewTitle": "macOS color picker cleanup 2/2",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540575"
+                },
+                {
+                    "commit": "431af99752b7740a4f13d2688ab3ecb152e38ec0",
+                    "commitTime": "2024-05-16T15:05:19Z",
+                    "position": "1301961",
+                    "reviewTitle": "Add net log service to non-embedded and new flag.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5494405"
+                },
+                {
+                    "commit": "63816363d814e012d819cf0db81d038de288f62e",
+                    "commitTime": "2024-05-16T15:05:05Z",
+                    "position": "1301960",
+                    "reviewTitle": "Implement support for WebGPU/Compat on Android.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538929"
+                },
+                {
+                    "commit": "3dbdba0256e529c7dd9b72cc492169b312fd3698",
+                    "commitTime": "2024-05-16T15:03:53Z",
+                    "position": "1301959",
+                    "reviewTitle": "[gbb-cct] Allow disabling peek; remove/move some params.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542439"
+                },
+                {
+                    "commit": "0e6f07511c672513e09eff50b6904ef5f44ba49d",
+                    "commitTime": "2024-05-16T15:03:13Z",
+                    "position": "1301958",
+                    "reviewTitle": "[freezing] Freeze CPU-intensive background browsing instances on Energy Saver.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5516004"
+                },
+                {
+                    "commit": "7a5118b15cbd123846ed8e2d459e03fdc0da56c2",
+                    "commitTime": "2024-05-16T15:02:37Z",
+                    "position": "1301957",
+                    "reviewTitle": "[PIX] Parse InitiatePayment response",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543481"
+                },
+                {
+                    "commit": "17025b9a22c8a2d47e89990a872307cc1c3923e8",
+                    "commitTime": "2024-05-16T14:59:37Z",
+                    "position": "1301956",
+                    "reviewTitle": "Add cancel logic to AuthHub",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5484606"
+                },
+                {
+                    "commit": "80b8f9275bd52f111e82351f268c5d6ef5556978",
+                    "commitTime": "2024-05-16T14:58:20Z",
+                    "position": "1301955",
+                    "reviewTitle": "Move the mixed form warning into Autofill suggestions.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541804"
+                },
+                {
+                    "commit": "f297e555e5e983e5fa8c757121975c60e101f6eb",
+                    "commitTime": "2024-05-16T14:57:36Z",
+                    "position": "1301954",
+                    "reviewTitle": "Disable flaky tests on Win",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538751"
+                },
+                {
+                    "commit": "0305324b0a8448618d6d9c60883c83c67aaa2a82",
+                    "commitTime": "2024-05-16T14:53:37Z",
+                    "position": "1301953",
+                    "reviewTitle": "Storage service - make path conversion stricter in FilesystemProxy",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539848"
+                },
+                {
+                    "commit": "693cd178b4ae04c128dc4be29daf10201708bd75",
+                    "commitTime": "2024-05-16T14:51:22Z",
+                    "position": "1301952",
+                    "reviewTitle": "Add future policy ExtensibleEnterpriseSSOEnabled",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538734"
+                },
+                {
+                    "commit": "28c6c545f09734451fc6d06a908e2a368adf77aa",
+                    "commitTime": "2024-05-16T14:50:28Z",
+                    "position": "1301951",
+                    "reviewTitle": "cros-preview: Add method for fetching capabilities",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535056"
+                },
+                {
+                    "commit": "5e2063f376b969518a465ad2847f0ac551e6e3ab",
+                    "commitTime": "2024-05-16T14:49:40Z",
+                    "position": "1301950",
+                    "reviewTitle": "ATSPI fuzzer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526486"
+                },
+                {
+                    "commit": "5570e3ce7772267ac9a9a2e9ce023cb4a320fba6",
+                    "commitTime": "2024-05-16T14:48:47Z",
+                    "position": "1301949",
+                    "reviewTitle": "Roll V8 from 8da2b7618104 to a94d32165f40 (5 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544302"
+                },
+                {
+                    "commit": "3cd1faa8e5d98bd6b05d35bbbfef35da02595663",
+                    "commitTime": "2024-05-16T14:48:29Z",
+                    "position": "1301948",
+                    "reviewTitle": "[gbb-cct] Don't crash if empty or invalid config is provided.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540607"
+                },
+                {
+                    "commit": "e0dae5b6cc9aecdef93b836903d0a5914fcb31c4",
+                    "commitTime": "2024-05-16T14:47:40Z",
+                    "position": "1301947",
+                    "reviewTitle": "[FPF] FeatureParam-guard enabling only when 3pcs are blocked",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531969"
+                },
+                {
+                    "commit": "e3a92325bddee1b6b21c483ca8381bf8732c680a",
+                    "commitTime": "2024-05-16T14:46:58Z",
+                    "position": "1301946",
+                    "reviewTitle": "[field-diff] Remove UpdatePropertySpecificDifferences method.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539220"
+                },
+                {
+                    "commit": "f9b79096c77fcd7670ed6248e5f216a307b6fcf8",
+                    "commitTime": "2024-05-16T14:45:41Z",
+                    "position": "1301945",
+                    "reviewTitle": "Introduce IsPlusAddressesManuallyTriggered helper function.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538742"
+                },
+                {
+                    "commit": "1cbd330f55ab17d75dfcea1fe54b7bf90c61f7a7",
+                    "commitTime": "2024-05-16T14:45:14Z",
+                    "position": "1301944",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544538"
+                },
+                {
+                    "commit": "b939abea7b2eedad3a19c62df1bdf20fc8960946",
+                    "commitTime": "2024-05-16T14:43:05Z",
+                    "position": "1301943",
+                    "reviewTitle": "Split building SuggestionsContext from Autofill suggestions generation.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537966"
+                },
+                {
+                    "commit": "c570e6586b7b06b74baadcc90c97672649db74d3",
+                    "commitTime": "2024-05-16T14:41:55Z",
+                    "position": "1301942",
+                    "reviewTitle": "[field-diff] Shift border/outline visited color logic.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5518951"
+                },
+                {
+                    "commit": "53e61a57ca9e720c695e4a5c3aba43e713e562fc",
+                    "commitTime": "2024-05-16T14:38:48Z",
+                    "position": "1301941",
+                    "reviewTitle": "Updating XTBs based on .GRDs from branch main",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539479"
+                },
+                {
+                    "commit": "88b60d3e3f4e203056455cce73673fa6312de445",
+                    "commitTime": "2024-05-16T14:38:28Z",
+                    "position": "1301940",
+                    "reviewTitle": "Roll Perfetto from 44b3d8456c4a to 26055b167a94 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544283"
+                },
+                {
+                    "commit": "9dfff9498653834b47ebf86bc32b74722dbf896e",
+                    "commitTime": "2024-05-16T14:35:56Z",
+                    "position": "1301939",
+                    "reviewTitle": "Adds a confirmation dialog for disconnecting the cloud authenticator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542419"
+                },
+                {
+                    "commit": "bc6073f94fa6a18c7ed21f2793dc4b894b7ffcc9",
+                    "commitTime": "2024-05-16T14:35:49Z",
+                    "position": "1301938",
+                    "reviewTitle": "[android/passwords] Hook account storage notice to password saving",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526146"
+                },
+                {
+                    "commit": "c975cf70d761e862a913ca379b89de6554e2a715",
+                    "commitTime": "2024-05-16T14:33:06Z",
+                    "position": "1301937",
+                    "reviewTitle": "Certificate Management UI V2: Add localization infrastructure.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527570"
+                },
+                {
+                    "commit": "65a3df251b3a8bd28ef24e373c823f4511fd5793",
+                    "commitTime": "2024-05-16T14:32:21Z",
+                    "position": "1301936",
+                    "reviewTitle": "[Gardener] Disable testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542038"
+                },
+                {
+                    "commit": "d797c530b20ed1f84bc90b38e3d921fb399d4157",
+                    "commitTime": "2024-05-16T14:29:48Z",
+                    "position": "1301935",
+                    "reviewTitle": "[iOS Blink] Implement AsWeakPtr() in ContentWebFrame",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541913"
+                },
+                {
+                    "commit": "9cf7e84ebb126ebaa397616399331c27ec00882d",
+                    "commitTime": "2024-05-16T14:25:58Z",
+                    "position": "1301934",
+                    "reviewTitle": "[waffle]Stop resetting the choice location pref to kOther",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537942"
+                },
+                {
+                    "commit": "0aa2a62e124fcf67c745b25e626e3c5d0d31ed6a",
+                    "commitTime": "2024-05-16T14:21:29Z",
+                    "position": "1301933",
+                    "reviewTitle": "Reland \"Android: Remove Log.getCallOrigin()\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539906"
+                },
+                {
+                    "commit": "9c5b011a52e686baed930ff78bafe0222aa04c8a",
+                    "commitTime": "2024-05-16T14:18:56Z",
+                    "position": "1301932",
+                    "reviewTitle": "[Uno-d] Restrict access to `kPasswordsLeakCheckOAuth2Scope`",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537922"
+                },
+                {
+                    "commit": "4a200f96a780f2d7ba8dcfddcdb4ee0f3bb39278",
+                    "commitTime": "2024-05-16T14:18:49Z",
+                    "position": "1301931",
+                    "reviewTitle": "Roll clank/internal/apps from 0223669831b1 to fc1c0897381a (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544537"
+                },
+                {
+                    "commit": "39de47185b8aa46fed23bb52500a72d0177a0135",
+                    "commitTime": "2024-05-16T14:15:38Z",
+                    "position": "1301930",
+                    "reviewTitle": "Check that RunShellDrag is only called for views hosted by the widget",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540601"
+                },
+                {
+                    "commit": "326d20b3bce922885c3a2b06ede00ae21e03d98c",
+                    "commitTime": "2024-05-16T14:13:58Z",
+                    "position": "1301929",
+                    "reviewTitle": "Use `[[likely]]` and `[[unlikely]]` in //content/",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528611"
+                },
+                {
+                    "commit": "11c1147a41a5c42b1f1847fd9061bfe773810958",
+                    "commitTime": "2024-05-16T14:10:18Z",
+                    "position": "1301928",
+                    "reviewTitle": "Remove some unused DEPS in components/ukm",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538691"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "bc67503f11011538912e74e776903198c653674b",
+                "commitTime": "2024-05-16T14:04:32Z",
+                "position": "1301927",
+                "reviewTitle": "Roll ash/webui/conch from f09969b75833 to b5e02b87a1d2 (1 revision)",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544300"
+            }
+        },
+        "endTime": "2024-05-17T01:47:36.258670Z",
+        "reruns": [
+            {
+                "bbid": "8747735777921367937",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "b04f83dbf5e97616b808947da59e273d121fee14",
+                    "position": 1302016,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T00:34:44.096931Z",
+                "endTime": "2024-05-17T00:47:14.066063Z",
+                "index": "43",
+                "reportTime": "2024-05-17T00:46:59.488007Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T00:34:50.583984Z"
+            },
+            {
+                "bbid": "8747735777254299361",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "1d6aa1660305f663240c3647a72f4626d32accc6",
+                    "position": 1301971,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T00:34:44.732461Z",
+                "endTime": "2024-05-17T00:57:52.431190Z",
+                "index": "88",
+                "reportTime": "2024-05-17T00:57:31.862107Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T00:34:51.739829Z"
+            },
+            {
+                "bbid": "8747735006646922705",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "25446348fc1c2b37a749b3a3115d22f47ba9b1e1",
+                    "position": 1302038,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T00:46:59.640159Z",
+                "endTime": "2024-05-17T01:01:08.588278Z",
+                "index": "21",
+                "reportTime": "2024-05-17T01:00:54.194835Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T00:47:21.864036Z"
+            },
+            {
+                "bbid": "8747734343572163425",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "8f41bd2f20f6221a76ffce7423e4a94d6e0f14be",
+                    "position": 1302049,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T00:57:31.998192Z",
+                "endTime": "2024-05-17T01:12:43.696403Z",
+                "index": "10",
+                "reportTime": "2024-05-17T01:12:26.487424Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T00:57:59.948218Z"
+            },
+            {
+                "bbid": "8747734131399500273",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "64dacf4a52730824f17d77d39419a35f77d88896",
+                    "position": 1302027,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:00:54.341836Z",
+                "endTime": "2024-05-17T01:14:00.939227Z",
+                "index": "32",
+                "reportTime": "2024-05-17T01:13:43.147760Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:01:18.542528Z"
+            },
+            {
+                "bbid": "8747733405481681713",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0c67896ebb0b9d2ace4d2a0b2c4d153512bb05e5",
+                    "position": 1302032,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:12:26.631119Z",
+                "endTime": "2024-05-17T01:26:45.406070Z",
+                "index": "27",
+                "reportTime": "2024-05-17T01:26:30.524684Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:12:51.954888Z"
+            },
+            {
+                "bbid": "8747733325023428785",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "64ca8aad3a501a05d6514a7b051d6a899afdaf4e",
+                    "position": 1302021,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:13:43.362598Z",
+                "endTime": "2024-05-17T01:26:48.842308Z",
+                "index": "38",
+                "reportTime": "2024-05-17T01:26:31.456870Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:14:09.844448Z"
+            },
+            {
+                "bbid": "8747732520441878449",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "915943e06cc9305f2c7c5938f895162e89dddbb4",
+                    "position": 1302024,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:26:30.670775Z",
+                "endTime": "2024-05-17T01:40:45.524040Z",
+                "index": "35",
+                "reportTime": "2024-05-17T01:40:30.871871Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:26:53.159230Z"
+            },
+            {
+                "bbid": "8747732519348629217",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "f8ee23e2c7230bd3dd470c27e9a9cc07433f428a",
+                    "position": 1302018,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:26:31.713353Z",
+                "endTime": "2024-05-17T01:39:00.123977Z",
+                "index": "41",
+                "reportTime": "2024-05-17T01:38:40.588113Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:26:56.671382Z"
+            },
+            {
+                "bbid": "8747731754884889185",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "436c1fe88b64ca0dbb4e3a9eae74dcbebd14e4a5",
+                    "position": 1302019,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:38:40.762396Z",
+                "endTime": "2024-05-17T01:46:10.646256Z",
+                "index": "40",
+                "reportTime": "2024-05-17T01:45:56.101583Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:39:08.488062Z"
+            },
+            {
+                "bbid": "8747731639256389185",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+                    "position": 1302020,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T01:40:31.034548Z",
+                "endTime": "2024-05-17T01:47:50.749736Z",
+                "index": "39",
+                "reportTime": "2024-05-17T01:47:36.110848Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                            "unexpectedCount": "1",
+                            "variantHash": "e75c87873ad71234"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T01:40:53.397459Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-17T00:34:39.278847Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "REVERT_OWNED_BY_BISECTION",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546453"
+                }
+            ],
+            "reviewTitle": "[SurfacePolish][CleanUp] Clean up surface polish code for Start and NTP layout params and background.",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538693",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747731192525143873",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "436c1fe88b64ca0dbb4e3a9eae74dcbebd14e4a5",
+                        "position": 1302019,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-17T01:47:37.070185Z",
+                    "endTime": "2024-05-17T02:19:33.622169Z",
+                    "index": "40",
+                    "reportTime": "2024-05-17T02:19:16.522009Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                                "variantHash": "e75c87873ad71234"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-17T01:47:43.566673Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747731193129871345",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+                        "position": 1302020,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-17T01:47:36.494108Z",
+                    "endTime": "2024-05-17T02:20:33.471836Z",
+                    "index": "39",
+                    "reportTime": "2024-05-17T02:20:13.025092Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+                                "unexpectedCount": "1",
+                                "variantHash": "e75c87873ad71234"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-17T01:47:43.039336Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747762187812385873",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "bc67503f11011538912e74e776903198c653674b",
+        "position": 1301927,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-17T00:34:38.792695Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T17:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest#testStatusBarColorNtp",
+            "variant": {
+                "def": {
+                    "builder": "android-arm64-proguard-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "e75c87873ad71234"
+        }
+    ]
+}

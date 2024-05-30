@@ -1,0 +1,30 @@
+androidx.test.espresso.base.DefaultFailureHandler$AssertionFailedWithCauseError: View is present in the hierarchy: MaterialCardViewNoShadow{id=2130773038, res-name=identity_error_card, visibility=VISIBLE, width=996, height=342, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@fb81a5d, tag=null, root-is-layout-requested=false, has-input-connection=false, x=42.0, y=42.0, child-count=1}
+Expected: is <false>
+     Got: <true>
+
+	at dalvik.system.VMStack.getThreadStackTrace(Native Method)
+	at java.lang.Thread.getStackTrace(Thread.java:1538)
+	at androidx.test.espresso.base.DefaultFailureHandler.getUserFriendlyError(DefaultFailureHandler.java:96)
+	at androidx.test.espresso.base.DefaultFailureHandler.handle(DefaultFailureHandler.java:59)
+	at androidx.test.espresso.ViewInteraction.waitForAndHandleInteractionResults(ViewInteraction.java:324)
+	at androidx.test.espresso.ViewInteraction.check(ViewInteraction.java:306)
+	at org.chromium.chrome.browser.sync.AccountManagementFragmentTest.testActionForAuthError(AccountManagementFragmentTest.java:474)
+	... 59 trimmed
+Caused by: junit.framework.AssertionFailedError: View is present in the hierarchy: MaterialCardViewNoShadow{id=2130773038, res-name=identity_error_card, visibility=VISIBLE, width=996, height=342, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@fb81a5d, tag=null, root-is-layout-requested=false, has-input-connection=false, x=42.0, y=42.0, child-count=1}
+Expected: is <false>
+     Got: <true>
+
+	at androidx.test.espresso.matcher.ViewMatchers.assertThat(ViewMatchers.java:540)
+	at androidx.test.espresso.assertion.ViewAssertions$DoesNotExistViewAssertion.check(ViewAssertions.java:123)
+	at androidx.test.espresso.ViewInteraction$SingleExecutionViewAssertion.check(ViewInteraction.java:425)
+	at androidx.test.espresso.ViewInteraction$2.call(ViewInteraction.java:288)
+	at androidx.test.espresso.ViewInteraction$2.call(ViewInteraction.java:272)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.os.Handler.handleCallback(Handler.java:873)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loop(Looper.java:193)
+	at android.app.ActivityThread.main(ActivityThread.java:6718)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858)
+

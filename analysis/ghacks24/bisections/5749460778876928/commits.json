@@ -1,0 +1,230 @@
+{
+    "log": [
+        {
+            "author": {
+                "email": "hellojw513@gmail.com",
+                "name": "jiawei wang",
+                "time": "Tue May 21 13:14:49 2024"
+            },
+            "commit": "c6e9891439e8a5bfd063e947bee68f0343b58a94",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Tue May 21 13:14:49 2024"
+            },
+            "message": "Bubble: remove all SizeToContents() in /chrome/browser/ui/views/passwords\n\nRemove all SizeToContents() and add InvalidateLayout() when necessary.\nThis changes is used to make the bubbles using autosize mode via\nautosize parameter.(autosize mode: When the preferred size of bubble\nchanges,its widget automatically resizes itself to meet the content's\nsize)\n\nThe ultimate goal of this bug is to remove all SizeToContents() to\nreduce developer confusion about when SizeToContents() needs to be\ncalled.\n\nThis CL was uploaded by git cl split.\n\nR=vasilii@chromium.org\n\nBug: 41493925, 40688828\nChange-Id: Ie8f21d963479233c9e46f490942c8de7e61da063\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5520500\nCommit-Queue: Allen Bauer <kylixrd@chromium.org>\nReviewed-by: Vasilii Sukhanov <vasilii@chromium.org>\nReviewed-by: Allen Bauer <kylixrd@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1303710}\n",
+            "parents": [
+                "11bda70d58900db2044a1abd33ed39ed0df5b00a"
+            ],
+            "tree": "4c6ad304a6658c342d62a043fefef71a030df3af",
+            "tree_diff": [
+                {
+                    "new_id": "010514f301840c13e56a578f65d214446f6ceaeb",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/passwords/manage_passwords_view.cc",
+                    "old_id": "a16a367cb15729c3104f3ac63e5e5e0fac36451e",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/passwords/manage_passwords_view.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4fbf1f5bf075e11a8dade34fa68c497a53b60e01",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/passwords/password_bubble_view_base.cc",
+                    "old_id": "e941df902a98e3929418ce6d8cd7c1b730459cc5",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/passwords/password_bubble_view_base.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "5d7201a8bb2053e0a510766dcf730ce9f5160878",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/passwords/password_save_update_view.cc",
+                    "old_id": "c523016f78383f813deb4d8ea27034fd7bb36879",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/passwords/password_save_update_view.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "36768e81a726cc8367f744165837d27186ad89f3",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/passwords/password_save_update_view.h",
+                    "old_id": "bf94696f152ba5bc2efb3576c1a30c53586e6ae4",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/passwords/password_save_update_view.h",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "kdlee@chromium.org",
+                "name": "Kalvin Lee",
+                "time": "Tue May 21 13:13:10 2024"
+            },
+            "commit": "11bda70d58900db2044a1abd33ed39ed0df5b00a",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Tue May 21 13:13:10 2024"
+            },
+            "message": "PA: Disable freelist dispatcher\n\nWe thought we had the PGO bots under control, but a run of crashes\nrooted in PA begins with the dispatcher enablement CL in the blamelist\n[1]. Disable it again just to see what happens.\n\n[1] https://ci.chromium.org/ui/p/chrome/builders/ci/mac-arm-pgo/6895/blamelist\n\nBug: 40274683, 338094768\nChange-Id: Ie849b2693ca7e979206370fd13c25ac899d996e9\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5553353\nCommit-Queue: Kalvin Lee <kdlee@chromium.org>\nReviewed-by: Bartek Nowierski <bartekn@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1303709}\n",
+            "parents": [
+                "5d6f1635e5ecd78634e226923ae88c2c6dedeb18"
+            ],
+            "tree": "8b4b69cdbda828685d85e4253ab5f601d79806b8",
+            "tree_diff": [
+                {
+                    "new_id": "48ff3ed30b32327803a65d0bf30772d42ba87929",
+                    "new_mode": 33188,
+                    "new_path": "base/allocator/partition_allocator/src/partition_alloc/BUILD.gn",
+                    "old_id": "37f930a92c41cae11c18b0020218b1eb46a2ac85",
+                    "old_mode": 33188,
+                    "old_path": "base/allocator/partition_allocator/src/partition_alloc/BUILD.gn",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "droger@chromium.org",
+                "name": "David Roger",
+                "time": "Tue May 21 13:10:51 2024"
+            },
+            "commit": "5d6f1635e5ecd78634e226923ae88c2c6dedeb18",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Tue May 21 13:10:51 2024"
+            },
+            "message": "Reland \"[Uno-D] \"Verify it's you\" does not start a sync setup flow\"\n\nThis reverts commit b892f07abe09fe7e7ccbefdf3332f02a7c0de4d9.\n\nReason for revert: Disable the flaky test on windows and mac.\nThe flakiness is not specific to this test, but affects the whole\nsuite.\n\nOriginal change's description:\n> Revert \"[Uno-D] \"Verify it's you\" does not start a sync setup flow\"\n>\n> This reverts commit 47a68127345c597f4c8eae11d07b71cb33b074de.\n>\n> Reason for revert: New test added is flaky on windows: https://ci.chromium.org/ui/p/chromium/builders/ci/win11-arm64-rel-tests/1264/overview\n>\n> Original change's description:\n> > [Uno-D] \"Verify it's you\" does not start a sync setup flow\n> >\n> > Fixed: 338370572\n> > Change-Id: I2eea2f53d6a114fb733620a9f93c1f9ff2b886c8\n> > Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5542421\n> > Reviewed-by: Gabriel Oliveira <gabolvr@google.com>\n> > Reviewed-by: Alex Ilin <alexilin@chromium.org>\n> > Commit-Queue: David Roger <droger@chromium.org>\n> > Code-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>\n> > Cr-Commit-Position: refs/heads/main@{#1301861}\n>\n> Change-Id: Ib63ed27659c98a75c5f59d680479831e4776bf27\n> Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5550393\n> Bot-Commit: Rubber Stamper <rubber-stamper@appspot.gserviceaccount.com>\n> Commit-Queue: Rakina Zata Amni <rakina@chromium.org>\n> Owners-Override: Rakina Zata Amni <rakina@chromium.org>\n> Cr-Commit-Position: refs/heads/main@{#1303220}\n\nChange-Id: I064f612cf074aefb9d2f5e61c999b16acb91ec89\nBug: 40822972\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5553974\nReviewed-by: Alex Ilin <alexilin@chromium.org>\nCommit-Queue: David Roger <droger@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1303708}\n",
+            "parents": [
+                "355757d9c50ffe645ff07a266977e527c98764de"
+            ],
+            "tree": "117595ee59d204a494942f28a79a73670c4f553b",
+            "tree_diff": [
+                {
+                    "new_id": "5aa080341f9beca0d51c11059c8971154f102070",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/profiles/profile_menu_view.cc",
+                    "old_id": "fff7051bbd57ec82885186fa91261138aa376a12",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/profiles/profile_menu_view.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "264d52e56f7c99184fcdd29866e367e6cecf8dc8",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/profiles/profile_menu_view.h",
+                    "old_id": "4ee6a4b79c44a4de96d9adcc9ae6368be1f7ad0e",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/profiles/profile_menu_view.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "53b45d642fff0a5cbcca49c2d6fb9433e0c32b26",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/profiles/profile_menu_view_base.h",
+                    "old_id": "e1084f6a2b020e24d30b8bd19017b5329f847116",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/profiles/profile_menu_view_base.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9badb8be32ea9077e633f18b900466738c9013af",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/profiles/profile_menu_view_browsertest.cc",
+                    "old_id": "ba1ccb7341c6d8aca3253db8655a4dfe3095cab1",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/profiles/profile_menu_view_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "23352bd7033c691c696703c5c51ae236c2059cce",
+                    "new_mode": 33188,
+                    "new_path": "tools/metrics/histograms/metadata/profile/enums.xml",
+                    "old_id": "4c2fa1636b553f9d272f65240a15be053ed6db9a",
+                    "old_mode": 33188,
+                    "old_path": "tools/metrics/histograms/metadata/profile/enums.xml",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Tue May 21 13:08:06 2024"
+            },
+            "commit": "355757d9c50ffe645ff07a266977e527c98764de",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Tue May 21 13:08:06 2024"
+            },
+            "message": "Roll ANGLE from c4d266cc4b78 to bfc643a4c33f (1 revision)\n\nhttps://chromium.googlesource.com/angle/angle.git/+log/c4d266cc4b78..bfc643a4c33f\n\n2024-05-21 angle-autoroll@skia-public.iam.gserviceaccount.com Roll Chromium from c0ebbbf61129 to 6d8ddfd58532 (401 revisions)\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/angle-chromium-autoroll\nPlease CC angle-team@google.com,yuxinhu@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in ANGLE: https://bugs.chromium.org/p/angleproject/issues/entry\nTo file a bug in Chromium: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nCq-Include-Trybots: luci.chromium.try:android_optional_gpu_tests_rel;luci.chromium.try:linux_optional_gpu_tests_rel;luci.chromium.try:mac_optional_gpu_tests_rel;luci.chromium.try:win_optional_gpu_tests_rel;luci.chromium.try:linux-swangle-try-x64;luci.chromium.try:win-swangle-try-x86\nBug: None\nTbr: yuxinhu@google.com\nChange-Id: Ia83cca0e7bc10fe2844749a256151fb7e15f32c1\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5553075\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1303707}\n",
+            "parents": [
+                "bc8016729451581258c4dedc91e61476b0bcb3f9"
+            ],
+            "tree": "c22619ef94b81ce67e0d6da33d2b9bbcc4d0fe1b",
+            "tree_diff": [
+                {
+                    "new_id": "6e971e01d1f7463e205e984c1fcc510f182c285b",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "0eb7c8e304c40a64250c9a6c3f9a52fd55c19e84",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "bfc643a4c33fc83531d5226c2491a7f3da1760f1",
+                    "new_mode": 57344,
+                    "new_path": "third_party/angle",
+                    "old_id": "c4d266cc4b78f7c80cfb3e122237cd8654535a78",
+                    "old_mode": 57344,
+                    "old_path": "third_party/angle",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "hendrich@chromium.org",
+                "name": "Alexander Hendrich",
+                "time": "Tue May 21 13:06:22 2024"
+            },
+            "commit": "bc8016729451581258c4dedc91e61476b0bcb3f9",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Tue May 21 13:06:22 2024"
+            },
+            "message": "Re-enable PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase\n\nhttps://crrev.com/c/5538734 landed and had a typo in the OS name, which didn't trigger CQ somehow.\n\nBug: b:341097718\nChange-Id: I978d6761f76e19a3eee9c0070817c6f6370d0069\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5553711\nCommit-Queue: Yann Dago <ydago@chromium.org>\nCode-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>\nAuto-Submit: Alexander Hendrich <hendrich@chromium.org>\nReviewed-by: Yann Dago <ydago@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1303706}\n",
+            "parents": [
+                "569cd50a1fcaf6a04f7638a439f406c47f9926b1"
+            ],
+            "tree": "1234f3071dfeb881bf847d16ca25159f1ed3ef43",
+            "tree_diff": [
+                {
+                    "new_id": "a2bd8ab079fd2ac0f956616fe6439af12f7137b3",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/policy/policy_prefs_browsertest.cc",
+                    "old_id": "20a7f805440c440cdd7304f373b3f344541a036b",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/policy/policy_prefs_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d70fee2b1e20e0f8ec1e37b32ff649eb4e776552",
+                    "new_mode": 33188,
+                    "new_path": "components/policy/test/data/pref_mapping/ExtensibleEnterpriseSSOEnabled.json",
+                    "old_id": "8a5989e3528e7a61b4692abf7fc859af664f65d3",
+                    "old_mode": 33188,
+                    "old_path": "components/policy/test/data/pref_mapping/ExtensibleEnterpriseSSOEnabled.json",
+                    "type": "modify"
+                }
+            ]
+        }
+    ]
+}

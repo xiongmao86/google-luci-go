@@ -1,0 +1,207 @@
+[ RUN      ] SafeSearchPolicyTest.ForceGoogleSafeSearch
+[1161810:1161810:0517/142216.604319:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6486.0 (not a warning)
+[1161810:1161810:0517/142217.019500:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+[1161917:1161917:0517/142217.944957:ERROR:vulkan_instance.cc(274)] Required extension VK_KHR_external_memory_capabilities missing from enumerated Vulkan extensions. vkCreateInstance will may fail but could succeed if extension has been promoted to core.
+[1161917:1161917:0517/142217.945383:ERROR:vulkan_instance.cc(274)] Required extension VK_KHR_external_semaphore_capabilities missing from enumerated Vulkan extensions. vkCreateInstance will may fail but could succeed if extension has been promoted to core.
+[1161917:1161917:0517/142217.948486:WARNING:gpu_memory_buffer_support_x11.cc(49)] dri3 extension not supported.
+[1161917:1161917:0517/142217.964764:WARNING:sandbox_linux.cc(430)] InitializeSandbox() called with multiple threads in process gpu-process.
+[1161810:1161810:0517/142218.483085:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+[1161810:1161810:0517/142218.679987:WARNING:bluez_dbus_manager.cc(248)] Floss manager not present, cannot set Floss enable/disable.
+[1161918:1161972:0517/142218.768594:WARNING:simple_synchronous_entry.cc(1445)] Could not open platform files for entry.
+[1161810:1162087:0517/142218.954718:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[1161810:1162087:0517/142218.954757:WARNING:property.cc(144)] DaemonVersion: GetAndBlock: failed.
+[1161810:1162087:0517/142218.955054:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.UPower.GetDisplayDevice: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[1161810:1162087:0517/142218.955324:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.UPower.EnumerateDevices: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[1161810:1161810:0517/142219.374886:WARNING:idle_linux.cc(105)] None of the known D-Bus ScreenSaver services could be used.
+[1161810:1161810:0517/142219.834882:FATAL:ax_platform_node_auralinux.cc(3419)] Check failed: HasState(ax::mojom::State::kCollapsed) || HasState(ax::mojom::State::kExpanded). 
+#0 0x55f7b4a76692 base::debug::CollectStackTrace()
+#1 0x55f7b4a5e21e base::debug::StackTrace::StackTrace()
+#2 0x55f7b496464e logging::LogMessage::Flush()
+#3 0x55f7b496452d logging::LogMessage::~LogMessage()
+#4 0x55f7b494a2ff logging::(anonymous namespace)::DCheckLogMessage::~DCheckLogMessage()
+#5 0x55f7b494a35e logging::(anonymous namespace)::DCheckLogMessage::~DCheckLogMessage()
+#6 0x55f7b4949dd3 logging::CheckError::~CheckError()
+#7 0x55f7b85aa499 ui::AXPlatformNodeAuraLinux::OnExpandedStateChanged()
+#8 0x55f7b620dcca views::ViewAXPlatformNodeDelegate::FireNativeEvent()
+#9 0x55f7b6077f66 views::ViewAccessibility::NotifyEvent()
+#10 0x55f7bcb829ec OmniboxPopupViewViews::UpdatePopupAppearance()
+#11 0x55f7b97a8136 OmniboxEditModel::OnPopupResultChanged()
+#12 0x55f7b97a7d3f OmniboxEditModel::OnCurrentMatchChanged()
+#13 0x55f7b979a1c6 OmniboxController::OnResultChanged()
+#14 0x55f7b9733b27 AutocompleteController::NotifyChanged()
+#15 0x55f7ab37a360 base::OnceCallback<>::Run()
+#16 0x55f7ab37a360 base::OnceCallback<>::Run()
+#17 0x55f7b4a41628 base::OneShotTimer::RunUserTask()
+#18 0x55f7b4a41531 base::OneShotTimer::FireNow()
+#19 0x55f7b972b865 AutocompleteController::RequestNotifyChanged()
+#20 0x55f7b972b2cf AutocompleteController::UpdateResult()
+#21 0x55f7b972a601 AutocompleteController::Start()
+#22 0x55f7b9799ca3 OmniboxController::StartAutocomplete()
+#23 0x55f7b979ea6a OmniboxEditModel::StartAutocomplete()
+#24 0x55f7b979d877 OmniboxEditModel::UpdateInput()
+#25 0x55f7bcb9bfb7 OmniboxViewViews::UpdatePopup()
+#26 0x55f7bcb9bd30 OmniboxViewViews::SetWindowTextAndCaretPos()
+#27 0x55f7b492270b ui_test_utils::SendToOmniboxAndSubmit()
+#28 0x55f7adf7a3f4 policy::SafeSearchPolicyTest::CheckSafeSearch()
+#29 0x55f7abf02ecf policy::SafeSearchPolicyTest_ForceGoogleSafeSearch_Test::RunTestOnMainThread()
+#30 0x55f7b58d1918 content::BrowserTestBase::ProxyRunTestOnMainThreadLoop()
+#31 0x55f7ab37a360 base::OnceCallback<>::Run()
+#32 0x55f7b23d9575 content::BrowserMainRunnerImpl::Run()
+#33 0x55f7b23d3236 content::BrowserMain()
+#34 0x55f7b4097717 content::RunBrowserProcessMain()
+#35 0x55f7b409a043 content::ContentMainRunnerImpl::RunBrowser()
+#36 0x55f7b40996ae content::ContentMainRunnerImpl::Run()
+#37 0x55f7b4095ec8 content::RunContentProcess()
+#38 0x55f7b40961b4 content::ContentMain()
+#39 0x55f7b58d078d content::BrowserTestBase::SetUp()
+#40 0x55f7b491b869 InProcessBrowserTest::SetUp()
+#41 0x55f7ae96afe0 testing::Test::Run()
+#42 0x55f7ae96bfa2 testing::TestInfo::Run()
+#43 0x55f7ae96cdd7 testing::TestSuite::Run()
+#44 0x55f7ae97c0d7 testing::internal::UnitTestImpl::RunAllTests()
+#45 0x55f7ae97b9d5 testing::UnitTest::Run()
+#46 0x55f7b4ae10ca base::TestSuite::Run()
+#47 0x55f7b623edcc ChromeTestSuiteRunner::RunTestSuite()
+#48 0x55f7b623f0ff ChromeTestLauncherDelegate::RunTestSuite()
+#49 0x55f7b593347d content::LaunchTestsInternal()
+#50 0x55f7b5933af5 content::LaunchTests()
+#51 0x55f7b623f410 LaunchChromeTests()
+#52 0x55f7b487aff5 main
+#53 0x7fc7a9429d90 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+#54 0x7fc7a9429e40 __libc_start_main
+#55 0x55f7ab36a02a _start
+Crash keys:
+  "gpu-gl-renderer" = "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+  "gpu-gl-vendor" = "Google Inc. (Google)"
+  "gpu-generation-intel" = "0"
+  "gpu-vsver" = "1.00"
+  "gpu-psver" = "1.00"
+  "gpu-driver" = "5.0.0"
+  "gpu_count" = "0"
+  "gpu-devid" = "0xffff"
+  "gpu-venid" = "0xffff"
+  "num-extensions" = "0"
+  "ax_mode" = "kNativeAPIs | kWebContents | kInlineTextBoxes | kScreenReader | "
+  "reentry_guard_tls_slot" = "unused"
+  "variations" = "db59f83a-3f4a17df,8bccc03b-3f4a17df,bd6dd170-96cd1f5b,b1e6bc36-d34b6670,26665953-8c264e76,6cd3ae7b-3f4a17df,391562d6-3f4a17df,ae727645-d13781e7,6b7d6c5-3f4a17df,e135531c-3f4a17df,f3ed486d-3f4a17df,a8045d2e-aaac510a,b45d023c-5fae3666,d625ae6a-5570cbfd,72bafd3e-cdb4c186,36d5ee52-3f4a17df,f38ef081-db89b8b9,b13ca3d9-84f6cff8,3dbad317-3f4a17df,ade3efeb-e1cc0f14,3fd33f16-27b09c4c,1166396-1166396,d3897495-3f4a17df,265c01cc-3f4a17df,a872c765-8cf03b42,3bcba8c9-d6781875,fc9ceed7-ee2a48b4,1918000d-af12514f,28329b37-17727981,255aa854-6e4db4c1,45a2f2f-f9e1b5a8,23226e84-65aafa13,10713630-3f4a17df,26179a49-3f4a17df,ccc5f0aa-3f4a17df,5af3ddb7-3f4a17df,dcceede7-908383eb,999e8980-6ec7edcb,6cfccc3-3f4a17df,49ad328f-3f4a17df,aa540f4f-3f4a17df,bb88d3f2-3f4a17df,f69863c5-3f4a17df,d91dc415-3f4a17df,ef4764d7-c9f4d4ef,e5249c82-b58d8ad4,a779bb20-3f4a17df,d97f772b-c4b8b19c,31a21008-fdca1981,669a7db8-3f4a17df,e9844d40-3f4a17df,e32803c5-3f4a17df,f7d06457-e9d42fcd,1769843c-3f4a17df,89f2e43d-3f4a17df,b86bee04-3f4a17df,d5d1ebf0-3f4a17df,4d625646-3f4a17df,b4d2c653-faff9ce0,7f0ec8a5-3f4a17df,9850104b-395bafa,e71d02d8-1cc2ce46,62366563-3f4a17df,3c4bd797-3f4a17df,741e95d4-3f4a17df,c94e8e1b-3f4a17df,5abe5347-3f4a17df,17f5c3f5-3f4a17df,886fd002-3f4a17df,1b245f0d-bb2a1241,12733ec4-3f4a17df,44666d99-3f4a17df,3c978b59-3f4a17df,ad4acdda-3f4a17df,c610516d-19361e9e,7fb629a1-60fdb59,3f752d-3f4a17df,d9ab447-b187d1bd,90860314-5ab828e2,eb96e6dd-71519e17,2468d6e5-3f4a17df,d6284ba0-9610fd4e,57d6085b-3f4a17df,6ad21bf6-727a1257,2468be5e-a947358e,c76ebd-49bf2079,a98def31-2a5a8f5d,47be28a0-174c3153,ea9324c5-3f4a17df,e5354680-7e052551,56aa5797-e5fec5a6,5c7c8339-3f4a17df,2c262894-3f4a17df,f9be514e-3f4a17df,4d936449-fd549ada,647bb914-3f4a17df,5eb9e4fc-3f4a17df,bbb8e428-3f4a17df,8d6c3683-4ca34ce3,1fce7d57-3f4a17df,b9d4cffe-3f4a17df,35a386c3-3f4a17df,258151b3-3f4a17df,e8c68789-49a20295,b53f3ef9-3f4a17df,d990c4ac-3f4a17df,97063883-1f820d08,7760b5b2-3f4a17df,dedebdad-3f4a17df,95947c3d-3f4a17df,79662520-3d47f4f4,2ad820b5-642c9997,6b1f3ab8-d16f1562,7ec047c2-3f4a17df,44d0ae84-3f4a17df,3f5c0edb-3f4a17df,9e5c75f1-30e1b12b,82ada734-df5071b7,349863a7-3f4a17df,8fe440e0-3f4a17df,40debc11-3f4a17df,ab57163a-3f4a17df,dc88470b-339f19b3,cad46b80-3f4a17df,f3b6291d-128494d0,16aa6438-3f4a17df,6e4a21fe-efc28565,4749874c-455e925b,65efd64-3f4a17df,c984ae3d-65bced95,f314f5b9-35ef4d3e,30cf4980-61673e6,194d8898-3f4a17df,96d006a-c3a49e71,b3a4e30a-3f4a17df,4190c9c9-3f4a17df,b0f15b33-b0f15b33,5e26295f-3f4a17df,8d182722-3f4a17df,5c4d440e-58c8ac88,f112d133-3f4a17df,2c561bd6-3f4a17df,64fc6f03-f716500,3e3d80e8-3f4a17df,ae1581ef-35f6ea04,68fef0c-3f4a17df,b1ceb06f-3f4a17df,91cba98-b3b3bb94,d4754f61-3f4a17df,ca528e70-3f4a17df,d4e26e3f-3f4a17df,c1e0d32e-3f4a17df,54412203-573b100b,7999ec3c-3f4a17df,4076100b-3f4a17df,8d7344de-3f4a17df,72baad2d-3f4a17df,836f1ad3-3f4a17df,3345859c-dbfb7623,57e6ff6b-3f4a17df,cbd17ba8-eeadba7f,c75c6bbe-3f4a17df,1d865dc8-3b8fb192,bb437d9a-3f4a17df,714cb0f6-3f4a17df,1ffefb1a-3f4a17df,18324944-3f4a17df,314a184e-3f4a17df,3eabe0b8-3f4a17df,f2855e3d-de2b6078,da493d3c-3f4a17df,77b7ea96-9a159164,4e762e93-cbffbe29,601dc969-3f4a17df,bee81df6-3f4a17df,b524ee7-3f4a17df,e32097a3-3f4a17df,db0f7f8d-3f4a17df,df41299a-3f4a17df,77bc3423-3f4a17df,e3449d65-3f4a17df,7e92048c-3f4a17df,965e9c0d-3d47f4f4,ddb8ff70-3f4a17df,b652e8cd-3f4a17df,6c923542-3f4a17df,6e25cb38-3f4a17df,137f6fe-3f4a17df,1221693f-3f4a17df,4a9cf46e-3f4a17df,ecd9add5-3f4a17df,897d8591-3f4a17df,4620a8f0-3f4a17df,5c835c76-3f4a17df,a3c3aad0-3f4a17df,9982045c-3f4a17df,71c14987-3f4a17df,d2aa7cc-3f4a17df,b1b1e1e7-3f4a17df,b7ff085-3d47f4f4,d29b37b7-3f4a17df,c823d1e9-3d47f4f4,91c5512e-3d47f4f4,e2d38844-3f4a17df,fc0fca39-3f4a17df,19e446cd-3f4a17df,cb85e943-3f4a17df,c49d2b35-3f4a17df,97ef3704-3f4a17df,b0ebc2b4-3f4a17df,28410024-3f4a17df,3b96a1d-3f4a17df,bea4a9c2-ef4c90a8,53df4f56-3f4a17df,8f3625ce-3f4a17df,1ae0f6fa-bb3e7be,eb7b2235-3f4a17df,2f6dff4a-3f4a17df,c77a0ff0-3f4a17df,216c8a00-3f4a17df,542d15b1-3f4a17df,94e2e18a-3f4a17df,595f5eb0-f23d1dea,5a18fe50-3f4a17df,db55e85b-ecb6e1a6,ff1dade5-9a7bebfa,cef95416-3f4a17df,f73d1d52-3f4a17df,2fed65b6-3f4a17df,22baf79f-3f4a17df,2e8b9b7-3f4a17df,3e45686e-d1bf3faa,864a51e5-aa32be6,ebca230a-6e91b663,fd051c38-3f4a17df,4ea303a6-3f4a17df,e61eae14-3f4a17df,3042ad4b-ad2fa222,b3c54bb3-a058b5d3,47a0a3b2-3f4a17df,dbfa96f6-3f4a17df,569d11c1-d2eecd9e,f2b6a878-3f4a17df,1584cf60-3f4a17df,83492eae-3f4a17df,55ba4cfa-3f4a17df,a2d45efe-2319ef5a,78ce0fb-3f4a17df,c297985a-3f4a17df,5eb745a8-3f4a17df,7c0d937f-3f4a17df,3fc87288-3f4a17df,8a0ecb67-3f4a17df,9db9fba4-3f4a17df,ad9b71e2-a1d7110,377002b7-3f4a17df,9a564e2a-3f4a17df,768eeee-5468bdc5,94f1fa38-ced24900,1130dae-12829759,bb86f2f5-7a726067,d0083347-bd024091,3d908067-3f4a17df,f42905ff-3f4a17df,ec21b181-3f4a17df,7d05570e-76a4e021,6d2935ee-3f4a17df,951dcd0c-3f4a17df,24b6a44d-1623a499,4ffe7de9-3f4a17df,a05c89eb-67c903d4,95a095bd-3f4a17df,147e9ecd-3f4a17df,7627ad7c-3f4a17df,2a9d508a-3f4a17df,f992ad01-3f4a17df,f3d990c-3f4a17df,ece98647-3f4a17df,1ed88924-3d47f4f4,f6264095-c3f8eab0,206d80d-3f4a17df,b6b8a584-3f4a17df,186d6e2c-36c0e608,26016f9f-4df4f25e,68c5c41d-7756c203,be9ac099-f9095748,cf27cb7a-3f4a17df,2e7369a1-4aceb943,45b76973-6f345330,9481ce98-3d47f4f4,70678518-dee66fa8,be338734-dee66fa8,5f9907a9-dee66fa8,8eeccb9a-dee66fa8,2b465683-dee66fa8,52fc7926-dee66fa8,a41a7188-dee66fa8,ff71bfdc-dee66fa8,e7cc79d5-dee66fa8,6daa4147-dee66fa8,4b935545-3d47f4f4,9a38bae3-3d47f4f4,2d1e43a3-3f4a17df,386dc267-3d47f4f4,6c377b0f-a744f381,d69d967d-1166396,6b260bea-b31978bc,"
+  "num-experiments" = "307"
+  "switch-35" = "about:blank"
+  "switch-34" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-33" = "--noerrdialogs"
+  "switch-32" = "--force-color-profile=srgb"
+  "switch-31" = "--override-use-software-gl-for-tests"
+  "switch-30" = "--disable-gl-drawing-for-tests"
+  "switch-29" = "--disable-backgrounding-occluded-windows"
+  "switch-28" = "--log-gpu-control-list-decisions"
+  "switch-27" = "--dom-automation"
+  "switch-26" = "--log-missing-unload-ack"
+  "switch-25" = "--ipc-connection-timeout=30"
+  "switch-24" = "--browser-test"
+  "switch-23" = "--use-fake-device-for-media-stream"
+  "switch-22" = "--disable-zero-browsers-open-for-tests"
+  "switch-21" = "--test-type=browser"
+  "switch-20" = "--change-stack-guard-on-fork=disable"
+  "switch-19" = "--disable-component-update"
+  "switch-18" = "--password-store=basic"
+  "switch-17" = "--wm-window-animations-disabled"
+  "switch-16" = "--disable-default-apps"
+  "switch-15" = "--no-default-browser-check"
+  "switch-14" = "--no-first-run"
+  "switch-13" = "--disable-auto-reload"
+  "switch-12" = "--user-data-dir=/b/s/w/itjntqp3w6/scoped_dirccuwvy/user_data"
+  "switch-11" = "--test-launcher-summary-output=/b/s/w/io3_9xikm3/output.json"
+  "switch-10" = "--test-launcher-retries-left=1"
+  "switch-9" = "--test-launcher-output=/b/s/w/itjntqp3w6/scoped_dirccuwvy/result"
+  "switch-8" = "--test-launcher-filter-file=../../testing/buildbot/filters/acces"
+  "switch-7" = "--test-launcher-bot-mode"
+  "switch-6" = "--single-process-tests"
+  "switch-5" = "--gtest_filter=SafeSearchPolicyTest.ForceGoogleSafeSearch"
+  "switch-4" = "--gtest_also_run_disabled_tests"
+  "switch-3" = "--force-renderer-accessibility"
+  "switch-2" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-1" = "--cfi-diag=0"
+  "num-switches" = "40"
+  "commandline-disabled-feature-4" = "TestFeatureForBrowserTest2"
+  "commandline-disabled-feature-3" = "RestartNetworkServiceUnsandboxedForFailedLaunch"
+  "commandline-disabled-feature-2" = "PreconnectToSearch"
+  "commandline-disabled-feature-1" = "HttpsUpgrades"
+  "commandline-enabled-feature-2" = "TestFeatureForBrowserTest1"
+  "commandline-enabled-feature-1" = "*TestBlinkFeatureDefault"
+  "osarch" = "x86_64"
+  "pid" = "1161810"
+  "ptype" = "browser"
+
+[0517/142224.412774:ERROR:file_io_posix.cc(145)] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+[0517/142224.412970:ERROR:file_io_posix.cc(145)] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)
+Received signal 6
+#0 0x55f7b4a76692 base::debug::CollectStackTrace()
+#1 0x55f7b4a5e21e base::debug::StackTrace::StackTrace()
+#2 0x55f7b4a760a1 base::debug::(anonymous namespace)::StackDumpSignalHandler()
+#3 0x7fc7a9442520 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x4251f)
+#4 0x7fc7a94969fc pthread_kill
+#5 0x7fc7a9442476 raise
+#6 0x7fc7a94287f3 abort
+#7 0x55f7b4a4e875 base::debug::BreakDebuggerAsyncSafe()
+#8 0x55f7b496516e base::RepeatingCallback<>::Run()
+#9 0x55f7b4964ff7 logging::LogMessage::HandleFatal()
+#10 0x55f7b4964c5e logging::LogMessage::Flush()
+#11 0x55f7b496452d logging::LogMessage::~LogMessage()
+#12 0x55f7b494a2ff logging::(anonymous namespace)::DCheckLogMessage::~DCheckLogMessage()
+#13 0x55f7b494a35e logging::(anonymous namespace)::DCheckLogMessage::~DCheckLogMessage()
+#14 0x55f7b4949dd3 logging::CheckError::~CheckError()
+#15 0x55f7b85aa499 ui::AXPlatformNodeAuraLinux::OnExpandedStateChanged()
+#16 0x55f7b620dcca views::ViewAXPlatformNodeDelegate::FireNativeEvent()
+#17 0x55f7b6077f66 views::ViewAccessibility::NotifyEvent()
+#18 0x55f7bcb829ec OmniboxPopupViewViews::UpdatePopupAppearance()
+#19 0x55f7b97a8136 OmniboxEditModel::OnPopupResultChanged()
+#20 0x55f7b97a7d3f OmniboxEditModel::OnCurrentMatchChanged()
+#21 0x55f7b979a1c6 OmniboxController::OnResultChanged()
+#22 0x55f7b9733b27 AutocompleteController::NotifyChanged()
+#23 0x55f7ab37a360 base::OnceCallback<>::Run()
+#24 0x55f7ab37a360 base::OnceCallback<>::Run()
+#25 0x55f7b4a41628 base::OneShotTimer::RunUserTask()
+#26 0x55f7b4a41531 base::OneShotTimer::FireNow()
+#27 0x55f7b972b865 AutocompleteController::RequestNotifyChanged()
+#28 0x55f7b972b2cf AutocompleteController::UpdateResult()
+#29 0x55f7b972a601 AutocompleteController::Start()
+#30 0x55f7b9799ca3 OmniboxController::StartAutocomplete()
+#31 0x55f7b979ea6a OmniboxEditModel::StartAutocomplete()
+#32 0x55f7b979d877 OmniboxEditModel::UpdateInput()
+#33 0x55f7bcb9bfb7 OmniboxViewViews::UpdatePopup()
+#34 0x55f7bcb9bd30 OmniboxViewViews::SetWindowTextAndCaretPos()
+#35 0x55f7b492270b ui_test_utils::SendToOmniboxAndSubmit()
+#36 0x55f7adf7a3f4 policy::SafeSearchPolicyTest::CheckSafeSearch()
+#37 0x55f7abf02ecf policy::SafeSearchPolicyTest_ForceGoogleSafeSearch_Test::RunTestOnMainThread()
+#38 0x55f7b58d1918 content::BrowserTestBase::ProxyRunTestOnMainThreadLoop()
+#39 0x55f7ab37a360 base::OnceCallback<>::Run()
+#40 0x55f7b23d9575 content::BrowserMainRunnerImpl::Run()
+#41 0x55f7b23d3236 content::BrowserMain()
+#42 0x55f7b4097717 content::RunBrowserProcessMain()
+#43 0x55f7b409a043 content::ContentMainRunnerImpl::RunBrowser()
+#44 0x55f7b40996ae content::ContentMainRunnerImpl::Run()
+#45 0x55f7b4095ec8 content::RunContentProcess()
+#46 0x55f7b40961b4 content::ContentMain()
+#47 0x55f7b58d078d content::BrowserTestBase::SetUp()
+#48 0x55f7b491b869 InProcessBrowserTest::SetUp()
+#49 0x55f7ae96afe0 testing::Test::Run()
+#50 0x55f7ae96bfa2 testing::TestInfo::Run()
+#51 0x55f7ae96cdd7 testing::TestSuite::Run()
+#52 0x55f7ae97c0d7 testing::internal::UnitTestImpl::RunAllTests()
+#53 0x55f7ae97b9d5 testing::UnitTest::Run()
+#54 0x55f7b4ae10ca base::TestSuite::Run()
+#55 0x55f7b623edcc ChromeTestSuiteRunner::RunTestSuite()
+#56 0x55f7b623f0ff ChromeTestLauncherDelegate::RunTestSuite()
+#57 0x55f7b593347d content::LaunchTestsInternal()
+#58 0x55f7b5933af5 content::LaunchTests()
+#59 0x55f7b623f410 LaunchChromeTests()
+#60 0x55f7b487aff5 main
+#61 0x7fc7a9429d90 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+#62 0x7fc7a9429e40 __libc_start_main
+#63 0x55f7ab36a02a _start
+  r8: 00007ffe38ab9410  r9: 0000000000002c63 r10: 0000000000000008 r11: 0000000000000246
+ r12: 0000000000000006 r13: 0000000000000016 r14: 000055f7a7c8da1f r15: 00007ffe38ab9608
+  di: 000000000011ba52  si: 000000000011ba52  bp: 000000000011ba52  bx: 00007fc7a84c64c0
+  dx: 0000000000000006  ax: 0000000000000000  cx: 00007fc7a94969fc  sp: 00007ffe38ab9340
+  ip: 00007fc7a94969fc efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+ trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+[end of stack trace]

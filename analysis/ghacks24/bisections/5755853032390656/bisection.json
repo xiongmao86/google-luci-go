@@ -1,0 +1,816 @@
+{
+    "analysisId": "5755853032390656",
+    "builder": {
+        "bucket": "ci",
+        "builder": "mac13-wpt-chromium-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-13T22:04:23.921961Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "52bb7ee247d2d0aaebf8ee6d9930ed54222456b2",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "CULPRIT_HAS_COMMENT"
+            }
+        ],
+        "reviewTitle": "Move page margin handling over to Blink.",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526464",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8748012467539730017",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "16d1a4bd571bb274a58290f583aa72bc146913a3",
+                    "position": 1300224,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T23:16:52.313053Z",
+                "endTime": "2024-05-13T23:56:43.552417Z",
+                "index": "35",
+                "reportTime": "2024-05-13T23:55:29.213062Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T23:16:58.578075Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8748012468321841409",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "52bb7ee247d2d0aaebf8ee6d9930ed54222456b2",
+                    "position": 1300225,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T23:16:51.567599Z",
+                "endTime": "2024-05-14T00:16:17.662459Z",
+                "index": "34",
+                "reportTime": "2024-05-14T00:15:02.141359Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T23:16:57.393169Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "b70e3cb7c021483f884bd9b03813d9e8cd84f858",
+        "position": 1300259,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-14T00:15:02.419608Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "b70e3cb7c021483f884bd9b03813d9e8cd84f858",
+                    "commitTime": "2024-05-13T20:24:38Z",
+                    "position": "1300259",
+                    "reviewTitle": "[iOS] Reject dependencies to earl grey app interface.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5473305"
+                },
+                {
+                    "commit": "8c26a4612c82ba5fd860c58596ab433536e0b016",
+                    "commitTime": "2024-05-13T20:20:46Z",
+                    "position": "1300258",
+                    "reviewTitle": "\ud83e\uddc7 Allow overriding a previously set Play API Search Engine",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5435214"
+                },
+                {
+                    "commit": "a91da28739aeeea6e39aebf0dbfbf107298a03e9",
+                    "commitTime": "2024-05-13T20:19:23Z",
+                    "position": "1300257",
+                    "reviewTitle": "[SavedTabGroups] Add padding to delete menu item and footer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535951"
+                },
+                {
+                    "commit": "edf710e4c68ed7f81dbf49ac48909ee1cfc4a956",
+                    "commitTime": "2024-05-13T20:18:01Z",
+                    "position": "1300256",
+                    "reviewTitle": "[Views AX] Pass version and name information to IA2 via AXPlatform",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5493594"
+                },
+                {
+                    "commit": "47785fadd5f8fc4a20b83ad412ab5e1be15ec796",
+                    "commitTime": "2024-05-13T20:16:05Z",
+                    "position": "1300255",
+                    "reviewTitle": "[WebAuthn] Foreground Windows Hello dialog on repeated attempts",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533962"
+                },
+                {
+                    "commit": "209d23365c7bb0ab3c1037b4268efa0518a1390f",
+                    "commitTime": "2024-05-13T20:14:35Z",
+                    "position": "1300254",
+                    "reviewTitle": "Use absl::Cleanup in //ios tests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531157"
+                },
+                {
+                    "commit": "99047dfc6f8ca72803ae541314938dbd2ef25676",
+                    "commitTime": "2024-05-13T20:13:45Z",
+                    "position": "1300253",
+                    "reviewTitle": "Use absl::Cleanup in //ash/shelf",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530370"
+                },
+                {
+                    "commit": "c103868472dbd7c41f5895bae5ee567c8d087471",
+                    "commitTime": "2024-05-13T20:13:28Z",
+                    "position": "1300252",
+                    "reviewTitle": "Use absl::Cleanup in //ash/capture_mode",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530324"
+                },
+                {
+                    "commit": "711fd9e1a4f9556f74f2b98b7371a083c03c1f47",
+                    "commitTime": "2024-05-13T20:12:37Z",
+                    "position": "1300251",
+                    "reviewTitle": "[devtools] MainThreadDebugger remove some variables",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535809"
+                },
+                {
+                    "commit": "cb05fca2f3e2d42e13acd8a9351c95f2b31cfa11",
+                    "commitTime": "2024-05-13T20:11:40Z",
+                    "position": "1300250",
+                    "reviewTitle": "[ios] Fix FollowManagementViewController test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530774"
+                },
+                {
+                    "commit": "920956302ea238789b6d5c1987a8f54d71c916ce",
+                    "commitTime": "2024-05-13T20:10:01Z",
+                    "position": "1300249",
+                    "reviewTitle": "[A11y] Remove orphaned subtrees",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533955"
+                },
+                {
+                    "commit": "2989b2c0e1815fe9ae3a75722efeeb6166261a1d",
+                    "commitTime": "2024-05-13T20:09:37Z",
+                    "position": "1300248",
+                    "reviewTitle": "[Android] Make #startOnBlankPageBatched() the default.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532509"
+                },
+                {
+                    "commit": "5ac20927022165e3261ff94bcd52ba2d90c88a9d",
+                    "commitTime": "2024-05-13T20:07:14Z",
+                    "position": "1300247",
+                    "reviewTitle": "Roll RE2 from 2b354c6ad0d0 to f31c2c6f3803 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535658"
+                },
+                {
+                    "commit": "4a59f41688ffd77ce1667f5622c3c2ebc28feb77",
+                    "commitTime": "2024-05-13T20:05:22Z",
+                    "position": "1300246",
+                    "reviewTitle": "Roll clank/internal/apps from 967c55ea9a1c to aaa1944f49ed (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536033"
+                },
+                {
+                    "commit": "ee57a9fa750641d9cc2258cb0d65d4511c35c11e",
+                    "commitTime": "2024-05-13T20:05:10Z",
+                    "position": "1300245",
+                    "reviewTitle": "borealis: Enable brox.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5519119"
+                },
+                {
+                    "commit": "f6b0b86ec453b2ce57bcf7fbc82bfca01972be3f",
+                    "commitTime": "2024-05-13T20:03:58Z",
+                    "position": "1300244",
+                    "reviewTitle": "webauthn: handle user canceling Windows Hello.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532618"
+                },
+                {
+                    "commit": "66fbea3bdb4ead6309ac585e799692e350cc829d",
+                    "commitTime": "2024-05-13T20:01:53Z",
+                    "position": "1300243",
+                    "reviewTitle": "Remove an unnecessary copy of vector",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533269"
+                },
+                {
+                    "commit": "7e538fc99a79046208bfa1f5f97c9b49071199e5",
+                    "commitTime": "2024-05-13T19:59:54Z",
+                    "position": "1300242",
+                    "reviewTitle": "Roll Chrome Android ARM32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534876"
+                },
+                {
+                    "commit": "e3441db7d7164cafbd04bcdbad78aab4d899e828",
+                    "commitTime": "2024-05-13T19:59:32Z",
+                    "position": "1300241",
+                    "reviewTitle": "Add --update-script to bisect tool",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533479"
+                },
+                {
+                    "commit": "804eccc8924d1f82bbe38ff5ad9012bd1e799c38",
+                    "commitTime": "2024-05-13T19:58:46Z",
+                    "position": "1300240",
+                    "reviewTitle": "CrOS Settings: Add usage documentation for settings-slider-v2",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535773"
+                },
+                {
+                    "commit": "587d22740f14eef43ff14b3203690c1365933a9b",
+                    "commitTime": "2024-05-13T19:58:25Z",
+                    "position": "1300239",
+                    "reviewTitle": "Roll WebGPU CTS from 44bcaa233f37 to 762a3dfb4209 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535061"
+                },
+                {
+                    "commit": "102af804309bcbfc3c484e0d5bad43e06c1e02e9",
+                    "commitTime": "2024-05-13T19:57:37Z",
+                    "position": "1300238",
+                    "reviewTitle": "[Tab Group Sync] Add local to sync integration test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534585"
+                },
+                {
+                    "commit": "c95e64069377e39dec5425c235e2090e90840a5c",
+                    "commitTime": "2024-05-13T19:56:48Z",
+                    "position": "1300237",
+                    "reviewTitle": "heatmap: Enable additional touchscreen for Geralt",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528818"
+                },
+                {
+                    "commit": "3f6b3a4fe6c678471f5311ff5e9e9ea190fdcdff",
+                    "commitTime": "2024-05-13T19:56:29Z",
+                    "position": "1300236",
+                    "reviewTitle": "[gin] Remove RAB/GSAB-related features",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535358"
+                },
+                {
+                    "commit": "7e492cf6d11d2812fcedd04dc0ec64b6bd5a4d58",
+                    "commitTime": "2024-05-13T19:55:42Z",
+                    "position": "1300235",
+                    "reviewTitle": "[Omnibox] Implement currency answer text replacement for RichAnswerText",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535063"
+                },
+                {
+                    "commit": "471940198d812c7f1423c0f3f07fba01339c4e94",
+                    "commitTime": "2024-05-13T19:55:12Z",
+                    "position": "1300234",
+                    "reviewTitle": "Fix typo on metrics name",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535949"
+                },
+                {
+                    "commit": "adf9406df699535b7f4bf1178a7ed08d127f5ad3",
+                    "commitTime": "2024-05-13T19:54:29Z",
+                    "position": "1300233",
+                    "reviewTitle": "Revert \"[text-box-trim] Fix `text-box-edge` to be inherited\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533288"
+                },
+                {
+                    "commit": "6fe3fac79b230516f80fac239f5660732634f6e2",
+                    "commitTime": "2024-05-13T19:54:05Z",
+                    "position": "1300232",
+                    "reviewTitle": "Roll clank/internal/apps from 17479267d397 to 967c55ea9a1c (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535564"
+                },
+                {
+                    "commit": "64065b7a450d48ae7d26bd613217561df7199b31",
+                    "commitTime": "2024-05-13T19:53:20Z",
+                    "position": "1300231",
+                    "reviewTitle": "Make ProxyResolverV8 use gin to extract strings from JS.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522137"
+                },
+                {
+                    "commit": "43cefbe1cce0c663433ca71ce8571a1fa9ea736b",
+                    "commitTime": "2024-05-13T19:52:57Z",
+                    "position": "1300230",
+                    "reviewTitle": "Record notification member size on CrOS",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526878"
+                },
+                {
+                    "commit": "e9f76e6903e9a94a3eab8a03a8686cd1c796fe41",
+                    "commitTime": "2024-05-13T19:52:14Z",
+                    "position": "1300229",
+                    "reviewTitle": "Roll Depot Tools from e1385296c4ab to c5e2ceabe3f0 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535238"
+                },
+                {
+                    "commit": "791224c39d254691d9ae0007663668c524600153",
+                    "commitTime": "2024-05-13T19:51:23Z",
+                    "position": "1300228",
+                    "reviewTitle": "[WebAPKRestore] Uses the Downloaded bitmap as fallback icon",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5525984"
+                },
+                {
+                    "commit": "039dc88974b3cb2cfd2562caabc8866c54ebcc0d",
+                    "commitTime": "2024-05-13T19:48:53Z",
+                    "position": "1300227",
+                    "reviewTitle": "[Android] Perform pre-checks of Conditions",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530506"
+                },
+                {
+                    "commit": "8f4e946bd4b48070c1bc8f2a0b17a4d7f2382b89",
+                    "commitTime": "2024-05-13T19:47:10Z",
+                    "position": "1300226",
+                    "reviewTitle": "cros-preview: Launch dialog from dialog controller",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5507064"
+                },
+                {
+                    "commit": "52bb7ee247d2d0aaebf8ee6d9930ed54222456b2",
+                    "commitTime": "2024-05-13T19:46:58Z",
+                    "position": "1300225",
+                    "reviewTitle": "Move page margin handling over to Blink.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526464"
+                },
+                {
+                    "commit": "16d1a4bd571bb274a58290f583aa72bc146913a3",
+                    "commitTime": "2024-05-13T19:46:02Z",
+                    "position": "1300224",
+                    "reviewTitle": "Change base-select icon from background-image to svg elements",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522663"
+                },
+                {
+                    "commit": "edefedba06d069e9c33bf5d4c2e536a7255b5eee",
+                    "commitTime": "2024-05-13T19:45:50Z",
+                    "position": "1300223",
+                    "reviewTitle": "Move Connectors prefs files to components/enterprise/connectors/",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527572"
+                },
+                {
+                    "commit": "c97b0bf3243524d339f8d8265bffb7144bbc2e53",
+                    "commitTime": "2024-05-13T19:42:18Z",
+                    "position": "1300222",
+                    "reviewTitle": "Rename a wrong variable name in real time report bindings.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533960"
+                },
+                {
+                    "commit": "b879590935c925eb62cfdf0318f8c26d8a6d99df",
+                    "commitTime": "2024-05-13T19:41:23Z",
+                    "position": "1300221",
+                    "reviewTitle": "[DownloadWarningHaTS] Add helper class for delayed \"ignore\" surveys",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526430"
+                },
+                {
+                    "commit": "d9e3b097b197124c038e9a334a5253af859fc38d",
+                    "commitTime": "2024-05-13T19:41:10Z",
+                    "position": "1300220",
+                    "reviewTitle": "Roll Skia from d28c2aa69d54 to f0ed4d116131 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534870"
+                },
+                {
+                    "commit": "fa50fdc60a51abe32e60fbb5a989a6b9d08597a4",
+                    "commitTime": "2024-05-13T19:39:31Z",
+                    "position": "1300219",
+                    "reviewTitle": "[Reland] Settings: Update `routes` object when Router instance changes.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535652"
+                },
+                {
+                    "commit": "3ae8fa199a03fd0bc113f45472ca00b0ed601689",
+                    "commitTime": "2024-05-13T19:38:50Z",
+                    "position": "1300218",
+                    "reviewTitle": "Use absl::Cleanup to ensure post_discard_cb runs in PageDiscardingHelper",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530871"
+                },
+                {
+                    "commit": "0e21212e7ebf49cfd00625992d51482befd1c99d",
+                    "commitTime": "2024-05-13T19:38:23Z",
+                    "position": "1300217",
+                    "reviewTitle": "Load model adaptation assets from opt guide",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528098"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "0cc0acabbf7283fe8e061437ab4902113d6ca55f",
+                "commitTime": "2024-05-13T19:37:42Z",
+                "position": "1300216",
+                "reviewTitle": "[Tab Group Sync] Fix tab group pane behavior for pending closures",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532091"
+            }
+        },
+        "endTime": "2024-05-13T23:16:51.281616Z",
+        "reruns": [
+            {
+                "bbid": "8748017021432571697",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ee57a9fa750641d9cc2258cb0d65d4511c35c11e",
+                    "position": 1300245,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T22:04:29.383272Z",
+                "endTime": "2024-05-13T22:40:55.353552Z",
+                "index": "14",
+                "reportTime": "2024-05-13T22:39:31.533399Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T22:04:34.685046Z"
+            },
+            {
+                "bbid": "8748017020606649969",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "64065b7a450d48ae7d26bd613217561df7199b31",
+                    "position": 1300231,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T22:04:30.170599Z",
+                "endTime": "2024-05-13T22:40:51.981302Z",
+                "index": "28",
+                "reportTime": "2024-05-13T22:39:28.944247Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T22:04:36.577273Z"
+            },
+            {
+                "bbid": "8748014819737849265",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "edefedba06d069e9c33bf5d4c2e536a7255b5eee",
+                    "position": 1300223,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T22:39:29.082832Z",
+                "endTime": "2024-05-13T22:53:18.931383Z",
+                "index": "36",
+                "reportTime": "2024-05-13T22:51:57.763645Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T22:41:00.938634Z"
+            },
+            {
+                "bbid": "8748014816802179857",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "039dc88974b3cb2cfd2562caabc8866c54ebcc0d",
+                    "position": 1300227,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T22:39:31.882742Z",
+                "endTime": "2024-05-13T22:53:54.948155Z",
+                "index": "32",
+                "reportTime": "2024-05-13T22:52:33.958339Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T22:41:03.909269Z"
+            },
+            {
+                "bbid": "8748014034465968577",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e9f76e6903e9a94a3eab8a03a8686cd1c796fe41",
+                    "position": 1300229,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T22:51:57.976094Z",
+                "endTime": "2024-05-13T23:05:49.207744Z",
+                "index": "30",
+                "reportTime": "2024-05-13T23:04:30.835485Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T22:53:27.174423Z"
+            },
+            {
+                "bbid": "8748013996519350401",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "52bb7ee247d2d0aaebf8ee6d9930ed54222456b2",
+                    "position": 1300225,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T22:52:34.165918Z",
+                "endTime": "2024-05-13T23:05:22.817396Z",
+                "index": "34",
+                "reportTime": "2024-05-13T23:04:01.487492Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "unexpectedCount": "1",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T22:54:03.092790Z"
+            },
+            {
+                "bbid": "8748013275620301217",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "16d1a4bd571bb274a58290f583aa72bc146913a3",
+                    "position": 1300224,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T23:04:01.668217Z",
+                "endTime": "2024-05-13T23:18:09.632494Z",
+                "index": "35",
+                "reportTime": "2024-05-13T23:16:51.118240Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                            "variantHash": "5e078b1dc24f80bc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T23:05:32.704631Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-13T22:04:24.444522Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "52bb7ee247d2d0aaebf8ee6d9930ed54222456b2",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "CULPRIT_HAS_COMMENT"
+                }
+            ],
+            "reviewTitle": "Move page margin handling over to Blink.",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526464",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8748012467539730017",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "16d1a4bd571bb274a58290f583aa72bc146913a3",
+                        "position": 1300224,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-13T23:16:52.313053Z",
+                    "endTime": "2024-05-13T23:56:43.552417Z",
+                    "index": "35",
+                    "reportTime": "2024-05-13T23:55:29.213062Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                                "variantHash": "5e078b1dc24f80bc"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                                "variantHash": "5e078b1dc24f80bc"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                                "variantHash": "5e078b1dc24f80bc"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-13T23:16:58.578075Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8748012468321841409",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "52bb7ee247d2d0aaebf8ee6d9930ed54222456b2",
+                        "position": 1300225,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-13T23:16:51.567599Z",
+                    "endTime": "2024-05-14T00:16:17.662459Z",
+                    "index": "34",
+                    "reportTime": "2024-05-14T00:15:02.141359Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+                                "unexpectedCount": "1",
+                                "variantHash": "5e078b1dc24f80bc"
+                            },
+                            {
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+                                "unexpectedCount": "1",
+                                "variantHash": "5e078b1dc24f80bc"
+                            },
+                            {
+                                "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+                                "unexpectedCount": "1",
+                                "variantHash": "5e078b1dc24f80bc"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-13T23:16:57.393169Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8748023234593946353",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "0cc0acabbf7283fe8e061437ab4902113d6ca55f",
+        "position": 1300216,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-13T22:04:24.164433Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T20:00:00Z",
+            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-left-right-002-print.html",
+            "variant": {
+                "def": {
+                    "builder": "mac13-wpt-chromium-rel",
+                    "os": "Mac-13",
+                    "test_suite": "headless_shell_wpt_tests"
+                }
+            },
+            "variantHash": "5e078b1dc24f80bc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T20:00:00Z",
+            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-size-012-print.html",
+            "variant": {
+                "def": {
+                    "builder": "mac13-wpt-chromium-rel",
+                    "os": "Mac-13",
+                    "test_suite": "headless_shell_wpt_tests"
+                }
+            },
+            "variantHash": "5e078b1dc24f80bc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T20:00:00Z",
+            "testId": "ninja://:headless_shell_wpt/external/wpt/css/css-page/page-orientation-on-square-001-print.html",
+            "variant": {
+                "def": {
+                    "builder": "mac13-wpt-chromium-rel",
+                    "os": "Mac-13",
+                    "test_suite": "headless_shell_wpt_tests"
+                }
+            },
+            "variantHash": "5e078b1dc24f80bc"
+        }
+    ]
+}

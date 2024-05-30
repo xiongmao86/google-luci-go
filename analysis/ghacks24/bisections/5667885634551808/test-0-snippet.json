@@ -1,0 +1,116 @@
+[ RUN      ] SingleClientProductSpecificationsSyncTest.DownloadWhenSyncEnabled
+[19596:19596:0528/114619.696854:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6508.0 (not a warning)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/sync_integration_tests)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/sync_integration_tests)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatk-bridge-2.0.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /lib/x86_64-linux-gnu/libselinux.so.1: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgio-2.0.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatspi.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgdk-3.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libavahi-client.so.3)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libp11-kit.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libnettle.so.8: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libhogweed.so.6: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/sync_integration_tests)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/sync_integration_tests)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatk-bridge-2.0.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /lib/x86_64-linux-gnu/libselinux.so.1: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgio-2.0.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatspi.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgdk-3.so.0)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libavahi-client.so.3)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libp11-kit.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libnettle.so.8: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/b/s/w/ir/out/Release/sync_integration_tests: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libhogweed.so.6: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+[19596:19596:0528/114620.196848:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /proc/self/exe)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /proc/self/exe)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatk-bridge-2.0.so.0)
+/proc/self/exe: /lib/x86_64-linux-gnu/libselinux.so.1: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgio-2.0.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libatspi.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libxkbcommon.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libgdk-3.so.0)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libdbus-1.so.3: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libavahi-client.so.3)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libp11-kit.so.0: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libnettle.so.8: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+/proc/self/exe: /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/././libhogweed.so.6: no version information available (required by /b/s/w/ir/out/Release/../../third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/./libgnutls.so.30)
+[19714:19714:0528/114621.038190:WARNING:gpu_memory_buffer_support_x11.cc(49)] dri3 extension not supported.
+[19714:19714:0528/114621.068538:WARNING:sandbox_linux.cc(430)] InitializeSandbox() called with multiple threads in process gpu-process.
+==19596==WARNING: MemorySanitizer: use-of-uninitialized-value
+    #0 0x5638c091c4a1 in commerce::ProductSpecificationsService::GetAllProductSpecifications(base::OnceCallback<void (std::__Cr::vector<commerce::ProductSpecificationsSet, std::__Cr::allocator<commerce::ProductSpecificationsSet>>)>) ./../../components/commerce/core/product_specifications/product_specifications_service.cc:52:7
+    #1 0x5638d474597d in ProductSpecificationsUrlObserver ./../../components/commerce/core/shopping_service.cc:88:37
+    #2 0x5638d474597d in make_unique<commerce::(anonymous namespace)::ProductSpecificationsUrlObserver, commerce::CommerceInfoCache *, base::raw_ptr<commerce::ProductSpecificationsService, (partition_alloc::internal::RawPtrTraits)0> &> ./../../third_party/libc++/src/include/__memory/unique_ptr.h:620:30
+    #3 0x5638d474597d in commerce::ShoppingService::ShoppingService(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, bookmarks::BookmarkModel*, bookmarks::BookmarkModel*, optimization_guide::OptimizationGuideDecider*, PrefService*, signin::IdentityManager*, syncer::SyncService*, scoped_refptr<network::SharedURLLoaderFactory>, SessionProtoStorage<commerce_subscription_db::CommerceSubscriptionContentProto>*, power_bookmarks::PowerBookmarkService*, commerce::ProductSpecificationsService*, SessionProtoStorage<discounts_db::DiscountsContentProto>*, SessionProtoStorage<parcel_tracking_db::ParcelTrackingContent>*, history::HistoryService*, std::__Cr::unique_ptr<commerce::WebExtractor, std::__Cr::default_delete<commerce::WebExtractor>>) ./../../components/commerce/core/shopping_service.cc:307:9
+    #4 0x5638c6a2f559 in make_unique<commerce::ShoppingService, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char> >, const std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char> > &, bookmarks::BookmarkModel *, std::nullptr_t, OptimizationGuideKeyedService *, PrefService *, signin::IdentityManager *, syncer::SyncService *, scoped_refptr<network::SharedURLLoaderFactory>, SessionProtoDB<commerce_subscription_db::CommerceSubscriptionContentProto> *, power_bookmarks::PowerBookmarkService *, commerce::ProductSpecificationsService *, SessionProtoDB<discounts_db::DiscountsContentProto> *, SessionProtoDB<parcel_tracking_db::ParcelTrackingContent> *, history::HistoryService *, std::__Cr::unique_ptr<commerce::WebExtractorImpl, std::__Cr::default_delete<commerce::WebExtractorImpl> > > ./../../third_party/libc++/src/include/__memory/unique_ptr.h:620:30
+    #5 0x5638c6a2f559 in commerce::ShoppingServiceFactory::BuildServiceInstanceForBrowserContext(content::BrowserContext*) const ./../../chrome/browser/commerce/shopping_service_factory.cc:88:10
+    #6 0x5638cc9d4c1e in KeyedServiceFactory::GetServiceForContext(void*, bool) ./../../components/keyed_service/core/keyed_service_factory.cc:93:15
+    #7 0x5638cc9c8b2a in DependencyManager::CreateContextServices(void*, bool) ./../../components/keyed_service/core/dependency_manager.cc:0:0
+    #8 0x5638d1313102 in BrowserContextDependencyManager::DoCreateBrowserContextServices(content::BrowserContext*, bool) ./../../components/keyed_service/content/browser_context_dependency_manager.cc:46:22
+    #9 0x5638c710a8f8 in ProfileImpl::OnLocaleReady(Profile::CreateMode) ./../../chrome/browser/profiles/profile_impl.cc:1138:51
+    #10 0x5638c71045d1 in ProfileImpl::OnPrefsLoaded(Profile::CreateMode, bool) ./../../chrome/browser/profiles/profile_impl.cc:1183:3
+    #11 0x5638c7102249 in ProfileImpl::ProfileImpl(base::FilePath const&, Profile::Delegate*, Profile::CreateMode, base::Time, scoped_refptr<base::SequencedTaskRunner>) ./../../chrome/browser/profiles/profile_impl.cc:523:5
+    #12 0x5638c70ff1fa in Profile::CreateProfile(base::FilePath const&, Profile::Delegate*, Profile::CreateMode) ./../../chrome/browser/profiles/profile_impl.cc:366:59
+    #13 0x5638c7137815 in ProfileManager::CreateProfileHelper(base::FilePath const&) ./../../chrome/browser/profiles/profile_manager.cc:1247:10
+    #14 0x5638c712c104 in ProfileManager::CreateAndInitializeProfile(base::FilePath const&) ./../../chrome/browser/profiles/profile_manager.cc:1794:38
+    #15 0x5638c7128bad in ProfileManager::GetProfile(base::FilePath const&) ./../../chrome/browser/profiles/profile_manager.cc:714:10
+    #16 0x5638df881743 in GetStartupProfile(base::FilePath const&, base::CommandLine const&) ./../../chrome/browser/ui/startup/startup_browser_creator.cc:1711:39
+    #17 0x5638c69187ef in CreateInitialProfile ./../../chrome/browser/chrome_browser_main.cc:489:7
+    #18 0x5638c69187ef in ChromeBrowserMainParts::PreMainMessageLoopRunImpl() ./../../chrome/browser/chrome_browser_main.cc:1598:37
+    #19 0x5638c69176f3 in ChromeBrowserMainParts::PreMainMessageLoopRun() ./../../chrome/browser/chrome_browser_main.cc:1237:18
+    #20 0x5638bc31c24d in content::BrowserMainLoop::PreMainMessageLoopRun() ./../../content/browser/browser_main_loop.cc:990:28
+    #21 0x5638be10af9d in Run ./../../base/functional/callback.h:156:12
+    #22 0x5638be10af9d in content::StartupTaskRunner::RunAllTasksNow() ./../../content/browser/startup_task_runner.cc:42:29
+    #23 0x5638bc31b281 in content::BrowserMainLoop::CreateStartupTasks() ./../../content/browser/browser_main_loop.cc:893:25
+    #24 0x5638bc326241 in content::BrowserMainRunnerImpl::Initialize(content::MainFunctionParams) ./../../content/browser/browser_main_runner_impl.cc:140:15
+    #25 0x5638bc315507 in content::BrowserMain(content::MainFunctionParams) ./../../content/browser/browser_main.cc:30:32
+    #26 0x5638c33fa955 in content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) ./../../content/app/content_main_runner_impl.cc:717:10
+    #27 0x5638c33ffa72 in content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) ./../../content/app/content_main_runner_impl.cc:1314:10
+    #28 0x5638c33ff070 in content::ContentMainRunnerImpl::Run() ./../../content/app/content_main_runner_impl.cc:1166:12
+    #29 0x5638c33f64df in content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) ./../../content/app/content_main.cc:332:36
+    #30 0x5638c33f6e7a in content::ContentMain(content::ContentMainParams) ./../../content/app/content_main.cc:345:10
+    #31 0x5638e25682a1 in content::BrowserTestBase::SetUp() ./../../content/public/test/browser_test_base.cc:610:3
+    #32 0x5638c4e8f5a2 in InProcessBrowserTest::SetUp() ./../../chrome/test/base/in_process_browser_test.cc:695:20
+    #33 0x5638b09b4b81 in SyncTest::SetUp() ./../../chrome/browser/sync/test/integration/sync_test.cc:255:24
+    #34 0x5638b140ba72 in HandleExceptionsInMethodIfSupported<testing::Test, void> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:0
+    #35 0x5638b140ba72 in testing::Test::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2705:3
+    #36 0x5638b140ed27 in testing::TestInfo::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:2856:11
+    #37 0x5638b1411e94 in testing::TestSuite::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:3034:30
+    #38 0x5638b144b1c4 in testing::internal::UnitTestImpl::RunAllTests() ./../../third_party/googletest/src/googletest/src/gtest.cc:5964:44
+    #39 0x5638b1449b9c in HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool> ./../../third_party/googletest/src/googletest/src/gtest.cc:0:0
+    #40 0x5638b1449b9c in testing::UnitTest::Run() ./../../third_party/googletest/src/googletest/src/gtest.cc:5543:10
+    #41 0x5638c55ee4f1 in base::TestSuite::Run() ./../../base/test/test_suite.cc:451:16
+    #42 0x5638c55c8992 in RunTestSuiteInternal ./../../chrome/test/base/chrome_test_launcher.cc:120:22
+    #43 0x5638c55c8992 in ChromeTestSuiteRunner::RunTestSuite(int, char**) ./../../chrome/test/base/chrome_test_launcher.cc:125:10
+    #44 0x5638e25ae31b in content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**) ./../../content/public/test/test_launcher.cc:409:31
+    #45 0x5638e25aede8 in content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**) ./../../content/public/test/test_launcher.cc:504:10
+    #46 0x5638c55c927c in LaunchChromeTests(unsigned long, content::TestLauncherDelegate*, int, char**) ./../../chrome/test/base/chrome_test_launcher.cc:392:10
+    #47 0x5638c4e0056e in main ./../../chrome/test/base/browser_tests_main.cc:60:10
+    #40 0x7ff6dd5631c9  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libc.so.6+0x2a1c9) (BuildId: 4d9090d61bf70e6b3225d583f0f08193f54670b2)
+    #41 0x7ff6dd56328a  (third_party/instrumented_libs/binaries/msan-chained-origins-noble-lib/lib/libc.so.6+0x2a28a) (BuildId: 4d9090d61bf70e6b3225d583f0f08193f54670b2)
+    #50 0x5638afc3b029 in _start ??:0:0
+
+  Uninitialized value was created by a heap allocation
+    #0 0x5638afcc416c in operator new(unsigned long) /b/s/w/ir/cache/builder/src/third_party/llvm/compiler-rt/lib/msan/msan_new_delete.cpp:51:35
+    #1 0x5638c6a2ebaa in make_unique<commerce::ProductSpecificationsService, base::RepeatingCallback<void (syncer::ModelType, base::OnceCallback<void (const std::__Cr::optional<syncer::ModelError> &, std::__Cr::unique_ptr<syncer::ModelTypeStore, std::__Cr::default_delete<syncer::ModelTypeStore> >)>)>, std::__Cr::unique_ptr<syncer::ClientTagBasedModelTypeProcessor, std::__Cr::default_delete<syncer::ClientTagBasedModelTypeProcessor> > > ./../../third_party/libc++/src/include/__memory/unique_ptr.h:620:26
+    #2 0x5638c6a2ebaa in commerce::ProductSpecificationsServiceFactory::BuildServiceInstanceForBrowserContext(content::BrowserContext*) const ./../../chrome/browser/commerce/product_specifications/product_specifications_service_factory.cc:69:10
+    #3 0x5638cc9d4c1e in KeyedServiceFactory::GetServiceForContext(void*, bool) ./../../components/keyed_service/core/keyed_service_factory.cc:93:15
+    #4 0x5638c72b64ea in browser_sync::ChromeSyncClient::ChromeSyncClient(Profile*) ./../../chrome/browser/sync/chrome_sync_client.cc:270:7
+    #5 0x5638c72ab7f3 in make_unique<browser_sync::ChromeSyncClient, Profile *&> ./../../third_party/libc++/src/include/__memory/unique_ptr.h:620:30
+    #6 0x5638c72ab7f3 in (anonymous namespace)::BuildSyncService(content::BrowserContext*) ./../../chrome/browser/sync/sync_service_factory.cc:122:7
+    #7 0x5638cc9d4c1e in KeyedServiceFactory::GetServiceForContext(void*, bool) ./../../components/keyed_service/core/keyed_service_factory.cc:93:15
+    #8 0x5638c6a2f28d in commerce::ShoppingServiceFactory::BuildServiceInstanceForBrowserContext(content::BrowserContext*) const ./../../chrome/browser/commerce/shopping_service_factory.cc:94:7
+    #9 0x5638cc9d4c1e in KeyedServiceFactory::GetServiceForContext(void*, bool) ./../../components/keyed_service/core/keyed_service_factory.cc:93:15
+    #10 0x5638cc9c8b2a in DependencyManager::CreateContextServices(void*, bool) ./../../components/keyed_service/core/dependency_manager.cc:0:0
+    #11 0x5638d1313102 in BrowserContextDependencyManager::DoCreateBrowserContextServices(content::BrowserContext*, bool) ./../../components/keyed_service/content/browser_context_dependency_manager.cc:46:22
+    #12 0x5638c710a8f8 in ProfileImpl::OnLocaleReady(Profile::CreateMode) ./../../chrome/browser/profiles/profile_impl.cc:1138:51
+    #13 0x5638c71045d1 in ProfileImpl::OnPrefsLoaded(Profile::CreateMode, bool) ./../../chrome/browser/profiles/profile_impl.cc:1183:3
+    #14 0x5638c7102249 in ProfileImpl::ProfileImpl(base::FilePath const&, Profile::Delegate*, Profile::CreateMode, base::Time, scoped_refptr<base::SequencedTaskRunner>) ./../../chrome/browser/profiles/profile_impl.cc:523:5
+    #15 0x5638c70ff1fa in Profile::CreateProfile(base::FilePath const&, Profile::Delegate*, Profile::CreateMode) ./../../chrome/browser/profiles/profile_impl.cc:366:59
+    #16 0x5638c7137815 in ProfileManager::CreateProfileHelper(base::FilePath const&) ./../../chrome/browser/profiles/profile_manager.cc:1247:10
+    #17 0x5638c712c104 in ProfileManager::CreateAndInitializeProfile(base::FilePath const&) ./../../chrome/browser/profiles/profile_manager.cc:1794:38
+    #18 0x5638c7128bad in ProfileManager::GetProfile(base::FilePath const&) ./../../chrome/browser/profiles/profile_manager.cc:714:10
+    #19 0x5638df881743 in GetStartupProfile(base::FilePath const&, base::CommandLine const&) ./../../chrome/browser/ui/startup/startup_browser_creator.cc:1711:39
+    #20 0x5638c69187ef in CreateInitialProfile ./../../chrome/browser/chrome_browser_main.cc:489:7
+    #21 0x5638c69187ef in ChromeBrowserMainParts::PreMainMessageLoopRunImpl() ./../../chrome/browser/chrome_browser_main.cc:1598:37
+    #22 0x5638c69176f3 in ChromeBrowserMainParts::PreMainMessageLoopRun() ./../../chrome/browser/chrome_browser_main.cc:1237:18
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value (/b/s/w/ir/out/Release/sync_integration_tests+0x171d34a1) (BuildId: db375c1515eb88fa)
+Exiting
+[19714:19714:0100/000000.183056:ERROR:broker_posix.cc(41)] Recvmsg error: Connection reset by peer (104)

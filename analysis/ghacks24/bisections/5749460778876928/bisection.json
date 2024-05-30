@@ -1,0 +1,334 @@
+{
+    "analysisId": "5749460778876928",
+    "builder": {
+        "bucket": "ci",
+        "builder": "mac14-tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-21T14:24:31.385034Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "bc8016729451581258c4dedc91e61476b0bcb3f9",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "Re-enable PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553711",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747310679684174689",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "569cd50a1fcaf6a04f7638a439f406c47f9926b1",
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T17:11:29.367322Z",
+                "endTime": "2024-05-21T19:54:44.234958Z",
+                "reportTime": "2024-05-21T19:53:42.099571Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                            "variantHash": "21c4447e557550e9"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T19:14:09.344185Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747310680469555233",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "bc8016729451581258c4dedc91e61476b0bcb3f9",
+                    "position": 1303706,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T17:11:28.618416Z",
+                "endTime": "2024-05-21T19:14:00.632579Z",
+                "index": "4",
+                "reportTime": "2024-05-21T19:12:59.065324Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "21c4447e557550e9"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T18:33:13.996425Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "c6e9891439e8a5bfd063e947bee68f0343b58a94",
+        "position": 1303710,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-21T19:53:42.423076Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "c6e9891439e8a5bfd063e947bee68f0343b58a94",
+                    "commitTime": "2024-05-21T13:14:49Z",
+                    "position": "1303710",
+                    "reviewTitle": "Bubble: remove all SizeToContents() in /chrome/browser/ui/views/passwords",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5520500"
+                },
+                {
+                    "commit": "11bda70d58900db2044a1abd33ed39ed0df5b00a",
+                    "commitTime": "2024-05-21T13:13:10Z",
+                    "position": "1303709",
+                    "reviewTitle": "PA: Disable freelist dispatcher",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553353"
+                },
+                {
+                    "commit": "5d6f1635e5ecd78634e226923ae88c2c6dedeb18",
+                    "commitTime": "2024-05-21T13:10:51Z",
+                    "position": "1303708",
+                    "reviewTitle": "Reland \"[Uno-D] \"Verify it's you\" does not start a sync setup flow\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553974"
+                },
+                {
+                    "commit": "355757d9c50ffe645ff07a266977e527c98764de",
+                    "commitTime": "2024-05-21T13:08:06Z",
+                    "position": "1303707",
+                    "reviewTitle": "Roll ANGLE from c4d266cc4b78 to bfc643a4c33f (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553075"
+                },
+                {
+                    "commit": "bc8016729451581258c4dedc91e61476b0bcb3f9",
+                    "commitTime": "2024-05-21T13:06:22Z",
+                    "position": "1303706",
+                    "reviewTitle": "Re-enable PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553711"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "569cd50a1fcaf6a04f7638a439f406c47f9926b1",
+                "commitTime": "2024-05-21T13:00:51Z",
+                "position": "1303705",
+                "reviewTitle": "[Android] Hide the choose account button for recent tabs promo",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542034"
+            }
+        },
+        "endTime": "2024-05-21T17:11:28.071669Z",
+        "reruns": [
+            {
+                "bbid": "8747321174097271537",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "11bda70d58900db2044a1abd33ed39ed0df5b00a",
+                    "position": 1303709,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T14:24:41.114111Z",
+                "endTime": "2024-05-21T16:53:03.086496Z",
+                "index": "1",
+                "reportTime": "2024-05-21T16:51:56.206605Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "21c4447e557550e9"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T16:08:31.164583Z"
+            },
+            {
+                "bbid": "8747321173359392193",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "355757d9c50ffe645ff07a266977e527c98764de",
+                    "position": 1303707,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T14:24:41.818496Z",
+                "endTime": "2024-05-21T17:03:20.654631Z",
+                "index": "3",
+                "reportTime": "2024-05-21T17:02:16.174367Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "21c4447e557550e9"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T16:55:47.860379Z"
+            },
+            {
+                "bbid": "8747311909463974385",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "5d6f1635e5ecd78634e226923ae88c2c6dedeb18",
+                    "position": 1303708,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T16:51:56.557584Z",
+                "endTime": "2024-05-21T17:14:54.020901Z",
+                "index": "2",
+                "reportTime": "2024-05-21T17:13:51.604290Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "21c4447e557550e9"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T16:53:11.979273Z"
+            },
+            {
+                "bbid": "8747311259454122321",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "bc8016729451581258c4dedc91e61476b0bcb3f9",
+                    "position": 1303706,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-21T17:02:16.455486Z",
+                "endTime": "2024-05-21T17:12:30.388866Z",
+                "index": "4",
+                "reportTime": "2024-05-21T17:11:27.838982Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "21c4447e557550e9"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-21T17:03:29.401463Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-21T14:24:31.760167Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "bc8016729451581258c4dedc91e61476b0bcb3f9",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "Re-enable PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553711",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747310679684174689",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "569cd50a1fcaf6a04f7638a439f406c47f9926b1",
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-21T17:11:29.367322Z",
+                    "endTime": "2024-05-21T19:54:44.234958Z",
+                    "reportTime": "2024-05-21T19:53:42.099571Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                                "variantHash": "21c4447e557550e9"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-21T19:14:09.344185Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747310680469555233",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "bc8016729451581258c4dedc91e61476b0bcb3f9",
+                        "position": 1303706,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-21T17:11:28.618416Z",
+                    "endTime": "2024-05-21T19:14:00.632579Z",
+                    "index": "4",
+                    "reportTime": "2024-05-21T19:12:59.065324Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+                                "unexpectedCount": "1",
+                                "variantHash": "21c4447e557550e9"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-21T18:33:13.996425Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747322739769011649",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "569cd50a1fcaf6a04f7638a439f406c47f9926b1",
+        "position": 1303705,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-21T14:24:31.614724Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-21T13:59:47.973434Z",
+            "startUnexpectedResultRate": 0.0020639836,
+            "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+            "variant": {
+                "def": {
+                    "builder": "mac14-tests",
+                    "os": "Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "21c4447e557550e9"
+        }
+    ]
+}

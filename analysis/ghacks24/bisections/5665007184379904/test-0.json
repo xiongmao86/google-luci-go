@@ -1,0 +1,86 @@
+{
+    "name": "invocations/task-chromium-swarm.appspot.com-69c29606ff88f111/tests/ninja:%2F%2Fcontent%2Ftest:content_unittests%2FServiceWorkerControlleeRequestHandlerTest.NullContext/results/647e2c64-08958",
+    "resultId": "647e2c64-08958",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_DEBUG"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_APPLE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_MAC"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Blink>ServiceWorker"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456150"
+        },
+        {
+            "key": "step_name",
+            "value": "content_unittests on Mac-14"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "worker-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "ServiceWorkerControlleeRequestHandlerTest.NullContext"
+        }
+    ],
+    "testId": "ninja://content/test:content_unittests/ServiceWorkerControlleeRequestHandlerTest.NullContext",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456150"
+            }
+        },
+        "location": {
+            "fileName": "//content/browser/service_worker/service_worker_controllee_request_handler_unittest.cc",
+            "line": 518,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "ServiceWorkerControlleeRequestHandlerTest.NullContext"
+    },
+    "variant": {
+        "def": {
+            "builder": "mac-osxbeta-rel",
+            "os": "Mac-14",
+            "test_suite": "content_unittests"
+        }
+    },
+    "variantHash": "967e818d6e987fd3"
+}

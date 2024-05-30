@@ -1,0 +1,2156 @@
+{
+    "analysisId": "5667905247117312",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Mac ASan 64 Tests (1)",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-24T01:14:36.617535Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "ba6365be06f74f74ae89d68557eeafbbe0c8c097",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "Refactor ChildFrameBooster to no longer use BoostingVoteAggregator",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539453",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747092184256016353",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "9a39b48da64d5c8ed52b629c08b32fffc79028f2",
+                    "position": 1305187,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T03:04:22.845016Z",
+                "endTime": "2024-05-24T05:41:57.129775Z",
+                "index": "51",
+                "reportTime": "2024-05-24T05:40:56.316937Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T04:13:13.389101Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747092184942801185",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ba6365be06f74f74ae89d68557eeafbbe0c8c097",
+                    "position": 1305188,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T03:04:22.190624Z",
+                "endTime": "2024-05-24T05:34:52.752055Z",
+                "index": "50",
+                "reportTime": "2024-05-24T05:33:48.214537Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T04:07:24.744896Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "0333ffaf83eb844c67b11042270fa298502291fe",
+        "position": 1305238,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-24T05:40:56.576046Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "0333ffaf83eb844c67b11042270fa298502291fe",
+                    "commitTime": "2024-05-23T18:28:18Z",
+                    "position": "1305238",
+                    "reviewTitle": "app-controls: Add search tag for parental controls in settings search",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551838"
+                },
+                {
+                    "commit": "79103d514fd180f450fdc588fbf736d73cdfdee5",
+                    "commitTime": "2024-05-23T18:25:32Z",
+                    "position": "1305237",
+                    "reviewTitle": "Update the behavior of --alsa-output-device and --alsa-input-device such that the specified device names are added to the ALSA device list in case they are not already present.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532390"
+                },
+                {
+                    "commit": "00c67ffc86b73cb2306fe7cd91b881f72c4bcfde",
+                    "commitTime": "2024-05-23T18:24:38Z",
+                    "position": "1305236",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from a6cb261db6cb to 0f0bf7a72b42",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563407"
+                },
+                {
+                    "commit": "8a998ae83696ed677fa033e0089b87acc40461bd",
+                    "commitTime": "2024-05-23T18:24:25Z",
+                    "position": "1305235",
+                    "reviewTitle": "[CC Number Validation Target] Combine validation unit tests (4/9)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544403"
+                },
+                {
+                    "commit": "36c7b62d314976cc09eee14d824d212a1a5bd81b",
+                    "commitTime": "2024-05-23T18:23:00Z",
+                    "position": "1305234",
+                    "reviewTitle": "DevTools: add a crash key indicating DevTools presence in the renderer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564563"
+                },
+                {
+                    "commit": "2ec258e79b2fa57b5357377ab6889d7a5c627f79",
+                    "commitTime": "2024-05-23T18:22:16Z",
+                    "position": "1305233",
+                    "reviewTitle": "Roll Media App from NOUfHK_KLngwCs5ha... to cPs0W6yHeN4h0Oj96...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563607"
+                },
+                {
+                    "commit": "a928dfd03076b56165ade56985f0152b1866809e",
+                    "commitTime": "2024-05-23T18:19:47Z",
+                    "position": "1305232",
+                    "reviewTitle": "Roll src-internal from cde9a20fa14b to fdb7b77e11b9 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563952"
+                },
+                {
+                    "commit": "84392a56719f8d38b50814eddbadea78cc616049",
+                    "commitTime": "2024-05-23T18:17:09Z",
+                    "position": "1305231",
+                    "reviewTitle": "Fix Focus Tray layout",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560833"
+                },
+                {
+                    "commit": "8488117029f1a912d757139901fcaedcb135bb7c",
+                    "commitTime": "2024-05-23T18:16:51Z",
+                    "position": "1305230",
+                    "reviewTitle": "Refactor FormFetcher::GetNonFederatedMatches to return base::span<const PasswordForm>.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546072"
+                },
+                {
+                    "commit": "2ee5beed6bb28e6e259e3dec821ac40951ff6b06",
+                    "commitTime": "2024-05-23T18:16:00Z",
+                    "position": "1305229",
+                    "reviewTitle": "Add UI for assigned/shared tasks",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559523"
+                },
+                {
+                    "commit": "3723167af9069160060a04801a365d890ef9c47d",
+                    "commitTime": "2024-05-23T18:15:42Z",
+                    "position": "1305228",
+                    "reviewTitle": "p13n: Add minor restrictions to SeaPen",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551067"
+                },
+                {
+                    "commit": "46d1bb24df6ec211984d058e0016cef15b6e4619",
+                    "commitTime": "2024-05-23T18:14:42Z",
+                    "position": "1305227",
+                    "reviewTitle": "[//gpu] Fix RawDraw",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563209"
+                },
+                {
+                    "commit": "55541e44fa811698b7a27042520a38a1304b19b2",
+                    "commitTime": "2024-05-23T18:14:33Z",
+                    "position": "1305226",
+                    "reviewTitle": "v4l2/stateless: Change failure reason for pending buffers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560513"
+                },
+                {
+                    "commit": "f6986913b58d8facba3c47b4da60616d39f17850",
+                    "commitTime": "2024-05-23T18:13:34Z",
+                    "position": "1305225",
+                    "reviewTitle": "Clean up ArcPaiStarter",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560382"
+                },
+                {
+                    "commit": "332c85b680599d23633e9f91ff05615acf2318a4",
+                    "commitTime": "2024-05-23T18:13:24Z",
+                    "position": "1305224",
+                    "reviewTitle": "[RWI] Convert RWI to use base::expected",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539193"
+                },
+                {
+                    "commit": "64ab4dcf6ebf63b73805d5e0878719fa5824e306",
+                    "commitTime": "2024-05-23T18:12:25Z",
+                    "position": "1305223",
+                    "reviewTitle": "Roll SwiftShader from bf0c5d6b9d00 to 90519141a709 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564345"
+                },
+                {
+                    "commit": "1f8c5a559210acdedfe5af64f921bc4c5841e70e",
+                    "commitTime": "2024-05-23T18:12:15Z",
+                    "position": "1305222",
+                    "reviewTitle": "[Tab Group Sync] Update close all tabs dialog message and button string",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530165"
+                },
+                {
+                    "commit": "fb2a292f5a07e607706a4b10bfe9f0ba44cd1436",
+                    "commitTime": "2024-05-23T18:08:19Z",
+                    "position": "1305221",
+                    "reviewTitle": "Set download_libvpx_testdata to False by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564704"
+                },
+                {
+                    "commit": "786f7d47bfe824293136cc65779f98f61db32533",
+                    "commitTime": "2024-05-23T18:06:28Z",
+                    "position": "1305220",
+                    "reviewTitle": "[rebaseline-cl] Check shards for abnormal status",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564188"
+                },
+                {
+                    "commit": "78dfaea3a9f4b3d953aca6568d930b70e4da6fa8",
+                    "commitTime": "2024-05-23T18:05:46Z",
+                    "position": "1305219",
+                    "reviewTitle": "[Extensions Cleanup] Remove unused method in extension uninstall dialog",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563405"
+                },
+                {
+                    "commit": "df3844fe56ba308c43df123174cafe53b46bc266",
+                    "commitTime": "2024-05-23T18:05:19Z",
+                    "position": "1305218",
+                    "reviewTitle": "[Default Nav Transition] Use GoToIndexAndReturnPrimaryMainFrameRequest.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545792"
+                },
+                {
+                    "commit": "e3726f1fe4b19cea685b9d294888804052262307",
+                    "commitTime": "2024-05-23T18:04:39Z",
+                    "position": "1305217",
+                    "reviewTitle": "Add native_libs to the third party BUILD.gn template",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564664"
+                },
+                {
+                    "commit": "ec04e3818f93a212203044ca7dd1a01d57766cda",
+                    "commitTime": "2024-05-23T18:03:27Z",
+                    "position": "1305216",
+                    "reviewTitle": "[content] Add GoToIndexAndReturnPrimaryMainFrameRequest.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539136"
+                },
+                {
+                    "commit": "2f66df4b95bc1feb1b52b7dd78cd0b5b55280c77",
+                    "commitTime": "2024-05-23T18:01:41Z",
+                    "position": "1305215",
+                    "reviewTitle": "Roll Perfetto from 0f0bf7a72b42 to e7d642a71ef9 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564350"
+                },
+                {
+                    "commit": "67ff4bfa1a499a256dc3e76f10e7b89fa89ee26e",
+                    "commitTime": "2024-05-23T18:00:52Z",
+                    "position": "1305214",
+                    "reviewTitle": "p13n: add SeaPenUseExptTemplate feature.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536124"
+                },
+                {
+                    "commit": "37c260a2b4c621f136633a8ea4b1813e213d7c7a",
+                    "commitTime": "2024-05-23T17:57:56Z",
+                    "position": "1305213",
+                    "reviewTitle": "[FedCM] Fix GetBubbleBounds crash speculatively",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554100"
+                },
+                {
+                    "commit": "ecd249060120c69d60f926c4756166d2f9f36ebf",
+                    "commitTime": "2024-05-23T17:56:56Z",
+                    "position": "1305212",
+                    "reviewTitle": "Do not record Autocomplete metrics if the AutocompleteResult is empty.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563990"
+                },
+                {
+                    "commit": "c41623a56e7885cf9afd94c93f068496fff7b578",
+                    "commitTime": "2024-05-23T17:56:49Z",
+                    "position": "1305211",
+                    "reviewTitle": "Adds erikchen and mahmadi to components/lens/OWNERS.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564204"
+                },
+                {
+                    "commit": "18f1138dd537269ef87e4db39216dfdd6285075e",
+                    "commitTime": "2024-05-23T17:55:17Z",
+                    "position": "1305210",
+                    "reviewTitle": "Add 2 shards to ios_chrome_bookmarks_eg2tests_module",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563638"
+                },
+                {
+                    "commit": "7c174d7bc59bada3ba34ff8d3af50652b3ddeeec",
+                    "commitTime": "2024-05-23T17:52:53Z",
+                    "position": "1305209",
+                    "reviewTitle": "Roll devtools-internal from aa17b01a3751 to b5ae774e2e8a (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563195"
+                },
+                {
+                    "commit": "a141f9e47360523bf874a9167369eac061a4d6a3",
+                    "commitTime": "2024-05-23T17:51:53Z",
+                    "position": "1305208",
+                    "reviewTitle": "Roll WebRTC from 98ed5409a8e5 to b5df2ba10db3 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564526"
+                },
+                {
+                    "commit": "b8a95cfabce08fdf84237928733a6d63dc7bc20d",
+                    "commitTime": "2024-05-23T17:51:44Z",
+                    "position": "1305207",
+                    "reviewTitle": "Fixing vcn gray-out for opted out merchants on MacOS.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522950"
+                },
+                {
+                    "commit": "1e1bc0d58bd256391a5e806b4106f8139cec2879",
+                    "commitTime": "2024-05-23T17:50:31Z",
+                    "position": "1305206",
+                    "reviewTitle": "Hide share button for non-Chrome builds",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558573"
+                },
+                {
+                    "commit": "f4dbdbc064a6c39c8f390625f55d580d1f2093eb",
+                    "commitTime": "2024-05-23T17:48:52Z",
+                    "position": "1305205",
+                    "reviewTitle": "[lensoverlay] Expand search stack push and pop logic.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548877"
+                },
+                {
+                    "commit": "c4471876da936ff617a3d09e008c77965c55d721",
+                    "commitTime": "2024-05-23T17:48:04Z",
+                    "position": "1305204",
+                    "reviewTitle": "Roll clank/internal/apps from 528e3ea3f67f to 5781ae13953c (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564530"
+                },
+                {
+                    "commit": "438f4378a1061a773c0f06336896c2198607c56c",
+                    "commitTime": "2024-05-23T17:47:22Z",
+                    "position": "1305203",
+                    "reviewTitle": "AttributionStorageSql: Delete DB when error is catastrophic",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554928"
+                },
+                {
+                    "commit": "f2bfc79999b271899eca903715912b4a2efb0726",
+                    "commitTime": "2024-05-23T17:44:50Z",
+                    "position": "1305202",
+                    "reviewTitle": "[Tab Groups] Defer deletion of shared prefs in quick delete",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564544"
+                },
+                {
+                    "commit": "930a314a67949fbd6bc7dac036e091550446c376",
+                    "commitTime": "2024-05-23T17:42:56Z",
+                    "position": "1305201",
+                    "reviewTitle": "Roll ios_internal from b57bd52b5583 to 4ddce1d8a254",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564473"
+                },
+                {
+                    "commit": "e9a26321ccdca762a7934bc08b5c9d68f9cd2ee7",
+                    "commitTime": "2024-05-23T17:41:47Z",
+                    "position": "1305200",
+                    "reviewTitle": "Automatic update from google3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563148"
+                },
+                {
+                    "commit": "efef918b7bc5e9b2681180cd5eb15cc81b75793b",
+                    "commitTime": "2024-05-23T17:41:16Z",
+                    "position": "1305199",
+                    "reviewTitle": "VT: Make sure we always have a SharedImageInterface in SurfaceSavedFrame.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560643"
+                },
+                {
+                    "commit": "df8bc5c2fdeb9f1ba969a7f580c7d2c6caad8169",
+                    "commitTime": "2024-05-23T17:40:06Z",
+                    "position": "1305198",
+                    "reviewTitle": "Roll V8 from 53809f24b3db to b46374a9a1d4 (6 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563636"
+                },
+                {
+                    "commit": "a867e5e3bdd1b3323b5429fe11eed244a54207c2",
+                    "commitTime": "2024-05-23T17:37:02Z",
+                    "position": "1305197",
+                    "reviewTitle": "Convert playlist container to a FlexLayout",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561904"
+                },
+                {
+                    "commit": "b25413444f2024d34c56ba795b2ee5843a7ca083",
+                    "commitTime": "2024-05-23T17:36:19Z",
+                    "position": "1305196",
+                    "reviewTitle": "Reland \"Inline constexpr strings for lock.cc\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563642"
+                },
+                {
+                    "commit": "d5120e36d409fbb0cf92ab3d34548725b61bf1e2",
+                    "commitTime": "2024-05-23T17:35:41Z",
+                    "position": "1305195",
+                    "reviewTitle": "[Omnibox] Fix max lines for dictionary RichAnswerText",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563637"
+                },
+                {
+                    "commit": "d66b0c41e7bcacfef630fff52c39f25b9dc88e98",
+                    "commitTime": "2024-05-23T17:34:02Z",
+                    "position": "1305194",
+                    "reviewTitle": "Roll PDFium from d4b014a1b48e to 151ec02bc547 (10 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563640"
+                },
+                {
+                    "commit": "ac6fb709bc9fa7a0313e7fbdf663ddcde9a40912",
+                    "commitTime": "2024-05-23T17:32:36Z",
+                    "position": "1305193",
+                    "reviewTitle": "A11y: Change notification text to title",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559452"
+                },
+                {
+                    "commit": "a0669335af5bfabf99abad1e13bf71d78f6fc939",
+                    "commitTime": "2024-05-23T17:32:19Z",
+                    "position": "1305192",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563947"
+                },
+                {
+                    "commit": "54d376175e64db2429f682d7056012757f477a52",
+                    "commitTime": "2024-05-23T17:31:29Z",
+                    "position": "1305191",
+                    "reviewTitle": "Roll Skia from 8af1d36fbccb to 60ed6f47af08 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563192"
+                },
+                {
+                    "commit": "6624e8a9b7ec9b1b148b458b19493a86316ccdff",
+                    "commitTime": "2024-05-23T17:31:10Z",
+                    "position": "1305190",
+                    "reviewTitle": "[RDSW] Update description to eliminate ambiguity",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554102"
+                },
+                {
+                    "commit": "c684bdd7a54f38e87c958317ea85092c68d29622",
+                    "commitTime": "2024-05-23T17:30:23Z",
+                    "position": "1305189",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564343"
+                },
+                {
+                    "commit": "ba6365be06f74f74ae89d68557eeafbbe0c8c097",
+                    "commitTime": "2024-05-23T17:29:59Z",
+                    "position": "1305188",
+                    "reviewTitle": "Refactor ChildFrameBooster to no longer use BoostingVoteAggregator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539453"
+                },
+                {
+                    "commit": "9a39b48da64d5c8ed52b629c08b32fffc79028f2",
+                    "commitTime": "2024-05-23T17:29:15Z",
+                    "position": "1305187",
+                    "reviewTitle": "Mark ScrollbarTheme functions as const.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560343"
+                },
+                {
+                    "commit": "8548403ac3bdff38a3c21ea07438ef14bd7da0db",
+                    "commitTime": "2024-05-23T17:28:51Z",
+                    "position": "1305186",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from 03fe17e0be05 to a6cb261db6cb",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563635"
+                },
+                {
+                    "commit": "f6eaede04f66eec8f1dbec1f8871bd8290780072",
+                    "commitTime": "2024-05-23T17:26:39Z",
+                    "position": "1305185",
+                    "reviewTitle": "[ImageService] Polish metrics naming string.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563546"
+                },
+                {
+                    "commit": "f157e36827300b54b923e54e5056c91c74e67dd6",
+                    "commitTime": "2024-05-23T17:26:11Z",
+                    "position": "1305184",
+                    "reviewTitle": "Add chrome://kiosk-vision-internals/ to enums.xml",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563527"
+                },
+                {
+                    "commit": "a2a77747a4a9eb7ee0d37f5a40a22e257131d729",
+                    "commitTime": "2024-05-23T17:25:15Z",
+                    "position": "1305183",
+                    "reviewTitle": "v4l2/stateless: Properly handle pixel layout abort",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560512"
+                },
+                {
+                    "commit": "775fbc4c9000951f53e901d88dd06d0099f4aeae",
+                    "commitTime": "2024-05-23T17:23:33Z",
+                    "position": "1305182",
+                    "reviewTitle": "Roll optimization-guide from aead1bc58636 to bb711b135c10",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564348"
+                },
+                {
+                    "commit": "1609a8b8e3047153b807baa4443afc02d1b23d2b",
+                    "commitTime": "2024-05-23T17:22:28Z",
+                    "position": "1305181",
+                    "reviewTitle": "android: Add use_siso as an option for orderfile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564723"
+                },
+                {
+                    "commit": "82471dab0b4f03dcbd929148977220d9d85ad5a2",
+                    "commitTime": "2024-05-23T17:22:00Z",
+                    "position": "1305180",
+                    "reviewTitle": "Relocate the PIN prefs registration to osauth.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560511"
+                },
+                {
+                    "commit": "affda98b7bdfbcf5b6bb86205f99cfe5e15dcc56",
+                    "commitTime": "2024-05-23T17:20:24Z",
+                    "position": "1305179",
+                    "reviewTitle": "Add unit tests for the prefs PIN engine.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555931"
+                },
+                {
+                    "commit": "8fbc08161e6be0c7411077eb84044d9bef34b796",
+                    "commitTime": "2024-05-23T17:19:43Z",
+                    "position": "1305178",
+                    "reviewTitle": "Roll clank/internal/apps from 29ac79e8a927 to 528e3ea3f67f (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563992"
+                },
+                {
+                    "commit": "5d410acfd4a017eb47ab1f73763793b75fe3ca3f",
+                    "commitTime": "2024-05-23T17:18:30Z",
+                    "position": "1305177",
+                    "reviewTitle": "WebUI: Update documentation",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564524"
+                },
+                {
+                    "commit": "758047eaa6abb1c83ef622a968ec16d1dffb3c91",
+                    "commitTime": "2024-05-23T17:18:13Z",
+                    "position": "1305176",
+                    "reviewTitle": "Change CreateSinkAndGetDeviceStatus to MaybeCreateSinkAndGetStatus",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5449914"
+                },
+                {
+                    "commit": "585d368d6625c74823ca7c9c1b03eda68159f119",
+                    "commitTime": "2024-05-23T17:16:21Z",
+                    "position": "1305175",
+                    "reviewTitle": "v4l2/stateless: Clear |output_queue_| on configuration failure",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558605"
+                },
+                {
+                    "commit": "64171e9dd2f8a6f1ab85fc216596a677838393a6",
+                    "commitTime": "2024-05-23T17:15:32Z",
+                    "position": "1305174",
+                    "reviewTitle": "[PWA] Implement PWA.launchFilesInApp",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546287"
+                },
+                {
+                    "commit": "7305441465157213da463d678297609cd339ce34",
+                    "commitTime": "2024-05-23T17:12:50Z",
+                    "position": "1305173",
+                    "reviewTitle": "Compose proactive nudge: segmentation inputs",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555537"
+                },
+                {
+                    "commit": "ddcb2d2096531fa5da7c52bb5551ce5e413ca178",
+                    "commitTime": "2024-05-23T17:12:22Z",
+                    "position": "1305172",
+                    "reviewTitle": "Fix dangling pointer AshNotificationView",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563483"
+                },
+                {
+                    "commit": "957c4473df2ceae74e0d3eb4dff7c628cee6203c",
+                    "commitTime": "2024-05-23T17:09:48Z",
+                    "position": "1305171",
+                    "reviewTitle": "Update VTS to also disable OriginKeyedProcessesByDefault",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563784"
+                },
+                {
+                    "commit": "7c8276a36bc177442bdfe0f0d5d3762c16c5934c",
+                    "commitTime": "2024-05-23T17:07:56Z",
+                    "position": "1305170",
+                    "reviewTitle": "[Fuchsia] Remove fuchsia-fyi-x64-dbg",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560320"
+                },
+                {
+                    "commit": "b1d45999f7d5d330547444a274340056d71c52cf",
+                    "commitTime": "2024-05-23T17:05:50Z",
+                    "position": "1305169",
+                    "reviewTitle": "Add fieldtrial testing config for ESB Download Row Promo",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564263"
+                },
+                {
+                    "commit": "8c49a9a17735a8eb05878c783fc7095c7912f1c7",
+                    "commitTime": "2024-05-23T17:04:31Z",
+                    "position": "1305168",
+                    "reviewTitle": "[Fuchsia] Remove obsolete filter in content_browsertests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561240"
+                },
+                {
+                    "commit": "0213b88887876fe1e474e54955bc18e5c3f878fa",
+                    "commitTime": "2024-05-23T17:03:52Z",
+                    "position": "1305167",
+                    "reviewTitle": "Roll Help App from 7cJEMaPBmPlcweY9_... to jioqQEze9hU8Bny8M...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563945"
+                },
+                {
+                    "commit": "d11963598aaffd1541331b4ea3b6cb5c44668d1e",
+                    "commitTime": "2024-05-23T17:03:19Z",
+                    "position": "1305166",
+                    "reviewTitle": "Convert Sanitize PWA to SWA",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559266"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "6f00b586dd527b4afcca2029e79165f09fb042c7",
+                "commitTime": "2024-05-23T17:02:19Z",
+                "position": "1305165",
+                "reviewTitle": "Reland \"Migrate rust hook to deps and create sync_deps.py\"",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560825"
+            }
+        },
+        "endTime": "2024-05-24T03:04:21.815591Z",
+        "reruns": [
+            {
+                "bbid": "8747099081081531777",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "67ff4bfa1a499a256dc3e76f10e7b89fa89ee26e",
+                    "position": 1305214,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T01:14:45.519359Z",
+                "endTime": "2024-05-24T02:04:19.399944Z",
+                "index": "24",
+                "reportTime": "2024-05-24T02:03:03.203187Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/CreativeOriginAdsPageLoadMetricsObserverBrowserTest.CreativeOriginStatusSame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FirstContentfulPaintRecorded",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.AggregateCpuTriggersCpuUpdateOverSubframeNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SubframeNavigate_CpuTimesCumulative",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T01:16:59.940017Z"
+            },
+            {
+                "bbid": "8747099080182223857",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "6624e8a9b7ec9b1b148b458b19493a86316ccdff",
+                    "position": 1305190,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T01:14:46.377564Z",
+                "endTime": "2024-05-24T02:04:22.012332Z",
+                "index": "48",
+                "reportTime": "2024-05-24T02:03:20.507779Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/CreativeOriginAdsPageLoadMetricsObserverBrowserTest.CreativeOriginStatusSame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FirstContentfulPaintRecorded",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.AggregateCpuTriggersCpuUpdateOverSubframeNavigate",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SubframeNavigate_CpuTimesCumulative",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T01:24:20.763731Z"
+            },
+            {
+                "bbid": "8747096042281418561",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "5d410acfd4a017eb47ab1f73763793b75fe3ca3f",
+                    "position": 1305177,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T02:03:03.545793Z",
+                "endTime": "2024-05-24T02:27:44.598572Z",
+                "index": "61",
+                "reportTime": "2024-05-24T02:26:49.303250Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FirstContentfulPaintRecorded",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.AggregateCpuTriggersCpuUpdateOverSubframeNavigate",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T02:04:28.451146Z"
+            },
+            {
+                "bbid": "8747096024093160849",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "a2a77747a4a9eb7ee0d37f5a40a22e257131d729",
+                    "position": 1305183,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T02:03:20.891402Z",
+                "endTime": "2024-05-24T02:24:39.337436Z",
+                "index": "55",
+                "reportTime": "2024-05-24T02:23:41.214746Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T02:04:30.640184Z"
+            },
+            {
+                "bbid": "8747094744281732785",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "8548403ac3bdff38a3c21ea07438ef14bd7da0db",
+                    "position": 1305186,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T02:23:41.414748Z",
+                "endTime": "2024-05-24T02:41:51.939818Z",
+                "index": "52",
+                "reportTime": "2024-05-24T02:40:50.712684Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T02:24:47.980404Z"
+            },
+            {
+                "bbid": "8747094546974774609",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ba6365be06f74f74ae89d68557eeafbbe0c8c097",
+                    "position": 1305188,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T02:26:49.580780Z",
+                "endTime": "2024-05-24T02:47:36.406999Z",
+                "index": "50",
+                "reportTime": "2024-05-24T02:46:38.914465Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T02:27:53.260016Z"
+            },
+            {
+                "bbid": "8747093664787538177",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c684bdd7a54f38e87c958317ea85092c68d29622",
+                    "position": 1305189,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T02:40:50.900703Z",
+                "endTime": "2024-05-24T02:59:53.037250Z",
+                "index": "49",
+                "reportTime": "2024-05-24T02:58:54.682172Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T02:42:00.662432Z"
+            },
+            {
+                "bbid": "8747093299662511329",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "9a39b48da64d5c8ed52b629c08b32fffc79028f2",
+                    "position": 1305187,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T02:46:39.110423Z",
+                "endTime": "2024-05-24T03:05:17.601273Z",
+                "index": "51",
+                "reportTime": "2024-05-24T03:04:21.604636Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                            "variantHash": "b39b5017efb0157f"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                            "variantHash": "b39b5017efb0157f"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T02:47:44.761752Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-24T01:14:37.889259Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "ba6365be06f74f74ae89d68557eeafbbe0c8c097",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "Refactor ChildFrameBooster to no longer use BoostingVoteAggregator",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539453",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747092184256016353",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "9a39b48da64d5c8ed52b629c08b32fffc79028f2",
+                        "position": 1305187,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T03:04:22.845016Z",
+                    "endTime": "2024-05-24T05:41:57.129775Z",
+                    "index": "51",
+                    "reportTime": "2024-05-24T05:40:56.316937Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                                "variantHash": "b39b5017efb0157f"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T04:13:13.389101Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747092184942801185",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "ba6365be06f74f74ae89d68557eeafbbe0c8c097",
+                        "position": 1305188,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T03:04:22.190624Z",
+                    "endTime": "2024-05-24T05:34:52.752055Z",
+                    "index": "50",
+                    "reportTime": "2024-05-24T05:33:48.214537Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+                                "unexpectedCount": "1",
+                                "variantHash": "b39b5017efb0157f"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T04:07:24.744896Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747121630550403857",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "6f00b586dd527b4afcca2029e79165f09fb042c7",
+        "position": 1305165,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-24T01:14:36.934906Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/CreativeOriginAdsPageLoadMetricsObserverBrowserTest.CreativeOriginStatusSame",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FirstContentfulPaintRecorded",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdJavaScriptCookieRead/1",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameNestedInFencedFrameIsTagged",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrame",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.FencedFrameLoadFiltering",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_ReloadFromOpaqueModeAdFencedFrame",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SameDomainFrameCreatedByAdScript_NotRecorddedAsAd",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.AggregateCpuTriggersCpuUpdateOverSubframeNavigate",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCDisabled",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/SubresourceFilterFencedFrameBrowserTest.CollapseBlockedFencedFrame",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_PopupFromAdFencedFrame",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.FrameCreatedByAdScriptNavigatedToAllowListRule_NotRecorddedAsAd",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.FencedFrameWithAdParentIsTagged",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.UserActivationSetOnFrameAfterSameOriginActivation",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/1",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_TopNavigationFromOpaqueModeAdFencedFrame",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.SubframeNavigate_CpuTimesCumulative",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverBrowserTest.DocWriteAboutBlankAdframe",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T19:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/AdsPageLoadMetricsObserverResourceBrowserTest.HeavyAdInterventionBlocklistFull_InterventionBlocked/All.ReduceTransferSizeUpdatedIPCEnabled",
+            "variant": {
+                "def": {
+                    "builder": "Mac ASan 64 Tests (1)",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "b39b5017efb0157f"
+        }
+    ]
+}

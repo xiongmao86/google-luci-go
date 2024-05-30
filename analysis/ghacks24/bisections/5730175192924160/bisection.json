@@ -1,0 +1,1486 @@
+{
+    "analysisId": "5730175192924160",
+    "builder": {
+        "bucket": "ci",
+        "builder": "android-pie-arm64-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-14T15:29:29.478481Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "75aaba75626b192b2a6915a5cc8c912c108a5554",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "REVERTED_MANUALLY",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538310"
+            }
+        ],
+        "reviewTitle": "Reland \"[Android] Update bookmark signin promo logic\"",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526127",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747947985336447665",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "279e7226e3cbbcb69a32cd678c6648ca6fe8f64b",
+                    "position": 1300530,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T16:21:47.334221Z",
+                "endTime": "2024-05-14T17:04:51.992358Z",
+                "index": "11",
+                "reportTime": "2024-05-14T17:04:34.140973Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T16:21:54.919811Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747947986469371441",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "75aaba75626b192b2a6915a5cc8c912c108a5554",
+                    "position": 1300531,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T16:21:46.254654Z",
+                "endTime": "2024-05-14T16:59:37.360560Z",
+                "index": "10",
+                "reportTime": "2024-05-14T16:59:18.329371Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T16:21:54.130147Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "c364c75f7b405f59a8506a1455bc9d40fe1eb149",
+        "position": 1300541,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-14T17:04:34.420406Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "c364c75f7b405f59a8506a1455bc9d40fe1eb149",
+                    "commitTime": "2024-05-14T10:59:04Z",
+                    "position": "1300541",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537591"
+                },
+                {
+                    "commit": "8ae6518439ae77f6d13df0bb8caa0524ed5d6e92",
+                    "commitTime": "2024-05-14T10:57:27Z",
+                    "position": "1300540",
+                    "reviewTitle": "Support some print parameters in TestRunner, and add tests.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527128"
+                },
+                {
+                    "commit": "9142525d634f99abaa0ec97d7c6ba759114eeae4",
+                    "commitTime": "2024-05-14T10:41:32Z",
+                    "position": "1300539",
+                    "reviewTitle": "Add Maria to the owners of components/password_manager/",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534770"
+                },
+                {
+                    "commit": "a33bbf3300c92843bf0bcbfe6930f9522dfc6287",
+                    "commitTime": "2024-05-14T10:30:51Z",
+                    "position": "1300538",
+                    "reviewTitle": "Reland \"[text-box-trim] Fix `text-box-edge` to be inherited\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531316"
+                },
+                {
+                    "commit": "06dea792326454fa3c9faaa9af8352e76f8f1545",
+                    "commitTime": "2024-05-14T10:23:14Z",
+                    "position": "1300537",
+                    "reviewTitle": "Roll Skia from 7045b90f1ef8 to 421d8d034e6e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535982"
+                },
+                {
+                    "commit": "1f86362b6af4b736220537090e68898a343dfab3",
+                    "commitTime": "2024-05-14T10:23:02Z",
+                    "position": "1300536",
+                    "reviewTitle": "WebGPU/Compat Android: allow the use of the OpenGLES adapter.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533779"
+                },
+                {
+                    "commit": "86a1fb078d579f21d1b4b32f01194a19f3210f28",
+                    "commitTime": "2024-05-14T10:19:08Z",
+                    "position": "1300535",
+                    "reviewTitle": "Let CSSPageRule inherit from CSSGroupingRule.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522320"
+                },
+                {
+                    "commit": "e4356e4960bd0f872e6650d6968d2f770e6b2c5f",
+                    "commitTime": "2024-05-14T10:14:06Z",
+                    "position": "1300534",
+                    "reviewTitle": "Add prefs to monitor whether a user has autofillable credentials stored",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522541"
+                },
+                {
+                    "commit": "821c08f9aa5cc29f73e9270b1630844cabd4a9e6",
+                    "commitTime": "2024-05-14T10:10:49Z",
+                    "position": "1300533",
+                    "reviewTitle": "Remove EmojiTest#testEmojiGlyph from CTS 8.0 for Android O",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532391"
+                },
+                {
+                    "commit": "32324a62f1b7efd2a2f01a88b68978e379a6dcbc",
+                    "commitTime": "2024-05-14T10:08:08Z",
+                    "position": "1300532",
+                    "reviewTitle": "[Android] Update signin promo display logic for recent tabs",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526370"
+                },
+                {
+                    "commit": "75aaba75626b192b2a6915a5cc8c912c108a5554",
+                    "commitTime": "2024-05-14T10:04:54Z",
+                    "position": "1300531",
+                    "reviewTitle": "Reland \"[Android] Update bookmark signin promo logic\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526127"
+                },
+                {
+                    "commit": "279e7226e3cbbcb69a32cd678c6648ca6fe8f64b",
+                    "commitTime": "2024-05-14T10:04:02Z",
+                    "position": "1300530",
+                    "reviewTitle": "Roll devtools-internal from b5af91ef7c43 to 90c2de6df611 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537291"
+                },
+                {
+                    "commit": "ec594d83b1c90dfd9e521236dbe6b843c701f0df",
+                    "commitTime": "2024-05-14T10:02:46Z",
+                    "position": "1300529",
+                    "reviewTitle": "[Android] Fix incorrect status bar style for Re-FRE promos",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522193"
+                },
+                {
+                    "commit": "cb7628b97edffa1e277b730cca81708aea9c81ee",
+                    "commitTime": "2024-05-14T09:57:47Z",
+                    "position": "1300528",
+                    "reviewTitle": "Reland \"Cleanup enrollment oobe features\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535058"
+                },
+                {
+                    "commit": "9949a614cebe1e4f59b8f98092f54010eb962868",
+                    "commitTime": "2024-05-14T09:55:20Z",
+                    "position": "1300527",
+                    "reviewTitle": "Convert ci/mac-updater-builder-dbg to arm64",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5379573"
+                },
+                {
+                    "commit": "25d9517f09a2bbb006ce5da3e806d0bea705c148",
+                    "commitTime": "2024-05-14T09:53:57Z",
+                    "position": "1300526",
+                    "reviewTitle": "Roll Amd64 AFDO from 126.0.6477.0_rc-r1-merged to 126.0.6478.0_rc-r1-merged",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537290"
+                },
+                {
+                    "commit": "1914ac221d2bd0bca74b6d841a47f131501a8167",
+                    "commitTime": "2024-05-14T09:53:24Z",
+                    "position": "1300525",
+                    "reviewTitle": "[gbb-cct] Adds save button on click implementation",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526617"
+                },
+                {
+                    "commit": "5001c46070b2119aefdb76fa4fee2b97b3deddb9",
+                    "commitTime": "2024-05-14T09:49:38Z",
+                    "position": "1300524",
+                    "reviewTitle": "renderer_fuzzing: ignore bad ipc messages",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534769"
+                },
+                {
+                    "commit": "c2345cc28a3a12a52ced4113a4a632c522d55c2c",
+                    "commitTime": "2024-05-14T09:46:02Z",
+                    "position": "1300523",
+                    "reviewTitle": "[content] Propagate visibility updates to inner WebContents",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5494484"
+                },
+                {
+                    "commit": "a8a5e064eccefa17dd828ae19d2b8a36f74db509",
+                    "commitTime": "2024-05-14T09:44:13Z",
+                    "position": "1300522",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536581"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "163a2d07fb4fed27b136bf9848bb372683b0d725",
+                "commitTime": "2024-05-14T09:38:02Z",
+                "position": "1300521",
+                "reviewTitle": "[Android] Update sign-out string descriptions",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515140"
+            }
+        },
+        "endTime": "2024-05-14T16:21:45.862894Z",
+        "reruns": [
+            {
+                "bbid": "8747951244054157009",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "86a1fb078d579f21d1b4b32f01194a19f3210f28",
+                    "position": 1300535,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T15:29:59.579706Z",
+                "endTime": "2024-05-14T15:51:30.312901Z",
+                "index": "6",
+                "reportTime": "2024-05-14T15:51:12.410461Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T15:30:07.220986Z"
+            },
+            {
+                "bbid": "8747951243030306625",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "cb7628b97edffa1e277b730cca81708aea9c81ee",
+                    "position": 1300528,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T15:30:00.555656Z",
+                "endTime": "2024-05-14T15:54:37.402747Z",
+                "index": "13",
+                "reportTime": "2024-05-14T15:54:18.441450Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T15:30:10.721926Z"
+            },
+            {
+                "bbid": "8747949909129093585",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "75aaba75626b192b2a6915a5cc8c912c108a5554",
+                    "position": 1300531,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T15:51:12.663211Z",
+                "endTime": "2024-05-14T16:06:56.115721Z",
+                "index": "10",
+                "reportTime": "2024-05-14T16:06:38.898998Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T15:51:38.483730Z"
+            },
+            {
+                "bbid": "8747949714158610001",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "821c08f9aa5cc29f73e9270b1630844cabd4a9e6",
+                    "position": 1300533,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T15:54:18.601459Z",
+                "endTime": "2024-05-14T16:08:30.188300Z",
+                "index": "8",
+                "reportTime": "2024-05-14T16:08:12.801741Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "unexpectedCount": "1",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T15:54:45.802119Z"
+            },
+            {
+                "bbid": "8747948937669108033",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ec594d83b1c90dfd9e521236dbe6b843c701f0df",
+                    "position": 1300529,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T16:06:39.119519Z",
+                "endTime": "2024-05-14T16:20:33.364232Z",
+                "index": "12",
+                "reportTime": "2024-05-14T16:20:17.341441Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T16:07:04.314445Z"
+            },
+            {
+                "bbid": "8747948839226014401",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "279e7226e3cbbcb69a32cd678c6648ca6fe8f64b",
+                    "position": 1300530,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T16:08:13.002214Z",
+                "endTime": "2024-05-14T16:21:59.857337Z",
+                "index": "11",
+                "reportTime": "2024-05-14T16:21:45.680180Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                            "variantHash": "1f05a35c44be6f93"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                            "variantHash": "1f05a35c44be6f93"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T16:08:38.896306Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-14T15:29:29.930059Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "75aaba75626b192b2a6915a5cc8c912c108a5554",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "REVERTED_MANUALLY",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538310"
+                }
+            ],
+            "reviewTitle": "Reland \"[Android] Update bookmark signin promo logic\"",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526127",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747947985336447665",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "279e7226e3cbbcb69a32cd678c6648ca6fe8f64b",
+                        "position": 1300530,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-14T16:21:47.334221Z",
+                    "endTime": "2024-05-14T17:04:51.992358Z",
+                    "index": "11",
+                    "reportTime": "2024-05-14T17:04:34.140973Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                                "variantHash": "1f05a35c44be6f93"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-14T16:21:54.919811Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747947986469371441",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "75aaba75626b192b2a6915a5cc8c912c108a5554",
+                        "position": 1300531,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-14T16:21:46.254654Z",
+                    "endTime": "2024-05-14T16:59:37.360560Z",
+                    "index": "10",
+                    "reportTime": "2024-05-14T16:59:18.329371Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+                                "unexpectedCount": "1",
+                                "variantHash": "1f05a35c44be6f93"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-14T16:21:54.130147Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747968154372418001",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "163a2d07fb4fed27b136bf9848bb372683b0d725",
+        "position": 1300521,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-14T15:29:29.763626Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShoppingFilterInBookmarks",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmarkManagerFolder",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListItemsInSelectionMode_SearchMode",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testEmptyBookmarkFolder",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testOpenBookmarkManagerWhenDefaultToRootEnabled",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testRecordsHistogramWhenBookmarkManagerOpened_InRegular",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.status_indicator.StatusIndicatorTest#testShowAndHideOnRecentTabsPage",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testDeleteSomeSelectedBookmarksInBackground",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testShowBookmarkManager_Phone",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenFromReadingListAndNavigateBack",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.gesturenav.NavigationHandlerTest#testSwipeNavigateOnNativePage",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testOpenBookmark",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.ReadingListTest#testReadingListFolderShownOneUnreadPage",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testSearchBookmarks_DeleteFolderWithChildrenInResults",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.features.start_surface.StartSurfaceBackButtonTest#testOpenRecentTabOnStartAndTapBackButtonReturnToStartSurface__NoReturn",
+            "variant": {
+                "def": {
+                    "builder": "android-pie-arm64-rel",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "1f05a35c44be6f93"
+        }
+    ]
+}

@@ -1,0 +1,95 @@
+{
+    "duration": "26.053s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "optional_voting_channel.h(113): NOTREACHED hit."
+            }
+        ],
+        "primaryErrorMessage": "optional_voting_channel.h(113): NOTREACHED hit."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69bfb6cc4ddc5e11/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FAdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame/results/f15a302e-01502",
+    "resultId": "f15a302e-01502",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_APPLE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_MAC"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>AdFilter"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456114"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests (experimental) on Mac-13 or Mac-14"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456114"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/subresource_filter/ad_tagging_browsertest.cc",
+            "line": 2037,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "AdTaggingFencedFrameBrowserTest.AdClickMetrics_AnchorClickTopNavigationFromOpaqueModeAdFencedFrame"
+    },
+    "variant": {
+        "def": {
+            "builder": "Mac ASan 64 Tests (1)",
+            "os": "Mac-13|Mac-14",
+            "test_suite": "browser_tests"
+        }
+    },
+    "variantHash": "b39b5017efb0157f"
+}

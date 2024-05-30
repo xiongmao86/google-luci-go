@@ -1,0 +1,109 @@
+{
+    "duration": "1.215345s",
+    "name": "invocations/task-chromium-swarm.appspot.com-699340f963e06d11/tests/ninja:%2F%2F:blink_wpt_tests%2Fexternal%2Fwpt%2Fuievents%2Fmouse%2Fmouse_boundary_events_after_reappending_last_over_target.tentative.html/results/09e16e90-03760",
+    "resultId": "09e16e90-03760",
+    "status": "FAIL",
+    "summaryHtml": "<h3>command</h3><p><text-artifact artifact-id=\"command\" /></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Blink>Input"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456874"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "step_name",
+            "value": "blink_wpt_tests on Windows-11-22000"
+        },
+        {
+            "key": "target_platform",
+            "value": "win"
+        },
+        {
+            "key": "team_email",
+            "value": "input-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html"
+        },
+        {
+            "key": "typ_tag",
+            "value": "release"
+        },
+        {
+            "key": "typ_tag",
+            "value": "win"
+        },
+        {
+            "key": "typ_tag",
+            "value": "win11"
+        },
+        {
+            "key": "typ_tag",
+            "value": "x86"
+        },
+        {
+            "key": "web_tests_base_timeout",
+            "value": "6"
+        },
+        {
+            "key": "web_tests_device_failed",
+            "value": "False"
+        },
+        {
+            "key": "web_tests_flag_specific_config_name"
+        },
+        {
+            "key": "web_tests_result_type",
+            "value": "FAIL"
+        },
+        {
+            "key": "web_tests_test_was_slow",
+            "value": "false"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "NeverFixTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "SlowTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "StaleTestExpectations"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "TestExpectations"
+        }
+    ],
+    "testId": "ninja://:blink_wpt_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456874"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "external/wpt/uievents/mouse/mouse_boundary_events_after_reappending_last_over_target.tentative.html"
+    },
+    "variant": {
+        "def": {
+            "builder": "Win11 Tests x64",
+            "os": "Windows-11-22000",
+            "test_suite": "blink_wpt_tests"
+        }
+    },
+    "variantHash": "8830b88dd58d2bb7"
+}

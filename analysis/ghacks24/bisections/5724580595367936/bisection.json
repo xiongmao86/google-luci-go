@@ -1,0 +1,406 @@
+{
+    "analysisId": "5724580595367936",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Linux ChromiumOS MSan Tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-24T19:49:31.321927Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "4fb576d56d4f1f0653a4607925bcdf9cfa194d6a",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "REVERT_HAS_COMMENT",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569515"
+            }
+        ],
+        "reviewTitle": "[compose] Allow vertical anchoring on narrow element bounds",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545621",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747026811358182897",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4146af18df76c824f1f42e32b568a0ad7562b45d",
+                    "position": 1305618,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T20:23:27.298404Z",
+                "endTime": "2024-05-24T21:16:29.091171Z",
+                "index": "2",
+                "reportTime": "2024-05-24T21:16:13.408384Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                            "variantHash": "c12d89892f8f0ee5"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T20:23:33.835996Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747026812125981457",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4fb576d56d4f1f0653a4607925bcdf9cfa194d6a",
+                    "position": 1305619,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T20:23:26.566509Z",
+                "endTime": "2024-05-24T21:16:07.115242Z",
+                "index": "1",
+                "reportTime": "2024-05-24T21:15:52.906957Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                            "unexpectedCount": "1",
+                            "variantHash": "c12d89892f8f0ee5"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T20:23:33.254711Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "ae234796790603b288db3a1052144b5d3557917d",
+        "position": 1305620,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-24T21:16:13.645269Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "ae234796790603b288db3a1052144b5d3557917d",
+                    "commitTime": "2024-05-24T11:25:40Z",
+                    "position": "1305620",
+                    "reviewTitle": "Roll ChromeOS Bigcore AFDO profile from 126-6422.19-1715594232-benchmark-127.0.6485.0-r2 to 126-6455.0-1716198966-benchmark-127.0.6497.0-r1",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570068"
+                },
+                {
+                    "commit": "4fb576d56d4f1f0653a4607925bcdf9cfa194d6a",
+                    "commitTime": "2024-05-24T11:25:26Z",
+                    "position": "1305619",
+                    "reviewTitle": "[compose] Allow vertical anchoring on narrow element bounds",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545621"
+                },
+                {
+                    "commit": "4146af18df76c824f1f42e32b568a0ad7562b45d",
+                    "commitTime": "2024-05-24T11:23:37Z",
+                    "position": "1305618",
+                    "reviewTitle": "[Gardener] Disable flaky PopupViewViewsBrowsertests on Windows.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569774"
+                },
+                {
+                    "commit": "cd27027e4c56c05f5ccea08bc2b8951c88e33bd2",
+                    "commitTime": "2024-05-24T11:22:40Z",
+                    "position": "1305617",
+                    "reviewTitle": "[Gardener] Disable a flaky DeclarativeNetRequestBrowserTest.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569778"
+                },
+                {
+                    "commit": "6bf2f65f681b460aa4baf10cea5008c14e045ef9",
+                    "commitTime": "2024-05-24T11:11:40Z",
+                    "position": "1305616",
+                    "reviewTitle": "policy: Use base::expected Parse in unit tests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560948"
+                },
+                {
+                    "commit": "14b71fd37ecf6d6e6a1ab7141e14b0763f599d12",
+                    "commitTime": "2024-05-24T11:11:14Z",
+                    "position": "1305615",
+                    "reviewTitle": "Roll Perfetto from eec08b896c36 to ef1a0d411007 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569072"
+                },
+                {
+                    "commit": "216b748db99a86125ee1edf93a2a45d8f8728407",
+                    "commitTime": "2024-05-24T11:10:30Z",
+                    "position": "1305614",
+                    "reviewTitle": "Roll devtools-internal from 5781a8d24f1b to 901c84194eed (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568961"
+                },
+                {
+                    "commit": "c86e905c9a5480361449dafe5fcedbc0bf378a06",
+                    "commitTime": "2024-05-24T11:09:34Z",
+                    "position": "1305613",
+                    "reviewTitle": "[Sync] Rename GetData() -> GetDataForCommit(), components/autofill",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557183"
+                },
+                {
+                    "commit": "582956ca76e2b900eab72ad089f87b57df409bf8",
+                    "commitTime": "2024-05-24T11:06:53Z",
+                    "position": "1305612",
+                    "reviewTitle": "Stop recording Sync.StopSource histogram",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568230"
+                },
+                {
+                    "commit": "3929c612455e33b0b4f25ee3577818984c62b626",
+                    "commitTime": "2024-05-24T10:49:38Z",
+                    "position": "1305611",
+                    "reviewTitle": "[Desktop] Add Google G icon for plus addresses creation dialog.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562064"
+                },
+                {
+                    "commit": "0ce084a7bfa83b9dc49910a3f9cd41be6c84a9a3",
+                    "commitTime": "2024-05-24T10:48:58Z",
+                    "position": "1305610",
+                    "reviewTitle": "[Android] Remove cancel button from the plus addresses bottom sheet.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558563"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "5d2197e47e56bcaa7ffdf6f912ff275daff1d9aa",
+                "commitTime": "2024-05-24T10:48:26Z",
+                "position": "1305609",
+                "reviewTitle": "Roll ChromeOS Arm Experimental AFDO profile from 126-6455.0-1715595660-benchmark-127.0.6485.0-r2 to 126-6475.0-1716200484-benchmark-127.0.6497.0-r1",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568794"
+            }
+        },
+        "endTime": "2024-05-24T20:23:26.155549Z",
+        "reruns": [
+            {
+                "bbid": "8747028933211104417",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "cd27027e4c56c05f5ccea08bc2b8951c88e33bd2",
+                    "position": 1305617,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:49:43.742190Z",
+                "endTime": "2024-05-24T20:08:43.025905Z",
+                "index": "3",
+                "reportTime": "2024-05-24T20:08:27.763947Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                            "variantHash": "c12d89892f8f0ee5"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:49:57.339563Z"
+            },
+            {
+                "bbid": "8747028932419188353",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c86e905c9a5480361449dafe5fcedbc0bf378a06",
+                    "position": 1305613,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T19:49:44.497792Z",
+                "endTime": "2024-05-24T20:08:16.963908Z",
+                "index": "7",
+                "reportTime": "2024-05-24T20:08:02.066099Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                            "variantHash": "c12d89892f8f0ee5"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T19:49:55.863764Z"
+            },
+            {
+                "bbid": "8747027781040663281",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4fb576d56d4f1f0653a4607925bcdf9cfa194d6a",
+                    "position": 1305619,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T20:08:02.537637Z",
+                "endTime": "2024-05-24T20:17:15.289585Z",
+                "index": "1",
+                "reportTime": "2024-05-24T20:16:59.679536Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                            "unexpectedCount": "1",
+                            "variantHash": "c12d89892f8f0ee5"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T20:08:24.821675Z"
+            },
+            {
+                "bbid": "8747027754345335089",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ae234796790603b288db3a1052144b5d3557917d",
+                    "position": 1305620,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T20:08:27.996018Z",
+                "endTime": "2024-05-24T20:18:08.581048Z",
+                "index": "0",
+                "reportTime": "2024-05-24T20:17:53.060844Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                            "unexpectedCount": "1",
+                            "variantHash": "c12d89892f8f0ee5"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T20:08:51.094876Z"
+            },
+            {
+                "bbid": "8747027217623860241",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4146af18df76c824f1f42e32b568a0ad7562b45d",
+                    "position": 1305618,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-24T20:16:59.853896Z",
+                "endTime": "2024-05-24T20:23:38.577741Z",
+                "index": "2",
+                "reportTime": "2024-05-24T20:23:25.844844Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                            "variantHash": "c12d89892f8f0ee5"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-24T20:17:24.457024Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-24T19:49:31.679130Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "4fb576d56d4f1f0653a4607925bcdf9cfa194d6a",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "REVERT_HAS_COMMENT",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569515"
+                }
+            ],
+            "reviewTitle": "[compose] Allow vertical anchoring on narrow element bounds",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545621",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747026811358182897",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "4146af18df76c824f1f42e32b568a0ad7562b45d",
+                        "position": 1305618,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T20:23:27.298404Z",
+                    "endTime": "2024-05-24T21:16:29.091171Z",
+                    "index": "2",
+                    "reportTime": "2024-05-24T21:16:13.408384Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                                "variantHash": "c12d89892f8f0ee5"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T20:23:33.835996Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747026812125981457",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "4fb576d56d4f1f0653a4607925bcdf9cfa194d6a",
+                        "position": 1305619,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-24T20:23:26.566509Z",
+                    "endTime": "2024-05-24T21:16:07.115242Z",
+                    "index": "1",
+                    "reportTime": "2024-05-24T21:15:52.906957Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+                                "unexpectedCount": "1",
+                                "variantHash": "c12d89892f8f0ee5"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-24T20:23:33.254711Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747058049608094673",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "5d2197e47e56bcaa7ffdf6f912ff275daff1d9aa",
+        "position": 1305609,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-24T19:49:31.534057Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-24T12:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeAutofillClientTest.AutofillManualFallbackIPH_HideOnShowAutofillSuggestions",
+            "variant": {
+                "def": {
+                    "builder": "Linux ChromiumOS MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "c12d89892f8f0ee5"
+        }
+    ]
+}

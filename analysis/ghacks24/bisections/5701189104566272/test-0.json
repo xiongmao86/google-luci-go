@@ -1,0 +1,83 @@
+{
+    "duration": "15.225s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69a1c399efb3c411/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FComposeSessionBrowserTest.LifetimeOfBubbleWrapper/results/bce28863-01664",
+    "resultId": "bce28863-01664",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457469"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "linux"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "ComposeSessionBrowserTest.LifetimeOfBubbleWrapper"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457469"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/compose/compose_dialog_browsertest.cc",
+            "line": 55,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "ComposeSessionBrowserTest.LifetimeOfBubbleWrapper"
+    },
+    "variant": {
+        "def": {
+            "builder": "linux-ubsan-vptr",
+            "os": "Ubuntu-22.04",
+            "test_suite": "browser_tests"
+        }
+    },
+    "variantHash": "f41872f7925b381a"
+}

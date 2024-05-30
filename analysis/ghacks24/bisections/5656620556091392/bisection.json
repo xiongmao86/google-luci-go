@@ -1,0 +1,607 @@
+{
+    "analysisId": "5656620556091392",
+    "builder": {
+        "bucket": "ci",
+        "builder": "android-fieldtrial-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-23T17:45:38.348435Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "2a10f0ef52a3ace7016b26e76ffbecfe588cee35",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-23T18:44:01.833480Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "Roll Chromium Variations from f870ca90e89a to a3956df3c2eb (17 revisions)",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561119",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747124576792958449",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2853f9e5d9bcaa37596f76f39dea9fbb5565dc09",
+                    "position": 1304994,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T18:29:30.914043Z",
+                "endTime": "2024-05-23T18:40:51.190739Z",
+                "index": "18",
+                "reportTime": "2024-05-23T18:40:35.837899Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T18:29:38.642782Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747124577391470593",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2a10f0ef52a3ace7016b26e76ffbecfe588cee35",
+                    "position": 1304995,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T18:29:30.343232Z",
+                "endTime": "2024-05-23T18:44:10.280494Z",
+                "index": "17",
+                "reportTime": "2024-05-23T18:43:51.896141Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T18:29:38.449075Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "52599e0787774c558a9d51c3e2ea592bd990a234",
+        "position": 1305012,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-23T18:43:52.190834Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "52599e0787774c558a9d51c3e2ea592bd990a234",
+                    "commitTime": "2024-05-23T12:24:45Z",
+                    "position": "1305012",
+                    "reviewTitle": "Update comment in IwaInstaller",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563223"
+                },
+                {
+                    "commit": "eacef8feb39a24fdf62bcd5130d88957e74a499c",
+                    "commitTime": "2024-05-23T12:22:47Z",
+                    "position": "1305011",
+                    "reviewTitle": "Roll clank/internal/apps from 0e77d772e506 to 2911f602d42f (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563365"
+                },
+                {
+                    "commit": "d73f35515b35a45658769228173bb36d9549024a",
+                    "commitTime": "2024-05-23T12:20:47Z",
+                    "position": "1305010",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562846"
+                },
+                {
+                    "commit": "fea7be7d16417f683941fa6b73442f6ea626fe8f",
+                    "commitTime": "2024-05-23T12:19:28Z",
+                    "position": "1305009",
+                    "reviewTitle": "[Waffle] Enable DSE choice screen by default on desktop and ChromeOS",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557868"
+                },
+                {
+                    "commit": "e92b3bea5e52960e6070f1d3a4dbafd3417d09ca",
+                    "commitTime": "2024-05-23T12:15:00Z",
+                    "position": "1305008",
+                    "reviewTitle": "Roll WebRTC from 03fe811b2c98 to 98ed5409a8e5 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561613"
+                },
+                {
+                    "commit": "60066c40d78d08fcb1b14598d87b7641b90033df",
+                    "commitTime": "2024-05-23T12:11:42Z",
+                    "position": "1305007",
+                    "reviewTitle": "Roll R8 from WbqEJ5OsG7ZZ0tJWE... to 2VsAp2dMXnrxyG6_B...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561122"
+                },
+                {
+                    "commit": "e82c96fed2009c5bee50efdfd20c8f304d1a3622",
+                    "commitTime": "2024-05-23T12:07:54Z",
+                    "position": "1305006",
+                    "reviewTitle": "Refactor safety_hub/ to abstract helper classes, methods, and constants",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5550048"
+                },
+                {
+                    "commit": "0c48e9df60e5fb011096c2ca4011b85b7bb6e021",
+                    "commitTime": "2024-05-23T12:05:01Z",
+                    "position": "1305005",
+                    "reviewTitle": "[//gpu] Return nullptr on failure in DawnAHBRep::BeginAccess()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562604"
+                },
+                {
+                    "commit": "8d4d0cf5414384e631dbedbf425d3f93328d19be",
+                    "commitTime": "2024-05-23T12:02:02Z",
+                    "position": "1305004",
+                    "reviewTitle": "Roll Perfetto from 225393a0666a to 988af48f9c47 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561120"
+                },
+                {
+                    "commit": "01a09840c7858bf3ec8838cf9b1f2c5554f7a212",
+                    "commitTime": "2024-05-23T11:57:40Z",
+                    "position": "1305003",
+                    "reviewTitle": "Roll src-internal from af84be9cfd1e to cde9a20fa14b (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563023"
+                },
+                {
+                    "commit": "e6fb3c2aea0dd0f5513b47907ed6751131a0747e",
+                    "commitTime": "2024-05-23T11:57:25Z",
+                    "position": "1305002",
+                    "reviewTitle": "CodeHealth: Remove unused EstimateMemoryUsage(std::unique_ptr<T[], D>,size_t)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554094"
+                },
+                {
+                    "commit": "8b2859bac0005d5d04559512c3a4d908666f30dc",
+                    "commitTime": "2024-05-23T11:53:33Z",
+                    "position": "1305001",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561116"
+                },
+                {
+                    "commit": "5ba684e1d86ca813d25a6a925df4080eb89f2cd1",
+                    "commitTime": "2024-05-23T11:50:13Z",
+                    "position": "1305000",
+                    "reviewTitle": "Replace StringPiece with std::string_view in //chrome/browser/ui",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553603"
+                },
+                {
+                    "commit": "33f2ff3f829a91d8de742f149f577fd3248120d5",
+                    "commitTime": "2024-05-23T11:49:46Z",
+                    "position": "1304999",
+                    "reviewTitle": "[SHoA] Enable permissions revocation behind flag",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545509"
+                },
+                {
+                    "commit": "930a0dd4120819d68308037802f0726759e9996b",
+                    "commitTime": "2024-05-23T11:45:32Z",
+                    "position": "1304998",
+                    "reviewTitle": "[Waffle][iOS] Enable DSE choice screen for all user by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554197"
+                },
+                {
+                    "commit": "7c616e0c5c287ec837c25b60faba527923660d19",
+                    "commitTime": "2024-05-23T11:44:30Z",
+                    "position": "1304997",
+                    "reviewTitle": "Add auto-approved SU extensions count metrics",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554376"
+                },
+                {
+                    "commit": "807d85b22f74061c0aec087e4351ab929d828cdb",
+                    "commitTime": "2024-05-23T11:43:32Z",
+                    "position": "1304996",
+                    "reviewTitle": "Clean up ComputedStyleUtils::ValueForReflection",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562924"
+                },
+                {
+                    "commit": "2a10f0ef52a3ace7016b26e76ffbecfe588cee35",
+                    "commitTime": "2024-05-23T11:42:24Z",
+                    "position": "1304995",
+                    "reviewTitle": "Roll Chromium Variations from f870ca90e89a to a3956df3c2eb (17 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561119"
+                },
+                {
+                    "commit": "2853f9e5d9bcaa37596f76f39dea9fbb5565dc09",
+                    "commitTime": "2024-05-23T11:41:24Z",
+                    "position": "1304994",
+                    "reviewTitle": "[OOBE] - Align styles on app recs and use-case screens",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560987"
+                },
+                {
+                    "commit": "03bd7e5ee09f50840f8bfd17ffa209e6d6969134",
+                    "commitTime": "2024-05-23T11:40:17Z",
+                    "position": "1304993",
+                    "reviewTitle": "[skyvault] Fix PolicyUtilsTest paramterized naming",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557848"
+                },
+                {
+                    "commit": "57f74e398a5a4f5518bc042d1ec5f2b68ca7d6e4",
+                    "commitTime": "2024-05-23T11:38:20Z",
+                    "position": "1304992",
+                    "reviewTitle": "Set TestingPrefStore's read-only flag to false by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557925"
+                },
+                {
+                    "commit": "68e784597b19ef29ba1b8228254b268a797abdc0",
+                    "commitTime": "2024-05-23T11:33:09Z",
+                    "position": "1304991",
+                    "reviewTitle": "[IOS][Omnibox] Handle action selection in the omnibox popup mediator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5474482"
+                },
+                {
+                    "commit": "5f334e42412b39e26efdd76567eb0df5ab873fc1",
+                    "commitTime": "2024-05-23T11:23:58Z",
+                    "position": "1304990",
+                    "reviewTitle": "Roll WebRTC from c78f25b7f075 to 03fe811b2c98 (3 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5562279"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "5a948f9d2a7d129a77a0e16c13e4a46871445549",
+                "commitTime": "2024-05-23T11:23:11Z",
+                "position": "1304989",
+                "reviewTitle": "Roll V8 from e13750c71ac4 to 458ba6004661 (4 revisions)",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561761"
+            }
+        },
+        "endTime": "2024-05-23T18:29:29.996627Z",
+        "reruns": [
+            {
+                "bbid": "8747127326286201841",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0c48e9df60e5fb011096c2ca4011b85b7bb6e021",
+                    "position": 1305005,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T17:45:48.793507Z",
+                "endTime": "2024-05-23T18:05:59.878655Z",
+                "index": "7",
+                "reportTime": "2024-05-23T18:05:38.217030Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T17:45:57.252682Z"
+            },
+            {
+                "bbid": "8747127325467754993",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7c616e0c5c287ec837c25b60faba527923660d19",
+                    "position": 1304997,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T17:45:49.574740Z",
+                "endTime": "2024-05-23T18:08:07.877675Z",
+                "index": "15",
+                "reportTime": "2024-05-23T18:07:50.770767Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T17:45:56.986540Z"
+            },
+            {
+                "bbid": "8747126078797638817",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "8b2859bac0005d5d04559512c3a4d908666f30dc",
+                    "position": 1305001,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T18:05:38.491849Z",
+                "endTime": "2024-05-23T18:16:10.741769Z",
+                "index": "11",
+                "reportTime": "2024-05-23T18:15:51.594976Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T18:06:09.573864Z"
+            },
+            {
+                "bbid": "8747125939804698881",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "03bd7e5ee09f50840f8bfd17ffa209e6d6969134",
+                    "position": 1304993,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T18:07:51.045352Z",
+                "endTime": "2024-05-23T18:20:11.286271Z",
+                "index": "19",
+                "reportTime": "2024-05-23T18:19:51.449950Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T18:08:16.880536Z"
+            },
+            {
+                "bbid": "8747125435600505857",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2a10f0ef52a3ace7016b26e76ffbecfe588cee35",
+                    "position": 1304995,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T18:15:51.891807Z",
+                "endTime": "2024-05-23T18:22:58.874289Z",
+                "index": "17",
+                "reportTime": "2024-05-23T18:22:43.182751Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T18:16:18.945963Z"
+            },
+            {
+                "bbid": "8747125184171714065",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "807d85b22f74061c0aec087e4351ab929d828cdb",
+                    "position": 1304996,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T18:19:51.673873Z",
+                "endTime": "2024-05-23T18:27:29.858232Z",
+                "index": "16",
+                "reportTime": "2024-05-23T18:27:13.025810Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "unexpectedCount": "1",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T18:20:19.232985Z"
+            },
+            {
+                "bbid": "8747125004079708417",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2853f9e5d9bcaa37596f76f39dea9fbb5565dc09",
+                    "position": 1304994,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-23T18:22:43.422925Z",
+                "endTime": "2024-05-23T18:29:45.194758Z",
+                "index": "18",
+                "reportTime": "2024-05-23T18:29:29.826371Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "variantHash": "1513b36c16117806"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                            "variantHash": "7410b126a44496c6"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-23T18:23:07.114561Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-23T17:45:39.339411Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "2a10f0ef52a3ace7016b26e76ffbecfe588cee35",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-23T18:44:01.833480Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "Roll Chromium Variations from f870ca90e89a to a3956df3c2eb (17 revisions)",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5561119",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747124576792958449",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "2853f9e5d9bcaa37596f76f39dea9fbb5565dc09",
+                        "position": 1304994,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-23T18:29:30.914043Z",
+                    "endTime": "2024-05-23T18:40:51.190739Z",
+                    "index": "18",
+                    "reportTime": "2024-05-23T18:40:35.837899Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                                "variantHash": "1513b36c16117806"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                                "variantHash": "7410b126a44496c6"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-23T18:29:38.642782Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747124577391470593",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "2a10f0ef52a3ace7016b26e76ffbecfe588cee35",
+                        "position": 1304995,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-23T18:29:30.343232Z",
+                    "endTime": "2024-05-23T18:44:10.280494Z",
+                    "index": "17",
+                    "reportTime": "2024-05-23T18:43:51.896141Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                                "unexpectedCount": "1",
+                                "variantHash": "1513b36c16117806"
+                            },
+                            {
+                                "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+                                "unexpectedCount": "1",
+                                "variantHash": "7410b126a44496c6"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-23T18:29:38.449075Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747147470045191985",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "5a948f9d2a7d129a77a0e16c13e4a46871445549",
+        "position": 1304989,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-23T17:45:38.583210Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T12:00:00Z",
+            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+            "variant": {
+                "def": {
+                    "builder": "android-fieldtrial-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "system_webview_shell_layout_test_apk Single Group Per Study Prefer Existing Behavior Field Trial Config"
+                }
+            },
+            "variantHash": "1513b36c16117806"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-23T12:00:00Z",
+            "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+            "variant": {
+                "def": {
+                    "builder": "android-fieldtrial-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "system_webview_shell_layout_test_apk Single Group Per Study Prefer New Behavior Field Trial Config"
+                }
+            },
+            "variantHash": "7410b126a44496c6"
+        }
+    ]
+}

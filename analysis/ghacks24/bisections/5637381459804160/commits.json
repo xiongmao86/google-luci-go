@@ -1,0 +1,2144 @@
+{
+    "log": [
+        {
+            "author": {
+                "email": "xinyiji@google.com",
+                "name": "Xinyi Ji",
+                "time": "Thu May 16 16:47:05 2024"
+            },
+            "commit": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:47:05 2024"
+            },
+            "message": "[SurfacePolish][CleanUp] Clean up surface polish code for Start and NTP layout params and background.\n\nThis CL implements the following tasks:\n1. Code related with tasks_surface_body and new_tab_page_layout layout\nparameters.\n2. Code related to Start Surface background color, NTP background color,\nfeed section background color and Start Surface toolbar background\ncolor.\n\nBug: 331667743\nChange-Id: I46f4f96e30b018ad535dac7f439054685282cb65\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5538693\nReviewed-by: Xi Han <hanxi@chromium.org>\nCode-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>\nReviewed-by: Calder Kitagawa <ckitagawa@chromium.org>\nCommit-Queue: Xinyi Ji <xinyiji@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302020}\n",
+            "parents": [
+                "436c1fe88b64ca0dbb4e3a9eae74dcbebd14e4a5"
+            ],
+            "tree": "4124df3d79bea2148ceafb0b57d7f03947ada118",
+            "tree_diff": [
+                {
+                    "new_id": "0a031816fa4b31d072a7c2b9db8ea2a005bb2cf1",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/java/res/values/dimens.xml",
+                    "old_id": "38d0539de81a6ed5085c2ac988cbed21ec522588",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/java/res/values/dimens.xml",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1f98557d01f818a3fda457b1f39c9945671eeefe",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/start_surface/StartSurfaceHomeLayout.java",
+                    "old_id": "bf11fafeb737e7632b628c0e6c9d8cbc6622daeb",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/start_surface/StartSurfaceHomeLayout.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "466961f4817ecf5e5648b424daa91aaa764e6925",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/start_surface/StartSurfaceMediator.java",
+                    "old_id": "cd8e2d394fb2f5d3a6274306bdc2dd174f09d99a",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/start_surface/StartSurfaceMediator.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "b11b72913fc45429804f6eb9d18cc19fcbc53893",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/tasks/TasksSurfaceProperties.java",
+                    "old_id": "1dd03fd97e402a12dec1d635f89ab54e8c74ab10",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/tasks/TasksSurfaceProperties.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "e4f7bb13c624ac081e1e330bdc37b4583ec18d73",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/tasks/TasksView.java",
+                    "old_id": "48dc64dba2d4c85d9df59b2cd08225cb34be744b",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/tasks/TasksView.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "5026985b62f1af132dc51da71193656562f742a8",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/tasks/TasksViewBinder.java",
+                    "old_id": "035c7021ac115b7e4ccaa15f9c9d8d4c1e34c882",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/java/src/org/chromium/chrome/features/tasks/TasksViewBinder.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "72d36855ca0ee9df8d68901ada0fbb094316b68d",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/junit/src/org/chromium/chrome/features/start_surface/StartSurfaceMediatorUnitTest.java",
+                    "old_id": "120bb1e95573ae7e53c07ee44b9c04c5386b07e8",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/junit/src/org/chromium/chrome/features/start_surface/StartSurfaceMediatorUnitTest.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "7c661cfe4610df33f046b6bb4b61171805942dc9",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/start_surface/junit/src/org/chromium/chrome/features/tasks/TasksViewBinderUnitTest.java",
+                    "old_id": "30e5eb2c6bf0515013e5470b81b99698be6d10d1",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/start_surface/junit/src/org/chromium/chrome/features/tasks/TasksViewBinderUnitTest.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "01adb0594ac89a48374dac7e3db9cf963164d8fe",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/feed/core/java/src/org/chromium/chrome/browser/feed/FeedSurfaceCoordinator.java",
+                    "old_id": "8882e94f6fa8853620af140118f540914ff0abd4",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/feed/core/java/src/org/chromium/chrome/browser/feed/FeedSurfaceCoordinator.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "329f11b0ee22df2f76555b0c1160d87f5d45b346",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/java/res/layout/new_tab_page_layout.xml",
+                    "old_id": "81532c924bb2718bf8f108d5fb8ec8133d2b7d9b",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/java/res/layout/new_tab_page_layout.xml",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "ad21de74bd7648a21f0520227cab5d4dcf7944f3",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPage.java",
+                    "old_id": "3e34b5836b0d9e31d3b5967526da90716469d131",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPage.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "227012f1b6892e6b2f7394929cc7406274686e08",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPageLayout.java",
+                    "old_id": "f658472d04cadee62a7ccd9cca5c4fe295394653",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPageLayout.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "8473914bce38ffab8b3eae223ae096e2522a6671",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/StartSurfaceToolbarMediator.java",
+                    "old_id": "3ae6d7ed587e6f5bf3bfa5e4b94276b5d863f0c8",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/StartSurfaceToolbarMediator.java",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "davidjm@google.com",
+                "name": "David Maunder",
+                "time": "Thu May 16 16:46:27 2024"
+            },
+            "commit": "436c1fe88b64ca0dbb4e3a9eae74dcbebd14e4a5",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:46:27 2024"
+            },
+            "message": "Add field trial config for TabStateFlatBuffer\n\nBug: b:334620540, b:340580707\nChange-Id: Ia4f5bb6f476c5ac04c2676bef867c24a77af7dc5\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5545037\nReviewed-by: Sky Malice <skym@chromium.org>\nCommit-Queue: David Maunder <davidjm@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302019}\n",
+            "parents": [
+                "f8ee23e2c7230bd3dd470c27e9a9cc07433f428a"
+            ],
+            "tree": "ac40d80fce3bfea1e1ca48dca35c2156ff01c6fb",
+            "tree_diff": [
+                {
+                    "new_id": "5a84c666640c2ecdd7afd76f8c68a12bc71156a4",
+                    "new_mode": 33188,
+                    "new_path": "testing/variations/fieldtrial_testing_config.json",
+                    "old_id": "16621a9df3be4bff1b68deb0095e8d4c30becc3b",
+                    "old_mode": 33188,
+                    "old_path": "testing/variations/fieldtrial_testing_config.json",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "ckitagawa@chromium.org",
+                "name": "Calder Kitagawa",
+                "time": "Thu May 16 16:42:24 2024"
+            },
+            "commit": "f8ee23e2c7230bd3dd470c27e9a9cc07433f428a",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:42:24 2024"
+            },
+            "message": "[Tab Switcher][Hub] Don't show messages when the pane is not visible\n\nSee https://g-issues.chromium.org/issues/340730009#comment13 for the\njustification for this approach.\n\nincognito reauth promo. They might be disabled?\n\nLow-Coverage-Reason: COVERAGE_UNDERREPORTED there are tests for the\nBug: 340730009\nChange-Id: Ib57ae415f2e63385bdc5635311e20c4933c8b4b6\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5540038\nReviewed-by: Sky Malice <skym@chromium.org>\nAuto-Submit: Calder Kitagawa <ckitagawa@chromium.org>\nCommit-Queue: Sky Malice <skym@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302018}\n",
+            "parents": [
+                "98de754b9757e9756ddd7e6c7acae14055968791"
+            ],
+            "tree": "7be43efc052096d2e8eba302b146c72723a8b2f1",
+            "tree_diff": [
+                {
+                    "new_id": "045dc1f9034044c2e07358290eed77281c311cdc",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherCoordinator.java",
+                    "old_id": "3f25d9ae280b5b4d7ba157d4b7023974cfd0191f",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherCoordinator.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "978623617ae87516f7568947fc84b082f970a8c3",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherMessageManager.java",
+                    "old_id": "cb4f20044c64e5a085fa7227157a6294a5a4e146",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherMessageManager.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "b47b0a74a33d6aff686041f6bf6baab15aa7d946",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherMessageManagerUnitTest.java",
+                    "old_id": "fb4c422a55b48ba634ce417cbd8c56e51b2db807",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherMessageManagerUnitTest.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "b2fb1fa90166764665ceab4ddd7b6e0ce3df705a",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherPaneCoordinator.java",
+                    "old_id": "856ed675dfcae40c3d26eb2109f09a586f5ea64b",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/TabSwitcherPaneCoordinator.java",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "joenotcharles@google.com",
+                "name": "Joe Mason",
+                "time": "Thu May 16 16:41:29 2024"
+            },
+            "commit": "98de754b9757e9756ddd7e6c7acae14055968791",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:41:29 2024"
+            },
+            "message": "Add an end-to-end test of HeapProfilerController in child processes.\n\nAdds a heap_profiling.mojom.TestConnector interface to pass\nSnapshotController and CallStackProfileCollector remotes to the\nchild, and MultiprocessTestParent / MultiprocessTestChild classes to\ncontaining mojo setup code. Uses these to implement\nHeapProfilerControllerMultipleChildTest.EndToEnd that launches real\nchildren with MULTIPROCESS_TEST_MAIN and communicates with them.\n\nBug: 40840943\nChange-Id: Ica65e8c9135d7d5e1b9ef225e8a6cf746ea17c91\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5538669\nAuto-Submit: Joe Mason <joenotcharles@google.com>\nReviewed-by: Etienne Bergeron <etienneb@chromium.org>\nReviewed-by: Alexei Svitkine <asvitkine@chromium.org>\nCommit-Queue: Ken Rockot <rockot@google.com>\nCommit-Queue: Joe Mason <joenotcharles@google.com>\nReviewed-by: Ken Rockot <rockot@google.com>\nCr-Commit-Position: refs/heads/main@{#1302017}\n",
+            "parents": [
+                "b04f83dbf5e97616b808947da59e273d121fee14"
+            ],
+            "tree": "9fd93672e72b0bde567137acdd2e196e1a311846",
+            "tree_diff": [
+                {
+                    "new_id": "0018ed9f477411af26164f0b94490eca26c77c46",
+                    "new_mode": 33188,
+                    "new_path": "components/heap_profiling/in_process/BUILD.gn",
+                    "old_id": "c68c5712006837a55f63e3f70617b219731b49a9",
+                    "old_mode": 33188,
+                    "old_path": "components/heap_profiling/in_process/BUILD.gn",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "62a658e13d01768c0b47f1e9ca9992e78324fee0",
+                    "new_mode": 33188,
+                    "new_path": "components/heap_profiling/in_process/DEPS",
+                    "old_id": "bb01966b8188fe2e5bd29c84de8a156f377973ee",
+                    "old_mode": 33188,
+                    "old_path": "components/heap_profiling/in_process/DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "66726b42b0e975871658e8253f308a61d46a32ec",
+                    "new_mode": 33188,
+                    "new_path": "components/heap_profiling/in_process/heap_profiler_controller_unittest.cc",
+                    "old_id": "2f3478453e4a999e9e582ccd1ceca39b3907d5bc",
+                    "old_mode": 33188,
+                    "old_path": "components/heap_profiling/in_process/heap_profiler_controller_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1d5228a7f831182593ecfbaa644f29461cb72351",
+                    "new_mode": 33188,
+                    "new_path": "components/heap_profiling/in_process/mojom/test_connector.mojom",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "schenney@chromium.org",
+                "name": "Stephen Chenney",
+                "time": "Thu May 16 16:41:18 2024"
+            },
+            "commit": "b04f83dbf5e97616b808947da59e273d121fee14",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:41:18 2024"
+            },
+            "message": "Stop modifying selection colors: Launch\n\nChromestatus approvals: https://chromestatus.com/feature/5657973985640448\n\nThere were no bug reports from the experimental launch.\nThe flag is staying and I'll remove it later this year.\n\nBug: 40771258\nChange-Id: I7f132e6022cd76b33d4958d7d8e2281fe91d4bc0\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5544378\nReviewed-by: Xianzhu Wang <wangxianzhu@chromium.org>\nCommit-Queue: Xianzhu Wang <wangxianzhu@chromium.org>\nAuto-Submit: Stephen Chenney <schenney@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302016}\n",
+            "parents": [
+                "a3bfdce9c069163767e251b986bf392aace17b02"
+            ],
+            "tree": "62768e5daee1fd4410810ab365141c7c81b22004",
+            "tree_diff": [
+                {
+                    "new_id": "1c1a60bf05401b1b572e3f3e602086d0d0ea2a6b",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+                    "old_id": "8b7a2ef20567986c68f049179778a8573e2ca650",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "kbabbitt@microsoft.com",
+                "name": "Kevin Babbitt",
+                "time": "Thu May 16 16:40:18 2024"
+            },
+            "commit": "a3bfdce9c069163767e251b986bf392aace17b02",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:40:18 2024"
+            },
+            "message": "Map invalidation sets back to selectors for tracing\n\nInvalidation sets do not retain any information about the style rules\nthat participated in their construction. That information is not needed\nfor normal operation but would be useful to web developers looking to\nunderstand what style rules are causing large numbers of nodes to have\ntheir styles recalculated.\n\nThis CL implements a back-mapping that observes invalidation set\nconstruction while tracing is active and associates invalidation set\nentries back to style rules. Existing trace events are also enhanced\nwith selector information when it's available.\n\nKnown issues to be addressed in future changes:\n- Rules that were processed into invalidation sets before tracing\nbegan do not get into the map. Handling this will require revisiting\nthe rule sets to discover the mappings.\n- Not all invalidation set entries are tracked yet. In particular,\nwhole subtree invalidation is not yet handled.\n\nBug: 337076014\nChange-Id: If06c6a6bfbc275338d187f2862767c87dc8ed954\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5540914\nCommit-Queue: Kevin Babbitt <kbabbitt@microsoft.com>\nReviewed-by: Alex Rudenko <alexrudenko@chromium.org>\nReviewed-by: Rune Lillesveen <futhark@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302015}\n",
+            "parents": [
+                "437c6a7c57d2549f600a9bcdfb49d965016ff24b"
+            ],
+            "tree": "b5c5fe1f887eb802565a2aff4217d06f5652ee0e",
+            "tree_diff": [
+                {
+                    "new_id": "2d9aea30e2bb1897f40c40acf0b371423313d61d",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/css/invalidation/invalidation_set.cc",
+                    "old_id": "56decaae2da5db0ab1db43005d3c17c8374485de",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/css/invalidation/invalidation_set.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "2fb7c40b1cc13a9de790221798445befc204bf9b",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/css/rule_set.cc",
+                    "old_id": "b64fb899b06d506e6684ac184a7bf4f5d2cc094f",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/css/rule_set.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9a6cb37a25720541f315d52b2c816a97f6be0200",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/css/style_engine.cc",
+                    "old_id": "3134e144c07be7c1951343f891df38b78b30470d",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/css/style_engine.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "13062c251d8124219c638fed685b400dfd953ee3",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/inspector/build.gni",
+                    "old_id": "2e9feebe066f938506d63d157be65828aa2a27c9",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/inspector/build.gni",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9d196b51d47ed676eb1b46f67cd45ff328b1370e",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/inspector/inspector_trace_events.cc",
+                    "old_id": "7a2a36830442f117431634d675267901c7e5d69f",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/inspector/inspector_trace_events.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4216e3fe98fedefe4edf1ab256ed8b35cfbda7a4",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/inspector/invalidation_set_to_selector_map.cc",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "2ff0ad94e488b398803698a322ed197db334410a",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/inspector/invalidation_set_to_selector_map.h",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "2eb5e74e243bb9a0f1e0fbcfdccdbb5ad43c4d43",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/inspector/invalidation_set_to_selector_map_test.cc",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "slobodan@chromium.org",
+                "name": "Slobodan Pejic",
+                "time": "Thu May 16 16:37:45 2024"
+            },
+            "commit": "437c6a7c57d2549f600a9bcdfb49d965016ff24b",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:37:45 2024"
+            },
+            "message": "Start with first authentication method pre-selected.\n\nBefore, the card unmask authentication selection dialog would start\nwithout any selection and not display the \"Send\"/\"Continue\" button until\na selection had been made.\n\nNow, the card unmask authentication selection starts with the first\noption selected and shows the button with the label corresponding to the\nfirst option.\n\nBug: 339676140\nChange-Id: I346bbe44cc8dfbd040251765758bf7a34cf1e0c5\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5531834\nReviewed-by: Siyu An <siyua@chromium.org>\nAuto-Submit: Slobodan Pejic <slobodan@chromium.org>\nCommit-Queue: Slobodan Pejic <slobodan@chromium.org>\nCode-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1302014}\n",
+            "parents": [
+                "c6aa54ded227962b553c12d14d284cb0793b4323"
+            ],
+            "tree": "3f06cfe7dff8531b88a2453282d9c77bddf95286",
+            "tree_diff": [
+                {
+                    "new_id": "fb820124df189d1291b632d56461784ba3a15e3a",
+                    "new_mode": 33188,
+                    "new_path": "components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller_impl.cc",
+                    "old_id": "4b71109a3401aae12a9ba39124ab7eb24bc887e1",
+                    "old_mode": 33188,
+                    "old_path": "components/autofill/core/browser/ui/payments/card_unmask_authentication_selection_dialog_controller_impl.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "5e7aaaa2609d182e00e6a8609d50c3a44e0da748",
+                    "new_mode": 33188,
+                    "new_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_egtest.mm",
+                    "old_id": "d15da74f7a00c6aecbcc7d65f7ac518740eadfe6",
+                    "old_mode": 33188,
+                    "old_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_egtest.mm",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c286ff3c122df220b69ce277cce9787620887a51",
+                    "new_mode": 33188,
+                    "new_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_selection_mediator.mm",
+                    "old_id": "b6a9ca1b2797a7b97cf22918aaf991c84dc487f8",
+                    "old_mode": 33188,
+                    "old_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_selection_mediator.mm",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "534f70c3bc6d882ac5659b01e1ea22aaebf60418",
+                    "new_mode": 33188,
+                    "new_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_selection_mediator_unittest.mm",
+                    "old_id": "68ecaddd503aeb7e7b4439ba3ff889ce579add69",
+                    "old_mode": 33188,
+                    "old_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_selection_mediator_unittest.mm",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "67ba9e133d3782bdb5783d58ba9f22e66032e416",
+                    "new_mode": 33188,
+                    "new_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_selection_view_controller.mm",
+                    "old_id": "dea21433681da40968ab9dd4bff869e40c0b187b",
+                    "old_mode": 33188,
+                    "old_path": "ios/chrome/browser/ui/autofill/authentication/card_unmask_authentication_selection_view_controller.mm",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "minch@google.com",
+                "name": "minch",
+                "time": "Thu May 16 16:37:32 2024"
+            },
+            "commit": "c6aa54ded227962b553c12d14d284cb0793b4323",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:37:32 2024"
+            },
+            "message": "pine: Containers that should be animated in unlock screen containers\n\nGet the containers that should be animated directly through the id,\ninstead of relying on the direct children of\n`kShellWindowId_NonLockScreenContainersContainer`. As its direct\nchildren will be different depending on the forest feature.\nThe `kShellWindowId_ShutdownScreenshotContainer` container will\nbe added as the parent of the desk containers, float and always\non top containers when the forest feature is enabled.\n\nThis cl adds the float container to the containers that should\nbe animated as well.\n\nFixed: b/339845117, b/333928750\nChange-Id: Ic3310c1c4261730d28814cfc985484fcb72d755f\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5539005\nReviewed-by: Ahmed Fakhry <afakhry@chromium.org>\nCommit-Queue: Min Chen <minch@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302013}\n",
+            "parents": [
+                "71554d0a3849d582117e3983ce86a1a3a5af0340"
+            ],
+            "tree": "389a30c90270c17a8b709d105401505eb3021884",
+            "tree_diff": [
+                {
+                    "new_id": "87acc54f199aa71b1d1eaae994dde2e70bee870a",
+                    "new_mode": 33188,
+                    "new_path": "ash/wm/session_state_animator_impl.cc",
+                    "old_id": "52ca974aa4c0cf1d3008e0c5a6bda30c78d076a3",
+                    "old_mode": 33188,
+                    "old_path": "ash/wm/session_state_animator_impl.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "cfredric@chromium.org",
+                "name": "Chris Fredrickson",
+                "time": "Thu May 16 16:35:30 2024"
+            },
+            "commit": "71554d0a3849d582117e3983ce86a1a3a5af0340",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:35:30 2024"
+            },
+            "message": "Add missing `const` qualifiers\n\nChange-Id: If800a38a6b9684bb6ec803a8c642203b76998608\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5544957\nCommit-Queue: Dylan Cutler <dylancutler@google.com>\nReviewed-by: Dylan Cutler <dylancutler@google.com>\nCommit-Queue: Chris Fredrickson <cfredric@chromium.org>\nAuto-Submit: Chris Fredrickson <cfredric@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302012}\n",
+            "parents": [
+                "78c67a18d9719605108d98f6f8f85bffac6cc023"
+            ],
+            "tree": "241bc0ffedd6e2d001458633a329de1659f341cd",
+            "tree_diff": [
+                {
+                    "new_id": "fc24e6030c69d0e11d8f12bda11a0d92726c06a8",
+                    "new_mode": 33188,
+                    "new_path": "components/content_settings/core/browser/cookie_settings.cc",
+                    "old_id": "84567efefbbb6619c66ddc61ee17b62bc3656105",
+                    "old_mode": 33188,
+                    "old_path": "components/content_settings/core/browser/cookie_settings.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "04252d00725bf698a95b5bec0dfa0e91508deefa",
+                    "new_mode": 33188,
+                    "new_path": "components/content_settings/core/browser/cookie_settings.h",
+                    "old_id": "62c0edca89ef9b69faefe02fb2b8861d95d8309f",
+                    "old_mode": 33188,
+                    "old_path": "components/content_settings/core/browser/cookie_settings.h",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "mpetrisor@chromium.org",
+                "name": "Maria Petrisor",
+                "time": "Thu May 16 16:32:55 2024"
+            },
+            "commit": "78c67a18d9719605108d98f6f8f85bffac6cc023",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:32:55 2024"
+            },
+            "message": "Update Sign-in Screen Test Extension to MV3\n\nAlso fix tests that were waiting for the background script to load.\n\nBug: b:325480351\nChange-Id: Ic3535737d1e1143975b2e9cd8450d84c177ec239\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5527131\nCommit-Queue: Maria Petrisor <mpetrisor@chromium.org>\nReviewed-by: Alexander Hendrich <hendrich@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302011}\n",
+            "parents": [
+                "5ed65dece0c87de450273fc72e76a89ae9d20b67"
+            ],
+            "tree": "a21eadc78984794381db994f4f123d2504cfde45",
+            "tree_diff": [
+                {
+                    "new_id": "1adf434c0814b02ffd63692ee9535953b49a8bc0",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/policy/login/signin_profile_extensions_policy_browsertest.cc",
+                    "old_id": "4d4514dd8d0c33afe41e417f8d794b52800a74a9",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/policy/login/signin_profile_extensions_policy_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "2f4739c4b54373f538ab8f97af9b29d5ac1c05fd",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/policy/networking/policy_certs_browsertest.cc",
+                    "old_id": "a61deaa958c8b7bd4ee70d600ea7d8be0b9129e1",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/policy/networking/policy_certs_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9325504f8ab9672b7710dd2def6b5c262155783b",
+                    "new_mode": 33188,
+                    "new_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/README",
+                    "old_id": "d4d72825cc4d3bb551c94c4e7cff418e5a2f8b5a",
+                    "old_mode": 33188,
+                    "old_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/README",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "04d990850c8cc85d2b997dccd70e4f011d2fff51",
+                    "new_mode": 33188,
+                    "new_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/extension/manifest.json",
+                    "old_id": "a682fd66d509b0f7b1970246396d94328cd68268",
+                    "old_mode": 33188,
+                    "old_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/extension/manifest.json",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "6c46a2232633557588b9a717a775969f0a2ce426",
+                    "new_mode": 33188,
+                    "new_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/extension_signed_by_webstore.crx",
+                    "old_id": "c9fadd51769876b51a793daebf740037f2c963ea",
+                    "old_mode": 33188,
+                    "old_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/extension_signed_by_webstore.crx",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "27d6b2aa2a334e17eafa4da08f7afa3f5053c76d",
+                    "new_mode": 33188,
+                    "new_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/update_manifest.xml",
+                    "old_id": "e571080ed00708a688dbc0ad8be5a97136a640a1",
+                    "old_mode": 33188,
+                    "old_path": "chrome/test/data/extensions/signin_screen_manual_test_extension/update_manifest.xml",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Thu May 16 16:32:09 2024"
+            },
+            "commit": "5ed65dece0c87de450273fc72e76a89ae9d20b67",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:32:09 2024"
+            },
+            "message": "Roll Chrome Android ARM64 PGO Profile\n\nRoll Chrome Android ARM64 PGO profile from chrome-android64-main-1715831515-709956169f7922d440ccc8289a6c64b5bb460504-a79016b824a0c1e0d8edd2afccb6773cd267d888.profdata to chrome-android64-main-1715867891-a943a0ee6ee28de9b4d9e6ec64c3256555bccb94-95ed18bf2ff0d000a4a04cc2495a40e5d6623d20.profdata\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/pgo-android-arm64-chromium\nPlease CC chrome-brapp-engprod@google.com,pgo-profile-sheriffs@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in Chromium main branch: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nTbr: pgo-profile-sheriffs@google.com\nChange-Id: I37df7d5a6d8211ccd3ce5525c835e1ff0d2a6f1a\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5544901\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1302010}\n",
+            "parents": [
+                "95b2ed176100c28f8c9ca28060d1a0c6762e521c"
+            ],
+            "tree": "52441544347491aefc414f1d3f7d4d1c3608a309",
+            "tree_diff": [
+                {
+                    "new_id": "5e0f6995518c496f5497fd8fcc99c0bf5084c9b5",
+                    "new_mode": 33188,
+                    "new_path": "chrome/build/android-arm64.pgo.txt",
+                    "old_id": "d11dedd467f797e693374bbded61c7a1de90918f",
+                    "old_mode": 33188,
+                    "old_path": "chrome/build/android-arm64.pgo.txt",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "hujasonx@google.com",
+                "name": "Jason Hu",
+                "time": "Thu May 16 16:31:19 2024"
+            },
+            "commit": "95b2ed176100c28f8c9ca28060d1a0c6762e521c",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:31:19 2024"
+            },
+            "message": "[lensoverlay] Add source query parameter\n\nMoves invocation and dismissal enums to separate files to prevent\ndependency cycles that were causing build errors.\n\nAlso fixes the wrong invocation source being set for image context\nmenu searches.\n\nBug: 340557725\nChange-Id: I882cc37eb7175896e4682511a2d3682433f2c81e\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5539630\nReviewed-by: Justin Donnelly <jdonnelly@chromium.org>\nReviewed-by: Alexei Svitkine <asvitkine@chromium.org>\nReviewed-by: Erik Chen <erikchen@chromium.org>\nCommit-Queue: Jason Hu <hujasonx@google.com>\nCr-Commit-Position: refs/heads/main@{#1302009}\n",
+            "parents": [
+                "7ba76700f98a8fcac1e251951344c8aa90860aa9"
+            ],
+            "tree": "008837cdd3fa6a2632391a6391a2e21df83553b4",
+            "tree_diff": [
+                {
+                    "new_id": "0a649063fe46fd47cf1a44f99686f3371cd7b134",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/renderer_context_menu/render_view_context_menu.cc",
+                    "old_id": "3dc734a8ef36df3c2e086138844f6c3b591aa377",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/renderer_context_menu/render_view_context_menu.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "66b78efbfafc06a4c6fe74fb308a388c6558d558",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/browser_commands.cc",
+                    "old_id": "3cbc922e113fba1b680640e45e5bd45c00e00763",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/browser_commands.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4b2f1dbe2abf5ae32be56f94ecce0827e020b9ef",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/BUILD.gn",
+                    "old_id": "2a7edad2db5ca807c4e035d12bb6d42a867453f3",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/BUILD.gn",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "301566d671d63daff6fcc28f47e260d7db68d48a",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_controller.cc",
+                    "old_id": "0ea550f67056a4d523c8a6cd2f958865f61e00bd",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_controller.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "575eb11d173e0fd188fd0fff8905c8fe2f0eeb3e",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_controller.h",
+                    "old_id": "154f3a6062245c01638490bdd4f2ed8a4e1d1278",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_controller.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4e67423f7e2d1b0798527914edd3bb80620080d9",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_controller_browsertest.cc",
+                    "old_id": "e32b0a108c96dc93dff3be6be4eee6ca55995c00",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_controller_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "f0936bd88a0236f395716588ce5ee4fc263505bd",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_dismissal_source.h",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "24b59cdb7372035696e45c242582281d0a33cc40",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_invocation_source.h",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "8091fe8c673de0c730755de2a37c58f13a26d190",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_query_controller.cc",
+                    "old_id": "61f080f67c84e430002040fc61eff3910121e1d4",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_query_controller.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "f708317fcb36fb1d1e96c81df1a0d79b71876ddc",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_query_controller.h",
+                    "old_id": "d84d95a0ba29dca6d959a8a21382fd6c67071c80",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_query_controller.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "6cb0ff929ded83271c95292b2118e8f8cf158085",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_query_controller_unittest.cc",
+                    "old_id": "b92f29dd5dac0445dd8df495c1d6946010d0c7d6",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_query_controller_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "ce31730608d4eca70a90a0d7141dba6014c77587",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_side_panel_coordinator.cc",
+                    "old_id": "171d7cfc3c6a64e4d11f93c0b9ea72e747a2d3ea",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_side_panel_coordinator.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d98148384d70040d46403f4b1f2618bcd762b340",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_url_builder.cc",
+                    "old_id": "043cb1b2f33ddf50ec680ccccda898536b36bb20",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_url_builder.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "dfc6e173a4107dc03c36e3be42cb399af71717f1",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_url_builder.h",
+                    "old_id": "03b0a735b5d8b959581acf15727cad79ecd1d2f5",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_url_builder.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9aea6becc8a181155979c68c3e6ec3fc8f51ecca",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/lens/lens_overlay_url_builder_unittest.cc",
+                    "old_id": "98ee0ab0ff94d4374665c0acfbf5244bee3b356f",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/lens/lens_overlay_url_builder_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4665bb6ef708d9762c3343e8ef9c610d3e112670",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/views/find_bar_view.cc",
+                    "old_id": "d37021f93042625b546bbe97a8af9a759c4e05cd",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/views/find_bar_view.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "8ae67b01378273266666da4bf73f621538b9ce92",
+                    "new_mode": 33188,
+                    "new_path": "chrome/test/data/webui/lens/lens_webui_browsertest.cc",
+                    "old_id": "a973bbaa7bf7d3a16bb12c479c3be318b5599067",
+                    "old_mode": 33188,
+                    "old_path": "chrome/test/data/webui/lens/lens_webui_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "6d3da1e4cf689b74053fd65cf0593b4d7fc9afdc",
+                    "new_mode": 33188,
+                    "new_path": "tools/metrics/histograms/metadata/others/enums.xml",
+                    "old_id": "40d2bbc0d718d3373cc6e19c9680fb58469a1858",
+                    "old_mode": 33188,
+                    "old_path": "tools/metrics/histograms/metadata/others/enums.xml",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "colibie@google.com",
+                "name": "Chidera Olibie",
+                "time": "Thu May 16 16:30:51 2024"
+            },
+            "commit": "7ba76700f98a8fcac1e251951344c8aa90860aa9",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:30:51 2024"
+            },
+            "message": "Cleanup requestFinishedListener call\n\nThis cl moves the execution of the listener from the request\nto the engine. This removes the duplicate code of handling both\nthe execution of the listener and the active request count in\nboth places.\n\nBug: na\nChange-Id: Ia5f2509b94e6a55492a7dcc523a8acee9a1c909f\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5538219\nReviewed-by: Etienne Dechamps <edechamps@google.com>\nCommit-Queue: Chidera Olibie <colibie@google.com>\nCr-Commit-Position: refs/heads/main@{#1302008}\n",
+            "parents": [
+                "c2da0a5be9988903bc3934f4560086ad63cd8c83"
+            ],
+            "tree": "427ad031b6eb30d2407573b7aaafe413a04eeab1",
+            "tree_diff": [
+                {
+                    "new_id": "c43eccfc531597325cf516b224423abf2e938279",
+                    "new_mode": 33188,
+                    "new_path": "components/cronet/android/java/src/org/chromium/net/impl/CronetBidirectionalStream.java",
+                    "old_id": "f28673f32d64f5d327e2d0c8be4164061aaff1f3",
+                    "old_mode": 33188,
+                    "old_path": "components/cronet/android/java/src/org/chromium/net/impl/CronetBidirectionalStream.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "7c101554adc2cf51eaa0212e23418cbbcd6367a2",
+                    "new_mode": 33188,
+                    "new_path": "components/cronet/android/java/src/org/chromium/net/impl/CronetUrlRequest.java",
+                    "old_id": "205653f11f1ce8bf800bfc4647ecc4a2205bfaf8",
+                    "old_mode": 33188,
+                    "old_path": "components/cronet/android/java/src/org/chromium/net/impl/CronetUrlRequest.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "35d482d1757822ec2ae157b3d9e4885fd75d1756",
+                    "new_mode": 33188,
+                    "new_path": "components/cronet/android/java/src/org/chromium/net/impl/CronetUrlRequestContext.java",
+                    "old_id": "838b1e9f771605c931f61c8beac812763c681e48",
+                    "old_mode": 33188,
+                    "old_path": "components/cronet/android/java/src/org/chromium/net/impl/CronetUrlRequestContext.java",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "jdh@chromium.org",
+                "name": "Joshua Hood",
+                "time": "Thu May 16 16:29:51 2024"
+            },
+            "commit": "c2da0a5be9988903bc3934f4560086ad63cd8c83",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:29:51 2024"
+            },
+            "message": "Raise error when token expiry is beyond supported range\n\nThe expiration date of an origin trial token is stored in seconds since\nthe unix epoch and the currently supported range for that value is bound\nby the maximum value representable with a 32-bit signed integer.\nTherefore, tokens with an expiry after 2038-01-19 03:14:07 UTC are\ninvalid.\n\nThis CL raises an error when an attempt is made to generate a token\nwhose expiry would fall outside the supported range of values.\n\nBug: 340814288,40872096\nChange-Id: Ic144ffc8617cce9763f32ac76058c640db4b682d\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5538757\nReviewed-by: Jason Chase <chasej@chromium.org>\nCommit-Queue: Joshua Hood <jdh@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302007}\n",
+            "parents": [
+                "176ab936d9235da3d59b771567a16e2b2be9276e"
+            ],
+            "tree": "683c273fc1d4ba139c913d1621eb8e9e62de6795",
+            "tree_diff": [
+                {
+                    "new_id": "5009aa342f307213caad99ff17959ba0fe22ae3f",
+                    "new_mode": 33261,
+                    "new_path": "tools/origin_trials/generate_token.py",
+                    "old_id": "fedfe938a33a01c07f16376168b6092b7f39f6eb",
+                    "old_mode": 33261,
+                    "old_path": "tools/origin_trials/generate_token.py",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "asumaneev@google.com",
+                "name": "Artem Sumaneev",
+                "time": "Thu May 16 16:29:44 2024"
+            },
+            "commit": "176ab936d9235da3d59b771567a16e2b2be9276e",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:29:44 2024"
+            },
+            "message": "Reland \"Change machine statistics names to constexpr\"\n\nThis is a reland of commit 0ebdc8a8d1a0e8a43f66bd1561fd30417dae1121\n\nRemove component export from now inlined string literals which are\nhandled by a compiler and do not require linkage.\n\nOriginal change's description:\n> Change machine statistics names to constexpr\n>\n> so that they can be used in constexpr expressions and cast to\n> string_view.\n>\n> Bug: b:261818124\n> Change-Id: I563a3edf6fd53ecd483156037d34752a38bf2a27\n> Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5538016\n> Reviewed-by: Hidehiko Abe <hidehiko@chromium.org>\n> Commit-Queue: Juliet L\u00e9vesque <julietlevesque@google.com>\n> Auto-Submit: Artem Sumaneev <asumaneev@google.com>\n> Cr-Commit-Position: refs/heads/main@{#1301348}\n\nBug: b:261818124\nChange-Id: Ic7ecfd6244847eabe3b0e7945ad43313c0c15a27\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5541739\nReviewed-by: Hidehiko Abe <hidehiko@chromium.org>\nCommit-Queue: Artem Sumaneev <asumaneev@google.com>\nReviewed-by: Juliet L\u00e9vesque <julietlevesque@google.com>\nCr-Commit-Position: refs/heads/main@{#1302006}\n",
+            "parents": [
+                "1690b9964281b39e771d3be8884d89f547907b56"
+            ],
+            "tree": "2afa0ee31b1631b5dd8ffa2dc942fdc5437823c6",
+            "tree_diff": [
+                {
+                    "new_id": "cc2f8454ec089a6b6510a686dc5c7a4c1305be8a",
+                    "new_mode": 33188,
+                    "new_path": "chromeos/ash/components/system/statistics_provider.cc",
+                    "old_id": "4a9b3e3a5f7029c8e5a3599f53276ac2f33a16ac",
+                    "old_mode": 33188,
+                    "old_path": "chromeos/ash/components/system/statistics_provider.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "19593d6b81db7b6e0b9125424e1d3877e0f83a66",
+                    "new_mode": 33188,
+                    "new_path": "chromeos/ash/components/system/statistics_provider.h",
+                    "old_id": "bcd7f42baef9f6c8586ba30554859a1f604ccaa3",
+                    "old_mode": 33188,
+                    "old_path": "chromeos/ash/components/system/statistics_provider.h",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "wenyufu@chromium.org",
+                "name": "Wenyu Fu",
+                "time": "Thu May 16 16:26:59 2024"
+            },
+            "commit": "1690b9964281b39e771d3be8884d89f547907b56",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:26:59 2024"
+            },
+            "message": "[TSLO] Avoid kicking off transition before control container layout\n\ncrrev.com/c/5402928 override the tab strip's width when there's an AppHeaderState available thus invalidate the check added to #maybeUpdateTabStripVisibility. This CL fix this by checking if control container has a valid height as well to make sure the views already gone through a layout and has proper size.\n\nBug: 340630861\nChange-Id: I01b0c1f09a93e90bc0d5a90f11988cac1aa77336\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5542789\nCode-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>\nReviewed-by: Aishwarya Rajesh <aishwaryarj@google.com>\nCommit-Queue: Wenyu Fu <wenyufu@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302005}\n",
+            "parents": [
+                "672e58b15282c20e2bc894c202183eb0dae85d86"
+            ],
+            "tree": "0d70f410340b4a9a0444e4a90b840083c2b0d6ca",
+            "tree_diff": [
+                {
+                    "new_id": "f38ca1a3d8815877e345046e7f007bc3882e50fc",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/TabStripTransitionCoordinator.java",
+                    "old_id": "217a16b932626f4e88e0cc13baf95a6de51adb00",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/TabStripTransitionCoordinator.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "fd6b76125fb71a720ab88632511c04361891c1e5",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/TabStripTransitionCoordinatorUnitTest.java",
+                    "old_id": "84a6b0718b85571f89f83b87d8850489f6390127",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/TabStripTransitionCoordinatorUnitTest.java",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com",
+                "name": "chromium-internal-autoroll",
+                "time": "Thu May 16 16:26:36 2024"
+            },
+            "commit": "672e58b15282c20e2bc894c202183eb0dae85d86",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:26:36 2024"
+            },
+            "message": "Roll clank/internal/apps from 80eb3ef0928e to b0e3f3057c97 (1 revision)\n\nhttps://chrome-internal.googlesource.com/clank/internal/apps.git/+log/80eb3ef0928e..b0e3f3057c97\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://skia-autoroll.corp.goog/r/clank-apps-chromium-autoroll\nPlease CC chrome-brapp-engprod@google.com,lazzzis@google.com,ljjlee@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nBug: None\nTbr: lazzzis@google.com,ljjlee@google.com\nNo-Try: true\nChange-Id: If4f9f658d94e6890b8dc2c1da6bad8319e5751e0\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5545125\nCommit-Queue: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nBot-Commit: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1302004}\n",
+            "parents": [
+                "3f339607e303ee7184e3738ddf934264d1991087"
+            ],
+            "tree": "ecc0ae6e31a2f07a9c6c5b087cb2728eab2813e1",
+            "tree_diff": [
+                {
+                    "new_id": "725fd98600e33afde2e7f896f2d0cace5bcce750",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "357efa1d0162585419eae2580fc708465cacdedd",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "b0e3f3057c97890d75667780c50b3a7367c90a54",
+                    "new_mode": 57344,
+                    "new_path": "clank",
+                    "old_id": "80eb3ef0928e8b2ee3d3c7ce97a3bf0dbe5632da",
+                    "old_mode": 57344,
+                    "old_path": "clank",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "macinashutosh@google.com",
+                "name": "Ashutosh Singhal",
+                "time": "Thu May 16 16:25:29 2024"
+            },
+            "commit": "3f339607e303ee7184e3738ddf934264d1991087",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:25:29 2024"
+            },
+            "message": "Replace RunLoop with TestFuture in c/b/ash/crosapi/ [Part 2]\n\nBug: b/255713365\nChange-Id: I6e162e3810021962a3b79a723215cf4935ab30f9\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5537929\nReviewed-by: Roland Bock <rbock@google.com>\nCommit-Queue: Ashutosh Singhal <macinashutosh@google.com>\nReviewed-by: Jeroen Dhollander <jeroendh@google.com>\nCr-Commit-Position: refs/heads/main@{#1302003}\n",
+            "parents": [
+                "ea082e096e240a8be3c45db31b20b810047e7f12"
+            ],
+            "tree": "2c2eb91443de7530f3973a4e89d12fe6c40afa89",
+            "tree_diff": [
+                {
+                    "new_id": "2cb09e147f6937b8e79339241a38433f52cf2d06",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/crosapi/browser_data_migrator_unittest.cc",
+                    "old_id": "455847011f0e6da423c15f93f7fa7930e8bf4d81",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/crosapi/browser_data_migrator_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "7cda949689c8a02172d76c47e16bc239540516b0",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/crosapi/screen_manager_ash_browsertest.cc",
+                    "old_id": "5b9f09e60b7c90b43955b980943cf9c4af534f22",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/crosapi/screen_manager_ash_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "2619f83361253dc741da01a12dc3232092475405",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/crosapi/search_controller_ash_unittest.cc",
+                    "old_id": "c666689c819f298421e42abe0d1b45190a579257",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/crosapi/search_controller_ash_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "991856b0f8617404dc4e9e72439ab33d63a51e4e",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/crosapi/video_conference_ash_browsertest.cc",
+                    "old_id": "3c50aa0a8f0f16fadc4c9e99a8562eaaf6b43055",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/crosapi/video_conference_ash_browsertest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c6e804b7fba8047b046819dcb6d7eb381f66dace",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/crosapi/wallpaper_ash_unittest.cc",
+                    "old_id": "4d8dab0bbc944846e614b1376fe6f9e0a5ed68c7",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/crosapi/wallpaper_ash_unittest.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com",
+                "name": "chromium-internal-autoroll",
+                "time": "Thu May 16 16:21:45 2024"
+            },
+            "commit": "ea082e096e240a8be3c45db31b20b810047e7f12",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:21:45 2024"
+            },
+            "message": "Roll Help App from LahA7KBiariHlcVMa... to IrldqhI9fm0-uieXg...\n\nRelease_Notes: http://go/help_app-x20/relnotes/Main/help_app_nightly_202405160800_RC00.html\n\nhttps://chrome-infra-packages.appspot.com/p/chromeos_internal/apps/help_app/app/+/IrldqhI9fm0-uieXg7Zh2UJPJEIVkJsDlmbDOgDIibIC\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://skia-autoroll.corp.goog/r/help-app-chromium-autoroll\nPlease CC cros-essential-apps-dev@chromium.org,help-app@grotations.appspotmail.com,jomag@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nCq-Include-Trybots: luci.chrome.try:linux-chromeos-chrome\nBug: None\nTbr: help-app@grotations.appspotmail.com\nChange-Id: Idd7292e4f888f80cf9ec30b645acbd5bc6cdf8ba\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5544899\nBot-Commit: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCommit-Queue: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1302002}\n",
+            "parents": [
+                "f964f07fc95d67e79109c8175a71962d84d8e9d1"
+            ],
+            "tree": "b073f35f6cd6dc7f2a8e4239d555199bdc24d6c9",
+            "tree_diff": [
+                {
+                    "new_id": "357efa1d0162585419eae2580fc708465cacdedd",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "e1fc4537b2cebaa3eab351ec727a36fefcb5f4fa",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com",
+                "name": "chromium-internal-autoroll",
+                "time": "Thu May 16 16:20:46 2024"
+            },
+            "commit": "f964f07fc95d67e79109c8175a71962d84d8e9d1",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:20:46 2024"
+            },
+            "message": "Roll clank/internal/apps from fc1c0897381a to 80eb3ef0928e (1 revision)\n\nhttps://chrome-internal.googlesource.com/clank/internal/apps.git/+log/fc1c0897381a..80eb3ef0928e\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://skia-autoroll.corp.goog/r/clank-apps-chromium-autoroll\nPlease CC chrome-brapp-engprod@google.com,lazzzis@google.com,ljjlee@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nBug: chromium:340865789\nTbr: lazzzis@google.com,ljjlee@google.com\nNo-Try: true\nChange-Id: I484abc821aa09e5515da452bfdcc24b95a4db8da\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5544913\nCommit-Queue: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nBot-Commit: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1302001}\n",
+            "parents": [
+                "c285aaf0115c0eedc74ce2ded59ad724493a6e6a"
+            ],
+            "tree": "94a9ae21e2a9cecbc97fbcdbfe329e05b3138c32",
+            "tree_diff": [
+                {
+                    "new_id": "e1fc4537b2cebaa3eab351ec727a36fefcb5f4fa",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "927310be8c6155624e7122118f89f03feb42392b",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "80eb3ef0928e8b2ee3d3c7ce97a3bf0dbe5632da",
+                    "new_mode": 57344,
+                    "new_path": "clank",
+                    "old_id": "fc1c0897381a14bedb2015ed8d4e0551d2f72088",
+                    "old_mode": 57344,
+                    "old_path": "clank",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "rainhard@chromium.org",
+                "name": "Rainhard Findling",
+                "time": "Thu May 16 16:20:07 2024"
+            },
+            "commit": "c285aaf0115c0eedc74ce2ded59ad724493a6e6a",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:20:07 2024"
+            },
+            "message": "[WebUI][Code health] Remove |return| from |chrome.send()| calls\n\n|chrome.send| doesn't return anything. Still, some calls \"return\" it.\nThis CL removes those unnecessary returns.\n\nChange-Id: I26874a7b8f7381dd15b9617bdc0277db86400d24\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5543932\nCommit-Queue: Demetrios Papadopoulos <dpapad@chromium.org>\nReviewed-by: Demetrios Papadopoulos <dpapad@chromium.org>\nAuto-Submit: Rainhard Findling <rainhard@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1302000}\n",
+            "parents": [
+                "77aabbf9d16757384c9f2d23dc4ff56f7f16f9e8"
+            ],
+            "tree": "3ae9b2eb19d77ab3c68af60340d8c5183b86df9e",
+            "tree_diff": [
+                {
+                    "new_id": "56ac877d40a35061934b30bbee41cd913e034e19",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/ash/settings/os_people_page/os_sync_browser_proxy.ts",
+                    "old_id": "20ff4f947443d48ee47d2369bb07923004726076",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/ash/settings/os_people_page/os_sync_browser_proxy.ts",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "e29b8faa75e8e68097087b2c2725f27c265807ef",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/password_manager/passkeys_browser_proxy.ts",
+                    "old_id": "718297590b080c63a126279123f3ae525d745c28",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/password_manager/passkeys_browser_proxy.ts",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1d64193a3a2d71e3d6a2b160e3bf2149c688a1c2",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/settings/clear_browsing_data_dialog/clear_browsing_data_browser_proxy.ts",
+                    "old_id": "b242ae49b013dc21a6015ec18660ac7e00305714",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/settings/clear_browsing_data_dialog/clear_browsing_data_browser_proxy.ts",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "f8727834b45ff886c20a3faa1c704e606fc13168",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/settings/privacy_page/security_keys_browser_proxy.ts",
+                    "old_id": "242b8b89d7d9fb9c5d5835f9c5b2f59a8be54135",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/settings/privacy_page/security_keys_browser_proxy.ts",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "2f41fb0e7c2b158debc2ee4ab31438ba0a015eb3",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/settings_shared/people_page/sync_browser_proxy.ts",
+                    "old_id": "ad312f8114503b64f72d44a3c619c90537dfbfda",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/settings_shared/people_page/sync_browser_proxy.ts",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "a241f2b0f507f8a9b60812749f475636cf6e8421",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/welcome/ntp_background/ntp_background_proxy.ts",
+                    "old_id": "7a57cb2676f49e62723dc6f12b61c4407a29d4e9",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/welcome/ntp_background/ntp_background_proxy.ts",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Thu May 16 16:16:19 2024"
+            },
+            "commit": "77aabbf9d16757384c9f2d23dc4ff56f7f16f9e8",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:16:19 2024"
+            },
+            "message": "Roll WebRTC from b25c747d5d31 to a45c7056adf0 (2 revisions)\n\nhttps://webrtc.googlesource.com/src.git/+log/b25c747d5d31..a45c7056adf0\n\n2024-05-16 herre@google.com Add passkey to TransformableFrameInterface to prevent external impls\n2024-05-16 perkj@webrtc.org Add field trial to reset BWE if Network adapter changes instead of if IP address changes\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/webrtc-chromium-autoroll\nPlease CC webrtc-chromium-sheriffs-robots@google.com,webrtc-infra@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in WebRTC: https://bugs.chromium.org/p/webrtc/issues/entry\nTo file a bug in Chromium: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nBug: None\nTbr: webrtc-chromium-sheriffs-robots@google.com\nChange-Id: I2a18403be8756cbe97e3ff0d44d2c965f1e02992\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5544238\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1301999}\n",
+            "parents": [
+                "58180aed70e44030d0f77ad960db0399a714718a"
+            ],
+            "tree": "f822536ba248d4eb571ea50eb830dde3198f2b55",
+            "tree_diff": [
+                {
+                    "new_id": "927310be8c6155624e7122118f89f03feb42392b",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "e6fec4cfb9de9beae58a789bb297871b03d6a284",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "a45c7056adf0271262a71c04b81ad059013dbb37",
+                    "new_mode": 57344,
+                    "new_path": "third_party/webrtc",
+                    "old_id": "b25c747d5d318827869fe8304bd975285b33bf57",
+                    "old_mode": 57344,
+                    "old_path": "third_party/webrtc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "stefanoduo@google.com",
+                "name": "Stefano Duo",
+                "time": "Thu May 16 16:14:08 2024"
+            },
+            "commit": "58180aed70e44030d0f77ad960db0399a714718a",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:14:08 2024"
+            },
+            "message": "embedder_support::InputStream: avoid lots of small intermediate copies\n\nWhen a WebView user is intercepting WebView's loadUrl via shouldIntereceptRequest, WebView ends up wrapping the user provided\nInputStream jobject into a embedder_support::InputStream. Then,\nwhenever //net needs data, it proceed into filling the net provided\nnet::IOBuffer via 4KiB copies over JNI.\nLocal tracing (see\nhttps://b.corp.google.com/issues/336999239#comment4) shows that net usually supplies this code with a 64KiB, while the user side often with 32KiB ones. This ends up costing us:\n- 2 buffer copies; one in the intermediate buffer passed to Java, one\n  from this intermediate buffer to the one owned by net\n- 16 JNI calls; 8 to copy from Java's InputStream into the\n  intermediate buffer mentioned above, another 8 to copy from that\n  intermediate buffer to the one owned by net (since the intermediate\n  is a jByteArray)\n\nInitially, I tried to fix this by entirely preventing the intermediate\ncopy: this is not possible as Java's InputStream API can only read\ninto a byte[], but there is no way to map C++ owned memory into a\nbyte[]. The second best solution is to increase the intermediate\nbuffer size, this way we will read as much as possible in one go,\nideally lowering the JNI calls to 2 (1 per copy).\n\nBug: b:339844010\nChange-Id: Ib273a371d8122e2c97967ac81b12fe64542e870e\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5527065\nCommit-Queue: Stefano Duo <stefanoduo@google.com>\nReviewed-by: Jinsuk Kim <jinsukkim@chromium.org>\nReviewed-by: Peter Beverloo <peter@chromium.org>\nReviewed-by: Richard (Torne) Coles <torne@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1301998}\n",
+            "parents": [
+                "431bc75b5ed00450944ced1d0a2e18c58d92c50e"
+            ],
+            "tree": "03a2cbe4b201b986b3c780074507f5d98c49e59a",
+            "tree_diff": [
+                {
+                    "new_id": "54623c4adde90831bba91b0858bbed4873f8665c",
+                    "new_mode": 33188,
+                    "new_path": "components/embedder_support/android/util/input_stream.cc",
+                    "old_id": "8cdb9521643e77a4054c75e31e571656838f1c89",
+                    "old_mode": 33188,
+                    "old_path": "components/embedder_support/android/util/input_stream.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "48df69e14d7fc13e93a4f527b6b208fba036e742",
+                    "new_mode": 33188,
+                    "new_path": "components/embedder_support/android/util/input_stream.h",
+                    "old_id": "2a9a09733a03db101029b8de987049942ab00038",
+                    "old_mode": 33188,
+                    "old_path": "components/embedder_support/android/util/input_stream.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "67a9917d0259b845d3ca3bcf688ce184cfa37ca3",
+                    "new_mode": 33188,
+                    "new_path": "components/embedder_support/android/util/input_stream_unittest.cc",
+                    "old_id": "a01d9bfa1fe6c0a3726b189fd564a6226b1b33a4",
+                    "old_mode": 33188,
+                    "old_path": "components/embedder_support/android/util/input_stream_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d56b88fec62edc8fbe7e086ab26c2e695913636c",
+                    "new_mode": 33188,
+                    "new_path": "tools/metrics/histograms/metadata/android/histograms.xml",
+                    "old_id": "96e0e6a0cfef91c2ffa653252a6e4d5aee26f67d",
+                    "old_mode": 33188,
+                    "old_path": "tools/metrics/histograms/metadata/android/histograms.xml",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com",
+                "name": "chromium-internal-autoroll",
+                "time": "Thu May 16 16:14:01 2024"
+            },
+            "commit": "431bc75b5ed00450944ced1d0a2e18c58d92c50e",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:14:01 2024"
+            },
+            "message": "Roll Platform Experience Win from 3d27dce97613 to 203bb990e01a (1 revision)\n\nhttps://chrome-internal.googlesource.com/chrome/browser/platform_experience/win.git/+log/3d27dce97613..203bb990e01a\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://skia-autoroll.corp.goog/r/platform-experience-win-chromium\nPlease CC chrome-platform-experience-win@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nBug: None\nTbr: chrome-platform-experience-win@google.com\nChange-Id: I2182ee52ffb8c2ce51a9f2969eec0bff30a0e3c5\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5544290\nBot-Commit: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCommit-Queue: chromium-internal-autoroll <chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1301997}\n",
+            "parents": [
+                "e44659bc1b2f5d982c7d3c845739ebe0a4e75413"
+            ],
+            "tree": "61f993362a0f161e3501652794678ea3cf986828",
+            "tree_diff": [
+                {
+                    "new_id": "e6fec4cfb9de9beae58a789bb297871b03d6a284",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "d5c8c1a8591d974cf4060e05312f272e5e45cbf0",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "203bb990e01a33360e543edbf03db386355a4d26",
+                    "new_mode": 57344,
+                    "new_path": "chrome/browser/platform_experience/win",
+                    "old_id": "3d27dce9761364362fb066b34eca50b767ab53d4",
+                    "old_mode": 57344,
+                    "old_path": "chrome/browser/platform_experience/win",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "romanarora@chromium.org",
+                "name": "Roman Arora",
+                "time": "Thu May 16 16:12:21 2024"
+            },
+            "commit": "e44659bc1b2f5d982c7d3c845739ebe0a4e75413",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:12:21 2024"
+            },
+            "message": "[visited_url_ranking] History fetcher - Wire app_id field\n\nThe presence or absence of an `app_id` value will be used to compute a\n`has_app_id` ranking signal.\n\nLow-Coverage-Reason: TESTS_IN_SEPARATE_CL for visited_url_ranking_service_factory\nBug: 330577142\nChange-Id: I574c99cebdb87381f6125de36b63c271ff546e5f\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5541741\nReviewed-by: Jinsuk Kim <jinsukkim@chromium.org>\nReviewed-by: Siddhartha S <ssid@chromium.org>\nCommit-Queue: Roman Arora <romanarora@chromium.org>\nCode-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1301996}\n",
+            "parents": [
+                "57a6b27f5de8fe24668ac69ebfb06d52cda6edeb"
+            ],
+            "tree": "b026284674a12010ee3cb71e8841942a93384eef",
+            "tree_diff": [
+                {
+                    "new_id": "c7c5aa128257add7a733407f93cb3184ea6b68b1",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/visited_url_ranking/visited_url_ranking_service_factory.cc",
+                    "old_id": "8fc4984c0d3bcdedc14b5290cae043e1ea92a7fe",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/visited_url_ranking/visited_url_ranking_service_factory.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "3dfb91e72a6c458603d926fbb58d1b53d57e93ce",
+                    "new_mode": 33188,
+                    "new_path": "components/visited_url_ranking/internal/history_url_visit_data_fetcher.cc",
+                    "old_id": "7638214c60e4fb8857d552ae095d4f3f3beed402",
+                    "old_mode": 33188,
+                    "old_path": "components/visited_url_ranking/internal/history_url_visit_data_fetcher.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "194a8b7e3646a8b10127458328e9824477c55c9b",
+                    "new_mode": 33188,
+                    "new_path": "components/visited_url_ranking/internal/history_url_visit_data_fetcher.h",
+                    "old_id": "85492b4bcfb1303d8723485808ca79d0986708fa",
+                    "old_mode": 33188,
+                    "old_path": "components/visited_url_ranking/internal/history_url_visit_data_fetcher.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "75eff16974709ee5630f831b88851e001e73c177",
+                    "new_mode": 33188,
+                    "new_path": "components/visited_url_ranking/internal/history_url_visit_data_fetcher_unittest.cc",
+                    "old_id": "eac05996b3e705de07afeace9ae84165511f6a3c",
+                    "old_mode": 33188,
+                    "old_path": "components/visited_url_ranking/internal/history_url_visit_data_fetcher_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "dfc62fbf7e6cc87f07c85deb8ab86521eb135a8d",
+                    "new_mode": 33188,
+                    "new_path": "components/visited_url_ranking/public/url_visit.cc",
+                    "old_id": "57eba7384d39f801733dcdb13f3b3edaefc4934f",
+                    "old_mode": 33188,
+                    "old_path": "components/visited_url_ranking/public/url_visit.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "efe10d41aa504fa6167651c66bc91b4a7b9b07a4",
+                    "new_mode": 33188,
+                    "new_path": "components/visited_url_ranking/public/url_visit.h",
+                    "old_id": "8581be3068d81afc8dfdbc11e61e1092b6713547",
+                    "old_mode": 33188,
+                    "old_path": "components/visited_url_ranking/public/url_visit.h",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "ydago@chromium.org",
+                "name": "Yann Dago",
+                "time": "Thu May 16 16:11:19 2024"
+            },
+            "commit": "57a6b27f5de8fe24668ac69ebfb06d52cda6edeb",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:11:19 2024"
+            },
+            "message": "Add extensible enterprise SSO feature flag on Mac\n\nBug: 340868357\nChange-Id: I06ee826d260fc22fdb878542cff7a959c5756b23\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5537925\nReviewed-by: Igor Ruvinov <igorruvinov@chromium.org>\nCommit-Queue: Yann Dago <ydago@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1301995}\n",
+            "parents": [
+                "5ce8f4194225090d1f1bc2694cd84b1b72ccd003"
+            ],
+            "tree": "118bfac43fcab2615dea44426a4c883f8a32289b",
+            "tree_diff": [
+                {
+                    "new_id": "bc982c3d64e375ef1175c0d4aabbfc3b7389bb52",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/about_flags.cc",
+                    "old_id": "0c363beaef925a3d5b030047aec54507a3b5f667",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/about_flags.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "5bda314bbdd745fcb6150edc7f4c1edda2be0695",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/enterprise/platform_auth/platform_auth_features.cc",
+                    "old_id": "c29077c51664698ce5b58440bb8aa48c233e5e14",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/enterprise/platform_auth/platform_auth_features.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4439e05db8900a8d0622b43c971d88a9eb519694",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/enterprise/platform_auth/platform_auth_features.h",
+                    "old_id": "d956e967bda70adf59e6890c221cbe41243d5ac8",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/enterprise/platform_auth/platform_auth_features.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "755dfd77ce2a17ff59ed4e03a7b3dc00f40835c5",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/flag-metadata.json",
+                    "old_id": "14c6c8dc938c6b98f78a245a536ce1ee85bf10d0",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/flag-metadata.json",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1590c26576c87b9c237f6bd0269315e3a819dc83",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/flag_descriptions.cc",
+                    "old_id": "b2c8c50a7917414033d5ee4b41390e52ac4dd9e7",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/flag_descriptions.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "867fb68b5f813d44f261e34b9436229855c3dea6",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/flag_descriptions.h",
+                    "old_id": "2c714382676b3079ad26e2c395e13be6d6a101f2",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/flag_descriptions.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "24047f93de8bdca6a5805e568b47e100b20f8106",
+                    "new_mode": 33188,
+                    "new_path": "tools/metrics/histograms/enums.xml",
+                    "old_id": "7254dbc0f6cb2384b01b5b01fd7577521f1fae83",
+                    "old_mode": 33188,
+                    "old_path": "tools/metrics/histograms/enums.xml",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "rtarpine@chromium.org",
+                "name": "Ryan Tarpine",
+                "time": "Thu May 16 16:09:30 2024"
+            },
+            "commit": "5ce8f4194225090d1f1bc2694cd84b1b72ccd003",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:09:30 2024"
+            },
+            "message": "Fix several cases of too much browsing data being deleted by accident.\n\nSome types of storage don't support filtering and want to clear\nthemselves whenever \"most\" browsing data is being deleted.\n\nIt used to be the case that if BrowsingDataFilterBuilder::GetMode()\nreturned kPreserve, you could assume that almost all origins/domains\nwould be matched by the filter. Thanks to storage partitioning, that's\nno longer true. There are now additional properties that restrict what\nhosts are matched, and if you ignore them, then some storage will clear\nall their data when only one host should be affected.\n\nAdd a new method to BrowsingDataFilterBuilder:\nMatchesMostOriginsAndDomains().\n\nReplace uses of BrowsingDataFilterBuilder::GetMode() == kPreserve with\ncalls to the new method.\n\nBug: 339385533\nChange-Id: Ia040056b67ca616e1cd72d058bb80c86447258f1\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5527934\nReviewed-by: Jonathan Njeunje <njeunje@chromium.org>\nCommit-Queue: Ryan Tarpine <rtarpine@chromium.org>\nReviewed-by: Christian Dullweber <dullweber@chromium.org>\nReviewed-by: Dave Tapuska <dtapuska@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1301994}\n",
+            "parents": [
+                "c7ff46b506ac3a5a1c5be29b62bd55f8d48e0c67"
+            ],
+            "tree": "970a471d052becee94bb425fe9bf2180af434742",
+            "tree_diff": [
+                {
+                    "new_id": "9059ada82d046d43b5d5d2b7b5d9ed6369fb04b3",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/browsing_data/chrome_browsing_data_remover_delegate.cc",
+                    "old_id": "a036fb791c7c2ac2f97b27650450164cf07ec1c2",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/browsing_data/chrome_browsing_data_remover_delegate.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4064b920b9a47d84dcc418965e2d530a02ede2fa",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/browsing_data/chrome_browsing_data_remover_delegate_unittest.cc",
+                    "old_id": "4fd67434a5e8d359494fc32cdaec381d366cee5e",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/browsing_data/chrome_browsing_data_remover_delegate_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "04a97bf981a1a58e244ebf672dbc50a4e6d56858",
+                    "new_mode": 33188,
+                    "new_path": "content/browser/browsing_data/browsing_data_filter_builder_impl.cc",
+                    "old_id": "cd3bd471d1b20f6238314c402d49b00d6436dacd",
+                    "old_mode": 33188,
+                    "old_path": "content/browser/browsing_data/browsing_data_filter_builder_impl.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "8e82a3199cb7344538dc5a2afbf926299afe782c",
+                    "new_mode": 33188,
+                    "new_path": "content/browser/browsing_data/browsing_data_filter_builder_impl.h",
+                    "old_id": "43a7a61ad138e0c4acbcb48b6a94ca1bf6ed0b4d",
+                    "old_mode": 33188,
+                    "old_path": "content/browser/browsing_data/browsing_data_filter_builder_impl.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "2a2dfeaf2145947a31269e71114f8880a09fbfc6",
+                    "new_mode": 33188,
+                    "new_path": "content/browser/browsing_data/browsing_data_filter_builder_impl_unittest.cc",
+                    "old_id": "79faae507118c53c8610b8bca02764feb4e6e528",
+                    "old_mode": 33188,
+                    "old_path": "content/browser/browsing_data/browsing_data_filter_builder_impl_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "63e1135c5e795d1460c7d6d031919f4c054ecce9",
+                    "new_mode": 33188,
+                    "new_path": "content/public/browser/browsing_data_filter_builder.h",
+                    "old_id": "ce121c588577d90f4b85ff0829996b07a7abaa85",
+                    "old_mode": 33188,
+                    "old_path": "content/public/browser/browsing_data_filter_builder.h",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "ellyjones@chromium.org",
+                "name": "Elly",
+                "time": "Thu May 16 16:09:21 2024"
+            },
+            "commit": "c7ff46b506ac3a5a1c5be29b62bd55f8d48e0c67",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:09:21 2024"
+            },
+            "message": "views: gently tidy DialogClientView\n\nIn particular, get rid of the kViewToColumnIndex which is unnecessary\n(the entries are just i * 2 + 1) and split a single loop that does two\nthings into two loops that each do one thing.\n\nIt would be nice to use range-based for loops here but it's not so easy\nto figure out how to do without indexes.\n\nBug: None\nChange-Id: I7ccd8e74c000f5c43675def92f1cdc0686f7d5c9\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5542352\nAuto-Submit: Elly FJ <ellyjones@chromium.org>\nCommit-Queue: Elly FJ <ellyjones@chromium.org>\nReviewed-by: Scott Violet <sky@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1301993}\n",
+            "parents": [
+                "528fec177f028c1bd6774f2f55f33eb09c1e96b9"
+            ],
+            "tree": "a93f718256c11e3f89da4bdec94149550957cd4c",
+            "tree_diff": [
+                {
+                    "new_id": "2129831b4527b470a561540f6405f6c1568cecdf",
+                    "new_mode": 33188,
+                    "new_path": "ui/views/window/dialog_client_view.cc",
+                    "old_id": "2aaa3b864164e4767c41ccbed207b5470ad04bce",
+                    "old_mode": 33188,
+                    "old_path": "ui/views/window/dialog_client_view.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chrstne@google.com",
+                "name": "Christine Ying",
+                "time": "Thu May 16 16:06:59 2024"
+            },
+            "commit": "528fec177f028c1bd6774f2f55f33eb09c1e96b9",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:06:59 2024"
+            },
+            "message": "Add condition that Block All 3p cookies must also be set in the TP settings to block the PS Ads Dialog\n\nChange-Id: I678aa9f08ccdbd78e030f9dcbb6ce5447327a7d7\nBug: b:340202886\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5535364\nCommit-Queue: Christine Ying <chrstne@google.com>\nReviewed-by: Fiona Macintosh <fmacintosh@google.com>\nReviewed-by: Kevin Graney <kmg@google.com>\nReviewed-by: Abe Boujane <boujane@google.com>\nCommit-Queue: Abe Boujane <boujane@google.com>\nCr-Commit-Position: refs/heads/main@{#1301992}\n",
+            "parents": [
+                "e3af93da40f5f4d5bb02338c85753dea45b5bd72"
+            ],
+            "tree": "53a47867a1b6f8528dcfbea0ae53192b27ccc56b",
+            "tree_diff": [
+                {
+                    "new_id": "a2ef1dd10f7bd34042e52e2688384174afca0172",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_factory.cc",
+                    "old_id": "b9699dc8c2fa5bd1bce8e13eaa40ec447966d553",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_factory.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "31bae548c3c9fe12b31cd7cacf8d7e57b10e6d68",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_impl.cc",
+                    "old_id": "8799d2bdd01992887f9deffab404ac86b43ed971",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_impl.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c40364baddc7cf928d2cb42495b2a27eb88a857a",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_impl.h",
+                    "old_id": "c876b2f0cd237092d9d78d20a174893d88558cc2",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_impl.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d753816c6fc27d7bea1334c89c0fd892a7461f53",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_impl_unittest.cc",
+                    "old_id": "f92458dad511373c8e49d50c7811c4a46076c299",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/privacy_sandbox/privacy_sandbox_service_impl_unittest.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "3f040a8e3e6ec70b60d62b9f8dc8046c2799b18f",
+                    "new_mode": 33188,
+                    "new_path": "components/privacy_sandbox/privacy_sandbox_features.cc",
+                    "old_id": "0b83a831f5678abec68fbc607bd6ce2bcd4c0a5b",
+                    "old_mode": 33188,
+                    "old_path": "components/privacy_sandbox/privacy_sandbox_features.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "b9a841ff0cfa389665cd9fb7961d4b4fea8e6608",
+                    "new_mode": 33188,
+                    "new_path": "components/privacy_sandbox/privacy_sandbox_features.h",
+                    "old_id": "f61bb4a4f95f45808d25d104f88a8505d376e4af",
+                    "old_mode": 33188,
+                    "old_path": "components/privacy_sandbox/privacy_sandbox_features.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "71a16ecf088366f587d6600f1389a86952bbb6b1",
+                    "new_mode": 33188,
+                    "new_path": "components/privacy_sandbox/privacy_sandbox_test_util.cc",
+                    "old_id": "8b3cb80df80b2698b7dd45341142626615f370a3",
+                    "old_mode": 33188,
+                    "old_path": "components/privacy_sandbox/privacy_sandbox_test_util.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "8ff901edf468c97954b0fcfa1c1520d7b1fd9a97",
+                    "new_mode": 33188,
+                    "new_path": "components/privacy_sandbox/privacy_sandbox_test_util.h",
+                    "old_id": "35b5ecd07d190e066bf857a6bdd7ddf02309157b",
+                    "old_mode": 33188,
+                    "old_path": "components/privacy_sandbox/privacy_sandbox_test_util.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "21d7456545e6269faea2ad178ba7e9d5aca9b2b9",
+                    "new_mode": 33188,
+                    "new_path": "components/privacy_sandbox/privacy_sandbox_test_util_unittest.cc",
+                    "old_id": "a8f8193c600144976992d0bb08386138796e213f",
+                    "old_mode": 33188,
+                    "old_path": "components/privacy_sandbox/privacy_sandbox_test_util_unittest.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "irfedorova@google.com",
+                "name": "Irina",
+                "time": "Thu May 16 16:06:13 2024"
+            },
+            "commit": "e3af93da40f5f4d5bb02338c85753dea45b5bd72",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:06:13 2024"
+            },
+            "message": "kiosk: Create browser tests for NewWindowsInKioskAllowed\n\nTests are checking that new popup browser windows are allowed only when\n`NewWindowsInKioskAllowed` is enabled. Regular new browsers are always\nautomatically closed.\n\nBug: b/263455248\nChange-Id: Ia28155a913af99c09d4da4c6a5d93935e6c2e33c\nTests: WebKioskTest.*\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5543931\nReviewed-by: Jeroen Dhollander <jeroendh@google.com>\nCommit-Queue: Irina Fedorova <irfedorova@google.com>\nCr-Commit-Position: refs/heads/main@{#1301991}\n",
+            "parents": [
+                "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d"
+            ],
+            "tree": "f954424c9ed89ec80ae2cfbd5b59ee24d0c179fc",
+            "tree_diff": [
+                {
+                    "new_id": "56335714928d412af03c63785f8ce13695ad9f3d",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ash/login/app_mode/test/web_kiosk_browsertest.cc",
+                    "old_id": "996699eefc36c611058f71a970a4488a0749fc9a",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ash/login/app_mode/test/web_kiosk_browsertest.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "wpt-autoroller@chops-service-accounts.iam.gserviceaccount.com",
+                "name": "Chromium WPT Sync",
+                "time": "Thu May 16 16:05:51 2024"
+            },
+            "commit": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:05:51 2024"
+            },
+            "message": "Import wpt@044beefe2fe9706c899bd503c5953abf07546fc0\n\nhttps://github.com/web-platform-tests/wpt/compare/bc6f2e351...044beefe2\n\nUsing wpt-import in Chromium f6151d43c3052c3578a99d36bef2655af1086b03.\nWith Chromium commits locally applied on WPT:\n  9f4122f28f \"Support framesets and frames in remove-context-helper.\"\n\nNote to gardeners: This CL imports external tests and adds expectations\nfor those tests; if this CL is large and causes a few new failures,\nplease fix the failures by adding new lines to TestExpectations rather\nthan reverting. See:\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/testing/web_platform_tests.md\n\nDirectory owners for changes in this CL:\ndrott@chromium.org, kojii@chromium.org:\n  external/wpt/css/css-fonts\nnzolghadr@chromium.org, mustaq@chromium.org:\n  external/wpt/pointerevents\n\nNOAUTOREVERT=true\n\nNo-Export: true\nValidate-Test-Flakiness: skip\nCq-Include-Trybots: luci.chromium.try:linux-blink-rel\nChange-Id: I5f07659b8eef60ae836dff1b4a9a4a154ee099a7\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5543561\nReviewed-by: Weizhong Xia <weizhong@google.com>\nCommit-Queue: Weizhong Xia <weizhong@google.com>\nAuto-Submit: WPT Autoroller <wpt-autoroller@chops-service-accounts.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1301990}\n",
+            "parents": [
+                "e2ceffa474f0d613e59c820249bd7b3401f8bb19"
+            ],
+            "tree": "c51a949f0a01dc120afb003379462ab17c4acab0",
+            "tree_diff": [
+                {
+                    "new_id": "bb6a944910c694a81cc3a46276af339b30849dae",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/TestExpectations",
+                    "old_id": "c06023f812ca70ceb67ae043ca7034ace65cb0b3",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/TestExpectations",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "096ae4e2590d403b077f668bba2c033182ec0a80",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/WPT_BASE_MANIFEST_8.json",
+                    "old_id": "e653efcd6f0ca33a7a7f5ed5fb095d1a9e5877cd",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/WPT_BASE_MANIFEST_8.json",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "a3a0a88ba68c8fcc1f8b00054d7b12bc08d4b7af",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/css/css-fonts/parsing/font-palette-values-invalid.html",
+                    "old_id": "b93a48fb37df58702d50f05fb9f745749ddb3a25",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/css/css-fonts/parsing/font-palette-values-invalid.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "328e9a7dbf116f11a372ef72bd436c19b917d23c",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/css/css-fonts/parsing/font-palette-values-valid.html",
+                    "old_id": "99fceff2344ccead12a0af0c1ab5450070311e56",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/css/css-fonts/parsing/font-palette-values-valid.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "ad2c11c6d5fca8492bc7f52bceaa15011d602037",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/notifications/getnotifications-sw.js",
+                    "old_id": "331913b99358922f7d9743a8dc49218bc93004c2",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/notifications/getnotifications-sw.js",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "31ff0b870937d5452607f4b99ae72d7db7610fe2",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/notifications/instance-checks.js",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "f08b17e15f8407ea7bef6ce47a040af9fd8db3bb",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/notifications/instance-sw.js",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "0000000000000000000000000000000000000000",
+                    "new_mode": 0,
+                    "new_path": "/dev/null",
+                    "old_id": "5ccc6cd1e3a8ea01161469fefdba562ab8eea84d",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/notifications/instance.https.html",
+                    "type": "delete"
+                },
+                {
+                    "new_id": "ba7c103048fef2111875aafb8c82eb763073c661",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/notifications/instance.https.window.js",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "49a5c60d811338cc898bc64b1cbe8b3e41c54ca8",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/notifications/resources/custom-data.js",
+                    "old_id": "b21d28a1bb390575f34206c87aae1f7fd8655fd7",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/notifications/resources/custom-data.js",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "6b418be03ed2d7c0697163b2758667172201289b",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/notifications/resources/helpers.js",
+                    "old_id": "ca44e32f7f4921011226b9647bc4ba5d76495980",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/notifications/resources/helpers.js",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "a5cb82088e85a548159a8c0ab7700700fa10b4cd",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/pointerevents/pointerevent_after_target_appended.html",
+                    "old_id": "712670d6479c819732825f8dad3609f9872001fe",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/pointerevents/pointerevent_after_target_appended.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "97a1a83fc874a780f63651d1d52589d2d0dbe22e",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/pointerevents/pointerevent_after_target_removed.html",
+                    "old_id": "b63e8b92d18d11ac979a8da2b5753bc8126d3b05",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/pointerevents/pointerevent_after_target_removed.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d060338116c415b4aaf88aec07c5443b87e205da",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/pointerevents/pointerevent_capture_mouse_and_release_and_capture_again.html",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "095b67010d45db909e318207abe2bc1ca92f976f",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/pointerevents/pointerevent_capture_touch_and_release_at_got_capture.html",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "ab0af5878de4d957337fb8284950571310a1bb19",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/shadow-dom/declarative/declarative-shadow-dom-write-to-iframe.html",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "574f2149841dd69e579bebca6efaaf25b007c255",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/webdriver/tests/bidi/external/permissions/set_permission/set_permission.py",
+                    "old_id": "18f8e6fed000fe2cc6ae04adfa0cc965b89b5edc",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/web_tests/external/wpt/webdriver/tests/bidi/external/permissions/set_permission/set_permission.py",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "b45ddb12b7e59093210dfdf55d3d9008918b0b41",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/webdriver/tests/bidi/external/permissions/set_permission/user_context.py",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "andreydav@google.com",
+                "name": "Andrey Davydov",
+                "time": "Thu May 16 16:03:41 2024"
+            },
+            "commit": "e2ceffa474f0d613e59c820249bd7b3401f8bb19",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:03:41 2024"
+            },
+            "message": "Migrate in-session confirm password dialog to class-based syntax\n\nPreparation to TypeScript migration.\n\nChange-Id: Ibf12125c9a5b92335ac62871fbddd8c6f40dbe19\nBug: b:340888430\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5541792\nReviewed-by: Renato Silva <rrsilva@google.com>\nReviewed-by: Roland Bock <rbock@google.com>\nCommit-Queue: Andrey Davydov <andreydav@google.com>\nCr-Commit-Position: refs/heads/main@{#1301989}\n",
+            "parents": [
+                "976974f2ac7d7c4cdd129fec8b36d4b573a1479d"
+            ],
+            "tree": "644fcc1d1488737e25db7b112bc93106de40786f",
+            "tree_diff": [
+                {
+                    "new_id": "c17b8f26e50ce159e467c29a22def2087bfc5fde",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/chromeos/password_change/BUILD.gn",
+                    "old_id": "78e8f0241ae953aa6855ab319bc455e92f591123",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/chromeos/password_change/BUILD.gn",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "26481a6a22c54c98f7d789e9e313375058831113",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/chromeos/password_change/confirm_password_change.html",
+                    "old_id": "60b963d20e40f6611240b6165004c4bd0caf3998",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/chromeos/password_change/confirm_password_change.html",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "0737e7ddc858c7eabfd23607eaf1241a5e987e82",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/chromeos/password_change/confirm_password_change.js",
+                    "old_id": "7e622d96120ca499c9f21a2105164254e26cbab5",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/resources/chromeos/password_change/confirm_password_change.js",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "2ab818f38c942455dec1deb29f803d7aeb74207d",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/chromeos/password_change/confirm_password_change_app.html",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "2b7d3b40cd42e34b072aaa5484806aec2989725b",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/resources/chromeos/password_change/confirm_password_change_app.js",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "6f411c7273f3f3200fb7a15aaf96457c52b48113",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/webui/ash/in_session_password_change/password_change_ui.cc",
+                    "old_id": "3173ea1ab55290e6d9d13bc1bd612e7a38b98e23",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/webui/ash/in_session_password_change/password_change_ui.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "adetaylor@chromium.org",
+                "name": "Adrian Taylor",
+                "time": "Thu May 16 16:02:27 2024"
+            },
+            "commit": "976974f2ac7d7c4cdd129fec8b36d4b573a1479d",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:02:27 2024"
+            },
+            "message": "in_process_fuzzers: single process mode libfuzzer\n\nThis is the base class for various large complex fuzzers based on the\nbrowser_test framework which involves the real (ish) renderer and\nbrowser processes.\n\nHowever, we ideally want to run them in a single process, so that\nfuzzing engines can gather coverage on all the code explored (and,\nperhaps more importantly, because firing up an additional renderer\nprocess for each test case is very slow).\n\nThis hasn't been possible with libfuzzer until now because the renderer\ncode involves unloading at least one shared object, the vulkan library\nused by Swiftshader. Unloading shared objects doesn't work with\nlibfuzzer; the coverage bitmaps for the shared object gets freed, but\ncode continues to write where they used to be.\n\nThis CL introduces a shim which prevents us from running dlclose() in\nlibfuzzer builds.\n\nCq-Include-Trybots: luci.chromium.try:linux-centipede-asan-rel\nCq-Include-Trybots: luci.chromium.try:linux-libfuzzer-asan-rel\nCq-Include-Trybots: luci.chromium.try:win-libfuzzer-asan-rel\nBug: 40051117\nChange-Id: Ia61845342e9f0369574ac17fe79e53796e80127a\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5542427\nReviewed-by: Paul Semel <paulsemel@chromium.org>\nReviewed-by: Jonathan Metzman <metzman@chromium.org>\nCommit-Queue: Adrian Taylor <adetaylor@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1301988}\n",
+            "parents": [
+                "b552ff764337053a87a5ddeff82b082893210f48"
+            ],
+            "tree": "cb815a6e0df28302e7bb0c104474ec708ede2871",
+            "tree_diff": [
+                {
+                    "new_id": "c613687ae1b1f826dbb1b07ddd77aa00c82b6f8b",
+                    "new_mode": 33188,
+                    "new_path": "build/config/sanitizers/BUILD.gn",
+                    "old_id": "c45cffedfe035dd1d198f4d435f74c617d37434a",
+                    "old_mode": 33188,
+                    "old_path": "build/config/sanitizers/BUILD.gn",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "53e2aca552c2116309362a28fc6541a78a1963c0",
+                    "new_mode": 33188,
+                    "new_path": "build/sanitizers/dlcloseshim.c",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "2f3e91fded3e092e40c709412c9c73e3a2daff63",
+                    "new_mode": 33188,
+                    "new_path": "chrome/test/fuzzing/in_process_fuzzer.cc",
+                    "old_id": "53d907e688ad80e03669768268aa4582d7fccf0d",
+                    "old_mode": 33188,
+                    "old_path": "chrome/test/fuzzing/in_process_fuzzer.cc",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "jlebel@chromium.org",
+                "name": "J\u00e9r\u00f4me Lebel",
+                "time": "Thu May 16 16:02:18 2024"
+            },
+            "commit": "b552ff764337053a87a5ddeff82b082893210f48",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 16:02:18 2024"
+            },
+            "message": "[iOS] Signin state needs to trigger reauth dialog\n\nIf the consentn level is sign-in only, the reauth infobar needs to\ntriggered.\n\nBug: 40066949\nChange-Id: Id4283bee706bb76f1437047b7c732ae660c34689\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5499305\nReviewed-by: Mihai Sardarescu <msarda@chromium.org>\nCode-Coverage: findit-for-me@appspot.gserviceaccount.com <findit-for-me@appspot.gserviceaccount.com>\nAuto-Submit: J\u00e9r\u00f4me Lebel <jlebel@chromium.org>\nCommit-Queue: J\u00e9r\u00f4me Lebel <jlebel@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1301987}\n",
+            "parents": [
+                "b066d53be5d561b3536bb6eff5658896fa4e7587"
+            ],
+            "tree": "fab22ed454e411075fb38ad05e98b1d7f5bee02c",
+            "tree_diff": [
+                {
+                    "new_id": "4605baf3a10c0462cd6590b8e2c69ff663aa99fe",
+                    "new_mode": 33188,
+                    "new_path": "ios/chrome/browser/settings/model/sync/utils/sync_util.mm",
+                    "old_id": "e0b3f0c877f7b0e7af1277eca285f143ba1d5791",
+                    "old_mode": 33188,
+                    "old_path": "ios/chrome/browser/settings/model/sync/utils/sync_util.mm",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "elklm@chromium.org",
+                "name": "Elias Klim",
+                "time": "Thu May 16 15:58:54 2024"
+            },
+            "commit": "b066d53be5d561b3536bb6eff5658896fa4e7587",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Thu May 16 15:58:54 2024"
+            },
+            "message": "[LHS] Fix blocked on system level overrides in-use indicator\n\nBug: 340839348\nChange-Id: Ic1fb7f6466fcb0560e968d0ce1dc32325f8f436d\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5542426\nReviewed-by: Christian Dullweber <dullweber@chromium.org>\nCommit-Queue: Elias Klim <elklm@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1301986}\n",
+            "parents": [
+                "c4141e8a430321f72e9650c1fb16d19088272864"
+            ],
+            "tree": "0acebd2fe31b4046a56c70356e13ec3e3f7302d8",
+            "tree_diff": [
+                {
+                    "new_id": "ac05c924203d27fa9218a87f84fba502c05e67f5",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/content_settings/page_specific_content_settings_delegate.cc",
+                    "old_id": "ffbd0398c0c4310934945995029075a668e6eb85",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/content_settings/page_specific_content_settings_delegate.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "864fdfc99ccfe229e79c18f823753f3ffbcb7df3",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/content_settings/page_specific_content_settings_delegate.h",
+                    "old_id": "395b947d3997d1801e418f87283f1392cc5501cc",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/content_settings/page_specific_content_settings_delegate.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "f5ab165bb68eb29fb10763b3ec688794e7d41be0",
+                    "new_mode": 33188,
+                    "new_path": "components/content_settings/browser/page_specific_content_settings.cc",
+                    "old_id": "43bf4a7561dbb9f3bfb6a7674190f7163b5509d8",
+                    "old_mode": 33188,
+                    "old_path": "components/content_settings/browser/page_specific_content_settings.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c0576db72292dd80e84608838b648e0f1eebf819",
+                    "new_mode": 33188,
+                    "new_path": "components/content_settings/browser/page_specific_content_settings.h",
+                    "old_id": "6eee061174da4a8bf45b46e3dc1f71a08097830c",
+                    "old_mode": 33188,
+                    "old_path": "components/content_settings/browser/page_specific_content_settings.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "22d4a20e69aaadfff3bdf5df2594dfb14ab7672c",
+                    "new_mode": 33188,
+                    "new_path": "components/content_settings/browser/test_page_specific_content_settings_delegate.cc",
+                    "old_id": "717be7430f9537e4d85c9db6a53ad5b28617e6a1",
+                    "old_mode": 33188,
+                    "old_path": "components/content_settings/browser/test_page_specific_content_settings_delegate.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "6a016317ada4b885cd6b781d18101550f7f043b0",
+                    "new_mode": 33188,
+                    "new_path": "components/content_settings/browser/test_page_specific_content_settings_delegate.h",
+                    "old_id": "da882a83dd5f314e2794fcc91697934054034524",
+                    "old_mode": 33188,
+                    "old_path": "components/content_settings/browser/test_page_specific_content_settings_delegate.h",
+                    "type": "modify"
+                }
+            ]
+        }
+    ]
+}

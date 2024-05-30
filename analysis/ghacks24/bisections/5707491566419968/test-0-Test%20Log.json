@@ -1,0 +1,29 @@
+java.lang.AssertionError: org.chromium.base.test.util.CriteriaNotSatisfiedException: org.chromium.base.test.util.CriteriaNotSatisfiedException: Expected: is <-1>
+     but: was <-854533>
+	at org.chromium.base.test.util.CriteriaHelper.pollThreadInternal(CriteriaHelper.java:123)
+	at org.chromium.base.test.util.CriteriaHelper.pollInstrumentationThread(CriteriaHelper.java:85)
+	at org.chromium.base.test.util.CriteriaHelper.pollUiThread(CriteriaHelper.java:259)
+	at org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest.waitForStatusBarColor(StatusBarColorControllerTest.java:594)
+	at org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest.testStatusBarColorNtp(StatusBarColorControllerTest.java:220)
+	... 48 trimmed
+Caused by: org.chromium.base.test.util.CriteriaNotSatisfiedException: org.chromium.base.test.util.CriteriaNotSatisfiedException: Expected: is <-1>
+     but: was <-854533>
+	at org.chromium.base.test.util.CriteriaHelper.lambda$pollUiThread$2(CriteriaHelper.java:273)
+	at org.chromium.base.test.util.CriteriaHelper.pollThreadInternal(CriteriaHelper.java:112)
+	... 53 more
+Caused by: org.chromium.base.test.util.CriteriaNotSatisfiedException: Expected: is <-1>
+     but: was <-854533>
+	at org.chromium.base.test.util.Criteria.checkThat(Criteria.java:54)
+	at org.chromium.base.test.util.Criteria.checkThat(Criteria.java:30)
+	at org.chromium.chrome.browser.ui.system.StatusBarColorControllerTest.lambda$waitForStatusBarColor$20(StatusBarColorControllerTest.java:596)
+	at org.chromium.base.test.util.CriteriaHelper.lambda$pollUiThread$1(CriteriaHelper.java:265)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.os.MessageQueue.nativePollOnce(Native Method)
+	at android.os.MessageQueue.next(MessageQueue.java:326)
+	at android.os.Looper.loop(Looper.java:160)
+	at android.app.ActivityThread.main(ActivityThread.java:6718)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:858)
+

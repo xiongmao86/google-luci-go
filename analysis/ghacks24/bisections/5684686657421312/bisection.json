@@ -1,0 +1,571 @@
+{
+    "analysisId": "5684686657421312",
+    "builder": {
+        "bucket": "ci",
+        "builder": "ios-simulator-noncq",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-16T16:25:36.909069Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "d291751ad49b35720b6928527d0b876b8a247a25",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "CULPRIT_HAS_COMMENT"
+            }
+        ],
+        "reviewTitle": "Make SyncTransportDataPrefs account-keyed",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537450",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747759660536070369",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "f74d3e75e5e0cff7e6b30adc11e3727a36fbab9a",
+                    "position": 1301869,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:15:07.860609Z",
+                "endTime": "2024-05-16T20:54:02.011031Z",
+                "index": "19",
+                "reportTime": "2024-05-16T20:52:36.744613Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T20:16:10.276986Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747759661946883169",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d291751ad49b35720b6928527d0b876b8a247a25",
+                    "position": 1301870,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:15:06.514341Z",
+                "endTime": "2024-05-16T20:55:10.687859Z",
+                "index": "18",
+                "reportTime": "2024-05-16T20:53:47.698963Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T20:13:13.477139Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "c98299f1379f227bbde97b5a7328aaae1e8d1489",
+        "position": 1301888,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-16T20:53:48.074663Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "c98299f1379f227bbde97b5a7328aaae1e8d1489",
+                    "commitTime": "2024-05-16T12:17:09Z",
+                    "position": "1301888",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543323"
+                },
+                {
+                    "commit": "4af4eb7efe7e34f46929a19d8ca1e8f1a409dbe5",
+                    "commitTime": "2024-05-16T12:14:42Z",
+                    "position": "1301887",
+                    "reviewTitle": "Roll androidx from boqwrBEk7n2uyvEyO... to FO4eJj476ywC9k8yC...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541678"
+                },
+                {
+                    "commit": "8408268ba7de448e0ab0852cf5097896e50d0ce3",
+                    "commitTime": "2024-05-16T12:08:30Z",
+                    "position": "1301886",
+                    "reviewTitle": "Enable CDP tests after a v8 roll",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540606"
+                },
+                {
+                    "commit": "0170c543796e757c0c1aae5a31f52eeb9910f95b",
+                    "commitTime": "2024-05-16T12:03:53Z",
+                    "position": "1301885",
+                    "reviewTitle": "Privacy guide: reenable fragments test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538738"
+                },
+                {
+                    "commit": "fb09381e04427f5a473b37ba8451171bc12d1b72",
+                    "commitTime": "2024-05-16T12:00:33Z",
+                    "position": "1301884",
+                    "reviewTitle": "Fix crash from multi-window tabswitcher message bug.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542731"
+                },
+                {
+                    "commit": "2bfb017c75ad08bc2f8c5e500b8df0246696befc",
+                    "commitTime": "2024-05-16T12:00:24Z",
+                    "position": "1301883",
+                    "reviewTitle": "Disable flaky TabObserverRegistrarTest#testObserveActiveTab",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538523"
+                },
+                {
+                    "commit": "aa8dbada13804c96f1476e8eb6d3ba4441dc6bd2",
+                    "commitTime": "2024-05-16T11:55:14Z",
+                    "position": "1301882",
+                    "reviewTitle": "[Android] Fix history sync protrait layout issue",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538048"
+                },
+                {
+                    "commit": "97dfc5f6b8d3bcaaeff5ea6ade4c10a8a05e3d54",
+                    "commitTime": "2024-05-16T11:55:06Z",
+                    "position": "1301881",
+                    "reviewTitle": "[Uno-d] Restrict access to OAuth2 scopes if signed out",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537894"
+                },
+                {
+                    "commit": "46c3f9213bfb040fd03e20685f3af185fc1d968b",
+                    "commitTime": "2024-05-16T11:54:06Z",
+                    "position": "1301880",
+                    "reviewTitle": "[SHoA] Remaining permissions bridge methods",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541901"
+                },
+                {
+                    "commit": "8d35c5940d7833c2cea35190c6ea05b197ebe496",
+                    "commitTime": "2024-05-16T11:53:58Z",
+                    "position": "1301879",
+                    "reviewTitle": "[Permission] Add pixel tests to test permission prompts with long origin",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538183"
+                },
+                {
+                    "commit": "2c1b8f08f842d90bb65e30cd9c0a40d40e1efd17",
+                    "commitTime": "2024-05-16T11:50:47Z",
+                    "position": "1301878",
+                    "reviewTitle": "[OOBE] - Reverse check condition in OOBEAppsService",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541805"
+                },
+                {
+                    "commit": "90b14675bcff61e8e666faf779753f0f5fd9e8cd",
+                    "commitTime": "2024-05-16T11:42:38Z",
+                    "position": "1301877",
+                    "reviewTitle": "[UNO] Fix crash caused by access of invalid form manager",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526467"
+                },
+                {
+                    "commit": "2a6a675b7ccb5ce596adfba91bf362cc55672507",
+                    "commitTime": "2024-05-16T11:40:56Z",
+                    "position": "1301876",
+                    "reviewTitle": "[UNOp2][Signin] Invert email visibility in history opt-in footer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541894"
+                },
+                {
+                    "commit": "9b8f3a2cd96f2bbf0d5f2fc7a1139c26e8a385b8",
+                    "commitTime": "2024-05-16T11:38:24Z",
+                    "position": "1301875",
+                    "reviewTitle": "policy: give better error for missing entry in policies.yaml",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542733"
+                },
+                {
+                    "commit": "c801232f62724b361e88ed16ed0c58acf29da016",
+                    "commitTime": "2024-05-16T11:34:39Z",
+                    "position": "1301874",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from 92c019c4e0a5 to 8f3b440951a3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543210"
+                },
+                {
+                    "commit": "9acfd1c30f52589604af356861dcb4d5bd73ed65",
+                    "commitTime": "2024-05-16T11:32:34Z",
+                    "position": "1301873",
+                    "reviewTitle": "Roll ANGLE from 8884cf06d82d to 0f1c8ac67a13 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543798"
+                },
+                {
+                    "commit": "96f582d34cd72afac5a97bf1f50e9712cf639dcc",
+                    "commitTime": "2024-05-16T11:30:42Z",
+                    "position": "1301872",
+                    "reviewTitle": "Roll eDistantObject from 1f304335c060 to 2762c7a491ce (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544020"
+                },
+                {
+                    "commit": "29b2658ab0f04c0a5fe9141b443d371d909e0710",
+                    "commitTime": "2024-05-16T11:25:32Z",
+                    "position": "1301871",
+                    "reviewTitle": "Roll V8 from 92be807eabcc to ccca0bfaca10 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543999"
+                },
+                {
+                    "commit": "d291751ad49b35720b6928527d0b876b8a247a25",
+                    "commitTime": "2024-05-16T11:24:58Z",
+                    "position": "1301870",
+                    "reviewTitle": "Make SyncTransportDataPrefs account-keyed",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537450"
+                },
+                {
+                    "commit": "f74d3e75e5e0cff7e6b30adc11e3727a36fbab9a",
+                    "commitTime": "2024-05-16T11:22:39Z",
+                    "position": "1301869",
+                    "reviewTitle": "Roll Projector App from xHlumul0yk4UtyXiy... to 4uLJjkMfg9EeHbtwB...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543644"
+                },
+                {
+                    "commit": "3b067040ecbdae4a9a3af62e765d85b4862b42be",
+                    "commitTime": "2024-05-16T11:21:13Z",
+                    "position": "1301868",
+                    "reviewTitle": "Remove ParseSingleValueFromRange() entirely.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538392"
+                },
+                {
+                    "commit": "96319f3d6de04e8a85f49f8b0bb970d14caa6195",
+                    "commitTime": "2024-05-16T11:20:53Z",
+                    "position": "1301867",
+                    "reviewTitle": "Convert the remaining longhands to the streaming parser.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538391"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "73c9a5354525f394bced4bfe05ee7e130b9f8d66",
+                "commitTime": "2024-05-16T11:17:03Z",
+                "position": "1301866",
+                "reviewTitle": "Sync: Various small cleanups",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541799"
+            }
+        },
+        "endTime": "2024-05-16T18:15:06.033752Z",
+        "reruns": [
+            {
+                "bbid": "8747766542956793249",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "97dfc5f6b8d3bcaaeff5ea6ade4c10a8a05e3d54",
+                    "position": 1301881,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T16:25:44.272818Z",
+                "endTime": "2024-05-16T17:42:08.392870Z",
+                "index": "7",
+                "reportTime": "2024-05-16T17:40:43.763844Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:17:24.796141Z"
+            },
+            {
+                "bbid": "8747766541977317073",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c801232f62724b361e88ed16ed0c58acf29da016",
+                    "position": 1301874,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T16:25:45.206269Z",
+                "endTime": "2024-05-16T17:38:27.493652Z",
+                "index": "14",
+                "reportTime": "2024-05-16T17:37:02.639183Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:13:18.882064Z"
+            },
+            {
+                "bbid": "8747762056396001793",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d291751ad49b35720b6928527d0b876b8a247a25",
+                    "position": 1301870,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T17:37:02.990596Z",
+                "endTime": "2024-05-16T17:57:22.623301Z",
+                "index": "18",
+                "reportTime": "2024-05-16T17:55:56.933677Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:38:36.525219Z"
+            },
+            {
+                "bbid": "8747761824395671137",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "96f582d34cd72afac5a97bf1f50e9712cf639dcc",
+                    "position": 1301872,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T17:40:44.242924Z",
+                "endTime": "2024-05-16T18:01:22.166797Z",
+                "index": "16",
+                "reportTime": "2024-05-16T18:00:00.124498Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "unexpectedCount": "1",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:42:17.408358Z"
+            },
+            {
+                "bbid": "8747760867109728129",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "3b067040ecbdae4a9a3af62e765d85b4862b42be",
+                    "position": 1301868,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T17:55:57.181084Z",
+                "endTime": "2024-05-16T18:10:00.212521Z",
+                "index": "20",
+                "reportTime": "2024-05-16T18:08:35.659634Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:57:31.149542Z"
+            },
+            {
+                "bbid": "8747760612124244401",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "f74d3e75e5e0cff7e6b30adc11e3727a36fbab9a",
+                    "position": 1301869,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:00:00.354520Z",
+                "endTime": "2024-05-16T18:16:26.866290Z",
+                "index": "19",
+                "reportTime": "2024-05-16T18:15:05.840054Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "variantHash": "381c212e219ff6ac"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                            "variantHash": "b269983ce4e68f61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:01:32.191034Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-16T16:25:37.376423Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "d291751ad49b35720b6928527d0b876b8a247a25",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "CULPRIT_HAS_COMMENT"
+                }
+            ],
+            "reviewTitle": "Make SyncTransportDataPrefs account-keyed",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537450",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747759660536070369",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "f74d3e75e5e0cff7e6b30adc11e3727a36fbab9a",
+                        "position": 1301869,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T18:15:07.860609Z",
+                    "endTime": "2024-05-16T20:54:02.011031Z",
+                    "index": "19",
+                    "reportTime": "2024-05-16T20:52:36.744613Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                                "variantHash": "381c212e219ff6ac"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                                "variantHash": "b269983ce4e68f61"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T20:16:10.276986Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747759661946883169",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "d291751ad49b35720b6928527d0b876b8a247a25",
+                        "position": 1301870,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T18:15:06.514341Z",
+                    "endTime": "2024-05-16T20:55:10.687859Z",
+                    "index": "18",
+                    "reportTime": "2024-05-16T20:53:47.698963Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                                "unexpectedCount": "1",
+                                "variantHash": "381c212e219ff6ac"
+                            },
+                            {
+                                "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+                                "unexpectedCount": "1",
+                                "variantHash": "b269983ce4e68f61"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T20:13:13.477139Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747782089764841361",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "73c9a5354525f394bced4bfe05ee7e130b9f8d66",
+        "position": 1301866,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-16T16:25:37.155269Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T12:00:00Z",
+            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+            "variant": {
+                "def": {
+                    "builder": "ios-simulator-noncq",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_ui_eg2tests_module iPad Pro (12.9-inch) (6th generation) 16.4"
+                }
+            },
+            "variantHash": "381c212e219ff6ac"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T12:00:00Z",
+            "startUnexpectedResultRate": 0.0012953368,
+            "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+            "variant": {
+                "def": {
+                    "builder": "ios-simulator-noncq",
+                    "os": "Mac-13|Mac-14",
+                    "test_suite": "ios_chrome_ui_eg2tests_module iPad Pro (12.9-inch) (6th generation) 17.4"
+                }
+            },
+            "variantHash": "b269983ce4e68f61"
+        }
+    ]
+}

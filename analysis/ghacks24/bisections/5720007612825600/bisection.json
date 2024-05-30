@@ -1,0 +1,711 @@
+{
+    "analysisId": "5720007612825600",
+    "builder": {
+        "bucket": "ci",
+        "builder": "linux-cfm-rel",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-28T22:34:32.177957Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "6c7cb437d853cd48fc40b4ef4ae0b1125d3e9c54",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "Default-enable NotReachedIsFatal",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577935",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8746652911973043361",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ecc6b88270e40f70e85a55d949d143a347bb5024",
+                    "position": 1307034,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T23:26:25.539272Z",
+                "endTime": "2024-05-28T23:54:33.112404Z",
+                "index": "15",
+                "reportTime": "2024-05-28T23:54:12.945442Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "variantHash": "2f119972c17400eb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T23:26:32.423943Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8746652912699266337",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "6c7cb437d853cd48fc40b4ef4ae0b1125d3e9c54",
+                    "position": 1307035,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T23:26:24.846857Z",
+                "endTime": "2024-05-28T23:53:44.301792Z",
+                "index": "14",
+                "reportTime": "2024-05-28T23:53:15.172006Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "variantHash": "2f119972c17400eb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T23:26:31.164723Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "4975d887f4a2c3328ce7bd118b09f9c104a9f5d2",
+        "position": 1307049,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-28T23:54:13.219548Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "4975d887f4a2c3328ce7bd118b09f9c104a9f5d2",
+                    "commitTime": "2024-05-28T21:29:20Z",
+                    "position": "1307049",
+                    "reviewTitle": "Remove ChromeOSHoldingSpaceWallpaperNudge fieldtrial testing config.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577937"
+                },
+                {
+                    "commit": "6126ab06ba9ae26b4eaf451467c386bfc142c8ed",
+                    "commitTime": "2024-05-28T21:28:29Z",
+                    "position": "1307048",
+                    "reviewTitle": "Roll src/third_party/libaom/source/libaom/ 0f766c110..249c4c48d (20 commits)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576850"
+                },
+                {
+                    "commit": "dab823ccbda1fc78d2de46ed24119afbffc94b91",
+                    "commitTime": "2024-05-28T21:28:08Z",
+                    "position": "1307047",
+                    "reviewTitle": "[Default Nav Transition]Smooth transition from screenshot to native view",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5420433"
+                },
+                {
+                    "commit": "ca350806c98d1712ffe2da4a897672f8df02683c",
+                    "commitTime": "2024-05-28T21:27:22Z",
+                    "position": "1307046",
+                    "reviewTitle": "[media] IsMultiPlaneFormatForHardwareVideoEnabled always returns true",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577176"
+                },
+                {
+                    "commit": "bbcb528f6aaf4462a5eb19d47714b32f882033cf",
+                    "commitTime": "2024-05-28T21:26:40Z",
+                    "position": "1307045",
+                    "reviewTitle": "p13n: skip Sea Pen policy check for internal Googlers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576848"
+                },
+                {
+                    "commit": "7f30fd91c93033d4e9ccfe87cc80ec4a74100c00",
+                    "commitTime": "2024-05-28T21:26:15Z",
+                    "position": "1307044",
+                    "reviewTitle": "[SubresourceCleanup] Remove DatabaseManager::CanCheckRequestDestination",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5560394"
+                },
+                {
+                    "commit": "0815108d464bdb69b23c9d25f84359657eef469f",
+                    "commitTime": "2024-05-28T21:23:49Z",
+                    "position": "1307043",
+                    "reviewTitle": "Initialize 'is_initialized_' to false in ProductSpecificationsService",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5578498"
+                },
+                {
+                    "commit": "1b0d8467a1de3a3266b8b64d1639e97f4211d03d",
+                    "commitTime": "2024-05-28T21:22:59Z",
+                    "position": "1307042",
+                    "reviewTitle": "[ChromeVox] Convert TreeDumper to TypeScript",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569993"
+                },
+                {
+                    "commit": "2652d5cc9c0a061924e6a25eca0b8df0a5f913ec",
+                    "commitTime": "2024-05-28T21:22:42Z",
+                    "position": "1307041",
+                    "reviewTitle": "Extend Download.Bubble.ToolbarButtonClickToFullViewShownLatency to 2024-10-16",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577859"
+                },
+                {
+                    "commit": "71d718df2b14287c5ff374161da0acb998a8ead0",
+                    "commitTime": "2024-05-28T21:21:51Z",
+                    "position": "1307040",
+                    "reviewTitle": "Update history_document.proto to match the server version.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564707"
+                },
+                {
+                    "commit": "6fd1bd3f225d47ddfa6edc5d54bcd520a888b488",
+                    "commitTime": "2024-05-28T21:21:35Z",
+                    "position": "1307039",
+                    "reviewTitle": "Roll ios_internal from 08b4830a4b33 to db381532ad1b",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5578207"
+                },
+                {
+                    "commit": "acd40b2841217ddcf04dafad0bbe2be52079fea6",
+                    "commitTime": "2024-05-28T21:20:43Z",
+                    "position": "1307038",
+                    "reviewTitle": "[gpu] Use structured bindings for map loop in OzoneImageBacking",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577754"
+                },
+                {
+                    "commit": "de16a6c43fc8f2cb3b9df53e13c9be89ccba56ed",
+                    "commitTime": "2024-05-28T21:20:26Z",
+                    "position": "1307037",
+                    "reviewTitle": "Fix default-constructor uses of Widget::InitParams in //ui/views.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577972"
+                },
+                {
+                    "commit": "6fe6d1470c2197f49a54d3eaf82fdda68badcc0c",
+                    "commitTime": "2024-05-28T21:17:38Z",
+                    "position": "1307036",
+                    "reviewTitle": "Reland \"Add UBSan and MSan suppressions to analyze exclusion list\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5575975"
+                },
+                {
+                    "commit": "6c7cb437d853cd48fc40b4ef4ae0b1125d3e9c54",
+                    "commitTime": "2024-05-28T21:16:58Z",
+                    "position": "1307035",
+                    "reviewTitle": "Default-enable NotReachedIsFatal",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577935"
+                },
+                {
+                    "commit": "ecc6b88270e40f70e85a55d949d143a347bb5024",
+                    "commitTime": "2024-05-28T21:16:30Z",
+                    "position": "1307034",
+                    "reviewTitle": "Add thread time histogram to passage embeddings generation.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576846"
+                },
+                {
+                    "commit": "41641aa47432f0a32f0d644ccbe3746ea2026893",
+                    "commitTime": "2024-05-28T21:11:42Z",
+                    "position": "1307033",
+                    "reviewTitle": "Enable field trial config when running with headless shell",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576754"
+                },
+                {
+                    "commit": "306f0a70876a4a0a8d64d2ad38f0e5207d0f52c5",
+                    "commitTime": "2024-05-28T21:09:03Z",
+                    "position": "1307032",
+                    "reviewTitle": "Roll Chromium Variations from 8a9e6798881b to 245a80321124 (47 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5578514"
+                },
+                {
+                    "commit": "2e4d2825c53be0c362f7f5022d678384faefc2c6",
+                    "commitTime": "2024-05-28T21:08:40Z",
+                    "position": "1307031",
+                    "reviewTitle": "Clank Activity Type Storage Metrics - Segment Enum, Count, and Percentages",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5502552"
+                },
+                {
+                    "commit": "2d9a14904247d735359c6e0aa5f30b403f740996",
+                    "commitTime": "2024-05-28T21:07:55Z",
+                    "position": "1307030",
+                    "reviewTitle": "[PWA] Fix crash in RunOnOsLoginCommand for non existent web apps",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576295"
+                },
+                {
+                    "commit": "82df6f439595d414d5bf52321923fda8e2f1474a",
+                    "commitTime": "2024-05-28T21:07:32Z",
+                    "position": "1307029",
+                    "reviewTitle": "Add new HubTabSwitcher PublicTransit renderer test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545500"
+                },
+                {
+                    "commit": "c94582ae6bad284d88562e8975605bda50f6c46c",
+                    "commitTime": "2024-05-28T21:05:41Z",
+                    "position": "1307028",
+                    "reviewTitle": "Android: Make on-device tests not ignore exceptions in @AfterClass",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570741"
+                },
+                {
+                    "commit": "87e9422b71c677a1536b513decf278177a8ca9ea",
+                    "commitTime": "2024-05-28T21:05:21Z",
+                    "position": "1307027",
+                    "reviewTitle": "Add V2 birch weather provider",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551840"
+                },
+                {
+                    "commit": "c05a30cd9b2ce52b0814b28f6a7a36a27aa6f5b7",
+                    "commitTime": "2024-05-28T21:04:25Z",
+                    "position": "1307026",
+                    "reviewTitle": "[Tab Groups] Fix focus stuck on title edit",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5576738"
+                },
+                {
+                    "commit": "8bac37dff5d2b435b837f011c2e50e9d732ad8ab",
+                    "commitTime": "2024-05-28T21:04:13Z",
+                    "position": "1307025",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577959"
+                },
+                {
+                    "commit": "0e0f224ff5452b845ab6db4298e3e44857360efc",
+                    "commitTime": "2024-05-28T21:03:17Z",
+                    "position": "1307024",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577997"
+                },
+                {
+                    "commit": "4290eaa0a5d75d235936d86033642eb06239db2d",
+                    "commitTime": "2024-05-28T21:03:06Z",
+                    "position": "1307023",
+                    "reviewTitle": "[Data Sharing] Adding DataSharingRequestType and NetworkTrafficAnnotationTag mappings.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555164"
+                },
+                {
+                    "commit": "19634f6e3dd8d74d2b00fd3bdaf716a07948f155",
+                    "commitTime": "2024-05-28T21:00:50Z",
+                    "position": "1307022",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from 8dd31f854813 to 26f6f7e51623",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5578203"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "990e0759e67a5b93724034fd53b19f3ce79924f5",
+                "commitTime": "2024-05-28T20:58:35Z",
+                "position": "1307021",
+                "reviewTitle": "UMA log all reasons for error::DATA_LOSS.",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570844"
+            }
+        },
+        "endTime": "2024-05-28T23:26:24.494232Z",
+        "reruns": [
+            {
+                "bbid": "8746656167485867777",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "71d718df2b14287c5ff374161da0acb998a8ead0",
+                    "position": 1307040,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T22:34:40.840596Z",
+                "endTime": "2024-05-28T23:05:49.055388Z",
+                "index": "9",
+                "reportTime": "2024-05-28T23:05:17.102785Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "unexpectedCount": "1",
+                            "variantHash": "2f119972c17400eb"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.1",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "testId": "ninja://chromeos:chromeos_unittests/VpnNetworkMetricsHelperTest.LogVpnVPNConfigurationSource",
+                            "variantHash": "2f119972c17400eb"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.2",
+                            "variantHash": "15a9116ad1456c21"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T22:34:47.266260Z"
+            },
+            {
+                "bbid": "8746656166765069953",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2e4d2825c53be0c362f7f5022d678384faefc2c6",
+                    "position": 1307031,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T22:34:41.527755Z",
+                "endTime": "2024-05-28T23:11:07.730239Z",
+                "index": "18",
+                "reportTime": "2024-05-28T23:10:47.189382Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "variantHash": "2f119972c17400eb"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.1",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chromeos:chromeos_unittests/VpnNetworkMetricsHelperTest.LogVpnVPNConfigurationSource",
+                            "variantHash": "2f119972c17400eb"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.2",
+                            "variantHash": "15a9116ad1456c21"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T22:34:48.499943Z"
+            },
+            {
+                "bbid": "8746654241865279665",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c05a30cd9b2ce52b0814b28f6a7a36a27aa6f5b7",
+                    "position": 1307026,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T23:05:17.255344Z",
+                "endTime": "2024-05-28T23:12:34.532841Z",
+                "index": "23",
+                "reportTime": "2024-05-28T23:12:16.471691Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "variantHash": "2f119972c17400eb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T23:05:56.562322Z"
+            },
+            {
+                "bbid": "8746653895682360033",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "6c7cb437d853cd48fc40b4ef4ae0b1125d3e9c54",
+                    "position": 1307035,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T23:10:47.401645Z",
+                "endTime": "2024-05-28T23:19:16.629378Z",
+                "index": "14",
+                "reportTime": "2024-05-28T23:18:54.355754Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "unexpectedCount": "1",
+                            "variantHash": "2f119972c17400eb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T23:11:15.894456Z"
+            },
+            {
+                "bbid": "8746653802123118033",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "de16a6c43fc8f2cb3b9df53e13c9be89ccba56ed",
+                    "position": 1307037,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T23:12:16.626984Z",
+                "endTime": "2024-05-28T23:20:10.297170Z",
+                "index": "12",
+                "reportTime": "2024-05-28T23:19:53.328299Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "unexpectedCount": "1",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "unexpectedCount": "1",
+                            "variantHash": "2f119972c17400eb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T23:12:42.767688Z"
+            },
+            {
+                "bbid": "8746653384586465185",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "41641aa47432f0a32f0d644ccbe3746ea2026893",
+                    "position": 1307033,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T23:18:54.820512Z",
+                "endTime": "2024-05-28T23:26:36.346827Z",
+                "index": "16",
+                "reportTime": "2024-05-28T23:26:18.078951Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "variantHash": "2f119972c17400eb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T23:19:25.202734Z"
+            },
+            {
+                "bbid": "8746653323071064465",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ecc6b88270e40f70e85a55d949d143a347bb5024",
+                    "position": 1307034,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-28T23:19:53.485059Z",
+                "endTime": "2024-05-28T23:26:42.013229Z",
+                "index": "15",
+                "reportTime": "2024-05-28T23:26:24.286634Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                            "variantHash": "15a9116ad1456c21"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                            "variantHash": "2f119972c17400eb"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-28T23:20:18.238953Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-28T22:34:32.601520Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "6c7cb437d853cd48fc40b4ef4ae0b1125d3e9c54",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "Default-enable NotReachedIsFatal",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5577935",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8746652911973043361",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "ecc6b88270e40f70e85a55d949d143a347bb5024",
+                        "position": 1307034,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-28T23:26:25.539272Z",
+                    "endTime": "2024-05-28T23:54:33.112404Z",
+                    "index": "15",
+                    "reportTime": "2024-05-28T23:54:12.945442Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                                "variantHash": "15a9116ad1456c21"
+                            },
+                            {
+                                "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                                "variantHash": "2f119972c17400eb"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-28T23:26:32.423943Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8746652912699266337",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "6c7cb437d853cd48fc40b4ef4ae0b1125d3e9c54",
+                        "position": 1307035,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-28T23:26:24.846857Z",
+                    "endTime": "2024-05-28T23:53:44.301792Z",
+                    "index": "14",
+                    "reportTime": "2024-05-28T23:53:15.172006Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+                                "unexpectedCount": "1",
+                                "variantHash": "15a9116ad1456c21"
+                            },
+                            {
+                                "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+                                "variantHash": "2f119972c17400eb"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-28T23:26:31.164723Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8746660182961323809",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "990e0759e67a5b93724034fd53b19f3ce79924f5",
+        "position": 1307021,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-28T22:34:32.361030Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T21:30:51.384872Z",
+            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+            "variant": {
+                "def": {
+                    "builder": "linux-cfm-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "15a9116ad1456c21"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T21:30:51.384872Z",
+            "testId": "ninja://chromeos:chromeos_unittests/NetworkMetricsHelperTest.VPN",
+            "variant": {
+                "def": {
+                    "builder": "linux-cfm-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chromeos_unittests"
+                }
+            },
+            "variantHash": "2f119972c17400eb"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T21:30:51.384872Z",
+            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.1",
+            "variant": {
+                "def": {
+                    "builder": "linux-cfm-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "15a9116ad1456c21"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T21:30:51.384872Z",
+            "testId": "ninja://chromeos:chromeos_unittests/VpnNetworkMetricsHelperTest.LogVpnVPNConfigurationSource",
+            "variant": {
+                "def": {
+                    "builder": "linux-cfm-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chromeos_unittests"
+                }
+            },
+            "variantHash": "2f119972c17400eb"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-28T21:30:51.384872Z",
+            "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.2",
+            "variant": {
+                "def": {
+                    "builder": "linux-cfm-rel",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "15a9116ad1456c21"
+        }
+    ]
+}

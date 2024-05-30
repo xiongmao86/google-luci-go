@@ -1,0 +1,229 @@
+[ RUN      ] RevampParameterized/OSSettingsRevampMochaTestAppParentalControlsEnabled.OsAppsPageWithAppParentalControls/OsSettingsRevampWayfindingDisabled
+2024-05-23T05:18:01.313447Z WARNING browser_tests[275791:275791]: [chrome_main_delegate.cc(742)] This is Chrome version 127.0.6497.0 (not a warning)
+2024-05-23T05:18:05.686040Z WARNING browser_tests[275791:275791]: [field_trial_util.cc(104)] Field trial config study skipped: OsSettingsRevampWayfindingStudy.Enabled (some of its features are already overridden)
+2024-05-23T05:18:05.687997Z WARNING browser_tests[275791:275791]: [field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+2024-05-23T05:18:05.972135Z WARNING browser_tests[275791:275791]: [audio_manager_linux.cc(53)] Falling back to ALSA for audio output. PulseAudio is not available or could not be initialized.
+2024-05-23T05:18:06.014553Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.014829Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.014899Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.014967Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015028Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015108Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015171Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015240Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015300Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015361Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015430Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015488Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015639Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015704Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015770Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015855Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015922Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.015995Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016061Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016123Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016192Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016276Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016342Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016399Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016460Z WARNING browser_tests[275791:275910]: [statistics_provider_impl.cc(200)] VPD tool not found: /usr/sbin/vpd
+2024-05-23T05:18:06.016631Z ERROR browser_tests[275791:275910]: [statistics_provider_impl.cc(687)] Detected invalid VPD state: 4
+2024-05-23T05:18:06.054044Z WARNING browser_tests[275932:275932]: [gpu_init.cc(337)] Starting gpu initialization.
+2024-05-23T05:18:06.097294Z VERBOSE1 browser_tests[275791:275791]: [power_event_observer.cc(252)] PowerEventObserver::PowerEventObserver lock=0, can_lock=0
+2024-05-23T05:18:06.107311Z INFO browser_tests[275791:275791]: [retroactive_pairing_detector_impl.cc(72)] RetroactivePairingDetectorImpl: No logged in user to enable retroactive pairing scenario
+2024-05-23T05:18:06.985108Z VERBOSE1 browser_tests[275791:275791]: [arc_session_manager.cc(1953)] Started expanding *.prop files
+2024-05-23T05:18:06.989212Z WARNING browser_tests[275791:275791]: [browser_manager.cc(228)] Lacros will not be prelaunched: `login-user` switch was passed
+2024-05-23T05:18:06.990309Z ERROR browser_tests[275791:275791]: [cros_events_processor.cc(23)] Failed to read reset_counter file: /var/lib/metrics/structured/reset-counter
+2024-05-23T05:18:06.991429Z WARNING browser_tests[275791:275791]: [carrier_lock_manager.cc(342)] No modem found. Manager will be disabled.
+2024-05-23T05:18:07.137454Z WARNING browser_tests[275791:275911]: [image_util.cc(32)] Failed reading file
+2024-05-23T05:18:07.168097Z WARNING browser_tests[275791:275791]: [device_settings_service.cc(419)] Ownership status is changed from kOwnershipUnknown to kOwnershipNone
+2024-05-23T05:18:07.809472Z ERROR browser_tests[275791:275791]: [lacros_selection.cc(96)] Unknown LacrosSelection policy value is passed: 
+2024-05-23T05:18:07.826115Z VERBOSE1 browser_tests[275791:275791]: [arc_util.cc(251)] ARC is not available.
+2024-05-23T05:18:08.542362Z INFO browser_tests[275791:275791]: [nearby_share_logger.cc(21)] Nearby Share logging initialized.
+2024-05-23T05:18:08.688299Z INFO browser_tests[275791:275791]: [multidevice_setup_client_factory.cc(129)] Allowed by policy. Returning new MultiDeviceSetupClientHolder
+2024-05-23T05:18:08.907635Z WARNING browser_tests[275791:275791]: [sync_appsync_optin_client.cc(59)] No user associated with current SyncService, will not be able to write opt-in file!
+2024-05-23T05:18:08.908162Z WARNING browser_tests[275791:275791]: [sync_appsync_optin_client.cc(59)] No user associated with current SyncService, will not be able to write opt-in file!
+2024-05-23T05:18:09.587526Z WARNING browser_tests[275932:275932]: [gpu_init.cc(608)] Using passthrough command decoder. NOTE: This log is to help triage feedback reports and does not by itself mean there is an issue.
+2024-05-23T05:18:09.741792Z WARNING browser_tests[275932:275932]: [gpu_memory_buffer_support_x11.cc(49)] dri3 extension not supported.
+2024-05-23T05:18:09.844249Z WARNING browser_tests[275932:275932]: [sandbox_linux.cc(430)] InitializeSandbox() called with multiple threads in process gpu-process.
+2024-05-23T05:18:09.845353Z WARNING browser_tests[275932:275932]: [gpu_main.cc(361)] gpu initialization completed init_success:1
+2024-05-23T05:18:11.467829Z ERROR browser_tests[275791:275791]: [input_method_manager_impl.cc(1158)] Failed to change keyboard layout to us
+2024-05-23T05:18:11.468814Z ERROR browser_tests[275791:275791]: [input_method_manager_impl.cc(1158)] Failed to change keyboard layout to us
+2024-05-23T05:18:11.470816Z ERROR browser_tests[275791:275791]: [input_method_manager_impl.cc(1158)] Failed to change keyboard layout to us
+2024-05-23T05:18:11.473108Z ERROR browser_tests[275791:275791]: [input_method_manager_impl.cc(1158)] Failed to change keyboard layout to us
+2024-05-23T05:18:11.624425Z ERROR browser_tests[275791:275791]: [ash_switches.cc(1425)] Provided secret key does not match with the expected one.
+2024-05-23T05:18:11.624909Z WARNING browser_tests[275791:275791]: [attestation_certificate_generator_impl.cc(89)] GenerateCertificate: User missing key pair.
+2024-05-23T05:18:11.625453Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:11.628945Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:11.630007Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:11.636133Z INFO browser_tests[275791:275791]: [eche_notification_click_handler.cc(32)] No Phone Hub interaction handler to set Eche click handler
+2024-05-23T05:18:11.638584Z INFO browser_tests[275791:275791]: [eche_signaler.cc(86)] echeapi EcheSignaler SetSystemInfoProvider
+2024-05-23T05:18:12.034027Z VERBOSE1 browser_tests[275791:275791]: [power_event_observer.cc(406)] PowerEventObserver::OnLoginStatusChanged
+2024-05-23T05:18:12.073836Z INFO browser_tests[275791:275791]: [sea_pen_wallpaper_manager.cc(334)] Begin SeaPen migration
+2024-05-23T05:18:12.080313Z ERROR browser_tests[275791:275791]: [geolocation_controller.cc(335)] No valid current geoposition and no valid cached geoposition are available. Will use default times for sunset / sunrise.
+2024-05-23T05:18:12.096921Z ERROR browser_tests[275791:275791]: [camera_hal_dispatcher_impl.cc(819)] CameraHalDispatcherImpl Error: calling SetCameraEffects without proxy_thread_ running.
+2024-05-23T05:18:12.221525Z ERROR browser_tests[275791:275791]: [camera_hal_dispatcher_impl.cc(419)] CameraProxyThread is not started. SetCameraSWPrivacySwitchState request was aborted
+2024-05-23T05:18:12.304296Z WARNING browser_tests[275791:275791]: [browser_manager.cc(1385)] Using LacrosLaunchModeAndSource 0
+2024-05-23T05:18:12.306826Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:12.328706Z WARNING browser_tests[275791:275791]: [auto_enrollment_type_checker.cc(380)] RO_VPD and RW_VPD are broken.
+2024-05-23T05:18:15.454039Z ERROR browser_tests[275936:276102]: [default_socket.cc(59)] /run/perfetto/ exists but cannot be accessed. Falling back on /tmp/  (errno: 13, Permission denied)
+2024-05-23T05:18:17.206817Z ERROR browser_tests[275791:275791]: [textfield.cc(2005)] Not implemented reached in virtual gfx::Rect views::Textfield::GetAutocorrectCharacterBounds() const
+2024-05-23T05:18:17.438500Z ERROR browser_tests[275791:275791]: [floss_dbus_client.h(864)] D-Bus is not initialized, cannot call method UnregisterAdvertiserCallback on 
+2024-05-23T05:18:17.438593Z WARNING browser_tests[275791:275791]: [floss_advertiser_client.cc(383)] CompleteUnregisterCallback: Failed to unregister callback
+2024-05-23T05:18:17.445155Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:17.464964Z VERBOSE1 browser_tests[275791:275791]: [tablet_mode_controller.cc(683)] Lid event received: Open
+2024-05-23T05:18:17.465087Z VERBOSE1 browser_tests[275791:275791]: [tablet_mode_controller.cc(703)] Tablet mode event received: Unsupported
+2024-05-23T05:18:17.465283Z VERBOSE1 browser_tests[275791:275791]: [power_event_observer.cc(286)] Obtained lid state=0
+2024-05-23T05:18:17.492894Z WARNING browser_tests[275791:275791]: [input_device_settings_metrics_manager.cc(1038)] Classification for combo device 'Xvfb keyboard' with identifier '0000:0000' is unknown.
+2024-05-23T05:18:17.676283Z WARNING browser_tests[275791:275921]: [missive_storage_module.cc(47)] Store reporting data by a Missive daemon
+2024-05-23T05:18:17.915561Z WARNING browser_tests[275791:275791]: [user_session_manager.cc(1226)] VoteForSavingPassword called for non-primary user session.
+2024-05-23T05:18:17.915907Z WARNING browser_tests[275791:275791]: [user_session_manager.cc(1226)] VoteForSavingPassword called for non-primary user session.
+2024-05-23T05:18:18.163564Z ERROR browser_tests[275791:275791]: [brightness_controller_chromeos.cc(239)] BrightnessControllerChromeos: brightness_percent has no value, so cannot set prefs.
+2024-05-23T05:18:18.177818Z WARNING browser_tests[275791:275791]: [service_connection.cc(104)] Federated Service Mojo connection closed
+2024-05-23T05:18:18.180851Z INFO browser_tests[275791:275791]: [sea_pen_wallpaper_manager.cc(388)] void ash::SeaPenWallpaperManager::BeginMigration(base::OnceCallback<bool ()>, base::OnceCallback<void (bool)>)
+2024-05-23T05:18:18.182166Z INFO browser_tests[275791:275923]: [sea_pen_wallpaper_manager.cc(66)] Skip migration as there are no files to move
+2024-05-23T05:18:18.320204Z VERBOSE1 browser_tests[275791:275791]: [full_restore_app_launch_handler.cc(474)] There is no restore data from /b/s/w/itdrr7nkdp/scoped_dirJRcfvb/user_data/test-user
+2024-05-23T05:18:18.503233Z ERROR browser_tests[275791:275921]: [arc_features_parser.cc(184)] Cannot read file /etc/arc/features.json into string.: No such file or directory (2)
+2024-05-23T05:18:18.509631Z WARNING browser_tests[275791:275921]: [cloud_external_data_manager_base.cc(211)] External data references updated
+2024-05-23T05:18:18.681386Z WARNING browser_tests[275791:275791]: [attestation_certificate_generator_impl.cc(89)] GenerateCertificate: User missing key pair.
+2024-05-23T05:18:19.324122Z ERROR browser_tests[275791:275791]: [drivefs_host.cc(318)] DriveFs mounted
+2024-05-23T05:18:19.354169Z INFO browser_tests[275791:275791]: [key_permissions_manager_impl.cc(457)] One-time key permissions migration started for token: 0.
+2024-05-23T05:18:19.437597Z WARNING browser_tests[275791:275925]: [important_file_writer.cc(189)] Failed to create temporary file to update /b/s/w/itdrr7nkdp/scoped_dirJRcfvb/user_data/.home_user/test-user/.early_prefs: No such file or directory (2)
+2024-05-23T05:18:19.611367Z INFO browser_tests[275791:275791]: [sea_pen_wallpaper_manager.cc(398)] OnMigrationComplete succeeded
+2024-05-23T05:18:19.611615Z WARNING browser_tests[275791:275791]: [wallpaper_controller_impl.cc(2444)] Failed to get user wallpaper info post SeaPen migration
+2024-05-23T05:18:19.702589Z WARNING browser_tests[275791:275791]: [chromeos_system_profile_provider.cc(240)] ArcFeatures not available on this build
+2024-05-23T05:18:19.756157Z WARNING browser_tests[275791:275910]: [important_file_writer.cc(189)] Failed to create temporary file to update /var/lib/metrics/structured/chromium/events: No such file or directory (2)
+2024-05-23T05:18:19.766044Z ERROR browser_tests[275791:275791]: [sensor_hal_dispatcher.cc(164)] Error code: kServiceNotFound, message: Cannot find service: IioSensor
+2024-05-23T05:18:20.250485Z WARNING browser_tests[275791:275791]: [floss_dbus_manager.h(99)] ClientInitializer timed out with pending clients=9
+2024-05-23T05:18:20.254227Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:20.254297Z INFO browser_tests[275791:275791]: [ble_scanner_impl.cc(107)] Update LE scan session due to power on.
+2024-05-23T05:18:20.254357Z INFO browser_tests[275791:275791]: [ble_scanner_impl.cc(107)] Update LE scan session due to power on.
+2024-05-23T05:18:20.767248Z ERROR browser_tests[275791:275791]: [fake_floss_media_client.cc(58)] Not implemented reached in virtual void ash::FakeFlossMediaClient::SetPlayerMetadata(const std::map<std::string, std::string> &)
+2024-05-23T05:18:20.767364Z ERROR browser_tests[275791:275791]: [fake_floss_media_client.cc(45)] Not implemented reached in virtual void ash::FakeFlossMediaClient::SetPlayerIdentity(const std::string &)
+2024-05-23T05:18:20.767537Z ERROR browser_tests[275791:275791]: [fake_floss_media_client.cc(40)] Not implemented reached in virtual void ash::FakeFlossMediaClient::SetPlayerPlaybackStatus(const std::string &)
+2024-05-23T05:18:20.783728Z WARNING browser_tests[275791:275791]: [owner_key_loader.cc(494)] New owner key pair was generated.
+2024-05-23T05:18:20.905991Z WARNING browser_tests[275791:275791]: [drivefs_session.cc(64)] DriveFs mount failed with error: InvalidArgument
+2024-05-23T05:18:20.906080Z ERROR browser_tests[275791:275791]: [drive_integration_service.cc(328)] Drive mount status: kInvocationFailure
+2024-05-23T05:18:20.906186Z ERROR browser_tests[275791:275791]: [drivefs_host.cc(330)] DriveFs unmounted
+2024-05-23T05:18:20.925063Z INFO browser_tests[275791:275791]: [device_address_map.cc(142)] LoadPersistedRecordsFromPrefs
+2024-05-23T05:18:21.597642Z WARNING browser_tests[275791:275924]: [important_file_writer.cc(189)] Failed to create temporary file to update /var/lib/metrics/structured/chromium/keys: No such file or directory (2)
+2024-05-23T05:18:21.979748Z ERROR browser_tests[275791:275791]: [key_permissions_manager_impl.cc(208)] Couldn't update permissions for a key: Setting key attribute value failed.
+2024-05-23T05:18:21.979836Z INFO browser_tests[275791:275791]: [key_permissions_manager_impl.cc(475)] One-time key permissions migration failed for token: 0.
+2024-05-23T05:18:24.372600Z WARNING browser_tests[275791:275791]: [device_settings_service.cc(419)] Ownership status is changed from kOwnershipNone to kOwnershipTaken
+2024-05-23T05:18:24.395245Z WARNING browser_tests[275791:275791]: [memory_kills_monitor.cc(73)] Monitoring has been started
+2024-05-23T05:18:24.913584Z ERROR browser_tests[275791:275791]: [campaigns_manager.cc(283)] Failed to load campaign component.
+2024-05-23T05:18:24.915122Z ERROR browser_tests[275791:275791]: [campaigns_manager.cc(312)] No campaign is loaded.
+2024-05-23T05:18:25.053331Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:25.129196Z ERROR browser_tests[275791:275922]: [component_loader.cc(129)] Can't load /usr/share/chromeos-assets/speech_synthesis/patts/manifest.json: Manifest file is missing or unreadable
+2024-05-23T05:18:25.130364Z ERROR browser_tests[275791:275922]: [component_loader.cc(129)] Can't load /usr/share/chromeos-assets/speech_synthesis/espeak-ng/manifest.json: Manifest file is missing or unreadable
+2024-05-23T05:18:25.166049Z INFO browser_tests[275791:275791]: [multidevice_setup_client_impl.cc(140)] Responding to GetHostStatus() with the following host = {
+  [kNoEligibleHosts]:  no device
+}
+2024-05-23T05:18:26.803197Z ERROR browser_tests[275791:275791]: [ash_switches.cc(1449)] Provided secret key does not match with the expected one.
+2024-05-23T05:18:27.265955Z ERROR browser_tests[275791:275791]: [textfield.cc(1607)] Not implemented reached in virtual size_t views::Textfield::ConfirmCompositionText(bool)
+2024-05-23T05:18:27.270594Z ERROR browser_tests[275791:275791]: [textfield.cc(2015)] Not implemented reached in virtual bool views::Textfield::SetAutocorrectRange(const gfx::Range &)
+2024-05-23T05:18:27.823463Z VERBOSE1 browser_tests[275791:275791]: [metrics_util.cc(74)] Ash system animation takes longer than usual, duration= 6833 ms
+2024-05-23T05:18:43.677427Z ERROR browser_tests[275791:275924]: [external_metrics.cc(224)] Failed to create DirReaderPosix. Cannot read per-pid uma files.
+2024-05-23T05:19:13.682111Z ERROR browser_tests[275791:275921]: [external_metrics.cc(224)] Failed to create DirReaderPosix. Cannot read per-pid uma files.
+2024-05-23T05:19:31.218168Z VERBOSE1 browser_tests[275791:275791]: [metrics_util.cc(74)] Ash system animation takes longer than usual, duration= 64156 ms
+2024-05-23T05:19:31.275310Z INFO browser_tests[275791:275791]: [CONSOLE(29)] "start", source: chrome://webui-test/mocha_adapter_simple.js (29)
+2024-05-23T05:19:31.276712Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "  started: <os-apps-page> available settings rows Only App Management is shown", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:32.465425Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "   passed: <os-apps-page> available settings rows Only App Management is shown", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:32.520758Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "  started: <os-apps-page> available settings rows Android Apps and App Management are shown", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:32.908866Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "   passed: <os-apps-page> available settings rows Android Apps and App Management are shown", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:32.951808Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "  started: <os-apps-page> available settings rows Android Apps, On Startup, and App Management are shown", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:33.419196Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "   passed: <os-apps-page> available settings rows Android Apps, On Startup, and App Management are shown", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:33.534595Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "  started: <os-apps-page> Subpage trigger focusing APP_MANAGEMENT subpage trigger is focused when returning from subpage", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:35.027873Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "   passed: <os-apps-page> Subpage trigger focusing APP_MANAGEMENT subpage trigger is focused when returning from subpage", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:35.127393Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "  started: <os-apps-page> Subpage trigger focusing APP_NOTIFICATIONS subpage trigger is focused when returning from subpage", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:36.208181Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "   passed: <os-apps-page> Subpage trigger focusing APP_NOTIFICATIONS subpage trigger is focused when returning from subpage", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:36.293786Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "  started: <os-apps-page> Subpage trigger focusing ANDROID_APPS_DETAILS subpage trigger is focused when returning from subpage", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:37.236674Z VERBOSE1 browser_tests[275791:275791]: [metrics_util.cc(77)] Ash system animation drops too many frames, smoothness= 11
+2024-05-23T05:19:37.240993Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "   passed: <os-apps-page> Subpage trigger focusing ANDROID_APPS_DETAILS subpage trigger is focused when returning from subpage", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:37.472315Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "    started: AppsPageTests Main Page App notification row displays number of apps", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:38.072594Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "     passed: AppsPageTests Main Page App notification row displays number of apps", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:38.125114Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "    started: AppsPageTests Main Page App notification row shows when Do Not Disturb is on", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:38.668449Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "     passed: AppsPageTests Main Page App notification row shows when Do Not Disturb is on", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:38.730511Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "    started: AppsPageTests Main Page Manage isolated web apps row", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:39.119579Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "     passed: AppsPageTests Main Page Manage isolated web apps row", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:39.184171Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "    started: AppsPageTests Main Page Clicking set up and dismissing the PIN setup dialog sets up parental
+           controls and navigates to subpage", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:40.632327Z INFO browser_tests[275791:275791]: [CONSOLE(42)] "     passed: AppsPageTests Main Page Clicking set up and dismissing the PIN setup dialog sets up parental
+           controls and navigates to subpage", source: chrome://webui-test/mocha_adapter_simple.js (42)
+2024-05-23T05:19:40.715703Z INFO browser_tests[275791:275791]: [CONSOLE(38)] "    started: AppsPageTests Main Page Clicking the subpage arrow and dismissing the verification dialog
+           when parental controls are enabled navigates to the subpage", source: chrome://webui-test/mocha_adapter_simple.js (38)
+2024-05-23T05:19:43.683495Z ERROR browser_tests[275791:275911]: [external_metrics.cc(224)] Failed to create DirReaderPosix. Cannot read per-pid uma files.
+2024-05-23T05:20:13.684831Z ERROR browser_tests[275791:276623]: [external_metrics.cc(224)] Failed to create DirReaderPosix. Cannot read per-pid uma files.
+2024-05-23T05:20:43.686320Z ERROR browser_tests[275791:276625]: [external_metrics.cc(224)] Failed to create DirReaderPosix. Cannot read per-pid uma files.
+BrowserTestBase received signal: Terminated. Backtrace:
+#0 0x710d03d0bb7c base::debug::CollectStackTrace() [../../base/debug/stack_trace_posix.cc:1043:7]
+#1 0x710d03cc4ccb base::debug::StackTrace::StackTrace() [../../base/debug/stack_trace.cc:241:20]
+#2 0x710d03cc4c65 base::debug::StackTrace::StackTrace() [../../base/debug/stack_trace.cc:236:28]
+#3 0x59adea3d7bb3 content::(anonymous namespace)::SignalHandler() [../../content/public/test/browser_test_base.cc:177:24]
+#4 0x710c5d842520 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x4251f)
+#5 0x710c5d925e2e epoll_wait
+#6 0x710d03d3441b base::MessagePumpEpoll::WaitForEpollEvents() [../../base/message_loop/message_pump_epoll.cc:228:7]
+#7 0x710d03d342fc base::MessagePumpEpoll::Run() [../../base/message_loop/message_pump_epoll.cc:130:5]
+#8 0x710d03d2ed2a base::MessagePumpLibevent::Run() [../../base/message_loop/message_pump_libevent.cc:270:18]
+#9 0x710d03bd25b4 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run() [../../base/task/sequence_manager/thread_controller_with_message_pump_impl.cc:645:12]
+#10 0x710d03af5f56 base::RunLoop::Run() [../../base/run_loop.cc:134:14]
+#11 0x59adea3e4cb1 content::DOMMessageQueue::WaitForMessage() [../../content/public/test/browser_test_utils.cc:2701:14]
+#12 0x59ade7f15cab (anonymous namespace)::WaitForTestToFinish() [../../chrome/test/base/web_ui_mocha_browser_test.cc:33:24]
+#13 0x59ade7f15888 WebUIMochaBrowserTest::RunTestOnWebContents() [../../chrome/test/base/web_ui_mocha_browser_test.cc:159:18]
+#14 0x59ade7f155cb WebUIMochaBrowserTest::RunTest() [../../chrome/test/base/web_ui_mocha_browser_test.cc:134:3]
+#15 0x59ade7f1504d WebUIMochaBrowserTest::RunTest() [../../chrome/test/base/web_ui_mocha_browser_test.cc:95:3]
+#16 0x59addd0b48cf ash::settings::OSSettingsMochaTest::RunSettingsTest() [../../chrome/test/data/webui/chromeos/settings/os_settings_browsertest.cc:42:5]
+#17 0x59addd0ae095 ash::settings::OSSettingsRevampMochaTestAppParentalControlsEnabled_OsAppsPageWithAppParentalControls_Test::RunTestOnMainThread() [../../chrome/test/data/webui/chromeos/settings/os_settings_browsertest.cc:1373:3]
+#18 0x59adea3d752a content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() [../../content/public/test/browser_test_base.cc:943:9]
+#19 0x59adea3db953 base::internal::DecayedFunctorTraits<>::Invoke<>() [../../base/functional/bind_internal.h:738:12]
+#20 0x59adea3db8d1 base::internal::InvokeHelper<>::MakeItSo<>() [../../base/functional/bind_internal.h:930:12]
+#21 0x59adea3db85d base::internal::Invoker<>::RunImpl<>() [../../base/functional/bind_internal.h:1067:14]
+#22 0x59adea3db7e1 base::internal::Invoker<>::RunOnce() [../../base/functional/bind_internal.h:980:12]
+#23 0x710cc6b00f25 base::OnceCallback<>::Run() [../../base/functional/callback.h:156:12]
+#24 0x710cc8440f8e content::BrowserMainLoop::InterceptMainMessageLoopRun() [../../content/browser/browser_main_loop.cc:1052:36]
+#25 0x710cc8440fdc content::BrowserMainLoop::RunMainMessageLoop() [../../content/browser/browser_main_loop.cc:1064:7]
+#26 0x710cc8454ea7 content::BrowserMainRunnerImpl::Run() [../../content/browser/browser_main_runner_impl.cc:159:15]
+#27 0x710cc843cf57 content::BrowserMain() [../../content/browser/browser_main.cc:34:28]
+#28 0x710ccbec9e23 content::RunBrowserProcessMain() [../../content/app/content_main_runner_impl.cc:717:10]
+#29 0x710ccbecbb28 content::ContentMainRunnerImpl::RunBrowser() [../../content/app/content_main_runner_impl.cc:1309:10]
+#30 0x710ccbecb397 content::ContentMainRunnerImpl::Run() [../../content/app/content_main_runner_impl.cc:1154:12]
+#31 0x710ccbec7ebe content::RunContentProcess() [../../content/app/content_main.cc:332:36]
+#32 0x710ccbec84bb content::ContentMain() [../../content/app/content_main.cc:345:10]
+#33 0x59adea3d6ad2 content::BrowserTestBase::SetUp() [../../content/public/test/browser_test_base.cc:610:3]
+#34 0x59ade7efc72b InProcessBrowserTest::SetUp() [../../chrome/test/base/in_process_browser_test.cc:695:20]
+#35 0x59addfb28434 testing::internal::HandleSehExceptionsInMethodIfSupported<>() [../../third_party/googletest/src/googletest/src/gtest.cc:2635:10]
+#36 0x59addfb13e00 testing::internal::HandleExceptionsInMethodIfSupported<>() [../../third_party/googletest/src/googletest/src/gtest.cc:2690:12]
+#37 0x59addfb01600 testing::Test::Run() [../../third_party/googletest/src/googletest/src/gtest.cc:2705:3]
+#38 0x59addfb01cc9 testing::TestInfo::Run() [../../third_party/googletest/src/googletest/src/gtest.cc:2856:11]
+#39 0x59addfb023ad testing::TestSuite::Run() [../../third_party/googletest/src/googletest/src/gtest.cc:3034:30]
+#40 0x59addfb0c2bc testing::internal::UnitTestImpl::RunAllTests() [../../third_party/googletest/src/googletest/src/gtest.cc:5964:44]
+#41 0x59addfb2ad54 testing::internal::HandleSehExceptionsInMethodIfSupported<>() [../../third_party/googletest/src/googletest/src/gtest.cc:2635:10]
+#42 0x59addfb15820 testing::internal::HandleExceptionsInMethodIfSupported<>() [../../third_party/googletest/src/googletest/src/gtest.cc:2690:12]
+#43 0x59addfb0bea4 testing::UnitTest::Run() [../../third_party/googletest/src/googletest/src/gtest.cc:5543:10]
+#44 0x59ade7f8f2e1 RUN_ALL_TESTS() [../../third_party/googletest/src/googletest/include/gtest/gtest.h:2334:73]
+#45 0x59ade7f8e171 base::TestSuite::RunAllTests() [../../base/test/test_suite.cc:673:10]
+#46 0x59ade7f8d0ef base::TestSuite::Run() [../../base/test/test_suite.cc:451:16]
+#47 0x59ade7da46a8 BrowserTestSuiteRunnerChromeOS::RunTestSuite() [../../chrome/test/base/browser_tests_main_chromeos.cc:36:23]
+#48 0x59adead81de0 ChromeTestLauncherDelegate::RunTestSuite() [../../chrome/test/base/chrome_test_launcher.cc:174:19]
+#49 0x59adea4dcc1c content::LaunchTestsInternal() [../../content/public/test/test_launcher.cc:409:31]
+#50 0x59adea4dd04b content::LaunchTests() [../../content/public/test/test_launcher.cc:504:10]
+#51 0x59adead821bd LaunchChromeTests() [../../chrome/test/base/chrome_test_launcher.cc:392:10]
+#52 0x59ade7da4599 main [../../chrome/test/base/browser_tests_main_chromeos.cc:55:10]
+#53 0x710c5d829d90 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+#54 0x710c5d829e40 __libc_start_main
+#55 0x59add66d5fda _start

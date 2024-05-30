@@ -1,0 +1,504 @@
+{
+    "analysisId": "4844770209824768",
+    "builder": {
+        "bucket": "ci",
+        "builder": "mac-fieldtrial-tester",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-14T12:49:30.191185Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "e4356e4960bd0f872e6650d6968d2f770e6b2c5f",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-14T15:06:38.300783Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "Add prefs to monitor whether a user has autofillable credentials stored",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522541",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747956908227561249",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "821c08f9aa5cc29f73e9270b1630844cabd4a9e6",
+                    "position": 1300533,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T13:59:57.802243Z",
+                "endTime": "2024-05-14T15:07:12.223748Z",
+                "index": "5",
+                "reportTime": "2024-05-14T15:06:16.568079Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T14:05:02.004664Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747956909161593073",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e4356e4960bd0f872e6650d6968d2f770e6b2c5f",
+                    "position": 1300534,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T13:59:56.911211Z",
+                "endTime": "2024-05-14T15:05:04.419900Z",
+                "index": "4",
+                "reportTime": "2024-05-14T15:04:05.208277Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T14:01:09.354088Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "a33bbf3300c92843bf0bcbfe6930f9522dfc6287",
+        "position": 1300538,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-14T15:06:16.805147Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "a33bbf3300c92843bf0bcbfe6930f9522dfc6287",
+                    "commitTime": "2024-05-14T10:30:51Z",
+                    "position": "1300538",
+                    "reviewTitle": "Reland \"[text-box-trim] Fix `text-box-edge` to be inherited\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531316"
+                },
+                {
+                    "commit": "06dea792326454fa3c9faaa9af8352e76f8f1545",
+                    "commitTime": "2024-05-14T10:23:14Z",
+                    "position": "1300537",
+                    "reviewTitle": "Roll Skia from 7045b90f1ef8 to 421d8d034e6e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535982"
+                },
+                {
+                    "commit": "1f86362b6af4b736220537090e68898a343dfab3",
+                    "commitTime": "2024-05-14T10:23:02Z",
+                    "position": "1300536",
+                    "reviewTitle": "WebGPU/Compat Android: allow the use of the OpenGLES adapter.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533779"
+                },
+                {
+                    "commit": "86a1fb078d579f21d1b4b32f01194a19f3210f28",
+                    "commitTime": "2024-05-14T10:19:08Z",
+                    "position": "1300535",
+                    "reviewTitle": "Let CSSPageRule inherit from CSSGroupingRule.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522320"
+                },
+                {
+                    "commit": "e4356e4960bd0f872e6650d6968d2f770e6b2c5f",
+                    "commitTime": "2024-05-14T10:14:06Z",
+                    "position": "1300534",
+                    "reviewTitle": "Add prefs to monitor whether a user has autofillable credentials stored",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522541"
+                },
+                {
+                    "commit": "821c08f9aa5cc29f73e9270b1630844cabd4a9e6",
+                    "commitTime": "2024-05-14T10:10:49Z",
+                    "position": "1300533",
+                    "reviewTitle": "Remove EmojiTest#testEmojiGlyph from CTS 8.0 for Android O",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532391"
+                },
+                {
+                    "commit": "32324a62f1b7efd2a2f01a88b68978e379a6dcbc",
+                    "commitTime": "2024-05-14T10:08:08Z",
+                    "position": "1300532",
+                    "reviewTitle": "[Android] Update signin promo display logic for recent tabs",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526370"
+                },
+                {
+                    "commit": "75aaba75626b192b2a6915a5cc8c912c108a5554",
+                    "commitTime": "2024-05-14T10:04:54Z",
+                    "position": "1300531",
+                    "reviewTitle": "Reland \"[Android] Update bookmark signin promo logic\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526127"
+                },
+                {
+                    "commit": "279e7226e3cbbcb69a32cd678c6648ca6fe8f64b",
+                    "commitTime": "2024-05-14T10:04:02Z",
+                    "position": "1300530",
+                    "reviewTitle": "Roll devtools-internal from b5af91ef7c43 to 90c2de6df611 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537291"
+                },
+                {
+                    "commit": "ec594d83b1c90dfd9e521236dbe6b843c701f0df",
+                    "commitTime": "2024-05-14T10:02:46Z",
+                    "position": "1300529",
+                    "reviewTitle": "[Android] Fix incorrect status bar style for Re-FRE promos",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522193"
+                },
+                {
+                    "commit": "cb7628b97edffa1e277b730cca81708aea9c81ee",
+                    "commitTime": "2024-05-14T09:57:47Z",
+                    "position": "1300528",
+                    "reviewTitle": "Reland \"Cleanup enrollment oobe features\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535058"
+                },
+                {
+                    "commit": "9949a614cebe1e4f59b8f98092f54010eb962868",
+                    "commitTime": "2024-05-14T09:55:20Z",
+                    "position": "1300527",
+                    "reviewTitle": "Convert ci/mac-updater-builder-dbg to arm64",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5379573"
+                },
+                {
+                    "commit": "25d9517f09a2bbb006ce5da3e806d0bea705c148",
+                    "commitTime": "2024-05-14T09:53:57Z",
+                    "position": "1300526",
+                    "reviewTitle": "Roll Amd64 AFDO from 126.0.6477.0_rc-r1-merged to 126.0.6478.0_rc-r1-merged",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537290"
+                },
+                {
+                    "commit": "1914ac221d2bd0bca74b6d841a47f131501a8167",
+                    "commitTime": "2024-05-14T09:53:24Z",
+                    "position": "1300525",
+                    "reviewTitle": "[gbb-cct] Adds save button on click implementation",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526617"
+                },
+                {
+                    "commit": "5001c46070b2119aefdb76fa4fee2b97b3deddb9",
+                    "commitTime": "2024-05-14T09:49:38Z",
+                    "position": "1300524",
+                    "reviewTitle": "renderer_fuzzing: ignore bad ipc messages",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534769"
+                },
+                {
+                    "commit": "c2345cc28a3a12a52ced4113a4a632c522d55c2c",
+                    "commitTime": "2024-05-14T09:46:02Z",
+                    "position": "1300523",
+                    "reviewTitle": "[content] Propagate visibility updates to inner WebContents",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5494484"
+                },
+                {
+                    "commit": "a8a5e064eccefa17dd828ae19d2b8a36f74db509",
+                    "commitTime": "2024-05-14T09:44:13Z",
+                    "position": "1300522",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536581"
+                },
+                {
+                    "commit": "163a2d07fb4fed27b136bf9848bb372683b0d725",
+                    "commitTime": "2024-05-14T09:38:02Z",
+                    "position": "1300521",
+                    "reviewTitle": "[Android] Update sign-out string descriptions",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515140"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "4eb226042153274f5f7cfd38b0f54b3f613a0775",
+                "commitTime": "2024-05-14T09:27:46Z",
+                "position": "1300520",
+                "reviewTitle": "[iOS] Add anchor point to account switcher controllers",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522237"
+            }
+        },
+        "endTime": "2024-05-14T13:59:56.352358Z",
+        "reruns": [
+            {
+                "bbid": "8747961331323516161",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "821c08f9aa5cc29f73e9270b1630844cabd4a9e6",
+                    "position": 1300533,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T12:49:39.609806Z",
+                "endTime": "2024-05-14T13:31:57.287098Z",
+                "index": "5",
+                "reportTime": "2024-05-14T13:31:00.358463Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T12:49:45.752125Z"
+            },
+            {
+                "bbid": "8747961330476319265",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "25d9517f09a2bbb006ce5da3e806d0bea705c148",
+                    "position": 1300526,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T12:49:40.417996Z",
+                "endTime": "2024-05-14T13:30:51.617988Z",
+                "index": "12",
+                "reportTime": "2024-05-14T13:29:54.073105Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T12:49:46.221473Z"
+            },
+            {
+                "bbid": "8747958799242898945",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ec594d83b1c90dfd9e521236dbe6b843c701f0df",
+                    "position": 1300529,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T13:29:54.389135Z",
+                "endTime": "2024-05-14T13:40:16.606340Z",
+                "index": "9",
+                "reportTime": "2024-05-14T13:39:18.407964Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T13:31:02.197743Z"
+            },
+            {
+                "bbid": "8747958729592154737",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "1f86362b6af4b736220537090e68898a343dfab3",
+                    "position": 1300536,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T13:31:00.814835Z",
+                "endTime": "2024-05-14T13:46:42.173444Z",
+                "index": "2",
+                "reportTime": "2024-05-14T13:45:47.225872Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T13:32:05.987118Z"
+            },
+            {
+                "bbid": "8747958207591772145",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "06dea792326454fa3c9faaa9af8352e76f8f1545",
+                    "position": 1300537,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T13:39:18.632967Z",
+                "endTime": "2024-05-14T13:54:39.549718Z",
+                "index": "1",
+                "reportTime": "2024-05-14T13:53:39.283785Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T13:40:25.511740Z"
+            },
+            {
+                "bbid": "8747957799870086081",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e4356e4960bd0f872e6650d6968d2f770e6b2c5f",
+                    "position": 1300534,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T13:45:47.466918Z",
+                "endTime": "2024-05-14T14:00:52.157617Z",
+                "index": "4",
+                "reportTime": "2024-05-14T13:59:56.171038Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T13:46:50.388243Z"
+            },
+            {
+                "bbid": "8747957304812435057",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "86a1fb078d579f21d1b4b32f01194a19f3210f28",
+                    "position": 1300535,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-14T13:53:39.589189Z",
+                "endTime": "2024-05-14T14:04:53.352689Z",
+                "index": "3",
+                "reportTime": "2024-05-14T14:03:56.825236Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-14T13:54:48.069776Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-14T12:49:30.621060Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "e4356e4960bd0f872e6650d6968d2f770e6b2c5f",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-14T15:06:38.300783Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "Add prefs to monitor whether a user has autofillable credentials stored",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522541",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747956908227561249",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "821c08f9aa5cc29f73e9270b1630844cabd4a9e6",
+                        "position": 1300533,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-14T13:59:57.802243Z",
+                    "endTime": "2024-05-14T15:07:12.223748Z",
+                    "index": "5",
+                    "reportTime": "2024-05-14T15:06:16.568079Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                                "variantHash": "d9b4bfaa64998e61"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-14T14:05:02.004664Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747956909161593073",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "e4356e4960bd0f872e6650d6968d2f770e6b2c5f",
+                        "position": 1300534,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-14T13:59:56.911211Z",
+                    "endTime": "2024-05-14T15:05:04.419900Z",
+                    "index": "4",
+                    "reportTime": "2024-05-14T15:04:05.208277Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+                                "unexpectedCount": "1",
+                                "variantHash": "d9b4bfaa64998e61"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-14T14:01:09.354088Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747968668963849777",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "4eb226042153274f5f7cfd38b0f54b3f613a0775",
+        "position": 1300520,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-14T12:49:30.377416Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-14T10:00:00Z",
+            "startUnexpectedResultRate": 0.0014986376,
+            "testId": "ninja://chrome/test:browser_tests/ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs",
+            "variant": {
+                "def": {
+                    "builder": "mac-fieldtrial-tester",
+                    "os": "Mac-13",
+                    "test_suite": "browser_tests_no_field_trial"
+                }
+            },
+            "variantHash": "d9b4bfaa64998e61"
+        }
+    ]
+}

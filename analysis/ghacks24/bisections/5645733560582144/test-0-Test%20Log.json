@@ -1,0 +1,46 @@
+2024-05-13 12:12:14.761 content_browsertests[26888:485274] Set default output device to Speaker
+[26888:259:0513/121214.828854:ERROR:proto_database_provider.h(101)] In memory database cannot use the given database directory
+
+DevTools listening on ws://127.0.0.1:62188/devtools/browser/37eede5a-d348-4ebf-a5cf-a7eff125de75
+[26888:259:0513/121215.351278:ERROR:screen_base.cc(46)] Not implemented reached in virtual Display display::ScreenBase::GetDisplayNearestWindow(gfx::NativeWindow) const
+../../content/browser/device_posture/foldable_apis_origin_trial_browsertest.cc:119: Failure
+Value of: HasViewportSegmentsCSSApi()
+  Actual: false
+Expected: true
+Stack trace:
+0   content_browsertests                0x000000010322311c content::(anonymous namespace)::FoldableAPIsOriginTrialBrowserTest_ValidOriginTrialToken_Test::RunTestOnMainThread() + 976
+1   content_browsertests                0x0000000108e24778 content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 1472
+2   content_browsertests                0x0000000102f235d0 base::OnceCallback<void ()>::Run() && + 68
+3   content_browsertests                0x0000000105ef275c _ZN4base8internal7InvokerINS0_13FunctorTraitsIOZN7content15BrowserMainLoop18CreateStartupTasksEvE3$_0JPS4_EEENS0_9BindStateILb0ELb0ELb0ES5_JNS0_17UnretainedWrapperIS4_NS_17unretained_traits12MayNotDangleELN15partition_alloc8internal12RawPtrTraitsE0EEEEEEFivEE7RunOnceEPNS0_13BindStateBaseE + 68
+4   content_browsertests                0x0000000103802194 base::OnceCallback<int ()>::Run() && + 68
+5   content_browsertests                0x0000000106665cf4 content::StartupTaskRunner::RunAllTasksNow() + 44
+6   content_browsertests                0x0000000105ef04bc content::BrowserMainLoop::CreateStartupTasks() + 1220
+7   content_browsertests                0x0000000105ef2f84 content::BrowserMainRunnerImpl::Initialize(content::MainFunctionParams) + 104
+8   content_browsertests                0x000000010dcc6f94 content::ShellMainDelegate::RunProcess(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, content::MainFunctionParams) + 216
+9   content_browsertests                0x0000000105cdf720 content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 84
+10  content_browsertests                0x0000000105ce1868 content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 1756
+11  content_browsertests                0x0000000105ce111c content::ContentMainRunnerImpl::Run() + 1420
+12  content_browsertests                0x0000000105cdef78 content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 1224
+13  content_browsertests                0x0000000105cdf1a0 content::ContentMain(content::ContentMainParams) + 104
+14  content_browsertests                0x0000000108e2383c content::BrowserTestBase::SetUp() + 2196
+
+../../content/browser/device_posture/foldable_apis_origin_trial_browsertest.cc:120: Failure
+Value of: HasViewportSegmentsEnvVariablesCSSApi()
+  Actual: false
+Expected: true
+Stack trace:
+0   content_browsertests                0x0000000103223244 content::(anonymous namespace)::FoldableAPIsOriginTrialBrowserTest_ValidOriginTrialToken_Test::RunTestOnMainThread() + 1272
+1   content_browsertests                0x0000000108e24778 content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 1472
+2   content_browsertests                0x0000000102f235d0 base::OnceCallback<void ()>::Run() && + 68
+3   content_browsertests                0x0000000105ef275c _ZN4base8internal7InvokerINS0_13FunctorTraitsIOZN7content15BrowserMainLoop18CreateStartupTasksEvE3$_0JPS4_EEENS0_9BindStateILb0ELb0ELb0ES5_JNS0_17UnretainedWrapperIS4_NS_17unretained_traits12MayNotDangleELN15partition_alloc8internal12RawPtrTraitsE0EEEEEEFivEE7RunOnceEPNS0_13BindStateBaseE + 68
+4   content_browsertests                0x0000000103802194 base::OnceCallback<int ()>::Run() && + 68
+5   content_browsertests                0x0000000106665cf4 content::StartupTaskRunner::RunAllTasksNow() + 44
+6   content_browsertests                0x0000000105ef04bc content::BrowserMainLoop::CreateStartupTasks() + 1220
+7   content_browsertests                0x0000000105ef2f84 content::BrowserMainRunnerImpl::Initialize(content::MainFunctionParams) + 104
+8   content_browsertests                0x000000010dcc6f94 content::ShellMainDelegate::RunProcess(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, content::MainFunctionParams) + 216
+9   content_browsertests                0x0000000105cdf720 content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 84
+10  content_browsertests                0x0000000105ce1868 content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 1756
+11  content_browsertests                0x0000000105ce111c content::ContentMainRunnerImpl::Run() + 1420
+12  content_browsertests                0x0000000105cdef78 content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 1224
+13  content_browsertests                0x0000000105cdf1a0 content::ContentMain(content::ContentMainParams) + 104
+14  content_browsertests                0x0000000108e2383c content::BrowserTestBase::SetUp() + 2196

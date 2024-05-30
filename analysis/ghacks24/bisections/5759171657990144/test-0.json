@@ -1,0 +1,95 @@
+{
+    "duration": "4.060s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "optional_voting_channel.h(113): NOTREACHED hit."
+            }
+        ],
+        "primaryErrorMessage": "optional_voting_channel.h(113): NOTREACHED hit."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69bff043bfc90911/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe%2F3/results/d5c40a06-02063",
+    "resultId": "d5c40a06-02063",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_APPLE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_MAC"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Speed>Metrics"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457391"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests (experimental) on Mac-10.15"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457391"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/page_load_metrics/observers/third_party_cookie_deprecation_metrics_observer_browsertest.cc",
+            "line": 666,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3"
+    },
+    "variant": {
+        "def": {
+            "builder": "Mac10.15 Tests",
+            "os": "Mac-10.15",
+            "test_suite": "browser_tests"
+        }
+    },
+    "variantHash": "02685216428c0c22"
+}

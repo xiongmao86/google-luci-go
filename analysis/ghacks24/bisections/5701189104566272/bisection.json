@@ -1,0 +1,1966 @@
+{
+    "analysisId": "5701189104566272",
+    "builder": {
+        "bucket": "ci",
+        "builder": "linux-ubsan-vptr",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-18T01:49:24.417231Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "4bf115c5857b736c0692cc36f47cb0d15d99ac3c",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-18T03:40:14.128944Z",
+                "actionType": "REVERT_CL_CREATED",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5549000"
+            }
+        ],
+        "reviewTitle": "Compose proactive nudge segmentation - trigger collection",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540697",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747637519554490913",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "b91bda214599949f6dc0d6426da87bd503981de6",
+                    "position": 1302900,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:36:30.577069Z",
+                "endTime": "2024-05-18T03:40:30.999248Z",
+                "index": "16",
+                "reportTime": "2024-05-18T03:39:55.086609Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:36:37.471691Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747637520221783633",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4bf115c5857b736c0692cc36f47cb0d15d99ac3c",
+                    "position": 1302901,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:36:29.940148Z",
+                "endTime": "2024-05-18T03:32:32.120481Z",
+                "index": "15",
+                "reportTime": "2024-05-18T03:32:12.038510Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:36:37.660899Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "4eee28a3c4ec96393f56c72de186b6ecc70bde1a",
+        "position": 1302916,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-18T03:39:55.416875Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "4eee28a3c4ec96393f56c72de186b6ecc70bde1a",
+                    "commitTime": "2024-05-17T23:15:39Z",
+                    "position": "1302916",
+                    "reviewTitle": "updater: move GetDownloadProgress to cross-platform utils",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545016"
+                },
+                {
+                    "commit": "9edb6e3d90f3ac678078aaa400134e236cfa6863",
+                    "commitTime": "2024-05-17T23:15:08Z",
+                    "position": "1302915",
+                    "reviewTitle": "Roll androidx from v7Devo4icVeg_Fi4h... to _KUCLJC7Jv_2FGvul...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548733"
+                },
+                {
+                    "commit": "25b6114b7953b15d59716d890b6cf93bbbb581bd",
+                    "commitTime": "2024-05-17T23:14:30Z",
+                    "position": "1302914",
+                    "reviewTitle": "Record the sizes of bitmaps in NotificationResources",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538654"
+                },
+                {
+                    "commit": "f9ad6c790b53d8e615897fedd231389a7fc5e2ae",
+                    "commitTime": "2024-05-17T23:13:58Z",
+                    "position": "1302913",
+                    "reviewTitle": "[Interop] Don't use aria-labelledby result if it's only whitespace or empty",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540421"
+                },
+                {
+                    "commit": "53841b5852670505adbe84607daf2d7d88e4b730",
+                    "commitTime": "2024-05-17T23:12:47Z",
+                    "position": "1302912",
+                    "reviewTitle": "Add user locale targeting.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542686"
+                },
+                {
+                    "commit": "3164a505a837af1b27c65f69723905e18bcb9657",
+                    "commitTime": "2024-05-17T23:11:32Z",
+                    "position": "1302911",
+                    "reviewTitle": "Roll V8 from 36b3d8d30ce1 to 281ca8ac65c9 (3 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548902"
+                },
+                {
+                    "commit": "65d7746113847f06ad4def0dabee28daa68810f9",
+                    "commitTime": "2024-05-17T23:06:35Z",
+                    "position": "1302910",
+                    "reviewTitle": "Roll src-internal from c19d7c14abef to 342050dfbbbf (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548903"
+                },
+                {
+                    "commit": "20a547905caac1b80c6000c2438b24f4700b1f2b",
+                    "commitTime": "2024-05-17T23:03:25Z",
+                    "position": "1302909",
+                    "reviewTitle": "Roll clank/internal/apps from f329df05516d to 547a26cbf9f0 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5549016"
+                },
+                {
+                    "commit": "feba914765c0cdaaa91d521a14e74504d470b295",
+                    "commitTime": "2024-05-17T22:58:16Z",
+                    "position": "1302908",
+                    "reviewTitle": "Prerender: Move kPrerender2NoVarySearch flag from content/ to blink/",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545367"
+                },
+                {
+                    "commit": "7212f554950af7dd4b602d10fb452a6a485c63aa",
+                    "commitTime": "2024-05-17T22:57:27Z",
+                    "position": "1302907",
+                    "reviewTitle": "Reland \"[Gardener] Disable FastCheckoutClientImplTest\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548920"
+                },
+                {
+                    "commit": "1249ae4d3a8f00d635b3e2ef9f52cf3357ea93bf",
+                    "commitTime": "2024-05-17T22:55:07Z",
+                    "position": "1302906",
+                    "reviewTitle": "media: Use CopyToGMBAsync for shmem GMBs on Windows behind a flag",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5523419"
+                },
+                {
+                    "commit": "c14e9913fa6960069ee022ae40d32b8d90a09e7d",
+                    "commitTime": "2024-05-17T22:54:31Z",
+                    "position": "1302905",
+                    "reviewTitle": "Revert \"FaceGaze: Close camera stream during tear down\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548820"
+                },
+                {
+                    "commit": "dc2c448461a6e4e408afa0d437952c794bc8d5c0",
+                    "commitTime": "2024-05-17T22:53:41Z",
+                    "position": "1302904",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548913"
+                },
+                {
+                    "commit": "fc117a0a5e894653916b44bf8c6f975388624e78",
+                    "commitTime": "2024-05-17T22:53:23Z",
+                    "position": "1302903",
+                    "reviewTitle": "No-Vary-Search: Add a parser test for a complex case",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546702"
+                },
+                {
+                    "commit": "dbe988530fa28e2f425a03c28624dabe8571a076",
+                    "commitTime": "2024-05-17T22:50:54Z",
+                    "position": "1302902",
+                    "reviewTitle": "Speculative crash fix",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522360"
+                },
+                {
+                    "commit": "4bf115c5857b736c0692cc36f47cb0d15d99ac3c",
+                    "commitTime": "2024-05-17T22:50:21Z",
+                    "position": "1302901",
+                    "reviewTitle": "Compose proactive nudge segmentation - trigger collection",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540697"
+                },
+                {
+                    "commit": "b91bda214599949f6dc0d6426da87bd503981de6",
+                    "commitTime": "2024-05-17T22:49:45Z",
+                    "position": "1302900",
+                    "reviewTitle": "[Fuchsia] Force running fuchsia-arm64-cast-receiver-rel in fuchsia sdk dryrun",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542635"
+                },
+                {
+                    "commit": "212299d773cb0dcaf328cb1e92173455acde4ead",
+                    "commitTime": "2024-05-17T22:45:32Z",
+                    "position": "1302899",
+                    "reviewTitle": "Roll Perfetto Trace Processor Win from 88e57e40368d to a056c122b9a4",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546694"
+                },
+                {
+                    "commit": "d58ebb23fce16ae0a24f93083c2cae56b2ddc9e3",
+                    "commitTime": "2024-05-17T22:42:32Z",
+                    "position": "1302898",
+                    "reviewTitle": "Move pref for whether on-device feature has been used to eligibility check",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5547948"
+                },
+                {
+                    "commit": "16bb57708429c795ee708d37b68bdef3eb7cc7df",
+                    "commitTime": "2024-05-17T22:42:23Z",
+                    "position": "1302897",
+                    "reviewTitle": "[base] Add a SequenceChecker to base::ConcurrentCallbacks<T>",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544749"
+                },
+                {
+                    "commit": "317e389e62807305b8225431880043343643c7c6",
+                    "commitTime": "2024-05-17T22:41:16Z",
+                    "position": "1302896",
+                    "reviewTitle": "Avoid materializing an array in Element::getAttributeNames",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543278"
+                },
+                {
+                    "commit": "640701a0d1dd240f81e1547c289b129ec4d51861",
+                    "commitTime": "2024-05-17T22:38:36Z",
+                    "position": "1302895",
+                    "reviewTitle": "brightness: Only send brightness slider metrics after short delay (2s)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545840"
+                },
+                {
+                    "commit": "f8f8c6a61bc5379b8a4cd5cf4b5399da7aa007f3",
+                    "commitTime": "2024-05-17T22:38:20Z",
+                    "position": "1302894",
+                    "reviewTitle": "webnn: check operand_id overflow",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545009"
+                },
+                {
+                    "commit": "daf7d37324bb3cbf54880e50143ad2fa0ab276b6",
+                    "commitTime": "2024-05-17T22:36:23Z",
+                    "position": "1302893",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548689"
+                },
+                {
+                    "commit": "4e7b46824eb3cbeb68a147cfe473774428934097",
+                    "commitTime": "2024-05-17T22:32:50Z",
+                    "position": "1302892",
+                    "reviewTitle": "Deflake devtools browsertest.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545948"
+                },
+                {
+                    "commit": "187ececa10a1728afb7e93748799e3b450e69a61",
+                    "commitTime": "2024-05-17T22:31:35Z",
+                    "position": "1302891",
+                    "reviewTitle": "printing: Implement Get Lacros extension printers on ash-chrome",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5506694"
+                },
+                {
+                    "commit": "7a94bc76d8a27ce948fda22e4416463980e18c51",
+                    "commitTime": "2024-05-17T22:31:17Z",
+                    "position": "1302890",
+                    "reviewTitle": "Roll Depot Tools from 47502548025b to ab914fad1eda (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548769"
+                },
+                {
+                    "commit": "53a96b1830634760c54e904b3bdd47fb5a049184",
+                    "commitTime": "2024-05-17T22:30:20Z",
+                    "position": "1302889",
+                    "reviewTitle": "Undo SuggestionsList VISIBILITY management using setVisibility.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545012"
+                },
+                {
+                    "commit": "0e8652fc58eab4a5c450c4bf6ebc702348bba9cd",
+                    "commitTime": "2024-05-17T22:30:06Z",
+                    "position": "1302888",
+                    "reviewTitle": "Force show divider for partial width bottom-attached UI",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532728"
+                },
+                {
+                    "commit": "16ca2c64fa141231b03afd5b34c4a36902fb6357",
+                    "commitTime": "2024-05-17T22:25:41Z",
+                    "position": "1302887",
+                    "reviewTitle": "[ios] Remove killswitch for omnibox focus workaround",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5493201"
+                },
+                {
+                    "commit": "6ee05df899bb661ea1740d63ff3fcfd8adf228c6",
+                    "commitTime": "2024-05-17T22:18:12Z",
+                    "position": "1302886",
+                    "reviewTitle": "media: Add SessionLostStateListener to MediaDrmBridge",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545215"
+                },
+                {
+                    "commit": "961eb8136b6476ce77a897d1bc60a57040bc104a",
+                    "commitTime": "2024-05-17T22:16:02Z",
+                    "position": "1302885",
+                    "reviewTitle": "wallpaper: update wallpaper info feature",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548439"
+                },
+                {
+                    "commit": "c9312984a1bddca98acae4b0541a12c040f2f94e",
+                    "commitTime": "2024-05-17T22:15:22Z",
+                    "position": "1302884",
+                    "reviewTitle": "Roll clank/internal/apps from 70c3dcb1d5c3 to f329df05516d (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548732"
+                },
+                {
+                    "commit": "8eada147f20c846fe2f0d886ae42a18847b34bd8",
+                    "commitTime": "2024-05-17T22:14:53Z",
+                    "position": "1302883",
+                    "reviewTitle": "Roll devtools-internal from e56d8cfef9bd to e274d9948bea (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548694"
+                },
+                {
+                    "commit": "75d73599b61a638320ce5629223d76f9595fb19c",
+                    "commitTime": "2024-05-17T22:10:43Z",
+                    "position": "1302882",
+                    "reviewTitle": "Load the ping times from profile preference at CSD service start",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532662"
+                },
+                {
+                    "commit": "483d628fdc2de83bb889526163781e5cf2f14804",
+                    "commitTime": "2024-05-17T22:09:55Z",
+                    "position": "1302881",
+                    "reviewTitle": "Add passage embeddings service to ChromeOS build.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542959"
+                },
+                {
+                    "commit": "9eac37fc6f33e0791aab64d28787699d0dd95e37",
+                    "commitTime": "2024-05-17T22:06:18Z",
+                    "position": "1302880",
+                    "reviewTitle": "Remove experimental layout-animations policy.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545139"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "411f66816a21e1b9be270b41c85160e473a09ec0",
+                "commitTime": "2024-05-17T22:04:22Z",
+                "position": "1302879",
+                "reviewTitle": "WebUI Gallery: Migrate to Lit, part 2.",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548567"
+            }
+        },
+        "endTime": "2024-05-18T02:36:29.678074Z",
+        "reruns": [
+            {
+                "bbid": "8747640473163246993",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "dc2c448461a6e4e408afa0d437952c794bc8d5c0",
+                    "position": 1302904,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T01:49:33.796396Z",
+                "endTime": "2024-05-18T02:14:31.660057Z",
+                "index": "12",
+                "reportTime": "2024-05-18T02:14:06.676671Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOfflineError",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooManyWords",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoComposeThenUndoAgain",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.LearnMoreLinkOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestEmptyUndo",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestRestoreStateAfterRequestResponse",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.BugReportOpensCorrectURL",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeNoResultAnimation",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoCompose",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestMultipleDialogOpensWithChangingSelectedText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOptimizationGuideDisabled",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestClearStateWhenOpenWithSelectedText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoUnavailableFirstCompose",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.SurveyLinkOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerTextNodeOffsetNotFound",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveThenComposeThenRestoreWebUIState",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.ComposeDialogStatesSeenUserActionsTest",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeSessionIgnoresPreviousResponse",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooFewWords",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoAutoComposeWithPopup",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOpenDialogWithTruncatedSelectedText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeWithRepeatedRightClick",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoStackMultipleUndos",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.NoStateWorksAtChromeCompose",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerText",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveAndRestoreWebUIState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.CompleteFirstRunTest",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeRequestTimeout",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeDisabled",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoAutoComposeBeforeFirstRun",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestRestoreEmptyState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeNoParsedAny",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAcceptComposeResultCallback",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInputParams",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSelectedTextWithSavedStateNudge",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.FirstRunCloseDialogHistogramTest",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooLong",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoModelExecutor",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T01:49:40.978905Z"
+            },
+            {
+                "bbid": "8747640472368576225",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4e7b46824eb3cbeb68a147cfe473774428934097",
+                    "position": 1302892,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T01:49:34.554349Z",
+                "endTime": "2024-05-18T02:14:35.950529Z",
+                "index": "24",
+                "reportTime": "2024-05-18T02:14:13.041175Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOfflineError",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooManyWords",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoComposeThenUndoAgain",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.LearnMoreLinkOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestEmptyUndo",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestRestoreStateAfterRequestResponse",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.BugReportOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeNoResultAnimation",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoCompose",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestMultipleDialogOpensWithChangingSelectedText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOptimizationGuideDisabled",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestClearStateWhenOpenWithSelectedText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoUnavailableFirstCompose",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.SurveyLinkOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerTextNodeOffsetNotFound",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveThenComposeThenRestoreWebUIState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.ComposeDialogStatesSeenUserActionsTest",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeSessionIgnoresPreviousResponse",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooFewWords",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoAutoComposeWithPopup",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOpenDialogWithTruncatedSelectedText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeWithRepeatedRightClick",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoStackMultipleUndos",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.NoStateWorksAtChromeCompose",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveAndRestoreWebUIState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.CompleteFirstRunTest",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeRequestTimeout",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeDisabled",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoAutoComposeBeforeFirstRun",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestRestoreEmptyState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeNoParsedAny",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAcceptComposeResultCallback",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInputParams",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSelectedTextWithSavedStateNudge",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.FirstRunCloseDialogHistogramTest",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooLong",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoModelExecutor",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T01:49:41.574560Z"
+            },
+            {
+                "bbid": "8747638928534298769",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "961eb8136b6476ce77a897d1bc60a57040bc104a",
+                    "position": 1302885,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:14:06.869186Z",
+                "endTime": "2024-05-18T02:22:47.890893Z",
+                "index": "31",
+                "reportTime": "2024-05-18T02:22:33.245075Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.BugReportOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveThenComposeThenRestoreWebUIState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeSessionIgnoresPreviousResponse",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoModelExecutor",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:14:39.468123Z"
+            },
+            {
+                "bbid": "8747638921806968401",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d58ebb23fce16ae0a24f93083c2cae56b2ddc9e3",
+                    "position": 1302898,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:14:13.285673Z",
+                "endTime": "2024-05-18T02:21:53.181480Z",
+                "index": "18",
+                "reportTime": "2024-05-18T02:21:38.005995Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.BugReportOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveThenComposeThenRestoreWebUIState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeSessionIgnoresPreviousResponse",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoModelExecutor",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:14:43.875705Z"
+            },
+            {
+                "bbid": "8747638455279556161",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4bf115c5857b736c0692cc36f47cb0d15d99ac3c",
+                    "position": 1302901,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:21:38.200195Z",
+                "endTime": "2024-05-18T02:29:00.694931Z",
+                "index": "15",
+                "reportTime": "2024-05-18T02:28:44.225409Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.BugReportOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveThenComposeThenRestoreWebUIState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeSessionIgnoresPreviousResponse",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoModelExecutor",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:22:00.981004Z"
+            },
+            {
+                "bbid": "8747638397394691601",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "dbe988530fa28e2f425a03c28624dabe8571a076",
+                    "position": 1302902,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:22:33.403661Z",
+                "endTime": "2024-05-18T02:30:08.042300Z",
+                "index": "14",
+                "reportTime": "2024-05-18T02:29:52.976137Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.BugReportOpensCorrectURL",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveThenComposeThenRestoreWebUIState",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeSessionIgnoresPreviousResponse",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerText",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "unexpectedCount": "1",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9fd2923323b6e37"
+                        },
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoModelExecutor",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:22:56.407060Z"
+            },
+            {
+                "bbid": "8747638008417620049",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "212299d773cb0dcaf328cb1e92173455acde4ead",
+                    "position": 1302899,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:28:44.360192Z",
+                "endTime": "2024-05-18T02:35:31.140117Z",
+                "index": "17",
+                "reportTime": "2024-05-18T02:35:14.637902Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:29:08.731348Z"
+            },
+            {
+                "bbid": "8747637936294519953",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "b91bda214599949f6dc0d6426da87bd503981de6",
+                    "position": 1302900,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-18T02:29:53.142140Z",
+                "endTime": "2024-05-18T02:36:45.161322Z",
+                "index": "16",
+                "reportTime": "2024-05-18T02:36:29.515416Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                            "variantHash": "f41872f7925b381a"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                            "variantHash": "d9fd2923323b6e37"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-18T02:30:18.037805Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-18T01:49:24.934493Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "4bf115c5857b736c0692cc36f47cb0d15d99ac3c",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-18T03:40:14.128944Z",
+                    "actionType": "REVERT_CL_CREATED",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5549000"
+                }
+            ],
+            "reviewTitle": "Compose proactive nudge segmentation - trigger collection",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540697",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747637519554490913",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "b91bda214599949f6dc0d6426da87bd503981de6",
+                        "position": 1302900,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-18T02:36:30.577069Z",
+                    "endTime": "2024-05-18T03:40:30.999248Z",
+                    "index": "16",
+                    "reportTime": "2024-05-18T03:39:55.086609Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                                "variantHash": "d9fd2923323b6e37"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-18T02:36:37.471691Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747637520221783633",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "4bf115c5857b736c0692cc36f47cb0d15d99ac3c",
+                        "position": 1302901,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-18T02:36:29.940148Z",
+                    "endTime": "2024-05-18T03:32:32.120481Z",
+                    "index": "15",
+                    "reportTime": "2024-05-18T03:32:12.038510Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+                                "unexpectedCount": "1",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+                                "unexpectedCount": "1",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+                                "unexpectedCount": "1",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+                                "unexpectedCount": "1",
+                                "variantHash": "f41872f7925b381a"
+                            },
+                            {
+                                "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+                                "unexpectedCount": "1",
+                                "variantHash": "d9fd2923323b6e37"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-18T02:36:37.660899Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747649971363032513",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "411f66816a21e1b9be270b41c85160e473a09ec0",
+        "position": 1302879,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-18T01:49:24.764984Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.LifetimeOfBubbleWrapper",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "f41872f7925b381a"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOfflineError",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooManyWords",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoComposeThenUndoAgain",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.LearnMoreLinkOpensCorrectURL",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestEmptyUndo",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestRestoreStateAfterRequestResponse",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.BugReportOpensCorrectURL",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeNoResultAnimation",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoCompose",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestMultipleDialogOpensWithChangingSelectedText",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOptimizationGuideDisabled",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.SettingsLaunchedTest",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "f41872f7925b381a"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestClearStateWhenOpenWithSelectedText",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoUnavailableFirstCompose",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.SurveyLinkOpensCorrectURL",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerTextNodeOffsetNotFound",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveThenComposeThenRestoreWebUIState",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.ComposeDialogStatesSeenUserActionsTest",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeSessionIgnoresPreviousResponse",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooFewWords",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoAutoComposeWithPopup",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestOpenDialogWithTruncatedSelectedText",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.OpenFeedbackPage",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "f41872f7925b381a"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeWithRepeatedRightClick",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestUndoStackMultipleUndos",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.NoStateWorksAtChromeCompose",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInnerText",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSaveAndRestoreWebUIState",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.CompleteFirstRunTest",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeRequestTimeout",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeDisabled",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoAutoComposeBeforeFirstRun",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestRestoreEmptyState",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:browser_tests/ComposeSessionBrowserTest.TestDialogClosedAfterPageScrolled",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "browser_tests"
+                }
+            },
+            "variantHash": "f41872f7925b381a"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeNoParsedAny",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAcceptComposeResultCallback",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestInputParams",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestSelectedTextWithSavedStateNudge",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.FirstRunCloseDialogHistogramTest",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestComposeWithIncompleteResponsesAnimated",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestAutoComposeTooLong",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-17T23:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/ChromeComposeClientTest.TestNoModelExecutor",
+            "variant": {
+                "def": {
+                    "builder": "linux-ubsan-vptr",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "d9fd2923323b6e37"
+        }
+    ]
+}

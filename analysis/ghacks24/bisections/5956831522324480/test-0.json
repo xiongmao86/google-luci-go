@@ -1,0 +1,83 @@
+{
+    "duration": "47.715s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69ca3d0975c62b11/tests/ninja:%2F%2Fchrome%2Ftest:sync_integration_tests%2FSingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB/results/a92ea7d8-00088",
+    "resultId": "a92ea7d8-00088",
+    "status": "ABORT",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "BROKEN_TEST_EARLY_EXIT"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_DEBUG"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_WIN"
+        },
+        {
+            "key": "gtest_status",
+            "value": "TIMEOUT"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Services>Sync"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457192"
+        },
+        {
+            "key": "step_name",
+            "value": "sync_integration_tests (retry shards) on Windows-11"
+        },
+        {
+            "key": "target_platform",
+            "value": "win"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB"
+        }
+    ],
+    "testId": "ninja://chrome/test:sync_integration_tests/SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457192"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/sync/test/integration/single_client_incoming_password_sharing_invitation_test.cc",
+            "line": 419,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB"
+    },
+    "variant": {
+        "def": {
+            "builder": "win11-arm64-dbg-tests",
+            "os": "Windows-11",
+            "test_suite": "sync_integration_tests"
+        }
+    },
+    "variantHash": "95d79e522492cdbb"
+}

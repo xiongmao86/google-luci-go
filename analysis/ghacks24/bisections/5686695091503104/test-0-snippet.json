@@ -1,0 +1,26 @@
+[ RUN      ] ShowNotificationActionPerformerTest.TestValidParams
+VERBOSE1 unit_tests[1000144:1000144]: [power_event_observer.cc(252)] PowerEventObserver::PowerEventObserver lock=0, can_lock=0
+INFO unit_tests[1000144:1000144]: [retroactive_pairing_detector_impl.cc(72)] RetroactivePairingDetectorImpl: No logged in user to enable retroactive pairing scenario
+ERROR unit_tests[1000144:1000144]: [geolocation_controller.cc(335)] No valid current geoposition and no valid cached geoposition are available. Will use default times for sunset / sunrise.
+ERROR unit_tests[1000144:1000144]: [camera_hal_dispatcher_impl.cc(419)] CameraProxyThread is not started. SetCameraSWPrivacySwitchState request was aborted
+VERBOSE1 unit_tests[1000144:1000144]: [power_event_observer.cc(406)] PowerEventObserver::OnLoginStatusChanged
+ERROR unit_tests[1000144:1000144]: [campaigns_model.cc(621)] Unrecognized built in image.
+../../chrome/browser/ash/growth/show_notification_action_performer_unittest.cc:137: Failure
+Expected equality of these values:
+  chromeos::kRedeemIcon.name
+    Which is: 0x5576d01633a0
+  notification->vector_small_image().name
+    Which is: 0x7f9e024829c0
+Stack trace:
+#0 0x5576e7a314db ShowNotificationActionPerformerTest_TestValidParams_Test::TestBody() [../../chrome/browser/ash/growth/show_notification_action_performer_unittest.cc:136:3]
+#1 0x5576ea767e54 testing::internal::HandleSehExceptionsInMethodIfSupported<>() [../../third_party/googletest/src/googletest/src/gtest.cc:2635:10]
+#2 0x5576ea753ed0 testing::internal::HandleExceptionsInMethodIfSupported<>() [../../third_party/googletest/src/googletest/src/gtest.cc:2690:12]
+
+VERBOSE1 unit_tests[1000144:1000144]: [tablet_mode_controller.cc(683)] Lid event received: Open
+VERBOSE1 unit_tests[1000144:1000144]: [tablet_mode_controller.cc(703)] Tablet mode event received: Unsupported
+VERBOSE1 unit_tests[1000144:1000144]: [power_event_observer.cc(286)] Obtained lid state=0
+WARNING unit_tests[1000144:1000162]: [gpu_memory_buffer_support_x11.cc(49)] dri3 extension not supported.
+WARNING unit_tests[1000144:1000144]: [input_device_settings_metrics_manager.cc(1038)] Classification for combo device 'Xvfb keyboard' with identifier '0000:0000' is unknown.
+ERROR unit_tests[1000144:1000144]: [brightness_controller_chromeos.cc(239)] BrightnessControllerChromeos: brightness_percent has no value, so cannot set prefs.
+INFO unit_tests[1000144:1000144]: [fake_service_connection.cc(44)] In FakeServiceConnectionImpl::ReportExampleToTable, does nothing
+[  FAILED  ] ShowNotificationActionPerformerTest.TestValidParams (1990 ms)

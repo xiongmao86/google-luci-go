@@ -1,0 +1,91 @@
+{
+    "duration": "13.401s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "ax_platform_node_auralinux.cc(3419): Check failed: HasState(ax::mojom::State::kCollapsed) || HasState(ax::mojom::State::kExpanded)."
+            }
+        ],
+        "primaryErrorMessage": "ax_platform_node_auralinux.cc(3419): Check failed: HasState(ax::mojom::State::kCollapsed) || HasState(ax::mojom::State::kExpanded)."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69a13df186e2e611/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FSafeSearchPolicyTest.ForceGoogleSafeSearch/results/4c1e30f0-01782",
+    "resultId": "4c1e30f0-01782",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Enterprise"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457469"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "linux"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-enterprise@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "SafeSearchPolicyTest.ForceGoogleSafeSearch"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/SafeSearchPolicyTest.ForceGoogleSafeSearch",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1227364"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/policy/test/force_google_safe_search_policy_browsertest.cc",
+            "line": 116,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "SafeSearchPolicyTest.ForceGoogleSafeSearch"
+    },
+    "variant": {
+        "def": {
+            "builder": "linux-blink-web-tests-force-accessibility-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "browser_tests"
+        }
+    },
+    "variantHash": "35458c0f9bf50dc7"
+}

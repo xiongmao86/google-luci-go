@@ -1,0 +1,54 @@
+[ RUN      ] WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather
+base\test\test_future.h(204): error: Failed
+RunLoop::Run() timed out. Timeout set at TaskEnvironment@base\test\task_environment.cc:460.
+{"active_queues":[{"any_thread_.immediate_incoming_queuecapacity":8,"any_thread_.immediate_incoming_queuesize":0,"delayed_incoming_queue":[],"delayed_incoming_queue_size":0,"delayed_work_queue":[],"delayed_work_queue_capacity":4,"delayed_work_queue_size":0,"enabled":true,"immediate_incoming_queue":[],"immediate_work_queue":[],"immediate_work_queue_capacity":4,"immediate_work_queue_size":0,"name":"TASK_ENVIRONMENT_DEFAULT_TQ","priority":0,"task_queue_id":"0x271800068780"}],"non_waking_wake_up_queue":{"name":"NonWakingWakeUpQueue","registered_delay_count":0},"queues_to_delete":[],"selector":{"immediate_starvation_count":0},"time_domain":{},"wake_up_queue":{"name":"DefaultWakeUpQueue","registered_delay_count":0}}
+Stack trace:
+	base::test::`anonymous namespace'::TimeoutCallbackWithGtestFailure [0x00007FF7DD0DF910+144] (o:\base\test\scoped_run_loop_timeout.cc:59)
+	base::internal::Invoker<base::internal::FunctorTraits<void (*const &)(const base::Location &, base::RepeatingCallback<std::__Cr::basic_string<char,std::__Cr::char_traits<char>,std::__Cr::allocator<char> > ()>, const base::Location &)>,base::internal::Bind [0x00007FF7DD0E002C+76] (o:\base\functional\bind_internal.h:987)
+	base::RepeatingCallback<void (const base::Location &, base::RepeatingCallback<std::__Cr::basic_string<char,std::__Cr::char_traits<char>,std::__Cr::allocator<char> > ()>, const base::Location &)>::Run [0x00007FF7DD0DFD34+136] (o:\base\functional\callback.h:345)
+	base::internal::Invoker<base::internal::FunctorTraits<const base::RepeatingCallback<void (const base::Location &, base::RepeatingCallback<std::__Cr::basic_string<char,std::__Cr::char_traits<char>,std::__Cr::allocator<char> > ()>, const base::Location &)>  [0x00007FF7DD0DFC54+84] (o:\base\functional\bind_internal.h:987)
+	base::OnceCallback<void (const std::__Cr::optional<std::__Cr::vector<net::ProxyChain,std::__Cr::allocator<net::ProxyChain> > > &)>::Run [0x00007FF7D8D23D48+104] (o:\base\functional\callback.h:157)
+	base::`anonymous namespace'::OnRunLoopTimeout [0x00007FF7DCAD17E4+36] (o:\base\run_loop.cc:42)
+	base::internal::Invoker<base::internal::FunctorTraits<void (*&&)(base::RunLoop *, const base::Location &, base::OnceCallback<void (const base::Location &)>),base::RunLoop *,base::Location &&,base::RepeatingCallback<void (const base::Location &)> &&>,base: [0x00007FF7DCAD385C+108] (o:\base\functional\bind_internal.h:980)
+	base::OnceCallback<void ()>::Run [0x00007FF7D8B73250+96] (o:\base\functional\callback.h:157)
+	base::internal::CancelableCallbackImpl<base::OnceCallback<void ()> >::ForwardOnce<> [0x00007FF7D9C2DEA8+56] (o:\base\cancelable_callback.h:134)
+	base::internal::Invoker<base::internal::FunctorTraits<void (network::(anonymous namespace)::URLRequestMultipleWritesJob::*&&)(),base::WeakPtr<network::(anonymous namespace)::URLRequestMultipleWritesJob> &&>,base::internal::BindState<1,1,0,void (network::( [0x00007FF7D9030034+100] (o:\base\functional\bind_internal.h:983)
+	base::OnceCallback<void ()>::Run [0x00007FF7D8B73250+96] (o:\base\functional\callback.h:157)
+	base::TaskAnnotator::RunTaskImpl [0x00007FF7DCABBD84+324] (o:\base\task\common\task_annotator.cc:204)
+	base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl [0x00007FF7DD59D05C+1364] (o:\base\task\sequence_manager\thread_controller_with_message_pump_impl.cc:473)
+	base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork [0x00007FF7DD59C708+248] (o:\base\task\sequence_manager\thread_controller_with_message_pump_impl.cc:347)
+	base::MessagePumpDefault::Run [0x00007FF7DD5B7894+164] (o:\base\message_loop\message_pump_default.cc:42)
+	base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run [0x00007FF7DD59E20C+732] (o:\base\task\sequence_manager\thread_controller_with_message_pump_impl.cc:645)
+	base::RunLoop::Run [0x00007FF7DCAD1054+1000] (o:\base\run_loop.cc:136)
+	base::test::TestFuture<mojo::StructPtr<network::mojom::WebTransportStats> >::Wait [0x00007FF7D90875FC+200] (o:\base\test\test_future.h:206)
+	base::test::TestFuture<mojo::StructPtr<webnn::mojom::CreateGraphResult> >::TakeTuple [0x00007FF7D9820E70+68] (o:\base\test\test_future.h:471)
+	webnn::test::`anonymous namespace'::BuildAndCompute [0x00007FF7D986F80C+1188] (o:\services\webnn\webnn_graph_impl_backend_test.cc:101)
+	webnn::test::GatherTester<int,unsigned long long>::Test [0x00007FF7D9878460+748] (o:\services\webnn\webnn_graph_impl_backend_test.cc:5137)
+	webnn::test::WebNNGraphImplBackendTest_BuildAndComputeSingleOperatorGather_Test::TestBody [0x00007FF7D9877604+516] (o:\services\webnn\webnn_graph_impl_backend_test.cc:5166)
+
+[10692:19792:FATAL:test_future.h(471)] Check failed: success. Waiting for value timed out.
+	base::debug::CollectStackTrace [0x00007FF7DD581530+32] (o:\base\debug\stack_trace_win.cc:333)
+	base::debug::StackTrace::StackTrace [0x00007FF7DCA95B78+80] (o:\base\debug\stack_trace.cc:236)
+	logging::LogMessage::Flush [0x00007FF7DCAFB890+156] (o:\base\logging.cc:715)
+	logging::LogMessage::~LogMessage [0x00007FF7DCAFB79C+32] (o:\base\logging.cc:703)
+	logging::`anonymous namespace'::CheckLogMessage::~CheckLogMessage [0x00007FF7DCB11768+168] (o:\base\check.cc:181)
+	logging::CheckError::~CheckError [0x00007FF7DCB11514+68] (o:\base\check.cc:355)
+	base::test::TestFuture<mojo::StructPtr<webnn::mojom::CreateGraphResult> >::TakeTuple [0x00007FF7D9820F38+268] (o:\base\test\test_future.h:471)
+	webnn::test::`anonymous namespace'::BuildAndCompute [0x00007FF7D986F80C+1188] (o:\services\webnn\webnn_graph_impl_backend_test.cc:101)
+	webnn::test::GatherTester<int,unsigned long long>::Test [0x00007FF7D9878460+748] (o:\services\webnn\webnn_graph_impl_backend_test.cc:5137)
+	webnn::test::WebNNGraphImplBackendTest_BuildAndComputeSingleOperatorGather_Test::TestBody [0x00007FF7D9877604+516] (o:\services\webnn\webnn_graph_impl_backend_test.cc:5166)
+	testing::Test::Run [0x00007FF7DA1F65A0+452] (o:\third_party\googletest\src\googletest\src\gtest.cc:2717)
+	testing::TestInfo::Run [0x00007FF7DA1F77F0+604] (o:\third_party\googletest\src\googletest\src\gtest.cc:2859)
+	testing::TestSuite::Run [0x00007FF7DA1F8758+1188] (o:\third_party\googletest\src\googletest\src\gtest.cc:3036)
+	testing::internal::UnitTestImpl::RunAllTests [0x00007FF7DA207014+1284] (o:\third_party\googletest\src\googletest\src\gtest.cc:5965)
+	testing::UnitTest::Run [0x00007FF7DA206968+292] (o:\third_party\googletest\src\googletest\src\gtest.cc:5548)
+	base::TestSuite::Run [0x00007FF7DD0D46FC+236] (o:\base\test\test_suite.cc:460)
+	base::OnceCallback<int ()>::Run [0x00007FF7D9C0E944+96] (o:\base\functional\callback.h:156)
+	base::`anonymous namespace'::LaunchUnitTestsInternal [0x00007FF7DD0D1CD4+400] (o:\base\test\launcher\unit_test_launcher.cc:263)
+	base::LaunchUnitTests [0x00007FF7DD0D1B18+284] (o:\base\test\launcher\unit_test_launcher.cc:311)
+	main [0x00007FF7D92FB56C+456] (o:\services\test\run_all_unittests.cc:92)
+	__scrt_common_main_seh [0x00007FF7E16F0EA0+296] (D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288)
+	mainCRTStartup [0x00007FF7E16F0F44+20] (D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_main.cpp:16)
+	BaseThreadInitThunk [0x00007FF9419A2310+48]
+	RtlUserThreadStart [0x00007FF94457577C+60]
+

@@ -1,0 +1,206 @@
+[ RUN      ] ProfileBrowserTestWithoutDestroyProfile.DestroyRegularProfileBeforeOTRs
+[20643:259:0514/040218.810400:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6479.0 (not a warning)
+[20643:259:0514/040218.907507:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.devicetrust
+[20643:259:0514/040218.923861:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+
+GMOCK WARNING:
+Uninteresting mock function call - returning directly.
+    Function call: OnProfileCreationStarted(0x1380b315600, 0)
+NOTE: You can safely ignore the above warning unless this call should not happen.  Do not suppress it by blindly adding an EXPECT_CALL() if you don't mean to enforce the call.  See https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md#knowing-when-to-expect-useoncall for details.
+[20643:259:0514/040219.343939:WARNING:profile_manager.cc(1104)] Failed to initialize prefs for a profile at invalid path: /Volumes/Work/s/w/itpr_rnxp5/.org.chromium.Chromium.9CqJn5
+[20643:259:0514/040219.360148:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.devicetrust
+
+GMOCK WARNING:
+Uninteresting mock function call - returning directly.
+    Function call: OnProfileCreationFinished(0x1380b315600, 0, true, true)
+NOTE: You can safely ignore the above warning unless this call should not happen.  Do not suppress it by blindly adding an EXPECT_CALL() if you don't mean to enforce the call.  See https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md#knowing-when-to-expect-useoncall for details.
+[20643:33539:0514/040219.900220:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.unexportable-keys
+[20657:15363:0514/040220.669510:ERROR:simple_backend_impl.cc(79)] Failed to create directory: /Volumes/Work/s/w/itpr_rnxp5/.org.chromium.Chromium.9CqJn5/Shared Dictionary/cache
+[20657:11523:0514/040220.670337:WARNING:pref_notifier_impl.cc(60)] Init observer found at shutdown.
+[20657:15363:0514/040220.677213:ERROR:simple_backend_impl.cc(79)] Failed to create directory: /Volumes/Work/s/w/itpr_rnxp5/.org.chromium.Chromium.9CqJn5/Shared Dictionary/cache
+[20657:15363:0514/040220.677241:ERROR:simple_backend_impl.cc(751)] Simple Cache Backend: wrong file structure on disk: 1 path: /Volumes/Work/s/w/itpr_rnxp5/.org.chromium.Chromium.9CqJn5/Shared Dictionary/cache
+[20657:11523:0514/040220.677354:ERROR:disk_cache.cc(208)] Unable to create cache
+[20643:259:0514/040220.669428:FATAL:partition_alloc_support.cc(807)] Detected dangling raw_ptr in unretained with id=0x000001380b842abc:
+
+Task trace:
+0   browser_tests                       0x00000001068bc44c CreateProfilePasswordStoreBackend(base::FilePath const&, PrefService*, password_manager::PasswordAffiliationSourceAdapter&) + 196
+1   browser_tests                       0x00000001062030ec password_manager::PasswordStoreBuiltInBackend::InitBackend(password_manager::AffiliatedMatchHelper*, base::RepeatingCallback<void (std::__Cr::optional<std::__Cr::vector<password_manager::PasswordStoreChange, std::__Cr::allocator<password_manager::PasswordStoreChange>>>)>, base::RepeatingCallback<void ()>, base::OnceCallback<void (bool)>) + 128
+
+Stack trace:
+0   browser_tests                       0x0000000107173e54 base::debug::CollectStackTrace(void const**, unsigned long) + 28
+1   browser_tests                       0x00000001071678e0 base::debug::StackTrace::StackTrace() + 80
+2   browser_tests                       0x000000010717780c base::allocator::UnretainedDanglingRawPtrDetectedCrash(unsigned long) + 76
+3   browser_tests                       0x00000001068bc728 base::internal::Invoker<base::internal::FunctorTraits<void (* const&)(PrefService*, base::WeakPtr<password_manager::PasswordStoreBackend>, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, password_manager::LoginDatabase::LoginDatabaseEmptinessState), PrefService* const&, base::WeakPtr<password_manager::PasswordStoreBackend> const&, char const* const&>, base::internal::BindState<false, true, false, void (*)(PrefService*, base::WeakPtr<password_manager::PasswordStoreBackend>, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, password_manager::LoginDatabase::LoginDatabaseEmptinessState), base::internal::UnretainedWrapper<PrefService, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>, base::WeakPtr<password_manager::PasswordStoreBackend>, base::internal::UnretainedWrapper<char const, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>>, void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>::Run(base::internal::BindStateBase*, password_manager::LoginDatabase::LoginDatabaseEmptinessState&&) + 40
+4   browser_tests                       0x00000001068bca0c void base::internal::DecayedFunctorTraits<base::RepeatingCallback<void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>, password_manager::LoginDatabase::LoginDatabaseEmptinessState&&>::Invoke<base::RepeatingCallback<void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>, password_manager::LoginDatabase::LoginDatabaseEmptinessState>(base::RepeatingCallback<void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>&&, password_manager::LoginDatabase::LoginDatabaseEmptinessState&&) + 72
+5   browser_tests                       0x000000010711b5f0 base::TaskAnnotator::RunTaskImpl(base::PendingTask&) + 308
+6   browser_tests                       0x00000001071336a4 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl(base::LazyNow*) + 752
+7   browser_tests                       0x0000000107133254 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() + 104
+8   browser_tests                       0x000000010717eb24 base::MessagePumpCFRunLoopBase::RunWork() + 128
+9   browser_tests                       0x000000010717dbdc base::apple::CallWithEHFrame(void () block_pointer) + 16
+10  browser_tests                       0x000000010717e310 base::MessagePumpCFRunLoopBase::RunWorkSource(void*) + 68
+11  CoreFoundation                      0x000000019762a5ac __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 28
+12  CoreFoundation                      0x000000019762a540 __CFRunLoopDoSource0 + 176
+13  CoreFoundation                      0x000000019762a2b0 __CFRunLoopDoSources0 + 244
+14  CoreFoundation                      0x0000000197628eb8 __CFRunLoopRun + 828
+15  CoreFoundation                      0x0000000197628428 CFRunLoopRunSpecific + 612
+16  HIToolbox                           0x00000001a0e7edf0 RunCurrentEventLoopInMode + 292
+17  HIToolbox                           0x00000001a0e7ea80 ReceiveNextEventCommon + 220
+18  HIToolbox                           0x00000001a0e7e984 _BlockUntilNextEventMatchingListInModeWithFilter + 76
+19  AppKit                              0x000000019a85081c _DPSNextEvent + 636
+20  AppKit                              0x000000019a84f9b8 -[NSApplication(NSEvent) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 716
+21  browser_tests                       0x00000001071f40b4 __71-[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:]_block_invoke + 64
+22  browser_tests                       0x000000010717dbdc base::apple::CallWithEHFrame(void () block_pointer) + 16
+23  browser_tests                       0x00000001071f3ffc -[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:] + 188
+24  AppKit                              0x000000019a843e1c -[NSApplication run] + 464
+25  browser_tests                       0x000000010717f22c base::MessagePumpNSApplication::DoRun(base::MessagePump::Delegate*) + 372
+26  browser_tests                       0x000000010717dcb4 base::MessagePumpCFRunLoopBase::Run(base::MessagePump::Delegate*) + 200
+27  browser_tests                       0x0000000107133d30 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta) + 352
+28  browser_tests                       0x000000010710106c base::RunLoop::Run(base::Location const&) + 400
+29  browser_tests                       0x0000000108748acc mojo::internal::ControlMessageProxy::FlushForTesting() + 124
+30  browser_tests                       0x0000000107be31e8 content::BrowserTestBase::AssertThatNetworkServiceDidNotCrash() + 64
+31  browser_tests                       0x0000000107be2d5c content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 868
+32  browser_tests                       0x000000010570bcb4 content::BrowserMainLoop::InterceptMainMessageLoopRun() + 92
+33  browser_tests                       0x000000010570bd30 content::BrowserMainLoop::RunMainMessageLoop() + 24
+34  browser_tests                       0x000000010570d5a0 content::BrowserMainRunnerImpl::Run() + 24
+35  browser_tests                       0x00000001057096ac content::BrowserMain(content::MainFunctionParams) + 152
+36  browser_tests                       0x00000001069892c8 content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 168
+37  browser_tests                       0x000000010698a538 content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 948
+38  browser_tests                       0x000000010698a114 content::ContentMainRunnerImpl::Run() + 728
+39  browser_tests                       0x00000001069887b4 content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 824
+40  browser_tests                       0x0000000106988bbc content::ContentMain(content::ContentMainParams) + 112
+41  browser_tests                       0x0000000107be2330 content::BrowserTestBase::SetUp() + 1784
+42  browser_tests                       0x000000010709c06c InProcessBrowserTest::SetUp() + 356
+43  browser_tests                       0x00000001033f5030 testing::Test::Run() + 152
+44  browser_tests                       0x00000001033f6180 testing::TestInfo::Run() + 400
+45  browser_tests                       0x00000001033f6f40 testing::TestSuite::Run() + 1044
+46  browser_tests                       0x000000010340559c testing::internal::UnitTestImpl::RunAllTests() + 1152
+47  browser_tests                       0x0000000103404f88 testing::UnitTest::Run() + 140
+48  browser_tests                       0x00000001071cc05c base::TestSuite::Run() + 208
+49  browser_tests                       0x00000001082a4a28 ChromeTestSuiteRunner::RunTestSuite(int, char**) + 80
+50  browser_tests                       0x0000000107c35b60 content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**) + 1216
+51  browser_tests                       0x0000000107c35df8 content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**) + 316
+52  browser_tests                       0x00000001082a4ea4 LaunchChromeTests(unsigned long, content::TestLauncherDelegate*, int, char**) + 280
+53  browser_tests                       0x0000000107017220 main + 164
+54  dyld                                0x00000001971f3f28 start + 2236
+
+
+Please check for more information on:
+https://chromium.googlesource.com/chromium/src/+/main/docs/unretained_dangling_ptr_guide.md
+
+0   browser_tests                       0x0000000107173e54 base::debug::CollectStackTrace(void const**, unsigned long) + 28
+1   browser_tests                       0x00000001071678e0 base::debug::StackTrace::StackTrace() + 80
+2   browser_tests                       0x00000001070d44dc logging::LogMessage::Flush() + 152
+3   browser_tests                       0x00000001070d5134 logging::LogMessageFatal::~LogMessageFatal() + 12
+4   browser_tests                       0x00000001070d514c logging::LogMessageFatal::~LogMessageFatal() + 0
+5   browser_tests                       0x00000001071778a8 std::__Cr::basic_ostream<char, std::__Cr::char_traits<char>>& std::__Cr::operator<<<std::__Cr::char_traits<char>>(std::__Cr::basic_ostream<char, std::__Cr::char_traits<char>>&, char) + 0
+6   browser_tests                       0x00000001068bc728 base::internal::Invoker<base::internal::FunctorTraits<void (* const&)(PrefService*, base::WeakPtr<password_manager::PasswordStoreBackend>, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, password_manager::LoginDatabase::LoginDatabaseEmptinessState), PrefService* const&, base::WeakPtr<password_manager::PasswordStoreBackend> const&, char const* const&>, base::internal::BindState<false, true, false, void (*)(PrefService*, base::WeakPtr<password_manager::PasswordStoreBackend>, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, password_manager::LoginDatabase::LoginDatabaseEmptinessState), base::internal::UnretainedWrapper<PrefService, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>, base::WeakPtr<password_manager::PasswordStoreBackend>, base::internal::UnretainedWrapper<char const, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>>, void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>::Run(base::internal::BindStateBase*, password_manager::LoginDatabase::LoginDatabaseEmptinessState&&) + 40
+7   browser_tests                       0x00000001068bca0c void base::internal::DecayedFunctorTraits<base::RepeatingCallback<void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>, password_manager::LoginDatabase::LoginDatabaseEmptinessState&&>::Invoke<base::RepeatingCallback<void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>, password_manager::LoginDatabase::LoginDatabaseEmptinessState>(base::RepeatingCallback<void (password_manager::LoginDatabase::LoginDatabaseEmptinessState)>&&, password_manager::LoginDatabase::LoginDatabaseEmptinessState&&) + 72
+8   browser_tests                       0x000000010711b5f0 base::TaskAnnotator::RunTaskImpl(base::PendingTask&) + 308
+9   browser_tests                       0x00000001071336a4 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl(base::LazyNow*) + 752
+10  browser_tests                       0x0000000107133254 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() + 104
+11  browser_tests                       0x000000010717eb24 base::MessagePumpCFRunLoopBase::RunWork() + 128
+12  browser_tests                       0x000000010717dbdc base::apple::CallWithEHFrame(void () block_pointer) + 16
+13  browser_tests                       0x000000010717e310 base::MessagePumpCFRunLoopBase::RunWorkSource(void*) + 68
+14  CoreFoundation                      0x000000019762a5ac __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 28
+15  CoreFoundation                      0x000000019762a540 __CFRunLoopDoSource0 + 176
+16  CoreFoundation                      0x000000019762a2b0 __CFRunLoopDoSources0 + 244
+17  CoreFoundation                      0x0000000197628eb8 __CFRunLoopRun + 828
+18  CoreFoundation                      0x0000000197628428 CFRunLoopRunSpecific + 612
+19  HIToolbox                           0x00000001a0e7edf0 RunCurrentEventLoopInMode + 292
+20  HIToolbox                           0x00000001a0e7ea80 ReceiveNextEventCommon + 220
+21  HIToolbox                           0x00000001a0e7e984 _BlockUntilNextEventMatchingListInModeWithFilter + 76
+22  AppKit                              0x000000019a85081c _DPSNextEvent + 636
+23  AppKit                              0x000000019a84f9b8 -[NSApplication(NSEvent) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 716
+24  browser_tests                       0x00000001071f40b4 __71-[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:]_block_invoke + 64
+25  browser_tests                       0x000000010717dbdc base::apple::CallWithEHFrame(void () block_pointer) + 16
+26  browser_tests                       0x00000001071f3ffc -[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:] + 188
+27  AppKit                              0x000000019a843e1c -[NSApplication run] + 464
+28  browser_tests                       0x000000010717f22c base::MessagePumpNSApplication::DoRun(base::MessagePump::Delegate*) + 372
+29  browser_tests                       0x000000010717dcb4 base::MessagePumpCFRunLoopBase::Run(base::MessagePump::Delegate*) + 200
+30  browser_tests                       0x0000000107133d30 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta) + 352
+31  browser_tests                       0x000000010710106c base::RunLoop::Run(base::Location const&) + 400
+32  browser_tests                       0x0000000108748acc mojo::internal::ControlMessageProxy::FlushForTesting() + 124
+33  browser_tests                       0x0000000107be31e8 content::BrowserTestBase::AssertThatNetworkServiceDidNotCrash() + 64
+34  browser_tests                       0x0000000107be2d5c content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 868
+35  browser_tests                       0x000000010570bcb4 content::BrowserMainLoop::InterceptMainMessageLoopRun() + 92
+36  browser_tests                       0x000000010570bd30 content::BrowserMainLoop::RunMainMessageLoop() + 24
+37  browser_tests                       0x000000010570d5a0 content::BrowserMainRunnerImpl::Run() + 24
+38  browser_tests                       0x00000001057096ac content::BrowserMain(content::MainFunctionParams) + 152
+39  browser_tests                       0x00000001069892c8 content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 168
+40  browser_tests                       0x000000010698a538 content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 948
+41  browser_tests                       0x000000010698a114 content::ContentMainRunnerImpl::Run() + 728
+42  browser_tests                       0x00000001069887b4 content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 824
+43  browser_tests                       0x0000000106988bbc content::ContentMain(content::ContentMainParams) + 112
+44  browser_tests                       0x0000000107be2330 content::BrowserTestBase::SetUp() + 1784
+45  browser_tests                       0x000000010709c06c InProcessBrowserTest::SetUp() + 356
+46  browser_tests                       0x00000001033f5030 testing::Test::Run() + 152
+47  browser_tests                       0x00000001033f6180 testing::TestInfo::Run() + 400
+48  browser_tests                       0x00000001033f6f40 testing::TestSuite::Run() + 1044
+49  browser_tests                       0x000000010340559c testing::internal::UnitTestImpl::RunAllTests() + 1152
+50  browser_tests                       0x0000000103404f88 testing::UnitTest::Run() + 140
+51  browser_tests                       0x00000001071cc05c base::TestSuite::Run() + 208
+52  browser_tests                       0x00000001082a4a28 ChromeTestSuiteRunner::RunTestSuite(int, char**) + 80
+53  browser_tests                       0x0000000107c35b60 content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**) + 1216
+54  browser_tests                       0x0000000107c35df8 content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**) + 316
+55  browser_tests                       0x00000001082a4ea4 LaunchChromeTests(unsigned long, content::TestLauncherDelegate*, int, char**) + 280
+56  browser_tests                       0x0000000107017220 main + 164
+57  dyld                                0x00000001971f3f28 start + 2236
+Task trace:
+0   browser_tests                       0x00000001068bc44c CreateProfilePasswordStoreBackend(base::FilePath const&, PrefService*, password_manager::PasswordAffiliationSourceAdapter&) + 196
+1   browser_tests                       0x00000001062030ec password_manager::PasswordStoreBuiltInBackend::InitBackend(password_manager::AffiliatedMatchHelper*, base::RepeatingCallback<void (std::__Cr::optional<std::__Cr::vector<password_manager::PasswordStoreChange, std::__Cr::allocator<password_manager::PasswordStoreChange>>>)>, base::RepeatingCallback<void ()>, base::OnceCallback<void (bool)>) + 128
+Crash keys:
+  "gpu-glver" = "OpenGL ES 2.0.0 (ANGLE 2.1.23104 git hash: a1665d2fc335)"
+  "gpu-generation-intel" = "0"
+  "gpu-vsver" = "1.00"
+  "gpu-psver" = "1.00"
+  "gpu-driver" = "13.6.4"
+  "gpu_count" = "1"
+  "gpu-devid" = "0x0000"
+  "gpu-venid" = "0x106b"
+  "num-extensions" = "0"
+  "amfi-status" = "rv=0 status=0x0 allow_everything=0"
+  "reentry_guard_tls_slot" = "264"
+  "gwp-asan-malloc" = "13800260140"
+  "variations" = "b357b792-3f4a17df,9481ce98-3d47f4f4,70678518-dee66fa8,be338734-dee66fa8,5f9907a9-dee66fa8,8eeccb9a-dee66fa8,2b465683-dee66fa8,52fc7926-dee66fa8,a41a7188-dee66fa8,ff71bfdc-dee66fa8,4b935545-3d47f4f4,9a38bae3-3d47f4f4,2d1e43a3-3d47f4f4,386dc267-3d47f4f4,d69d967d-3695c92e,6b260bea-b31978bc,"
+  "num-experiments" = "16"
+  "switch-29" = "about:blank"
+  "switch-28" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-27" = "--force-color-profile=srgb"
+  "switch-26" = "--disable-backgrounding-occluded-windows"
+  "switch-25" = "--log-gpu-control-list-decisions"
+  "switch-24" = "--dom-automation"
+  "switch-23" = "--log-missing-unload-ack"
+  "switch-22" = "--ipc-connection-timeout=30"
+  "switch-21" = "--browser-test"
+  "switch-20" = "--use-fake-device-for-media-stream"
+  "switch-19" = "--disable-zero-browsers-open-for-tests"
+  "switch-18" = "--test-type=browser"
+  "switch-17" = "--disable-component-update"
+  "switch-16" = "--use-mock-keychain"
+  "switch-15" = "--disable-default-apps"
+  "switch-14" = "--no-default-browser-check"
+  "switch-13" = "--no-first-run"
+  "switch-12" = "--disable-auto-reload"
+  "switch-11" = "--user-data-dir=/Volumes/Work/s/w/itpr_rnxp5/scoped_dirWqVQ7z/us"
+  "switch-10" = "--test-launcher-summary-output=/Volumes/Work/s/w/iok9bdihml/outp"
+  "switch-9" = "--test-launcher-retries-left=1"
+  "switch-8" = "--test-launcher-output=/Volumes/Work/s/w/itpr_rnxp5/scoped_dirWq"
+  "switch-7" = "--test-launcher-bot-mode"
+  "switch-6" = "--single-process-tests"
+  "switch-5" = "--gtest_filter=ProfileBrowserTestWithoutDestroyProfile.DestroyRe"
+  "switch-4" = "--gtest_also_run_disabled_tests"
+  "switch-3" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-2" = "--disable-field-trial-config"
+  "switch-1" = "--cfi-diag=0"
+  "num-switches" = "34"
+  "commandline-disabled-feature-4" = "TestFeatureForBrowserTest2"
+  "commandline-disabled-feature-3" = "RestartNetworkServiceUnsandboxedForFailedLaunch"
+  "commandline-disabled-feature-2" = "PreconnectToSearch"
+  "commandline-disabled-feature-1" = "DestroyProfileOnBrowserClose"
+  "commandline-enabled-feature-2" = "TestFeatureForBrowserTest1"
+  "commandline-enabled-feature-1" = "*TestBlinkFeatureDefault"
+  "osarch" = "arm64"
+  "pid" = "20643"
+  "ptype" = "browser"
+
+[0514/040221.694941:WARNING:crash_report_exception_handler.cc(235)] UniversalExceptionRaise: (os/kern) failure (5)

@@ -1,0 +1,87 @@
+{
+    "duration": "43.911s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "page_capture_apitest.cc(42): Failed\nRunLoop::Run() timed out. Timeout set at ProxyRunTestOnMainThreadLoop@content\\public\\test\\browser_test_base.cc:853."
+            }
+        ],
+        "primaryErrorMessage": "page_capture_apitest.cc(42): Failed\nRunLoop::Run() timed out. Timeout set at ProxyRunTestOnMainThreadLoop@content\\public\\test\\browser_test_base.cc:853."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69bad5ed44711411/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FExtensionPageCaptureApiTest.SaveAsMHTMLWithoutFileAccess%2FPersistentBackground.0/results/bb495b08-02937",
+    "resultId": "bb495b08-02937",
+    "status": "FAIL",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_WIN"
+        },
+        {
+            "key": "gtest_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Platform>Extensions"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456110"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests_network_sandbox on Windows-10-19045"
+        },
+        {
+            "key": "target_platform",
+            "value": "win"
+        },
+        {
+            "key": "team_email",
+            "value": "extensions-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "PersistentBackground/ExtensionPageCaptureApiTest.SaveAsMHTMLWithoutFileAccess/0"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/ExtensionPageCaptureApiTest.SaveAsMHTMLWithoutFileAccess/PersistentBackground.0",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456110"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/extensions/api/page_capture/page_capture_apitest.cc",
+            "line": 102,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "PersistentBackground/ExtensionPageCaptureApiTest.SaveAsMHTMLWithoutFileAccess/0"
+    },
+    "variant": {
+        "def": {
+            "builder": "win-network-sandbox-tester",
+            "os": "Windows-10-19045",
+            "test_suite": "browser_tests_network_sandbox"
+        }
+    },
+    "variantHash": "98c7d59277f191fa"
+}

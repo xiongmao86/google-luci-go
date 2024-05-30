@@ -1,0 +1,336 @@
+{
+    "log": [
+        {
+            "author": {
+                "email": "drott@chromium.org",
+                "name": "Dominik R\u00f6ttsches",
+                "time": "Mon May 13 11:39:25 2024"
+            },
+            "commit": "c30bc8141248e7fb14b0e8a59bbed2cd41cb394f",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Mon May 13 11:39:25 2024"
+            },
+            "message": "Roll src/third_party/harfbuzz-ng/src/ 155015f4b..bba0c0e27 (164 commits)\n\nAlso update date format in roll script to conform with README.chromium\nexpectations.\n\nhttps://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git/+log/155015f4bec4..bba0c0e27cf2\n\n$ git log 155015f4b..bba0c0e27 --date=short --no-merges --format='%ad %ae %s'\n2024-05-11 corbett.dav Add test-cff.cc\n2024-05-09 corbett.dav [subset-cff] Shorten output of `encode_num_tp`\n2024-05-11 behdad [set-digest] Add operator []. Also auto-initialize\n2024-05-11 behdad [set] Clarify add_range() params\n2024-05-08 qxliu [instancer] bug fix for COLRv1, add missing mapping to VarIdx::NO_VARIATION\n2024-05-07 grieger Fix IUP differences accoss platforms.\n2024-05-07 qxliu [instancer] add a warning for CFF partial instancing\n2024-05-07 grieger Fix double to float cast warning.\n2024-05-07 behdad [cff2] Minor init\n2024-05-07 behdad Rename result_t to rebase_tent_result_t\n2024-05-06 49699333+dependabot[bot] Bump jinja2 from 3.1.3 to 3.1.4 in /.ci\n2024-05-06 qxliu rename expected files from *.retain-all-codepoint.* to *.all.*\n2024-05-06 qxliu add back missing tests that were disabled when wrapped by experimental\n2024-05-02 qxliu fix bots\n2024-05-02 qxliu [instancer] add/update tests for COLRv1 instancing\n2024-04-26 qxliu [instancer] partial instantiating support for COLRv1\n2024-05-03 qxliu [instancer] use correct constant for No VARIATIONS index\n2024-05-03 qxliu [instancer] add tests for instantiating BASE table\n2024-05-03 qxliu [instancer] support BASE table\n2024-05-03 grieger Disable empty_region_vardata test when running on 32bit machines.\n2024-05-03 grieger Change tolerance from float to double.\n2024-05-03 grieger Use sizeof(repeat_x_deltas[0]) instead of sizeof(int).\n2024-05-03 khaled [ci] Try to fix finding ICU on macOS runner\n2024-05-03 khaled [ci] Try to fix pip install on macOS runner\n2024-05-02 grieger Test using double's in IUP optimizatio code.\n2024-05-02 behdad [gsubgpos] Reduce stack use in recursion\n2024-05-02 grieger [instancer] Promote partial instancing api out of experimental.\n2024-04-25 qxliu [subset] generate colrv1 varsotre inner_maps in the plan\n2023-10-02 qxliu [subset] collect variation indices for COLRv1\n2024-04-29 49699333+dependabot[bot] Bump actions/upload-artifact from 4.3.2 to 4.3.3\n2024-04-29 49699333+dependabot[bot] Bump hendrikmuhs/ccache-action from 1.2.12 to 1.2.13\n2024-04-29 49699333+dependabot[bot] Bump github/codeql-action from 3.25.1 to 3.25.3\n2024-04-29 49699333+dependabot[bot] Bump actions/checkout from 4.1.3 to 4.1.4\n2024-04-23 grieger [subset] Offsets in BaseLangSysRecord are relative to the parent table and not the BaseLangSysRecord.\n2024-04-19 grieger [repacker] If repacking fails for GSUB/GPOS try re-running with extension promotion and table splitting.\n2024-04-22 49699333+dependabot[bot] Bump actions/upload-artifact from 4.3.1 to 4.3.2\n2024-04-22 49699333+dependabot[bot] Bump github/codeql-action from 3.24.10 to 3.25.1\n2024-04-22 49699333+dependabot[bot] Bump actions/checkout from 4.1.2 to 4.1.3\n2024-04-16 behdad Avoid a copy\n2024-03-27 grieger [instancer] Switch to doubles for delta calculations.\n2024-04-15 49699333+dependabot[bot] Bump setuptools from 69.2.0 to 69.5.1 in /.ci\n2024-04-15 49699333+dependabot[bot] Bump codecov/codecov-action from 4.2.0 to 4.3.0\n2024-04-12 timo.suoranta Fix for #4395\n2024-04-11 behdad [aat] Simplify (or not?) SubtableGlyphCoverage.sanitize()\n2024-04-11 behdad [aat] Add (unused) SubtableGlyphCoverage\n2024-04-11 behdad [aat] Whitespace\n2024-04-09 khaled Revert \"[ci] Enable experimental_api on distcheck job\"\n2024-04-08 49699333+dependabot[bot] Bump fonttools from 4.50.0 to 4.51.0 in /.ci\n2024-04-08 49699333+dependabot[bot] Bump github/codeql-action from 3.24.9 to 3.24.10\n2024-04-08 49699333+dependabot[bot] Bump codecov/codecov-action from 4.1.1 to 4.2.0\n(...)\n2024-02-16 bruce.mitchener cmake: Switch to `find_package(Python3)`.\n2024-02-19 49699333+dependabot[bot] Bump fonttools from 4.48.1 to 4.49.0 in /.ci\n2024-02-19 49699333+dependabot[bot] Bump meson from 1.3.1 to 1.3.2 in /.ci\n2024-02-19 49699333+dependabot[bot] Bump github/codeql-action from 3.24.0 to 3.24.3\n2024-02-17 bruce.mitchener Remove unnecessary std::move().\n2024-02-16 bruce.mitchener Use `noexcept` on swap, move constructors, etc.\n2024-02-16 bruce.mitchener Use literal bools when possible rather than ints.\n2024-02-14 grieger [subset] Add a partial instancing + IUP case to the subset benchmarks.\n2024-02-12 i.am.larsenml Disable Wcast-function-type on clang-cl, too\n2024-02-12 49699333+dependabot[bot] Bump actions/upload-artifact from 4.3.0 to 4.3.1\n2024-02-12 49699333+dependabot[bot] Bump setuptools from 69.0.3 to 69.1.0 in /.ci\n2024-02-12 49699333+dependabot[bot] Bump fonttools from 4.47.2 to 4.48.1 in /.ci\n2024-02-09 christer.sandberg Fixed some errors in STAT table implementation\n2024-02-06 behdad Rename VarStoreInstancer to ItemVarStoreInstancer\n2024-02-06 behdad Rename VariationStore to ItemVariationStore\n2024-02-06 lzsiga Update hb-serialize.hh (#4576)\n2024-02-05 49699333+dependabot[bot] Bump github/codeql-action from 3.23.2 to 3.24.0\n2024-02-05 49699333+dependabot[bot] Bump codecov/codecov-action from 3.1.5 to 4.0.1\n2024-02-03 khaled [docs] Order hb-ot-color functions is more organized way\n2024-02-02 qxliu [instancer] rename HB_SUBSET_FLAGS_IUP_DELTA_OPT to HB_SUBSET_FLAGS_OPTIMIZE_IUP_DELTAS\n2024-02-02 qxliu [instancer] fix help message for --optimize\n2024-01-30 qxliu [instancer] move iup code to a seprate file\n2024-01-29 49699333+dependabot[bot] Bump codecov/codecov-action from 3.1.4 to 3.1.5\n2024-01-29 49699333+dependabot[bot] Bump github/codeql-action from 3.23.1 to 3.23.2\n2024-01-29 49699333+dependabot[bot] Bump actions/upload-artifact from 4.2.0 to 4.3.0\n2024-01-29 49699333+dependabot[bot] Bump hendrikmuhs/ccache-action from 1.2.11 to 1.2.12\n2024-01-27 behdad [ft] Remove unnecessary cast\n2024-01-27 behdad [hb.hh] Add error -Wcast-function-type-strict\n2024-01-26 qxliu [instancer] iup delta optimize: fix is_composite_glyph value in gvar\n2024-01-26 qxliu fix build\n2024-01-26 qxliu [instancer] add tests for iup delta optimization\n2024-01-26 qxliu [instancer] add iup_optimize() call into instantiation\n2024-01-26 pgriffis [autotools] Installing missing hb-features.h header\n2024-01-26 qxliu [instancer] add composite_new_gids set in subset plan\n2024-01-26 qxliu [instancer] when iup delta opt is enabled, add default deltas to coords\n2024-01-26 qxliu [instancer] add iup delta optimization functions tuple_delta_t\n2024-01-26 qxliu [instancer] move compile_point_set to be a member of tuple_delta_t\n2024-01-26 qxliu [instancer] add a flag HB_SUBSET_FLAGS_IUP_DELTA_OPT\n2024-01-25 35050275+apache-hb fix warning when compiling with clang-cl\n2024-01-23 behdad [cmake] Treat VITA like gcc\n2024-01-22 49699333+dependabot[bot] Bump github/codeql-action from 3.23.0 to 3.23.1\n2024-01-22 49699333+dependabot[bot] Bump actions/upload-artifact from 4.1.0 to 4.2.0\n2024-01-15 49699333+dependabot[bot] Bump actions/upload-artifact from 4.0.0 to 4.1.0\n2024-01-15 49699333+dependabot[bot] Bump github/codeql-action from 3.22.12 to 3.23.0\n2024-01-15 49699333+dependabot[bot] Bump fonttools from 4.47.0 to 4.47.2 in /.ci\n2024-01-13 slyich use `calloc(nmemb, size)`, not `calloc(size, nmemb)`\n2024-01-11 49699333+dependabot[bot] Bump jinja2 from 3.1.2 to 3.1.3 in /.ci\n2024-01-08 grieger [subset] Re-use common Coverage subsetting function in PairPosFormat2.\n2024-01-08 behdad [cmap] Implement MacRoman encoding\n2024-01-08 behdad [COLR] Reduce COLRv1 max edge count\n\nCreated with:\n  roll-dep src/third_party/harfbuzz-ng/src\nR=behdad@chromium.org,bungeman@chromium.org,drott@chromium.org,jshin@chromium.org,kojii@chromium.org\n\nBinary-Size: Size increase is unavoidable due to new data structures required for performance improvements in subsetting.\nChange-Id: I32fb5d8b87a41f5bff14b91111d6ef8e0d5f41ec\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5526366\nReviewed-by: Koji Ishii <kojii@chromium.org>\nCommit-Queue: Dominik R\u00f6ttsches <drott@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1299976}\n",
+            "parents": [
+                "c4b36b9e1eb62f788c74ff181d5bb936d5120264"
+            ],
+            "tree": "38e4fc7410a43a292b24b85031ecaf91b77d6b3f",
+            "tree_diff": [
+                {
+                    "new_id": "a93d35993c6e14c82a2c32944d784196e28b210a",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "202fe1a346f8cc3b889ce014b7e8e2d50b384628",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1d326b348ea31f9ac5a1c2692165d48b6a20a82c",
+                    "new_mode": 33188,
+                    "new_path": "third_party/harfbuzz-ng/BUILD.gn",
+                    "old_id": "ca6f22d04ef77f139405e0b3d853fd371d02a9dc",
+                    "old_mode": 33188,
+                    "old_path": "third_party/harfbuzz-ng/BUILD.gn",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "f20f8043b387d5e95b023ded63b98630247fab67",
+                    "new_mode": 33188,
+                    "new_path": "third_party/harfbuzz-ng/README.chromium",
+                    "old_id": "0c1902154b4fb02a98211073cdf26768c4d9a8d0",
+                    "old_mode": 33188,
+                    "old_path": "third_party/harfbuzz-ng/README.chromium",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9bf6b2b2a359facf64c547e0dfe2bac9e9e67dd3",
+                    "new_mode": 33261,
+                    "new_path": "third_party/harfbuzz-ng/roll-harfbuzz.sh",
+                    "old_id": "cda94bf1393cea72890da89c9710f718e29c36ff",
+                    "old_mode": 33261,
+                    "old_path": "third_party/harfbuzz-ng/roll-harfbuzz.sh",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "bba0c0e27cf22244d6ffcd9dffc8e9ad1f4c1bc6",
+                    "new_mode": 57344,
+                    "new_path": "third_party/harfbuzz-ng/src",
+                    "old_id": "155015f4bec434ecc2f94621665844218f05ce51",
+                    "old_mode": 57344,
+                    "old_path": "third_party/harfbuzz-ng/src",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "dazabani@igalia.com",
+                "name": "Delan Azabani",
+                "time": "Mon May 13 11:31:52 2024"
+            },
+            "commit": "c4b36b9e1eb62f788c74ff181d5bb936d5120264",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Mon May 13 11:31:52 2024"
+            },
+            "message": "CSS highlight pseudos: parse ::search-text and ::search-text:current\n\nThis patch adds a new runtime enabled feature for ::search-text\n(SearchTextHighlightPseudo), new PseudoId and PseudoType and devtools\nprotocol variants for ::search-text and :current, and extends the\nselector parser to accept ::search-text and ::search-text:current\nwhen the feature is enabled.\n\n:current has an alternate functional form [1] that, at least in a\nWebVTT context, allows you to match ancestors of the current element.\nParsing this will be left to a separate patch.\n\n[1] https://drafts.csswg.org/selectors/#the-current-pseudo\n\nBug: 339298411\nChange-Id: I2f12acd9580ae03dbdd816a03cbb68017864d136\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5515107\nCommit-Queue: Delan Azabani <dazabani@igalia.com>\nReviewed-by: Anders Hartvoll Ruud <andruud@chromium.org>\nReviewed-by: Dmitry Gozman <dgozman@chromium.org>\nCr-Commit-Position: refs/heads/main@{#1299975}\n",
+            "parents": [
+                "926eb09b1152e1c58c2b4ec4eef5a681ee1053f9"
+            ],
+            "tree": "2973b64455c7d736edbe37abd591e7f512ce8d11",
+            "tree_diff": [
+                {
+                    "new_id": "8d454b561e69c5a42ff99d5a3b9c9962f146a5a1",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/public/devtools_protocol/browser_protocol.pdl",
+                    "old_id": "44b1d5efb416ff21c96468c1ee26ae09d2b28365",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/public/devtools_protocol/browser_protocol.pdl",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "23e1459ea0a887cfa285cc544e91eb61b939ca57",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/css/css_selector.cc",
+                    "old_id": "109dd09f1d6a5f28f74d60c7ed761c6eaca447ed",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/css/css_selector.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "72f7a5d1ff25786cc3e3aebca6eb0c68af874b52",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/css/css_selector.h",
+                    "old_id": "b284ccf7e78654fb9b9eb5207a1a9dae33d05155",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/css/css_selector.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "a14ef80a98838036649215d47054b86132e08bc7",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/css/parser/css_selector_parser.cc",
+                    "old_id": "3ff5b35b633d0ecfaf4393972cbb7de7db78f123",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/css/parser/css_selector_parser.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "e95d8fcdc05f2cc5d282bffc53df183be82334d1",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/css/parser/css_selector_parser_test.cc",
+                    "old_id": "c6675128178582454ecb0499a373fd1d3e9eff60",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/css/parser/css_selector_parser_test.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "57c9b88b23f4c908837bb1ef9c11c309946b30de",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/inspector/inspector_dom_agent.cc",
+                    "old_id": "dfa39c092212e1c426dab3587335d4c394cc0024",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/inspector/inspector_dom_agent.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "d1aa553be30c55a6e41fd7c11f7f2629d90c03b1",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/inspector/inspector_trace_events.cc",
+                    "old_id": "b64f13896a0497a0bc2d9e3c83ee1b2d42787dc6",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/inspector/inspector_trace_events.cc",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "7a25f2c1f571b13360da9d0538d342ffa7350ba1",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/style/computed_style.h",
+                    "old_id": "405bd33a8fbe0cf0d0a7bf48319da827b4bb53ae",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/style/computed_style.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "c677e0aef2001a0d974c4ce2b1f2482b2957ac93",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/style/computed_style_constants.h",
+                    "old_id": "ebb034f2b3fdc176c1191286e11a49157e3572c4",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/style/computed_style_constants.h",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "3a8e44ad8cef992e957c644507533889a2448239",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/core/style/computed_style_extra_fields.json5",
+                    "old_id": "9150139895e7e389943541a763bdcd362c2ae348",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/core/style/computed_style_extra_fields.json5",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "972e341832aaf7725e8e1075d6cc023c766e8e07",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+                    "old_id": "176c7c137d565ce7f7dea04593625f4129446d86",
+                    "old_mode": 33188,
+                    "old_path": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "312135ccf4da13cb7486d22cbb42a567286af53d",
+                    "new_mode": 33188,
+                    "new_path": "third_party/blink/web_tests/external/wpt/css/css-pseudo/parsing/highlight-pseudos-001.tentative.html",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "chromium-autoroll@skia-public.iam.gserviceaccount.com",
+                "name": "chromium-autoroll",
+                "time": "Mon May 13 11:28:22 2024"
+            },
+            "commit": "926eb09b1152e1c58c2b4ec4eef5a681ee1053f9",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Mon May 13 11:28:22 2024"
+            },
+            "message": "Roll Chromium Variations from 3097b9057e20 to 1545704ff52c (7 revisions)\n\nhttps://chromium.googlesource.com/chromium-variations.git/+log/3097b9057e20..1545704ff52c\n\nIf this roll has caused a breakage, revert this CL and stop the roller\nusing the controls here:\nhttps://autoroll.skia.org/r/chromium-variations-chromium\nPlease CC chrome-metrics-team@google.com on the revert to ensure that a human\nis aware of the problem.\n\nTo file a bug in Chromium Variations: https://bugs.chromium.org/p/chromium/issues/entry\nTo file a bug in Chromium: https://bugs.chromium.org/p/chromium/issues/entry\n\nTo report a problem with the AutoRoller itself, please file a bug:\nhttps://issues.skia.org/issues/new?component=1389291&template=1850622\n\nDocumentation for the AutoRoller is here:\nhttps://skia.googlesource.com/buildbot/+doc/main/autoroll/README.md\n\nBug: None\nTbr: chrome-metrics-team@google.com\nChange-Id: Id043befb0adc009ac87cc5b356a9fd8171adc810\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5534204\nCommit-Queue: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nBot-Commit: chromium-autoroll <chromium-autoroll@skia-public.iam.gserviceaccount.com>\nCr-Commit-Position: refs/heads/main@{#1299974}\n",
+            "parents": [
+                "ff55ff9ac58094666551bc299b8af3ad7d15845c"
+            ],
+            "tree": "811780b1be1fcb8e61f1855d979b91acbe5f1e72",
+            "tree_diff": [
+                {
+                    "new_id": "202fe1a346f8cc3b889ce014b7e8e2d50b384628",
+                    "new_mode": 33188,
+                    "new_path": "DEPS",
+                    "old_id": "0c9e187cac6c6fc15e8c732c8719873da8fa75d2",
+                    "old_mode": 33188,
+                    "old_path": "DEPS",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "1545704ff52cfb5119f3693c9a9e971594e9cb43",
+                    "new_mode": 57344,
+                    "new_path": "third_party/chromium-variations",
+                    "old_id": "3097b9057e203656efcd2f6f04eb24198d0c5ec7",
+                    "old_mode": 57344,
+                    "old_path": "third_party/chromium-variations",
+                    "type": "modify"
+                }
+            ]
+        },
+        {
+            "author": {
+                "email": "myuu@google.com",
+                "name": "Menghan Yang",
+                "time": "Mon May 13 11:26:46 2024"
+            },
+            "commit": "ff55ff9ac58094666551bc299b8af3ad7d15845c",
+            "committer": {
+                "email": "chromium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+                "name": "Chromium LUCI CQ",
+                "time": "Mon May 13 11:26:46 2024"
+            },
+            "message": "[UNOp2][Android] UI update for the account picker selected account view\n\nA new design needs to be applied to the account picker when the UNO\nis enabled.\n\nThis CL updates the selected account view shown in the FRE first\nscreen and the sign-in bottom sheet, and adds related render tests.\n\nSee http://b/331874111#comment4 for intermediary screenshots.\n\nBug: b/331874111\nChange-Id: I72b96cc4498175ea562a0ce18b22b7e490f2639d\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5473630\nReviewed-by: Tanmoy Mollik <triploblastic@google.com>\nCommit-Queue: Menghan Yang <myuu@google.com>\nCr-Commit-Position: refs/heads/main@{#1299973}\n",
+            "parents": [
+                "64378caacc3362060ac569f3ab32c5bbcb5092a8"
+            ],
+            "tree": "15eb19ed1519024a6d1c6a697cc37f298b5e944f",
+            "tree_diff": [
+                {
+                    "new_id": "8ea2ce580dc9530c3836abbadb1d474b180bd9db",
+                    "new_mode": 33188,
+                    "new_path": "chrome/android/javatests/src/org/chromium/chrome/browser/signin/SigninFirstRunFragmentRenderTest.java",
+                    "old_id": "bfbea7e5360b9e530b78d85e0540ec8cd7e3474d",
+                    "old_mode": 33188,
+                    "old_path": "chrome/android/javatests/src/org/chromium/chrome/browser/signin/SigninFirstRunFragmentRenderTest.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "4d31bcb9acb60e5eb013d94d6b240d15b7f7fddd",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/BUILD.gn",
+                    "old_id": "62d1575570e402a5ad92012001ebc9c4383a535d",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/signin/BUILD.gn",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "5974520dee3dfeb56896e3442c464cf3a99c55f5",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/java/res/drawable/existing_account_row_background.xml",
+                    "old_id": "0000000000000000000000000000000000000000",
+                    "old_mode": 0,
+                    "old_path": "/dev/null",
+                    "type": "add"
+                },
+                {
+                    "new_id": "5a8178368da01bfefc8b0a9ea1adb0ae963b941c",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/java/res/layout/account_picker_state_collapsed.xml",
+                    "old_id": "c0b9de6220f044f77fde221f61e6dc439e3bf151",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/signin/java/res/layout/account_picker_state_collapsed.xml",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "9f3ee0788177675b006c8281da1440deecd5cc81",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/java/res/layout/fullscreen_signin_bottom_group_view.xml",
+                    "old_id": "fabc96d5ce86f3d49da013987bb36fbe793279fc",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/signin/java/res/layout/fullscreen_signin_bottom_group_view.xml",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "312210ae037fc6b15b7a9b908e8d297c161e139b",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/account_picker/AccountPickerBottomSheetRenderTest.java",
+                    "old_id": "03a7f0bcf5f7fb7473be06d29e54604da4d0c659",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/account_picker/AccountPickerBottomSheetRenderTest.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "92e92867ffcde1e4597da54cb8955082d5903b85",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/account_picker/AccountPickerBottomSheetView.java",
+                    "old_id": "30711adb0f8fd49de90110dcc93f48c540482efe",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/account_picker/AccountPickerBottomSheetView.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "285d7811e2c222fb106372c17c1b5dc291108c7d",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/fullscreen_signin/FullscreenSigninViewBinder.java",
+                    "old_id": "99b9d362985ff3a88daac52a912221728b921d43",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/fullscreen_signin/FullscreenSigninViewBinder.java",
+                    "type": "modify"
+                },
+                {
+                    "new_id": "2e06582a7d41c90982b80d0bdea704faf504d44d",
+                    "new_mode": 33188,
+                    "new_path": "chrome/browser/ui/android/signin/junit/src/org/chromium/chrome/browser/ui/signin/SigninAccountPickerCoordinatorTest.java",
+                    "old_id": "0c027ac170f2b66f0cdd7e57e3f0f6c12e75c739",
+                    "old_mode": 33188,
+                    "old_path": "chrome/browser/ui/android/signin/junit/src/org/chromium/chrome/browser/ui/signin/SigninAccountPickerCoordinatorTest.java",
+                    "type": "modify"
+                }
+            ]
+        }
+    ]
+}

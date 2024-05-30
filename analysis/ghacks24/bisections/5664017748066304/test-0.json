@@ -1,0 +1,83 @@
+{
+    "duration": "24.674s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69d426c414295d11/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FBackForwardCachePrintBrowserTest.DisableCaching/results/596957fd-01218",
+    "resultId": "596957fd-01218",
+    "status": "FAIL",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Internals>Printing"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457089"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests on Ubuntu-20.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "linux"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "BackForwardCachePrintBrowserTest.DisableCaching"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/BackForwardCachePrintBrowserTest.DisableCaching",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457089"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/printing/print_browsertest.cc",
+            "line": 1548,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "BackForwardCachePrintBrowserTest.DisableCaching"
+    },
+    "variant": {
+        "def": {
+            "builder": "linux-exp-msan-fyi-rel",
+            "os": "Ubuntu-20.04",
+            "test_suite": "browser_tests"
+        }
+    },
+    "variantHash": "ae48820b3fe43e7c"
+}

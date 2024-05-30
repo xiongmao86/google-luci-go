@@ -1,0 +1,320 @@
+Did not complete.
+Potential test logs from crash until the end of test program:
+[7796:259:ERROR:observer_list.h(281)] Check failed: observers_.empty().
+For observer stack traces, build with `dcheck_always_on=true`.
+2024-05-21 05:45:17.134 ios_chrome_unittests[7796:178482] Unbalanced calls to begin/end appearance transitions for <TabGridViewController: 0x10013d409c80>.
+2024-05-21 05:45:17.134 ios_chrome_unittests[7796:178482] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x10013d206480>.
+=================================================================
+[1m[31m==7796==ERROR: AddressSanitizer: heap-use-after-free on address 0x10013ee63ea8 at pc 0x0001077c69f6 bp 0x7ff7bbacf410 sp 0x7ff7bbacf408
+[1m[0m[1m[34mREAD of size 8 at 0x10013ee63ea8 thread T0[1m[0m
+==7796==WARNING: invalid path to external symbolizer!
+==7796==WARNING: Failed to use and restart external symbolizer!
+    #0 0x1077c69f5 in base::ObserverList<WebStateListObserver, true, true, base::internal::CheckedObserverAdapter>::RemoveObserver(WebStateListObserver const*)+0x515 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10339b9f5)
+    #1 0x10871b57f in -[TabGridToolbarsMediator disconnect]+0x4f (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x1042f057f)
+    #2 0x10871b4ae in -[TabGridToolbarsMediator dealloc]+0xbe (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x1042f04ae)
+    #3 0x7ff80004b680 in objc_object::sidetable_release(bool, bool)+0xca (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libobjc.A.dylib:x86_64+0x1f680)
+    #4 0x7ff80004be43 in AutoreleasePoolPage::releaseUntil(objc_object**)+0xb3 (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libobjc.A.dylib:x86_64+0x1fe43)
+    #5 0x7ff80004bc8c in objc_autoreleasePoolPop+0xca (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libobjc.A.dylib:x86_64+0x1fc8c)
+    #6 0x108046e6a in BlockCleanupTest::~BlockCleanupTest()+0x4a (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x103c1be6a)
+    #7 0x10605e0bd in (anonymous namespace)::TabGridCoordinatorTest_CompletionHandlers_Test::~TabGridCoordinatorTest_CompletionHandlers_Test()+0xd (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x101c330bd)
+    #8 0x10676ac6c in testing::TestInfo::Run()+0x3dc (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10233fc6c)
+    #9 0x10676c566 in testing::TestSuite::Run()+0x706 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x102341566)
+    #10 0x10678e006 in testing::internal::UnitTestImpl::RunAllTests()+0xbd6 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x102363006)
+    #11 0x10678d39f in testing::UnitTest::Run()+0x6f (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10236239f)
+    #12 0x10912db07 in base::TestSuite::Run()+0x1a7 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104d02b07)
+    #13 0x10910d1b2 in base::OnceCallback<int ()>::Run() &&+0x152 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104ce21b2)
+    #14 0x10910d02a in -[ChromeUnitTestDelegate runGoogleTests]+0x1a (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104ce202a)
+    #15 0x10013f600f28 in -[GoogleTestRunner testRunGoogleTests]+0x1b8 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/PlugIns/ios_chrome_unittests_module.xctest/ios_chrome_unittests_module:x86_64+0xf28)
+    #16 0x7ff80045b09b in __invoking___+0x8b (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x12d09b)
+    #17 0x7ff800458405 in -[NSInvocation invoke]+0x130 (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x12a405)
+    #18 0x11d2149eb in +[XCTFailableInvocation invokeStandardConventionInvocation:completion:]+0x49 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c9eb)
+    #19 0x11d21499f in __90+[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]_block_invoke_3+0x13 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c99f)
+    #20 0x11d21423f in __81+[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]_block_invoke+0x13a (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c23f)
+    #21 0x11d1cd42d in +[XCTSwiftErrorObservation observeErrorsInBlock:]+0x124 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x2542d)
+    #22 0x11d213ff3 in +[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]+0xd2 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6bff3)
+    #23 0x11d2146ec in +[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]+0x1b5 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c6ec)
+    #24 0x11d214a6f in +[XCTFailableInvocation invokeInvocation:lastObservedErrorIssue:]+0x3f (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6ca6f)
+    #25 0x11d206aa4 in __24-[XCTestCase invokeTest]_block_invoke.275+0x65 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5eaa4)
+    #26 0x11d1c31cc in -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]+0xb4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x1b1cc)
+    #27 0x11d2065d5 in -[XCTestCase invokeTest]+0x333 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5e5d5)
+    #28 0x11d208314 in __26-[XCTestCase performTest:]_block_invoke.385+0x2a (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x60314)
+    #29 0x11d1c31cc in -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]+0xb4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x1b1cc)
+    #30 0x11d207bfd in __26-[XCTestCase performTest:]_block_invoke.355+0x278 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5fbfd)
+    #31 0x11d1e6f5f in +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]+0xca (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ef5f)
+    #32 0x11d1e6e3f in +[XCTContext runInContextForTestCase:markAsReportingBase:block:]+0x67 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ee3f)
+    #33 0x11d2075a3 in -[XCTestCase performTest:]+0x127 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5f5a3)
+    #34 0x11d1ac0fa in -[XCTest runTest]+0x38 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x40fa)
+    #35 0x11d1ea980 in -[XCTestSuite runTestBasedOnRepetitionPolicy:testRun:]+0x9d (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x42980)
+    #36 0x11d1ea7dd in __27-[XCTestSuite performTest:]_block_invoke+0xf4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x427dd)
+    #37 0x11d1ea0e0 in __59-[XCTestSuite _performProtectedSectionForTest:testSection:]_block_invoke+0x17 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x420e0)
+    #38 0x11d1e6f5f in +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]+0xca (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ef5f)
+    #39 0x11d1e6e3f in +[XCTContext runInContextForTestCase:markAsReportingBase:block:]+0x67 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ee3f)
+    #40 0x11d1ea06b in -[XCTestSuite _performProtectedSectionForTest:testSection:]+0x9b (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x4206b)
+    #41 0x11d1ea352 in -[XCTestSuite performTest:]+0xe4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x42352)
+    #42 0x11d1ac0fa in -[XCTest runTest]+0x38 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x40fa)
+    #43 0x11d1ea980 in -[XCTestSuite runTestBasedOnRepetitionPolicy:testRun:]+0x9d (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x42980)
+    #44 0x11d1ea7dd in __27-[XCTestSuite performTest:]_block_invoke+0xf4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x427dd)
+    #45 0x11d1ea0e0 in __59-[XCTestSuite _performProtectedSectionForTest:testSection:]_block_invoke+0x17 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x420e0)
+    #46 0x11d1e6f5f in +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]+0xca (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ef5f)
+    #47 0x11d1e6e3f in +[XCTContext runInContextForTestCase:markAsReportingBase:block:]+0x67 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ee3f)
+    #48 0x11d1ea06b in -[XCTestSuite _performProtectedSectionForTest:testSection:]+0x9b (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x4206b)
+    #49 0x11d1ea352 in -[XCTestSuite performTest:]+0xe4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x42352)
+    #50 0x11d1ac0fa in -[XCTest runTest]+0x38 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x40fa)
+    #51 0x11d1ea980 in -[XCTestSuite runTestBasedOnRepetitionPolicy:testRun:]+0x9d (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x42980)
+    #52 0x11d1ea7dd in __27-[XCTestSuite performTest:]_block_invoke+0xf4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x427dd)
+    #53 0x11d1ea0e0 in __59-[XCTestSuite _performProtectedSectionForTest:testSection:]_block_invoke+0x17 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x420e0)
+    #54 0x11d1e6f5f in +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]+0xca (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ef5f)
+    #55 0x11d1e6e3f in +[XCTContext runInContextForTestCase:markAsReportingBase:block:]+0x67 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ee3f)
+    #56 0x11d1ea06b in -[XCTestSuite _performProtectedSectionForTest:testSection:]+0x9b (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x4206b)
+    #57 0x11d1ea352 in -[XCTestSuite performTest:]+0xe4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x42352)
+    #58 0x11d1ac0fa in -[XCTest runTest]+0x38 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x40fa)
+    #59 0x11d1ae716 in __89-[XCTTestRunSession executeTestsWithIdentifiers:skippingTestsWithIdentifiers:completion:]_block_invoke+0x72 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6716)
+    #60 0x11d1e6f5f in +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]+0xca (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ef5f)
+    #61 0x11d1e6e3f in +[XCTContext runInContextForTestCase:markAsReportingBase:block:]+0x67 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ee3f)
+    #62 0x11d1ae5bf in -[XCTTestRunSession executeTestsWithIdentifiers:skippingTestsWithIdentifiers:completion:]+0x10e (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x65bf)
+    #63 0x11d22b8df in __72-[XCTExecutionWorker enqueueTestIdentifiersToRun:testIdentifiersToSkip:]_block_invoke_2+0x7c (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x838df)
+    #64 0x11d22ba4a in -[XCTExecutionWorker runWithError:]+0x8b (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x83a4a)
+    #65 0x11d1e3286 in __25-[XCTestDriver _runTests]_block_invoke.341+0x3c (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3b286)
+    #66 0x11d1ba3ce in -[XCTestObservationCenter _observeTestExecutionForTestBundle:inBlock:]+0xbc (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x123ce)
+    #67 0x11d1e2c07 in -[XCTestDriver _runTests]+0x556 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ac07)
+    #68 0x11d1ac79d in _XCTestMain+0x7d (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x479d)
+    #69 0x1178c3758 in __RunTests_block_invoke_2+0xc (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib:x86_64+0x3758)
+    #70 0x7ff8003b2985 in __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__+0xb (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x84985)
+    #71 0x7ff8003b2147 in __CFRunLoopDoBlocks+0x18e (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x84147)
+    #72 0x7ff8003ac9a7 in __CFRunLoopRun+0x366 (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x7e9a7)
+    #73 0x7ff8003ac263 in CFRunLoopRunSpecific+0x22f (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x7e263)
+    #74 0x7ff809b4024d in GSEventRunModal+0x8a (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/GraphicsServices.framework/GraphicsServices:x86_64+0x324d)
+    #75 0x12ae0f7be in -[UIApplication _run]+0x3e1 (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore:x86_64+0xe557be)
+    #76 0x12ae145dd in UIApplicationMain+0x7a (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore:x86_64+0xe5a5dd)
+    #77 0x10910d62e in base::RunTestsFromIOSApp()+0x2e (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104ce262e)
+    #78 0x10913337c in base::LaunchUnitTestsSerially(int, char**, base::OnceCallback<int ()>)+0x56c (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104d0837c)
+    #79 0x109132d7f in base::LaunchUnitTests(int, char**, base::OnceCallback<int ()>, unsigned long)+0x10f (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104d07d7f)
+    #80 0x10442db68 in main+0x368 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x100002b68)
+    #81 0x117990383  (/usr/lib/dyld:x86_64+0x1383)
+    #82 0x11a64b41e  (<unknown module>)
+
+[1m[32m0x10013ee63ea8 is located 56 bytes inside of 144-byte region [0x10013ee63e70,0x10013ee63f00)
+[1m[0m[1m[35mfreed by thread T0 here:[1m[0m
+    #0 0x11dbb167b in __asan_memmove+0x2e8b (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/libclang_rt.asan_iossim_dynamic.dylib:x86_64+0x5367b)
+    #1 0x10894cce5 in TestBrowser::~TestBrowser()+0x555 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104521ce5)
+    #2 0x10894d0cd in TestBrowser::~TestBrowser()+0xd (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x1045220cd)
+    #3 0x10605af65 in (anonymous namespace)::TabGridCoordinatorTest::~TabGridCoordinatorTest()+0x1d5 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x101c2ff65)
+    #4 0x10605e0bd in (anonymous namespace)::TabGridCoordinatorTest_CompletionHandlers_Test::~TabGridCoordinatorTest_CompletionHandlers_Test()+0xd (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x101c330bd)
+    #5 0x10676ac6c in testing::TestInfo::Run()+0x3dc (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10233fc6c)
+    #6 0x10676c566 in testing::TestSuite::Run()+0x706 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x102341566)
+    #7 0x10678e006 in testing::internal::UnitTestImpl::RunAllTests()+0xbd6 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x102363006)
+    #8 0x10678d39f in testing::UnitTest::Run()+0x6f (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10236239f)
+    #9 0x10912db07 in base::TestSuite::Run()+0x1a7 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104d02b07)
+    #10 0x10910d1b2 in base::OnceCallback<int ()>::Run() &&+0x152 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104ce21b2)
+    #11 0x10910d02a in -[ChromeUnitTestDelegate runGoogleTests]+0x1a (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104ce202a)
+    #12 0x10013f600f28 in -[GoogleTestRunner testRunGoogleTests]+0x1b8 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/PlugIns/ios_chrome_unittests_module.xctest/ios_chrome_unittests_module:x86_64+0xf28)
+    #13 0x7ff80045b09b in __invoking___+0x8b (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x12d09b)
+    #14 0x7ff800458405 in -[NSInvocation invoke]+0x130 (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x12a405)
+    #15 0x11d2149eb in +[XCTFailableInvocation invokeStandardConventionInvocation:completion:]+0x49 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c9eb)
+    #16 0x11d21499f in __90+[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]_block_invoke_3+0x13 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c99f)
+    #17 0x11d21423f in __81+[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]_block_invoke+0x13a (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c23f)
+    #18 0x11d1cd42d in +[XCTSwiftErrorObservation observeErrorsInBlock:]+0x124 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x2542d)
+    #19 0x11d213ff3 in +[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]+0xd2 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6bff3)
+    #20 0x11d2146ec in +[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]+0x1b5 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c6ec)
+    #21 0x11d214a6f in +[XCTFailableInvocation invokeInvocation:lastObservedErrorIssue:]+0x3f (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6ca6f)
+    #22 0x11d206aa4 in __24-[XCTestCase invokeTest]_block_invoke.275+0x65 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5eaa4)
+    #23 0x11d1c31cc in -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]+0xb4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x1b1cc)
+    #24 0x11d2065d5 in -[XCTestCase invokeTest]+0x333 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5e5d5)
+    #25 0x11d208314 in __26-[XCTestCase performTest:]_block_invoke.385+0x2a (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x60314)
+    #26 0x11d1c31cc in -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]+0xb4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x1b1cc)
+    #27 0x11d207bfd in __26-[XCTestCase performTest:]_block_invoke.355+0x278 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5fbfd)
+    #28 0x11d1e6f5f in +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]+0xca (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ef5f)
+    #29 0x11d1e6e3f in +[XCTContext runInContextForTestCase:markAsReportingBase:block:]+0x67 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ee3f)
+
+[1m[35mpreviously allocated by thread T0 here:[1m[0m
+    #0 0x11dbb1572 in __asan_memmove+0x2d82 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/libclang_rt.asan_iossim_dynamic.dylib:x86_64+0x53572)
+    #1 0x10eaabf97 in operator new(unsigned long)+0x27 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10a680f97)
+    #2 0x10894c4c8 in TestBrowser::TestBrowser(ChromeBrowserState*, SceneState*, std::__Cr::unique_ptr<WebStateListDelegate, std::__Cr::default_delete<WebStateListDelegate>>)+0x198 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x1045214c8)
+    #3 0x10894c6f2 in TestBrowser::TestBrowser(ChromeBrowserState*, SceneState*)+0x42 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x1045216f2)
+    #4 0x106059efc in (anonymous namespace)::TabGridCoordinatorTest::SetUp()+0x61c (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x101c2eefc)
+    #5 0x106768c4c in testing::Test::Run()+0x14c (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10233dc4c)
+    #6 0x10676ab35 in testing::TestInfo::Run()+0x2a5 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10233fb35)
+    #7 0x10676c566 in testing::TestSuite::Run()+0x706 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x102341566)
+    #8 0x10678e006 in testing::internal::UnitTestImpl::RunAllTests()+0xbd6 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x102363006)
+    #9 0x10678d39f in testing::UnitTest::Run()+0x6f (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10236239f)
+    #10 0x10912db07 in base::TestSuite::Run()+0x1a7 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104d02b07)
+    #11 0x10910d1b2 in base::OnceCallback<int ()>::Run() &&+0x152 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104ce21b2)
+    #12 0x10910d02a in -[ChromeUnitTestDelegate runGoogleTests]+0x1a (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x104ce202a)
+    #13 0x10013f600f28 in -[GoogleTestRunner testRunGoogleTests]+0x1b8 (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/PlugIns/ios_chrome_unittests_module.xctest/ios_chrome_unittests_module:x86_64+0xf28)
+    #14 0x7ff80045b09b in __invoking___+0x8b (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x12d09b)
+    #15 0x7ff800458405 in -[NSInvocation invoke]+0x130 (/Library/Developer/CoreSimulator/Volumes/iOS_20E247/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 16.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation:x86_64+0x12a405)
+    #16 0x11d2149eb in +[XCTFailableInvocation invokeStandardConventionInvocation:completion:]+0x49 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c9eb)
+    #17 0x11d21499f in __90+[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]_block_invoke_3+0x13 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c99f)
+    #18 0x11d21423f in __81+[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]_block_invoke+0x13a (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c23f)
+    #19 0x11d1cd42d in +[XCTSwiftErrorObservation observeErrorsInBlock:]+0x124 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x2542d)
+    #20 0x11d213ff3 in +[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]+0xd2 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6bff3)
+    #21 0x11d2146ec in +[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]+0x1b5 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6c6ec)
+    #22 0x11d214a6f in +[XCTFailableInvocation invokeInvocation:lastObservedErrorIssue:]+0x3f (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x6ca6f)
+    #23 0x11d206aa4 in __24-[XCTestCase invokeTest]_block_invoke.275+0x65 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5eaa4)
+    #24 0x11d1c31cc in -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]+0xb4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x1b1cc)
+    #25 0x11d2065d5 in -[XCTestCase invokeTest]+0x333 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5e5d5)
+    #26 0x11d208314 in __26-[XCTestCase performTest:]_block_invoke.385+0x2a (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x60314)
+    #27 0x11d1c31cc in -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]+0xb4 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x1b1cc)
+    #28 0x11d207bfd in __26-[XCTestCase performTest:]_block_invoke.355+0x278 (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x5fbfd)
+    #29 0x11d1e6f5f in +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]+0xca (/Volumes/Work/s/w/ir/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework/XCTestCore:x86_64+0x3ef5f)
+
+SUMMARY: AddressSanitizer: heap-use-after-free (/Users/chrome-bot/Library/Developer/CoreSimulator/Devices/FE317C32-04BF-4B32-82DF-08E18F73EE35/data/Containers/Bundle/Application/3D132BD0-CE96-49C2-BFE8-68BD5F76058F/ios_chrome_unittests.app/ios_chrome_unittests:x86_64+0x10339b9f5) in base::ObserverList<WebStateListObserver, true, true, base::internal::CheckedObserverAdapter>::RemoveObserver(WebStateListObserver const*)+0x515
+Shadow bytes around the buggy address:
+  0x10013ee63c00: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+  0x10013ee63c80: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+  0x10013ee63d00: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m
+  0x10013ee63d80: [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+  0x10013ee63e00: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+=>0x10013ee63e80: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m[[1m[35mfd[1m[0m][1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+  0x10013ee63f00: [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+  0x10013ee63f80: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m
+  0x10013ee64000: [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+  0x10013ee64080: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m
+  0x10013ee64100: [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[35mfd[1m[0m [1m[31mfa[1m[0m [1m[31mfa[1m[0m
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           [1m[0m00[1m[0m
+  Partially addressable: [1m[0m01[1m[0m [1m[0m02[1m[0m [1m[0m03[1m[0m [1m[0m04[1m[0m [1m[0m05[1m[0m [1m[0m06[1m[0m [1m[0m07[1m[0m
+  Heap left redzone:       [1m[31mfa[1m[0m
+  Freed heap region:       [1m[35mfd[1m[0m
+  Stack left redzone:      [1m[31mf1[1m[0m
+  Stack mid redzone:       [1m[31mf2[1m[0m
+  Stack right redzone:     [1m[31mf3[1m[0m
+  Stack after return:      [1m[35mf5[1m[0m
+  Stack use after scope:   [1m[35mf8[1m[0m
+  Global redzone:          [1m[31mf9[1m[0m
+  Global init order:       [1m[36mf6[1m[0m
+  Poisoned by user:        [1m[34mf7[1m[0m
+  Container overflow:      [1m[34mfc[1m[0m
+  Array cookie:            [1m[31mac[1m[0m
+  Intra object redzone:    [1m[33mbb[1m[0m
+  ASan internal:           [1m[33mfe[1m[0m
+  Left alloca redzone:     [1m[34mca[1m[0m
+  Right alloca redzone:    [1m[34mcb[1m[0m
+
+==7796==ADDITIONAL INFO
+
+==7796==Note: Please include this section with the ASan report.
+Task trace:
+
+
+==7796==END OF ADDITIONAL INFO
+==7796==ABORTING
+Received signal 6
+ [0x000108f03ac2]
+ [0x000108ee74de]
+ [0x000108f0383e]
+ [0x000117c0d5ed]
+ [0x000200000002]
+ [0x7ff800131e58]
+ [0x00011dbd96f8]
+ [0x00011dbd8d01]
+ [0x00011dbba033]
+ [0x00011dbb9157]
+ [0x00011dbba7c6]
+ [0x0001077c69f6]
+ [0x00010871b580]
+ [0x00010871b4af]
+ [0x7ff80004b681]
+ [0x7ff80004be44]
+ [0x7ff80004bc8d]
+ [0x000108046e6b]
+ [0x00010605e0be]
+ [0x00010676ac6d]
+ [0x00010676c567]
+ [0x00010678e007]
+ [0x00010678d3a0]
+ [0x00010912db08]
+ [0x00010910d1b3]
+ [0x00010910d02b]
+ [0x10013f600f29]
+ [0x7ff80045b09c]
+ [0x7ff800458406]
+ [0x00011d2149ec]
+ [0x00011d2149a0]
+ [0x00011d214240]
+ [0x00011d1cd42e]
+ [0x00011d213ff4]
+ [0x00011d2146ed]
+ [0x00011d214a70]
+ [0x00011d206aa5]
+ [0x00011d1c31cd]
+ [0x00011d2065d6]
+ [0x00011d208315]
+ [0x00011d1c31cd]
+ [0x00011d207bfe]
+ [0x00011d1e6f60]
+ [0x00011d1e6e40]
+ [0x00011d2075a4]
+ [0x00011d1ac0fb]
+ [0x00011d1ea981]
+ [0x00011d1ea7de]
+ [0x00011d1ea0e1]
+ [0x00011d1e6f60]
+ [0x00011d1e6e40]
+ [0x00011d1ea06c]
+ [0x00011d1ea353]
+ [0x00011d1ac0fb]
+ [0x00011d1ea981]
+ [0x00011d1ea7de]
+ [0x00011d1ea0e1]
+ [0x00011d1e6f60]
+ [0x00011d1e6e40]
+ [0x00011d1ea06c]
+ [0x00011d1ea353]
+ [0x00011d1ac0fb]
+ [0x00011d1ea981]
+ [0x00011d1ea7de]
+ [0x00011d1ea0e1]
+ [0x00011d1e6f60]
+ [0x00011d1e6e40]
+ [0x00011d1ea06c]
+ [0x00011d1ea353]
+ [0x00011d1ac0fb]
+ [0x00011d1ae717]
+ [0x00011d1e6f60]
+ [0x00011d1e6e40]
+ [0x00011d1ae5c0]
+ [0x00011d22b8e0]
+ [0x00011d22ba4b]
+ [0x00011d1e3287]
+ [0x00011d1ba3cf]
+ [0x00011d1e2c08]
+ [0x00011d1ac79e]
+ [0x0001178c3759]
+ [0x7ff8003b2986]
+ [0x7ff8003b2148]
+ [0x7ff8003ac9a8]
+ [0x7ff8003ac264]
+ [0x7ff809b4024e]
+ [0x00012ae0f7bf]
+ [0x00012ae145de]
+ [0x00010910d62f]
+ [0x00010913337d]
+ [0x000109132d80]
+ [0x00010442db69]
+ [0x000117990384]
+ [0x00011a64b41f]
+[end of stack trace]
+
+Restarting after unexpected exit, crash, or test timeout in -[GoogleTestRunner testRunGoogleTests]; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2024-05-21 05:45:21.859.
+Test Suite 'ios_chrome_unittests_module.xctest' started at 2024-05-21 05:45:21.861.
+Test Suite 'GoogleTestRunner' started at 2024-05-21 05:45:21.862.
+Test Suite 'GoogleTestRunner' failed at 2024-05-21 05:45:21.865.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.000 (0.003) seconds
+Test Suite 'ios_chrome_unittests_module.xctest' failed at 2024-05-21 05:45:21.868.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.000 (0.006) seconds
+Test Suite 'Selected tests' failed at 2024-05-21 05:45:21.870.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.000 (0.010) seconds
+2024-05-21 05:45:37.582 xcodebuild[7636:176752] [MT] IDETestOperationsObserverDebug: 35.830 elapsed -- Testing started completed.
+2024-05-21 05:45:37.583 xcodebuild[7636:176752] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2024-05-21 05:45:37.583 xcodebuild[7636:176752] [MT] IDETestOperationsObserverDebug: 35.830 sec, +35.830 sec -- end
+
+Test session results, code coverage, and logs:
+	/Volumes/Work/s/w/ioy9cj29_j/retry_after_crash_1716295499
+
+Failing tests:
+	-[GoogleTestRunner testRunGoogleTests]
+
+** TEST EXECUTE FAILED **

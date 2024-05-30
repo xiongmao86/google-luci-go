@@ -1,0 +1,125 @@
+{
+    "duration": "0.459287s",
+    "name": "invocations/task-chromium-swarm.appspot.com-698aad0882756a11/tests/ninja:%2F%2F:blink_web_tests%2Fvirtual%2Ftext-antialias%2Finternational%2Fcomplex-character-based-fallback.html/results/25544345-00020",
+    "resultId": "25544345-00020",
+    "status": "FAIL",
+    "summaryHtml": "<h3>command</h3><p><text-artifact artifact-id=\"command\" /></p>\n<h3>stderr</h3><p><text-artifact artifact-id=\"stderr\" /></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Blink>Layout"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456721"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "step_name",
+            "value": "blink_web_tests on Mac-10.15"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "layout-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "virtual/text-antialias/international/complex-character-based-fallback.html"
+        },
+        {
+            "key": "typ_tag",
+            "value": "mac"
+        },
+        {
+            "key": "typ_tag",
+            "value": "mac10.15"
+        },
+        {
+            "key": "typ_tag",
+            "value": "release"
+        },
+        {
+            "key": "typ_tag",
+            "value": "x86"
+        },
+        {
+            "key": "web_tests_actual_image_hash",
+            "value": "bbade56143d0fc3ef99f137512fb1fbe"
+        },
+        {
+            "key": "web_tests_base_timeout",
+            "value": "6"
+        },
+        {
+            "key": "web_tests_device_failed",
+            "value": "False"
+        },
+        {
+            "key": "web_tests_flag_specific_config_name"
+        },
+        {
+            "key": "web_tests_image_diff_max_difference",
+            "value": "201"
+        },
+        {
+            "key": "web_tests_image_diff_total_pixels",
+            "value": "3536"
+        },
+        {
+            "key": "web_tests_result_type",
+            "value": "FAIL"
+        },
+        {
+            "key": "web_tests_test_type",
+            "value": "image"
+        },
+        {
+            "key": "web_tests_test_was_slow",
+            "value": "false"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "NeverFixTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "SlowTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "StaleTestExpectations"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "TestExpectations"
+        }
+    ],
+    "testId": "ninja://:blink_web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456721"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/virtual/text-antialias/international/complex-character-based-fallback.html",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "virtual/text-antialias/international/complex-character-based-fallback.html"
+    },
+    "variant": {
+        "def": {
+            "builder": "Mac10.15 Tests",
+            "os": "Mac-10.15",
+            "test_suite": "blink_web_tests"
+        }
+    },
+    "variantHash": "dcf5ac6806f65268"
+}

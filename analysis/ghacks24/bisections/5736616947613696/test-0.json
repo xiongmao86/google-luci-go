@@ -1,0 +1,37 @@
+{
+    "duration": "2.852s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69908c01b1483d11/tests/ninja:%2F%2Fcontent%2Ftest:content_browsertests%2FAll%2FNavigationEntryScreenshotBrowserTest.SameOriginIFrame_NotCaptured%2FCrossOrigin_BFCacheDisabled/results/68b5f631-00074",
+    "resultId": "68b5f631-00074",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F69908c01b1483d11%2F%2B%2Flogcat_logcat_-7864001077791078733_shard37_20240514T153442-UTC_emulator-5554>logcat</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "content_browsertests on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "test_name",
+            "value": "All/NavigationEntryScreenshotBrowserTest.SameOriginIFrame_NotCaptured/CrossOrigin_BFCacheDisabled"
+        }
+    ],
+    "testId": "ninja://content/test:content_browsertests/All/NavigationEntryScreenshotBrowserTest.SameOriginIFrame_NotCaptured/CrossOrigin_BFCacheDisabled",
+    "testMetadata": {
+        "name": "All/NavigationEntryScreenshotBrowserTest.SameOriginIFrame_NotCaptured/CrossOrigin_BFCacheDisabled"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-15-x64-fyi-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "content_browsertests"
+        }
+    },
+    "variantHash": "a7c535b98d82d6fc"
+}

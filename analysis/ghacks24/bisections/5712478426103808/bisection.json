@@ -1,0 +1,734 @@
+{
+    "analysisId": "5712478426103808",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Site Isolation Android",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-13T13:49:24.503515Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "38fc1f86fb42cc64961b5258ed2f258bea9c735e",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "REVERTED_BY_BISECTION",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535054"
+            }
+        ],
+        "reviewTitle": "[android] Expose UPM backend outdated error in getIdentityError()",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515148",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8748044594372369921",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "925b0d882fac477148c743340bb908bca5574d53",
+                    "position": 1299953,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T14:46:13.778255Z",
+                "endTime": "2024-05-13T15:24:21.568297Z",
+                "index": "17",
+                "reportTime": "2024-05-13T15:23:53.693971Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T14:46:24.259672Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8748044595081339425",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "38fc1f86fb42cc64961b5258ed2f258bea9c735e",
+                    "position": 1299954,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T14:46:13.102442Z",
+                "endTime": "2024-05-13T15:19:35.081989Z",
+                "index": "16",
+                "reportTime": "2024-05-13T15:19:15.034601Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T14:46:24.359718Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "f04617982b19134f772ab77c561eceba05cfffe4",
+        "position": 1299970,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-13T15:23:53.985024Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "f04617982b19134f772ab77c561eceba05cfffe4",
+                    "commitTime": "2024-05-13T11:11:00Z",
+                    "position": "1299970",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534627"
+                },
+                {
+                    "commit": "977f21c3ed9bfc69d6702c5850728ce199df793e",
+                    "commitTime": "2024-05-13T10:58:08Z",
+                    "position": "1299969",
+                    "reviewTitle": "[SHv2] Add PSD for T&S HaTS survey",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5371929"
+                },
+                {
+                    "commit": "2b1c6dbda68f10cea2e3380ae3713e751162b8cc",
+                    "commitTime": "2024-05-13T10:50:26Z",
+                    "position": "1299968",
+                    "reviewTitle": "Roll WebRTC from 042973f624ac to a656b9d78185 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534504"
+                },
+                {
+                    "commit": "209eac4722c04b2a355f126265288764cf853943",
+                    "commitTime": "2024-05-13T10:50:03Z",
+                    "position": "1299967",
+                    "reviewTitle": "base/trace_event: add IWYU export annotations in base_tracing.h",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527172"
+                },
+                {
+                    "commit": "ca18078ff53aa7e4148dcfc5836ab69c9f465fbc",
+                    "commitTime": "2024-05-13T10:32:09Z",
+                    "position": "1299966",
+                    "reviewTitle": "Roll gn from b0c2742896b6 to df98b86690c8",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534203"
+                },
+                {
+                    "commit": "dcf49c3fc3cdf6a01979b453dc17c7c8a43b7986",
+                    "commitTime": "2024-05-13T10:30:18Z",
+                    "position": "1299965",
+                    "reviewTitle": "Revert \"[css-anchor-position-1] Fix flicker with try-option with fixed-position anchor\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526668"
+                },
+                {
+                    "commit": "64eb288e399de70fc410ddac26049d77faf8b8f7",
+                    "commitTime": "2024-05-13T10:25:23Z",
+                    "position": "1299964",
+                    "reviewTitle": "Roll clank/internal/apps from 91c4dd25ab46 to dc4fa1175ee2 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534488"
+                },
+                {
+                    "commit": "43a3b1fd5347289023f6eccb31ddc80d008c5f22",
+                    "commitTime": "2024-05-13T10:23:39Z",
+                    "position": "1299963",
+                    "reviewTitle": "Disable text autosizer on chrome://sync-internals",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5532842"
+                },
+                {
+                    "commit": "4fd9d07f86b5a851ec4645ff8c54db2b646aa624",
+                    "commitTime": "2024-05-13T10:20:13Z",
+                    "position": "1299962",
+                    "reviewTitle": "Remove TouchState::kStateMax from blink.mojom",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526540"
+                },
+                {
+                    "commit": "8e6aaebf20546016bee1e0bdfd28504c56138a09",
+                    "commitTime": "2024-05-13T10:19:37Z",
+                    "position": "1299961",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534621"
+                },
+                {
+                    "commit": "a52824d7b4e1c86d83b6f5f3c7a490b92db1deca",
+                    "commitTime": "2024-05-13T10:19:00Z",
+                    "position": "1299960",
+                    "reviewTitle": "Fix incorrect Cronet source telemetry values",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5514918"
+                },
+                {
+                    "commit": "e54e2e5b93556fc9c99b8080518654ce19546e16",
+                    "commitTime": "2024-05-13T10:17:34Z",
+                    "position": "1299959",
+                    "reviewTitle": "Cleanup QueueFirstGestureScroll and FixGestureScrollQueuingBug features.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526238"
+                },
+                {
+                    "commit": "2e3a17d5813c6ad091882a073748b380bf289957",
+                    "commitTime": "2024-05-13T10:11:48Z",
+                    "position": "1299958",
+                    "reviewTitle": "gardening: Enable ui.ChromeCrashLoopV2.crashpad_mock_consent on jaccuzi",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534245"
+                },
+                {
+                    "commit": "7fe5057936ad19206c4c2631b073c303fbd62652",
+                    "commitTime": "2024-05-13T10:10:25Z",
+                    "position": "1299957",
+                    "reviewTitle": "Bundz: add more checks to determine if a session can be created",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5513920"
+                },
+                {
+                    "commit": "bef00d10b1842c2a22e5f33bacf0ca7349a77c0a",
+                    "commitTime": "2024-05-13T10:08:19Z",
+                    "position": "1299956",
+                    "reviewTitle": "[TestExpectations] Temporarily disable test to land DevTools CL",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522402"
+                },
+                {
+                    "commit": "73e059e639e161c61bbb0490859b87de0988097f",
+                    "commitTime": "2024-05-13T10:03:22Z",
+                    "position": "1299955",
+                    "reviewTitle": "Sync: Extend two startup histograms",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534760"
+                },
+                {
+                    "commit": "38fc1f86fb42cc64961b5258ed2f258bea9c735e",
+                    "commitTime": "2024-05-13T10:01:07Z",
+                    "position": "1299954",
+                    "reviewTitle": "[android] Expose UPM backend outdated error in getIdentityError()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515148"
+                },
+                {
+                    "commit": "925b0d882fac477148c743340bb908bca5574d53",
+                    "commitTime": "2024-05-13T10:00:33Z",
+                    "position": "1299953",
+                    "reviewTitle": "Update CronetStatsLog with internal changes",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5514917"
+                },
+                {
+                    "commit": "b4c19f3efcbb376b2be7eeabb6843d9d9470ada5",
+                    "commitTime": "2024-05-13T09:58:47Z",
+                    "position": "1299952",
+                    "reviewTitle": "[Uno-D] Edit greeting and customize profile strings",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522156"
+                },
+                {
+                    "commit": "6077b01a4d22c72046ddbb4b4cf6835038844b7b",
+                    "commitTime": "2024-05-13T09:54:49Z",
+                    "position": "1299951",
+                    "reviewTitle": "[PEPC] Record EmbeddedPermissionPromptAction UKM",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527056"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "b8b7ad118365a0ffc0c8ae37761a4d734eb6a8ec",
+                "commitTime": "2024-05-13T09:51:16Z",
+                "position": "1299950",
+                "reviewTitle": "Roll V8 from 9b5453026ea3 to 3c9fa12db318 (22 revisions)",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534055"
+            }
+        },
+        "endTime": "2024-05-13T14:46:12.758550Z",
+        "reruns": [
+            {
+                "bbid": "8748048164159709217",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "64eb288e399de70fc410ddac26049d77faf8b8f7",
+                    "position": 1299964,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T13:49:29.364560Z",
+                "endTime": "2024-05-13T14:11:14.886673Z",
+                "index": "6",
+                "reportTime": "2024-05-13T14:10:49.797438Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T13:49:39.349598Z"
+            },
+            {
+                "bbid": "8748048163427114801",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7fe5057936ad19206c4c2631b073c303fbd62652",
+                    "position": 1299957,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T13:49:30.062987Z",
+                "endTime": "2024-05-13T14:21:15.057443Z",
+                "index": "13",
+                "reportTime": "2024-05-13T14:20:52.571698Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T13:49:38.861743Z"
+            },
+            {
+                "bbid": "8748046821342879761",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "a52824d7b4e1c86d83b6f5f3c7a490b92db1deca",
+                    "position": 1299960,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T14:10:49.973324Z",
+                "endTime": "2024-05-13T14:25:30.745527Z",
+                "index": "10",
+                "reportTime": "2024-05-13T14:25:13.623141Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T14:11:23.450844Z"
+            },
+            {
+                "bbid": "8748046189285367601",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "925b0d882fac477148c743340bb908bca5574d53",
+                    "position": 1299953,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T14:20:52.750628Z",
+                "endTime": "2024-05-13T14:33:21.652006Z",
+                "index": "17",
+                "reportTime": "2024-05-13T14:33:05.494457Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T14:21:23.272603Z"
+            },
+            {
+                "bbid": "8748045915569927729",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "73e059e639e161c61bbb0490859b87de0988097f",
+                    "position": 1299955,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T14:25:13.786879Z",
+                "endTime": "2024-05-13T14:39:32.451472Z",
+                "index": "15",
+                "reportTime": "2024-05-13T14:39:12.637477Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T14:25:39.808201Z"
+            },
+            {
+                "bbid": "8748045420608900097",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "bef00d10b1842c2a22e5f33bacf0ca7349a77c0a",
+                    "position": 1299956,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T14:33:05.817899Z",
+                "endTime": "2024-05-13T14:45:10.034938Z",
+                "index": "14",
+                "reportTime": "2024-05-13T14:44:53.435816Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T14:33:29.443999Z"
+            },
+            {
+                "bbid": "8748045035755379633",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "38fc1f86fb42cc64961b5258ed2f258bea9c735e",
+                    "position": 1299954,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-13T14:39:12.842806Z",
+                "endTime": "2024-05-13T14:46:28.675385Z",
+                "index": "16",
+                "reportTime": "2024-05-13T14:46:12.523865Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                            "unexpectedCount": "1",
+                            "variantHash": "b2c725c8472dc924"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-13T14:39:40.596679Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-13T13:49:24.878912Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "38fc1f86fb42cc64961b5258ed2f258bea9c735e",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "REVERTED_BY_BISECTION",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535054"
+                }
+            ],
+            "reviewTitle": "[android] Expose UPM backend outdated error in getIdentityError()",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515148",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8748044594372369921",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "925b0d882fac477148c743340bb908bca5574d53",
+                        "position": 1299953,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-13T14:46:13.778255Z",
+                    "endTime": "2024-05-13T15:24:21.568297Z",
+                    "index": "17",
+                    "reportTime": "2024-05-13T15:23:53.693971Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                                "variantHash": "b2c725c8472dc924"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                                "variantHash": "b2c725c8472dc924"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                                "variantHash": "b2c725c8472dc924"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                                "variantHash": "b2c725c8472dc924"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-13T14:46:24.259672Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8748044595081339425",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "38fc1f86fb42cc64961b5258ed2f258bea9c735e",
+                        "position": 1299954,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-13T14:46:13.102442Z",
+                    "endTime": "2024-05-13T15:19:35.081989Z",
+                    "index": "16",
+                    "reportTime": "2024-05-13T15:19:15.034601Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+                                "unexpectedCount": "1",
+                                "variantHash": "b2c725c8472dc924"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+                                "unexpectedCount": "1",
+                                "variantHash": "b2c725c8472dc924"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+                                "unexpectedCount": "1",
+                                "variantHash": "b2c725c8472dc924"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+                                "unexpectedCount": "1",
+                                "variantHash": "b2c725c8472dc924"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-13T14:46:24.359718Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8748057996854953953",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "b8b7ad118365a0ffc0c8ae37761a4d734eb6a8ec",
+        "position": 1299950,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-13T13:49:24.683558Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testActionForAuthError",
+            "variant": {
+                "def": {
+                    "builder": "Site Isolation Android",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "site_per_process_chrome_public_test_apk"
+                }
+            },
+            "variantHash": "b2c725c8472dc924"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyShownOnError",
+            "variant": {
+                "def": {
+                    "builder": "Site Isolation Android",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "site_per_process_chrome_public_test_apk"
+                }
+            },
+            "variantHash": "b2c725c8472dc924"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardDynamicallyHidden",
+            "variant": {
+                "def": {
+                    "builder": "Site Isolation Android",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "site_per_process_chrome_public_test_apk"
+                }
+            },
+            "variantHash": "b2c725c8472dc924"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-13T11:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.sync.AccountManagementFragmentTest#testIdentityErrorCardNotShownIfNoError",
+            "variant": {
+                "def": {
+                    "builder": "Site Isolation Android",
+                    "device_os": "PQ3A.190801.002",
+                    "device_type": "walleye",
+                    "os": "Android",
+                    "test_suite": "site_per_process_chrome_public_test_apk"
+                }
+            },
+            "variantHash": "b2c725c8472dc924"
+        }
+    ]
+}

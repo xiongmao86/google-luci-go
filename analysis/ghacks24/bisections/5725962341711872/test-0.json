@@ -1,0 +1,67 @@
+{
+    "duration": "3.795s",
+    "failureReason": {
+        "primaryErrorMessage": "org.chromium.base.LifetimeAssert$LifetimeAssertException: Object of type org.chromium.ui.base.WindowAndroid was not destroyed after test completed. Refer to \"Caused by\" for where object was created."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-699742813f8c8611/tests/ninja:%2F%2Fchrome%2Fandroid:chrome_public_test_apk%2Forg.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest%23virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful/results/21a7eaf6-00165",
+    "resultId": "21a7eaf6-00165",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F699742813f8c8611%2F%2B%2Flogcat_logcat_org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest.virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful_shard14_20240515T225753-UTC_HT7BG1A03957>logcat</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Autofill"
+        },
+        {
+            "key": "os",
+            "value": "ANDROID"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456764"
+        },
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "site_per_process_chrome_public_test_apk on Android device Pixel 2"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "chrome-autofill@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful"
+        }
+    ],
+    "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456764"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/android/javatests/src/org/chromium/chrome/browser/autofill/settings/AutofillServerCardEditorTest.java",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "org.chromium.chrome.browser.autofill.settings.AutofillServerCardEditorTest#virtualCardUnenrolledAndEligible_virtualCardAddButtonClicked_enrollAccepted_enrollmentSuccessful"
+    },
+    "variant": {
+        "def": {
+            "builder": "Site Isolation Android",
+            "device_os": "PQ3A.190801.002",
+            "device_type": "walleye",
+            "os": "Android",
+            "test_suite": "site_per_process_chrome_public_test_apk"
+        }
+    },
+    "variantHash": "b2c725c8472dc924"
+}

@@ -1,0 +1,65 @@
+[ RUN      ] StorageServiceRestartBrowserTest.LocalStorageRecovery
+[1707213:1707215:0521/223540.982672:ERROR:sys_info_fuchsia.cc(217)] Not implemented reached in static int base::SysInfo::NumberOfEfficientProcessorsImpl()
+[1707213:1707215:0521/223541.041220:ERROR:proto_database_provider.h(101)] In memory database cannot use the given database directory
+
+DevTools listening on ws://127.0.0.1:34866/devtools/browser/63e6bcbb-0ba3-4c0f-b439-be54b219c085
+[1707213:1707215:0521/223541.080978:ERROR:desktop_window_tree_host_platform.cc(803)] Not implemented reached in virtual void views::DesktopWindowTreeHostPlatform::InitModalType(ui::ModalType)
+[1707213:1707215:0521/223541.082766:ERROR:headless_window.cc(159)] Not implemented reached in virtual bool ui::HeadlessWindow::ShouldUseNativeFrame() const
+[1707213:1707215:0521/223541.118107:ERROR:file_utils.cc(28)] Failed to open : No such file or directory (2)
+[1709436:1709438:0521/223541.844710:ERROR:sys_info_fuchsia.cc(217)] Not implemented reached in static int base::SysInfo::NumberOfEfficientProcessorsImpl()
+[1709436:1717195:0521/223541.847982:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709436:1717212:0521/223541.848344:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709436:1717189:0521/223541.850362:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709436:1717223:0521/223541.850900:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709436:1717262:0521/223541.867609:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709832:1709834:0521/223541.894486:ERROR:sys_info_fuchsia.cc(217)] Not implemented reached in static int base::SysInfo::NumberOfEfficientProcessorsImpl()
+[1709832:1717428:0521/223541.895098:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709832:1717436:0521/223541.895395:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709832:1717446:0521/223541.897544:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709832:1717459:0521/223541.898798:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709832:1717550:0521/223541.918744:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1709299:1709301:0521/223542.025257:ERROR:sys_info_fuchsia.cc(217)] Not implemented reached in static int base::SysInfo::NumberOfEfficientProcessorsImpl()
+[1713731:1713733:0521/223542.290931:ERROR:sys_info_fuchsia.cc(217)] Not implemented reached in static int base::SysInfo::NumberOfEfficientProcessorsImpl()
+[1713841:1713843:0521/223542.346808:ERROR:sys_info_fuchsia.cc(217)] Not implemented reached in static int base::SysInfo::NumberOfEfficientProcessorsImpl()
+[1719694:1719696:0521/223548.409164:ERROR:sys_info_fuchsia.cc(217)] Not implemented reached in static int base::SysInfo::NumberOfEfficientProcessorsImpl()
+[1719694:1721260:0521/223548.409614:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1719694:1721270:0521/223548.409731:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1719694:1721283:0521/223548.410932:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1719694:1721287:0521/223548.411128:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+[1719694:1721300:0521/223548.419218:ERROR:platform_thread_fuchsia.cc(71)] Failed call to RegisterHandlerWithCapacity: ZX_ERR_PEER_CLOSED (-24)
+../../content/browser/storage_service_restart_browsertest.cc:142: Failure
+Expected equality of these values:
+  "42"
+    Which is: 0x17a3d3a4d09
+  EvalJs(shell()->web_contents(), R"(getLocalStorageValue("foo"))")
+    Which is: ""
+
+Stack trace:
+{{{module:0:<executable>:elf:a8ca482336115bc4}}}
+{{{mmap:0x17a3cee5000:0x14517fc:load:0:r:0x0}}}
+{{{mmap:0x17a3e337000:0x4bfc1f0:load:0:rx:0x1452000}}}
+{{{mmap:0x17a42f34000:0xdf000:load:0:rw:0x604f000}}}
+{{{mmap:0x17a43013000:0x2f792:load:0:rw:0x612e000}}}
+{{{module:1:libcontent.so:elf:53107c5aa5c98794}}}
+{{{mmap:0x20afad90000:0x110cb0c:load:1:r:0x0}}}
+{{{mmap:0x20afbe9d000:0x2fa1220:load:1:rx:0x110d000}}}
+{{{mmap:0x20afee3f000:0x11a000:load:1:rw:0x40af000}}}
+{{{mmap:0x20afef59000:0x2a958:load:1:rw:0x41c9000}}}
+{{{bt:0:0x17a4051c63d}}}
+{{{bt:1:0x17a42089702}}}
+{{{bt:2:0x20afbeadb38}}}
+{{{bt:3:0x20afce59c4b}}}
+{{{bt:4:0x20afce5cc00}}}
+{{{bt:5:0x20afce5664a}}}
+{{{bt:6:0x20afe714075}}}
+{{{bt:7:0x20afe715890}}}
+{{{bt:8:0x20afe715179}}}
+{{{bt:9:0x20afe713622}}}
+{{{bt:10:0x20afe713893}}}
+{{{bt:11:0x17a4208883a}}}
+{{{reset}}}
+
+[1713841:1713843:0521/223548.452107:ERROR:render_process_impl.cc(220)] WebFrame LEAKED 1 TIMES
+[1707213:1709135:0521/223548.514686:WARNING:discardable_shared_memory_manager.cc(456)] Some MojoDiscardableSharedMemoryManagerImpls are still alive. They will be leaked.
+[1707213:1707215:0521/223548.536076:ERROR:intl_profile_watcher.cc(37)] intl.PropertyProvider disconnected. Profile changes will not be monitored.: ZX_ERR_CANCELED (-23)
+[  FAILED  ] StorageServiceRestartBrowserTest.LocalStorageRecovery, where TypeParam =  and GetParam() =  (7567 ms)

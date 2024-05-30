@@ -1,0 +1,587 @@
+{
+    "analysisId": "5739637517582336",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Linux MSan Tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-16T05:29:29.564683Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "62fc2c6171557eba0344b1cfd9d14ad2459dd5e1",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "[live-preview] Use a fixed camera preview window size",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540457",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747805077764046161",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0a16dfb6d7280f587d2fd7f5aeded52fdca09c1c",
+                    "position": 1301664,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T06:13:14.616284Z",
+                "endTime": "2024-05-16T06:48:39.698393Z",
+                "index": "14",
+                "reportTime": "2024-05-16T06:48:25.339210Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T06:13:35.755595Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747805078414257121",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "62fc2c6171557eba0344b1cfd9d14ad2459dd5e1",
+                    "position": 1301665,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T06:13:13.996098Z",
+                "endTime": "2024-05-16T06:49:35.345586Z",
+                "index": "13",
+                "reportTime": "2024-05-16T06:49:19.308518Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "unexpectedCount": "1",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T06:13:20.448621Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "fbb778322698b5262a039c843a1e82a11231dd6b",
+        "position": 1301678,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-16T06:49:19.586593Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "fbb778322698b5262a039c843a1e82a11231dd6b",
+                    "commitTime": "2024-05-16T00:40:12Z",
+                    "position": "1301678",
+                    "reviewTitle": "Minimize chrome/browser/ash/crosapi dependency on channel_info.h",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542814"
+                },
+                {
+                    "commit": "f948a104d968f26c33b2c36afaed6a408a9b0ee7",
+                    "commitTime": "2024-05-16T00:39:01Z",
+                    "position": "1301677",
+                    "reviewTitle": "[Extensions] Fix SWTQ::IsReadyToRunTasks() crash for unloaded extension.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539170"
+                },
+                {
+                    "commit": "49485b9420ba651fe78c5e9873bdf78818416f4a",
+                    "commitTime": "2024-05-16T00:38:52Z",
+                    "position": "1301676",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543053"
+                },
+                {
+                    "commit": "3ee3d79806679c249eb35877bbfad28702c1159f",
+                    "commitTime": "2024-05-16T00:35:30Z",
+                    "position": "1301675",
+                    "reviewTitle": "[Extensions] Move delegated availability check map into extension client",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542807"
+                },
+                {
+                    "commit": "816d42df09f34e6a86263fb671ce0a2acbffdf0f",
+                    "commitTime": "2024-05-16T00:35:11Z",
+                    "position": "1301674",
+                    "reviewTitle": "Revert \"[mullhet] Add \"No suggestion found\" message to autofill popup.\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542991"
+                },
+                {
+                    "commit": "d29f84d69ae88bb0420b6c76395bfdab0a7da2ca",
+                    "commitTime": "2024-05-16T00:28:43Z",
+                    "position": "1301673",
+                    "reviewTitle": "gardening: Fix ArcSessionManagerTest.ArcDisabledInLockedFullscreen",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540988"
+                },
+                {
+                    "commit": "2e7b106ae65a8b9e547acb6393806c387cdaf5c5",
+                    "commitTime": "2024-05-16T00:22:03Z",
+                    "position": "1301672",
+                    "reviewTitle": "[skylab_tests] Update skylab cros img (release)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542360"
+                },
+                {
+                    "commit": "a86c1b29732df5f0a8a27f07ebf817ec33c1a378",
+                    "commitTime": "2024-05-16T00:20:06Z",
+                    "position": "1301671",
+                    "reviewTitle": "Roll src-internal from d900178af9c4 to 7f5ff63f28e8 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542960"
+                },
+                {
+                    "commit": "0a709e1605807534a4bf46b56f76554ec6c499ed",
+                    "commitTime": "2024-05-16T00:16:59Z",
+                    "position": "1301670",
+                    "reviewTitle": "Refresh suggestions when holding space opens.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542803"
+                },
+                {
+                    "commit": "63246320699787e4b2c04a42aac3cbc3c3b31cbb",
+                    "commitTime": "2024-05-16T00:12:29Z",
+                    "position": "1301669",
+                    "reviewTitle": "back_gesture: Change some DCHECK to CHECK",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538590"
+                },
+                {
+                    "commit": "faa60f788a4042943a67cfa9caf016989eddf760",
+                    "commitTime": "2024-05-16T00:00:56Z",
+                    "position": "1301668",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from bec58cd456bf to 92c019c4e0a5",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543168"
+                },
+                {
+                    "commit": "800eb0868af83ada613f3c4dccccf5bf8ecc5eee",
+                    "commitTime": "2024-05-15T23:51:26Z",
+                    "position": "1301667",
+                    "reviewTitle": "Remove claudiomagni@chromium.org from device/bluetooth/OWNERS",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5292320"
+                },
+                {
+                    "commit": "c081b16544340ed65934e252cfaeb9e8c98e5189",
+                    "commitTime": "2024-05-15T23:50:33Z",
+                    "position": "1301666",
+                    "reviewTitle": "Re-enable tooltip focus for lacros",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531197"
+                },
+                {
+                    "commit": "62fc2c6171557eba0344b1cfd9d14ad2459dd5e1",
+                    "commitTime": "2024-05-15T23:47:49Z",
+                    "position": "1301665",
+                    "reviewTitle": "[live-preview] Use a fixed camera preview window size",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540457"
+                },
+                {
+                    "commit": "0a16dfb6d7280f587d2fd7f5aeded52fdca09c1c",
+                    "commitTime": "2024-05-15T23:46:29Z",
+                    "position": "1301664",
+                    "reviewTitle": "[Compose] Add remaining proactive nudge UKM",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539614"
+                },
+                {
+                    "commit": "e14e41e6ecee808e3996f0a2bd1dca5491a41fc2",
+                    "commitTime": "2024-05-15T23:43:17Z",
+                    "position": "1301663",
+                    "reviewTitle": "webcodecs: Switch perf test for VF.copyTo() to SharedArrayBuffer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540911"
+                },
+                {
+                    "commit": "6aa55b3579d452b5c64482f8d1f61c118d9b2ff0",
+                    "commitTime": "2024-05-15T23:42:17Z",
+                    "position": "1301662",
+                    "reviewTitle": "[BREFs] Read 1P origin when fetching read-only context",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540369"
+                },
+                {
+                    "commit": "622d6985f62b5c180d2268241021794fb561e510",
+                    "commitTime": "2024-05-15T23:41:32Z",
+                    "position": "1301661",
+                    "reviewTitle": "[Files]: Adds basic code for recovering from catastrophic error.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533290"
+                },
+                {
+                    "commit": "2ecb3d7edd5abf4e43843eb3c9844f631bf1e5e5",
+                    "commitTime": "2024-05-15T23:40:16Z",
+                    "position": "1301660",
+                    "reviewTitle": "[Commerce] Use ChromeRefresh2023 logic by default",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542739"
+                },
+                {
+                    "commit": "f283bc3a3e90a9da74fd283736adb07edf3a307c",
+                    "commitTime": "2024-05-15T23:36:33Z",
+                    "position": "1301659",
+                    "reviewTitle": "emulator: Update AVD creation proto for Android V",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543180"
+                },
+                {
+                    "commit": "555dbcf029177492dc06297cf078c5963458abc9",
+                    "commitTime": "2024-05-15T23:34:56Z",
+                    "position": "1301658",
+                    "reviewTitle": "Do not cache last used string in StringCache",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538630"
+                },
+                {
+                    "commit": "c3bb1da02e9409799830ea27ecc53ce2e498080f",
+                    "commitTime": "2024-05-15T23:34:25Z",
+                    "position": "1301657",
+                    "reviewTitle": "[Mahi] Add unit tests for MahiUiController",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540489"
+                },
+                {
+                    "commit": "67790d471d9014151f944f9688c95a6ea6b391cf",
+                    "commitTime": "2024-05-15T23:33:48Z",
+                    "position": "1301656",
+                    "reviewTitle": "Import wpt@bc6f2e351c9f95de457fc4654d9cdb74327ffb9c",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538692"
+                },
+                {
+                    "commit": "31c69cf641203978b8c795ff7607431e5dfbf6cc",
+                    "commitTime": "2024-05-15T23:33:18Z",
+                    "position": "1301655",
+                    "reviewTitle": "Fix external/wpt/service-workers/cache-storage/cache-abort.https.any.js",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540916"
+                },
+                {
+                    "commit": "e9d301a1ef2cc72243a45cd4b9cd000b2206a01d",
+                    "commitTime": "2024-05-15T23:32:18Z",
+                    "position": "1301654",
+                    "reviewTitle": "[fuchsia][sysmem2] route sysmem2.Allocator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528805"
+                },
+                {
+                    "commit": "449dbfe12a5abd55f936afceb2237ed9eea9d696",
+                    "commitTime": "2024-05-15T23:32:09Z",
+                    "position": "1301653",
+                    "reviewTitle": "[PDF Ink Signatures] Make annotation brush type selectable",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540210"
+                },
+                {
+                    "commit": "a816fd8edd715d781b50f3155c56905cf36f4907",
+                    "commitTime": "2024-05-15T23:29:07Z",
+                    "position": "1301652",
+                    "reviewTitle": "Roll clank/internal/apps from 4ea0ed5c9b07 to 3e4a02712b8d (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542692"
+                },
+                {
+                    "commit": "ac69673beef634b5e98b3daecad92e93954cbe9c",
+                    "commitTime": "2024-05-15T23:28:57Z",
+                    "position": "1301651",
+                    "reviewTitle": "Histograms for Custom Tab backpress",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536079"
+                },
+                {
+                    "commit": "1186f4ecb2c9c04d1a545dc09d6bf19b080ba1d2",
+                    "commitTime": "2024-05-15T23:27:22Z",
+                    "position": "1301650",
+                    "reviewTitle": "[Extensions] Share variables for panel extensions in chrome://extensions",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536094"
+                },
+                {
+                    "commit": "9ca0067d000e9fc6978fa216cf8cb4e65373b6e8",
+                    "commitTime": "2024-05-15T23:26:11Z",
+                    "position": "1301649",
+                    "reviewTitle": "[lensoverlay] Roll src/chrome/app/theme/google_chrome/ 3c573d6d6..d9e6a8d9c (1 commit)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542542"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "af443011f2c06cbe7b837668421dd7dc3d023f52",
+                "commitTime": "2024-05-15T23:22:41Z",
+                "position": "1301648",
+                "reviewTitle": "Roll Depot Tools from 60997ea74596 to 7f95b88c669f (10 revisions)",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543051"
+            }
+        },
+        "endTime": "2024-05-16T06:13:13.665618Z",
+        "reruns": [
+            {
+                "bbid": "8747807825160473809",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "63246320699787e4b2c04a42aac3cbc3c3b31cbb",
+                    "position": 1301669,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T05:29:34.494152Z",
+                "endTime": "2024-05-16T05:47:40.742032Z",
+                "index": "9",
+                "reportTime": "2024-05-16T05:47:24.435661Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "unexpectedCount": "1",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T05:29:44.515519Z"
+            },
+            {
+                "bbid": "8747807824388106465",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "555dbcf029177492dc06297cf078c5963458abc9",
+                    "position": 1301658,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T05:29:35.231212Z",
+                "endTime": "2024-05-16T05:48:38.786820Z",
+                "index": "20",
+                "reportTime": "2024-05-16T05:48:22.700135Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T05:29:42.844972Z"
+            },
+            {
+                "bbid": "8747806702849247841",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e14e41e6ecee808e3996f0a2bd1dca5491a41fc2",
+                    "position": 1301663,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T05:47:24.814971Z",
+                "endTime": "2024-05-16T05:58:05.880667Z",
+                "index": "15",
+                "reportTime": "2024-05-16T05:57:51.425609Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T05:47:48.171655Z"
+            },
+            {
+                "bbid": "8747806641743951553",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c081b16544340ed65934e252cfaeb9e8c98e5189",
+                    "position": 1301666,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T05:48:23.088955Z",
+                "endTime": "2024-05-16T05:55:57.566097Z",
+                "index": "12",
+                "reportTime": "2024-05-16T05:55:42.774538Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "unexpectedCount": "1",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T05:48:46.516719Z"
+            },
+            {
+                "bbid": "8747806180475375665",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "2ecb3d7edd5abf4e43843eb3c9844f631bf1e5e5",
+                    "position": 1301660,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T05:55:42.988146Z",
+                "endTime": "2024-05-16T06:04:18.386347Z",
+                "index": "18",
+                "reportTime": "2024-05-16T06:04:05.014687Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T05:56:05.857500Z"
+            },
+            {
+                "bbid": "8747806045583590625",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0a16dfb6d7280f587d2fd7f5aeded52fdca09c1c",
+                    "position": 1301664,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T05:57:51.631648Z",
+                "endTime": "2024-05-16T06:06:03.116481Z",
+                "index": "14",
+                "reportTime": "2024-05-16T06:05:48.438851Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T05:58:13.448231Z"
+            },
+            {
+                "bbid": "8747805653780174257",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "62fc2c6171557eba0344b1cfd9d14ad2459dd5e1",
+                    "position": 1301665,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T06:04:05.284760Z",
+                "endTime": "2024-05-16T06:13:28.312830Z",
+                "index": "13",
+                "reportTime": "2024-05-16T06:13:13.507259Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                            "unexpectedCount": "1",
+                            "variantHash": "3e4bab74bcdc7f95"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T06:04:26.957813Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-16T05:29:30.075557Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "62fc2c6171557eba0344b1cfd9d14ad2459dd5e1",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "[live-preview] Use a fixed camera preview window size",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540457",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747805077764046161",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "0a16dfb6d7280f587d2fd7f5aeded52fdca09c1c",
+                        "position": 1301664,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T06:13:14.616284Z",
+                    "endTime": "2024-05-16T06:48:39.698393Z",
+                    "index": "14",
+                    "reportTime": "2024-05-16T06:48:25.339210Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                                "variantHash": "3e4bab74bcdc7f95"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T06:13:35.755595Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747805078414257121",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "62fc2c6171557eba0344b1cfd9d14ad2459dd5e1",
+                        "position": 1301665,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T06:13:13.996098Z",
+                    "endTime": "2024-05-16T06:49:35.345586Z",
+                    "index": "13",
+                    "reportTime": "2024-05-16T06:49:19.308518Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+                                "unexpectedCount": "1",
+                                "variantHash": "3e4bab74bcdc7f95"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T06:13:20.448621Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747823615806304513",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "af443011f2c06cbe7b837668421dd7dc3d023f52",
+        "position": 1301648,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-16T05:29:29.853979Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T01:00:00Z",
+            "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+            "variant": {
+                "def": {
+                    "builder": "Linux MSan Tests",
+                    "os": "Ubuntu-20.04",
+                    "test_suite": "unit_tests"
+                }
+            },
+            "variantHash": "3e4bab74bcdc7f95"
+        }
+    ]
+}

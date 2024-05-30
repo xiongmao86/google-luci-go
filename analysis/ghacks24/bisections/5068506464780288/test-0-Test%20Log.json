@@ -1,0 +1,71 @@
+[ RUN      ] All/NavigationEntryScreenshotBrowserTestWithPrerender.PrerenderActivation/SameOrigin_BFCacheEnabled
+[14503:14503:0510/222419.438498:WARNING:field_trial_util.cc(104)] Field trial config study skipped: BackForwardCacheMemoryControls.Enabled (some of its features are already overridden)
+[14503:14503:0510/222419.441103:WARNING:field_trial_util.cc(104)] Field trial config study skipped: RenderDocumentWithNavigationQueueing.EnabledSubframeWithQueueing_20240108 (some of its features are already overridden)
+[14503:14542:0510/222419.458285:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name localCoord
+s_glBindAttribLocation: bind attrib 0 name inPosition
+s_glBindAttribLocation: bind attrib 1 name inColor
+s_glBindAttribLocation: bind attrib 2 name inTextureCoords
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+[14503:14503:0510/222421.265236:ERROR:gpu_process_host.cc(1002)] GPU process exited unexpectedly: exit_code=0
+[14503:14503:0510/222421.265364:WARNING:gpu_process_host.cc(1436)] The GPU process has crashed 1 time(s)
+[14503:14503:0510/222421.267130:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[14503:14503:0510/222421.269093:ERROR:navigation_transition_utils.cc(102)] Cannot generate a valid bitmap for entry 2 url http://a.com:41379/red.html
+[14503:14503:0510/222421.527942:WARNING:gpu_process_host.cc(1024)] Reinitialized the GPU process after a crash. The reported initialization time was 70 ms
+../../content/browser/renderer_host/navigation_transitions/navigation_entry_screenshot_browsertest.cc:287: Failure
+Expected: (screenshot) != (nullptr), actual: NULL vs (nullptr)
+Google Test trace:
+../../content/browser/renderer_host/navigation_transitions/navigation_entry_screenshot_browsertest.cc:1094: [red*] -> [red&, green*]
+Stack trace:
+
+BrowserTestBase received signal: Segmentation fault. Backtrace:
+>>ScopedMainEntryLogger
+Note: Google Test filter = All/FencedFrameAutomaticBeaconBrowserTest.AutomaticBeaconCredentialsDisallowed/fencedframe
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from All/FencedFrameAutomaticBeaconBrowserTest
+
+Stack Trace:
+  RELADDR   FUNCTION                                                                          FILE:LINE
+  0000000004fee4e0  content::NavigationEntryScreenshotBrowserTest::ExpectScreenshotIsColor(content::NavigationEntryScreenshot*, unsigned int)  navigation_entry_screenshot_browsertest.cc:0:0
+  0000000004fee27c  content::NavigationEntryScreenshotBrowserTest::AssertOrderedScreenshotsAre(content::NavigationControllerImpl&, std::__Cr::vector<std::__Cr::optional<unsigned int>, std::__Cr::allocator<std::__Cr::optional<unsigned int>>> const&)  navigation_entry_screenshot_browsertest.cc:0:0
+  0000000004ff4e23  content::NavigationEntryScreenshotBrowserTestWithPrerender_PrerenderActivation_Test::RunTestOnMainThread()  navigation_entry_screenshot_browsertest.cc:0:0
+  00000000078db736  content::BrowserTestBase::ProxyRunTestOnMainThreadLoop()                          browser_test_base.cc:0:0
+  0000000003fb6126  base::OnceCallback<void ()>::Run() &&                                             attribution_internals_browsertest.cc:0:0
+  00000000078dac6e  content::BrowserTestBase::SetUp()                                                 browser_test_base.cc:0:0
+
+-----------------------------------------------------
+
+
+Stack Trace:
+  RELADDR   FUNCTION                                                                          FILE:LINE
+  0000000007c1d548  base::debug::StackTrace::StackTrace()                                             stack_trace.cc:0:0
+  00000000078dc007  content::(anonymous namespace)::SignalHandler(int)                                browser_test_base.cc:0:0
+  0000000000000597                                                                                    /apex/com.android.art/lib64/libsigchain.so
+  00000000000199cf                                                                                    /apex/com.android.runtime/lib64/bionic/libc.so
+  00000000061c91ff  content::NavigationEntryScreenshot::GetBitmap(int, bool)                          navigation_entry_screenshot.cc:0:0
+  0000000004fee521  content::NavigationEntryScreenshotBrowserTest::ExpectScreenshotIsColor(content::NavigationEntryScreenshot*, unsigned int)  navigation_entry_screenshot_browsertest.cc:0:0
+  0000000004fee27c  content::NavigationEntryScreenshotBrowserTest::AssertOrderedScreenshotsAre(content::NavigationControllerImpl&, std::__Cr::vector<std::__Cr::optional<unsigned int>, std::__Cr::allocator<std::__Cr::optional<unsigned int>>> const&)  navigation_entry_screenshot_browsertest.cc:0:0
+  0000000004ff4e23  content::NavigationEntryScreenshotBrowserTestWithPrerender_PrerenderActivation_Test::RunTestOnMainThread()  navigation_entry_screenshot_browsertest.cc:0:0
+  00000000078db736  content::BrowserTestBase::ProxyRunTestOnMainThreadLoop()                          browser_test_base.cc:0:0
+  0000000003fb6126  base::OnceCallback<void ()>::Run() &&                                             attribution_internals_browsertest.cc:0:0
+  00000000078dac6e  content::BrowserTestBase::SetUp()                                                 browser_test_base.cc:0:0
+  0000000005543868  testing::Test::Run()                                                              gtest.cc:0:0
+  0000000005543f95  testing::TestInfo::Run()                                                          gtest.cc:0:0
+  000000000554451b  testing::TestSuite::Run()                                                         gtest.cc:0:0
+  000000000554bb6a  testing::internal::UnitTestImpl::RunAllTests()                                    gtest.cc:0:0
+  000000000554b89e  testing::UnitTest::Run()                                                          gtest.cc:0:0
+  000000000792dda2  base::TestSuite::Run()                                                            test_suite.cc:0:0
+  00000000050216bc  content::ContentTestLauncherDelegate::RunTestSuite(int, char**)                   content_test_launcher.cc:0:0
+  000000000790e22e  content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**)  test_launcher.cc:0:0
+  000000000790e5a5  content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**)  test_launcher.cc:0:0
+  0000000005021689  main                                                                              content_test_launcher.cc:0:0
+  000000000510ac4e  Java_J_N_Mbp_1MRf0                                                                ??:0:0
+  000000000002ba4b                                                                                    /apex/com.android.art/lib64/libart.so
+  0000000000008c95                                                                                    /apex/com.android.art/lib64/libart.so
+  0000000000008c28                                                                                    /apex/com.android.art/lib64/libart.so
+  000000000000afc0                                                                                    /apex/com.android.art/lib64/libart.so
+  0000000000009a88                                                                                    /apex/com.android.art/lib64/libart.so
+  0000000000008c28                                                                                    /apex/com.android.art/lib64/libart.so

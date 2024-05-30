@@ -1,0 +1,65 @@
+{
+    "duration": "14.134s",
+    "failureReason": {
+        "primaryErrorMessage": "java.lang.AssertionError"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69b63dfde6691c11/tests/ninja:%2F%2Fchrome%2Fandroid:chrome_public_test_apk%2Forg.chromium.chrome.browser.download.DownloadLocationChangeEnd2EndTest%23testNoDialogWithoutSDCard/results/a0217018-00050",
+    "resultId": "a0217018-00050",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F69b63dfde6691c11%2F%2B%2Flogcat_logcat_org.chromium.chrome.browser.download.DownloadLocationChangeEnd2EndTest.testNoDialogWithoutSDCard_shard15_20240521T231902-UTC_emulator-5554>logcat</a></li>\n<li><a target=\"_blank\" href=https://storage.cloud.google.com/chromium-result-details/8998f496a10215ea9963b9735dc30a6d62aea4fb>post_test_screenshot</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Downloads"
+        },
+        {
+            "key": "os",
+            "value": "ANDROID"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457176"
+        },
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "chrome_public_test_apk on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "clank-dev@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "org.chromium.chrome.browser.download.DownloadLocationChangeEnd2EndTest#testNoDialogWithoutSDCard"
+        }
+    ],
+    "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.download.DownloadLocationChangeEnd2EndTest#testNoDialogWithoutSDCard",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457176"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/android/javatests/src/org/chromium/chrome/browser/download/DownloadLocationChangeEnd2EndTest.java",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "org.chromium.chrome.browser.download.DownloadLocationChangeEnd2EndTest#testNoDialogWithoutSDCard"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-15-x64-fyi-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "chrome_public_test_apk"
+        }
+    },
+    "variantHash": "743ecb10ec90ef08"
+}

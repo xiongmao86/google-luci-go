@@ -1,0 +1,6 @@
+org.chromium.net.test.EmbeddedTestServer$EmbeddedTestServerFailure: Failed to start serving using default handlers.
+	at org.chromium.net.test.EmbeddedTestServer.initializeAndStartServer(EmbeddedTestServer.java:411)
+	at org.chromium.net.test.EmbeddedTestServerRule.getServer(EmbeddedTestServerRule.java:61)
+	at org.chromium.chrome.test.ChromeActivityTestRule.getTestServer(ChromeActivityTestRule.java:501)
+	at org.chromium.chrome.browser.app.bookmarks.BookmarkTest.setUp(BookmarkTest.java:209)
+

@@ -1,0 +1,514 @@
+{
+    "analysisId": "5740008763817984",
+    "builder": {
+        "bucket": "ci",
+        "builder": "mac-fieldtrial-tester",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-17T14:29:25.313327Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "693cd178b4ae04c128dc4be29daf10201708bd75",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "CULPRIT_HAS_COMMENT"
+            }
+        ],
+        "reviewTitle": "Add future policy ExtensibleEnterpriseSSOEnabled",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538734",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747673310388203249",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "28c6c545f09734451fc6d06a908e2a368adf77aa",
+                    "position": 1301951,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T17:07:37.778087Z",
+                "endTime": "2024-05-17T20:34:47.124301Z",
+                "index": "22",
+                "reportTime": "2024-05-17T20:33:48.300148Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T19:23:37.964983Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747673311231319441",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "693cd178b4ae04c128dc4be29daf10201708bd75",
+                    "position": 1301952,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T17:07:36.974535Z",
+                "endTime": "2024-05-17T20:36:57.113678Z",
+                "index": "21",
+                "reportTime": "2024-05-17T20:35:53.631280Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T19:29:23.210033Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "3fe557c10274f89e6ddf360bff20d3410dbeafc9",
+        "position": 1301973,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-17T20:35:53.820831Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "3fe557c10274f89e6ddf360bff20d3410dbeafc9",
+                    "commitTime": "2024-05-16T15:24:34Z",
+                    "position": "1301973",
+                    "reviewTitle": "Remove flag that disables srcdoc navigation blocking.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5482686"
+                },
+                {
+                    "commit": "d5fae2977f2d2af8597b3d1a817ac62cddb488b7",
+                    "commitTime": "2024-05-16T15:22:06Z",
+                    "position": "1301972",
+                    "reviewTitle": "Fix updating snap containers on loss/gain of focus",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527253"
+                },
+                {
+                    "commit": "1d6aa1660305f663240c3647a72f4626d32accc6",
+                    "commitTime": "2024-05-16T15:21:32Z",
+                    "position": "1301971",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544298"
+                },
+                {
+                    "commit": "d6be5547ab9f39b4db79ed07900bdd2c8b54981d",
+                    "commitTime": "2024-05-16T15:19:56Z",
+                    "position": "1301970",
+                    "reviewTitle": "[Compose] Proactive suggestion obeys contentsuggestions attribute.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5472392"
+                },
+                {
+                    "commit": "04c6d3b5654df10400ba0e306ddb20650bc01a86",
+                    "commitTime": "2024-05-16T15:13:26Z",
+                    "position": "1301969",
+                    "reviewTitle": "Roll WebRTC from e0e5e3f727f4 to b25c747d5d31 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544285"
+                },
+                {
+                    "commit": "f07c739f0c6f1b750ba5b8c4353a85c86bcec2dc",
+                    "commitTime": "2024-05-16T15:12:33Z",
+                    "position": "1301968",
+                    "reviewTitle": "Roll androidx from Ty-FkQYJkE8Gjsihh... to 9PwiGvhcGGwBje-X2...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544419"
+                },
+                {
+                    "commit": "eb53d46c96ae99f902d545720ba7c5c41bd526f8",
+                    "commitTime": "2024-05-16T15:12:06Z",
+                    "position": "1301967",
+                    "reviewTitle": "Revert \"Gardening: disable flaky test for linux ubsan\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540037"
+                },
+                {
+                    "commit": "25fadfcf409ca9d86779f99f514a2da6c30a0f98",
+                    "commitTime": "2024-05-16T15:11:18Z",
+                    "position": "1301966",
+                    "reviewTitle": "[waffle]Add query param for choice screen selection",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541892"
+                },
+                {
+                    "commit": "13c717580f2f170071d953618e672fdc361c4c5a",
+                    "commitTime": "2024-05-16T15:10:34Z",
+                    "position": "1301965",
+                    "reviewTitle": "[css-anchor-position] Last successful position option",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5515131"
+                },
+                {
+                    "commit": "2243a30428c9fc6011cf48c60531092021866f80",
+                    "commitTime": "2024-05-16T15:10:08Z",
+                    "position": "1301964",
+                    "reviewTitle": "[ipc] Add MojoChannelAssociatedCrashesOnSendError to testing config.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540896"
+                },
+                {
+                    "commit": "769fc19433cdf24005b71a0425af411bef737086",
+                    "commitTime": "2024-05-16T15:08:14Z",
+                    "position": "1301963",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543849"
+                },
+                {
+                    "commit": "f0e48627a874a75ff702a7c5aaf90b9dc33a6119",
+                    "commitTime": "2024-05-16T15:06:12Z",
+                    "position": "1301962",
+                    "reviewTitle": "macOS color picker cleanup 2/2",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540575"
+                },
+                {
+                    "commit": "431af99752b7740a4f13d2688ab3ecb152e38ec0",
+                    "commitTime": "2024-05-16T15:05:19Z",
+                    "position": "1301961",
+                    "reviewTitle": "Add net log service to non-embedded and new flag.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5494405"
+                },
+                {
+                    "commit": "63816363d814e012d819cf0db81d038de288f62e",
+                    "commitTime": "2024-05-16T15:05:05Z",
+                    "position": "1301960",
+                    "reviewTitle": "Implement support for WebGPU/Compat on Android.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538929"
+                },
+                {
+                    "commit": "3dbdba0256e529c7dd9b72cc492169b312fd3698",
+                    "commitTime": "2024-05-16T15:03:53Z",
+                    "position": "1301959",
+                    "reviewTitle": "[gbb-cct] Allow disabling peek; remove/move some params.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542439"
+                },
+                {
+                    "commit": "0e6f07511c672513e09eff50b6904ef5f44ba49d",
+                    "commitTime": "2024-05-16T15:03:13Z",
+                    "position": "1301958",
+                    "reviewTitle": "[freezing] Freeze CPU-intensive background browsing instances on Energy Saver.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5516004"
+                },
+                {
+                    "commit": "7a5118b15cbd123846ed8e2d459e03fdc0da56c2",
+                    "commitTime": "2024-05-16T15:02:37Z",
+                    "position": "1301957",
+                    "reviewTitle": "[PIX] Parse InitiatePayment response",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543481"
+                },
+                {
+                    "commit": "17025b9a22c8a2d47e89990a872307cc1c3923e8",
+                    "commitTime": "2024-05-16T14:59:37Z",
+                    "position": "1301956",
+                    "reviewTitle": "Add cancel logic to AuthHub",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5484606"
+                },
+                {
+                    "commit": "80b8f9275bd52f111e82351f268c5d6ef5556978",
+                    "commitTime": "2024-05-16T14:58:20Z",
+                    "position": "1301955",
+                    "reviewTitle": "Move the mixed form warning into Autofill suggestions.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541804"
+                },
+                {
+                    "commit": "f297e555e5e983e5fa8c757121975c60e101f6eb",
+                    "commitTime": "2024-05-16T14:57:36Z",
+                    "position": "1301954",
+                    "reviewTitle": "Disable flaky tests on Win",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538751"
+                },
+                {
+                    "commit": "0305324b0a8448618d6d9c60883c83c67aaa2a82",
+                    "commitTime": "2024-05-16T14:53:37Z",
+                    "position": "1301953",
+                    "reviewTitle": "Storage service - make path conversion stricter in FilesystemProxy",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539848"
+                },
+                {
+                    "commit": "693cd178b4ae04c128dc4be29daf10201708bd75",
+                    "commitTime": "2024-05-16T14:51:22Z",
+                    "position": "1301952",
+                    "reviewTitle": "Add future policy ExtensibleEnterpriseSSOEnabled",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538734"
+                },
+                {
+                    "commit": "28c6c545f09734451fc6d06a908e2a368adf77aa",
+                    "commitTime": "2024-05-16T14:50:28Z",
+                    "position": "1301951",
+                    "reviewTitle": "cros-preview: Add method for fetching capabilities",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535056"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "5e2063f376b969518a465ad2847f0ac551e6e3ab",
+                "commitTime": "2024-05-16T14:49:40Z",
+                "position": "1301950",
+                "reviewTitle": "ATSPI fuzzer",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5526486"
+            }
+        },
+        "endTime": "2024-05-17T17:07:36.608697Z",
+        "reruns": [
+            {
+                "bbid": "8747683257404664337",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "25fadfcf409ca9d86779f99f514a2da6c30a0f98",
+                    "position": 1301966,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T14:29:31.564899Z",
+                "endTime": "2024-05-17T16:41:23.305481Z",
+                "index": "7",
+                "reportTime": "2024-05-17T16:40:20.228174Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T16:02:11.758566Z"
+            },
+            {
+                "bbid": "8747683256576233713",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "0e6f07511c672513e09eff50b6904ef5f44ba49d",
+                    "position": 1301958,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T14:29:32.354577Z",
+                "endTime": "2024-05-17T16:34:58.092360Z",
+                "index": "15",
+                "reportTime": "2024-05-17T16:33:51.712179Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T15:59:49.600836Z"
+            },
+            {
+                "bbid": "8747675434311201377",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "f297e555e5e983e5fa8c757121975c60e101f6eb",
+                    "position": 1301954,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T16:33:52.247133Z",
+                "endTime": "2024-05-17T16:47:04.115478Z",
+                "index": "19",
+                "reportTime": "2024-05-17T16:46:03.443647Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T16:35:06.382098Z"
+            },
+            {
+                "bbid": "8747675027202661185",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "17025b9a22c8a2d47e89990a872307cc1c3923e8",
+                    "position": 1301956,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T16:40:20.496806Z",
+                "endTime": "2024-05-17T17:03:19.159601Z",
+                "index": "17",
+                "reportTime": "2024-05-17T17:02:19.010279Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T16:41:31.940614Z"
+            },
+            {
+                "bbid": "8747674667280789537",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "693cd178b4ae04c128dc4be29daf10201708bd75",
+                    "position": 1301952,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T16:46:03.744314Z",
+                "endTime": "2024-05-17T16:56:55.457845Z",
+                "index": "21",
+                "reportTime": "2024-05-17T16:55:55.582807Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "unexpectedCount": "1",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T16:47:18.478743Z"
+            },
+            {
+                "bbid": "8747674046450738705",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "28c6c545f09734451fc6d06a908e2a368adf77aa",
+                    "position": 1301951,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-17T16:55:55.814659Z",
+                "endTime": "2024-05-17T17:08:36.221036Z",
+                "index": "22",
+                "reportTime": "2024-05-17T17:07:36.445007Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                            "variantHash": "d9b4bfaa64998e61"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-17T16:57:04.308847Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-17T14:29:25.700310Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "693cd178b4ae04c128dc4be29daf10201708bd75",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "CULPRIT_HAS_COMMENT"
+                }
+            ],
+            "reviewTitle": "Add future policy ExtensibleEnterpriseSSOEnabled",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538734",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747673310388203249",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "28c6c545f09734451fc6d06a908e2a368adf77aa",
+                        "position": 1301951,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-17T17:07:37.778087Z",
+                    "endTime": "2024-05-17T20:34:47.124301Z",
+                    "index": "22",
+                    "reportTime": "2024-05-17T20:33:48.300148Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                                "variantHash": "d9b4bfaa64998e61"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-17T19:23:37.964983Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747673311231319441",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "693cd178b4ae04c128dc4be29daf10201708bd75",
+                        "position": 1301952,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-17T17:07:36.974535Z",
+                    "endTime": "2024-05-17T20:36:57.113678Z",
+                    "index": "21",
+                    "reportTime": "2024-05-17T20:35:53.631280Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+                                "unexpectedCount": "1",
+                                "variantHash": "d9b4bfaa64998e61"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-17T19:29:23.210033Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747767807978559985",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "5e2063f376b969518a465ad2847f0ac551e6e3ab",
+        "position": 1301950,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-17T14:29:25.519062Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T16:00:00Z",
+            "startUnexpectedResultRate": 0.0027019724,
+            "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+            "variant": {
+                "def": {
+                    "builder": "mac-fieldtrial-tester",
+                    "os": "Mac-13",
+                    "test_suite": "browser_tests_no_field_trial"
+                }
+            },
+            "variantHash": "d9b4bfaa64998e61"
+        }
+    ]
+}

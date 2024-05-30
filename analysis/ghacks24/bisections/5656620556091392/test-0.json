@@ -1,0 +1,65 @@
+{
+    "duration": "5.144s",
+    "failureReason": {
+        "primaryErrorMessage": "java.lang.AssertionError: \nWebView does not expose the Blink interfaces below. Add them to\n//android_webview/tools/system_webview_shell/test/data/webexposed/not-webview-exposed.txt\nto resolve this error.\n\t- interface MutationEvent : Event\n expected:<0> but was:<213>"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69be4ef133032011/tests/ninja:%2F%2Fandroid_webview%2Ftools%2Fsystem_webview_shell:system_webview_shell_layout_test_apk%2Forg.chromium.webview_shell.test.WebViewLayoutTest%23testWebViewIncludedStableInterfaces/results/185300e9-00014",
+    "resultId": "185300e9-00014",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F69be4ef133032011%2F%2B%2Flogcat_logcat_org.chromium.webview_shell.test.WebViewLayoutTest.testWebViewIncludedStableInterfaces_shard0_20240523T124937-UTC_emulator-5554>logcat</a></li>\n<li><a target=\"_blank\" href=https://storage.cloud.google.com/chromium-result-details/85f6c3e3141be7dcdf0351221b53f2b9f919bf83>post_test_screenshot</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Mobile>WebView"
+        },
+        {
+            "key": "os",
+            "value": "ANDROID"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456456"
+        },
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "system_webview_shell_layout_test_apk Single Group Per Study Prefer Existing Behavior Field Trial Config on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "android-webview-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces"
+        }
+    ],
+    "testId": "ninja://android_webview/tools/system_webview_shell:system_webview_shell_layout_test_apk/org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456456"
+            }
+        },
+        "location": {
+            "fileName": "//android_webview/tools/system_webview_shell/layout_tests/src/org/chromium/webview_shell/test/WebViewLayoutTest.java",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "org.chromium.webview_shell.test.WebViewLayoutTest#testWebViewIncludedStableInterfaces"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-fieldtrial-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "system_webview_shell_layout_test_apk Single Group Per Study Prefer Existing Behavior Field Trial Config"
+        }
+    },
+    "variantHash": "1513b36c16117806"
+}

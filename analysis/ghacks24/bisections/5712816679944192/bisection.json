@@ -1,0 +1,1465 @@
+{
+    "analysisId": "5712816679944192",
+    "builder": {
+        "bucket": "ci",
+        "builder": "android-12l-x64-dbg-tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-22T20:34:37.419655Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "104871c9d0afcc7913d00ae6a154a83103672822",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "Resolve the blinking Omnibox Suggestions list.",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556501",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747203528027261185",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "08909446072ff97b4e3e5160ec492e669fa99fbe",
+                    "position": 1304560,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:34:37.150127Z",
+                "endTime": "2024-05-22T22:17:06.084527Z",
+                "index": "9",
+                "reportTime": "2024-05-22T22:16:46.175599Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:34:44.630109Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747203528795207857",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "104871c9d0afcc7913d00ae6a154a83103672822",
+                    "position": 1304561,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:34:36.417421Z",
+                "endTime": "2024-05-22T22:14:36.969266Z",
+                "index": "8",
+                "reportTime": "2024-05-22T22:14:18.380024Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:34:43.477892Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "09b2b9513d1e75268a01f4efa86c6dd14d4584c1",
+        "position": 1304569,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-22T22:16:46.405427Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "09b2b9513d1e75268a01f4efa86c6dd14d4584c1",
+                    "commitTime": "2024-05-22T18:17:51Z",
+                    "position": "1304569",
+                    "reviewTitle": "screen-ai: uprev CIPD to 124.2",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555703"
+                },
+                {
+                    "commit": "6ac022c93bbe7ab9ac2908f77accf242b632a5e6",
+                    "commitTime": "2024-05-22T18:16:52Z",
+                    "position": "1304568",
+                    "reviewTitle": "Roll WebRTC from 3ffa0e8b6fe7 to c78f25b7f075 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558367"
+                },
+                {
+                    "commit": "47b807a743a0eae6035e6a79e424abc3c9c5f145",
+                    "commitTime": "2024-05-22T18:16:43Z",
+                    "position": "1304567",
+                    "reviewTitle": "FSA Observer: Add AllowStorageAccess check in observe()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542682"
+                },
+                {
+                    "commit": "d2315ac05d5fe2b097f392d1aadae17d60455027",
+                    "commitTime": "2024-05-22T18:15:44Z",
+                    "position": "1304566",
+                    "reviewTitle": "[media_preview] Only respect flag for getUserMedia calls",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546301"
+                },
+                {
+                    "commit": "067cdc9c17fc9dc3f8071bba7fe97879aeed1ac3",
+                    "commitTime": "2024-05-22T18:15:33Z",
+                    "position": "1304565",
+                    "reviewTitle": "Roll ANGLE from 322608986a23 to f53f53ca6b70 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559068"
+                },
+                {
+                    "commit": "e070984cd4f164e10345b4e00dea6a0709f0d687",
+                    "commitTime": "2024-05-22T18:13:36Z",
+                    "position": "1304564",
+                    "reviewTitle": "Revert \"Reland \"Hide product specification button when current window is not eligible\"\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558716"
+                },
+                {
+                    "commit": "5c5d4723ac8bd271a1f5113f526a382ccdc5e560",
+                    "commitTime": "2024-05-22T18:01:53Z",
+                    "position": "1304563",
+                    "reviewTitle": "[Font-Fallback] Move to range-based for loop",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545424"
+                },
+                {
+                    "commit": "ea5e1a45c2e0678082ce601f4a0cb607488683c6",
+                    "commitTime": "2024-05-22T18:00:32Z",
+                    "position": "1304562",
+                    "reviewTitle": "Use kOther request type for resources in PrewarmHttpDiskCacheManager",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554178"
+                },
+                {
+                    "commit": "104871c9d0afcc7913d00ae6a154a83103672822",
+                    "commitTime": "2024-05-22T18:00:21Z",
+                    "position": "1304561",
+                    "reviewTitle": "Resolve the blinking Omnibox Suggestions list.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556501"
+                },
+                {
+                    "commit": "08909446072ff97b4e3e5160ec492e669fa99fbe",
+                    "commitTime": "2024-05-22T17:57:06Z",
+                    "position": "1304560",
+                    "reviewTitle": "[drivefs] Log out the mount and unmount status",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553637"
+                },
+                {
+                    "commit": "414648aacde50ad5ba8ad8a5d118d6a4d8ae50a1",
+                    "commitTime": "2024-05-22T17:56:48Z",
+                    "position": "1304559",
+                    "reviewTitle": "Replace StringPiece with std::string_view in //ash",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553596"
+                },
+                {
+                    "commit": "2a6b4818f16b109ab6e979d2f42ef1b763d70738",
+                    "commitTime": "2024-05-22T17:55:57Z",
+                    "position": "1304558",
+                    "reviewTitle": "Enable flaky tests in FullscreenManager test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553993"
+                },
+                {
+                    "commit": "df0bda6318b5ab5ac0d0571656037972b46199da",
+                    "commitTime": "2024-05-22T17:55:35Z",
+                    "position": "1304557",
+                    "reviewTitle": "Revert \"webauthn: only pick the UV disposition once during a GPM request.\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559783"
+                },
+                {
+                    "commit": "42aae897a1ae5da0a8621fc3e9972ca1da1e1bf3",
+                    "commitTime": "2024-05-22T17:52:04Z",
+                    "position": "1304556",
+                    "reviewTitle": "Revert \"Add Translate action item\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558863"
+                },
+                {
+                    "commit": "7fc10f95b2548f7e17a5434b24e4a3dc7e69646b",
+                    "commitTime": "2024-05-22T17:51:49Z",
+                    "position": "1304555",
+                    "reviewTitle": "Roll Fuchsia Internal Images from 20.20240515.1.1 to 20.20240522.2.1",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558550"
+                },
+                {
+                    "commit": "32028e205d2000834a4f45087538bf95838279ba",
+                    "commitTime": "2024-05-22T17:49:20Z",
+                    "position": "1304554",
+                    "reviewTitle": "[iOS] Disable push notification extension when generating an orderfile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559305"
+                },
+                {
+                    "commit": "8d3995be5ce833359e3ad527d4dc30778b18f3ad",
+                    "commitTime": "2024-05-22T17:48:24Z",
+                    "position": "1304553",
+                    "reviewTitle": "Reland \"[chromebox_for_meetings] Combine logs with newlines\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554097"
+                },
+                {
+                    "commit": "660f1fe5a74eca166a75521e93752b0366aba8bb",
+                    "commitTime": "2024-05-22T17:48:10Z",
+                    "position": "1304552",
+                    "reviewTitle": "[chromebox_for_meetings] Enqueue records to CfmLogger",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544778"
+                },
+                {
+                    "commit": "d109a1a2334c4fda5f6c6f7c6c6038c865d451f8",
+                    "commitTime": "2024-05-22T17:42:01Z",
+                    "position": "1304551",
+                    "reviewTitle": "Fix Null Dereference in css_parsing_utils",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5497219"
+                },
+                {
+                    "commit": "b33fa76681527537725b828850b1dab3780befaa",
+                    "commitTime": "2024-05-22T17:41:01Z",
+                    "position": "1304550",
+                    "reviewTitle": "Enable MojoIpcz on Fuchsia",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555342"
+                },
+                {
+                    "commit": "65fdbd4e7386bce6286bc1fce5646ed39a914b7b",
+                    "commitTime": "2024-05-22T17:40:42Z",
+                    "position": "1304549",
+                    "reviewTitle": "Create directory for Chrome Enterprise Companion",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559323"
+                },
+                {
+                    "commit": "6fc69c257fb0d8749682717e8065be05e4fa76c3",
+                    "commitTime": "2024-05-22T17:39:30Z",
+                    "position": "1304548",
+                    "reviewTitle": "Update URL for isimpledom source",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552879"
+                },
+                {
+                    "commit": "865076d8529f33600c730ce4c00071809b5fc5b3",
+                    "commitTime": "2024-05-22T17:38:31Z",
+                    "position": "1304547",
+                    "reviewTitle": "ash: Fix a crash in CrossFadeAnimationInternal()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554881"
+                },
+                {
+                    "commit": "64443ceb79695200fae938235f054cde03985809",
+                    "commitTime": "2024-05-22T17:38:04Z",
+                    "position": "1304546",
+                    "reviewTitle": "Reland \"Hide product specification button when current window is not eligible\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555917"
+                },
+                {
+                    "commit": "02b9f749a46ae3398631d4b18efaf1277b522b97",
+                    "commitTime": "2024-05-22T17:37:03Z",
+                    "position": "1304545",
+                    "reviewTitle": "[IBAN][Clank] Add logic to trigger save IBAN bottom sheet 1/X",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5522299"
+                },
+                {
+                    "commit": "0fe888dbca45d99a1ccd6dea3a4f2f4d831372c7",
+                    "commitTime": "2024-05-22T17:36:48Z",
+                    "position": "1304544",
+                    "reviewTitle": "preload-topchrome: add a tracker that tracks WebUIs per profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553292"
+                },
+                {
+                    "commit": "9962fb77a4024b261b317d4ca773513f114f0f0a",
+                    "commitTime": "2024-05-22T17:35:52Z",
+                    "position": "1304543",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558547"
+                },
+                {
+                    "commit": "4bf3ce58f47f098d9a57a3cf769afdb85d001d6f",
+                    "commitTime": "2024-05-22T17:35:37Z",
+                    "position": "1304542",
+                    "reviewTitle": "Android: Run ResettersForTesting callbacks on the UI thread",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554175"
+                },
+                {
+                    "commit": "9790f4b11bc1640be6e57519ccd0e56e8611fabb",
+                    "commitTime": "2024-05-22T17:34:37Z",
+                    "position": "1304541",
+                    "reviewTitle": "Safer MojoIpcz feature initialization",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558604"
+                },
+                {
+                    "commit": "1db063fa6d4b8835c01015ac83d0ddd43f8d8e19",
+                    "commitTime": "2024-05-22T17:34:14Z",
+                    "position": "1304540",
+                    "reviewTitle": "Remove _modern from dimens.xml",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559265"
+                },
+                {
+                    "commit": "f7017ef057526e1c6ecc10b35aefbeca229bc2bf",
+                    "commitTime": "2024-05-22T17:31:15Z",
+                    "position": "1304539",
+                    "reviewTitle": "Directly expose ClusterManager in ShoppingService",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543759"
+                },
+                {
+                    "commit": "144c4dbf837c14675c2ab025664a73c661d062f2",
+                    "commitTime": "2024-05-22T17:30:17Z",
+                    "position": "1304538",
+                    "reviewTitle": "Remove redundant content analysis",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5457967"
+                },
+                {
+                    "commit": "a8f56567951a7413780be19fabb2bfc7a7426bf3",
+                    "commitTime": "2024-05-22T17:30:03Z",
+                    "position": "1304537",
+                    "reviewTitle": "PWM reformat.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554417"
+                },
+                {
+                    "commit": "e69d6a6ef4d432d71571fdb7a9870a3d337fd795",
+                    "commitTime": "2024-05-22T17:27:47Z",
+                    "position": "1304536",
+                    "reviewTitle": "[ThreadPool] Implement restricted size thread pool",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5454955"
+                },
+                {
+                    "commit": "619cd761b2c57030b36a0883a4367988cbb15ebd",
+                    "commitTime": "2024-05-22T17:26:13Z",
+                    "position": "1304535",
+                    "reviewTitle": "[FedCM] Early return if ShowFailureDialog invokes cleanup",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545794"
+                },
+                {
+                    "commit": "490eeb76dc066be06b1f79ed6d9eded1fc02445f",
+                    "commitTime": "2024-05-22T17:25:57Z",
+                    "position": "1304534",
+                    "reviewTitle": "pine: hide desk bar",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556104"
+                },
+                {
+                    "commit": "ede28726dd2cb52e5754bef530c4694ecda0f3fe",
+                    "commitTime": "2024-05-22T17:22:10Z",
+                    "position": "1304533",
+                    "reviewTitle": "Couple of minor fixes to audit lists",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558107"
+                },
+                {
+                    "commit": "aa31682c5073adc5276b302576f9ac4d22f85b15",
+                    "commitTime": "2024-05-22T17:17:33Z",
+                    "position": "1304532",
+                    "reviewTitle": "Automatic update from google3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557967"
+                },
+                {
+                    "commit": "5671440688cb90b4ad5ae951686a2c52e5264d72",
+                    "commitTime": "2024-05-22T17:14:31Z",
+                    "position": "1304531",
+                    "reviewTitle": "Roll clank/internal/apps from df576ba9de31 to 4cf2d33f8d37 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558948"
+                },
+                {
+                    "commit": "303aa38db503b4db43627729c8b053a9c59fa1e1",
+                    "commitTime": "2024-05-22T17:11:41Z",
+                    "position": "1304530",
+                    "reviewTitle": "Update AImageReader max queue size restrictions.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555550"
+                },
+                {
+                    "commit": "dc93bfd59a8f2b194c7e8dbe44f4af8aff0693e2",
+                    "commitTime": "2024-05-22T17:08:57Z",
+                    "position": "1304529",
+                    "reviewTitle": "[sync] Init non read-only pref stores in PrefServiceMockFactory",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557844"
+                },
+                {
+                    "commit": "02b43675aacee7216639124fb66733dd8dbdcb79",
+                    "commitTime": "2024-05-22T17:07:00Z",
+                    "position": "1304528",
+                    "reviewTitle": "[iOS] Extend feed histograms",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558105"
+                },
+                {
+                    "commit": "d0fd5e7ac01cb47a4aac834d011545a7012245a7",
+                    "commitTime": "2024-05-22T17:03:29Z",
+                    "position": "1304527",
+                    "reviewTitle": "WebUI: Fix WebUI.CreatedForUrl double counting problem.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552282"
+                },
+                {
+                    "commit": "5d1f56069eb1a125c8cd5d3cf74e51918b4673b0",
+                    "commitTime": "2024-05-22T17:02:36Z",
+                    "position": "1304526",
+                    "reviewTitle": "IDB: extend expiration of OpenSuccess/FailureTime histograms.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551934"
+                },
+                {
+                    "commit": "e9ed40a04619432dc0eebb8379234f9962afd9a3",
+                    "commitTime": "2024-05-22T17:02:20Z",
+                    "position": "1304525",
+                    "reviewTitle": "Roll Perfetto Trace Processor Linux from ce42344c728a to fe95ade50a87",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559303"
+                },
+                {
+                    "commit": "1890d5bb2f0ba54dfc114c5a2513cf024979de57",
+                    "commitTime": "2024-05-22T17:01:25Z",
+                    "position": "1304524",
+                    "reviewTitle": "Add known failing tests to android-14 bot",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5549009"
+                },
+                {
+                    "commit": "84abb9c321175bb55b8a703a7ea2e08c5e1ffc47",
+                    "commitTime": "2024-05-22T17:01:14Z",
+                    "position": "1304523",
+                    "reviewTitle": "viz: Create SharedImageInterfaceProvider in WebView",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546028"
+                },
+                {
+                    "commit": "aba7349f90d48f2900707fc111c3a3e184538190",
+                    "commitTime": "2024-05-22T17:00:14Z",
+                    "position": "1304522",
+                    "reviewTitle": "Roll V8 from d798d33180ba to 5ce5de190d00 (7 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558549"
+                },
+                {
+                    "commit": "d1e9fe8ce652e993a6e4013d3ab9dd9f5b1d979c",
+                    "commitTime": "2024-05-22T17:00:00Z",
+                    "position": "1304521",
+                    "reviewTitle": "android: Reduce emulator size to 16GB",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558085"
+                },
+                {
+                    "commit": "d4913dcb2ddfd5095158398801a08b18ca58125b",
+                    "commitTime": "2024-05-22T16:59:07Z",
+                    "position": "1304520",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558710"
+                },
+                {
+                    "commit": "a9891299f321ae5077fc604d2359f6655145e866",
+                    "commitTime": "2024-05-22T16:58:39Z",
+                    "position": "1304519",
+                    "reviewTitle": "Roll ios_internal from 11ceb6006e4d to 380efce15f92",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559067"
+                },
+                {
+                    "commit": "408e58932d69fa0d128501cd887455d95d60030a",
+                    "commitTime": "2024-05-22T16:58:00Z",
+                    "position": "1304518",
+                    "reviewTitle": "Roll clank/internal/apps from 2c6d00619dab to df576ba9de31 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558650"
+                },
+                {
+                    "commit": "4985f21d062865a7b50fe217b11973f773f13b4d",
+                    "commitTime": "2024-05-22T16:56:54Z",
+                    "position": "1304517",
+                    "reviewTitle": "Fix typo in feature flag name",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559243"
+                },
+                {
+                    "commit": "ea1f9d007766a159d4dd833e18e317ae5ddb781a",
+                    "commitTime": "2024-05-22T16:52:32Z",
+                    "position": "1304516",
+                    "reviewTitle": "Roll Perfetto Trace Processor Win from 1cf6e5f4cb64 to ce42344c728a",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559263"
+                },
+                {
+                    "commit": "9b41129aae35763242204a44490ead4d2d770613",
+                    "commitTime": "2024-05-22T16:51:37Z",
+                    "position": "1304515",
+                    "reviewTitle": "Roll clank/internal/apps from 493fa7e0387e to 2c6d00619dab (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5559268"
+                },
+                {
+                    "commit": "2de0f25ce492e15cd1de97ad4ed426ac029042d2",
+                    "commitTime": "2024-05-22T16:51:24Z",
+                    "position": "1304514",
+                    "reviewTitle": "Extract memory-related java classes into its own android_library",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551330"
+                },
+                {
+                    "commit": "d34493995b8cd4dca41b99da261573412c44e774",
+                    "commitTime": "2024-05-22T16:50:06Z",
+                    "position": "1304513",
+                    "reviewTitle": "LocalStorage: disable a StorageServiceRestartBrowserTest on all platforms.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556426"
+                },
+                {
+                    "commit": "008c7cb6580e3d1089c6c7596335e2e149bde648",
+                    "commitTime": "2024-05-22T16:48:10Z",
+                    "position": "1304512",
+                    "reviewTitle": "Remove the definition of use_perfetto_client_library build flag",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538023"
+                },
+                {
+                    "commit": "ce187d595eb5e4c2351e9f6d8ff4de4b61501b1c",
+                    "commitTime": "2024-05-22T16:47:13Z",
+                    "position": "1304511",
+                    "reviewTitle": "[Autofill] Replace CreditCardAccessManager members with AutofillManager",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538369"
+                },
+                {
+                    "commit": "a4e0301cc95f2a63a5da691746dfa89a60a50237",
+                    "commitTime": "2024-05-22T16:47:02Z",
+                    "position": "1304510",
+                    "reviewTitle": "Explicitly specify NATIVE_WIDGET_OWNS_WIDGET in //components.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555913"
+                },
+                {
+                    "commit": "7b1e58b6f8a87e1e7af05460e1ba1a44dcb5e035",
+                    "commitTime": "2024-05-22T16:46:04Z",
+                    "position": "1304509",
+                    "reviewTitle": "[Viz] Modernize SharedBitmapId implementation",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540603"
+                },
+                {
+                    "commit": "ddf686b5c8b6fcdf6c0d3cf23429b20ef177d52a",
+                    "commitTime": "2024-05-22T16:45:53Z",
+                    "position": "1304508",
+                    "reviewTitle": "Use helper function for manual plus address trigger.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5557766"
+                },
+                {
+                    "commit": "c3a1452306e2c31305f7fc51c8648665c4a88ad6",
+                    "commitTime": "2024-05-22T16:44:54Z",
+                    "position": "1304507",
+                    "reviewTitle": "[//ash and //ui] Convert to Mailbox::Generate()",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5554314"
+                },
+                {
+                    "commit": "303cdf240fa52b75db93a4001f0f621afcd2fdf8",
+                    "commitTime": "2024-05-22T16:44:43Z",
+                    "position": "1304506",
+                    "reviewTitle": "Revert \"[Chrome Stdlib] Use DEPS to download diff test data\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558666"
+                },
+                {
+                    "commit": "7ef3715a99b581eef00453079cd35ddbd936b854",
+                    "commitTime": "2024-05-22T16:43:43Z",
+                    "position": "1304505",
+                    "reviewTitle": "[iOS] Fixed Position Comparison in NTP EGTests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553917"
+                },
+                {
+                    "commit": "07109602cc9d5bff85c5b4b0de71f4efb52140ab",
+                    "commitTime": "2024-05-22T16:43:35Z",
+                    "position": "1304504",
+                    "reviewTitle": "[lensoverlay] Dynamic color extraction and theme resolution functions",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555338"
+                },
+                {
+                    "commit": "c72bcc04ce52702acbe6be6ec66ff90e683a2c75",
+                    "commitTime": "2024-05-22T16:41:36Z",
+                    "position": "1304503",
+                    "reviewTitle": "CodeHealth: Avoid discouraged unique_ptr<T[]> in remoting.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552876"
+                },
+                {
+                    "commit": "5ff551b152c1828188d38c0965637eaf09ebbea5",
+                    "commitTime": "2024-05-22T16:41:18Z",
+                    "position": "1304502",
+                    "reviewTitle": "Explicitly specify NATIVE_WIDGET_OWNS_WIDGET in //ash (6 of 8).",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5546543"
+                },
+                {
+                    "commit": "0e8635dee56aa4ec2e64a03662ceada585ed54b6",
+                    "commitTime": "2024-05-22T16:40:22Z",
+                    "position": "1304501",
+                    "reviewTitle": "Enable triggering campaigns at campaigns loaded.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556569"
+                },
+                {
+                    "commit": "880220e79a9a1eb7a473a61990a295e2fdd6cc16",
+                    "commitTime": "2024-05-22T16:40:08Z",
+                    "position": "1304500",
+                    "reviewTitle": "Reland \"Add image support to Notification.\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553134"
+                },
+                {
+                    "commit": "b89080a4dddeef20fc3554ac296984cb71aac0e3",
+                    "commitTime": "2024-05-22T16:39:12Z",
+                    "position": "1304499",
+                    "reviewTitle": "[TabGroupIndicators] Close animation cleanup",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5467062"
+                },
+                {
+                    "commit": "3b3cf178e61b5892a01d6a3838f4b07361b4b6d5",
+                    "commitTime": "2024-05-22T16:35:16Z",
+                    "position": "1304498",
+                    "reviewTitle": "webauthn: no need to test for the enclave twice.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5548976"
+                },
+                {
+                    "commit": "d6ccd7d33772b8ec4c24111316b6a878306932c0",
+                    "commitTime": "2024-05-22T16:34:48Z",
+                    "position": "1304497",
+                    "reviewTitle": "[iOS] Fieldtrial for CUI experiments",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558103"
+                },
+                {
+                    "commit": "f30b63017e1f64ce2f14365a971899ea9e4a68c1",
+                    "commitTime": "2024-05-22T16:33:13Z",
+                    "position": "1304496",
+                    "reviewTitle": "Roll Help App from 3S_vch9BVEqwxlGe0... to 7cJEMaPBmPlcweY9_...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558165"
+                },
+                {
+                    "commit": "7ee4649f2f35f2a409a7aa2c8af61ecdc785e979",
+                    "commitTime": "2024-05-22T16:30:27Z",
+                    "position": "1304495",
+                    "reviewTitle": "Roll Skia from f00ab116e24f to 93ed643df6d1 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558166"
+                },
+                {
+                    "commit": "011f3e7fbc405a4c51550234add54ac903433b60",
+                    "commitTime": "2024-05-22T16:29:37Z",
+                    "position": "1304494",
+                    "reviewTitle": "[anchor] Fix anchor-center crash.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552987"
+                },
+                {
+                    "commit": "2cd12dd171b21a89bede50bd90cc9007306762d1",
+                    "commitTime": "2024-05-22T16:29:16Z",
+                    "position": "1304493",
+                    "reviewTitle": "Add back [popover][anchor] CSS rule, behind the flag",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5555622"
+                },
+                {
+                    "commit": "80c6659b9d7dde3968172f2d630381f0c73dc7ff",
+                    "commitTime": "2024-05-22T16:28:18Z",
+                    "position": "1304492",
+                    "reviewTitle": "Add dry-run mode to LCPPLazyLoadImagePreload",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5553477"
+                },
+                {
+                    "commit": "35d64179d5316acdf8e4ab4fd7b8c693c99f0104",
+                    "commitTime": "2024-05-22T16:28:04Z",
+                    "position": "1304491",
+                    "reviewTitle": "[text-box-trim] Support invalidations",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5552565"
+                },
+                {
+                    "commit": "fe1a63cd8ed2a69d779b87727f4e3c7828c23bb5",
+                    "commitTime": "2024-05-22T16:27:04Z",
+                    "position": "1304490",
+                    "reviewTitle": "[Chime] Add metric for response time on API call successes",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543031"
+                },
+                {
+                    "commit": "fcd961dcd5b14efa31fd929b77ccd62f07efc1ff",
+                    "commitTime": "2024-05-22T16:26:46Z",
+                    "position": "1304489",
+                    "reviewTitle": "[trace] Update privacy_filtered_fields",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5558083"
+                },
+                {
+                    "commit": "efbae7686003400ebb7d32fbfcdb3d8b221d2f81",
+                    "commitTime": "2024-05-22T16:25:37Z",
+                    "position": "1304488",
+                    "reviewTitle": "[iOS] Replace supervision prefs with account capabilities",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5444263"
+                },
+                {
+                    "commit": "693c8571a783974de7d0c384acb08b435a5e354f",
+                    "commitTime": "2024-05-22T16:24:19Z",
+                    "position": "1304487",
+                    "reviewTitle": "Remove use_gold GN variables",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530683"
+                },
+                {
+                    "commit": "68d34712ca23ffece72353d8c2c994fbfc46f12c",
+                    "commitTime": "2024-05-22T16:23:29Z",
+                    "position": "1304486",
+                    "reviewTitle": "[bookmarks] Start edit activity for gts snackbar",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5551500"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "0ee777ec8698efcc4487f10dbb8ca175228b6b48",
+                "commitTime": "2024-05-22T16:22:04Z",
+                "position": "1304485",
+                "reviewTitle": "cros-preview: Add basic select styling",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540199"
+            }
+        },
+        "endTime": "2024-05-22T21:34:35.899013Z",
+        "reruns": [
+            {
+                "bbid": "8747207291886756273",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4bf3ce58f47f098d9a57a3cf769afdb85d001d6f",
+                    "position": 1304542,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T20:34:47.654161Z",
+                "endTime": "2024-05-22T20:51:00.547909Z",
+                "index": "27",
+                "reportTime": "2024-05-22T20:50:42.101177Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.compositor.overlays.strip.TabStripTest#testNewIncognitoTabFromMenuAtNormalStrip",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.tasks.tab_management.TabSwitcherTabletTest#testGridTabSwitcherOnNoNextTab_WithRestart",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T20:34:54.023253Z"
+            },
+            {
+                "bbid": "8747207291126281265",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d34493995b8cd4dca41b99da261573412c44e774",
+                    "position": 1304513,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T20:34:48.379531Z",
+                "endTime": "2024-05-22T21:01:35.969117Z",
+                "index": "56",
+                "reportTime": "2024-05-22T21:01:12.160218Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.compositor.overlays.strip.TabStripTest#testNewIncognitoTabFromMenuAtNormalStrip",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.tasks.tab_management.TabSwitcherTabletTest#testGridTabSwitcherOnNoNextTab_WithRestart",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T20:34:54.959199Z"
+            },
+            {
+                "bbid": "8747206290708148497",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "42aae897a1ae5da0a8621fc3e9972ca1da1e1bf3",
+                    "position": 1304556,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T20:50:42.452278Z",
+                "endTime": "2024-05-22T21:01:56.796225Z",
+                "index": "13",
+                "reportTime": "2024-05-22T21:01:39.811190Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T20:51:08.263508Z"
+            },
+            {
+                "bbid": "8747205629990259249",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "5c5d4723ac8bd271a1f5113f526a382ccdc5e560",
+                    "position": 1304563,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:01:12.562514Z",
+                "endTime": "2024-05-22T21:14:08.617561Z",
+                "index": "6",
+                "reportTime": "2024-05-22T21:13:49.844248Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:01:44.260470Z"
+            },
+            {
+                "bbid": "8747205601159790721",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d2315ac05d5fe2b097f392d1aadae17d60455027",
+                    "position": 1304566,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:01:40.057488Z",
+                "endTime": "2024-05-22T21:13:40.371948Z",
+                "index": "3",
+                "reportTime": "2024-05-22T21:13:22.669572Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:02:04.488601Z"
+            },
+            {
+                "bbid": "8747204863929748929",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "414648aacde50ad5ba8ad8a5d118d6a4d8ae50a1",
+                    "position": 1304559,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:13:23.134024Z",
+                "endTime": "2024-05-22T21:23:26.895135Z",
+                "index": "10",
+                "reportTime": "2024-05-22T21:23:07.296773Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:13:48.534091Z"
+            },
+            {
+                "bbid": "8747204835503063089",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "104871c9d0afcc7913d00ae6a154a83103672822",
+                    "position": 1304561,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:13:50.244564Z",
+                "endTime": "2024-05-22T21:24:28.619314Z",
+                "index": "8",
+                "reportTime": "2024-05-22T21:24:10.122851Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:14:16.912941Z"
+            },
+            {
+                "bbid": "8747204251151686657",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ea5e1a45c2e0678082ce601f4a0cb607488683c6",
+                    "position": 1304562,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:23:07.525792Z",
+                "endTime": "2024-05-22T21:34:12.092032Z",
+                "index": "7",
+                "reportTime": "2024-05-22T21:33:57.603122Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "unexpectedCount": "1",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:23:34.713083Z"
+            },
+            {
+                "bbid": "8747204185265328513",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "08909446072ff97b4e3e5160ec492e669fa99fbe",
+                    "position": 1304560,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-22T21:24:10.359266Z",
+                "endTime": "2024-05-22T21:34:51.799413Z",
+                "index": "9",
+                "reportTime": "2024-05-22T21:34:35.732030Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                            "variantHash": "359dcabdb2bd6ffc"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-22T21:24:36.947101Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-22T20:34:38.028881Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "104871c9d0afcc7913d00ae6a154a83103672822",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "Resolve the blinking Omnibox Suggestions list.",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5556501",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747203528027261185",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "08909446072ff97b4e3e5160ec492e669fa99fbe",
+                        "position": 1304560,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-22T21:34:37.150127Z",
+                    "endTime": "2024-05-22T22:17:06.084527Z",
+                    "index": "9",
+                    "reportTime": "2024-05-22T22:16:46.175599Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-22T21:34:44.630109Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747203528795207857",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "104871c9d0afcc7913d00ae6a154a83103672822",
+                        "position": 1304561,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-22T21:34:36.417421Z",
+                    "endTime": "2024-05-22T22:14:36.969266Z",
+                    "index": "8",
+                    "reportTime": "2024-05-22T22:14:18.380024Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+                                "unexpectedCount": "1",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+                                "unexpectedCount": "1",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+                                "unexpectedCount": "1",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+                                "unexpectedCount": "1",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+                                "unexpectedCount": "1",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+                                "unexpectedCount": "1",
+                                "variantHash": "359dcabdb2bd6ffc"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-22T21:34:43.477892Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747212442135475697",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "0ee777ec8698efcc4487f10dbb8ca175228b6b48",
+        "position": 1304485,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-22T20:34:37.640856Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "startUnexpectedResultRate": 9.4517956e-05,
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "startUnexpectedResultRate": 0.0011350738,
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateRedirect",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.compositor.overlays.strip.TabStripTest#testNewIncognitoTabFromMenuAtNormalStrip",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "startUnexpectedResultRate": 0.0005667328,
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateLandscape",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "startUnexpectedResultRate": 0.00019954106,
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testOpenAndNavigate",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "startUnexpectedResultRate": 9.457159e-05,
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigate",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "isDiverged": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.tasks.tab_management.TabSwitcherTabletTest#testGridTabSwitcherOnNoNextTab_WithRestart",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-22T19:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testNavigateMany",
+            "variant": {
+                "def": {
+                    "builder": "android-12l-x64-dbg-tests",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_test_apk"
+                }
+            },
+            "variantHash": "359dcabdb2bd6ffc"
+        }
+    ]
+}

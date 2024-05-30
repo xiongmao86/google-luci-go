@@ -1,0 +1,83 @@
+{
+    "failureReason": {
+        "errors": [
+            {
+                "message": "test_future.h(471): Check failed: success. Waiting for value timed out."
+            }
+        ],
+        "primaryErrorMessage": "test_future.h(471): Check failed: success. Waiting for value timed out."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-699981dd0ff80211/tests/ninja:%2F%2Fservices:services_unittests%2FWebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather/results/f0975684-00069",
+    "resultId": "f0975684-00069",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_WIN"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Internals>Services"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1455746"
+        },
+        {
+            "key": "step_name",
+            "value": "services_webnn_unittests on (qcom) GPU on Windows on Windows-11-22621.3007"
+        },
+        {
+            "key": "target_platform",
+            "value": "win"
+        },
+        {
+            "key": "test_name",
+            "value": "WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather"
+        }
+    ],
+    "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1455746"
+            }
+        },
+        "location": {
+            "fileName": "//services/webnn/webnn_graph_impl_backend_test.cc",
+            "line": 5146,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather"
+    },
+    "variant": {
+        "def": {
+            "builder": "Win11 FYI arm64 Release (Qualcomm Adreno 690)",
+            "gpu": "qcom:043a-27.20.1870.0",
+            "os": "Windows-11-22621.3007",
+            "test_suite": "services_webnn_unittests"
+        }
+    },
+    "variantHash": "3db3852ce13cc70a"
+}

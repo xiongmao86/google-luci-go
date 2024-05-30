@@ -1,0 +1,7 @@
+[ RUN      ] SingleClientIncomingPasswordSharingInvitationTest.ShouldStoreIncomingPasswordIntoAccountDB
+[3756:4704:0525/134507.083:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6502.0 (not a warning)
+[3756:4704:0525/134507.141:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PasswordSharingBackendDesktopIOS.Enabled (some of its features are already overridden)
+[3756:4704:0525/134507.143:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+[3756:4704:0525/134508.048:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+Warning: SetDeviceLostCallback is deprecated. Pass the callback in the device descriptor instead.
+Warning: The explicit creation of a SwapChain object is deprecated and should be replaced by Surface configuration.

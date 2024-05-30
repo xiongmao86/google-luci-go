@@ -1,0 +1,82 @@
+{
+    "name": "invocations/task-chromium-swarm.appspot.com-6997d402943d1d11/tests/ninja:%2F%2Fchrome%2Ftest:unit_tests%2FVideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames/results/cda69d8d-21166",
+    "resultId": "cda69d8d-21166",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457469"
+        },
+        {
+            "key": "step_name",
+            "value": "unit_tests on Ubuntu-20.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "linux"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-reviews@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames"
+        }
+    ],
+    "testId": "ninja://chrome/test:unit_tests/VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457469"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/ui/views/media_preview/camera_preview/video_stream_coordinator_unittest.cc",
+            "line": 190,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "VideoStreamCoordinatorTest.ConnectToFrameHandlerAndReceiveFrames"
+    },
+    "variant": {
+        "def": {
+            "builder": "Linux MSan Tests",
+            "os": "Ubuntu-20.04",
+            "test_suite": "unit_tests"
+        }
+    },
+    "variantHash": "3e4bab74bcdc7f95"
+}

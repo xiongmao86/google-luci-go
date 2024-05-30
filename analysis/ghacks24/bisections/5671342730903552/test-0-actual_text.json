@@ -1,0 +1,6 @@
+This is a testharness.js-based test.
+[FAIL] navigator.identity.get() succeeds in same-origin iframe
+  assert_equals: expected "Pass" but got "Fail"
+[FAIL] navigator.identity.get() fails in cross-origin iframe
+  assert_equals: expected "NotAllowedError" but got "Error"
+Harness: the test ran to completion.

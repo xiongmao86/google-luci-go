@@ -1,0 +1,94 @@
+{
+    "failureReason": {
+        "errors": [
+            {
+                "message": "extension_request_notification.cc(62): Check failed: false."
+            }
+        ],
+        "primaryErrorMessage": "extension_request_notification.cc(62): Check failed: false."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69da0b11f80e0e11/tests/ninja:%2F%2Fchrome%2Ftest:unit_tests%2FExtensionRequestNotificationTest.NoExtension%2FExtensionRequestNotificationTest.0/results/99b8190c-00176",
+    "resultId": "99b8190c-00176",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_CHROMEOS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Enterprise"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456152"
+        },
+        {
+            "key": "step_name",
+            "value": "unit_tests (retry shards) on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "chromeos"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-enterprise@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "ExtensionRequestNotificationTest/ExtensionRequestNotificationTest.NoExtension/0"
+        }
+    ],
+    "testId": "ninja://chrome/test:unit_tests/ExtensionRequestNotificationTest.NoExtension/ExtensionRequestNotificationTest.0",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456152"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/enterprise/reporting/extension_request/extension_request_notification_unittest.cc",
+            "line": 77,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "ExtensionRequestNotificationTest/ExtensionRequestNotificationTest.NoExtension/0"
+    },
+    "variant": {
+        "def": {
+            "builder": "linux-cfm-rel",
+            "os": "Ubuntu-22.04",
+            "test_suite": "unit_tests"
+        }
+    },
+    "variantHash": "15a9116ad1456c21"
+}

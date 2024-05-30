@@ -1,0 +1,33 @@
+<html>
+<head>
+<style>
+table { white-space: pre-wrap; font-family: monospace; border-collapse: collapse; }
+th { color: #444; background: #eed; text-align: right; vertical-align: baseline; padding: 1px 4px 1px 4px; }
+.del { background: #faa; }
+.add { background: #afa; }
+</style>
+</head>
+<body><table><tr><th>1<th>1<td>This is a testharness.js-based test.
+</tr><tr><th>2<th><td class="del">Found 2 FAIL, 0 TIMEOUT, 0 NOTRUN.
+</tr><tr><th><th>2<td class="add">Found 9 FAIL, 0 TIMEOUT, 0 NOTRUN.
+</tr><tr><th>3<th>3<td>[FAIL] MediaDevices interface: attribute ondevicechange
+</tr><tr><th>4<th>4<td>  assert_true: The prototype object must have a property &quot;ondevicechange&quot; expected true got false
+</tr><tr><th>5<th>5<td>[FAIL] MediaDevices interface: navigator.mediaDevices must inherit property &quot;ondevicechange&quot; with the proper type
+</tr><tr><th>6<th>6<td>  assert_inherits: property &quot;ondevicechange&quot; not found in prototype chain
+</tr><tr><th><th>7<td class="add">[FAIL] DeviceChangeEvent interface: existence and properties of interface object
+</tr><tr><th><th>8<td class="add">  assert_own_property: self does not have own property &quot;DeviceChangeEvent&quot; expected property &quot;DeviceChangeEvent&quot; missing
+</tr><tr><th><th>9<td class="add">[FAIL] DeviceChangeEvent interface object length
+</tr><tr><th><th>10<td class="add">  assert_own_property: self does not have own property &quot;DeviceChangeEvent&quot; expected property &quot;DeviceChangeEvent&quot; missing
+</tr><tr><th><th>11<td class="add">[FAIL] DeviceChangeEvent interface object name
+</tr><tr><th><th>12<td class="add">  assert_own_property: self does not have own property &quot;DeviceChangeEvent&quot; expected property &quot;DeviceChangeEvent&quot; missing
+</tr><tr><th><th>13<td class="add">[FAIL] DeviceChangeEvent interface: existence and properties of interface prototype object
+</tr><tr><th><th>14<td class="add">  assert_own_property: self does not have own property &quot;DeviceChangeEvent&quot; expected property &quot;DeviceChangeEvent&quot; missing
+</tr><tr><th><th>15<td class="add">[FAIL] DeviceChangeEvent interface: existence and properties of interface prototype object&#x27;s &quot;constructor&quot; property
+</tr><tr><th><th>16<td class="add">  assert_own_property: self does not have own property &quot;DeviceChangeEvent&quot; expected property &quot;DeviceChangeEvent&quot; missing
+</tr><tr><th><th>17<td class="add">[FAIL] DeviceChangeEvent interface: existence and properties of interface prototype object&#x27;s @@unscopables property
+</tr><tr><th><th>18<td class="add">  assert_own_property: self does not have own property &quot;DeviceChangeEvent&quot; expected property &quot;DeviceChangeEvent&quot; missing
+</tr><tr><th><th>19<td class="add">[FAIL] DeviceChangeEvent interface: attribute devices
+</tr><tr><th><th>20<td class="add">  assert_own_property: self does not have own property &quot;DeviceChangeEvent&quot; expected property &quot;DeviceChangeEvent&quot; missing
+</tr><tr><th>7<th>21<td>Harness: the test ran to completion.
+</tr></table></body>
+</html>

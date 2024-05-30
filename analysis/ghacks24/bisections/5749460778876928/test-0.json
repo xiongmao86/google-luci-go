@@ -1,0 +1,95 @@
+{
+    "duration": "8.616s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "policy_pref_mapping_test.cc(747): Value of: pref\n  Actual: false\nExpected: true\nPref extensible_enterprise_sso.enabled not registered"
+            }
+        ],
+        "primaryErrorMessage": "policy_pref_mapping_test.cc(747): Value of: pref\n  Actual: false\nExpected: true\nPref extensible_enterprise_sso.enabled not registered"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69b454249f85b311/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FChunkedPolicyPrefsTest.PolicyToPrefsMapping%2FChunked.0/results/76f34d73-01480",
+    "resultId": "76f34d73-01480",
+    "status": "FAIL",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_APPLE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_MAC"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Enterprise"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457469"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests (retry shards) on Mac-14"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-enterprise@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "Chunked/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/0"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/Chunked.0",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1227364"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/policy/policy_prefs_browsertest.cc",
+            "line": 173,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "Chunked/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/0"
+    },
+    "variant": {
+        "def": {
+            "builder": "mac14-tests",
+            "os": "Mac-14",
+            "test_suite": "browser_tests"
+        }
+    },
+    "variantHash": "21c4447e557550e9"
+}

@@ -1,0 +1,95 @@
+{
+    "duration": "2.048s",
+    "failureReason": {
+        "errors": [
+            {
+                "message": "policy_pref_mapping_test.cc(646): Value of: has_test_case_or_reason_for_this_os || has_reason_for_all_os\n  Actual: false\nExpected: true\nPolicy ExtensibleEnterpriseSSOEnabled should either provide a test case for all supported operating systems (see policy_templates.json) or provide a reason_for_missing_test."
+            }
+        ],
+        "primaryErrorMessage": "policy_pref_mapping_test.cc(646): Value of: has_test_case_or_reason_for_this_os || has_reason_for_all_os\n  Actual: false\nExpected: true\nPolicy ExtensibleEnterpriseSSOEnabled should either provide a test case for all supported operating systems (see policy_templates.json) or provide a reason_for_missing_test."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-699afe8dc3673511/tests/ninja:%2F%2Fchrome%2Ftest:browser_tests%2FPolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase/results/32299209-02725",
+    "resultId": "32299209-02725",
+    "status": "FAIL",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_APPLE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_MAC"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "Enterprise"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457469"
+        },
+        {
+            "key": "step_name",
+            "value": "browser_tests_no_field_trial on Mac-13"
+        },
+        {
+            "key": "target_platform",
+            "value": "mac"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-enterprise@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase"
+        }
+    ],
+    "testId": "ninja://chrome/test:browser_tests/PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1227364"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/policy/policy_prefs_browsertest.cc",
+            "line": 82,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "PolicyPrefsTestCoverageTest.AllPoliciesHaveATestCase"
+    },
+    "variant": {
+        "def": {
+            "builder": "mac-fieldtrial-tester",
+            "os": "Mac-13",
+            "test_suite": "browser_tests_no_field_trial"
+        }
+    },
+    "variantHash": "d9b4bfaa64998e61"
+}

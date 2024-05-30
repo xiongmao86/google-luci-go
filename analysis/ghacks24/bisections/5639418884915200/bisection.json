@@ -1,0 +1,1183 @@
+{
+    "analysisId": "5639418884915200",
+    "builder": {
+        "bucket": "ci",
+        "builder": "Win11 FYI arm64 Release (Qualcomm Adreno 690)",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-16T17:24:35.981760Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "b95a170337a115382c4292a5f0b6d4bcc84b0147",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-16T19:04:03.635693Z",
+                "actionType": "REVERT_CL_CREATED",
+                "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545208"
+            }
+        ],
+        "reviewTitle": "webnn: fix gather indices types",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538980",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747758035773184369",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "6af23c1169286add9ccffde22ace7e4781efb981",
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:40:57.354561Z",
+                "endTime": "2024-05-16T19:04:17.266380Z",
+                "reportTime": "2024-05-16T19:03:38.731410Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:41:04.644553Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747758036590773665",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "b95a170337a115382c4292a5f0b6d4bcc84b0147",
+                    "position": 1301684,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:40:56.575163Z",
+                "endTime": "2024-05-16T18:59:17.011112Z",
+                "index": "100",
+                "reportTime": "2024-05-16T18:58:39.860648Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:41:04.423811Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "30d41c3c126fd1eb62798976b615ff8782521f6c",
+        "position": 1301784,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-16T19:03:39.047227Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "30d41c3c126fd1eb62798976b615ff8782521f6c",
+                    "commitTime": "2024-05-16T06:54:07Z",
+                    "position": "1301784",
+                    "reviewTitle": "Revert \"gardening: Remove telemetry_unittests from chromeos-betty-pi-arc-chrome\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541296"
+                },
+                {
+                    "commit": "411297acbafb530f33e9252ca57f32e04b6cb83c",
+                    "commitTime": "2024-05-16T06:50:45Z",
+                    "position": "1301783",
+                    "reviewTitle": "Automated Commit: LKGM 15889.0.0 for chromeos.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541674"
+                },
+                {
+                    "commit": "04fcf35a0c6dcc3d2cd27288c75c8cf4a14f0c7f",
+                    "commitTime": "2024-05-16T06:49:56Z",
+                    "position": "1301782",
+                    "reviewTitle": "Roll Projector App from J08xVvebIcJaqDu4r... to xHlumul0yk4UtyXiy...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542645"
+                },
+                {
+                    "commit": "9df6b9fe0e6e23143eba101f7f7af32be04e36c9",
+                    "commitTime": "2024-05-16T06:49:38Z",
+                    "position": "1301781",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542934"
+                },
+                {
+                    "commit": "f90e71ba46e257d24f7a7ce7dda1f5a60b7f567d",
+                    "commitTime": "2024-05-16T06:43:48Z",
+                    "position": "1301780",
+                    "reviewTitle": "Roll optimization-guide from 3a119dfcc524 to 8292d4380290",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543410"
+                },
+                {
+                    "commit": "a8326fc6799f8f4cb109c082527419498295ef43",
+                    "commitTime": "2024-05-16T06:41:33Z",
+                    "position": "1301779",
+                    "reviewTitle": "Mark meta-viewport-link-headers-imagesrcset.html flaky",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539118"
+                },
+                {
+                    "commit": "9de07463019f50376c8722136a2cf7517f0f5823",
+                    "commitTime": "2024-05-16T06:40:16Z",
+                    "position": "1301778",
+                    "reviewTitle": "JP SystemPK: Add a wrapper around ImeSharedLibrary UserData calls.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531340"
+                },
+                {
+                    "commit": "1118109264526a82fa64f0d59c6c6db4db146c61",
+                    "commitTime": "2024-05-16T06:23:56Z",
+                    "position": "1301777",
+                    "reviewTitle": "Roll clank/internal/apps from 277d81edd38e to f74ce6431e26 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542678"
+                },
+                {
+                    "commit": "fad329bb54f569a8c037498f579d116bd2a86e5d",
+                    "commitTime": "2024-05-16T06:16:59Z",
+                    "position": "1301776",
+                    "reviewTitle": "[clang-plugin] update test:raw_ptr_to_stack_allocated expectation.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538698"
+                },
+                {
+                    "commit": "9909ab81369bb5e1938c865029b65535cd8745a0",
+                    "commitTime": "2024-05-16T06:13:17Z",
+                    "position": "1301775",
+                    "reviewTitle": "[Chime] Add retries to PNS",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529690"
+                },
+                {
+                    "commit": "0e311531f574031b35f64f93e2840c9c483e8cc8",
+                    "commitTime": "2024-05-16T06:10:33Z",
+                    "position": "1301774",
+                    "reviewTitle": "Use d3dx12.h in d3d12_helpers.cc",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541852"
+                },
+                {
+                    "commit": "386a23e88a3f3bb74e0b23398768bb4cb4973680",
+                    "commitTime": "2024-05-16T06:07:19Z",
+                    "position": "1301773",
+                    "reviewTitle": "Prerender: Add NewTabPageTriggerForPrerender2 in field trial config",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540992"
+                },
+                {
+                    "commit": "a8bc911ae6b1f22546d097c4303c8067797df8fe",
+                    "commitTime": "2024-05-16T06:04:23Z",
+                    "position": "1301772",
+                    "reviewTitle": "[Sync] Add test for incoming password group",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537897"
+                },
+                {
+                    "commit": "a7f989fe6069bf67bc86b89683389891adc02b87",
+                    "commitTime": "2024-05-16T06:03:15Z",
+                    "position": "1301771",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538246"
+                },
+                {
+                    "commit": "6e3687c85e2c1855ef5b08ab8a0823941348acda",
+                    "commitTime": "2024-05-16T06:02:14Z",
+                    "position": "1301770",
+                    "reviewTitle": "[Compose] Add feature flag for displaying nudge at cursor",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542684"
+                },
+                {
+                    "commit": "debe4733086746188902ad48509b2a86e5a8ee25",
+                    "commitTime": "2024-05-16T06:01:20Z",
+                    "position": "1301769",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543522"
+                },
+                {
+                    "commit": "384056a140a404afbb3e05e911973fc3130c36d4",
+                    "commitTime": "2024-05-16T05:58:47Z",
+                    "position": "1301768",
+                    "reviewTitle": "PA: Add a cautionary tale",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539115"
+                },
+                {
+                    "commit": "3e2a987f2bff2b7c405e4b2c07da832b1bed2054",
+                    "commitTime": "2024-05-16T05:57:22Z",
+                    "position": "1301767",
+                    "reviewTitle": "Move browser actions to c/b/ui",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5530998"
+                },
+                {
+                    "commit": "d4f6cdd194ab5d0573aaa052ba69031754c977e7",
+                    "commitTime": "2024-05-16T05:54:48Z",
+                    "position": "1301766",
+                    "reviewTitle": "boca: Add resource ID for google3 generated resources.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542695"
+                },
+                {
+                    "commit": "084ad941b529e57f5ed75b6795ce4c99eb4dde19",
+                    "commitTime": "2024-05-16T05:53:49Z",
+                    "position": "1301765",
+                    "reviewTitle": "Update group names in CrOSLateBootLowMemorySignaling",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541491"
+                },
+                {
+                    "commit": "abf1adcc41f6d57178ebf6da1769e94445907cb9",
+                    "commitTime": "2024-05-16T05:53:41Z",
+                    "position": "1301764",
+                    "reviewTitle": "Stop using ThreadSafeRefCounted for BackgroundResponseProcessor",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528481"
+                },
+                {
+                    "commit": "2c0bcc9cb04401eb824b71a4a728620d7fb74f05",
+                    "commitTime": "2024-05-16T05:52:41Z",
+                    "position": "1301763",
+                    "reviewTitle": "Roll optimization-guide from d9e056fb453e to 3a119dfcc524",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543606"
+                },
+                {
+                    "commit": "78bd1f0eef2612f22dac87d0335e8714a0ecee89",
+                    "commitTime": "2024-05-16T05:52:33Z",
+                    "position": "1301762",
+                    "reviewTitle": "[IntersectionObservation] Fix needs_occlusion_tracking bookkeeping",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540331"
+                },
+                {
+                    "commit": "3b53e9f55a4257a8389393de13998b68ea0c0e02",
+                    "commitTime": "2024-05-16T05:12:14Z",
+                    "position": "1301761",
+                    "reviewTitle": "Roll Depot Tools from 7f95b88c669f to 274689c4a551 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543018"
+                },
+                {
+                    "commit": "233faca0036b4ac25fcfc0deadd9393090d6b83d",
+                    "commitTime": "2024-05-16T05:10:49Z",
+                    "position": "1301760",
+                    "reviewTitle": "gardening: Disable ui.ChromCrashEarly.* on reven",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541557"
+                },
+                {
+                    "commit": "8f7d4d8797873e7be9a3d4f09979199a817c3dfa",
+                    "commitTime": "2024-05-16T05:00:45Z",
+                    "position": "1301759",
+                    "reviewTitle": "Roll Infra from d44275688895 to 0ff3a23429ed",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543526"
+                },
+                {
+                    "commit": "52f8501da32f880c53f3e250676458978f372793",
+                    "commitTime": "2024-05-16T04:57:38Z",
+                    "position": "1301758",
+                    "reviewTitle": "Revert \"[WebDriver BiDi] Don't try to attach Target when handling BiDi commands\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539818"
+                },
+                {
+                    "commit": "360a69ceace8995670ff6f501d5fdf87ae1ff8db",
+                    "commitTime": "2024-05-16T04:56:49Z",
+                    "position": "1301757",
+                    "reviewTitle": "gardening: Remove telemetry_unittests from chromeos-betty-pi-arc-chrome",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539139"
+                },
+                {
+                    "commit": "e77b67df17a9a7cd7c09d4b134a660ad7273f640",
+                    "commitTime": "2024-05-16T04:53:23Z",
+                    "position": "1301756",
+                    "reviewTitle": "[MiraclePtr] Harden the reference count overflow check",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538010"
+                },
+                {
+                    "commit": "d1e4c88dbab19cd32a51977744f80a38e2d01977",
+                    "commitTime": "2024-05-16T04:51:38Z",
+                    "position": "1301755",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543604"
+                },
+                {
+                    "commit": "2f3dddefd4b0a853af4e16ecae01470720b7ee3c",
+                    "commitTime": "2024-05-16T04:51:16Z",
+                    "position": "1301754",
+                    "reviewTitle": "Roll V8 from e31c9d0f8e51 to 4fe495ff9db8 (6 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538244"
+                },
+                {
+                    "commit": "66d225abcbb2e5b69976463b4ac55935657b74a8",
+                    "commitTime": "2024-05-16T04:45:25Z",
+                    "position": "1301753",
+                    "reviewTitle": "Close orphan workers.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541199"
+                },
+                {
+                    "commit": "4080e7daf2e0b784bb6cedff925feceda1bd8b8e",
+                    "commitTime": "2024-05-16T04:45:03Z",
+                    "position": "1301752",
+                    "reviewTitle": "[lensoverlay] Add Chromnient to the field trial testing config.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537938"
+                },
+                {
+                    "commit": "841eb42a9ae08a7ecb6e4e1e440fc914abb99a4a",
+                    "commitTime": "2024-05-16T04:41:49Z",
+                    "position": "1301751",
+                    "reviewTitle": "[RasterInducingScroll] Plumb compositor scroll offsets to DrawScrollingContentsOp",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/4836973"
+                },
+                {
+                    "commit": "99737fa8ddb914ea7f01dde218228385e1b8b8eb",
+                    "commitTime": "2024-05-16T04:35:27Z",
+                    "position": "1301750",
+                    "reviewTitle": "[text-box-trim] Support vertical flow",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539097"
+                },
+                {
+                    "commit": "deb42fe41a2b0ceb7b81ec31655b8238db0fb469",
+                    "commitTime": "2024-05-16T04:33:38Z",
+                    "position": "1301749",
+                    "reviewTitle": "Isolate OmniboxSuggestionsDropdown constructor params to setters.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538578"
+                },
+                {
+                    "commit": "6b40459c9e6d354c543619990d382c328c57bb77",
+                    "commitTime": "2024-05-16T04:20:05Z",
+                    "position": "1301748",
+                    "reviewTitle": "[wptrunner] Refactor manifest retrieval in `WPTResultsProcessor`",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540374"
+                },
+                {
+                    "commit": "0279486457a90f72d80bae0edbc54018b22b1f0e",
+                    "commitTime": "2024-05-16T04:18:07Z",
+                    "position": "1301747",
+                    "reviewTitle": "Disable RenderWidgetHostHiddenCheck on Lacros",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538695"
+                },
+                {
+                    "commit": "91c4419d1f9ce4e7af6d36e4ba172ddfca01f9d4",
+                    "commitTime": "2024-05-16T04:09:10Z",
+                    "position": "1301746",
+                    "reviewTitle": "Roll Chromium Variations from 88edede41e0c to 83915e39be4e (49 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543013"
+                },
+                {
+                    "commit": "c59b1f58a8e9ea99cae6b545db961083f27910cb",
+                    "commitTime": "2024-05-16T04:04:56Z",
+                    "position": "1301745",
+                    "reviewTitle": "build: fix unused var error",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540820"
+                },
+                {
+                    "commit": "3195aa656f1697a97c52939be740b1814996c7ea",
+                    "commitTime": "2024-05-16T04:04:48Z",
+                    "position": "1301744",
+                    "reviewTitle": "Remove dependency on experimental document policies in tests",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539454"
+                },
+                {
+                    "commit": "66bee0d1ffc5011209c6c39311d6fe14548010ef",
+                    "commitTime": "2024-05-16T04:03:48Z",
+                    "position": "1301743",
+                    "reviewTitle": "[CrOS Cellular] Populate shouldDisallowApnModification in OOBE dialog",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540787"
+                },
+                {
+                    "commit": "21c409c0f736d1c7d11f4cdc4a55499460b7cdf5",
+                    "commitTime": "2024-05-16T04:03:39Z",
+                    "position": "1301742",
+                    "reviewTitle": "[Ash] Move //chrome/browser/ash/telemetry_extension to //chromeos",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543222"
+                },
+                {
+                    "commit": "a79016b824a0c1e0d8edd2afccb6773cd267d888",
+                    "commitTime": "2024-05-16T03:51:55Z",
+                    "position": "1301741",
+                    "reviewTitle": "Jp SystemPK: Add histograms for japanese settings.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528647"
+                },
+                {
+                    "commit": "b8a7cc010dbedcc6cbc73e91c59a586efa102c3c",
+                    "commitTime": "2024-05-16T03:43:22Z",
+                    "position": "1301740",
+                    "reviewTitle": "Refactor: Add an enum to represent the different Picker modes.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528844"
+                },
+                {
+                    "commit": "e5a8cc7d376aced8496c6ff291f4e62d160e0463",
+                    "commitTime": "2024-05-16T03:40:16Z",
+                    "position": "1301739",
+                    "reviewTitle": "Revert \"[live-preview] Use a fixed camera preview window size\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541217"
+                },
+                {
+                    "commit": "5596443460380f4816231b61fb2d3e98308318e0",
+                    "commitTime": "2024-05-16T03:34:07Z",
+                    "position": "1301738",
+                    "reviewTitle": "Roll Chrome Win32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543258"
+                },
+                {
+                    "commit": "1e386d5fe63409ace97ee054cca80825b82d990c",
+                    "commitTime": "2024-05-16T03:28:55Z",
+                    "position": "1301737",
+                    "reviewTitle": "Roll Chrome Win64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543284"
+                },
+                {
+                    "commit": "ae3c2990c8cf6634da0e9a6ae0ddd42eb2512c33",
+                    "commitTime": "2024-05-16T03:16:00Z",
+                    "position": "1301736",
+                    "reviewTitle": "[Files]: Remove unnecessary #includes.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541059"
+                },
+                {
+                    "commit": "3bf4670c97f449dcb41007944c3fa57cedd410e0",
+                    "commitTime": "2024-05-16T03:13:42Z",
+                    "position": "1301735",
+                    "reviewTitle": "WebApps: Use unique_ptr<WebAppInstallInfo> in manifest update code",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534806"
+                },
+                {
+                    "commit": "e1353db2bad5d8603a1f7d53b5fccb113d629af7",
+                    "commitTime": "2024-05-16T03:05:42Z",
+                    "position": "1301734",
+                    "reviewTitle": "Updating trunk VERSION from 6481.0 to 6482.0",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538613"
+                },
+                {
+                    "commit": "1b118cce87f79b06808c1903364740e42a2f8d2d",
+                    "commitTime": "2024-05-16T03:05:01Z",
+                    "position": "1301733",
+                    "reviewTitle": "Roll Chrome Linux PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543440"
+                },
+                {
+                    "commit": "ed586f6db79beccf43d4404166175c53c0ad16e6",
+                    "commitTime": "2024-05-16T02:58:00Z",
+                    "position": "1301732",
+                    "reviewTitle": "[infra] Clean up Reclient/Siso configs",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534194"
+                },
+                {
+                    "commit": "fe75ae0bcf582f45b76362fe730d1c279a7b2183",
+                    "commitTime": "2024-05-16T02:52:14Z",
+                    "position": "1301731",
+                    "reviewTitle": "snap-group: Implement unimplemented `OverviewGroupItem` APIs - 1/N",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528412"
+                },
+                {
+                    "commit": "ed0a93c584565d8034c138e3c6e5deb5638504dd",
+                    "commitTime": "2024-05-16T02:51:32Z",
+                    "position": "1301730",
+                    "reviewTitle": "webnn: Support softsign operation in tflite converter",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5524146"
+                },
+                {
+                    "commit": "f3b911feb3f5d5ddfb8229cdfee8b13f08326a0b",
+                    "commitTime": "2024-05-16T02:44:01Z",
+                    "position": "1301729",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538242"
+                },
+                {
+                    "commit": "e70aabd1211e3e9bec49c9b3df4066c3dd03f67c",
+                    "commitTime": "2024-05-16T02:37:41Z",
+                    "position": "1301728",
+                    "reviewTitle": "VT:Disable blit requests and add a gpu test for view transitions",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535161"
+                },
+                {
+                    "commit": "45983e74ae873daeed31f9afa64271577281a5bb",
+                    "commitTime": "2024-05-16T02:36:01Z",
+                    "position": "1301727",
+                    "reviewTitle": "Roll ANGLE from e547126a5411 to 8884cf06d82d (5 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543254"
+                },
+                {
+                    "commit": "25f786ad23f0ecd3069925e8db9735a9301b0616",
+                    "commitTime": "2024-05-16T02:32:47Z",
+                    "position": "1301726",
+                    "reviewTitle": "ChromeOS: Add feature to skip dropping ARCVM page cache",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5528597"
+                },
+                {
+                    "commit": "524ed00e593546beb44a424598b369f8b58866d2",
+                    "commitTime": "2024-05-16T02:29:57Z",
+                    "position": "1301725",
+                    "reviewTitle": "Roll Skia from bbe06eb4a8e9 to 91527e447923 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543006"
+                },
+                {
+                    "commit": "6b47bf6c075e466d64511eeb38b15a7e8d83bb35",
+                    "commitTime": "2024-05-16T02:26:28Z",
+                    "position": "1301724",
+                    "reviewTitle": "[Android TRM] Centralize getCurrentTimeMs().",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539451"
+                },
+                {
+                    "commit": "1a7062eeff0851f1f9c7d50b58b943ea234a2e01",
+                    "commitTime": "2024-05-16T02:22:40Z",
+                    "position": "1301723",
+                    "reviewTitle": "Roll Dawn from ffd6ea417ba0 to f6866928f8ac (5 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543146"
+                },
+                {
+                    "commit": "d057135afb869364aa13b5977b38a4307d20a9bb",
+                    "commitTime": "2024-05-16T02:21:59Z",
+                    "position": "1301722",
+                    "reviewTitle": "mojo: Extend mojo formatter to read from stdin",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540152"
+                },
+                {
+                    "commit": "4815ee4de3313922157182487c334512ea728f9a",
+                    "commitTime": "2024-05-16T02:21:12Z",
+                    "position": "1301721",
+                    "reviewTitle": "WebGPU: Add usages check for ClearSharedImage with skia",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534800"
+                },
+                {
+                    "commit": "f8ff8b594e3364395a1591730ef24e60d2a55be9",
+                    "commitTime": "2024-05-16T02:18:32Z",
+                    "position": "1301720",
+                    "reviewTitle": "[Federated] Bump histograms and update owners.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540876"
+                },
+                {
+                    "commit": "2e089457e5e88c5f0cbac40f8f03dc097b5d721d",
+                    "commitTime": "2024-05-16T02:15:28Z",
+                    "position": "1301719",
+                    "reviewTitle": "Roll WebGPU CTS from 938c911294c3 to bf58e8352600 (3 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538222"
+                },
+                {
+                    "commit": "885761b176b005c7de7725fa59a255d8c1c29351",
+                    "commitTime": "2024-05-16T02:13:43Z",
+                    "position": "1301718",
+                    "reviewTitle": "Roll Chrome Lacros Arm64 Generic PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543442"
+                },
+                {
+                    "commit": "5240a87b41b8aa99375c40c9959ffea92ddc884e",
+                    "commitTime": "2024-05-16T02:12:56Z",
+                    "position": "1301717",
+                    "reviewTitle": "Roll Chrome Lacros Amd64 Generic PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543441"
+                },
+                {
+                    "commit": "eecc9d2128bfc4fd2c8842918be6f5c2ee7a8de1",
+                    "commitTime": "2024-05-16T02:12:27Z",
+                    "position": "1301716",
+                    "reviewTitle": "[office] Update CannotShowMoveConfirmation test to start at higher up",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534280"
+                },
+                {
+                    "commit": "616c51ad92b4612d7b9ad038a968c326a5b4ab87",
+                    "commitTime": "2024-05-16T02:10:27Z",
+                    "position": "1301715",
+                    "reviewTitle": "[SurfacePolish][CleanUp] Clean up surface polish code in test.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541736"
+                },
+                {
+                    "commit": "ffa3455bacf5f95af59402b68d2c277ec9e8bb46",
+                    "commitTime": "2024-05-16T02:06:31Z",
+                    "position": "1301714",
+                    "reviewTitle": "[URL] Fix URLUtilTest tests for non-special scheme support",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541313"
+                },
+                {
+                    "commit": "0a81d48c18b9f2cb6fd9abd98a291ff5863baba4",
+                    "commitTime": "2024-05-16T02:05:20Z",
+                    "position": "1301713",
+                    "reviewTitle": "Roll src/net/third_party/quiche/src/ 64cdc52a2..6b81fc168 (4 commits)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541556"
+                },
+                {
+                    "commit": "7ed3fa6bd6a111138de4807dcdadf7b407106d32",
+                    "commitTime": "2024-05-16T02:03:05Z",
+                    "position": "1301712",
+                    "reviewTitle": "Ensure WavAudioParameters fields are initialized even on parse error",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541734"
+                },
+                {
+                    "commit": "8ddd68470b395c385389cd18adc6596acbbdb38e",
+                    "commitTime": "2024-05-16T02:00:11Z",
+                    "position": "1301711",
+                    "reviewTitle": "Roll Catapult from 1738b12cffc3 to c2f740d532bc (5 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543257"
+                },
+                {
+                    "commit": "7b1c72a2a3ab307d588608c64948e8262ecfe824",
+                    "commitTime": "2024-05-16T01:57:23Z",
+                    "position": "1301710",
+                    "reviewTitle": "win: Improve HTTP scheme default program query",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5487056"
+                },
+                {
+                    "commit": "6dca98b37cc5a56044e9f4c3f9770cfabcea2f07",
+                    "commitTime": "2024-05-16T01:54:23Z",
+                    "position": "1301709",
+                    "reviewTitle": "Roll Chrome Win ARM64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538236"
+                },
+                {
+                    "commit": "8b7834bea118854edd1ff783b293e1abf593e04c",
+                    "commitTime": "2024-05-16T01:53:11Z",
+                    "position": "1301708",
+                    "reviewTitle": "[Files App]: fix \"extract a zip\" under a fusebox directory",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541516"
+                },
+                {
+                    "commit": "45e1372d0e55f1b7f51a0559ae9e232751391929",
+                    "commitTime": "2024-05-16T01:52:22Z",
+                    "position": "1301707",
+                    "reviewTitle": "Only perform web content level eviction snapshot on ash",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541312"
+                },
+                {
+                    "commit": "0e972eefd31df2a460d02243bced34334326620b",
+                    "commitTime": "2024-05-16T01:50:14Z",
+                    "position": "1301706",
+                    "reviewTitle": "Roll V8 from 859a1ac9080d to e31c9d0f8e51 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542710"
+                },
+                {
+                    "commit": "5f840e75428d2a594ea096624c1fdd1a363c2298",
+                    "commitTime": "2024-05-16T01:49:28Z",
+                    "position": "1301705",
+                    "reviewTitle": "platform: add UMA histograms for psi memory policy feature",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5529116"
+                },
+                {
+                    "commit": "61e32614d75b0ec988d05de89e1c3491d759b77b",
+                    "commitTime": "2024-05-16T01:46:55Z",
+                    "position": "1301704",
+                    "reviewTitle": "Roll clank/internal/apps from 56c610d01e3c to 277d81edd38e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542792"
+                },
+                {
+                    "commit": "e45f496c7e9cf351df1437aa715b6aac5fe8078d",
+                    "commitTime": "2024-05-16T01:42:29Z",
+                    "position": "1301703",
+                    "reviewTitle": "Roll src-internal from 7f5ff63f28e8 to 045c12731b6c (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543143"
+                },
+                {
+                    "commit": "a992a3fb803b6e5d4d6f9c26b32ea925da4bc4e9",
+                    "commitTime": "2024-05-16T01:41:56Z",
+                    "position": "1301702",
+                    "reviewTitle": "[Chime] PNS support for receiving incoming messages",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5502112"
+                },
+                {
+                    "commit": "3445ba31b079fb87ba4e2e539201bb9409fa7e3f",
+                    "commitTime": "2024-05-16T01:38:20Z",
+                    "position": "1301701",
+                    "reviewTitle": "[Chime] Create API call to register PNS",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5501544"
+                },
+                {
+                    "commit": "9142ffd708cc640e904c4475b30f3d4b2827b616",
+                    "commitTime": "2024-05-16T01:37:47Z",
+                    "position": "1301700",
+                    "reviewTitle": "Fix false-positive in unique_ptr presubmit check with mismatched <>",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538411"
+                },
+                {
+                    "commit": "b79c4fb3e51cb693f26028145b0a3d4f4a71738c",
+                    "commitTime": "2024-05-16T01:36:31Z",
+                    "position": "1301699",
+                    "reviewTitle": "Ensure client_uuid() is moved to BFCacheMap only once",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5534193"
+                },
+                {
+                    "commit": "83ff3a93bd551c8e78387fa3c56e8472ac4039d1",
+                    "commitTime": "2024-05-16T01:34:11Z",
+                    "position": "1301698",
+                    "reviewTitle": "Roll clank/internal/apps from 1da6c59d8cf7 to 56c610d01e3c (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542791"
+                },
+                {
+                    "commit": "f722f0520e0dc728c302150f6570155039340e96",
+                    "commitTime": "2024-05-16T01:31:40Z",
+                    "position": "1301697",
+                    "reviewTitle": "Roll Skia from 0f737206b709 to bbe06eb4a8e9 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542850"
+                },
+                {
+                    "commit": "b6796240680a5600f7235fdbd881edaccab0ad46",
+                    "commitTime": "2024-05-16T01:28:49Z",
+                    "position": "1301696",
+                    "reviewTitle": "focus-mode: Add plurality for minutes label in the Focus Panel",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543128"
+                },
+                {
+                    "commit": "d46540780e95b7efbf07ff5b6a6d2e4038b35c16",
+                    "commitTime": "2024-05-16T01:28:40Z",
+                    "position": "1301695",
+                    "reviewTitle": "Show different set of categories for the unfocused state.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5533291"
+                },
+                {
+                    "commit": "aa448a2840c820651e951e0ae9b863d67b3a852b",
+                    "commitTime": "2024-05-16T01:23:40Z",
+                    "position": "1301694",
+                    "reviewTitle": "focus-mode: Update to final strings",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542943"
+                },
+                {
+                    "commit": "a49a248aff5bdf06c4f6589f8adbde3f8c875942",
+                    "commitTime": "2024-05-16T01:21:27Z",
+                    "position": "1301693",
+                    "reviewTitle": "Roll clank/internal/apps from 3e4a02712b8d to 1da6c59d8cf7 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543197"
+                },
+                {
+                    "commit": "7d97c8db45b214269f75e784dd78ab4979949d87",
+                    "commitTime": "2024-05-16T01:19:21Z",
+                    "position": "1301692",
+                    "reviewTitle": "views: Flip the default value of layout_manager_use_constrained_space_",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5514708"
+                },
+                {
+                    "commit": "937933e785979ce52545eb3b402b04599fbbf2b1",
+                    "commitTime": "2024-05-16T01:12:23Z",
+                    "position": "1301691",
+                    "reviewTitle": "Add logging for AsyncWidgetRequestWaiter on fail",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539093"
+                },
+                {
+                    "commit": "3fbd2440188bf6d96c1a2a163ef2fed496b03cf9",
+                    "commitTime": "2024-05-16T01:06:14Z",
+                    "position": "1301690",
+                    "reviewTitle": "[Files]: Creates recent model options.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5536770"
+                },
+                {
+                    "commit": "e827bf891cbf990fa8c4b081584c77f0220cece1",
+                    "commitTime": "2024-05-16T01:05:25Z",
+                    "position": "1301689",
+                    "reviewTitle": "Roll Perfetto Trace Processor Win from 42e00a565937 to 92c019c4e0a5",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538021"
+                },
+                {
+                    "commit": "6c60221d9851a9badba7b19702037c41bfe5fb7a",
+                    "commitTime": "2024-05-16T01:02:39Z",
+                    "position": "1301688",
+                    "reviewTitle": "Roll Catapult from 923a565b9776 to 1738b12cffc3 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543049"
+                },
+                {
+                    "commit": "4b977536f0ff9d04620bfc1f9d334c0151f067f0",
+                    "commitTime": "2024-05-16T01:02:11Z",
+                    "position": "1301687",
+                    "reviewTitle": "[Autofill] Remove test-only getter from FormDataImporter",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538176"
+                },
+                {
+                    "commit": "b46e2108ddf8c22c9eaba20ac97b638a3cbc1561",
+                    "commitTime": "2024-05-16T01:00:51Z",
+                    "position": "1301686",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542964"
+                },
+                {
+                    "commit": "e16618d69eeea74ac647ba56e72a27f70980ca38",
+                    "commitTime": "2024-05-16T00:56:05Z",
+                    "position": "1301685",
+                    "reviewTitle": "Roll Chrome Android ARM32 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543253"
+                },
+                {
+                    "commit": "b95a170337a115382c4292a5f0b6d4bcc84b0147",
+                    "commitTime": "2024-05-16T00:51:17Z",
+                    "position": "1301684",
+                    "reviewTitle": "webnn: fix gather indices types",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538980"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "6af23c1169286add9ccffde22ace7e4781efb981",
+                "commitTime": "2024-05-16T00:50:34Z",
+                "position": "1301683",
+                "reviewTitle": "Reland \"[lensoverlay] Fix side panel interactions\"",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541663"
+            }
+        },
+        "endTime": "2024-05-16T18:40:56.103031Z",
+        "reruns": [
+            {
+                "bbid": "8747762829716184753",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "841eb42a9ae08a7ecb6e4e1e440fc914abb99a4a",
+                    "position": 1301751,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T17:24:45.494950Z",
+                "endTime": "2024-05-16T17:52:03.397037Z",
+                "index": "33",
+                "reportTime": "2024-05-16T17:51:26.258008Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:25:00.704500Z"
+            },
+            {
+                "bbid": "8747762828684125889",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "5240a87b41b8aa99375c40c9959ffea92ddc884e",
+                    "position": 1301717,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T17:24:46.478272Z",
+                "endTime": "2024-05-16T17:47:54.427219Z",
+                "index": "67",
+                "reportTime": "2024-05-16T17:47:20.469833Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:25:01.669564Z"
+            },
+            {
+                "bbid": "8747761408675298721",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "9142ffd708cc640e904c4475b30f3d4b2827b616",
+                    "position": 1301700,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T17:47:20.704526Z",
+                "endTime": "2024-05-16T18:01:18.344010Z",
+                "index": "84",
+                "reportTime": "2024-05-16T18:00:24.717893Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:48:05.852308Z"
+            },
+            {
+                "bbid": "8747761150929931761",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "8b7834bea118854edd1ff783b293e1abf593e04c",
+                    "position": 1301708,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T17:51:26.509050Z",
+                "endTime": "2024-05-16T18:03:55.884189Z",
+                "index": "76",
+                "reportTime": "2024-05-16T18:03:25.173130Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T17:52:11.922457Z"
+            },
+            {
+                "bbid": "8747760585620060369",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "937933e785979ce52545eb3b402b04599fbbf2b1",
+                    "position": 1301691,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:00:25.631038Z",
+                "endTime": "2024-05-16T18:11:35.643845Z",
+                "index": "93",
+                "reportTime": "2024-05-16T18:11:08.036545Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:01:26.179886Z"
+            },
+            {
+                "bbid": "8747760396915007953",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "d46540780e95b7efbf07ff5b6a6d2e4038b35c16",
+                    "position": 1301695,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:03:25.594632Z",
+                "endTime": "2024-05-16T18:16:25.866584Z",
+                "index": "89",
+                "reportTime": "2024-05-16T18:15:55.591256Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:04:05.146901Z"
+            },
+            {
+                "bbid": "8747759911612689873",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "4b977536f0ff9d04620bfc1f9d334c0151f067f0",
+                    "position": 1301687,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:11:08.414604Z",
+                "endTime": "2024-05-16T18:21:42.384643Z",
+                "index": "97",
+                "reportTime": "2024-05-16T18:21:14.917457Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:11:44.293780Z"
+            },
+            {
+                "bbid": "8747759610035164817",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e827bf891cbf990fa8c4b081584c77f0220cece1",
+                    "position": 1301689,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:15:56.021357Z",
+                "endTime": "2024-05-16T18:26:36.976328Z",
+                "index": "95",
+                "reportTime": "2024-05-16T18:25:51.858290Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:16:35.582633Z"
+            },
+            {
+                "bbid": "8747759275372333249",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e16618d69eeea74ac647ba56e72a27f70980ca38",
+                    "position": 1301685,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:21:15.180989Z",
+                "endTime": "2024-05-16T18:31:33.896444Z",
+                "index": "99",
+                "reportTime": "2024-05-16T18:31:01.833727Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:21:50.885109Z"
+            },
+            {
+                "bbid": "8747758985040786865",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "b46e2108ddf8c22c9eaba20ac97b638a3cbc1561",
+                    "position": 1301686,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:25:52.062066Z",
+                "endTime": "2024-05-16T18:36:36.427349Z",
+                "index": "98",
+                "reportTime": "2024-05-16T18:36:03.669205Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:26:45.258735Z"
+            },
+            {
+                "bbid": "8747758659868960513",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "b95a170337a115382c4292a5f0b6d4bcc84b0147",
+                    "position": 1301684,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:31:02.170243Z",
+                "endTime": "2024-05-16T18:41:27.544533Z",
+                "index": "100",
+                "reportTime": "2024-05-16T18:40:55.633218Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                            "unexpectedCount": "1",
+                            "variantHash": "3db3852ce13cc70a"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:31:43.141077Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-16T17:24:36.882752Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "b95a170337a115382c4292a5f0b6d4bcc84b0147",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-16T19:04:03.635693Z",
+                    "actionType": "REVERT_CL_CREATED",
+                    "revertClUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545208"
+                }
+            ],
+            "reviewTitle": "webnn: fix gather indices types",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538980",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747758035773184369",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "6af23c1169286add9ccffde22ace7e4781efb981",
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T18:40:57.354561Z",
+                    "endTime": "2024-05-16T19:04:17.266380Z",
+                    "reportTime": "2024-05-16T19:03:38.731410Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                                "variantHash": "3db3852ce13cc70a"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T18:41:04.644553Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747758036590773665",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "b95a170337a115382c4292a5f0b6d4bcc84b0147",
+                        "position": 1301684,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T18:40:56.575163Z",
+                    "endTime": "2024-05-16T18:59:17.011112Z",
+                    "index": "100",
+                    "reportTime": "2024-05-16T18:58:39.860648Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+                                "unexpectedCount": "1",
+                                "variantHash": "3db3852ce13cc70a"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T18:41:04.423811Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747795425521599089",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "6af23c1169286add9ccffde22ace7e4781efb981",
+        "position": 1301683,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-16T17:24:36.356178Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T08:00:00Z",
+            "testId": "ninja://services:services_unittests/WebNNGraphImplBackendTest.BuildAndComputeSingleOperatorGather",
+            "variant": {
+                "def": {
+                    "builder": "Win11 FYI arm64 Release (Qualcomm Adreno 690)",
+                    "gpu": "qcom:043a-27.20.1870.0",
+                    "os": "Windows-11-22621.3007",
+                    "test_suite": "services_webnn_unittests"
+                }
+            },
+            "variantHash": "3db3852ce13cc70a"
+        }
+    ]
+}

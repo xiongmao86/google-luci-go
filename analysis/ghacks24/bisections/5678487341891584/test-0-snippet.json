@@ -1,0 +1,46 @@
+[ RUN      ] PersistentBackground/ExtensionPageCaptureApiTest.SaveAsMHTMLWithoutFileAccess/0
+[13484:11448:0522/140327.789:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6496.0 (not a warning)
+[13484:11448:0522/140327.810:WARNING:field_trial_util.cc(104)] Field trial config study skipped: NetworkServiceSandboxWindows.Enabled_20231025 (some of its features are already overridden)
+[13484:11448:0522/140327.817:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+[13484:11448:0522/140328.005:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+Warning: SetDeviceLostCallback is deprecated. Pass the callback in the device descriptor instead.
+Warning: The explicit creation of a SwapChain object is deprecated and should be replaced by Surface configuration.
+[13484:11448:0522/140333.246:INFO:CONSOLE(0)] "[SUCCESS] saveAsMHTML", source: chrome-extension://fabjlojagefnpllondjklpdndcibhdkf/_generated_background_page.html (0)
+[13484:20128:0522/140333.332:WARNING:embedded_test_server.cc(715)] Request not handled. Returning 404: /favicon.ico
+[13484:11448:0522/140334.605:INFO:CONSOLE(233)] "crbug/1173575, non-JS module files deprecated.", source: file:///C:/b/s/w/ir/chrome/test/data/extensions/api_test/ (233)
+[13484:11448:0522/140334.851:INFO:CONSOLE(0)] "[SUCCESS] saveAsMHTML_FileAccessRequiredForFileUrls", source: chrome-extension://fabjlojagefnpllondjklpdndcibhdkf/_generated_background_page.html (0)
+[13484:11448:0522/140335.400:INFO:CONSOLE(0)] "[SUCCESS] saveAsMHTML_RestrictedUrlReturnsError", source: chrome-extension://fabjlojagefnpllondjklpdndcibhdkf/_generated_background_page.html (0)
+chrome\browser\extensions\api\page_capture\page_capture_apitest.cc(42): error: Failed
+RunLoop::Run() timed out. Timeout set at ProxyRunTestOnMainThreadLoop@content\public\test\browser_test_base.cc:853.
+Stack trace:
+	base::test::`anonymous namespace'::TimeoutCallbackWithGtestFailure [0x00007FF6C57B772C+156] (o:\base\test\scoped_run_loop_timeout.cc:59)
+	base::internal::Invoker<base::internal::FunctorTraits<void (*const &)(const base::Location &, base::RepeatingCallback<std::__Cr::basic_string<char,std::__Cr::char_traits<char>,std::__Cr::allocator<char> > ()>, const base::Location &)>,base::internal::Bind [0x00007FF6C57B7B5A+58] (o:\base\functional\bind_internal.h:987)
+	base::RepeatingCallback<void (const base::Location &, base::RepeatingCallback<std::__Cr::basic_string<char,std::__Cr::char_traits<char>,std::__Cr::allocator<char> > ()>, const base::Location &)>::Run [0x00007FF6C57B7981+113] (o:\base\functional\callback.h:345)
+	base::internal::Invoker<base::internal::FunctorTraits<const base::RepeatingCallback<void (const base::Location &, base::RepeatingCallback<std::__Cr::basic_string<char,std::__Cr::char_traits<char>,std::__Cr::allocator<char> > ()>, const base::Location &)>  [0x00007FF6C57B78F2+66] (o:\base\functional\bind_internal.h:987)
+	base::`anonymous namespace'::OnRunLoopTimeout [0x00007FF6C5746C29+89] (o:\base\run_loop.cc:41)
+	base::internal::Invoker<base::internal::FunctorTraits<void (*&&)(base::RunLoop *, const base::Location &, base::OnceCallback<void (const base::Location &)>),base::RunLoop *,base::Location &&,base::RepeatingCallback<void (const base::Location &)> &&>,base: [0x00007FF6C57481B2+114] (o:\base\functional\bind_internal.h:980)
+	base::internal::CancelableCallbackImpl<base::OnceCallback<void ()> >::ForwardOnce<> [0x00007FF6C0EECE55+85] (o:\base\cancelable_callback.h:134)
+	base::internal::Invoker<base::internal::FunctorTraits<void ((anonymous namespace)::PendingTaskWaiter::*&&)(),base::WeakPtr<(anonymous namespace)::PendingTaskWaiter> &&>,base::internal::BindState<1,1,0,void ((anonymous namespace)::PendingTaskWaiter::*)(),b [0x00007FF6BDE22A62+82] (o:\base\functional\bind_internal.h:983)
+	base::TaskAnnotator::RunTaskImpl [0x00007FF6C572A2AE+398] (o:\base\task\common\task_annotator.cc:203)
+	base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl [0x00007FF6C7C845D3+1203] (o:\base\task\sequence_manager\thread_controller_with_message_pump_impl.cc:473)
+	base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork [0x00007FF6C7C83F46+198] (o:\base\task\sequence_manager\thread_controller_with_message_pump_impl.cc:347)
+	base::MessagePumpForUI::DoRunLoop [0x00007FF6C56ED9DF+191] (o:\base\message_loop\message_pump_win.cc:256)
+	base::MessagePumpWin::Run [0x00007FF6C56ED2E9+185] (o:\base\message_loop\message_pump_win.cc:83)
+	base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run [0x00007FF6C7C84EA4+452] (o:\base\task\sequence_manager\thread_controller_with_message_pump_impl.cc:645)
+	base::RunLoop::Run [0x00007FF6C57467EE+478] (o:\base\run_loop.cc:136)
+	extensions::ExtensionPageCaptureApiTest_SaveAsMHTMLWithoutFileAccess_Test::RunTestOnMainThread [0x00007FF6BF7B4F81+449] (o:\chrome\browser\extensions\api\page_capture\page_capture_apitest.cc:107)
+	content::BrowserTestBase::ProxyRunTestOnMainThreadLoop [0x00007FF6C5DD48E8+856] (o:\content\public\test\browser_test_base.cc:944)
+	content::BrowserMainLoop::InterceptMainMessageLoopRun [0x00007FF6C36FABD9+121] (o:\content\browser\browser_main_loop.cc:1052)
+	content::BrowserMainLoop::RunMainMessageLoop [0x00007FF6C36FAC72+34] (o:\content\browser\browser_main_loop.cc:1064)
+	content::BrowserMainRunnerImpl::Run [0x00007FF6C36FCD71+17] (o:\content\browser\browser_main_runner_impl.cc:160)
+	content::BrowserMain [0x00007FF6C36F7808+200] (o:\content\browser\browser_main.cc:34)
+	content::RunBrowserProcessMain [0x00007FF6C4E3D638+264] (o:\content\app\content_main_runner_impl.cc:717)
+	content::ContentMainRunnerImpl::RunBrowser [0x00007FF6C4E3EA78+680] (o:\content\app\content_main_runner_impl.cc:1309)
+	content::ContentMainRunnerImpl::Run [0x00007FF6C4E3E756+966] (o:\content\app\content_main_runner_impl.cc:1158)
+	content::RunContentProcess [0x00007FF6C4E3CA29+969] (o:\content\app\content_main.cc:332)
+	content::ContentMain [0x00007FF6C4E3CEB8+136] (o:\content\app\content_main.cc:345)
+	content::BrowserTestBase::SetUp [0x00007FF6C5DD3BEB+2795] (o:\content\public\test\browser_test_base.cc:610)
+	InProcessBrowserTest::SetUp [0x00007FF6C565A2A7+439] (o:\chrome\test\base\in_process_browser_test.cc:695)
+
+[13484:11448:0522/140411.014:WARNING:pref_notifier_impl.cc(41)] Pref observer for media_router.cast_allow_all_ips found at shutdown.
+[  FAILED  ] PersistentBackground/ExtensionPageCaptureApiTest.SaveAsMHTMLWithoutFileAccess/0, where GetParam() = 4-byte object <04-00 00-00> (43247 ms)

@@ -1,0 +1,170 @@
+[ RUN      ] ThirdPartyCookieDeprecationObserverBrowserTest.ThirdPartyAdCookieReadScriptTaggedSubframe/3
+[48392:775:0523/133716.294645:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6498.0 (not a warning)
+[48392:775:0523/133716.327608:WARNING:field_trial_util.cc(104)] Field trial config study skipped: CookieDeprecationFacilitatedTestingCookieDeprecation.Treatment_PreStable_20231002 (some of its features are already overridden)
+[48392:775:0523/133716.328494:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+[48392:775:0523/133716.329077:WARNING:field_trial_util.cc(104)] Field trial config study skipped: TrackingProtection3pcd.Enabled (some of its features are already overridden)
+[48392:775:0523/133716.506055:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+[48392:104195:0523/133718.340159:WARNING:embedded_test_server.cc(715)] Request not handled. Returning 404: /favicon.ico
+[48392:775:0523/133718.789859:FATAL:optional_voting_channel.h(113)] NOTREACHED hit. 
+0   browser_tests                       0x000000011441f312 base::debug::CollectStackTrace(void const**, unsigned long) + 18
+1   browser_tests                       0x00000001144112be base::debug::StackTrace::StackTrace() + 62
+2   browser_tests                       0x000000011435c19e logging::LogMessage::Flush() + 190
+3   browser_tests                       0x000000011435c06d logging::LogMessage::~LogMessage() + 29
+4   browser_tests                       0x00000001143451c0 logging::(anonymous namespace)::NotReachedLogMessage::~NotReachedLogMessage() + 112
+5   browser_tests                       0x000000011434521e logging::(anonymous namespace)::NotReachedLogMessage::~NotReachedLogMessage() + 14
+6   browser_tests                       0x0000000114344deb logging::NotReachedNoreturnError::~NotReachedNoreturnError() + 11
+7   browser_tests                       0x0000000114344df9 logging::NotReachedNoreturnError::~NotReachedNoreturnError() + 9
+8   browser_tests                       0x0000000114f31eb3 performance_manager::voting::OptionalVotingChannel<performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0>>::ChangeVote(performance_manager::execution_context::ExecutionContext const*, std::__Cr::optional<performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0>> const&) + 371
+9   browser_tests                       0x0000000114f32354 _ZN4absl19functional_internal12InvokeObjectIZN19performance_manager26execution_context_priority26InheritParentPriorityVoter26OnPriorityAndReasonChangedEPKNS2_9FrameNodeERKNS3_17PriorityAndReasonEE3$_0bJS7_EEET0_NS0_7VoidPtrEDpNS0_8ForwardTIT1_E4typeE + 148
+10  browser_tests                       0x0000000114f0e4ca performance_manager::FrameNodeImpl::VisitChildFrameNodes(base::FunctionRef<bool (performance_manager::FrameNode const*)> const&) const + 58
+11  browser_tests                       0x0000000114f32012 non-virtual thunk to performance_manager::execution_context_priority::InheritParentPriorityVoter::OnPriorityAndReasonChanged(performance_manager::FrameNode const*, performance_manager::execution_context_priority::PriorityAndReason const&) + 82
+12  browser_tests                       0x0000000114f1d008 performance_manager::InitializingFrameNodeObserverManager::OnPriorityAndReasonChanged(performance_manager::FrameNode const*, performance_manager::execution_context_priority::PriorityAndReason const&) + 312
+13  browser_tests                       0x0000000114f0e05e bool performance_manager::ObservedPropertyImpl<performance_manager::FrameNodeImpl, performance_manager::FrameNode, performance_manager::FrameNodeObserver>::NotifiesOnlyOnChangesWithPreviousValue<performance_manager::execution_context_priority::PriorityAndReason, performance_manager::execution_context_priority::PriorityAndReason const&, &performance_manager::FrameNodeObserver::OnPriorityAndReasonChanged(performance_manager::FrameNode const*, performance_manager::execution_context_priority::PriorityAndReason const&)>::SetAndMaybeNotify<performance_manager::execution_context_priority::PriorityAndReason const&>(performance_manager::FrameNodeImpl*, performance_manager::execution_context_priority::PriorityAndReason const&) + 478
+14  browser_tests                       0x0000000114f2d282 performance_manager::execution_context_priority::RootVoteObserver::OnVoteChanged(base::IdType<performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0>, unsigned int, 0u, 1u>, performance_manager::execution_context::ExecutionContext const*, performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0> const&) + 34
+15  browser_tests                       0x0000000114f2dd0c performance_manager::execution_context_priority::MaxVoteAggregator::OnVoteChanged(base::IdType<performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0>, unsigned int, 0u, 1u>, performance_manager::execution_context::ExecutionContext const*, performance_manager::voting::Vote<performance_manager::execution_context::ExecutionContext, base::TaskPriority, (base::TaskPriority)0> const&) + 300
+16  browser_tests                       0x0000000114f2f4a4 performance_manager::execution_context_priority::FrameVisibilityVoter::OnFrameVisibilityChanged(performance_manager::FrameNode const*, performance_manager::FrameNode::Visibility) + 164
+17  browser_tests                       0x0000000114f1db4a performance_manager::InitializingFrameNodeObserverManager::OnFrameVisibilityChanged(performance_manager::FrameNode const*, performance_manager::FrameNode::Visibility) + 314
+18  browser_tests                       0x0000000114f0d220 bool performance_manager::ObservedPropertyImpl<performance_manager::FrameNodeImpl, performance_manager::FrameNode, performance_manager::FrameNodeObserver>::NotifiesOnlyOnChangesWithPreviousValue<performance_manager::FrameNode::Visibility, performance_manager::FrameNode::Visibility, &performance_manager::FrameNodeObserver::OnFrameVisibilityChanged(performance_manager::FrameNode const*, performance_manager::FrameNode::Visibility)>::SetAndMaybeNotify<performance_manager::FrameNode::Visibility&>(performance_manager::FrameNodeImpl*, performance_manager::FrameNode::Visibility&) + 448
+19  browser_tests                       0x0000000114f0d051 performance_manager::FrameNodeImpl::SetVisibility(performance_manager::FrameNode::Visibility) + 33
+20  browser_tests                       0x0000000114f1c102 performance_manager::InitializingFrameNodeObserverManager::OnIsCurrentChanged(performance_manager::FrameNode const*) + 306
+21  browser_tests                       0x0000000114f0c1db bool performance_manager::ObservedPropertyImpl<performance_manager::FrameNodeImpl, performance_manager::FrameNode, performance_manager::FrameNodeObserver>::NotifiesOnlyOnChanges<bool, &performance_manager::FrameNodeObserver::OnIsCurrentChanged(performance_manager::FrameNode const*)>::SetAndMaybeNotify<bool&>(performance_manager::FrameNodeImpl*, bool&) + 443
+22  browser_tests                       0x0000000114f0c012 performance_manager::FrameNodeImpl::SetIsCurrent(bool) + 34
+23  browser_tests                       0x0000000114f3d513 _ZN4base8internal7InvokerINS0_13FunctorTraitsIOZN19performance_manager27PerformanceManagerTabHelper22RenderFrameHostChangedEPN7content15RenderFrameHostES7_E3$_0JOPNS3_13FrameNodeImplESC_EEENS0_9BindStateILb0ELb0ELb0ES8_JNS0_17UnretainedWrapperISA_NS_17unretained_traits12MayNotDangleELN15partition_alloc8internal12RawPtrTraitsE0EEESL_EEEFvvEE7RunOnceEPNS0_13BindStateBaseE + 51
+24  browser_tests                       0x0000000114f36405 performance_manager::(anonymous namespace)::TaskRunnerWithSynchronousRunOnUIThread::PostDelayedTask(base::Location const&, base::OnceCallback<void ()>, base::TimeDelta) + 133
+25  browser_tests                       0x00000001143da42c base::TaskRunner::PostTask(base::Location const&, base::OnceCallback<void ()>) + 28
+26  browser_tests                       0x0000000114f34b14 performance_manager::PerformanceManager::CallOnGraph(base::Location const&, base::OnceCallback<void ()>) + 52
+27  browser_tests                       0x0000000114f3bc72 performance_manager::PerformanceManagerTabHelper::RenderFrameHostChanged(content::RenderFrameHost*, content::RenderFrameHost*) + 306
+28  browser_tests                       0x0000000112aefa8c void content::WebContentsImpl::WebContentsObserverList::NotifyObservers<void (content::WebContentsObserver::*)(content::RenderFrameHost*, content::RenderFrameHost*), content::RenderFrameHostImpl*&, content::RenderFrameHostImpl*&>(void (content::WebContentsObserver::*)(content::RenderFrameHost*, content::RenderFrameHost*), content::RenderFrameHostImpl*&, content::RenderFrameHostImpl*&) + 588
+29  browser_tests                       0x0000000112afa193 content::WebContentsImpl::NotifySwappedFromRenderManager(content::RenderFrameHostImpl*, content::RenderFrameHostImpl*) + 435
+30  browser_tests                       0x00000001128efe6d content::RenderFrameHostManager::CommitPending(std::__Cr::unique_ptr<content::RenderFrameHostImpl, std::__Cr::default_delete<content::RenderFrameHostImpl>>, std::__Cr::unique_ptr<content::StoredPage, std::__Cr::default_delete<content::StoredPage>>, bool, bool) + 3053
+31  browser_tests                       0x00000001128ef18e content::RenderFrameHostManager::CommitPendingIfNecessary(content::RenderFrameHostImpl*, bool, bool, bool, bool) + 430
+32  browser_tests                       0x00000001128eef27 content::RenderFrameHostManager::DidNavigateFrame(content::RenderFrameHostImpl*, bool, bool, bool, blink::FramePolicy const&, bool) + 39
+33  browser_tests                       0x000000011288be79 content::Navigator::DidNavigate(content::RenderFrameHostImpl*, content::mojom::DidCommitProvisionalLoadParams const&, std::__Cr::unique_ptr<content::NavigationRequest, std::__Cr::default_delete<content::NavigationRequest>>, bool) + 809
+34  browser_tests                       0x00000001128adebd content::RenderFrameHostImpl::DidCommitNavigationInternal(std::__Cr::unique_ptr<content::NavigationRequest, std::__Cr::default_delete<content::NavigationRequest>>, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadParams>, mojo::StructPtr<content::mojom::DidCommitSameDocumentNavigationParams>) + 4317
+35  browser_tests                       0x00000001128ac951 content::RenderFrameHostImpl::DidCommitNavigation(content::NavigationRequest*, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadParams>, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadInterfaceParams>) + 849
+36  browser_tests                       0x00000001128e01f7 base::internal::Invoker<base::internal::FunctorTraits<void (content::RenderFrameHostImpl::*&&)(content::NavigationRequest*, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadParams>, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadInterfaceParams>), content::RenderFrameHostImpl*, content::NavigationRequest*&&>, base::internal::BindState<true, true, false, void (content::RenderFrameHostImpl::*)(content::NavigationRequest*, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadParams>, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadInterfaceParams>), base::internal::UnretainedWrapper<content::RenderFrameHostImpl, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>, base::internal::UnretainedWrapper<content::NavigationRequest, base::unretained_traits::MayNotDangle, (partition_alloc::internal::RawPtrTraits)0>>, void (mojo::StructPtr<content::mojom::DidCommitProvisionalLoadParams>, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadInterfaceParams>)>::RunOnce(base::internal::BindStateBase*, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadParams>&&, mojo::StructPtr<content::mojom::DidCommitProvisionalLoadInterfaceParams>&&) + 119
+37  browser_tests                       0x0000000110d20789 content::mojom::NavigationClient_CommitNavigation_ForwardToCallback::Accept(mojo::Message*) + 265
+38  browser_tests                       0x0000000115e04c51 mojo::InterfaceEndpointClient::HandleValidatedMessage(mojo::Message*) + 1249
+39  browser_tests                       0x0000000115e0a570 mojo::MessageDispatcher::Accept(mojo::Message*) + 224
+40  browser_tests                       0x0000000115e0603f mojo::InterfaceEndpointClient::HandleIncomingMessage(mojo::Message*) + 79
+41  browser_tests                       0x0000000115f7a0e4 IPC::ChannelAssociatedGroupController::AcceptOnEndpointThread(mojo::Message, IPC::(anonymous namespace)::ScopedUrgentMessageNotification) + 308
+42  browser_tests                       0x0000000115f7a715 base::internal::Invoker<base::internal::FunctorTraits<void (IPC::ChannelAssociatedGroupController::*&&)(mojo::Message, IPC::(anonymous namespace)::ScopedUrgentMessageNotification), IPC::ChannelAssociatedGroupController*&&, mojo::Message&&, IPC::(anonymous namespace)::ScopedUrgentMessageNotification&&>, base::internal::BindState<true, true, false, void (IPC::ChannelAssociatedGroupController::*)(mojo::Message, IPC::(anonymous namespace)::ScopedUrgentMessageNotification), scoped_refptr<IPC::ChannelAssociatedGroupController>, mojo::Message, IPC::(anonymous namespace)::ScopedUrgentMessageNotification>, void ()>::RunOnce(base::internal::BindStateBase*) + 101
+43  browser_tests                       0x00000001143b71ad base::TaskAnnotator::RunTaskImpl(base::PendingTask&) + 317
+44  browser_tests                       0x00000001143d4a75 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl(base::LazyNow*) + 1077
+45  browser_tests                       0x00000001143d44e2 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() + 130
+46  browser_tests                       0x00000001143d4f05 non-virtual thunk to base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() + 21
+47  browser_tests                       0x000000011442b118 base::MessagePumpCFRunLoopBase::RunWork() + 120
+48  browser_tests                       0x000000011442a1f2 base::apple::CallWithEHFrame(void () block_pointer) + 10
+49  browser_tests                       0x000000011442a91f base::MessagePumpCFRunLoopBase::RunWorkSource(void*) + 63
+50  CoreFoundation                      0x00007fff2d4c6d52 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 17
+51  CoreFoundation                      0x00007fff2d4c6cf1 __CFRunLoopDoSource0 + 103
+52  CoreFoundation                      0x00007fff2d4c6b0b __CFRunLoopDoSources0 + 209
+53  CoreFoundation                      0x00007fff2d4c583a __CFRunLoopRun + 927
+54  CoreFoundation                      0x00007fff2d4c4e3e CFRunLoopRunSpecific + 462
+55  HIToolbox                           0x00007fff2c0f1abd RunCurrentEventLoopInMode + 292
+56  HIToolbox                           0x00007fff2c0f17d5 ReceiveNextEventCommon + 584
+57  HIToolbox                           0x00007fff2c0f1579 _BlockUntilNextEventMatchingListInModeWithFilter + 64
+58  AppKit                              0x00007fff2a737039 _DPSNextEvent + 883
+59  AppKit                              0x00007fff2a735880 -[NSApplication(NSEvent) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 1352
+60  browser_tests                       0x00000001144b5ab0 __71-[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:]_block_invoke + 64
+61  browser_tests                       0x000000011442a1f2 base::apple::CallWithEHFrame(void () block_pointer) + 10
+62  browser_tests                       0x00000001144b59ea -[BrowserCrApplication nextEventMatchingMask:untilDate:inMode:dequeue:] + 234
+63  AppKit                              0x00007fff2a72758e -[NSApplication run] + 658
+64  browser_tests                       0x000000011442b84c base::MessagePumpNSApplication::DoRun(base::MessagePump::Delegate*) + 396
+65  browser_tests                       0x000000011442a2c7 base::MessagePumpCFRunLoopBase::Run(base::MessagePump::Delegate*) + 199
+66  browser_tests                       0x00000001143d52a0 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta) + 400
+67  browser_tests                       0x0000000114395a9a base::RunLoop::Run(base::Location const&) + 426
+68  browser_tests                       0x0000000115141126 content::MessageLoopRunner::Run() + 70
+69  browser_tests                       0x000000011513e9bf content::TestNavigationObserver::Wait() + 47
+70  browser_tests                       0x000000011431e4d0 ui_test_utils::NavigateToURLWithDispositionBlockUntilNavigationsComplete(Browser*, GURL const&, int, WindowOpenDisposition, int) + 1680
+71  browser_tests                       0x000000010cb3e78c ThirdPartyCookieDeprecationObserverBaseBrowserTest::NavigateToPageWithAdFrameFactory(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&) + 188
+72  browser_tests                       0x000000010cb3e1c1 ThirdPartyCookieDeprecationObserverBrowserTest_ThirdPartyAdCookieReadScriptTaggedSubframe_Test::RunTestOnMainThread() + 785
+73  browser_tests                       0x00000001150d5b14 content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 932
+74  browser_tests                       0x000000011235148a content::BrowserMainLoop::InterceptMainMessageLoopRun() + 90
+75  browser_tests                       0x0000000112351503 content::BrowserMainLoop::RunMainMessageLoop() + 19
+76  browser_tests                       0x0000000112353032 content::BrowserMainRunnerImpl::Run() + 18
+77  browser_tests                       0x000000011234e606 content::BrowserMain(content::MainFunctionParams) + 150
+78  browser_tests                       0x0000000113a61cea content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 170
+79  browser_tests                       0x0000000113a62dac content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 284
+80  browser_tests                       0x0000000113a62c16 content::ContentMainRunnerImpl::Run() + 758
+81  browser_tests                       0x0000000113a613ec content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 1740
+82  browser_tests                       0x0000000113a615b8 content::ContentMain(content::ContentMainParams) + 136
+83  browser_tests                       0x00000001150d4fab content::BrowserTestBase::SetUp() + 1995
+84  browser_tests                       0x000000011431ae68 InProcessBrowserTest::SetUp() + 392
+85  browser_tests                       0x000000010f8e28a0 testing::Test::Run() + 144
+86  browser_tests                       0x000000010f8e3862 testing::TestInfo::Run() + 386
+87  browser_tests                       0x000000010f8e47b7 testing::TestSuite::Run() + 1047
+88  browser_tests                       0x000000010f8f3ba7 testing::internal::UnitTestImpl::RunAllTests() + 1383
+89  browser_tests                       0x000000010f8f34a5 testing::UnitTest::Run() + 133
+90  browser_tests                       0x0000000114486526 base::TestSuite::Run() + 182
+91  browser_tests                       0x00000001158cb94c ChromeTestSuiteRunner::RunTestSuite(int, char**) + 108
+92  browser_tests                       0x000000011513ce12 content::LaunchTestsInternal(content::TestLauncherDelegate*, unsigned long, int, char**) + 802
+93  browser_tests                       0x000000011513d375 content::LaunchTests(content::TestLauncherDelegate*, unsigned long, int, char**) + 293
+94  browser_tests                       0x00000001158cbda7 LaunchChromeTests(unsigned long, content::TestLauncherDelegate*, int, char**) + 295
+95  browser_tests                       0x000000011426dba5 main + 165
+96  libdyld.dylib                       0x00007fff6739bcc9 start + 1
+Task trace:
+0   browser_tests                       0x0000000115f76526 IPC::ChannelAssociatedGroupController::Accept(mojo::Message*) + 1222
+1   browser_tests                       0x000000011519dea8 mojo::SimpleWatcher::Context::Notify(unsigned int, MojoHandleSignalsState, unsigned int) + 200
+Crash keys:
+  "top-origin" = "https://a.test:52407"
+  "url-chunk" = "https://a.test:52407/ad_tagging/frame_factory.html"
+  "gpu-glver" = "OpenGL ES 2.0.0 (ANGLE 2.1.23160 git hash: 0d772ebe3051)"
+  "gpu-generation-intel" = "7"
+  "gpu-vsver" = "1.00"
+  "gpu-psver" = "1.00"
+  "gpu-driver" = "14.7.8"
+  "gpu_count" = "1"
+  "gpu-devid" = "0x0a2e"
+  "gpu-venid" = "0x8086"
+  "num-extensions" = "0"
+  "amfi-status" = "rv=-1 status=0x0 allow_everything=0"
+  "reentry_guard_tls_slot" = "277"
+  "variations" = "db59f83a-3f4a17df,8bccc03b-3f4a17df,bd6dd170-96cd1f5b,b1e6bc36-d34b6670,26665953-9919c3bc,6cd3ae7b-3f4a17df,482d859a-3f4a17df,e43b13da-3f4a17df,a9307cd1-1a821844,4810967e-3f4a17df,ae727645-d13781e7,6b7d6c5-3f4a17df,e135531c-3f4a17df,f3ed486d-3f4a17df,a8045d2e-aaac510a,b45d023c-5fae3666,d625ae6a-5570cbfd,72bafd3e-cdb4c186,35d20c89-3f4a17df,36d5ee52-3f4a17df,f38ef081-db89b8b9,3dbad317-3f4a17df,ade3efeb-e1cc0f14,3fd33f16-27b09c4c,1d0b1e05-3f4a17df,53fa9d2a-3f4a17df,d3897495-3f4a17df,265c01cc-3f4a17df,a872c765-8cf03b42,e1adfff5-3f4a17df,3bcba8c9-d6781875,1918000d-af12514f,28329b37-17727981,255aa854-6e4db4c1,45a2f2f-f9e1b5a8,23226e84-65aafa13,10713630-3f4a17df,26179a49-3f4a17df,ccc5f0aa-3f4a17df,5af3ddb7-3f4a17df,dcceede7-908383eb,e9ed7860-6cac30ec,6cfccc3-3f4a17df,aa540f4f-3f4a17df,bb88d3f2-3f4a17df,f69863c5-3f4a17df,d91dc415-3f4a17df,ef4764d7-c9f4d4ef,e5249c82-b58d8ad4,a779bb20-3f4a17df,d97f772b-c4b8b19c,31a21008-fdca1981,669a7db8-3f4a17df,e9844d40-3f4a17df,bcb58f65-3f4a17df,e32803c5-3f4a17df,f7d06457-e9d42fcd,89f2e43d-3f4a17df,b86bee04-3f4a17df,d5d1ebf0-3f4a17df,4d625646-3f4a17df,b4d2c653-faff9ce0,7f0ec8a5-3f4a17df,9850104b-395bafa,e71d02d8-1cc2ce46,62366563-3f4a17df,3c4bd797-3f4a17df,12733ec4-3f4a17df,1b245f0d-bb2a1241,741e95d4-3f4a17df,c94e8e1b-3f4a17df,5abe5347-3f4a17df,17f5c3f5-3f4a17df,886fd002-3f4a17df,44666d99-3f4a17df,3c978b59-3f4a17df,ad4acdda-3f4a17df,c610516d-19361e9e,7fb629a1-60fdb59,3f752d-3f4a17df,d9ab447-b187d1bd,90860314-5ab828e2,eb96e6dd-71519e17,2468d6e5-3f4a17df,d6284ba0-9610fd4e,57d6085b-3f4a17df,6ad21bf6-727a1257,2468be5e-a947358e,c76ebd-49bf2079,a98def31-2a5a8f5d,47be28a0-174c3153,ea9324c5-3f4a17df,e5354680-7e052551,56aa5797-e5fec5a6,5c7c8339-3f4a17df,2c262894-3f4a17df,f9be514e-3f4a17df,4d936449-fd549ada,647bb914-3f4a17df,5eb9e4fc-3f4a17df,3345859c-dbfb7623,bbb8e428-3f4a17df,8b72f842-3f4a17df,8d6c3683-4ca34ce3,1fce7d57-3f4a17df,b9d4cffe-3f4a17df,35a386c3-3f4a17df,258151b3-3f4a17df,e8c68789-49a20295,d990c4ac-3f4a17df,97063883-1f820d08,abaf0db8-3f4a17df,7760b5b2-3f4a17df,dedebdad-3f4a17df,95947c3d-3f4a17df,79662520-3d47f4f4,2ad820b5-642c9997,6b1f3ab8-d16f1562,7ec047c2-3f4a17df,44d0ae84-3f4a17df,3f5c0edb-3f4a17df,9e5c75f1-30e1b12b,82ada734-df5071b7,349863a7-3f4a17df,8fe440e0-3f4a17df,40debc11-3f4a17df,ab57163a-3f4a17df,dc88470b-339f19b3,cad46b80-3f4a17df,f3b6291d-128494d0,16aa6438-3f4a17df,6e4a21fe-efc28565,4749874c-455e925b,65efd64-3f4a17df,c984ae3d-65bced95,f314f5b9-35ef4d3e,19705a3d-3f4a17df,30cf4980-61673e6,194d8898-3f4a17df,96d006a-c3a49e71,b3a4e30a-3f4a17df,4190c9c9-3f4a17df,b0f15b33-b0f15b33,5e26295f-3f4a17df,f112d133-3f4a17df,8d182722-3f4a17df,5c4d440e-58c8ac88,2c561bd6-3f4a17df,64fc6f03-f716500,3e3d80e8-3f4a17df,ae1581ef-35f6ea04,68fef0c-3f4a17df,b1ceb06f-3f4a17df,91cba98-b3b3bb94,d4754f61-3f4a17df,ca528e70-3f4a17df,d4e26e3f-3f4a17df,a8cfdb40-3f4a17df,54412203-573b100b,c1e0d32e-3f4a17df,dca2449f-3f4a17df,57e6ff6b-3f4a17df,3eabe0b8-3f4a17df,78ce0fb-3f4a17df,5eb745a8-3f4a17df,7c0d937f-3f4a17df,951dcd0c-3f4a17df,83492eae-3f4a17df,c5109773-3f4a17df,b6b8a584-3f4a17df,7999ec3c-3f4a17df,4076100b-3f4a17df,8d7344de-3f4a17df,72baad2d-3f4a17df,836f1ad3-3f4a17df,7a842d4a-3f4a17df,68c5c41d-7756c203,c75c6bbe-3f4a17df,1d865dc8-3b8fb192,bef5c006-3f4a17df,714cb0f6-3f4a17df,1ffefb1a-3f4a17df,18324944-3f4a17df,f2855e3d-de2b6078,314a184e-3f4a17df,87f33ad6-3f4a17df,da493d3c-3f4a17df,f659c5ca-6044a910,9dea5087-3f4a17df,77b7ea96-9a159164,4e762e93-cbffbe29,601dc969-3f4a17df,bee81df6-3f4a17df,b524ee7-3f4a17df,e32097a3-3f4a17df,db0f7f8d-3f4a17df,df41299a-3f4a17df,77bc3423-3f4a17df,e3449d65-3f4a17df,7e92048c-3f4a17df,965e9c0d-3d47f4f4,ddb8ff70-3f4a17df,b652e8cd-3f4a17df,6c923542-3f4a17df,6e25cb38-3f4a17df,137f6fe-3f4a17df,1221693f-3f4a17df,4a9cf46e-3f4a17df,ecd9add5-3f4a17df,897d8591-3f4a17df,4620a8f0-3f4a17df,5c835c76-3f4a17df,a3c3aad0-3f4a17df,9982045c-3f4a17df,71c14987-3f4a17df,d2aa7cc-3f4a17df,b1b1e1e7-3f4a17df,b7ff085-3d47f4f4,d29b37b7-3f4a17df,c823d1e9-3d47f4f4,91c5512e-3d47f4f4,e2d38844-3f4a17df,fc0fca39-3f4a17df,19e446cd-3f4a17df,cb85e943-3f4a17df,c49d2b35-3f4a17df,97ef3704-3f4a17df,b0ebc2b4-3f4a17df,e11c0dd9-3586c521,28410024-3f4a17df,3b96a1d-3f4a17df,bea4a9c2-ef4c90a8,53df4f56-3f4a17df,8f3625ce-3f4a17df,1ae0f6fa-bb3e7be,eb7b2235-3f4a17df,2f6dff4a-3f4a17df,c77a0ff0-3f4a17df,216c8a00-3f4a17df,542d15b1-3f4a17df,94e2e18a-3f4a17df,595f5eb0-f23d1dea,5a18fe50-3f4a17df,db55e85b-ecb6e1a6,ff1dade5-9a7bebfa,cef95416-3f4a17df,2fed65b6-3f4a17df,22baf79f-3f4a17df,2e8b9b7-3f4a17df,bb437d9a-3f4a17df,3e45686e-d1bf3faa,864a51e5-aa32be6,ebca230a-6e91b663,fd051c38-3f4a17df,4ea303a6-3f4a17df,e61eae14-3f4a17df,3042ad4b-ad2fa222,b3c54bb3-a058b5d3,47a0a3b2-3f4a17df,dbfa96f6-3f4a17df,569d11c1-d2eecd9e,1584cf60-3f4a17df,48732c07-3f4a17df,55ba4cfa-3f4a17df,a2d45efe-2319ef5a,3ab6c1f7-3f4a17df,1e5f09ff-28310c47,b5341829-3f4a17df,c297985a-3f4a17df,f3d990c-3f4a17df,753fec0a-3f4a17df,f2b6a878-3f4a17df,4f459bfa-3f4a17df,3fc87288-3f4a17df,8a0ecb67-3f4a17df,9db9fba4-3f4a17df,ad9b71e2-a1d7110,377002b7-3f4a17df,9a564e2a-3f4a17df,768eeee-5468bdc5,94f1fa38-889338ae,1130dae-12829759,bb86f2f5-7a726067,d0083347-bd024091,3d908067-3f4a17df,f42905ff-3f4a17df,6d2935ee-3f4a17df,a05c89eb-67c903d4,95a095bd-3f4a17df,147e9ecd-3f4a17df,7627ad7c-3f4a17df,bf213f65-7390700a,2a9d508a-3f4a17df,c0981e85-ae90dc34,f992ad01-3f4a17df,cd9c6915-34a254ad,ece98647-3f4a17df,f6264095-c3f8eab0,ef88bf21-6cac30ec,ff6056ba-3f4a17df,1ed88924-3d47f4f4,186d6e2c-36c0e608,26016f9f-4df4f25e,206d80d-3f4a17df,be9ac099-f9095748,4c3d08ef-3f4a17df,2e7369a1-4aceb943,45b76973-6f345330,852303f1-3f4a17df,a82a2e14-3f4a17df,a8cfe7bc-20841a90,cba02cf0-3f4a17df,898b1ac3-3f4a17df,34e11aee-9a6e5472,b357b792-3f4a17df,9481ce98-3d47f4f4,70678518-dee66fa8,be338734-dee66fa8,5f9907a9-dee66fa8,8eeccb9a-dee66fa8,2b465683-dee66fa8,52fc7926-dee66fa8,a41a7188-dee66fa8,ff71bfdc-dee66fa8,e7cc79d5-dee66fa8,6daa4147-dee66fa8,4b935545-3d47f4f4,9a38bae3-3d47f4f4,2d1e43a3-3d47f4f4,386dc267-3d47f4f4,d69d967d-3695c92e,6b260bea-b31978bc,6c377b0f-a744f381,"
+  "num-experiments" = "333"
+  "switch-30" = "about:blank"
+  "switch-29" = "--force-fieldtrials=scoped_feature_list_trial_for_CookieDeprecat"
+  "switch-28" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-27" = "--force-color-profile=srgb"
+  "switch-26" = "--disable-backgrounding-occluded-windows"
+  "switch-25" = "--log-gpu-control-list-decisions"
+  "switch-24" = "--dom-automation"
+  "switch-23" = "--log-missing-unload-ack"
+  "switch-22" = "--ipc-connection-timeout=30"
+  "switch-21" = "--browser-test"
+  "switch-20" = "--use-fake-device-for-media-stream"
+  "switch-19" = "--disable-zero-browsers-open-for-tests"
+  "switch-18" = "--test-type=browser"
+  "switch-17" = "--disable-component-update"
+  "switch-16" = "--use-mock-keychain"
+  "switch-15" = "--disable-default-apps"
+  "switch-14" = "--no-default-browser-check"
+  "switch-13" = "--no-first-run"
+  "switch-12" = "--ignore-certificate-errors"
+  "switch-11" = "--disable-auto-reload"
+  "switch-10" = "--user-data-dir=/opt/s/w/itrrskh5od/scoped_dirbbkx2L/user_data"
+  "switch-9" = "--test-launcher-summary-output=/opt/s/w/io0rjnvz5w/output.json"
+  "switch-8" = "--test-launcher-retries-left=1"
+  "switch-7" = "--test-launcher-output=/opt/s/w/itrrskh5od/scoped_dirbbkx2L/resu"
+  "switch-6" = "--test-launcher-bot-mode"
+  "switch-5" = "--single-process-tests"
+  "switch-4" = "--gtest_filter=ThirdPartyCookieDeprecationObserverBrowserTest.Th"
+  "switch-3" = "--gtest_also_run_disabled_tests"
+  "switch-2" = "--disable-gpu-process-for-dx12-info-collection"
+  "switch-1" = "--cfi-diag=0"
+  "num-switches" = "35"
+  "commandline-disabled-feature-5" = "TrackingProtection3pcd"
+  "commandline-disabled-feature-4" = "TestFeatureForBrowserTest2"
+  "commandline-disabled-feature-3" = "RestartNetworkServiceUnsandboxedForFailedLaunch"
+  "commandline-disabled-feature-2" = "PreconnectToSearch"
+  "commandline-disabled-feature-1" = "HttpsUpgrades"
+  "commandline-enabled-feature-5" = "TestFeatureForBrowserTest1"
+  "commandline-enabled-feature-4" = "*TestBlinkFeatureDefault"
+  "commandline-enabled-feature-3" = "TPCDAdHeuristicSubframeRequestTagging<scoped_feature_list_trial_"
+  "commandline-enabled-feature-2" = "CookieDeprecationFacilitatedTesting<scoped_feature_list_trial_fo"
+  "commandline-enabled-feature-1" = "AdTagging"
+  "osarch" = "x86_64"
+  "pid" = "48392"
+  "ptype" = "browser"
+
+[0523/133719.956147:WARNING:crash_report_exception_handler.cc(235)] UniversalExceptionRaise: (os/kern) failure (5)

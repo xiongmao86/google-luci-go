@@ -1,0 +1,67 @@
+{
+    "duration": "3.861s",
+    "failureReason": {
+        "primaryErrorMessage": "org.chromium.net.test.EmbeddedTestServer$EmbeddedTestServerFailure: Failed to start serving using default handlers."
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-698fba3a110ae311/tests/ninja:%2F%2Fchrome%2Fandroid:chrome_public_test_apk%2Forg.chromium.chrome.browser.app.bookmarks.BookmarkTest%23testCannotSelectPartner/results/474d1fcf-00192",
+    "resultId": "474d1fcf-00192",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F698fba3a110ae311%2F%2B%2Flogcat_logcat_org.chromium.chrome.browser.app.bookmarks.BookmarkTest.testCannotSelectPartner_shard18_20240514T115338-UTC_FA83L1A02365>logcat</a></li>\n<li><a target=\"_blank\" href=https://storage.cloud.google.com/chromium-result-details/eb34cf4be48178aa9d91f003dab764dc66939c5e>post_test_screenshot</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Mobile"
+        },
+        {
+            "key": "os",
+            "value": "ANDROID"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457074"
+        },
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "chrome_public_test_apk on Android device Pixel 2"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "clank-dev@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner"
+        }
+    ],
+    "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457074"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/android/javatests/src/org/chromium/chrome/browser/app/bookmarks/BookmarkTest.java",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "org.chromium.chrome.browser.app.bookmarks.BookmarkTest#testCannotSelectPartner"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-pie-arm64-rel",
+            "device_os": "PQ3A.190801.002",
+            "device_type": "walleye",
+            "os": "Android",
+            "test_suite": "chrome_public_test_apk"
+        }
+    },
+    "variantHash": "1f05a35c44be6f93"
+}

@@ -1,0 +1,65 @@
+{
+    "duration": "9.007s",
+    "failureReason": {
+        "primaryErrorMessage": "java.lang.AssertionError: org.chromium.base.test.util.CriteriaNotSatisfiedException: org.chromium.base.test.util.CriteriaNotSatisfiedException: Focus change propagated\nExpected: is <true>\n     but: was <false>"
+    },
+    "name": "invocations/task-chromium-swarm.appspot.com-69ba8d3da4da1f11/tests/ninja:%2F%2Fchrome%2Fandroid:chrome_public_test_apk%2Forg.chromium.chrome.browser.NavigateTest%23testIntentFallbackRedirection/results/9192dd63-00136",
+    "resultId": "9192dd63-00136",
+    "status": "FAIL",
+    "summaryHtml": "<ul><li><a target=\"_blank\" href=https://luci-logdog.appspot.com/v/?s=chromium%2Fandroid%2Fswarming%2Flogcats%2F69ba8d3da4da1f11%2F%2B%2Flogcat_logcat_org.chromium.chrome.browser.NavigateTest.testIntentFallbackRedirection_shard2_20240522T192306-UTC_emulator-5554>logcat</a></li>\n<li><a target=\"_blank\" href=https://storage.cloud.google.com/chromium-result-details/29a7bdfb7c409dd8eb9ea4e4c86d65f7f91aaa26>post_test_screenshot</a></li></ul><text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Mobile"
+        },
+        {
+            "key": "os",
+            "value": "ANDROID"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457074"
+        },
+        {
+            "key": "raw_status",
+            "value": "FAILURE"
+        },
+        {
+            "key": "step_name",
+            "value": "chrome_public_test_apk on Ubuntu-22.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "android"
+        },
+        {
+            "key": "team_email",
+            "value": "clank-dev@google.com"
+        },
+        {
+            "key": "test_name",
+            "value": "org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection"
+        }
+    ],
+    "testId": "ninja://chrome/android:chrome_public_test_apk/org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457074"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/android/javatests/src/org/chromium/chrome/browser/NavigateTest.java",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "org.chromium.chrome.browser.NavigateTest#testIntentFallbackRedirection"
+    },
+    "variant": {
+        "def": {
+            "builder": "android-12l-x64-dbg-tests",
+            "os": "Ubuntu-22.04",
+            "test_suite": "chrome_public_test_apk"
+        }
+    },
+    "variantHash": "359dcabdb2bd6ffc"
+}

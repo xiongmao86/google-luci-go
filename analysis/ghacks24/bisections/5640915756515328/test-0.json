@@ -1,0 +1,83 @@
+{
+    "duration": "2.626s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69da6257c1fc5c11/tests/ninja:%2F%2Fchrome%2Ftest:interactive_ui_tests%2FPasswordManagerInteractiveTest.ChangePwdFormFieldsCleared/results/581d9e18-00570",
+    "resultId": "581d9e18-00570",
+    "status": "CRASH",
+    "summaryHtml": "<p><text-artifact artifact-id=\"snippet\" /></p>",
+    "tags": [
+        {
+            "key": "gtest_global_tag",
+            "value": "CPU_64_BITS"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "MODE_RELEASE"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_LINUX"
+        },
+        {
+            "key": "gtest_global_tag",
+            "value": "OS_POSIX"
+        },
+        {
+            "key": "gtest_status",
+            "value": "CRASH"
+        },
+        {
+            "key": "lossless_snippet",
+            "value": "true"
+        },
+        {
+            "key": "monorail_component",
+            "value": "UI>Browser>Passwords"
+        },
+        {
+            "key": "orig_format",
+            "value": "chromium_gtest"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1457410"
+        },
+        {
+            "key": "step_name",
+            "value": "interactive_ui_tests on Ubuntu-20.04"
+        },
+        {
+            "key": "target_platform",
+            "value": "linux"
+        },
+        {
+            "key": "team_email",
+            "value": "chromium-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "PasswordManagerInteractiveTest.ChangePwdFormFieldsCleared"
+        }
+    ],
+    "testId": "ninja://chrome/test:interactive_ui_tests/PasswordManagerInteractiveTest.ChangePwdFormFieldsCleared",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1457410"
+            }
+        },
+        "location": {
+            "fileName": "//chrome/browser/password_manager/password_manager_interactive_uitest.cc",
+            "line": 469,
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "PasswordManagerInteractiveTest.ChangePwdFormFieldsCleared"
+    },
+    "variant": {
+        "def": {
+            "builder": "Linux MSan Tests",
+            "os": "Ubuntu-20.04",
+            "test_suite": "interactive_ui_tests"
+        }
+    },
+    "variantHash": "69a256163bdab303"
+}

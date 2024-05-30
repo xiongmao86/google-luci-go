@@ -1,0 +1,42 @@
+[ RUN      ] Chunked/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/0
+[76682:259:0521/071653.573861:WARNING:chrome_main_delegate.cc(742)] This is Chrome version 127.0.6493.0 (not a warning)
+[76682:259:0521/071653.706610:WARNING:field_trial_util.cc(104)] Field trial config study skipped: PreconnectToSearchDesktop.EnabledWithStartupDelayForegroundOnly (some of its features are already overridden)
+[76682:259:0521/071653.779227:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.devicetrust
+[76682:259:0521/071653.804475:WARNING:browser_management_service.cc(128)] EnterpriseLogoUrl fetch failed with error code -1 and MIME type 
+Warning: SetDeviceLostCallback is deprecated. Pass the callback in the device descriptor instead.
+[76682:33027:0521/071654.676533:ERROR:unexportable_key_mac.mm(348)] Unexportable keys unavailable because keychain-access-group entitlement missing or incorrect. Expected value: .org.chromium.Chromium.unexportable-keys
+[76682:259:0521/071654.862823:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy BrowsingDataLifetime automatically disabled the following sync types: autofill, payments
+[76682:259:0521/071654.863151:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy BrowsingDataLifetime automatically disabled the following sync types: autofill, payments
+[76682:259:0521/071654.865016:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy BrowsingDataLifetime automatically disabled the following sync types: autofill, payments
+[76682:259:0521/071654.865250:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy BrowsingDataLifetime automatically disabled the following sync types: autofill, payments
+[76682:259:0521/071654.880636:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy ClearBrowsingDataOnExitList automatically disabled the following sync types: autofill, payments
+[76682:259:0521/071654.880971:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy ClearBrowsingDataOnExitList automatically disabled the following sync types: autofill, payments
+[76682:259:0521/071654.882723:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy ClearBrowsingDataOnExitList automatically disabled the following sync types: autofill, payments
+[76682:259:0521/071654.883032:INFO:browsing_data_lifetime_policy_handler.cc(90)] The policy ClearBrowsingDataOnExitList automatically disabled the following sync types: autofill, payments
+../../components/policy/core/browser/policy_pref_mapping_test.cc:747: Failure
+Value of: pref
+  Actual: false
+Expected: true
+Pref extensible_enterprise_sso.enabled not registered
+Google Test trace:
+../../components/policy/core/browser/policy_pref_mapping_test.cc:728: Pref: extensible_enterprise_sso.enabled
+../../components/policy/core/browser/policy_pref_mapping_test.cc:710: Mapping test index 0
+../../components/policy/core/browser/policy_pref_mapping_test.cc:690: Policy name: ExtensibleEnterpriseSSOEnabled
+Stack trace:
+0   browser_tests                       0x00000001103e5092 policy::VerifyPolicyToPrefMappings(base::FilePath const&, PrefService*, PrefService*, PrefService*, policy::MockConfigurationPolicyProvider*, policy::PrefMappingChunkInfo*) + 7442
+1   browser_tests                       0x000000010de765a1 policy::ChunkedPolicyPrefsTest_PolicyToPrefsMapping_Test::RunTestOnMainThread() + 209
+2   browser_tests                       0x000000011628ad74 content::BrowserTestBase::ProxyRunTestOnMainThreadLoop() + 932
+3   browser_tests                       0x000000011350b70a content::BrowserMainLoop::InterceptMainMessageLoopRun() + 90
+4   browser_tests                       0x000000011350b783 content::BrowserMainLoop::RunMainMessageLoop() + 19
+5   browser_tests                       0x000000011350d2b2 content::BrowserMainRunnerImpl::Run() + 18
+6   browser_tests                       0x0000000113508886 content::BrowserMain(content::MainFunctionParams) + 150
+7   browser_tests                       0x0000000114c1761a content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) + 170
+8   browser_tests                       0x0000000114c186dc content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) + 284
+9   browser_tests                       0x0000000114c18546 content::ContentMainRunnerImpl::Run() + 758
+10  browser_tests                       0x0000000114c16d1c content::RunContentProcess(content::ContentMainParams, content::ContentMainRunner*) + 1740
+11  browser_tests                       0x0000000114c16ee8 content::ContentMain(content::ContentMainParams) + 136
+12  browser_tests                       0x000000011628a20b content::BrowserTestBase::SetUp() + 1995
+13  browser_tests                       0x00000001154cd578 InProcessBrowserTest::SetUp() + 392
+
+[76682:259:0521/071655.081625:WARNING:pref_notifier_impl.cc(41)] Pref observer for media_router.cast_allow_all_ips found at shutdown.
+[  FAILED  ] Chunked/ChunkedPolicyPrefsTest.PolicyToPrefsMapping/0, where GetParam() = 0 (7941 ms)

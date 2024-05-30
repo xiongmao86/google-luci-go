@@ -1,0 +1,113 @@
+{
+    "duration": "1.298733s",
+    "name": "invocations/task-chromium-swarm.appspot.com-69b91a18645ac311/tests/ninja:%2F%2F:blink_wpt_tests%2Fexternal%2Fwpt%2Fservice-workers%2Fidlharness.https.any.sharedworker.html/results/849f7602-03642",
+    "resultId": "849f7602-03642",
+    "status": "FAIL",
+    "summaryHtml": "<h3>command</h3><p><text-artifact artifact-id=\"command\" /></p>",
+    "tags": [
+        {
+            "key": "monorail_component",
+            "value": "Blink>ServiceWorker"
+        },
+        {
+            "key": "public_buganizer_component",
+            "value": "1456150"
+        },
+        {
+            "key": "raw_typ_expectation",
+            "value": "Pass"
+        },
+        {
+            "key": "step_name",
+            "value": "blink_wpt_tests (experimental) on Windows-11"
+        },
+        {
+            "key": "target_platform",
+            "value": "win"
+        },
+        {
+            "key": "team_email",
+            "value": "worker-dev@chromium.org"
+        },
+        {
+            "key": "test_name",
+            "value": "external/wpt/service-workers/idlharness.https.any.sharedworker.html"
+        },
+        {
+            "key": "typ_tag",
+            "value": "arm64"
+        },
+        {
+            "key": "typ_tag",
+            "value": "release"
+        },
+        {
+            "key": "typ_tag",
+            "value": "win"
+        },
+        {
+            "key": "typ_tag",
+            "value": "win11-arm64"
+        },
+        {
+            "key": "web_tests_base_timeout",
+            "value": "6"
+        },
+        {
+            "key": "web_tests_device_failed",
+            "value": "False"
+        },
+        {
+            "key": "web_tests_flag_specific_config_name"
+        },
+        {
+            "key": "web_tests_result_type",
+            "value": "FAIL"
+        },
+        {
+            "key": "web_tests_test_type",
+            "value": "text"
+        },
+        {
+            "key": "web_tests_test_was_slow",
+            "value": "false"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "NeverFixTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "SlowTests"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "StaleTestExpectations"
+        },
+        {
+            "key": "web_tests_used_expectations_file",
+            "value": "TestExpectations"
+        }
+    ],
+    "testId": "ninja://:blink_wpt_tests/external/wpt/service-workers/idlharness.https.any.sharedworker.html",
+    "testMetadata": {
+        "bugComponent": {
+            "issueTracker": {
+                "componentId": "1456150"
+            }
+        },
+        "location": {
+            "fileName": "//third_party/blink/web_tests/external/wpt/service-workers/idlharness.https.any.js",
+            "repo": "https://chromium.googlesource.com/chromium/src"
+        },
+        "name": "external/wpt/service-workers/idlharness.https.any.sharedworker.html"
+    },
+    "variant": {
+        "def": {
+            "builder": "win11-arm64-rel-tests",
+            "os": "Windows-11",
+            "test_suite": "blink_wpt_tests"
+        }
+    },
+    "variantHash": "ee7ed2231ecfebc6"
+}

@@ -1,0 +1,503 @@
+{
+    "analysisId": "5735239328464896",
+    "builder": {
+        "bucket": "ci",
+        "builder": "mac14-arm64-rel-tests",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-27T09:04:41.240884Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "ae4e787bf1e5242599a1465079d29909377fdd67",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionType": "NO_ACTION",
+                "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+            }
+        ],
+        "reviewTitle": "Fix DedicatedWorker Ablation study",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5565284",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8746792485620724929",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7d8ff0113f532d27bd40ad00c596561be663cc0f",
+                    "position": 1306270,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T10:27:57.736412Z",
+                "endTime": "2024-05-27T12:53:12.673815Z",
+                "index": "17",
+                "reportTime": "2024-05-27T12:52:11.530040Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T12:20:16.506434Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8746792486493731601",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ae4e787bf1e5242599a1465079d29909377fdd67",
+                    "position": 1306271,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T10:27:56.903175Z",
+                "endTime": "2024-05-27T13:02:09.359661Z",
+                "index": "16",
+                "reportTime": "2024-05-27T13:01:05.529252Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "unexpectedCount": "1",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T12:29:36.886193Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "4c6db788f16af70736c95b7ebdd638efbda1827d",
+        "position": 1306287,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-27T13:01:05.786764Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "4c6db788f16af70736c95b7ebdd638efbda1827d",
+                    "commitTime": "2024-05-27T06:56:02Z",
+                    "position": "1306287",
+                    "reviewTitle": "Roll Chrome Mac Arm PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5572997"
+                },
+                {
+                    "commit": "8422948f2425a09c5297c9ff42db8624539a587e",
+                    "commitTime": "2024-05-27T06:52:29Z",
+                    "position": "1306286",
+                    "reviewTitle": "Attempt to de-flake network request test",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569754"
+                },
+                {
+                    "commit": "92bff0fd7f0b850d26088ae5d16aab4b1ff4779b",
+                    "commitTime": "2024-05-27T06:50:10Z",
+                    "position": "1306285",
+                    "reviewTitle": "[skyvault] Display error when no volumes",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537890"
+                },
+                {
+                    "commit": "ac757115797ed4810a19391b695afffcb00610f6",
+                    "commitTime": "2024-05-27T06:47:15Z",
+                    "position": "1306284",
+                    "reviewTitle": "[text-box-trim] Make `ClearanceAfterLine()` optional",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5564483"
+                },
+                {
+                    "commit": "a8b62052499bac8422ba30f3e18cc0961f5d2c66",
+                    "commitTime": "2024-05-27T06:43:10Z",
+                    "position": "1306283",
+                    "reviewTitle": "extensions: Use base::expected Schema::Parse in storage schema",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5563905"
+                },
+                {
+                    "commit": "c68965a54378be34bd98c846982f96d2f4b88c2a",
+                    "commitTime": "2024-05-27T06:34:28Z",
+                    "position": "1306282",
+                    "reviewTitle": "[Autofill] Move Autofill settings metrics into own file",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569602"
+                },
+                {
+                    "commit": "0ce8d27df9e1acd40b254d2d0eeab55427da75c8",
+                    "commitTime": "2024-05-27T06:27:57Z",
+                    "position": "1306281",
+                    "reviewTitle": "Remove DanglingUntriaged from QuicHttpStream::request_body_stream_.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568379"
+                },
+                {
+                    "commit": "59d89694397c961426fff8c1102b5e64da0d33e2",
+                    "commitTime": "2024-05-27T06:26:14Z",
+                    "position": "1306280",
+                    "reviewTitle": "Fix DanglingUntriaged pointer in QuicChromiumPacketWriter",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570148"
+                },
+                {
+                    "commit": "189a10bd6aaf95e3e2462c6ca1101d20407c6b84",
+                    "commitTime": "2024-05-27T06:21:04Z",
+                    "position": "1306279",
+                    "reviewTitle": "Fix DanglingUntriaged pointer in DhcpPacFileFetcherWin.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570506"
+                },
+                {
+                    "commit": "3359585a9ea3dff8c3e17d134217a878b96dd5db",
+                    "commitTime": "2024-05-27T06:15:57Z",
+                    "position": "1306278",
+                    "reviewTitle": "Fix DanglingUntriaged pointer in net::WebSocket.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5570147"
+                },
+                {
+                    "commit": "5b46e9b163f5d816a717584739fae2e6dbd9b626",
+                    "commitTime": "2024-05-27T06:14:09Z",
+                    "position": "1306277",
+                    "reviewTitle": "Remove DanglingUntriaged from NetworkErrorLoggingService.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569503"
+                },
+                {
+                    "commit": "0ad744f0507cb7ee3855b31c1417595b6eb9b720",
+                    "commitTime": "2024-05-27T06:12:18Z",
+                    "position": "1306276",
+                    "reviewTitle": "Move InputMethod{ApiOperation,ID2} metric enums to input/enums.xml.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569874"
+                },
+                {
+                    "commit": "a00f94d33564d3a7efa198d9546d81b9f4f4dc2c",
+                    "commitTime": "2024-05-27T06:07:18Z",
+                    "position": "1306275",
+                    "reviewTitle": "Roll Skia from 0ac91408b96a to 33234e7c2072 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5572750"
+                },
+                {
+                    "commit": "40f218210e76764a38763fb83f22e232949d6553",
+                    "commitTime": "2024-05-27T06:04:52Z",
+                    "position": "1306274",
+                    "reviewTitle": "Revert \"[FedCM] Fix disappearing globe icon on button flow modal\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569797"
+                },
+                {
+                    "commit": "482201da1eb4977599f915d9d59ff4a6c7e51814",
+                    "commitTime": "2024-05-27T06:03:50Z",
+                    "position": "1306273",
+                    "reviewTitle": "Roll Depot Tools from 7d95eb2eb054 to 450c36420de2 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5572877"
+                },
+                {
+                    "commit": "ce744fa2d677e86e147c6699763f09f758c9d40e",
+                    "commitTime": "2024-05-27T06:02:56Z",
+                    "position": "1306272",
+                    "reviewTitle": "Roll Chromium Variations from dc0ef3e8f36c to 3089fe39cf34 (8 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5572753"
+                },
+                {
+                    "commit": "ae4e787bf1e5242599a1465079d29909377fdd67",
+                    "commitTime": "2024-05-27T06:00:03Z",
+                    "position": "1306271",
+                    "reviewTitle": "Fix DedicatedWorker Ablation study",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5565284"
+                },
+                {
+                    "commit": "7d8ff0113f532d27bd40ad00c596561be663cc0f",
+                    "commitTime": "2024-05-27T05:55:21Z",
+                    "position": "1306270",
+                    "reviewTitle": "Media app: Populate the pdfMahi flag in Media app's load time data.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5569364"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "cfaac78f7406ba6265963589e99435d8e216de70",
+                "commitTime": "2024-05-27T05:46:00Z",
+                "position": "1306269",
+                "reviewTitle": "[Files]: Minor code cleanup; use size_t",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5568897"
+            }
+        },
+        "endTime": "2024-05-27T10:27:56.613498Z",
+        "reruns": [
+            {
+                "bbid": "8746797719041081169",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "c68965a54378be34bd98c846982f96d2f4b88c2a",
+                    "position": 1306282,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T09:04:46.757640Z",
+                "endTime": "2024-05-27T10:02:18.766464Z",
+                "index": "5",
+                "reportTime": "2024-05-27T10:01:21.353686Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "unexpectedCount": "1",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T09:53:19.370275Z"
+            },
+            {
+                "bbid": "8746797718296481233",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "a00f94d33564d3a7efa198d9546d81b9f4f4dc2c",
+                    "position": 1306275,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T09:04:47.467081Z",
+                "endTime": "2024-05-27T10:03:13.441593Z",
+                "index": "12",
+                "reportTime": "2024-05-27T10:02:19.127235Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "unexpectedCount": "1",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T09:54:26.268520Z"
+            },
+            {
+                "bbid": "8746794159318164673",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "3359585a9ea3dff8c3e17d134217a878b96dd5db",
+                    "position": 1306278,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T10:01:21.574817Z",
+                "endTime": "2024-05-27T10:11:33.815870Z",
+                "index": "9",
+                "reportTime": "2024-05-27T10:10:38.859813Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "unexpectedCount": "1",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T10:02:27.595869Z"
+            },
+            {
+                "bbid": "8746794098777458577",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ce744fa2d677e86e147c6699763f09f758c9d40e",
+                    "position": 1306272,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T10:02:19.310480Z",
+                "endTime": "2024-05-27T10:12:01.816561Z",
+                "index": "15",
+                "reportTime": "2024-05-27T10:11:07.911037Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "unexpectedCount": "1",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T10:03:22.121327Z"
+            },
+            {
+                "bbid": "8746793574726887249",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "482201da1eb4977599f915d9d59ff4a6c7e51814",
+                    "position": 1306273,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T10:10:39.083200Z",
+                "endTime": "2024-05-27T10:20:22.856831Z",
+                "index": "14",
+                "reportTime": "2024-05-27T10:19:30.875796Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "unexpectedCount": "1",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T10:11:42.349795Z"
+            },
+            {
+                "bbid": "8746793544280841025",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "7d8ff0113f532d27bd40ad00c596561be663cc0f",
+                    "position": 1306270,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T10:11:08.119611Z",
+                "endTime": "2024-05-27T10:20:38.716348Z",
+                "index": "17",
+                "reportTime": "2024-05-27T10:19:44.544593Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T10:12:10.032635Z"
+            },
+            {
+                "bbid": "8746793016889581169",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "ae4e787bf1e5242599a1465079d29909377fdd67",
+                    "position": 1306271,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-27T10:19:31.078604Z",
+                "endTime": "2024-05-27T10:28:52.109953Z",
+                "index": "16",
+                "reportTime": "2024-05-27T10:27:56.453530Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                            "unexpectedCount": "1",
+                            "variantHash": "fd4ea9131c944098"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-27T10:20:31.344124Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-27T09:04:41.669566Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "ae4e787bf1e5242599a1465079d29909377fdd67",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionType": "NO_ACTION",
+                    "inactionReason": "TEST_NO_LONGER_UNEXPECTED"
+                }
+            ],
+            "reviewTitle": "Fix DedicatedWorker Ablation study",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5565284",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8746792485620724929",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "7d8ff0113f532d27bd40ad00c596561be663cc0f",
+                        "position": 1306270,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-27T10:27:57.736412Z",
+                    "endTime": "2024-05-27T12:53:12.673815Z",
+                    "index": "17",
+                    "reportTime": "2024-05-27T12:52:11.530040Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                                "variantHash": "fd4ea9131c944098"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-27T12:20:16.506434Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8746792486493731601",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "ae4e787bf1e5242599a1465079d29909377fdd67",
+                        "position": 1306271,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-27T10:27:56.903175Z",
+                    "endTime": "2024-05-27T13:02:09.359661Z",
+                    "index": "16",
+                    "reportTime": "2024-05-27T13:01:05.529252Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+                                "unexpectedCount": "1",
+                                "variantHash": "fd4ea9131c944098"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-27T12:29:36.886193Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8746804973123905489",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "cfaac78f7406ba6265963589e99435d8e216de70",
+        "position": 1306269,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-27T09:04:41.489654Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-27T07:00:00Z",
+            "testId": "ninja://:blink_web_tests/inspector-protocol/debugger/debugger-evaluate-in-worker-while-pause-in-page.js",
+            "variant": {
+                "def": {
+                    "builder": "mac14-arm64-rel-tests",
+                    "os": "Mac-14",
+                    "test_suite": "blink_web_tests"
+                }
+            },
+            "variantHash": "fd4ea9131c944098"
+        }
+    ]
+}

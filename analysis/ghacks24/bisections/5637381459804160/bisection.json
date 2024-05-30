@@ -1,0 +1,831 @@
+{
+    "analysisId": "5637381459804160",
+    "builder": {
+        "bucket": "ci",
+        "builder": "android-chrome-pie-x86-wpt-android-specific",
+        "project": "chromium"
+    },
+    "createdTime": "2024-05-16T18:34:37.391524Z",
+    "culprit": {
+        "commit": {
+            "host": "chromium.googlesource.com",
+            "id": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+            "project": "chromium/src",
+            "ref": "refs/heads/main"
+        },
+        "culpritAction": [
+            {
+                "actionTime": "2024-05-16T19:55:02.324624Z",
+                "actionType": "CULPRIT_CL_COMMENTED"
+            }
+        ],
+        "reviewTitle": "Import wpt@044beefe2fe9706c899bd503c5953abf07546fc0",
+        "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543561",
+        "verificationDetails": {
+            "parentRerun": {
+                "bbid": "8747754826951435569",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e2ceffa474f0d613e59c820249bd7b3401f8bb19",
+                    "position": 1301989,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T19:31:57.525104Z",
+                "endTime": "2024-05-16T19:50:30.900112Z",
+                "index": "31",
+                "reportTime": "2024-05-16T19:50:16.851365Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T19:32:04.193627Z"
+            },
+            "status": "CONFIRMED_CULPRIT",
+            "suspectRerun": {
+                "bbid": "8747754827557707361",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+                    "position": 1301990,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T19:31:56.947029Z",
+                "endTime": "2024-05-16T19:55:14.062318Z",
+                "index": "30",
+                "reportTime": "2024-05-16T19:54:55.733633Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T19:32:03.623079Z"
+            }
+        }
+    },
+    "endCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+        "position": 1302020,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "endTime": "2024-05-16T19:54:55.990216Z",
+    "nthSectionResult": {
+        "blameList": {
+            "commits": [
+                {
+                    "commit": "320c36778fac00a27a4fc4eb5bb915e8cc37ae01",
+                    "commitTime": "2024-05-16T16:47:05Z",
+                    "position": "1302020",
+                    "reviewTitle": "[SurfacePolish][CleanUp] Clean up surface polish code for Start and NTP layout params and background.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538693"
+                },
+                {
+                    "commit": "436c1fe88b64ca0dbb4e3a9eae74dcbebd14e4a5",
+                    "commitTime": "2024-05-16T16:46:27Z",
+                    "position": "1302019",
+                    "reviewTitle": "Add field trial config for TabStateFlatBuffer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545037"
+                },
+                {
+                    "commit": "f8ee23e2c7230bd3dd470c27e9a9cc07433f428a",
+                    "commitTime": "2024-05-16T16:42:24Z",
+                    "position": "1302018",
+                    "reviewTitle": "[Tab Switcher][Hub] Don't show messages when the pane is not visible",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540038"
+                },
+                {
+                    "commit": "98de754b9757e9756ddd7e6c7acae14055968791",
+                    "commitTime": "2024-05-16T16:41:29Z",
+                    "position": "1302017",
+                    "reviewTitle": "Add an end-to-end test of HeapProfilerController in child processes.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538669"
+                },
+                {
+                    "commit": "b04f83dbf5e97616b808947da59e273d121fee14",
+                    "commitTime": "2024-05-16T16:41:18Z",
+                    "position": "1302016",
+                    "reviewTitle": "Stop modifying selection colors: Launch",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544378"
+                },
+                {
+                    "commit": "a3bfdce9c069163767e251b986bf392aace17b02",
+                    "commitTime": "2024-05-16T16:40:18Z",
+                    "position": "1302015",
+                    "reviewTitle": "Map invalidation sets back to selectors for tracing",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5540914"
+                },
+                {
+                    "commit": "437c6a7c57d2549f600a9bcdfb49d965016ff24b",
+                    "commitTime": "2024-05-16T16:37:45Z",
+                    "position": "1302014",
+                    "reviewTitle": "Start with first authentication method pre-selected.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5531834"
+                },
+                {
+                    "commit": "c6aa54ded227962b553c12d14d284cb0793b4323",
+                    "commitTime": "2024-05-16T16:37:32Z",
+                    "position": "1302013",
+                    "reviewTitle": "pine: Containers that should be animated in unlock screen containers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539005"
+                },
+                {
+                    "commit": "71554d0a3849d582117e3983ce86a1a3a5af0340",
+                    "commitTime": "2024-05-16T16:35:30Z",
+                    "position": "1302012",
+                    "reviewTitle": "Add missing `const` qualifiers",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544957"
+                },
+                {
+                    "commit": "78c67a18d9719605108d98f6f8f85bffac6cc023",
+                    "commitTime": "2024-05-16T16:32:55Z",
+                    "position": "1302011",
+                    "reviewTitle": "Update Sign-in Screen Test Extension to MV3",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527131"
+                },
+                {
+                    "commit": "5ed65dece0c87de450273fc72e76a89ae9d20b67",
+                    "commitTime": "2024-05-16T16:32:09Z",
+                    "position": "1302010",
+                    "reviewTitle": "Roll Chrome Android ARM64 PGO Profile",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544901"
+                },
+                {
+                    "commit": "95b2ed176100c28f8c9ca28060d1a0c6762e521c",
+                    "commitTime": "2024-05-16T16:31:19Z",
+                    "position": "1302009",
+                    "reviewTitle": "[lensoverlay] Add source query parameter",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5539630"
+                },
+                {
+                    "commit": "7ba76700f98a8fcac1e251951344c8aa90860aa9",
+                    "commitTime": "2024-05-16T16:30:51Z",
+                    "position": "1302008",
+                    "reviewTitle": "Cleanup requestFinishedListener call",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538219"
+                },
+                {
+                    "commit": "c2da0a5be9988903bc3934f4560086ad63cd8c83",
+                    "commitTime": "2024-05-16T16:29:51Z",
+                    "position": "1302007",
+                    "reviewTitle": "Raise error when token expiry is beyond supported range",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5538757"
+                },
+                {
+                    "commit": "176ab936d9235da3d59b771567a16e2b2be9276e",
+                    "commitTime": "2024-05-16T16:29:44Z",
+                    "position": "1302006",
+                    "reviewTitle": "Reland \"Change machine statistics names to constexpr\"",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541739"
+                },
+                {
+                    "commit": "1690b9964281b39e771d3be8884d89f547907b56",
+                    "commitTime": "2024-05-16T16:26:59Z",
+                    "position": "1302005",
+                    "reviewTitle": "[TSLO] Avoid kicking off transition before control container layout",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542789"
+                },
+                {
+                    "commit": "672e58b15282c20e2bc894c202183eb0dae85d86",
+                    "commitTime": "2024-05-16T16:26:36Z",
+                    "position": "1302004",
+                    "reviewTitle": "Roll clank/internal/apps from 80eb3ef0928e to b0e3f3057c97 (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5545125"
+                },
+                {
+                    "commit": "3f339607e303ee7184e3738ddf934264d1991087",
+                    "commitTime": "2024-05-16T16:25:29Z",
+                    "position": "1302003",
+                    "reviewTitle": "Replace RunLoop with TestFuture in c/b/ash/crosapi/ [Part 2]",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537929"
+                },
+                {
+                    "commit": "ea082e096e240a8be3c45db31b20b810047e7f12",
+                    "commitTime": "2024-05-16T16:21:45Z",
+                    "position": "1302002",
+                    "reviewTitle": "Roll Help App from LahA7KBiariHlcVMa... to IrldqhI9fm0-uieXg...",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544899"
+                },
+                {
+                    "commit": "f964f07fc95d67e79109c8175a71962d84d8e9d1",
+                    "commitTime": "2024-05-16T16:20:46Z",
+                    "position": "1302001",
+                    "reviewTitle": "Roll clank/internal/apps from fc1c0897381a to 80eb3ef0928e (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544913"
+                },
+                {
+                    "commit": "c285aaf0115c0eedc74ce2ded59ad724493a6e6a",
+                    "commitTime": "2024-05-16T16:20:07Z",
+                    "position": "1302000",
+                    "reviewTitle": "[WebUI][Code health] Remove |return| from |chrome.send()| calls",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543932"
+                },
+                {
+                    "commit": "77aabbf9d16757384c9f2d23dc4ff56f7f16f9e8",
+                    "commitTime": "2024-05-16T16:16:19Z",
+                    "position": "1301999",
+                    "reviewTitle": "Roll WebRTC from b25c747d5d31 to a45c7056adf0 (2 revisions)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544238"
+                },
+                {
+                    "commit": "58180aed70e44030d0f77ad960db0399a714718a",
+                    "commitTime": "2024-05-16T16:14:08Z",
+                    "position": "1301998",
+                    "reviewTitle": "embedder_support::InputStream: avoid lots of small intermediate copies",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527065"
+                },
+                {
+                    "commit": "431bc75b5ed00450944ced1d0a2e18c58d92c50e",
+                    "commitTime": "2024-05-16T16:14:01Z",
+                    "position": "1301997",
+                    "reviewTitle": "Roll Platform Experience Win from 3d27dce97613 to 203bb990e01a (1 revision)",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544290"
+                },
+                {
+                    "commit": "e44659bc1b2f5d982c7d3c845739ebe0a4e75413",
+                    "commitTime": "2024-05-16T16:12:21Z",
+                    "position": "1301996",
+                    "reviewTitle": "[visited_url_ranking] History fetcher - Wire app_id field",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541741"
+                },
+                {
+                    "commit": "57a6b27f5de8fe24668ac69ebfb06d52cda6edeb",
+                    "commitTime": "2024-05-16T16:11:19Z",
+                    "position": "1301995",
+                    "reviewTitle": "Add extensible enterprise SSO feature flag on Mac",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5537925"
+                },
+                {
+                    "commit": "5ce8f4194225090d1f1bc2694cd84b1b72ccd003",
+                    "commitTime": "2024-05-16T16:09:30Z",
+                    "position": "1301994",
+                    "reviewTitle": "Fix several cases of too much browsing data being deleted by accident.",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5527934"
+                },
+                {
+                    "commit": "c7ff46b506ac3a5a1c5be29b62bd55f8d48e0c67",
+                    "commitTime": "2024-05-16T16:09:21Z",
+                    "position": "1301993",
+                    "reviewTitle": "views: gently tidy DialogClientView",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542352"
+                },
+                {
+                    "commit": "528fec177f028c1bd6774f2f55f33eb09c1e96b9",
+                    "commitTime": "2024-05-16T16:06:59Z",
+                    "position": "1301992",
+                    "reviewTitle": "Add condition that Block All 3p cookies must also be set in the TP settings to block the PS Ads Dialog",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5535364"
+                },
+                {
+                    "commit": "e3af93da40f5f4d5bb02338c85753dea45b5bd72",
+                    "commitTime": "2024-05-16T16:06:13Z",
+                    "position": "1301991",
+                    "reviewTitle": "kiosk: Create browser tests for NewWindowsInKioskAllowed",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543931"
+                },
+                {
+                    "commit": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+                    "commitTime": "2024-05-16T16:05:51Z",
+                    "position": "1301990",
+                    "reviewTitle": "Import wpt@044beefe2fe9706c899bd503c5953abf07546fc0",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543561"
+                },
+                {
+                    "commit": "e2ceffa474f0d613e59c820249bd7b3401f8bb19",
+                    "commitTime": "2024-05-16T16:03:41Z",
+                    "position": "1301989",
+                    "reviewTitle": "Migrate in-session confirm password dialog to class-based syntax",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5541792"
+                },
+                {
+                    "commit": "976974f2ac7d7c4cdd129fec8b36d4b573a1479d",
+                    "commitTime": "2024-05-16T16:02:27Z",
+                    "position": "1301988",
+                    "reviewTitle": "in_process_fuzzers: single process mode libfuzzer",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542427"
+                },
+                {
+                    "commit": "b552ff764337053a87a5ddeff82b082893210f48",
+                    "commitTime": "2024-05-16T16:02:18Z",
+                    "position": "1301987",
+                    "reviewTitle": "[iOS] Signin state needs to trigger reauth dialog",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5499305"
+                },
+                {
+                    "commit": "b066d53be5d561b3536bb6eff5658896fa4e7587",
+                    "commitTime": "2024-05-16T15:58:54Z",
+                    "position": "1301986",
+                    "reviewTitle": "[LHS] Fix blocked on system level overrides in-use indicator",
+                    "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5542426"
+                }
+            ],
+            "lastPassCommit": {
+                "commit": "c4141e8a430321f72e9650c1fb16d19088272864",
+                "commitTime": "2024-05-16T15:57:01Z",
+                "position": "1301985",
+                "reviewTitle": "Add agale as metrics reviewer",
+                "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5544937"
+            }
+        },
+        "endTime": "2024-05-16T19:31:56.580041Z",
+        "reruns": [
+            {
+                "bbid": "8747758423444389489",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "95b2ed176100c28f8c9ca28060d1a0c6762e521c",
+                    "position": 1302009,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:34:47.642195Z",
+                "endTime": "2024-05-16T19:12:45.522530Z",
+                "index": "11",
+                "reportTime": "2024-05-16T19:12:21.510525Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:35:05.632416Z"
+            },
+            {
+                "bbid": "8747758422377846865",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "431bc75b5ed00450944ced1d0a2e18c58d92c50e",
+                    "position": 1301997,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T18:34:48.659861Z",
+                "endTime": "2024-05-16T19:07:10.397925Z",
+                "index": "23",
+                "reportTime": "2024-05-16T19:06:52.566999Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T18:35:17.074485Z"
+            },
+            {
+                "bbid": "8747756404728108865",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e3af93da40f5f4d5bb02338c85753dea45b5bd72",
+                    "position": 1301991,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T19:06:52.840750Z",
+                "endTime": "2024-05-16T19:16:06.824462Z",
+                "index": "29",
+                "reportTime": "2024-05-16T19:15:49.585029Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T19:07:19.842029Z"
+            },
+            {
+                "bbid": "8747756059758563121",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "5ce8f4194225090d1f1bc2694cd84b1b72ccd003",
+                    "position": 1301994,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T19:12:21.829395Z",
+                "endTime": "2024-05-16T19:22:09.779465Z",
+                "index": "26",
+                "reportTime": "2024-05-16T19:21:53.594046Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T19:12:53.482792Z"
+            },
+            {
+                "bbid": "8747755841657893265",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "976974f2ac7d7c4cdd129fec8b36d4b573a1479d",
+                    "position": 1301988,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T19:15:49.826679Z",
+                "endTime": "2024-05-16T19:24:12.866975Z",
+                "index": "32",
+                "reportTime": "2024-05-16T19:23:57.111485Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T19:16:14.986591Z"
+            },
+            {
+                "bbid": "8747755460042668561",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "e2ceffa474f0d613e59c820249bd7b3401f8bb19",
+                    "position": 1301989,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T19:21:53.762138Z",
+                "endTime": "2024-05-16T19:30:39.479924Z",
+                "index": "31",
+                "reportTime": "2024-05-16T19:30:23.169129Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_PASSED",
+                    "results": [
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "expectedCount": "1",
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T19:22:18.677236Z"
+            },
+            {
+                "bbid": "8747755330516976017",
+                "commit": {
+                    "host": "chromium.googlesource.com",
+                    "id": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+                    "position": 1301990,
+                    "project": "chromium/src",
+                    "ref": "refs/heads/main"
+                },
+                "createTime": "2024-05-16T19:23:57.288817Z",
+                "endTime": "2024-05-16T19:32:12.043767Z",
+                "index": "30",
+                "reportTime": "2024-05-16T19:31:56.376266Z",
+                "rerunResult": {
+                    "rerunStatus": "RERUN_STATUS_FAILED",
+                    "results": [
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        },
+                        {
+                            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "96e62c1748ff769c"
+                        },
+                        {
+                            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                            "unexpectedCount": "1",
+                            "variantHash": "ce5f952f50529865"
+                        }
+                    ]
+                },
+                "startTime": "2024-05-16T19:24:25.685324Z"
+            }
+        ],
+        "runStatus": "ENDED",
+        "startTime": "2024-05-16T18:34:37.872231Z",
+        "status": "SUSPECTFOUND",
+        "suspect": {
+            "commit": {
+                "host": "chromium.googlesource.com",
+                "id": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+                "project": "chromium/src",
+                "ref": "refs/heads/main"
+            },
+            "culpritAction": [
+                {
+                    "actionTime": "2024-05-16T19:55:02.324624Z",
+                    "actionType": "CULPRIT_CL_COMMENTED"
+                }
+            ],
+            "reviewTitle": "Import wpt@044beefe2fe9706c899bd503c5953abf07546fc0",
+            "reviewUrl": "https://chromium-review.googlesource.com/c/chromium/src/+/5543561",
+            "verificationDetails": {
+                "parentRerun": {
+                    "bbid": "8747754826951435569",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "e2ceffa474f0d613e59c820249bd7b3401f8bb19",
+                        "position": 1301989,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T19:31:57.525104Z",
+                    "endTime": "2024-05-16T19:50:30.900112Z",
+                    "index": "31",
+                    "reportTime": "2024-05-16T19:50:16.851365Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_PASSED",
+                        "results": [
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                                "variantHash": "96e62c1748ff769c"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                                "variantHash": "ce5f952f50529865"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                                "variantHash": "96e62c1748ff769c"
+                            },
+                            {
+                                "expectedCount": "1",
+                                "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                                "variantHash": "ce5f952f50529865"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T19:32:04.193627Z"
+                },
+                "status": "CONFIRMED_CULPRIT",
+                "suspectRerun": {
+                    "bbid": "8747754827557707361",
+                    "commit": {
+                        "host": "chromium.googlesource.com",
+                        "id": "eb0617a8091bd85f2e62eaf1448b0dde3f1c236d",
+                        "position": 1301990,
+                        "project": "chromium/src",
+                        "ref": "refs/heads/main"
+                    },
+                    "createTime": "2024-05-16T19:31:56.947029Z",
+                    "endTime": "2024-05-16T19:55:14.062318Z",
+                    "index": "30",
+                    "reportTime": "2024-05-16T19:54:55.733633Z",
+                    "rerunResult": {
+                        "rerunStatus": "RERUN_STATUS_FAILED",
+                        "results": [
+                            {
+                                "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                                "unexpectedCount": "1",
+                                "variantHash": "96e62c1748ff769c"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+                                "unexpectedCount": "1",
+                                "variantHash": "ce5f952f50529865"
+                            },
+                            {
+                                "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                                "unexpectedCount": "1",
+                                "variantHash": "96e62c1748ff769c"
+                            },
+                            {
+                                "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+                                "unexpectedCount": "1",
+                                "variantHash": "ce5f952f50529865"
+                            }
+                        ]
+                    },
+                    "startTime": "2024-05-16T19:32:03.623079Z"
+                }
+            }
+        }
+    },
+    "runStatus": "ENDED",
+    "sampleBbid": "8747765165097269681",
+    "startCommit": {
+        "host": "chromium.googlesource.com",
+        "id": "c4141e8a430321f72e9650c1fb16d19088272864",
+        "position": 1301985,
+        "project": "chromium/src",
+        "ref": "refs/heads/main"
+    },
+    "startTime": "2024-05-16T18:34:37.650213Z",
+    "status": "FOUND",
+    "testFailures": [
+        {
+            "endUnexpectedResultRate": 1,
+            "isPrimary": true,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T16:00:00Z",
+            "startUnexpectedResultRate": 0.001992032,
+            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+            "variant": {
+                "def": {
+                    "builder": "android-chrome-pie-x86-wpt-android-specific",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "system_webview_wpt"
+                }
+            },
+            "variantHash": "96e62c1748ff769c"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T16:00:00Z",
+            "startUnexpectedResultRate": 0.00041288193,
+            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_appended.html?touch",
+            "variant": {
+                "def": {
+                    "builder": "android-chrome-pie-x86-wpt-android-specific",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_wpt"
+                }
+            },
+            "variantHash": "ce5f952f50529865"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T16:00:00Z",
+            "testId": "ninja://android_webview/test:system_webview_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+            "variant": {
+                "def": {
+                    "builder": "android-chrome-pie-x86-wpt-android-specific",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "system_webview_wpt"
+                }
+            },
+            "variantHash": "96e62c1748ff769c"
+        },
+        {
+            "endUnexpectedResultRate": 1,
+            "refHash": "b920e251d550bbf7",
+            "startHour": "2024-05-16T16:00:00Z",
+            "testId": "ninja://chrome/android:chrome_public_wpt/external/wpt/pointerevents/pointerevent_after_target_removed.html?touch",
+            "variant": {
+                "def": {
+                    "builder": "android-chrome-pie-x86-wpt-android-specific",
+                    "os": "Ubuntu-22.04",
+                    "test_suite": "chrome_public_wpt"
+                }
+            },
+            "variantHash": "ce5f952f50529865"
+        }
+    ]
+}

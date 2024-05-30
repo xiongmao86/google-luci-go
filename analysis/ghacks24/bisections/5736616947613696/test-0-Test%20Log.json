@@ -1,0 +1,28 @@
+[ RUN      ] All/NavigationEntryScreenshotBrowserTest.SameOriginIFrame_NotCaptured/CrossOrigin_BFCacheDisabled
+[7728:7728:0514/083611.280247:WARNING:field_trial_util.cc(104)] Field trial config study skipped: RenderDocumentWithNavigationQueueing.EnabledSubframeWithQueueing_20240108 (some of its features are already overridden)
+[7728:7761:0514/083611.315228:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name localCoord
+s_glBindAttribLocation: bind attrib 0 name inPosition
+s_glBindAttribLocation: bind attrib 1 name inColor
+s_glBindAttribLocation: bind attrib 2 name inTextureCoords
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+../../content/browser/renderer_host/navigation_transitions/navigation_entry_screenshot_browsertest.cc:245: Failure
+Value of: false
+  Actual: false
+Expected: true
+Number of pixel mismatches: 108; error bounding box: 0,83 108x1; bitmap size: 108x166; expect color ff00ff00; actual bitmap data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAACmCAIAAACwd/1IAAAAAXNSR0IArs4c6QAAAYlJREFUeJzt3dEJwCAQBUG1/5YlKcIFSZip4LFw3zefwal1e8AfiBgQMSBiQMSAiAERAyIGRAyIGBAxIGJAxICIAREDIgZEDIgYEDEgYkDEgIgBEQMiBkQMiBgQMSBiQMSAiAERAyIGRAyIGBAxIGJAxICIAREDIgZEDIgYEDEgYkDEgIgBEQMiBkQMiBgQMSBiQMSAiAERAyIGRAyIGBAxIGJAxICIAREDIgZEDIgYEDEgYkDEgIgBEQMiBkQMiBgQMSBiQMSAiAERAyIGRAyIGJhr357wfXN4UnXMOQdEDIgYEDEgYkDEgIgBEQMiBkQMiBgQMSBiQMSAiAERAyIGRAyIGBAxIGJAxICIAREDIgZEDIgYEDEgYkDEgIgBEQMiBkQMiBgQMSBiQMSAiAERAyIGRAyIGBAxIGJAxICIAREDIgZEDIgYEDEgYkDEgIgBEQMiBkQMiBgQMSBiQMSAiAERAyIGRAyIGBAxIGJAxICIAREDIgZEDIgYEDEgYkDEgIgBEQMiBl5WzgRHKZwMDgAAAABJRU5ErkJggg==
+Google Test trace:
+../../content/browser/renderer_host/navigation_transitions/navigation_entry_screenshot_browsertest.cc:1083: [red(green)*, red(title1)] -> [red(green)&, title2*]
+Stack trace:
+
+[  FAILED  ] All/NavigationEntryScreenshotBrowserTest.SameOriginIFrame_NotCaptured/CrossOrigin_BFCacheDisabled, where GetParam() = 2-byte object <00-00> (2852 ms)
+
+Stack Trace:
+  RELADDR   FUNCTION                                                                          FILE:LINE
+  000000000502efa0  content::NavigationEntryScreenshotBrowserTestBase::ExpectBitmapRowsAreColor(SkBitmap const&, unsigned int, std::__Cr::optional<gfx::Rect>)  navigation_entry_screenshot_browsertest.cc:0:0
+  000000000502c04f  content::NavigationEntryScreenshotBrowserTest_SameOriginIFrame_NotCaptured_Test::RunTestOnMainThread()  navigation_entry_screenshot_browsertest.cc:0:0
+  0000000007920b46  content::BrowserTestBase::ProxyRunTestOnMainThreadLoop()                          browser_test_base.cc:0:0
+  0000000003fea1c8  base::OnceCallback<void ()>::Run() &&                                             attribution_internals_browsertest.cc:0:0
+  000000000792007e  content::BrowserTestBase::SetUp()                                                 browser_test_base.cc:0:0

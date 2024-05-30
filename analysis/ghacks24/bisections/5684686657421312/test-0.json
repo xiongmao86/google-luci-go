@@ -1,0 +1,33 @@
+{
+    "duration": "18.166s",
+    "name": "invocations/task-chromium-swarm.appspot.com-699a2d23d9fb1c11/tests/ninja:%2F%2Fios%2Fchrome%2Ftest%2Fearl_grey2:ios_chrome_ui_eg2tests_module%2FSyncFakeServerTestCase%2FtestSyncCheckDifferentCacheGuid_SignOutAndSignIn/results/c0e2d18b-00058",
+    "resultId": "c0e2d18b-00058",
+    "status": "FAIL",
+    "summaryHtml": "<text-artifact artifact-id=\"Test Log\" />",
+    "tags": [
+        {
+            "key": "step_name",
+            "value": "ios_chrome_ui_eg2tests_module iPad Pro (12.9-inch) (6th generation) 16.4 on Mac-13 or Mac-14"
+        },
+        {
+            "key": "target_platform",
+            "value": "ios"
+        },
+        {
+            "key": "test_name",
+            "value": "SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn"
+        }
+    ],
+    "testId": "ninja://ios/chrome/test/earl_grey2:ios_chrome_ui_eg2tests_module/SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn",
+    "testMetadata": {
+        "name": "SyncFakeServerTestCase/testSyncCheckDifferentCacheGuid_SignOutAndSignIn"
+    },
+    "variant": {
+        "def": {
+            "builder": "ios-simulator-noncq",
+            "os": "Mac-13|Mac-14",
+            "test_suite": "ios_chrome_ui_eg2tests_module iPad Pro (12.9-inch) (6th generation) 16.4"
+        }
+    },
+    "variantHash": "381c212e219ff6ac"
+}
