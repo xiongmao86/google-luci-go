@@ -299,6 +299,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d8577e6_28526768",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-30T01:50:54Z",
+      "side": 1,
+      "message": "I would recommend against of just \"reversing\" the CL. The original code was more complicated than necessary (why it was deleted). In particular, I would recommend against using context.Context to propagate stuff. Just pass the registry instance explicitly to new metric constructor functions and into https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/tsmon/state.go;l\u003d47?q\u003d%22go.chromium.org%2Fluci%2Fcommon%2Ftsmon%2Fregistry%22\u0026ss\u003dchromium as an argument (where `nil` means to use the process default registry). It is not needed anywhere else. It is not something 99% of users will need to deal with, it should not stick out very visibly from the public API.",
+      "parentUuid": "2d96ad73_cfaa2664",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a8df830_ba170c7b",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 3
