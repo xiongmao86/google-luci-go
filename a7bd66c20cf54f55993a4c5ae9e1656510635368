@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e811477_98e3150c",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b900240_9ca7779f",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "394c6f1c_9e240812",
@@ -118,6 +142,30 @@
       "writtenOn": "2024-05-29T23:32:41Z",
       "side": 1,
       "message": "If the intent is to run a dedicated flush goroutine, a dedicated metric registry isn\u0027t necessary. I guess you may mean to suggest a separate metric store with a dedicated flush goroutine.\n\nThis topic also reminds me that we need to prevent a custom metric from being declared with the name of the BB standard metrics. I don\u0027t remember a check for it.\ne.g.,\n- /chrome/infra/buildbucket/v2/builds/completed",
+      "parentUuid": "394c6f1c_9e240812",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45466074_f7dce0c6",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:49:29Z",
+      "side": 1,
+      "message": "Yeah my understanding is also a separate metric store, working on that.\n\nAnd I\u0027ll add a check to prevent duplicated names with BB standard ones in a separate CL",
       "parentUuid": "394c6f1c_9e240812",
       "range": {
         "startLine": 206,
@@ -180,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca33fc1_613a3400",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8df830_ba170c7b",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 1
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa0e1b9_ca3ffd8f",
@@ -193,6 +265,30 @@
       "writtenOn": "2024-05-29T23:32:41Z",
       "side": 1,
       "message": "field",
+      "range": {
+        "startLine": 239,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 36
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "969fef06_09dcce31",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa0e1b9_ca3ffd8f",
       "range": {
         "startLine": 239,
         "startChar": 31,
@@ -251,6 +347,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e21a1aec_cb4921af",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:49:29Z",
+      "side": 1,
+      "message": "Yes it\u0027s the time that an appengine instance starts, and it\u0027ll use the service config from the datastore cache.",
+      "parentUuid": "5cb2d8bb_c39dbb85",
+      "range": {
+        "startLine": 241,
+        "startChar": 25,
+        "endLine": 241,
+        "endChar": 43
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d6c463_073a485a",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c27792_736e62f3",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 44
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3f3f0ea_acd124e8",
         "filename": "buildbucket/appengine/internal/metrics/v2_test.go",
         "patchSetId": 3
@@ -285,6 +429,30 @@
       "writtenOn": "2024-05-29T19:05:29Z",
       "side": 1,
       "message": "Instead",
+      "range": {
+        "startLine": 415,
+        "startChar": 28,
+        "endLine": 415,
+        "endChar": 34
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9e17c7_5b650291",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0180b619_374b4c22",
       "range": {
         "startLine": 415,
         "startChar": 28,
