@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dac7301_4859e353",
+        "filename": "resultdb/internal/services/resultdb/get_instruction.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T05:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df46f813_b24e8ca9",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "d71710ecf2b1f324ff428005698acc3ee122487d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cbee68a_577c5d27",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-05-27T07:43:24Z",
       "side": 1,
       "message": "optional: test for empty and invalid names separately?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "d71710ecf2b1f324ff428005698acc3ee122487d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87c427a_551c0810",
+        "filename": "resultdb/internal/services/resultdb/get_instruction_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T05:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cbee68a_577c5d27",
       "range": {
         "startLine": 37,
         "startChar": 2,
@@ -106,6 +154,24 @@
           ]
         }
       ],
+      "revId": "d71710ecf2b1f324ff428005698acc3ee122487d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8f8ec2_e1af7371",
+        "filename": "resultdb/internal/services/resultdb/get_instruction_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T05:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8307dfae_50b2574c",
       "revId": "d71710ecf2b1f324ff428005698acc3ee122487d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
