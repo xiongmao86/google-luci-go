@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1becdf52_eaba7758",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-30T01:06:47Z",
+      "side": 1,
+      "message": "Also long time ago it was non-global, but this feature haven\u0027t had a use for this at the time and it was making code complicated, so I killed it 😊 https://chromium.googlesource.com/infra/luci/luci-go/+/02d859a1feca788415765d68bc3c31a630a42082\n\nIf you want I can refactor it back to have an ability to supply a custom registry when registering a metric.\n\nI\u0027m thinking of replacing all `NewXXWithTargetType` with somewhat more generic `NewXXXWithOptions` that would allow to pass the target type or a custom registry (or both). I don\u0027t think `...WithTargetType` are used much yet (only a few metrics in BB and CV), so it shouldn\u0027t be a very big change.",
+      "parentUuid": "4e5dfa28_2a3dcc2f",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a8df830_ba170c7b",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 3
