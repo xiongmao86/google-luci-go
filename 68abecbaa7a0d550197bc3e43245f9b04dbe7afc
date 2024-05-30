@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2800c9e9_aa77ea28",
+        "filename": "milo/ui/dev_utils/local_auth_plugin.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-05-30T00:25:57Z",
+      "side": 1,
+      "message": "How do you make sure this auth flow is not used in prod and staging instance?",
+      "fixSuggestions": [
+        {
+          "fixId": "a67280fa_625e64fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/dev_utils/local_auth_plugin.ts",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  if (process.env[\u0027LUCI_UI_ENV\u0027] !\u003d\u003d \u0027dev\u0027) {\n    throw new Error(\u0027localAuthPlugin should only be used in dev environment\u0027);\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68abecbaa7a0d550197bc3e43245f9b04dbe7afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
