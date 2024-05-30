@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7919e0940e4d8d3434d70edcb75c997abf56b599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68f6232_6fe0a709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-30T18:10:52Z",
+      "side": 1,
+      "message": "lgtm, but this will do nothing after chromeos-swarming switches to RBE (RBE doesn\u0027t support this). Hopefully ChromeOSSkylab will work differently then.",
+      "revId": "7919e0940e4d8d3434d70edcb75c997abf56b599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
