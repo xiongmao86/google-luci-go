@@ -1,0 +1,596 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c11a10_96bbe20e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "That potentially can be cross-builder as well (if the builder information is not captured in test variant)",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8061b8_af1792e5",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Maybe I missed something, but where do we ignore duplicate runs?",
+      "range": {
+        "startLine": 225,
+        "startChar": 27,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cede8c1_2d678e03",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Do you mean to include pending verdict in the count?",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 60
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706a32d3_9094aae2",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "`finalVerdict` sounds like finalized verdict? But this verdict seems to be a pending verdict. Perhaps \"lastVerdict\" maybe a better name?\n\nBut should we exclude pending source verdict from the count?",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 13
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b700e9bd_9bc8775c",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Do we need to update this?",
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613c9f98_1a45c98d",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "We are using the same capacity for runs, do we expect any changes in accuracy in changepoint detection (As theoretically we may have less data to work with).\n\nPerhaps not so much since most verdict has 1 run?",
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae86c5ee_bd158135",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Is this a hard limit?",
+      "range": {
+        "startLine": 43,
+        "startChar": 50,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c1591c_74ae955d",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Super nits: prior to",
+      "range": {
+        "startLine": 145,
+        "startChar": 32,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23b33b5_064c0b57",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Nits: typo",
+      "range": {
+        "startLine": 249,
+        "startChar": 13,
+        "endLine": 249,
+        "endChar": 23
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d4f727_5d420393",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 265,
+        "startChar": 12,
+        "endLine": 265,
+        "endChar": 22
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6839ab_0e07baa1",
+        "filename": "analysis/internal/changepoints/inputbuffer/utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Nits: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2584858_61315971",
+        "filename": "analysis/internal/changepoints/inputbuffer/utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Optional: It would be nice to add unit tests.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ae04af_6b96c116",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "What is pending_source_verdict? Do you mean partial_source_verdict?",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 36
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606b5757_9f302c90",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Does it refer to the finalizing segment?",
+      "range": {
+        "startLine": 156,
+        "startChar": 41,
+        "endLine": 157,
+        "endChar": 30
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4323385_d5fac273",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Just double check because we are changing the field name in proto. Will it be OK?",
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dd98f2_0f1b47bf",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Maybe update this comment?",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 36
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85df1292_d7105ba6",
+        "filename": "analysis/internal/changepoints/testvariantbranch/source_verdict_stream.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "From the comments, it sounds like this will store a stream of source verdicts.\n\nMaybe we can also state that it will only store the last source verdict?",
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cb4bbb_9909cca8",
+        "filename": "analysis/internal/changepoints/testvariantbranch/source_verdict_stream.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Some comments here would be nice.",
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041ab833_22a88ff6",
+        "filename": "analysis/internal/changepoints/testvariantbranch/source_verdict_stream.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Nits: Insert (capital I)",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 9
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f6699c_f501ef77",
+        "filename": "analysis/internal/changepoints/testvariantbranch/source_verdict_stream.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Is s.hasPartial always true, unless it is just initialized with a nil partialVerdict?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 15
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9d72ca_a3950116",
+        "filename": "analysis/internal/changepoints/testvariantbranch/source_verdict_stream.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "The hasPartial flow bit is a bit confusing (maybe just because my head is still cloudy), some comments will definitely help here.",
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c108b8_3813fd80",
+        "filename": "analysis/internal/changepoints/testvariantbranch/source_verdict_stream.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "So after this function, hasPartial is always true?",
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfe47df_651f66f4",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Is it the combination of test results across all verdicts at a particular commit position?\n\nWDYT about \"source position verdict\"?",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 23
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09398478_666a3f12",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "So it should be equal to the number of unique source position in the segment?",
+      "range": {
+        "startLine": 197,
+        "startChar": 7,
+        "endLine": 197,
+        "endChar": 42
+      },
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04d1e84_9de64491",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "Of the run?",
+      "range": {
+        "startLine": 155,
+        "startChar": 35,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c09d45a6_3e72ecba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/test_variant_branches.proto",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "    // The commit position for the run.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3656028c_83897113",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-30T04:51:57Z",
+      "side": 1,
+      "message": "verdict -\u003e run?",
+      "range": {
+        "startLine": 158,
+        "startChar": 26,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a176af4_bb9fea3d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/test_variant_branches.proto",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "    // The time that this run is produced, truncated to the nearest hour.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1005ffaf646ecb5d7f0108ceb9beed7e745dfad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
