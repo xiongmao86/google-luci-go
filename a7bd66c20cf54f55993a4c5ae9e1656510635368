@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e5dfa28_2a3dcc2f",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-30T00:58:28Z",
+      "side": 1,
+      "message": "The requirement for waiting for the server process restart after making the config change is very bad IMO. There\u0027s no guarantee how long it will take (GAE process can run for hours) and there\u0027s no visibility into this process. We also now need to be careful about cases when half of servers are using old config and half are using new, since GAE processes restart independently (unless forced to restart at once e.g. by new deployment).\n\nIIUC, it happens because the registry is append-only. Once a metric is registered, there\u0027s no way change it or unregister it (other than restarting the process). I don\u0027t think using a separate metric store is going to fix that.\n\nThat\u0027s why I propose to refactor tsmon to expose the registry explicitly: so that we can controllable recreate it when the config changes. Then we don\u0027t need to rely on hacky restarts or \"disables\" for deleted metrics.",
+      "parentUuid": "45466074_f7dce0c6",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a8df830_ba170c7b",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 3
