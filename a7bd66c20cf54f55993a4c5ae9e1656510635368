@@ -275,6 +275,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d96ad73_cfaa2664",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T01:24:10Z",
+      "side": 1,
+      "message": "Hmm... Adding custom metrics to BB source code instead of service config is actually tempting... But yeah let\u0027s avoid it, because it\u0027ll make stopping a bad metric harder.\n\nI could do the refactor, with your original CL how hard could it be :) Also it\u0027ll force me to get familiar with the tsmon code.",
+      "parentUuid": "d14ae51e_378fbb53",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a8df830_ba170c7b",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 3
