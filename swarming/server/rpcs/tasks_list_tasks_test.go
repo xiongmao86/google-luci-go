@@ -35,6 +35,9 @@ import (
 )
 
 func TestListTasks(t *testing.T) {
+	// Note: this test is extremely similar to TestListTaskRequests. They should
+	// likely be updated at the same time.
+
 	t.Parallel()
 
 	ctx := memory.Use(context.Background())
