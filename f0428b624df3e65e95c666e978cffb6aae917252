@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6926d8_43795956",
+        "filename": "swarming/server/rpcs/tasks_list_task_requests_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-05-30T01:54:16Z",
+      "side": 1,
+      "message": "This is 95% copy-pasta, but with some types and function name changes, so it is not very trivial to actually use the same code...\n\nI considered just writing a simple test that tests just \"new\" functionality, but decided against it, since I believe having each RPC method fully unit-tested in isolation is very useful for future refactoring (who knows, maybe in the future it will be implemented very differently from ListTasks).",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "f0428b624df3e65e95c666e978cffb6aae917252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
