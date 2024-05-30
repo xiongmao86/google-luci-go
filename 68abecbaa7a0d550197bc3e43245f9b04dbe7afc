@@ -52,6 +52,24 @@
       "parentUuid": "2800c9e9_aa77ea28",
       "revId": "68abecbaa7a0d550197bc3e43245f9b04dbe7afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abd896d_118a2ab9",
+        "filename": "milo/ui/dev_utils/local_auth_plugin.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-30T00:32:43Z",
+      "side": 1,
+      "message": "users can potentially hit the local dev login instruction page by typing it in the URL. But it doesn\u0027t really hurt. It\u0027s not a secret.",
+      "parentUuid": "e678825c_58f55ea9",
+      "revId": "68abecbaa7a0d550197bc3e43245f9b04dbe7afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
