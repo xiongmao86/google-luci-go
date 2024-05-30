@@ -11,10 +11,14 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import IconButton from '@mui/material/IconButton';
+import EditIcon from '@mui/icons-material/Edit';
 import List from '@mui/material/List';
 import ListItemText from '@mui/material/ListItemText';
 import Paper from '@mui/material/Paper';
@@ -22,15 +26,24 @@ import Table from '@mui/material/Table';
 import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
+import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { FormControl } from '@mui/material';
 import { FormLabel } from '@mui/material';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 
 interface GroupsFormProps {
     name: string;
 }
+const theme = createTheme({
+  typography: {
+    h6: {
+      color: 'black',
+    },
+  },
+});
 
 // Strips '<prefix>:' from a string if it starts with it.
 function stripPrefix (prefix: string, str: string) {
@@ -45,7 +58,9 @@ function stripPrefix (prefix: string, str: string) {
 };
 
 export function GroupsForm({ name } : GroupsFormProps) {
-    const client = useAuthServiceClient();
+  const [editMode, setEditMode] = useState<boolean>();
+
+  const client = useAuthServiceClient();
     const {
       isLoading,
       isError,
@@ -58,6 +73,14 @@ export function GroupsForm({ name } : GroupsFormProps) {
     const description: string = response?.description || "";
     const owners: string = response?.owners || "";
     const subgroups: readonly string[] = response?.nested || [];
+
+    const changeEditMode = () => {
+      setEditMode(!editMode);
+    }
+
+    const formatMembers = (members: readonly string[]) => {
+      return members.join('\n');
+    }
 
     if (isLoading) {
       return (
@@ -80,8 +103,14 @@ export function GroupsForm({ name } : GroupsFormProps) {
 
   return (
     <Paper elevation={3} sx={{minHeight:'500px', p:'20px', ml:'5px'}}>
-      <FormControl data-testid="groups-form">
-        <Typography variant="h4" sx={{pb: 1.5}}> {name} </Typography>
+      <ThemeProvider theme={theme}>
+      <FormControl data-testid="groups-form" style={{width:'100%'}}>
+        <div className="form-header">
+        <Typography variant="h4"> {name} </Typography>
+        <IconButton style={{marginLeft: 'auto'}} onClick={changeEditMode}>
+          <EditIcon />
+        </IconButton>
+        </div>
         <TableContainer>
           <Table sx={{ p: 0, width: '100%' }}>
               <TableRow>
@@ -89,7 +118,10 @@ export function GroupsForm({ name } : GroupsFormProps) {
                   <Typography variant="h6"> Description</Typography>
                 </TableCell>
                 <TableCell>
-                  <Typography variant="body1"> {description} </Typography>
+                  {editMode 
+                  ? <TextField defaultValue={description} style={{width: '100%', whiteSpace:'pre-wrap'}}></TextField>
+                  : <Typography variant="body1"> {description} </Typography>
+                  }
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -97,28 +129,47 @@ export function GroupsForm({ name } : GroupsFormProps) {
                   <Typography variant="h6"> Owners</Typography>
                 </TableCell>
                 <TableCell>
-                  <Typography variant="body1"> {owners} </Typography>
+                  {editMode
+                  ? <TextField defaultValue={owners} style={{width: '100%'}}></TextField>
+                  : <Typography variant="body1"> {owners} </Typography>
+                  }
                 </TableCell>
               </TableRow>
           </Table>
         </TableContainer>
-        <div>
+        <div style={{paddingTop: '15px'}}>
           <FormLabel>
             <Typography variant="h6"> Members</Typography>
           </FormLabel>
+          {editMode
+          ?
+          <TextField defaultValue={formatMembers(members)} multiline style={{width: '100%'}}></TextField>
+          :
           <List disablePadding>
-            {members.map((member, index) => <ListItemText key={index}>{member}</ListItemText>)}
+          {members.map((member, index) => <ListItemText key={index}>{member}</ListItemText>)}
           </List>
+          }
         </div>
-        <div>
+        <div style={{paddingTop: '15px'}}>
           <FormLabel>
             <Typography variant="h6"> Subgroups</Typography>
           </FormLabel>
+          {editMode
+          ?
+          <TextField defaultValue={formatMembers(subgroups)} multiline style={{width: '100%'}}></TextField>
+          : 
           <List disablePadding>
-            {subgroups.map((subgroup, index) => <ListItemText key={index}>{subgroup}</ListItemText>)}
+          {subgroups.map((subgroup, index) => <ListItemText key={index}>{subgroup}</ListItemText>)}
           </List>
+          }
         </div>
+        {editMode &&
+          <Button variant="contained" disableElevation style={{width: '15%', marginTop: '15px'}}>
+            Submit
+          </Button>
+        }
       </FormControl>
+      </ThemeProvider>
     </Paper>
   );
 }
