@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede39e3b_5e4bfb8a",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd0ecc6_1a6eb2ee",
+      "range": {
+        "startLine": 131,
+        "startChar": 10,
+        "endLine": 131,
+        "endChar": 24
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b900240_9ca7779f",
@@ -406,6 +430,30 @@
       "writtenOn": "2024-05-29T23:32:41Z",
       "side": 1,
       "message": "can you also add a Convey for `enabled existing disabled`?",
+      "range": {
+        "startLine": 110,
+        "startChar": 10,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e920c90_51847b2e",
+        "filename": "buildbucket/appengine/internal/metrics/v2_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T00:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f3f0ea_acd124e8",
       "range": {
         "startLine": 110,
         "startChar": 10,
