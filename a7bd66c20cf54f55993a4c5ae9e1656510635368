@@ -323,6 +323,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c16b7ab8_4e6d7843",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-05-30T01:54:04Z",
+      "side": 1,
+      "message": "Thanks for the pointers! I\u0027ll work on that and put this CL on hold.",
+      "parentUuid": "6d8577e6_28526768",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 16
+      },
+      "revId": "a7bd66c20cf54f55993a4c5ae9e1656510635368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a8df830_ba170c7b",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 3
