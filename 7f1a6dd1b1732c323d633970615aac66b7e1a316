@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54298a1_0c5e1597",
+        "filename": "milo/ui/src/monitoring/components/reason_section/ai_analysis.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-30T05:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed5bcde_46feba02",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "7f1a6dd1b1732c323d633970615aac66b7e1a316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c88a011_a0d8e010",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I prefer to use grids in general and I prefer to wrap text elements in it rather than putting the style directly on the text element, it just renders a div with a flex display, but any div would work really.",
       "parentUuid": "8c88a011_a0d8e010",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "7f1a6dd1b1732c323d633970615aac66b7e1a316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba36dc6_85b173bd",
+        "filename": "milo/ui/src/monitoring/components/reason_section/ai_analysis.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-05-30T05:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d234278_613744c6",
       "range": {
         "startLine": 52,
         "startChar": 7,
