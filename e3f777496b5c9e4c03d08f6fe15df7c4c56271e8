@@ -87,6 +87,30 @@
       },
       "revId": "e3f777496b5c9e4c03d08f6fe15df7c4c56271e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a98299_20aef7b7",
+        "filename": "milo/ui/src/proto/go.chromium.org/luci/analysis/proto/v1/changepoints.pb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-30T05:25:32Z",
+      "side": 0,
+      "message": "did you forget to push your new patch?\nThe proto files do not appear to be regenerated.",
+      "parentUuid": "30598230_d823d3e3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "e3f777496b5c9e4c03d08f6fe15df7c4c56271e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
