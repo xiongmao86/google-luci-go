@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed5bcde_46feba02",
+        "filename": "milo/ui/src/monitoring/components/reason_section/ai_analysis.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-30T05:34:16Z",
+      "side": 1,
+      "message": "maybe remove this.\nThis is quite specific to the AiAnalysis component.\nAnd it doesn\u0027t seem to be used anywhere else.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "7f1a6dd1b1732c323d633970615aac66b7e1a316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c88a011_a0d8e010",
+        "filename": "milo/ui/src/monitoring/components/reason_section/ai_analysis.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-30T05:34:16Z",
+      "side": 1,
+      "message": "Q: why do we need a Grid container here?",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "7f1a6dd1b1732c323d633970615aac66b7e1a316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
