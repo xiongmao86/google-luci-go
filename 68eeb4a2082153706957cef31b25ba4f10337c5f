@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f186de89_92b9609f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-05-30T04:21:59Z",
+      "side": 1,
+      "message": "Talked these changes through together and there was limited functional change, mostly copypasting.",
+      "revId": "68eeb4a2082153706957cef31b25ba4f10337c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fe792dd0_947c02a9",
         "filename": "auth_service/services/backend/main.go",
         "patchSetId": 2
