@@ -84,6 +84,54 @@
       ],
       "revId": "9cad63c61fc17fa36a199d1a63b7bab992668a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f2bd13_1218e2de",
+        "filename": "analysis/internal/changepoints/sorbet/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-30T00:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c629bc7_ee7810b6",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 0
+      },
+      "revId": "9cad63c61fc17fa36a199d1a63b7bab992668a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29010acc_2119a878",
+        "filename": "analysis/internal/changepoints/sorbet/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-30T00:30:15Z",
+      "side": 1,
+      "message": "I think it should be ok for now? Once we add auth, we will need to deal with confused deputy issues and ensure a project only accesses its own repositories (presumably by using project-scoped service account to access the repo).",
+      "parentUuid": "1b005d88_9a1e39ce",
+      "range": {
+        "startLine": 454,
+        "startChar": 9,
+        "endLine": 454,
+        "endChar": 25
+      },
+      "revId": "9cad63c61fc17fa36a199d1a63b7bab992668a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
