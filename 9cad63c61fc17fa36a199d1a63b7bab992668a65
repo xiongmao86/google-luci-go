@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c629bc7_ee7810b6",
+        "filename": "analysis/internal/changepoints/sorbet/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-30T00:22:39Z",
+      "side": 1,
+      "message": "\u003e SA1024: cutset contains duplicate characters\n\nPlease fix.  I think this will work anyway, but be aware it will trim a single / as well as a double //",
+      "parentUuid": "5e5ea43d_7d5cb18f",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 0
+      },
+      "revId": "9cad63c61fc17fa36a199d1a63b7bab992668a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b005d88_9a1e39ce",
+        "filename": "analysis/internal/changepoints/sorbet/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-05-30T00:22:39Z",
+      "side": 1,
+      "message": "I don\u0027t think it is relevant because Gitiles should check and we aren\u0027t trying to additionally restrict access here, but do you need to check for path escapes?",
+      "range": {
+        "startLine": 454,
+        "startChar": 9,
+        "endLine": 454,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3079904_1a4ac99a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/sorbet/query.go",
+              "range": {
+                "startLine": 454,
+                "startChar": 0,
+                "endLine": 455,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/internal/changepoints/sorbet/query.go",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 460,
+                "endChar": 0
+              },
+              "replacement": "\t\tPath:       verdict.TestLocation.FileName,\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/sorbet/query.go",
+              "range": {
+                "startLine": 464,
+                "startChar": 0,
+                "endLine": 465,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Debugf(ctx, \"Unable to fetch file from gerrit: %s\", verdict.TestLocation.FileName)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9cad63c61fc17fa36a199d1a63b7bab992668a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
