@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f099debe_699f96b5",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "Thanks. I added tests for it.",
+      "parentUuid": "d899fef4_d133b7ee",
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e6ecb2_91652b82",
@@ -167,6 +185,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bf5e3b_26b8076e",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "Actually we have explicit test for it\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/invocations/graph/graph_test.go;l\u003d442\n\nWhere a nil slice does not resemble an empty one. We can modify that ShouldResembleReachable function to return \"\" if we compare a nil slice and empty slice, but I think it\u0027s a bit unexpected. So I\u0027m leaving the empty slices here.",
+      "parentUuid": "b9e6ecb2_91652b82",
+      "range": {
+        "startLine": 234,
+        "startChar": 29,
+        "endLine": 234,
+        "endChar": 48
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60585172_d078c343",
@@ -208,6 +250,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e09cadc_fb6c2c0a",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "As answered above.",
+      "parentUuid": "60585172_d078c343",
+      "range": {
+        "startLine": 302,
+        "startChar": 29,
+        "endLine": 302,
+        "endChar": 47
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dda8eaad_7b8d856e",
@@ -221,6 +287,30 @@
       "writtenOn": "2024-05-27T08:05:41Z",
       "side": 1,
       "message": "ditto here and below",
+      "range": {
+        "startLine": 434,
+        "startChar": 26,
+        "endLine": 434,
+        "endChar": 45
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9265f53c_520ce06e",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "As answered above.",
+      "parentUuid": "dda8eaad_7b8d856e",
       "range": {
         "startLine": 434,
         "startChar": 26,
@@ -272,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8607b44_ec5f9863",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2cb1ba2_7eedf026",
+      "range": {
+        "startLine": 194,
+        "startChar": 30,
+        "endLine": 194,
+        "endChar": 46
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e9c6f4_5a95fceb",
@@ -313,6 +427,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3608a7d2_148cba35",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "I think it may happen when a user specify an invocation id in the filter that does not exist in the invocation chain. Updated the comment.",
+      "parentUuid": "18e9c6f4_5a95fceb",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 8
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3c72b75_dfb9284e",
@@ -326,6 +464,30 @@
       "writtenOn": "2024-05-27T08:05:41Z",
       "side": 1,
       "message": "optional: delete, we will fall through the loop immediately anyway",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 2
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a559ec2_95cf7907",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c72b75_dfb9284e",
       "range": {
         "startLine": 211,
         "startChar": 1,
@@ -377,6 +539,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9d8a19_83b50bfb",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "Thank you. It\u0027s nice to know that.",
+      "parentUuid": "3e804804_f39e1cbf",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 2
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3732273_67ab6839",
@@ -390,6 +576,30 @@
       "writtenOn": "2024-05-27T08:05:41Z",
       "side": 1,
       "message": "ditto here and below",
+      "range": {
+        "startLine": 37,
+        "startChar": 159,
+        "endLine": 37,
+        "endChar": 200
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011c9ce9_e11b32a9",
+        "filename": "resultdb/internal/invocations/graph/reachable_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "As answered above.",
+      "parentUuid": "a3732273_67ab6839",
       "range": {
         "startLine": 37,
         "startChar": 159,
@@ -423,6 +633,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e37a56_ad1cf91a",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d484cec7_fd987170",
+      "range": {
+        "startLine": 836,
+        "startChar": 5,
+        "endLine": 836,
+        "endChar": 26
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e9706b2_179bba39",
@@ -436,6 +670,30 @@
       "writtenOn": "2024-05-27T08:05:41Z",
       "side": 1,
       "message": "See https://google.aip.dev/122, \"Fields representing another resource\".\n\nI believe this should not be named \"name\", that is reserved for the message representing the instruction resource. It also suggests not appending \"_name\" unless it the response would be ambiguous without it.\n\ni.e. maybe update to:\n```\nstring instruction \u003d 1;\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 13
+      },
+      "revId": "464c229fcd96b5dec04b578f5452a5e93a5d992a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a10569_c908c827",
+        "filename": "resultdb/proto/v1/test_variant.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-05-31T02:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9706b2_179bba39",
       "range": {
         "startLine": 89,
         "startChar": 9,
