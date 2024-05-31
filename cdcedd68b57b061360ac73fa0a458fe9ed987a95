@@ -16,6 +16,24 @@
       "message": "Just a suggestion: the name EntryContent",
       "revId": "cdcedd68b57b061360ac73fa0a458fe9ed987a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5628c1f_e627ce80",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/entry_content/test_verdict_entry/entry_content.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-05-31T01:45:39Z",
+      "side": 1,
+      "message": "do you mean renaming this component to something else?\nif yes, let\u0027s do it in a follow up CL so I don\u0027t need to rebase.",
+      "parentUuid": "78d93214_89b6d26f",
+      "revId": "cdcedd68b57b061360ac73fa0a458fe9ed987a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
