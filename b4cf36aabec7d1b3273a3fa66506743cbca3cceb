@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bd6038_702bc1cc",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f18055_69170529",
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c296bd1f_bd97638b",
@@ -77,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be4d337_315b73b7",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c296bd1f_bd97638b",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3a9ebe6_995f8f0e",
@@ -90,6 +132,30 @@
       "writtenOn": "2024-05-30T01:10:15Z",
       "side": 1,
       "message": "As there are many type of segments, maybe change the name to inputSegment?",
+      "range": {
+        "startLine": 108,
+        "startChar": 27,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d42c6d_52c4a1eb",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a3a9ebe6_995f8f0e",
       "range": {
         "startLine": 108,
         "startChar": 27,
@@ -117,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2185a41_e180d142",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4423c430_e4c15c88",
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee6f50e0_e2a65600",
@@ -130,6 +214,30 @@
       "writtenOn": "2024-05-30T01:10:15Z",
       "side": 1,
       "message": "Do you mean \"partially evicted\"?",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a37545_3ec45861",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee6f50e0_e2a65600",
       "range": {
         "startLine": 73,
         "startChar": 20,
@@ -181,6 +289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938c09b8_d4889f54",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "241ab49c_de946e52",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289b2f30_2bbced0a",
@@ -204,6 +336,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad19e6ab_27c84f52",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Nota bene. It\u0027s same as \u0027Note:\u0027.\n\nhttps://en.wikipedia.org/wiki/Nota_bene",
+      "parentUuid": "289b2f30_2bbced0a",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 384,
+        "endChar": 8
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ff05f4_087b8f99",
@@ -217,6 +373,30 @@
       "writtenOn": "2024-05-30T01:10:15Z",
       "side": 1,
       "message": "This is a bit confusing, I forgot that we moved the items in the slice forward when we evictBefore. Perhaps we should mention that for the readability?",
+      "range": {
+        "startLine": 385,
+        "startChar": 32,
+        "endLine": 385,
+        "endChar": 83
+      },
+      "revId": "b4cf36aabec7d1b3273a3fa66506743cbca3cceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a519e2_720ce4b4",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-05-31T05:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ff05f4_087b8f99",
       "range": {
         "startLine": 385,
         "startChar": 32,
