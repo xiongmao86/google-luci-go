@@ -17,6 +17,7 @@ import { createContext, ReactNode, useContext, useMemo } from 'react';
 import { OutputSegment, OutputTestVariantBranch } from '@/analysis/types';
 
 interface BlamelistContext {
+  readonly project: string;
   readonly segmentsSortedByEnd: readonly OutputSegment[];
   readonly segmentsSortedByStartUpperBound: readonly OutputSegment[];
 }
@@ -45,12 +46,22 @@ export function BlamelistContextProvider({
       );
 
     return {
+      project: testVariantBranch.project,
       segmentsSortedByEnd,
       segmentsSortedByStartUpperBound,
     };
   }, [testVariantBranch]);
 
   return <Ctx.Provider value={ctx}>{children}</Ctx.Provider>;
+}
+
+export function useProject() {
+  const ctx = useContext(Ctx);
+  if (ctx === undefined) {
+    throw new Error('useProject can only be used within BlamelistTable');
+  }
+
+  return ctx.project;
 }
 
 /**
