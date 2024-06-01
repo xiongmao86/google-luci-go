@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "4266e9e003957e877bdefed9b3b9971560d310a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b318ff0_c1b13a93",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-01T00:32:30Z",
+      "side": 1,
+      "message": "nit: just Global\n\nbecause it will usually be referred to as `registry.Global`",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "4266e9e003957e877bdefed9b3b9971560d310a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d24096e_b8f3977c",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-01T00:32:30Z",
+      "side": 1,
+      "message": "m\n\nit should not be exported as is, since working with it requires using the lock",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "4266e9e003957e877bdefed9b3b9971560d310a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89401779_50f02e18",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-01T00:32:30Z",
+      "side": 1,
+      "message": "nit: this is not necessary, since empty value is the default value",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "4266e9e003957e877bdefed9b3b9971560d310a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
