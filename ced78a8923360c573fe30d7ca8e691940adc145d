@@ -16,6 +16,23 @@
       "message": "For next week of course.\n\nI realized that the `importscfg` package isn\u0027t actually being used, and it definitely should be as part of the `update-config` cron. Implemented it here.",
       "revId": "ced78a8923360c573fe30d7ca8e691940adc145d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71489d42_48e60656",
+        "filename": "auth_service/impl/model/cron_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-02T23:16:10Z",
+      "side": 1,
+      "message": "Back and forth on whether it makes sense to split these at all. On one hand, they\u0027re all neatly in one place here and its readable, but having this kind of big context comment always makes me wary that things should be split, especially since only a subset of them apply the dry run config.",
+      "revId": "ced78a8923360c573fe30d7ca8e691940adc145d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
