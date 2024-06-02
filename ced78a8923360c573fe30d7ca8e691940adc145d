@@ -33,6 +33,23 @@
       "message": "Back and forth on whether it makes sense to split these at all. On one hand, they\u0027re all neatly in one place here and its readable, but having this kind of big context comment always makes me wary that things should be split, especially since only a subset of them apply the dry run config.",
       "revId": "ced78a8923360c573fe30d7ca8e691940adc145d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1afdf8a_429a0f29",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-02T23:24:34Z",
+      "side": 1,
+      "message": "This can only be run by the internal crons right? Should it still be in a transaction block?",
+      "revId": "ced78a8923360c573fe30d7ca8e691940adc145d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
