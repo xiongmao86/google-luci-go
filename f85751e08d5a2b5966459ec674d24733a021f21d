@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09df27b_8e0ede79",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-02T22:49:11Z",
+      "side": 1,
+      "message": "suggest inserting: with the extension \u0027.jsonpb\u0027. This should also limit questions like what we do if there is an `a.json` and an `a.jsonpb` in the same folder.",
+      "range": {
+        "startLine": 158,
+        "startChar": 39,
+        "endLine": 158,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c61cec5_1feda9b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tOnly files directly under this dir will be read, with sort order by filename,\n\t\t\t\twith the extension \u0027.jsonpb\u0027.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f85751e08d5a2b5966459ec674d24733a021f21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ed93b8_2276da22",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-02T22:49:11Z",
+      "side": 1,
+      "message": "json.Unmarshal I think is not the correct unmarshalling method if we want to stick the result in a *structpb.Struct. Also, we are providing the whole map instead of a key of the map.\n\nI think we want to protojson.Unmarshal(f, \u0026properties) for *structpb.Struct and\nstick properties in a key of extendedProperties corresponding to the file name (after removing the file extension).\n\nSee also: invPropertiesFromArgs.",
+      "range": {
+        "startLine": 567,
+        "startChar": 11,
+        "endLine": 567,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01aa5518_e25f0b05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 567,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err \u003d protojson.Unmarshal(f, \u0026extendedProperties); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f85751e08d5a2b5966459ec674d24733a021f21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
