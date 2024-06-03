@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fe9c462_b9a457f9",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:22:52Z",
+      "side": 1,
+      "message": "nit: I think the `|| []` here is also not needed (likewise L116).",
+      "parentUuid": "b169cd69_459951c4",
+      "range": {
+        "startLine": 109,
+        "startChar": 63,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b368097_abb91704",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "that would break react as the hooks order would be different if there is an error vs if there was not.",
       "parentUuid": "0b368097_abb91704",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f105c11_0575d895",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:22:52Z",
+      "side": 1,
+      "message": "I think the hook order does not matter when an error is thrown.\nNone of the component is rendered.\nthe eslint rule does not give a warning in that case either.",
+      "parentUuid": "e5999224_47fc8356",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -238,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "146430df_168a5062",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:22:52Z",
+      "side": 1,
+      "message": "I find it odd that only show empty invocation artifact indicator when there are some result artifact.\nI think we should either always show an empty artifact indicator. or never.\n\nBut this is not an important matter to address. Feel free to merge as is.",
+      "parentUuid": "ad4e76a2_eb51f64e",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3db6d869_b7328858",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_utils.ts",
         "patchSetId": 1
@@ -273,6 +345,30 @@
       "side": 1,
       "message": "did not know that, moved them.",
       "parentUuid": "3db6d869_b7328858",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed67ecfb_dc52471a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:22:52Z",
+      "side": 1,
+      "message": "Well. Only files under `testing_tools/` (not `test_tools/`) have special treatment.",
+      "parentUuid": "09d82933_3a2e55db",
       "range": {
         "startLine": 1,
         "startChar": 3,
