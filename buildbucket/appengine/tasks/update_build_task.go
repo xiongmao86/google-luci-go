@@ -62,7 +62,7 @@ type buildTaskUpdate struct {
 	subscription string
 }
 
-func unpackUpdateBuildTaskMsg(ctx context.Context, body io.Reader) (req buildTaskUpdate, err error) {
+func unpackUpdateBuildTaskMsg(body io.Reader) (req buildTaskUpdate, err error) {
 	req = buildTaskUpdate{}
 
 	blob, err := io.ReadAll(body)
@@ -319,7 +319,7 @@ func updateBuildTask(ctx context.Context, req buildTaskUpdate) error {
 // task backends.
 // For a retryable error, it will be tagged with transient.Tag.
 func UpdateBuildTask(ctx context.Context, body io.Reader) error {
-	req, err := unpackUpdateBuildTaskMsg(ctx, body)
+	req, err := unpackUpdateBuildTaskMsg(body)
 	if err != nil {
 		return err
 	}
@@ -347,6 +347,7 @@ func UpdateBuildTask(ctx context.Context, body io.Reader) error {
 	err = cache.Set(ctx, req.msgID, []byte{1}, 10*time.Minute)
 	if err != nil {
 		logging.Warningf(ctx, "Failed to update cache: %s", err)
+		panic(err)
 	}
 	return nil
 }
