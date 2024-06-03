@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78204a97_1cf4af90",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T05:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe9c462_b9a457f9",
+      "range": {
+        "startLine": 109,
+        "startChar": 63,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b368097_abb91704",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "I think the hook order does not matter when an error is thrown.\nNone of the component is rendered.\nthe eslint rule does not give a warning in that case either.",
       "parentUuid": "e5999224_47fc8356",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fd9d07_0c9a9f18",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T05:32:55Z",
+      "side": 1,
+      "message": "oh ok did not that, moved them.",
+      "parentUuid": "3f105c11_0575d895",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -308,6 +356,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7151dd_9975c9b7",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T05:32:55Z",
+      "side": 1,
+      "message": "yeah makes sense, I removed this.",
+      "parentUuid": "146430df_168a5062",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db6d869_b7328858",
@@ -369,6 +441,30 @@
       "side": 1,
       "message": "Well. Only files under `testing_tools/` (not `test_tools/`) have special treatment.",
       "parentUuid": "09d82933_3a2e55db",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe3743a_35abc7a8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T05:32:55Z",
+      "side": 1,
+      "message": "renamed it.",
+      "parentUuid": "ed67ecfb_dc52471a",
       "range": {
         "startLine": 1,
         "startChar": 3,
