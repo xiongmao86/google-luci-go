@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26e4a37_f0248ed0",
+        "filename": "milo/ui/src/test_verdict/tools/test_result_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:44:27Z",
+      "side": 1,
+      "message": "first interesting is an odd name, we should just call it for what it does: `getFirstFailedOrFirstResult()` or something similar to clarify.",
+      "fixSuggestions": [
+        {
+          "fixId": "60ae1bac_0602c0d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/tools/test_result_utils.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "export function getFirstFailedOrFirstResult(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b70e309558f488d6e71a77cdd49b11c20c52e4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
