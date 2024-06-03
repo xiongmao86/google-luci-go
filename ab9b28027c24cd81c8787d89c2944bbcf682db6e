@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8b7fda_02025a7d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T04:41:45Z",
+      "side": 1,
+      "message": "Q: is this needed? I think the generated bindings guarantee this to be an empty array when there\u0027s no item.",
+      "range": {
+        "startLine": 109,
+        "startChar": 63,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b368097_abb91704",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T04:41:45Z",
+      "side": 1,
+      "message": "maybe move this closer to the query (L69 and L84)?\nno point flattening the page when there\u0027s an error.\nAlso it helps with type narrowing.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bb30ab_d36abe17",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T04:41:45Z",
+      "side": 1,
+      "message": "nit: instead of assigning a default value here, maybe just make `ctx.resultArtifacts` non-nullable.\nWe always assign an array to it in the provider anyway.",
+      "range": {
+        "startLine": 150,
+        "startChar": 28,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85454729_d77ca363",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T04:41:45Z",
+      "side": 1,
+      "message": "Q: what\u0027s the recommended test suite format?\nI thought we were going to use `\u003cComponent /\u003e` moving forward.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db10d8f1_cbdb0f66",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T04:41:45Z",
+      "side": 1,
+      "message": "what happens when there are some result artifacts but no invocation artifact?\nDoes this render an empty invocation artifact accordion?",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db6d869_b7328858",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T04:41:45Z",
+      "side": 1,
+      "message": "move this file to `\u003cany_path\u003e/testing_tools/utils.ts`?\nfiles under `testing_tools` are treated like test only files. (npmignored and have slightly different eslint rules).",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
