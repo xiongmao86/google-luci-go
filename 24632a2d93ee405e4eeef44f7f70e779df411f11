@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8e3605_48e86e6c",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-03T22:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fcf8d0_ed942c53",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 10
+      },
+      "revId": "24632a2d93ee405e4eeef44f7f70e779df411f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17564a08_9899a2b8",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "24632a2d93ee405e4eeef44f7f70e779df411f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594ad8e3_616520d3",
+        "filename": "swarming/server/rpcs/tasks_batch_get_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-03T22:55:15Z",
+      "side": 1,
+      "message": "Protos live in luci-py and updating them is PITA. Later I\u0027ll do a separate CL with all proto cleanups.",
+      "parentUuid": "17564a08_9899a2b8",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 26
+      },
       "revId": "24632a2d93ee405e4eeef44f7f70e779df411f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
