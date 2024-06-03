@@ -194,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e274410d_4ee9d4f1",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/context.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T06:30:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e7aacf9_51ccaab6",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07b26ed1_28edc844",
