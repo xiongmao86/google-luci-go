@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export const LINE_HEIGHT = 16;
+export const LINE_HEIGHT = 22;
 export const LABEL_PADDINGS = 5;
 
 export const CELL_WIDTH = 60;
