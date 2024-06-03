@@ -340,6 +340,7 @@ func UpdateBuildTask(ctx context.Context, body io.Reader) error {
 	}
 	err = updateBuildTask(ctx, req)
 	if err != nil {
+		fmt.Printf("Failed to update the build from message: %v\n", err)
 		return errors.Annotate(err, "failed to update the build from message %s", req.msgID).Err()
 	}
 
