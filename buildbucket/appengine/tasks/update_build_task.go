@@ -369,7 +369,7 @@ func UpdateBuildTask(ctx context.Context, body io.Reader) error {
 	}
 	err = updateBuildTask(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "failed to update the build from message %s", req.msgID).Err()
+		panic(fmt.Errorf("Failed to update the build from message: %v\n", err))
 	}
 
 	// Best effort at setting the cache. No big deal if this fails.
