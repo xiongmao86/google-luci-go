@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18369c8_87235edf",
+        "filename": "milo/ui/src/generic_libs/components/expandable_entry/expandable_entry.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T01:56:52Z",
+      "side": 1,
+      "message": "I think we should explain how the shouldRender and shouldHide work together, it seems that one maintains the \u0027hidden\u0027 state while the other maintains the \u0027mount\u0027 state of children.",
+      "revId": "55ee8d6994858a567dee31fdf3654fe2651b10eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9ec759_44c0d58e",
+        "filename": "milo/ui/src/generic_libs/components/expandable_entry/expandable_entry.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T01:56:52Z",
+      "side": 1,
+      "message": "do we need the box if we are not going to render?",
+      "revId": "55ee8d6994858a567dee31fdf3654fe2651b10eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
