@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b169cd69_459951c4",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:57:12Z",
+      "side": 1,
+      "message": "I removed them.",
+      "parentUuid": "7b8b7fda_02025a7d",
+      "range": {
+        "startLine": 109,
+        "startChar": 63,
+        "endLine": 109,
+        "endChar": 69
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b368097_abb91704",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-03T04:41:45Z",
       "side": 1,
       "message": "maybe move this closer to the query (L69 and L84)?\nno point flattening the page when there\u0027s an error.\nAlso it helps with type narrowing.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5999224_47fc8356",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:57:12Z",
+      "side": 1,
+      "message": "that would break react as the hooks order would be different if there is an error vs if there was not.",
+      "parentUuid": "0b368097_abb91704",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf88ca43_73d0e8ec",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:57:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65bb30ab_d36abe17",
+      "range": {
+        "startLine": 150,
+        "startChar": 28,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85454729_d77ca363",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-03T04:41:45Z",
       "side": 1,
       "message": "Q: what\u0027s the recommended test suite format?\nI thought we were going to use `\u003cComponent /\u003e` moving forward.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b436572_e64d139b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:57:12Z",
+      "side": 1,
+      "message": "yeah I updated this one.",
+      "parentUuid": "85454729_d77ca363",
       "range": {
         "startLine": 29,
         "startChar": 10,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4e76a2_eb51f64e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:57:12Z",
+      "side": 1,
+      "message": "yeah an invocation accordion will be empty, I think it is still good to show an empty accordion to make sure that users understand that there are no invocation artifacts.",
+      "parentUuid": "db10d8f1_cbdb0f66",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db6d869_b7328858",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-06-03T04:41:45Z",
       "side": 1,
       "message": "move this file to `\u003cany_path\u003e/testing_tools/utils.ts`?\nfiles under `testing_tools` are treated like test only files. (npmignored and have slightly different eslint rules).",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ab9b28027c24cd81c8787d89c2944bbcf682db6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d82933_3a2e55db",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/test_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:57:12Z",
+      "side": 1,
+      "message": "did not know that, moved them.",
+      "parentUuid": "3db6d869_b7328858",
       "range": {
         "startLine": 1,
         "startChar": 3,
