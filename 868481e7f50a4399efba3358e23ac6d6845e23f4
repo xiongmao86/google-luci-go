@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e7aacf9_51ccaab6",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/context.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T06:26:03Z",
+      "side": 1,
+      "message": "yeah perhaps for common or exported components it should be the enclosing component if the context is only meant for the component, but if the context itself is what is being exported then the context itself should be what is used in the error.",
+      "parentUuid": "6fc97c37_b7bab97e",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07b26ed1_28edc844",
         "filename": "milo/ui/src/test_verdict/components/test_result_entry/result_associated_bugs_badge.tsx",
         "patchSetId": 10
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "if we do not, the cache will be returned immediately. But then react-query will send out the query again to keep the cache up-to-date.\n\nSetting this basically prevents it from sending the query twice for data that don\u0027t get changed very often.\n\nI think the current solution is fine. Setting staleTime is basically saying the query is expensive so don\u0027t refresh the cache unless it\u0027s too old. It\u0027s not coupled with the parent. We don\u0027t need the parent to orchestrate the RPC calls. The component can be used anywhere as long as the client is provided.",
       "parentUuid": "07b26ed1_28edc844",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bf8a93_a9e4416f",
+        "filename": "milo/ui/src/test_verdict/components/test_result_entry/result_associated_bugs_badge.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T06:26:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7ccd404_47ed905d",
       "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
