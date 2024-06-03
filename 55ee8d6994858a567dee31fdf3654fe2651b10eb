@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6054872_cf98e39f",
+        "filename": "milo/ui/src/generic_libs/components/expandable_entry/expandable_entry.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T02:13:43Z",
+      "side": 1,
+      "message": "simplified this.\nRenamed `shouldRender` to `shouldMount`.\nRemoved `shouldHide` and uses `expanded` directly.",
+      "parentUuid": "b18369c8_87235edf",
+      "revId": "55ee8d6994858a567dee31fdf3654fe2651b10eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9ec759_44c0d58e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-03T01:56:52Z",
       "side": 1,
       "message": "do we need the box if we are not going to render?",
+      "revId": "55ee8d6994858a567dee31fdf3654fe2651b10eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0ef51a_6dfe9ed3",
+        "filename": "milo/ui/src/generic_libs/components/expandable_entry/expandable_entry.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T02:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9ec759_44c0d58e",
       "revId": "55ee8d6994858a567dee31fdf3654fe2651b10eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
