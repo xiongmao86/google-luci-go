@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddcae09_6c1f18ce",
+        "filename": "auth_service/impl/model/cron_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-03T05:48:31Z",
+      "side": 1,
+      "message": "Fair. I thought I\u0027d write down the context so others are aware. But I think splitting actually makes the most sense. I\u0027ll put it in a follow-up CL though, to keep it separate from this added functionality of `imports.cfg` updating.",
+      "parentUuid": "71489d42_48e60656",
+      "revId": "ced78a8923360c573fe30d7ca8e691940adc145d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1afdf8a_429a0f29",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-02T23:24:34Z",
       "side": 1,
       "message": "This can only be run by the internal crons right? Should it still be in a transaction block?",
+      "revId": "ced78a8923360c573fe30d7ca8e691940adc145d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6fd7630_5612be83",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-03T05:48:31Z",
+      "side": 1,
+      "message": "Yes and yes - thanks! Done.",
+      "parentUuid": "d1afdf8a_429a0f29",
       "revId": "ced78a8923360c573fe30d7ca8e691940adc145d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
