@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c109e07_1c6f9313",
+        "filename": "milo/ui/src/analysis/components/associated_bugs_badge/tooltip.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:40:41Z",
+      "side": 1,
+      "message": "why not use MUI table?",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc5979c_76360f46",
+        "filename": "milo/ui/src/analysis/hooks/batched_clusters_client.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:40:41Z",
+      "side": 1,
+      "message": "tiny nit: Perhaps call it `BatchedClustersClientCtx`",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d34197_82b9f50d",
+        "filename": "milo/ui/src/analysis/hooks/batched_clusters_client.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:40:41Z",
+      "side": 1,
+      "message": "tiny nit: to keep our wording consistent use \u0027in\u0027 instead of \u0027under\u0027",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec53995_ca07b827",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/context.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:40:41Z",
+      "side": 1,
+      "message": "nit: perhaps call this BlamelistCtx",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62f80eb_7b5d60bd",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/context.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:40:41Z",
+      "side": 1,
+      "message": "same here, let\u0027s keep the wording consistent \u0027in\u0027 instead of \u0027within\u0027, also shouldn\u0027t this be `BlamelistContextProvider`.\n\nI know that the direction is that it should be used in the table, but imagine if the context is used outside of the table.",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b26ed1_28edc844",
+        "filename": "milo/ui/src/test_verdict/components/test_result_entry/result_associated_bugs_badge.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-03T04:40:41Z",
+      "side": 1,
+      "message": "what happens if it did not? should we use a more explicit method of identifying whether the data has been requested?",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
