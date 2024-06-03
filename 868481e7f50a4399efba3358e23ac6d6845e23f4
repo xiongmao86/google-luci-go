@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a04d35_afb0746a",
+        "filename": "milo/ui/src/analysis/components/associated_bugs_badge/tooltip.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:23:55Z",
+      "side": 1,
+      "message": "This is in a tooltip. MUI table is too heavy for this.\nIt\u0027s more of a key-value list than a table.",
+      "parentUuid": "5c109e07_1c6f9313",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dc5979c_76360f46",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-03T04:40:41Z",
       "side": 1,
       "message": "tiny nit: Perhaps call it `BatchedClustersClientCtx`",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "234bf934_48ed310c",
+        "filename": "milo/ui/src/analysis/hooks/batched_clusters_client.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc5979c_76360f46",
       "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad6e727_a6d0f569",
+        "filename": "milo/ui/src/analysis/hooks/batched_clusters_client.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d34197_82b9f50d",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec53995_ca07b827",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-06-03T04:40:41Z",
       "side": 1,
       "message": "nit: perhaps call this BlamelistCtx",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e4f938_3480d11e",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/context.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec53995_ca07b827",
       "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fc97c37_b7bab97e",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/context.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:23:55Z",
+      "side": 1,
+      "message": "updated to `in a BlamelistContextProvider`.\n\nDiscussion:\nIn this case the hooks are not exported outside of the blamelist_table module (if we ignore deep import), so `BlamelistContextProvider` is probably better.\n\nIf it\u0027s exported outside of the blamelist_table module, personally I wonder prefer `BlamelistTable` over `BlamelistContextProvider`. From the outside, the provider of the context is `BlamelistTable`. `BlamelistContextProvider` is an implementation detail.",
+      "parentUuid": "e62f80eb_7b5d60bd",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07b26ed1_28edc844",
         "filename": "milo/ui/src/test_verdict/components/test_result_entry/result_associated_bugs_badge.tsx",
         "patchSetId": 10
@@ -99,6 +189,24 @@
       "writtenOn": "2024-06-03T04:40:41Z",
       "side": 1,
       "message": "what happens if it did not? should we use a more explicit method of identifying whether the data has been requested?",
+      "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ccd404_47ed905d",
+        "filename": "milo/ui/src/test_verdict/components/test_result_entry/result_associated_bugs_badge.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-03T05:23:55Z",
+      "side": 1,
+      "message": "if we do not, the cache will be returned immediately. But then react-query will send out the query again to keep the cache up-to-date.\n\nSetting this basically prevents it from sending the query twice for data that don\u0027t get changed very often.\n\nI think the current solution is fine. Setting staleTime is basically saying the query is expensive so don\u0027t refresh the cache unless it\u0027s too old. It\u0027s not coupled with the parent. We don\u0027t need the parent to orchestrate the RPC calls. The component can be used anywhere as long as the client is provided.",
+      "parentUuid": "07b26ed1_28edc844",
       "revId": "868481e7f50a4399efba3358e23ac6d6845e23f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
