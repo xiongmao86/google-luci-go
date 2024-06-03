@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "0af901af569114b39440de95ec4f7c3beb17c3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ed48ca_1cf1f8fa",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-03T18:39:47Z",
+      "side": 1,
+      "message": "jfyi, I wish we could kill these metrics. IIRC, they are sending a significant number of output metric streams, causing the flushing go-routines to run longer. (and higher in-memory storage) 😞",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "0af901af569114b39440de95ec4f7c3beb17c3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d820c070_2028dbe7",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-03T18:39:47Z",
+      "side": 1,
+      "message": "[1] shows that the custom metric name must conform to `^(/[a-zA-Z0-9_-]+)+$`\ni.e., a metric name must start with `/`.\n\nIn the config validation [2], it uses registry.ValidateMetricName(), which actually allows a metric name without a leading \"/\", by pretending \"/chrome/infra\" into the given metric name.\n\nIn other words,\n1. Leading `/` is a must according to the proto doc, but not necessary in the implementation.\n2. This CL doesn\u0027t cover the case a given custom metric name has no `/chrome/infra` prefix.\n\nSo..please fix the proto comment to allow a metric name without a leading \"/\" and update this CL to cover the case\n\nor\n\nchange [2] such that it will require custom metric names to have a leading `/`.\n \n[1]: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/proto/service_config.proto;l\u003d385\n[2]: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/internal/config/config.go;l\u003d106",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "0af901af569114b39440de95ec4f7c3beb17c3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
