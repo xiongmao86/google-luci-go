@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40605be_9c919a99",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-04T06:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62fabf2e_35b86112",
+      "range": {
+        "startLine": 95,
+        "startChar": 63,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "99b894124097c1a682735ee0deda416671c8caf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dcc3f77_b6edcade",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe05f66_bd3a370a",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-04T06:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dcc3f77_b6edcade",
+      "range": {
+        "startLine": 107,
+        "startChar": 36,
+        "endLine": 107,
+        "endChar": 75
+      },
+      "revId": "99b894124097c1a682735ee0deda416671c8caf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad93c9bd_1ce385f4",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-04T04:47:24Z",
       "side": 1,
       "message": "I don\u0027t know why this happens. In local development build, sometimes a `/` suffix is needed for the route to match.\n\nBut this may not necessarily work in a prod build.\nPlease double check that adding the `/` suffix does not break prod build.",
+      "range": {
+        "startLine": 124,
+        "startChar": 48,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "99b894124097c1a682735ee0deda416671c8caf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea009293_e0407600",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-04T06:48:32Z",
+      "side": 1,
+      "message": "weird, lets leave it as it was then.",
+      "parentUuid": "ad93c9bd_1ce385f4",
       "range": {
         "startLine": 124,
         "startChar": 48,
