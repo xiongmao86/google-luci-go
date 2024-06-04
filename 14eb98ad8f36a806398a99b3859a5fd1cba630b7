@@ -51,6 +51,24 @@
       "parentUuid": "1e82fd2c_b50eba19",
       "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a783a0d2_6aee7a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-04T23:51:44Z",
+      "side": 1,
+      "message": "\u003e I have a high level question first. What will be populating the tsmon state with metric values? Will it be a dedicated cron, similar to how `monitor` is organized, or will regular RPC handler report metric values too?\n\u003e \n\nThere are two types of metrics:\n* [build event metrics](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/build_events.go) - they will be reported when an build event happens (build is scheduled/started/ended), so in RPC handlers\n* [builder metrics](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/builder.go) - they will be reported by cron jobs.\n\n\u003e This matters because reporting metrics in the middle of a flush (or while we recreate the state or the registry) will likely result in bugs.\n\nFor flushes, custom metrics use the same flows as the global metrics, so what works then should keep working now.\n\nFor recreating registry (my CL doesn\u0027t recreate state), since state.store is not changed, reporting metrics during registry reset should not be interrupted (also I reregister all metrics in an independent registry first then call state.SetRegistry(), so the reset should be very quick).",
+      "parentUuid": "1e82fd2c_b50eba19",
+      "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
