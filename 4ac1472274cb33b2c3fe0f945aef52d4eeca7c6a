@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717464d4_2e43f95e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-04T07:27:46Z",
+      "side": 1,
+      "message": "Can you +1 again, the fixes to the tests lost the previous +1",
+      "revId": "4ac1472274cb33b2c3fe0f945aef52d4eeca7c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
