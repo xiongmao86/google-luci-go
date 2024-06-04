@@ -39,6 +39,30 @@
       },
       "revId": "37a747835c2b5a8c351c92747dccfed411ce526d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17534ba9_d18bbbf0",
+        "filename": "swarming/server/rpcs/tasks_list_task_states.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-04T00:45:44Z",
+      "side": 1,
+      "message": "Yes, it will break JSON API.",
+      "parentUuid": "55f8081a_70e985e7",
+      "range": {
+        "startLine": 28,
+        "startChar": 80,
+        "endLine": 28,
+        "endChar": 86
+      },
+      "revId": "37a747835c2b5a8c351c92747dccfed411ce526d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
