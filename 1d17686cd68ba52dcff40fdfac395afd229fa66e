@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0d0ed0_9fa63d20",
+        "filename": "analysis/internal/changepoints/inputbuffer/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-04T04:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199c12d2_f92500e7",
+      "revId": "1d17686cd68ba52dcff40fdfac395afd229fa66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c17f76f8_160de0ef",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-04T01:23:19Z",
       "side": 1,
       "message": "Should we add unit test for these 2 functions?",
+      "revId": "1d17686cd68ba52dcff40fdfac395afd229fa66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7aa7e9c_dc303d3b",
+        "filename": "analysis/internal/changepoints/inputbuffer/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-04T04:17:26Z",
+      "side": 1,
+      "message": "I would prefer to spend the time on a bit more end-to-end testing, as I think these methods are already pretty well covered by the testing we have. Done.",
+      "parentUuid": "c17f76f8_160de0ef",
       "revId": "1d17686cd68ba52dcff40fdfac395afd229fa66e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
