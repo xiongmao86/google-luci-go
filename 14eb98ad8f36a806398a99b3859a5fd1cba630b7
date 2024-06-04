@@ -33,6 +33,24 @@
       "message": "I have a high level question first. What will be populating the tsmon state with metric values? Will it be a dedicated cron, similar to how `monitor` is organized, or will regular RPC handler report metric values too?\n\nThis matters because reporting metrics in the middle of a flush (or while we recreate the state or the registry) will likely result in bugs.",
       "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b19261c_0ca76bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-04T23:36:10Z",
+      "side": 1,
+      "message": "If custom metrics are isolated with a separate tsmon state, storage, and registry. and there is a separate background goroutine, it will be fine to report in the middle of a flush.\n\nThis is what I imagine.\n```\nfunc main() {\n   ...\n   server.Main(nil, modules, func(srv *server.Server) error {\n       ...\n       \n       srv.RunInBackground(\"luci.bb.custom_metrics.flush\", func(...) error {\n          // find the custom metric (state, registry, store) constructed\n          // from the latest service config.\n          customMetricManager :\u003d getIt()\n          customMetricManager.Flush(); \n       })\n   }\n}\n\n\n// in appengine/internal/metrics/build_event.go\nfunc BuildStarted(ctx context.Context, b *model.Build) {\n   ...(same as existing)..\n   \n   // 1. check if the build has a custom metric for BUILD_START_EVENT.\n   // 2. if yes, then check if the metric definition still exists in\n   // the latest service config.\n   // 3. If yes, get the latest service config and get\n   // the tsmon (state,storage) from the latest service config,\n   // which should have been bootstrapped when the new service config is\n   // pushed in.\n   // 4. report the metric!\n\n}\n\n// same for all other build event metrics.\nfunc BuildCompleted() {\n   ...\n}\n\n```",
+      "parentUuid": "1e82fd2c_b50eba19",
+      "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
