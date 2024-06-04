@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ffabab_780cef8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-04T02:59:40Z",
+      "side": 1,
+      "message": "LGTM, note that this won\u0027t delete the column from BigQuery, only stop further population of it.",
+      "revId": "b472435c5a5279cf48657d4a9ba1ca3702c7148d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
