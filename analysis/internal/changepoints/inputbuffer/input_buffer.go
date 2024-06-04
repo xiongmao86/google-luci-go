@@ -182,6 +182,7 @@ func (ib *Buffer) Clear() {
 // The run is always inserted into the hot buffer, run CompactIfRequired
 // as required after all runs have been inserted.
 func (ib *Buffer) InsertRun(r Run) {
+
 	// Find the position to insert the run.
 	// As the new run is likely to have the latest commit position, we
 	// will iterate backwards from the end of the slice.

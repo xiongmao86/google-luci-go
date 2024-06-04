@@ -98,7 +98,7 @@ func TestAnalyzeChangePoint(t *testing.T) {
 		err := Analyze(ctx, tvs, payload, sourcesMap, exporter)
 		So(err, ShouldBeNil)
 		So(countCheckPoint(ctx), ShouldEqual, 0)
-		So(verdictCounter.Get(ctx, "chromium", "skipped_no_commit_data"), ShouldEqual, 100)
+		So(runCounter.Get(ctx, "chromium", "skipped_no_commit_data"), ShouldEqual, 100)
 	})
 
 	Convey(`Filter test variant`, t, func() {
@@ -208,9 +208,9 @@ func TestAnalyzeChangePoint(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(len(tvs), ShouldEqual, 1)
 		So(tvs[0].TestId, ShouldEqual, "3")
-		So(verdictCounter.Get(ctx, "chromium", "skipped_no_source"), ShouldEqual, 1)
-		So(verdictCounter.Get(ctx, "chromium", "skipped_no_commit_data"), ShouldEqual, 1)
-		So(verdictCounter.Get(ctx, "chromium", "skipped_all_skipped_or_duplicate"), ShouldEqual, 2)
+		So(runCounter.Get(ctx, "chromium", "skipped_no_source"), ShouldEqual, 1)
+		So(runCounter.Get(ctx, "chromium", "skipped_no_commit_data"), ShouldEqual, 1)
+		So(runCounter.Get(ctx, "chromium", "skipped_all_skipped_or_duplicate"), ShouldEqual, 2)
 	})
 
 	Convey(`Filter test variant with failed presubmit`, t, func() {
@@ -252,7 +252,7 @@ func TestAnalyzeChangePoint(t *testing.T) {
 		tvs, err := filterTestVariants(ctx, tvs, payload, duplicateMap, sourcesMap)
 		So(err, ShouldBeNil)
 		So(len(tvs), ShouldEqual, 0)
-		So(verdictCounter.Get(ctx, "chromium", "skipped_unsubmitted_code"), ShouldEqual, 1)
+		So(runCounter.Get(ctx, "chromium", "skipped_unsubmitted_code"), ShouldEqual, 1)
 	})
 }
 
@@ -543,7 +543,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 		})
 
-		So(verdictCounter.Get(ctx, "chromium", "ingested"), ShouldEqual, 2)
+		So(runCounter.Get(ctx, "chromium", "ingested"), ShouldEqual, 2)
 	})
 
 	Convey(`Analyze batch run analysis got change point`, t, func() {
@@ -724,7 +724,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 		})
 		So(len(client.Insertions), ShouldEqual, 1)
-		So(verdictCounter.Get(ctx, "chromium", "ingested"), ShouldEqual, 1)
+		So(runCounter.Get(ctx, "chromium", "ingested"), ShouldEqual, 1)
 	})
 
 	Convey(`Analyze batch should apply retention policy`, t, func() {
@@ -870,37 +870,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 		})
 		So(len(client.Insertions), ShouldEqual, 1)
-		So(verdictCounter.Get(ctx, "chromium", "ingested"), ShouldEqual, 1)
-	})
-}
-
-func TestOutOfOrderVerdict(t *testing.T) {
-	Convey("Out of order verdict", t, func() {
-		sourcesMap := tu.SampleSourcesMap(10)
-		sources := sourcesMap["sources_id"]
-		Convey("No test variant branch", func() {
-			So(isOutOfOrderAndShouldBeDiscarded(nil, sources), ShouldBeFalse)
-		})
-
-		Convey("No finalizing or finalized segment", func() {
-			tvb := &testvariantbranch.Entry{}
-			So(isOutOfOrderAndShouldBeDiscarded(tvb, sources), ShouldBeFalse)
-		})
-
-		Convey("Have finalizing segments", func() {
-			tvb := finalizingTvbWithPositions([]int{1}, []int{})
-			So(isOutOfOrderAndShouldBeDiscarded(tvb, sources), ShouldBeFalse)
-			tvb = finalizingTvbWithPositions([]int{}, []int{1})
-			So(isOutOfOrderAndShouldBeDiscarded(tvb, sources), ShouldBeFalse)
-			tvb = finalizingTvbWithPositions([]int{8, 13}, []int{7, 9})
-			So(isOutOfOrderAndShouldBeDiscarded(tvb, sources), ShouldBeFalse)
-			tvb = finalizingTvbWithPositions([]int{11, 15}, []int{6, 8})
-			So(isOutOfOrderAndShouldBeDiscarded(tvb, sources), ShouldBeFalse)
-			tvb = finalizingTvbWithPositions([]int{11, 15}, []int{10, 16})
-			So(isOutOfOrderAndShouldBeDiscarded(tvb, sources), ShouldBeFalse)
-			tvb = finalizingTvbWithPositions([]int{11, 15}, []int{12, 16})
-			So(isOutOfOrderAndShouldBeDiscarded(tvb, sources), ShouldBeTrue)
-		})
+		So(runCounter.Get(ctx, "chromium", "ingested"), ShouldEqual, 1)
 	})
 }
 

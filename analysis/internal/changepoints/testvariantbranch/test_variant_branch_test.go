@@ -1283,6 +1283,82 @@ func TestUpdateOutputBuffer(t *testing.T) {
 	})
 }
 
+func TestOutOfOrderRuns(t *testing.T) {
+	Convey("Test out of order runs", t, func() {
+		tvb := &Entry{
+			IsNew:       true,
+			Project:     "proj_3",
+			TestID:      "test_id_3",
+			VariantHash: "variant_hash_3",
+			RefHash:     []byte("refhash3"),
+			SourceRef: &pb.SourceRef{
+				System: &pb.SourceRef_Gitiles{
+					Gitiles: &pb.GitilesRef{
+						Host:    "host_3",
+						Project: "proj_3",
+						Ref:     "ref_3",
+					},
+				},
+			},
+			InputBuffer: &inputbuffer.Buffer{
+				HotBufferCapacity:  100,
+				HotBuffer:          inputbuffer.History{},
+				ColdBufferCapacity: 2000,
+				ColdBuffer:         inputbuffer.History{},
+			},
+		}
+
+		Convey("From empty", func() {
+			tvb.InputBuffer.ColdBuffer.Runs = nil
+			tvb.InputBuffer.HotBuffer.Runs = nil
+			tvb.FinalizingSegment = nil
+
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 100}), ShouldBeTrue)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 1}), ShouldBeTrue)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 100}), ShouldBeTrue)
+			So(tvb.InputBuffer.HotBuffer.Runs, ShouldHaveLength, 3)
+		})
+		Convey("With finalizing segment and cold buffer setting bound", func() {
+			tvb.InputBuffer.ColdBuffer.Runs = []inputbuffer.Run{
+				{
+					CommitPosition: 20,
+					Hour:           time.Unix(0, 0),
+					Expected: inputbuffer.ResultCounts{
+						PassCount: 1,
+					},
+				},
+			}
+			tvb.FinalizingSegment = &cpb.Segment{
+				State: cpb.SegmentState_FINALIZING,
+			}
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 20}), ShouldBeTrue)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 21}), ShouldBeTrue)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 19}), ShouldBeFalse)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 20}), ShouldBeTrue)
+			So(tvb.InputBuffer.HotBuffer.Runs, ShouldHaveLength, 3)
+		})
+		Convey("With finalizing segment and hot buffer setting bound", func() {
+			tvb.InputBuffer.HotBuffer.Runs = []inputbuffer.Run{
+				{
+					CommitPosition: 20,
+					Hour:           time.Unix(0, 0),
+					Expected: inputbuffer.ResultCounts{
+						PassCount: 1,
+					},
+				},
+			}
+			tvb.FinalizingSegment = &cpb.Segment{
+				State: cpb.SegmentState_FINALIZING,
+			}
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 20}), ShouldBeTrue)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 21}), ShouldBeTrue)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 19}), ShouldBeFalse)
+			So(tvb.InsertToInputBuffer(inputbuffer.Run{CommitPosition: 20}), ShouldBeTrue)
+			So(tvb.InputBuffer.HotBuffer.Runs, ShouldHaveLength, 4)
+		})
+	})
+}
+
 func makeKey(proj string, testID string, variantHash string, refHash RefHash) Key {
 	return Key{
 		Project:     proj,
