@@ -428,3 +428,173 @@ func TestAnalyzer(t *testing.T) {
 		})
 	})
 }
+
+// Output as of June 2024 on Intel Skylake CPU @ 2.00GHz:
+// BenchmarkAnalyzer-96    	   10000	    100970 ns/op	    1026 B/op	      12 allocs/op
+func BenchmarkAnalyzer(b *testing.B) {
+	variant := &pb.Variant{
+		Def: map[string]string{
+			"k": "v",
+		},
+	}
+
+	sourceRef := &pb.SourceRef{
+		System: &pb.SourceRef_Gitiles{
+			Gitiles: &pb.GitilesRef{
+				Host:    "host",
+				Project: "proj",
+				Ref:     "ref",
+			},
+		},
+	}
+
+	// Tests analysis on a consistently passing test, which is most
+	// test variants.
+	var hotRuns []inputbuffer.Run
+	for i := 0; i < 100; i++ {
+		hotRuns = append(hotRuns, inputbuffer.Run{
+			CommitPosition: int64(i + 1000),
+			Hour:           time.Unix(int64(i)*3600, 0),
+			Expected:       inputbuffer.ResultCounts{PassCount: 1},
+		})
+	}
+	var coldRuns []inputbuffer.Run
+	for i := 0; i < 2000; i++ {
+		coldRuns = append(coldRuns, inputbuffer.Run{
+			CommitPosition: int64(i + 1300),
+			Hour:           time.Unix(int64(i+1300)*3600, 0),
+			Expected:       inputbuffer.ResultCounts{PassCount: 1},
+		})
+	}
+
+	var a Analyzer
+	for i := 0; i < b.N; i++ {
+
+		row := &testvariantbranch.Entry{
+			Project:     "chromium",
+			TestID:      "test_id_2",
+			VariantHash: "variant_hash_2",
+			RefHash:     []byte("refhash2"),
+			Variant:     variant,
+			SourceRef:   sourceRef,
+			InputBuffer: &inputbuffer.Buffer{
+				HotBufferCapacity: 101,
+				HotBuffer: inputbuffer.History{
+					Runs: hotRuns,
+				},
+				ColdBufferCapacity: 2000,
+				ColdBuffer: inputbuffer.History{
+					Runs: coldRuns,
+				},
+			},
+			FinalizingSegment: &cpb.Segment{
+				State:               cpb.SegmentState_FINALIZING,
+				HasStartChangepoint: true,
+				StartPosition:       1,
+				StartHour:           timestamppb.New(time.Unix(1*3600, 0)),
+				EndPosition:         999,
+				FinalizedCounts: &cpb.Counts{
+					TotalResults:          999,
+					ExpectedPassedResults: 999,
+					TotalRuns:             999,
+					TotalSourceVerdicts:   999,
+				},
+			},
+		}
+		segments := a.Run(row)
+		if len(segments) != 1 {
+			panic("wrong number of segments")
+		}
+		if len(row.InputBuffer.HotBuffer.Runs) != 100 {
+			panic("unexpected hot buffer eviction")
+		}
+		if len(row.InputBuffer.ColdBuffer.Runs) != 2000 {
+			panic("unexpected cold buffer eviction")
+		}
+	}
+}
+
+// Output as of June 2024 on Intel Skylake CPU @ 2.00GHz:
+// BenchmarkAnalyzerWithEviction-96    	    1112	   1073511 ns/op	  122364 B/op	      45 allocs/op
+//
+// Analysis indicates that most of the time is spent identifying the changepoint confidence interval.
+func BenchmarkAnalyzerWithChangepoint(b *testing.B) {
+	variant := &pb.Variant{
+		Def: map[string]string{
+			"k": "v",
+		},
+	}
+
+	sourceRef := &pb.SourceRef{
+		System: &pb.SourceRef_Gitiles{
+			Gitiles: &pb.GitilesRef{
+				Host:    "host",
+				Project: "proj",
+				Ref:     "ref",
+			},
+		},
+	}
+
+	var a Analyzer
+	var hotRuns []inputbuffer.Run
+	var coldRuns []inputbuffer.Run
+	for i := 0; i < 100; i++ {
+		hotRuns = append(hotRuns, inputbuffer.Run{
+			CommitPosition: int64(i + 3000),
+			Hour:           time.Unix(int64(i)*3600, 0),
+			Unexpected:     inputbuffer.ResultCounts{FailCount: 1},
+		})
+	}
+
+	for i := 0; i < 2000; i++ {
+		coldRuns = append(coldRuns, inputbuffer.Run{
+			CommitPosition: int64(i + 1000),
+			Hour:           time.Unix(int64(i+1300)*3600, 0),
+			Expected:       inputbuffer.ResultCounts{PassCount: 1},
+		})
+	}
+
+	for i := 0; i < b.N; i++ {
+		row := &testvariantbranch.Entry{
+			Project:     "chromium",
+			TestID:      "test_id_2",
+			VariantHash: "variant_hash_2",
+			RefHash:     []byte("refhash2"),
+			Variant:     variant,
+			SourceRef:   sourceRef,
+			InputBuffer: &inputbuffer.Buffer{
+				HotBufferCapacity: 101,
+				HotBuffer: inputbuffer.History{
+					Runs: hotRuns,
+				},
+				ColdBufferCapacity: 2000,
+				ColdBuffer: inputbuffer.History{
+					Runs: coldRuns,
+				},
+			},
+			FinalizingSegment: &cpb.Segment{
+				State:               cpb.SegmentState_FINALIZING,
+				HasStartChangepoint: true,
+				StartPosition:       1,
+				StartHour:           timestamppb.New(time.Unix(1*3600, 0)),
+				EndPosition:         999,
+				FinalizedCounts: &cpb.Counts{
+					TotalResults:          999,
+					ExpectedPassedResults: 999,
+					TotalRuns:             999,
+					TotalSourceVerdicts:   999,
+				},
+			},
+		}
+		segments := a.Run(row)
+		if len(segments) != 2 {
+			panic("wrong number of segments")
+		}
+		if len(row.InputBuffer.HotBuffer.Runs) != 100 {
+			panic("unexpected hot buffer eviction")
+		}
+		if len(row.InputBuffer.ColdBuffer.Runs) != 2000 {
+			panic("unexpected cold buffer eviction")
+		}
+	}
+}
