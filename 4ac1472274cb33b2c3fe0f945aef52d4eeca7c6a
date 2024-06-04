@@ -16,6 +16,29 @@
       "message": "Can you +1 again, the fixes to the tests lost the previous +1",
       "revId": "4ac1472274cb33b2c3fe0f945aef52d4eeca7c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23aceee_9eff35cc",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-04T23:06:14Z",
+      "side": 1,
+      "message": "was it returning NaN?",
+      "range": {
+        "startLine": 87,
+        "startChar": 46,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "4ac1472274cb33b2c3fe0f945aef52d4eeca7c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
