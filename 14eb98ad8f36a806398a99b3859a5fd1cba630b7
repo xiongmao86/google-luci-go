@@ -16,6 +16,23 @@
       "message": "gentle ping",
       "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e82fd2c_b50eba19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-04T21:27:10Z",
+      "side": 1,
+      "message": "I have a high level question first. What will be populating the tsmon state with metric values? Will it be a dedicated cron, similar to how `monitor` is organized, or will regular RPC handler report metric values too?\n\nThis matters because reporting metrics in the middle of a flush (or while we recreate the state or the registry) will likely result in bugs.",
+      "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
