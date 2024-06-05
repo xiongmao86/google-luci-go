@@ -16,6 +16,24 @@
       "message": "I played around in the demo app. A few things I noticed:\n1. The description and owners values reset after I toggle their respective edit modes.\n1. Edit mode states persist across groups - dunno if we want that behavior. I think resetting to read-only if the group changes makes more sense.\n    - e.g. select the group \"aredulla-test\", click the Description edit icon, then select another group; its Description field is in edit mode.\n1. It\u0027d be nice if pressing \"Enter\" when typing in a member or subgroup worked to add it in.\n\nPerhaps you can split this into two CLs, where one deals with membership proposals (Members and Subgroups), and the other deals with the editable text fields (Description and Owners)?",
       "revId": "f09218c31906ea79c8a1545319f53169e6842d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b795dac_e4c00eed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-06-05T04:37:45Z",
+      "side": 1,
+      "message": "done, in this CL :\u0027)",
+      "parentUuid": "85b9061b_dd301548",
+      "revId": "f09218c31906ea79c8a1545319f53169e6842d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
