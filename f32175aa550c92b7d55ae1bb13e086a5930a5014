@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65ce34e_21ae763d",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-05T05:27:31Z",
+      "side": 1,
+      "message": "This button doesn\u0027t show. Inside the shadow root seems to be empty\n\nhttps://screenshot.googleplex.com/8mFwWWWn79rYPjw",
+      "fixSuggestions": [
+        {
+          "fixId": "da1e5bd8_d43d0333",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "            \u003ca-button test-id\u003d\"test-id\" href\u003d\"#\"\u003e\u003c/a-button\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f32175aa550c92b7d55ae1bb13e086a5930a5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
