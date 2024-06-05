@@ -30,23 +30,54 @@ func TestGenerator(t *testing.T) {
 	Convey("Test Generator", t, func() {
 		ctx := context.Background()
 
-		g := &Generator{
-			Name: "first",
-			Dependencies: []generators.Dependency{
-				{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
-			},
-		}
+		Convey("ok", func() {
+			g := &Generator{
+				Name: "first",
+				Dependencies: []generators.Dependency{
+					{Generator: &Generator{Name: "second"}, Type: generators.DepsHostTarget, Runtime: true},
+				},
+			}
 
-		a, err := g.Generate(ctx, generators.Platforms{})
-		So(err, ShouldBeNil)
+			a, err := g.Generate(ctx, generators.Platforms{})
+			So(err, ShouldBeNil)
 
-		So(a.Name, ShouldEqual, "first")
-		So(a.Deps, ShouldHaveLength, 1)
-		So(a.Deps[0].Name, ShouldEqual, "second")
-		So(a.Metadata.RuntimeDeps, ShouldHaveLength, 1)
-		So(a.Metadata.RuntimeDeps[0], assertions.ShouldResembleProto, a.Deps[0])
-		cmd := testutils.Assert[*core.Action_Command](t, a.Spec)
-		So(cmd.Command.Env, ShouldEqual, []string{"depsBuildHost={{.second}}", "second={{.second}}"})
+			So(a.Name, ShouldEqual, "first")
+			So(a.Deps, ShouldHaveLength, 1)
+			So(a.Deps[0].Name, ShouldEqual, "second")
+			So(a.Metadata.RuntimeDeps, ShouldHaveLength, 1)
+			So(a.Metadata.RuntimeDeps[0], assertions.ShouldResembleProto, a.Deps[0])
+			So(a.Metadata.CrossCompile, ShouldBeFalse)
+			So(a.Deps[0].Metadata.CrossCompile, ShouldBeFalse)
+			cmd := testutils.Assert[*core.Action_Command](t, a.Spec)
+			So(cmd.Command.Env, ShouldEqual, []string{"depsHostTarget={{.second}}", "second={{.second}}"})
+		})
+		Convey("cross", func() {
+			g := &Generator{
+				Name: "first",
+				Dependencies: []generators.Dependency{
+					{Generator: &Generator{Name: "second"}, Type: generators.DepsHostTarget, Runtime: true},
+					{Generator: &Generator{Name: "third"}, Type: generators.DepsBuildHost, Runtime: false},
+				},
+			}
+
+			a, err := g.Generate(ctx, generators.Platforms{
+				Build: generators.NewPlatform("os", "build"),
+				Host:  generators.NewPlatform("os", "host"),
+			})
+			So(err, ShouldBeNil)
+
+			So(a.Name, ShouldEqual, "first")
+			So(a.Deps, ShouldHaveLength, 2)
+			So(a.Deps[0].Name, ShouldEqual, "second")
+			So(a.Deps[1].Name, ShouldEqual, "third")
+			So(a.Metadata.RuntimeDeps, ShouldHaveLength, 1)
+			So(a.Metadata.RuntimeDeps[0], assertions.ShouldResembleProto, a.Deps[0])
+			So(a.Metadata.CrossCompile, ShouldBeTrue)
+			So(a.Deps[0].Metadata.CrossCompile, ShouldBeTrue)
+			So(a.Deps[1].Metadata.CrossCompile, ShouldBeFalse)
+			cmd := testutils.Assert[*core.Action_Command](t, a.Spec)
+			So(cmd.Command.Env, ShouldEqual, []string{"depsBuildHost={{.third}}", "depsHostTarget={{.second}}", "second={{.second}}", "third={{.third}}"})
+		})
 	})
 
 }

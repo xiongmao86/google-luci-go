@@ -58,6 +58,10 @@ message Action {
     // the use of this Action's output.
     repeated Action runtime_deps = 1;
 
+    // cross_compile indicates whether this action is cross compiling to a
+    // non-native platform.
+    bool cross_compile = 5;
+
     CIPD cipd = 2;
     message CIPD {
       // Name is the cipd package name for the Action's output.
