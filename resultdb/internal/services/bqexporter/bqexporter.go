@@ -115,6 +115,15 @@ type bqExporter struct {
 	maxTokenSize int
 }
 
+// InvocationTasks describes how to route bq invocation export tasks.
+var InvocationTasks = tq.RegisterTaskClass(tq.TaskClass{
+	ID:            "bq-invocation-export",
+	Prototype:     &taskspb.ExportInvocationToBQ{},
+	Kind:          tq.Transactional,
+	Queue:         "bqinvocationexports",
+	RoutingPrefix: "/internal/tasks/bqexporter",
+})
+
 // TestResultTasks describes how to route bq test result export tasks.
 var TestResultTasks = tq.RegisterTaskClass(tq.TaskClass{
 	ID:            "bq-test-result-export",
@@ -150,6 +159,10 @@ func InitServer(srv *server.Server, opts Options) error {
 		rbecasClient: bytestream.NewByteStreamClient(conn),
 		maxTokenSize: bufio.MaxScanTokenSize,
 	}
+	InvocationTasks.AttachHandler(func(ctx context.Context, msg proto.Message) error {
+		task := msg.(*taskspb.ExportInvocationToBQ)
+		//TODO
+	})
 	TestResultTasks.AttachHandler(func(ctx context.Context, msg proto.Message) error {
 		task := msg.(*taskspb.ExportInvocationTestResultsToBQ)
 		return b.exportResultsToBigQuery(ctx, invocations.ID(task.InvocationId), task.BqExport)
