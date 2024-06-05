@@ -17,6 +17,7 @@ import '@/common/components/tags_entry';
 import '@/analysis/components/lit_associated_bugs_badge';
 import '@/generic_libs/components/expandable_entry';
 import '@/test_verdict/components/artifact_tags';
+import '@/test_verdict/components/a_button';
 import './image_diff_artifact';
 import './link_artifact';
 import './text_diff_artifact';
@@ -395,6 +396,7 @@ ${errMsg}</pre
                 .clusters=${this.clusters}
               ></milo-associated-bugs-badge>`
             : ''}
+          <a-button test-id="test-id"></a-button>
         </span>
         <div slot="content">${this.renderContent()}</div>
       </milo-expandable-entry>
