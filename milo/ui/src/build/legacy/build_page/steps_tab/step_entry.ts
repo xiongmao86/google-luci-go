@@ -21,7 +21,9 @@ import { computed, makeObservable, observable, reaction } from 'mobx';
 import '@/generic_libs/components/copy_to_clipboard';
 import '@/generic_libs/components/expandable_entry';
 import '@/common/components/buildbucket_log_link';
+import '@/common/components/instruction_hint';
 import '@/generic_libs/components/pin_toggle';
+import { ReactLitBridge } from '@/generic_libs/components/react_lit_element';
 import './step_cluster';
 
 import {
@@ -239,55 +241,62 @@ export class BuildPageStepEntryElement
 
   protected render() {
     return html`
-      <milo-expandable-entry
-        .expanded=${this.expanded}
-        .onToggle=${(expanded: boolean) => (this.expanded = expanded)}
-      >
-        <span id="header" slot="header">
-          <mwc-icon
-            id="status-indicator"
-            class=${BUILD_STATUS_CLASS_MAP[this.step.status]}
-            title=${BUILD_STATUS_DISPLAY_MAP[this.step.status]}
-          >
-            ${BUILD_STATUS_ICON_MAP[this.step.status]}
-          </mwc-icon>
-          ${this.renderDuration()}
-          <div id="header-text">
-            <b>${this.step.index + 1}. ${this.step.selfName}</b>
-            <milo-pin-toggle
-              .pinned=${this.step.isPinned}
-              title="Pin/unpin the step. The configuration is shared across all builds."
-              class="hidden-icon"
-              style=${styleMap({
-                visibility: this.step.isPinned ? 'visible' : '',
-              })}
-              @click=${(e: Event) => {
-                this.step.setIsPinned(!this.step.isPinned);
-                e.stopPropagation();
-              }}
+      <ReactLitBridge>
+        <milo-expandable-entry
+          .expanded=${this.expanded}
+          .onToggle=${(expanded: boolean) => (this.expanded = expanded)}
+        >
+          <span id="header" slot="header">
+            <mwc-icon
+              id="status-indicator"
+              class=${BUILD_STATUS_CLASS_MAP[this.step.status]}
+              title=${BUILD_STATUS_DISPLAY_MAP[this.step.status]}
             >
-            </milo-pin-toggle>
-            <milo-copy-to-clipboard
-              .textToCopy=${this.step.name}
-              title="Copy the step name."
-              class="hidden-icon"
-              @click=${(e: Event) => e.stopPropagation()}
-            ></milo-copy-to-clipboard>
-            <span id="header-markdown"
-              >${this.expanded ? null : this.step.summary}</span
-            >
-            ${!this.expanded && this.step.summary?.title
-              ? html` <milo-copy-to-clipboard
-                  .textToCopy=${this.step.summary.title}
-                  title="Copy the step summary."
-                  class="hidden-icon"
-                  @click=${(e: Event) => e.stopPropagation()}
-                ></milo-copy-to-clipboard>`
-              : html``}
-          </div>
-        </span>
-        <div id="content" slot="content">${this.renderContent()}</div>
-      </milo-expandable-entry>
+              ${BUILD_STATUS_ICON_MAP[this.step.status]}
+            </mwc-icon>
+            ${this.renderDuration()}
+            <div id="header-text">
+              <b>${this.step.index + 1}. ${this.step.selfName}</b>
+              ${this.step.instructionName
+                ? html`<instruction-hint
+                    instruction-name=${this.step.instructionName}
+                  ></instruction-hint>`
+                : html``}
+              <milo-pin-toggle
+                .pinned=${this.step.isPinned}
+                title="Pin/unpin the step. The configuration is shared across all builds."
+                class="hidden-icon"
+                style=${styleMap({
+                  visibility: this.step.isPinned ? 'visible' : '',
+                })}
+                @click=${(e: Event) => {
+                  this.step.setIsPinned(!this.step.isPinned);
+                  e.stopPropagation();
+                }}
+              >
+              </milo-pin-toggle>
+              <milo-copy-to-clipboard
+                .textToCopy=${this.step.name}
+                title="Copy the step name."
+                class="hidden-icon"
+                @click=${(e: Event) => e.stopPropagation()}
+              ></milo-copy-to-clipboard>
+              <span id="header-markdown"
+                >${this.expanded ? null : this.step.summary}</span
+              >
+              ${!this.expanded && this.step.summary?.title
+                ? html` <milo-copy-to-clipboard
+                    .textToCopy=${this.step.summary.title}
+                    title="Copy the step summary."
+                    class="hidden-icon"
+                    @click=${(e: Event) => e.stopPropagation()}
+                  ></milo-copy-to-clipboard>`
+                : html``}
+            </div>
+          </span>
+          <div id="content" slot="content">${this.renderContent()}</div>
+        </milo-expandable-entry>
+      </ReactLitBridge>
     `;
   }
 
