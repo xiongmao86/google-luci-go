@@ -71,6 +71,24 @@
       ],
       "revId": "6ba1dc63f4fe4d4b5483a8fbb48ca8f7da85bd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9588e39_ad822a4f",
+        "filename": "buildbucket/appengine/tasks/cancel_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-05T18:46:32Z",
+      "side": 1,
+      "message": "Maybe we should check existence of resultdb invocation in the common postprocess as well instead? Unless the overwhelming majority of builds have invocations?\n\nIt is much cheaper to check an entity first than do a TQ tasks that later checks the entity and does nothing.",
+      "parentUuid": "1db07a39_d162fc0a",
+      "revId": "6ba1dc63f4fe4d4b5483a8fbb48ca8f7da85bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
