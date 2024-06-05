@@ -16,6 +16,24 @@
       "message": "Optional: Perhaps we can panic here if the commit position does not go forward\u003e",
       "revId": "c7763bd787fb702cf5ca06d70a0cef50444d9f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b904e59f_01c007c7",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-05T07:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fdf157_ccfb7162",
+      "revId": "c7763bd787fb702cf5ca06d70a0cef50444d9f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
