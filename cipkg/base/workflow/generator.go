@@ -74,6 +74,10 @@ func (g *Generator) Generate(ctx context.Context, plats generators.Platforms) (*
 		env.Set(a.Name, fmt.Sprintf("{{.%s}}", a.Name))
 	}
 
+	if plats.Build.String() != plats.Host.String() {
+		metadata.CrossCompile = true
+	}
+
 	// Add dependencies' environment variables.
 	for dType, deps := range envDeps {
 		env.Set(dType, strings.Join(deps, string(os.PathListSeparator)))
