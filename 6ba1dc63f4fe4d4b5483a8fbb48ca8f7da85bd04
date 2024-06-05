@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48ded7a_802cf6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-05T18:34:39Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6ba1dc63f4fe4d4b5483a8fbb48ca8f7da85bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db07a39_d162fc0a",
+        "filename": "buildbucket/appengine/tasks/cancel_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-05T18:34:39Z",
+      "side": 1,
+      "message": "Previously we\u0027ll check the existence of resultdb invocation then decide whether to enqueue a finalize-resultdb-go task. In the common postprocess of ended build, we\u0027ll just enqueue a finalize-resultdb-go task regardless.",
+      "fixSuggestions": [
+        {
+          "fixId": "1152a738_da8d6c4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/cancel_test.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// finalize-resultdb\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/cancel_test.go",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// finalize-resultdb\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/cancel_test.go",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// finalize-resultdb\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6ba1dc63f4fe4d4b5483a8fbb48ca8f7da85bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
