@@ -105,6 +105,24 @@
       "parentUuid": "5b19261c_0ca76bb5",
       "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4f5dac_167418c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-05T17:57:04Z",
+      "side": 1,
+      "message": "\u003e Note also that I treat tsmon state and registry as a black box, where the only way to update the shape of metric is to fully recreate them. It might be possible to reconfigure them \"on the fly\", but I think it might be fragile, consider no one does that. Like this CL right now updates registry in the state without updating the store. Is that allowed? Probably, I\u0027m not sure. But I can imagine it can lead to bad situations when the store contains a lot of zeros for metrics that have been removed from the registry already (because functions to cleanup the store use the registry to know what to cleanup).\n\nSo there are two types of config updates that concern us:\n1. a metric is removed - I could revive my original idea to disable them instead of remove them from registry, so we don\u0027t need to worry about cleanups.\n2. a metric changes its fields - this definitely needs update in registry. But I think it could use the same cells in the original store, right?\n\n(I\u0027m just trying to address the concerns you raised, not that I insist on this approach. I get the general concern on this approach may cause some unexpected bugs.)",
+      "parentUuid": "ee496ca6_98c787f5",
+      "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
