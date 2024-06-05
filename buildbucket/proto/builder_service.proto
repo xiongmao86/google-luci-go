@@ -22,8 +22,17 @@ service Builders {
   // Lists all builders of a project or a bucket.
   rpc ListBuilders(ListBuildersRequest) returns (ListBuildersResponse) {};
 
+  // GetBuilder health fetches a bulder's health
+  rpc GetBuilderHealth(GetBuilderRequestRequest) returns (BuilderHealth) {};
+
   // SetBuilderHealth allows a Builder's health to be set.
   rpc SetBuilderHealth(SetBuilderHealthRequest) returns (SetBuilderHealthResponse) {};
+}
+
+// A request message for GetBuilderHealth rpc.
+message GetBuilderRequestRequest {
+  // ID of the builder.
+  BuilderID id = 1;
 }
 
 // A request message for GetBuilder rpc.

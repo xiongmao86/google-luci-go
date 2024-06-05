@@ -108,6 +108,14 @@ func validateTaskStatus(taskStatus pb.Status, allowPending bool) error {
 	return nil
 }
 
+func getUrlFromTask(task *pb.Task) string {
+	return task.GetLink()
+}
+
+func getiOsUrlFromTask(task *pb.Task) string {
+	return task.GetLink()
+}
+
 func validateTask(task *pb.Task, allowPending bool) error {
 	if task.GetId().GetId() == "" {
 		return errors.Reason("task.id: required").Err()
