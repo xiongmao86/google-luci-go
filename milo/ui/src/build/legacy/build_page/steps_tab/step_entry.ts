@@ -22,6 +22,7 @@ import '@/generic_libs/components/copy_to_clipboard';
 import '@/generic_libs/components/expandable_entry';
 import '@/common/components/buildbucket_log_link';
 import '@/generic_libs/components/pin_toggle';
+import '@/test_verdict/components/a_button';
 import './step_cluster';
 
 import {
@@ -254,6 +255,7 @@ export class BuildPageStepEntryElement
           ${this.renderDuration()}
           <div id="header-text">
             <b>${this.step.index + 1}. ${this.step.selfName}</b>
+            <a-button test-id="test-id"></a-button>
             <milo-pin-toggle
               .pinned=${this.step.isPinned}
               title="Pin/unpin the step. The configuration is shared across all builds."
