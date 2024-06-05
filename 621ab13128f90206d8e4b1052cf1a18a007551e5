@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a47101_46c7e6c6",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-05T06:37:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t work",
+      "revId": "621ab13128f90206d8e4b1052cf1a18a007551e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d07f9d_c18da624",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-05T06:37:22Z",
+      "side": 1,
+      "message": "This works",
+      "revId": "621ab13128f90206d8e4b1052cf1a18a007551e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
