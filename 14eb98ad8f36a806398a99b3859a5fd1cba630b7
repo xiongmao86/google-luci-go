@@ -69,6 +69,24 @@
       "parentUuid": "1e82fd2c_b50eba19",
       "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8934204d_13dae4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-05T00:14:21Z",
+      "side": 1,
+      "message": "Ah just saw Scott\u0027s comment after reply. I didn\u0027t realize that we need to have a separate background goroutine for flush, since the global build event metrics don\u0027t need one - after checking more, I believe that\u0027s because it\u0027s using luci server\u0027s internal [tsmon](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/server/server.go;l\u003d924;drc\u003d01475f0467534e5334eba1048b6b18b7f8741576).\n\nSince we use a separate state for custom metrics, then yes we\u0027ll need to do flush ourselves.",
+      "parentUuid": "a783a0d2_6aee7a37",
+      "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
