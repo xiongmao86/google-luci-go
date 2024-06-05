@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2544c5a0_b421fd71",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-05T06:44:04Z",
+      "side": 1,
+      "message": "Typically, you can just put it the closest react -\u003e lit boundary.",
+      "parentUuid": "f164d84d_8e71d2e6",
+      "revId": "621ab13128f90206d8e4b1052cf1a18a007551e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01d07f9d_c18da624",
         "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_list.tsx",
         "patchSetId": 2
