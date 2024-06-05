@@ -39,6 +39,30 @@
       },
       "revId": "4ac1472274cb33b2c3fe0f945aef52d4eeca7c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60af3be_e2bd4a24",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-05T00:58:05Z",
+      "side": 1,
+      "message": "It was a type error when compiling the tests.",
+      "parentUuid": "d23aceee_9eff35cc",
+      "range": {
+        "startLine": 87,
+        "startChar": 46,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "4ac1472274cb33b2c3fe0f945aef52d4eeca7c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
