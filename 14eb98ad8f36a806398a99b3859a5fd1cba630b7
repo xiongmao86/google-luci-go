@@ -87,6 +87,24 @@
       "parentUuid": "a783a0d2_6aee7a37",
       "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee496ca6_98c787f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-05T00:24:29Z",
+      "side": 1,
+      "message": "There are nuances. For example, steps 3 and 4 will need to be done under a lock of some sort. Otherwise, in step 3 we can get a state, which is immediately replaced (in another goroutine) in reaction to a new config. And the step 4 will report the metric that will never be flushed (because the flusher will be flushing the new state instead).\n\nNaive locking is also hard, since we don\u0027t want BuildStarted to sit waiting on a lock occupied by the flushing goroutine.\n\nI believe the cleanest solution would be to hide all that tsmon stuff under the hood of a new struct that has a simple interface like:\n\n```\ntype CustomMetrics struct {\n ...\n}\n\nfunc NewCustomMetrics(initial *pb.SettingsCfg) *CustomMetrics {\n  // Creates initial tsmon state.\n}\n\nfunc (cm *CustomMetrics) Report(ctx context.Context, metric string, fields map[string]any) {\n // Either updates the tsmon state or buffers this report.\n}\n\nfunc (cm *CustomMetrics) Flush(ctx context.Context, cfg *pb.SettingsCfg) {\n // Flushes and recreates tsmon state, if necessary.\n}\n```\n\nAnd then call Flush periodically in a background goroutine.\n\nBy hiding metric reporting behind Report, we\u0027ll be able to implement all necessary lock/synchronization properly.\n\nBasically to avoid losing metrics we\u0027ll need to recreated tsmon state only after a flush (otherwise we\u0027ll loose unflushed data in the old state), and while flushing/recreating no new data should be appended to the tsmon state (since otherwise we\u0027ll loose such new data when recreating the state).\n\nReport(...) must not block on this lock, since the flush can take a long time.\n\nSo I\u0027ve been thinking of the following design:\n\n```\ntype CustomMetrics struct {\n  state *tsmon.State\n  buf chan report\n}\n\nfunc (cm *CustomMetrics) Report(...) {\n  cm.m.RLock()\n  defer cm.m.RUnlock()\n  \n  if cm.state \u003d\u003d nil {\n    // State is \"busy\" \u003d\u003e we are in the middle of the flush \u003d\u003e buffer.\n    cm.buf \u003c- report{name, fields}\n  } else {\n    // State is available \u003d\u003e just update it right away.\n    cm.metrics[...].Set(tsmon.WithState(ctx, cm.state), ...)\n  }\n}\n\nfunc (cm *CustomMetrics) Flush(ctx context.Context, cfg *pb.SettingsCfg) {\n  // Take out the state for the flush and potential recreation.\n  cm.m.Lock()\n  state :\u003d cm.state\n  cm.state \u003d nil\n  cm.m.Unlock()\n  \n  // Flush cm.state.\n  // Check `cfg` and create a new state if necessary.\n  // It is safe to just replace cm.state, since we flushed all \n  // data in it and all new data is currently being accumulated in cm.buf.\n  \n  // Return back the state, update cm.metrics according to new config.\n  cm.m.Lock()\n  cm.state \u003d state\n  cm.metrics \u003d ...\n  cm.m.Unlock()\n  \n  // Apply all buffered updates to the new state.\n  for report :\u003d range cm.buf {\n    ...\n  }\n}\n```\n\n----\n\nIf we update this new tsmon state **only** from the cron, then this is all a huge overkill :)\n\nNote also that I treat tsmon state and registry as a black box, where the only way to update the shape of metric is to fully recreate them. It might be possible to reconfigure them \"on the fly\", but I think it might be fragile, consider no one does that. Like this CL right now updates registry in the state without updating the store. Is that allowed? Probably, I\u0027m not sure. But I can imagine it can lead to bad situations when the store contains a lot of zeros for metrics that have been removed from the registry already (because functions to cleanup the store use the registry to know what to cleanup).",
+      "parentUuid": "5b19261c_0ca76bb5",
+      "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
