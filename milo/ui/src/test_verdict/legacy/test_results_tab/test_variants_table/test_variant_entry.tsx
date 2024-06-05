@@ -26,6 +26,7 @@ import '@/analysis/components/lit_associated_bugs_badge';
 import '@/generic_libs/components/expandable_entry';
 import '@/generic_libs/components/copy_to_clipboard';
 import '@/test_verdict/components/result_entry';
+import '@/test_verdict/components/a_button';
 import { MAY_REQUIRE_SIGNIN, OPTIONAL_RESOURCE } from '@/common/common_tags';
 import {
   VARIANT_STATUS_CLASS_MAP,
@@ -361,6 +362,7 @@ export class TestVariantEntryElement
           ${this.columnValues.map((v) => html`<div title=${v}>${v}</div>`)}
           <div id="test-name">
             <span title=${this.longName}>${this.shortName}</span>
+            <a-button test-id="test-id"></a-button>
             ${this.uniqueClusters.length && !this.expanded
               ? html`<milo-associated-bugs-badge
                   .project=${this.project}

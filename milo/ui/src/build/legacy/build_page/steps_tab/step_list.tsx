@@ -27,6 +27,7 @@ import {
   forwardWithoutMsg,
   reportRenderError,
 } from '@/generic_libs/tools/error_handler';
+import { ReactLitBridge } from '@/generic_libs/components/react_lit_element';
 import { consumer } from '@/generic_libs/tools/lit_context';
 
 import { BuildPageStepClusterElement } from './step_cluster';
@@ -105,5 +106,9 @@ declare global {
 }
 
 export function StepList() {
-  return <milo-bp-step-list />;
+  return (
+    <ReactLitBridge>
+      <milo-bp-step-list />
+    </ReactLitBridge>
+  );
 }
