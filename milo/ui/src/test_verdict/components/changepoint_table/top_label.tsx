@@ -28,16 +28,13 @@ export function TopLabel() {
         top: 'var(--accumulated-top)',
         zIndex: 3,
         background: 'white',
+        border: 'solid 1px var(--divider-color)',
       }}
       width={SIDE_PANEL_WIDTH}
       height={rowHeight}
     >
-      <path
-        d={`m-0.5,-0.5m0,${rowHeight}h${SIDE_PANEL_WIDTH}m0,0v${-rowHeight}`}
-        stroke="var(--divider-color)"
-      />
       <foreignObject width={SIDE_PANEL_WIDTH} height={rowHeight}>
-        <LabelBox>Test ID</LabelBox>
+        <LabelBox sx={{ fontWeight: 'bold' }}>Test ID</LabelBox>
         {criticalVariantKeys.map((k) => (
           <LabelBox key={k}>variant:{k}</LabelBox>
         ))}
