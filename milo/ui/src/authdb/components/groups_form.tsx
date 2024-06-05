@@ -34,6 +34,7 @@ import { FormControl } from '@mui/material';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { useQuery } from '@tanstack/react-query';
 import { useState, useEffect } from 'react';
+import { GroupsFormList } from '@/authdb/components/groups_form_list';
 
 interface GroupsFormProps {
     name: string;
@@ -274,56 +275,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
               </TableRow>
           </Table>
         </TableContainer>
-        <TableContainer>
-          <Table sx={{ p: 0, pt: '15px', width: '100%' }}>
-            <TableRow>
-              <TableCell colSpan={2}>
-                <Typography variant="h6"> Members</Typography>
-              </TableCell>
-              <TableCell align='right'>
-                  <IconButton color='primary' onClick={changeMembersMode} sx={{p: 0}}>
-                    {membersMode
-                    ? <ClearIcon />
-                    : <EditIcon />
-                    }
-                  </IconButton>
-                </TableCell>
-            </TableRow>
-            {members && members.map((member, index) =>
-              <TableRow key={index} style={{height: '34px'}} sx={{pb: 0, pt: 0, borderBottom: '1px solid grey'}}>
-                <TableCell sx={{pb: 0, pt: 0}} colSpan={2}>{member}</TableCell>
-                {membersMode && <TableCell align='right' sx={{pb: 0, pt: 0}}>
-                  <IconButton color='error' sx={{p: 0}} onClick={() => removeFromMembers(index as number)}><CancelIcon />
-                  </IconButton>
-                </TableCell>}
-              </TableRow>
-            )}
-            {membersMode && addingMember && (
-              <TableRow>
-                <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
-                  <TextField label='New Member' style={{width: '100%'}} onChange={(e) => setCurrentMember(e.target.value)} id='membersTextfield' value={currentMember}></TextField>
-                </TableCell>
-                <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-                  <IconButton color='success' sx={{p: 0}} onClick={() => {addToMembers(currentMember)}}>
-                    <DoneIcon />
-                  </IconButton>
-                </TableCell>
-                <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-                  <IconButton color='error' sx={{p: 0}} onClick={changeAddingMember}>
-                    <ClearIcon />
-                  </IconButton>
-                </TableCell>
-              </TableRow>)
-            }
-            {membersMode && !addingMember &&
-              <TableRow>
-                <Button sx={{mt: '10px'}} variant="outlined" startIcon={<AddCircleIcon />} onClick={changeAddingMember}>
-                  Add
-                </Button>
-            </TableRow>
-            }
-          </Table>
-        </TableContainer>
+          <GroupsFormList initialMembers={members || []} />
         <TableContainer>
           <Table sx={{ p: 0, pt: '15px', width: '100%' }}>
             <TableRow>
