@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef24153_737e606f",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-05T06:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c65ce34e_21ae763d",
+      "revId": "f32175aa550c92b7d55ae1bb13e086a5930a5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d719e00a_7e84677a",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-06-05T05:29:05Z",
       "side": 1,
       "message": "This shows up",
+      "revId": "f32175aa550c92b7d55ae1bb13e086a5930a5014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1802d1fd_8d01c6d7",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variant_entry.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-05T06:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d719e00a_7e84677a",
       "revId": "f32175aa550c92b7d55ae1bb13e086a5930a5014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
