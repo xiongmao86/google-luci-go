@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85fa3715_4f182cd8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-06T05:18:27Z",
+      "side": 1,
+      "message": "discussed IRL, the current implementation uses labels which are difficult with existing version without a large refactor.",
+      "parentUuid": "cbe4efa2_a32ff19f",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "57306c3bc4b3e9298aad30bc2caa7c6569c065f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06beb9ad_a8e6717f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-06T04:02:26Z",
       "side": 1,
       "message": "when a new set of artifact is passed in, this will override the filter.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "57306c3bc4b3e9298aad30bc2caa7c6569c065f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10dfbb1_ca9032fa",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-06T05:18:27Z",
+      "side": 1,
+      "message": "tracker the state in another manner.",
+      "parentUuid": "06beb9ad_a8e6717f",
       "range": {
         "startLine": 108,
         "startChar": 2,
