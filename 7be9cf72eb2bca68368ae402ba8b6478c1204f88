@@ -16,6 +16,93 @@
       "message": "PTAL. It is a bit hacky, but this whole proxy thing is a giant hack TBH.",
       "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "976e6160_b1478f43",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T00:22:22Z",
+      "side": 1,
+      "message": "nit: takes an argument as a callback?",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 43
+      },
+      "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4773f817_19e78eea",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T00:22:22Z",
+      "side": 1,
+      "message": "I assume it\u0027s safe to change the signature here because no one is using Override now?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 120
+      },
+      "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77347ec_728a6556",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T00:22:22Z",
+      "side": 1,
+      "message": "can we make it originalReader here?",
+      "range": {
+        "startLine": 281,
+        "startChar": 20,
+        "endLine": 281,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8c26d76b_f2262357",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "grpc/prpc/server.go",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 282,
+                "endChar": 0
+              },
+              "replacement": "\t\t\toriginalReader \u003d io.NopCloser(bytes.NewReader(body))\n\t\t\tc.Request.Body \u003d originalReader\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
