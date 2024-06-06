@@ -187,6 +187,30 @@
       },
       "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33981e9_e210ae18",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variant_entry.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T06:33:16Z",
+      "side": 1,
+      "message": "Sounds good.\n\n\u003e Happy to merge it as is.\n\nActually don\u0027t merge it before the dialog is done otherwise we won\u0027t be able to release milo to prod.",
+      "parentUuid": "53de59b1_bd877bf5",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 38
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
