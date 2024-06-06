@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2a1c17c_ea188f2a",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T06:24:38Z",
+      "side": 1,
+      "message": "It\u0027d be good to add interaction test cases too. e.g.\n* toggling edit mode\n* toggling adding mode\n* user adds a member\n* user deletes a member",
+      "revId": "236b52ef352ec414ddb16c2e610e6655b145db23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c88cd021_c9a65fbc",
         "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
         "patchSetId": 10
