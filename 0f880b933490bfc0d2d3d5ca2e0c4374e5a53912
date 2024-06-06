@@ -16,6 +16,24 @@
       "message": "This should be in the previous CL (https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5595489/6) ?",
       "revId": "0f880b933490bfc0d2d3d5ca2e0c4374e5a53912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ec2649_cbda92ce",
+        "filename": "milo/ui/src/build/legacy/build_page/blamelist_tab/blamelist_table.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T00:12:12Z",
+      "side": 1,
+      "message": "Oops.\n\nLet me try to submit chain to CL.\nMaybe it will only test the code with everything combined.\nIf that doesn\u0027t work, I will move it to the appropriate CL.",
+      "parentUuid": "b5a96bb9_defdf05e",
+      "revId": "0f880b933490bfc0d2d3d5ca2e0c4374e5a53912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
