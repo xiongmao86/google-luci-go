@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11e8906_4e2deed9",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_high_latency.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-06T05:59:07Z",
+      "side": 0,
+      "message": "This early exit is largely compensated for the later early exit at len(filteredTVs) \u003d\u003d 0. However, we now pass all non-ingested results through the same metrics reporting in filterTestVariantsHighLatency which avoids inconsistencies.",
+      "fixSuggestions": [
+        {
+          "fixId": "d633a57e_48b2dbdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/analyze_changepoints_high_latency.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t// This early exit is largely compensated for the later early exit at\n\t// len(filteredTVs) \u003d\u003d 0. However, we now pass all non-ingested results\n\t// through the same metrics reporting in filterTestVariantsHighLatency.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "483703a81355542dc53bdaa1481a4d2fa3640ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
