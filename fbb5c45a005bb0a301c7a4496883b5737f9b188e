@@ -211,6 +211,30 @@
       },
       "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ae39dd_0bab326c",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variant_entry.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T06:35:18Z",
+      "side": 1,
+      "message": "I think that\u0027s fine. We do not have any instruction data in any step or test result in prod, so the instruction icon will not show there.",
+      "parentUuid": "c33981e9_e210ae18",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 38
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
