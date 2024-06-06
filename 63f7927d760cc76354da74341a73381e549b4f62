@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf306c20_29d88e41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T22:31:51Z",
+      "side": 1,
+      "message": "This sentence is confusing. IIUC, this header is added when a request is redirected from Go to Py, so we expect requests with this header to be served in Py; but in the case that Go gets a request with this header, it\u0027ll just serve it to break a loop.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 66
+      },
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d8a99ba3_f22a6fb1",
@@ -14,6 +37,105 @@
       "writtenOn": "2024-06-06T20:44:58Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d04d8a_3eee0dd5",
+        "filename": "swarming/server/rpcs/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T22:31:51Z",
+      "side": 1,
+      "message": "What if this req has to be served in Py? E.g. it contains a cursor that only valid in Py? I guess we\u0027ll still serve it in Go and let it fail.",
+      "fixSuggestions": [
+        {
+          "fixId": "5c74816b_e4d82d1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/rpcs/migration.go",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "\t//\n\t// This header is set by the Go proxy, so it is only set if the request was\n\t// already proxied.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960f420e_da3c6d41",
+        "filename": "swarming/server/rpcs/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T22:31:51Z",
+      "side": 1,
+      "message": "Technically this one is not decided based on headers. And I wonder should we respect this first then check the headers?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e219f35_3ed7a6e0",
+        "filename": "swarming/server/rpcs/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T22:31:51Z",
+      "side": 1,
+      "message": "Is [this](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/system/port/port.go;l\u003d35) the rng here?\n\nAnd is that why we can have a deterministic result in test while it should be randomized?",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29a7698b_62507088",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/rpcs/migration.go",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 226,
+                "endChar": 0
+              },
+              "replacement": "\t// Avoid hitting the random number generator when percent is 0% or 100% to\n\t// make tests a little bit less fragile. Only code paths that test really\n\t// random routes will hit and mutated the mocked random number generator.\n\t// That way the rest of tests do not interfere with tests that check\n\t// randomness.\n"
+            }
+          ]
+        }
+      ],
       "revId": "63f7927d760cc76354da74341a73381e549b4f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
