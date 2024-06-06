@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70038fbc_d85972dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-06T04:05:05Z",
+      "side": 1,
+      "message": "I\u0027ll leave to Matthew or Weiwei to review as they have more opinions about UI...",
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
