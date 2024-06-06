@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7067cf3_14f6c051",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T02:41:43Z",
+      "side": 0,
+      "message": "Why are we removing this? Are we allowing ingesting verdict without build?",
+      "revId": "b69fb6e6d54567c64168f8bf3abacb7c4981bc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c761671_3afcd5f6",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T02:41:43Z",
+      "side": 0,
+      "message": "Do I understand correctly that we remove this table in favor of the checkpoint in internal/checkpoints?",
+      "revId": "b69fb6e6d54567c64168f8bf3abacb7c4981bc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
