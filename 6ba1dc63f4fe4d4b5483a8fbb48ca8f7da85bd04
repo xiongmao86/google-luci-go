@@ -89,6 +89,24 @@
       "parentUuid": "1db07a39_d162fc0a",
       "revId": "6ba1dc63f4fe4d4b5483a8fbb48ca8f7da85bd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d402bf_047d2f01",
+        "filename": "buildbucket/appengine/tasks/cancel_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T00:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9588e39_ad822a4f",
+      "revId": "6ba1dc63f4fe4d4b5483a8fbb48ca8f7da85bd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
