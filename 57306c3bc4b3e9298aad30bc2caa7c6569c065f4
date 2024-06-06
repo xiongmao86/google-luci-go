@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62ef40f3_63649db8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-06T05:43:06Z",
+      "side": 1,
+      "message": "yes, but I did not want to use the placeholder, otherwise the label would be repeated in the placeholder when the page first loads.\nIf I don\u0027t use the placeholder, and since the value is initially empty, the text field starts with an empty value and nothing in the box (but there is a label on top). The current version, because there is no placeholder or value, the label starts as the placeholder until the user clicks, then it moves up. see it here https://mui.com/material-ui/react-text-field/.\n\nTo solve the problem, we would need to make the value and the placeholder optional, which requires a bit more refactoring than is needed for this CL.",
+      "parentUuid": "827ca98f_6b0de55e",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "57306c3bc4b3e9298aad30bc2caa7c6569c065f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06beb9ad_a8e6717f",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
         "patchSetId": 1
