@@ -16,6 +16,24 @@
       "message": "lgtm but redundant entity refetches are a bit sad",
       "revId": "dcc902f41f23057d3c181d711456dff08a649947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f093d5_2dce37e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-06T21:52:31Z",
+      "side": 1,
+      "message": "Change it to only fetch infra when not provided.",
+      "parentUuid": "77bffb33_b3a74086",
+      "revId": "dcc902f41f23057d3c181d711456dff08a649947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
