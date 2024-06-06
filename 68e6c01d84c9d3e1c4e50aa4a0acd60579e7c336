@@ -16,6 +16,24 @@
       "message": "https://15852-68e6c01-tainted-heidichan-listcomponent-dot-luci-milo-dev.appspot.com/ui/labs/authdb",
       "revId": "68e6c01d84c9d3e1c4e50aa4a0acd60579e7c336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909dc4cc_4960f99c",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T02:00:35Z",
+      "side": 0,
+      "message": "I think the group details are being cached by `useQuery`, and this affects the group form loading. If you select group A, then group B, then group A again, the members, globs and subgroups from group B are still displayed.",
+      "parentUuid": "da0dc070_e4ac62c5",
+      "revId": "68e6c01d84c9d3e1c4e50aa4a0acd60579e7c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
