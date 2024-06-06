@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25b342a_136fdd42",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T05:09:55Z",
+      "side": 1,
+      "message": "Seems that `currentItem` is always what would be added. Perhaps:\n```\n    const addToItems \u003d () \u003d\u003e {\n        if (currentItem) {\n          setItems([...items, currentItem]);\n          setCurrentItem(\u0027\u0027);\n        }\n    }\n```",
+      "revId": "ac407fa361fbe680f44f89d8ce66935c04d1b882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7420cc3_832d4672",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T05:09:55Z",
+      "side": 1,
+      "message": "You could use `filter` to make this one line - still makes a new array for the state update to work.\n```\n    const removeFromItems \u003d (index: number) \u003d\u003e {\n        setItems(items.filter((_, i) \u003d\u003e i !\u003d index));\n    }\n```",
+      "revId": "ac407fa361fbe680f44f89d8ce66935c04d1b882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48c541e_63416c5a",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T05:09:55Z",
+      "side": 1,
+      "message": "Instead of attaching an event listener using this element query, you could define a `submitItem` function then just specify it on the `TextField` element.\n\n```\n    const submitItem \u003d (e: React.KeyboardEvent\u003cHTMLDivElement\u003e) \u003d\u003e {\n      if (e.key \u003d\u003d \u0027Enter\u0027) {\n        addToItems();\n      }\n    }\n```\n\nThen add `onKeyDown\u003d{submitItem}` in the `TextField` props.",
+      "revId": "ac407fa361fbe680f44f89d8ce66935c04d1b882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
