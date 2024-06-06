@@ -115,6 +115,15 @@ type bqExporter struct {
 	maxTokenSize int
 }
 
+// InvocationTasks describes how to route bq invocation export tasks.
+var InvocationTasks = tq.RegisterTaskClass(tq.TaskClass{
+	ID:            "bq-invocation-export",
+	Prototype:     &taskspb.ExportInvocationsToBQ{},
+	Kind:          tq.Transactional,
+	Queue:         "bqinvocationexports",
+	RoutingPrefix: "/internal/tasks/bqexporter",
+})
+
 // TestResultTasks describes how to route bq test result export tasks.
 var TestResultTasks = tq.RegisterTaskClass(tq.TaskClass{
 	ID:            "bq-test-result-export",
@@ -156,6 +165,10 @@ func InitServer(srv *server.Server, opts Options) error {
 	})
 	ArtifactTasks.AttachHandler(func(ctx context.Context, msg proto.Message) error {
 		task := msg.(*taskspb.ExportInvocationArtifactsToBQ)
+		return b.exportResultsToBigQuery(ctx, invocations.ID(task.InvocationId), task.BqExport)
+	})
+	InvocationTasks.AttachHandler(func(ctx context.Context, msg proto.Message) error {
+		task := msg.(*taskspb.ExportInvocationsToBQ)
 		return b.exportResultsToBigQuery(ctx, invocations.ID(task.InvocationId), task.BqExport)
 	})
 	return nil
@@ -314,9 +327,18 @@ func (b *bqExporter) exportResultsToBigQuery(ctx context.Context, invID invocati
 			if !transient.Tag.In(err) {
 				err = tq.Fatal.Apply(err)
 			}
-			return errors.Annotate(err, "ensure text artifacts bq table").Err()
+			return errors.Annotate(err, "ensure invocations bq table").Err()
 		}
-		return errors.Annotate(b.exportTextArtifactsToBigQuery(ctx, ins, invID, bqExport), "export text artifacts").Err()
+		return errors.Annotate(b.exportInvocationsToBigQuery(ctx, ins, invID, bqExport), "export invocations").Err()
+	case *pb.BigQueryExport_Invocations_:
+		tableMetadata.Schema = invocationRowSchema.Relax()
+		if err := schemaApplyer.EnsureTable(ctx, table, tableMetadata); err != nil {
+			if !transient.Tag.In(err) {
+				err = tq.Fatal.Apply(err)
+			}
+			return errors.Annotate(err, "ensure test results bq table").Err()
+		}
+		return errors.Annotate(b.exportTestResultsToBigQuery(ctx, ins, invID, bqExport), "export test results").Err()
 	case nil:
 		return fmt.Errorf("bqExport.ResultType is unspecified")
 	default:
@@ -347,6 +369,14 @@ func Schedule(ctx context.Context, invID invocations.ID) error {
 		case *pb.BigQueryExport_TextArtifacts_:
 			tq.MustAddTask(ctx, &tq.Task{
 				Payload: &taskspb.ExportInvocationArtifactsToBQ{
+					BqExport:     bqx,
+					InvocationId: string(invID),
+				},
+				Title: fmt.Sprintf("%s:%d", invID, i),
+			})
+		case *pb.BigQueryExport_Invocations_:
+			tq.MustAddTask(ctx, &tq.Task{
+				Payload: &taskspb.ExportInvocationsToBQ{
 					BqExport:     bqx,
 					InvocationId: string(invID),
 				},
