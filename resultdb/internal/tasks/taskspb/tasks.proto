@@ -40,6 +40,11 @@ message ExportInvocationArtifactsToBQ {
   luci.resultdb.v1.BigQueryExport bq_export = 2;
 }
 
+message ExportInvocationsToBQ {
+  string invocation_id = 1;
+  luci.resultdb.v1.BigQueryExport bq_export = 2;
+}
+
 message UpdateTestMetadata {
   string invocation_id = 1;
 }

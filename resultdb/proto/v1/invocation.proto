@@ -292,9 +292,14 @@ message BigQueryExport {
     ArtifactPredicate predicate = 1;
   }
 
+  // Invocations indicates that invocations should be exported.
+  message Invocations {
+  }
+
   oneof result_type {
     TestResults test_results = 4;
     TextArtifacts text_artifacts = 6;
+    Invocations invocations = 7;
   }
 }
 
