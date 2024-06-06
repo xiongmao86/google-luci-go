@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "827ca98f_6b0de55e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T05:39:13Z",
+      "side": 1,
+      "message": "I had another look but feel to to merge as is.\n\nDon\u0027t we just need to pass through the label as an optional prop to `@/common/components/search_input/\u003cSearchInput /\u003e`?\nThen you should be able to set the label?",
+      "parentUuid": "85fa3715_4f182cd8",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "57306c3bc4b3e9298aad30bc2caa7c6569c065f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06beb9ad_a8e6717f",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_artifacts/result_artifacts.tsx",
         "patchSetId": 1
