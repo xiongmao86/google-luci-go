@@ -22,6 +22,52 @@
       },
       "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bee42c8_c7707737",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:27:58Z",
+      "side": 1,
+      "message": "maybe `milo-instruction-hint`?\nwe only void the prefix when the component is considered well-known to other systems (e.g. text-artifact).",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f666b104_7b26f98c",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:27:58Z",
+      "side": 1,
+      "message": "this is not needed.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
