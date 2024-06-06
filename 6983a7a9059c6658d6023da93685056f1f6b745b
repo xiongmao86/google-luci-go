@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da6fe63_437a54c7",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-06T03:54:33Z",
+      "side": 1,
+      "message": "nit: error annotation should be lowercase go/go-style/decisions#error-strings\n\noptional: can also delete \"unable to\" prefix entirely, personally I prefer to omit such text as errors end up with visual noise like \"failed to A: failed to B: unable to C: interesting error\"",
+      "range": {
+        "startLine": 554,
+        "startChar": 36,
+        "endLine": 554,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "06df214e_a57bbfd5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 554,
+                "startChar": 0,
+                "endLine": 555,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.Annotate(err, \"read invocation extended properties directory %q\", r.invExtendedPropertiesDir).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6983a7a9059c6658d6023da93685056f1f6b745b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0738460_6eace520",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-06T03:54:33Z",
+      "side": 1,
+      "message": "optional: include file name in error (as %q)",
+      "range": {
+        "startLine": 564,
+        "startChar": 46,
+        "endLine": 564,
+        "endChar": 47
+      },
+      "revId": "6983a7a9059c6658d6023da93685056f1f6b745b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2af684a_ea156856",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-06T03:54:33Z",
+      "side": 1,
+      "message": "optional: include file name in error (as %q)",
+      "range": {
+        "startLine": 568,
+        "startChar": 51,
+        "endLine": 568,
+        "endChar": 52
+      },
+      "revId": "6983a7a9059c6658d6023da93685056f1f6b745b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
