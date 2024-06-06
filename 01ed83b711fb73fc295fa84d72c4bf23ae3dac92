@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bb04eb_cf5f48a5",
+        "filename": "milo/ui/src/common/components/instruction_hint/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T05:50:27Z",
+      "side": 1,
+      "message": "you probably also want to add\n`import \u0027./lit_bindings\u0027;` above.\n\nSometimes named exports can get optimized away by the bundler.\n(I don\u0027t know when exactly does that happen however).",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bab7b931_be235781",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/instruction_hint/index.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "import \u0027./lit_bindings\u0027;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01ed83b711fb73fc295fa84d72c4bf23ae3dac92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

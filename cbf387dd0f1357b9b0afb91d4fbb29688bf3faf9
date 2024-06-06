@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fd4ca6_4f3b996a",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T05:50:27Z",
+      "side": 1,
+      "message": "my bad, I remembered it wrong. It should be `repeat(6, auto)` not `repeat(auto, 6)`.\nBut feel free to keep it as is.",
+      "parentUuid": "ba4bd3b7_12919590",
+      "range": {
+        "startLine": 346,
+        "startChar": 31,
+        "endLine": 346,
+        "endChar": 54
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8150079c_6ed6da55",
         "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
         "patchSetId": 5
