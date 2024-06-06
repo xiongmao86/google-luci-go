@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3199f9dc_2a4cd8a0",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T06:24:18Z",
+      "side": 1,
+      "message": "Changed to repeat(6, auto)",
+      "parentUuid": "a1fd4ca6_4f3b996a",
+      "range": {
+        "startLine": 346,
+        "startChar": 31,
+        "endLine": 346,
+        "endChar": 54
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8150079c_6ed6da55",
