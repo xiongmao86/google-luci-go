@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4454950_0fcbeeb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-06T02:53:25Z",
+      "side": 1,
+      "message": "LGTM % naming decision",
+      "revId": "b435e38c1107bb84e4eba6cf7720abe565a7c389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fb6b2fc_69d8686f",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Yeah I struggled to differentiate.\n* `refreshServiceConfigs` fetches all the service configs from LUCI Config; then\n* the other `refresh*` functions update the Datastore entities.\n\nMaybe `fetchServiceConfigs`, and `applyAllowlistUpdate` and `applyGlobalConfigUpdate`?\n\nI\u0027m avoiding calling it `update*` because the internal model functions are called that.",
       "parentUuid": "4fb6b2fc_69d8686f",
+      "revId": "b435e38c1107bb84e4eba6cf7720abe565a7c389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce54df2_2bd73dd5",
+        "filename": "auth_service/impl/model/cron_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-06T02:53:25Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s definitely slightly confusing since the naming convention is the same, but the functionality is significantly different.\n\nAny of the alternative names you suggested sound good. Not opposed to refresh as a name in general, but definitely support a renaming of at least one set.",
+      "parentUuid": "6d3250de_e3a91fbf",
       "revId": "b435e38c1107bb84e4eba6cf7720abe565a7c389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
