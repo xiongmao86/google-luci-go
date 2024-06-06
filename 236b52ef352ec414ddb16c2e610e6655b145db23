@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ef93d1_9b374964",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T06:21:55Z",
+      "side": 1,
+      "message": "nit: `members`, `subgroups` and `globs` already have a default value defined, so `|| []` here and below is redundant.",
+      "revId": "236b52ef352ec414ddb16c2e610e6655b145db23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637331b1_ea1efe9b",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T06:21:55Z",
+      "side": 1,
+      "message": "This assumes there are only 2 members in the mock group. If the test mock group changes, then this test may fail.\n\nWhat if you loop through the mock group\u0027s members and expect each instead?",
+      "revId": "236b52ef352ec414ddb16c2e610e6655b145db23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88cd021_c9a65fbc",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T06:21:55Z",
+      "side": 1,
+      "message": "I think `onKeyDown` can be simplified to `onKeyDown\u003d{submitItem}`",
+      "revId": "236b52ef352ec414ddb16c2e610e6655b145db23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
