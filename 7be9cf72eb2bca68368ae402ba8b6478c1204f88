@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca1e81fe_600f32d9",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-06T17:08:14Z",
+      "side": 1,
+      "message": "reformulated a bit",
+      "parentUuid": "976e6160_b1478f43",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 43
+      },
+      "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4773f817_19e78eea",
         "filename": "grpc/prpc/server.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-06T00:22:22Z",
       "side": 1,
       "message": "I assume it\u0027s safe to change the signature here because no one is using Override now?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 120
+      },
+      "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649f4bae_27b8e9df",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-06T17:08:14Z",
+      "side": 1,
+      "message": "Yeah",
+      "parentUuid": "4773f817_19e78eea",
       "range": {
         "startLine": 138,
         "startChar": 0,
@@ -101,6 +149,30 @@
           ]
         }
       ],
+      "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444fb9be_0cdde73b",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-06T17:08:14Z",
+      "side": 1,
+      "message": "No, because it is already \"exhausted\" (fully read from). A generic io.Reader is not \"rewindable\". We want `c.request.Body` to be readable again, so we use a buffer with the data we just read as a new reader instead. `originalReader` is used only for its Close() method later, when finishing handling the request (see the comment at the defer).",
+      "parentUuid": "f77347ec_728a6556",
+      "range": {
+        "startLine": 281,
+        "startChar": 20,
+        "endLine": 281,
+        "endChar": 55
+      },
       "revId": "7be9cf72eb2bca68368ae402ba8b6478c1204f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
