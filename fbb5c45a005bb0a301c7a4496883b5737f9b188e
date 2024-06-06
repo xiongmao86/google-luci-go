@@ -68,6 +68,29 @@
       },
       "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc412ef_845416cb",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variant_entry.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:34:14Z",
+      "side": 1,
+      "message": "i\u0027m not sure about always showing the info icon here.\nmaybe we can only show it when hover?\nor move this to under the body of the step/test-verdict entry? will people want to see the instruction without even seeing the failure message of the test/step?\n\nIn any case, this is very minor and just my personal opinion.\nHappy to merge it as is.",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 38
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
