@@ -51,7 +51,14 @@ func sendOnBuildCompletion(ctx context.Context, bld *model.Build) error {
 			return errors.Annotate(ExportBigQuery(ctx, bld.ID, strings.Contains(bld.ExperimentsString(), buildbucket.ExperimentBqExporterGo)), "failed to enqueue bigquery export task: %d", bld.ID).Err()
 		}
 		tks <- func() error {
-			return errors.Annotate(FinalizeResultDB(ctx, &taskdefs.FinalizeResultDBGo{BuildId: bld.ID}), "failed to enqueue resultDB finalization task: %d", bld.ID).Err()
+			inf := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
+			if err := datastore.Get(ctx, inf); err != nil {
+				return err
+			}
+			if rdb := inf.Proto.GetResultdb(); rdb.GetHostname() != "" && rdb.Invocation != "" {
+				return errors.Annotate(FinalizeResultDB(ctx, &taskdefs.FinalizeResultDBGo{BuildId: bld.ID}), "failed to enqueue resultDB finalization task: %d", bld.ID).Err()
+			}
+			return nil // no-op
 		}
 	})
 }
