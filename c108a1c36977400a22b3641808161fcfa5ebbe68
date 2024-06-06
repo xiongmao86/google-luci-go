@@ -16,6 +16,24 @@
       "message": "Interesting. Do you know why?",
       "revId": "c108a1c36977400a22b3641808161fcfa5ebbe68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b89d3f_88e43ec7",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-06T00:31:45Z",
+      "side": 1,
+      "message": "Maybe append(runs, Run{}) is faster than a normal append, because it can see the value being appended is all zeroes and can use different instructions.\n\nBut no, I don\u0027t really know why, I just we were spending a lot of time copying memory around and noticed this was faster 😊.\n\nNormally wouldn\u0027t do these things as it degrades readability a bit, but as this is a hot code path I think it is OK.",
+      "parentUuid": "c1c20b0e_3693d541",
+      "revId": "c108a1c36977400a22b3641808161fcfa5ebbe68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
