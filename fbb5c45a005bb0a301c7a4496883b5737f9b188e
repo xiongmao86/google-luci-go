@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "624e3e0e_4f7a9373",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5344422e_f13fd5be",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bee42c8_c7707737",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-06T04:27:58Z",
       "side": 1,
       "message": "maybe `milo-instruction-hint`?\nwe only void the prefix when the component is considered well-known to other systems (e.g. text-artifact).",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc5698c_f989bcb0",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bee42c8_c7707737",
       "range": {
         "startLine": 79,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbc751b_05f0b8fa",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f666b104_7b26f98c",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc412ef_845416cb",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-06T04:34:14Z",
       "side": 1,
       "message": "i\u0027m not sure about always showing the info icon here.\nmaybe we can only show it when hover?\nor move this to under the body of the step/test-verdict entry? will people want to see the instruction without even seeing the failure message of the test/step?\n\nIn any case, this is very minor and just my personal opinion.\nHappy to merge it as is.",
+      "range": {
+        "startLine": 373,
+        "startChar": 22,
+        "endLine": 373,
+        "endChar": 38
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53de59b1_bd877bf5",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variant_entry.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "I am also a bit indifferent here.\n\nFor the steps I guess we want to always show it, since I expect it will be infrequently for a step to have instruction.\n\nFor test variant another option is to show it when we expand. But I don\u0027t have a strong preference. I think we can keep like this for now and we can always change later.\n\nI will demo to the team and see what people think.",
+      "parentUuid": "3fc412ef_845416cb",
       "range": {
         "startLine": 373,
         "startChar": 22,

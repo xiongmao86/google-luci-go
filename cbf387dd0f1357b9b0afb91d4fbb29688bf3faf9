@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba4bd3b7_12919590",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "I don\u0027t know why, but \n\n```\ngrid-template-columns: repeat(auto, 6) 1fr;\n```\n\ndoes not work (all icons disappear) https://screenshot.googleplex.com/5b73aCoRr9x8nVH.\n\n```\ngrid-template-columns: auto auto auto auto auto auto 1fr;\n```\n\nworks though.",
+      "parentUuid": "a4b56abe_039d3cfb",
+      "range": {
+        "startLine": 346,
+        "startChar": 31,
+        "endLine": 346,
+        "endChar": 54
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8150079c_6ed6da55",
         "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
         "patchSetId": 5
@@ -72,6 +96,30 @@
       "writtenOn": "2024-06-06T04:21:25Z",
       "side": 1,
       "message": "move this out of the function (e.g. to L30) so its cleaner and the component function is referentially stable.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c46236d_c0bcc19f",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8150079c_6ed6da55",
       "range": {
         "startLine": 41,
         "startChar": 8,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1793a87b_e083f580",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a8d6b6_3a72aef1",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b0fa0d3_2d6da3f3",
@@ -118,6 +190,30 @@
       "writtenOn": "2024-06-06T04:21:25Z",
       "side": 1,
       "message": "when the lit-binding is used\n```suggestion\n    // When the lit binding is used, its very\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 65
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f874b564_4b03d8f5",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T05:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b0fa0d3_2d6da3f3",
       "range": {
         "startLine": 124,
         "startChar": 7,
