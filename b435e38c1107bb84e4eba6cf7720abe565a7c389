@@ -16,6 +16,24 @@
       "message": "Should this be in the `refreshAllowlists`? It seems kind of odd that we have a `refreshAllowlists` method and then still refresh the allowlistcfg in here. Maybe its because they\u0027re all called refresh.",
       "revId": "b435e38c1107bb84e4eba6cf7720abe565a7c389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3250de_e3a91fbf",
+        "filename": "auth_service/impl/model/cron_handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-06T02:10:17Z",
+      "side": 1,
+      "message": "Yeah I struggled to differentiate.\n* `refreshServiceConfigs` fetches all the service configs from LUCI Config; then\n* the other `refresh*` functions update the Datastore entities.\n\nMaybe `fetchServiceConfigs`, and `applyAllowlistUpdate` and `applyGlobalConfigUpdate`?\n\nI\u0027m avoiding calling it `update*` because the internal model functions are called that.",
+      "parentUuid": "4fb6b2fc_69d8686f",
+      "revId": "b435e38c1107bb84e4eba6cf7720abe565a7c389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
