@@ -34,6 +34,24 @@
       "parentUuid": "b5a96bb9_defdf05e",
       "revId": "0f880b933490bfc0d2d3d5ca2e0c4374e5a53912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c6ce42_be3aed8b",
+        "filename": "milo/ui/src/build/legacy/build_page/blamelist_tab/blamelist_table.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T00:18:05Z",
+      "side": 1,
+      "message": "Nope. That doesn\u0027t work. One set of builds are triggered for each CL.\nMoved this to the previous CL.",
+      "parentUuid": "e6ec2649_cbda92ce",
+      "revId": "0f880b933490bfc0d2d3d5ca2e0c4374e5a53912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
