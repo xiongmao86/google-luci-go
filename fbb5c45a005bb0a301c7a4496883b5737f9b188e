@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5344422e_f13fd5be",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:21:25Z",
+      "side": 1,
+      "message": "Also please fix the alignment issue.\nhttps://screenshot.googleplex.com/5LWaPygughZrY3m",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "fbb5c45a005bb0a301c7a4496883b5737f9b188e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

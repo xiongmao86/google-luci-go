@@ -16,6 +16,116 @@
       "message": "I\u0027ll leave to Matthew or Weiwei to review as they have more opinions about UI...",
       "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b56abe_039d3cfb",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:21:25Z",
+      "side": 1,
+      "message": "change this to `repeat(auto, 6) 1fr;`\nBasically, 6 columns for 6 components. And the last 1fr (will be empty) is just dynamic padding.",
+      "range": {
+        "startLine": 346,
+        "startChar": 31,
+        "endLine": 346,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "442abf20_ad9835e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+              "range": {
+                "startLine": 346,
+                "startChar": 0,
+                "endLine": 347,
+                "endChar": 0
+              },
+              "replacement": "        grid-template-columns: repeat(auto, 6) 1fr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8150079c_6ed6da55",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:21:25Z",
+      "side": 1,
+      "message": "move this out of the function (e.g. to L30) so its cleaner and the component function is referentially stable.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a8d6b6_3a72aef1",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:21:25Z",
+      "side": 1,
+      "message": "move this to a separate file (e.g. `./lit_instruction_hint.tsx` or `./instruction_hint/lit_binding.tsx`) so react-refresh and/or hot module reloading works for the react portion.",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0fa0d3_2d6da3f3",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-06T04:21:25Z",
+      "side": 1,
+      "message": "when the lit-binding is used\n```suggestion\n    // When the lit binding is used, its very\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 65
+      },
+      "revId": "cbf387dd0f1357b9b0afb91d4fbb29688bf3faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
