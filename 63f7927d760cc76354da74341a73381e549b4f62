@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d7d4b7c8_cdfd764a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-06T22:53:32Z",
+      "side": 1,
+      "message": "Yes, this is a precaution against buggy dispatch to avoid infinite loops. This is explained in the code comment better. I\u0027ll just remove it from the commit message.",
+      "parentUuid": "cf306c20_29d88e41",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 66
+      },
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8a99ba3_f22a6fb1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b0b027_88b1711f",
+        "filename": "swarming/server/rpcs/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-06T22:53:32Z",
+      "side": 1,
+      "message": "Yes. This code path should never be hit if everything is working correctly. This is a precaution if something is misconfigured. If requests send to Python somehow end up in the Go again, we\u0027ll end up in an endless loop of nested proxying which will eat a ton of GAE resources.",
+      "parentUuid": "00d04d8a_3eee0dd5",
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "960f420e_da3c6d41",
@@ -89,6 +131,30 @@
       "writtenOn": "2024-06-06T22:31:51Z",
       "side": 1,
       "message": "Technically this one is not decided based on headers. And I wonder should we respect this first then check the headers?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd7a41d_77843386",
+        "filename": "swarming/server/rpcs/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-06T22:53:32Z",
+      "side": 1,
+      "message": "`req.Host` is based on \"Host\" request header, so it is technically also a header\n\nI want `X-Route-To` to be checked first, since this would allow me to send requests like\n\n```\ncurl -H \"X-Route-To: py\" https://default-go-dot-chromium-swarm-dev.appspot.com/...\n```\n\nTo verify the proxying actually works in GAE (without enabling it for everything or modifying dispatch.yaml rules).\n\nBut by default I want requests to \"default-go-dot-...\" to be served by Go server.",
+      "parentUuid": "960f420e_da3c6d41",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -136,6 +202,30 @@
           ]
         }
       ],
+      "revId": "63f7927d760cc76354da74341a73381e549b4f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7191ddcd_a0fe43c6",
+        "filename": "swarming/server/rpcs/migration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-06T22:53:32Z",
+      "side": 1,
+      "message": "The RNG lives in the context and mocked in tests via\n\n```\nctx \u003d mathrand.Set(ctx, rand.New(rand.NewSource(123)))\n```\n\n(outside of tests it is based on the default math/rand generator, which is seeded randomly on process start)",
+      "parentUuid": "8e219f35_3ed7a6e0",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 25
+      },
       "revId": "63f7927d760cc76354da74341a73381e549b4f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
