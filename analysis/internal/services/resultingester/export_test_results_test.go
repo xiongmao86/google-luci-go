@@ -30,12 +30,14 @@ import (
 	_ "go.chromium.org/luci/server/tq/txn/spanner"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestExportTestResults(t *testing.T) {
 	Convey("TestExportTestResults", t, func() {
 		ctx := testutil.IntegrationTestContext(t)
+		ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeLocal)
 
 		inputs := testInputs()
 		exportClient := exporter.NewFakeClient()
@@ -132,6 +134,7 @@ func TestExportTestResults(t *testing.T) {
 				SourceRef:     sourceRef,
 				SourceRefHash: "5d47c679cf080cb5",
 				TestMetadata:  updatedTmd,
+				InsertTime:    timestamppb.New(testclock.TestRecentTimeLocal),
 			},
 			{
 				Project:       "rootproject",
@@ -154,6 +157,7 @@ func TestExportTestResults(t *testing.T) {
 				Sources:       sources,
 				SourceRef:     sourceRef,
 				SourceRefHash: "5d47c679cf080cb5",
+				InsertTime:    timestamppb.New(testclock.TestRecentTimeLocal),
 			},
 			{
 				Project:       "rootproject",
@@ -173,6 +177,7 @@ func TestExportTestResults(t *testing.T) {
 				Sources:       sources,
 				SourceRef:     sourceRef,
 				SourceRefHash: "5d47c679cf080cb5",
+				InsertTime:    timestamppb.New(testclock.TestRecentTimeLocal),
 			},
 			{
 				Project:       "rootproject",
@@ -193,6 +198,7 @@ func TestExportTestResults(t *testing.T) {
 				SourceRef:     sourceRef,
 				SourceRefHash: "5d47c679cf080cb5",
 				TestMetadata:  originalTmd,
+				InsertTime:    timestamppb.New(testclock.TestRecentTimeLocal),
 			},
 		}
 

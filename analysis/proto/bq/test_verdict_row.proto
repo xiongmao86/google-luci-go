@@ -38,7 +38,7 @@ option go_package = "go.chromium.org/luci/analysis/proto/bq;bqpb";
 //   retain data for 510 days.
 // - Cluster by project, test_id.
 //
-// NextId: 17
+// NextId: 18
 message TestVerdictRow {
   // The LUCI Project. E.g. "chromium".
   string project = 1;
@@ -297,4 +297,18 @@ message TestVerdictRow {
   // Metadata of the test case,
   // e.g. the original test name and test location.
   luci.analysis.v1.TestMetadata test_metadata = 14;
+
+  // The time when the server commenced inserting the row into exported BigQuery
+  // table.
+  //
+  // While this is approximately the same as the time it became visible in the
+  // BigQuery table, it will not match exactly due to processing delay, server
+  // clock drift and RPC latency. For these reasons, a row with a later
+  // insert_time may be visible before a row with an earlier insert_time.
+  //
+  // If you require timestamping that lines up with table visiblity, e.g.
+  // for incremental extracts, you may better off using the APPENDS Table-valued
+  // function that is part of BigQuery change history:
+  // https://cloud.google.com/bigquery/docs/change-history
+  google.protobuf.Timestamp insert_time = 17;
 }
