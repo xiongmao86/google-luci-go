@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b6da6f_abeee89c",
+        "filename": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-06T00:20:13Z",
+      "side": 1,
+      "message": "Maybe change to \"fully ingested\"? \"being ingested\" may refer to any point during the process.",
+      "range": {
+        "startLine": 99,
+        "startChar": 80,
+        "endLine": 99,
+        "endChar": 94
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10e55f26_b7915329",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/verdictingester/ingest_test_verdicts.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"The latency between an export root invocation being created and its verdicts being fully ingested. Count of invocations by latency bucket.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f78e9b844700feffa0b80af22a24d84b4c20e658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
