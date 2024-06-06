@@ -32,8 +32,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/resultdb/pbutil"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server"
@@ -91,6 +93,17 @@ var (
 		// "ignored_invocation_not_found", "ignored_resultdb_permission_denied",
 		// "ignored_project_not_allowlisted".
 		field.String("outcome"))
+
+	verdictIngestionLatency = metric.NewCumulativeDistribution(
+		"analysis/ingestion/verdict_ingestion_latency",
+		"The latency between an export root invocation being created and its verdicts being ingested. Count of invocations by latency bucket.",
+		&types.MetricMetadata{
+			Units: types.Seconds,
+		},
+		distribution.DefaultBucketer,
+		// The LUCI Project.
+		field.String("project"),
+	)
 
 	testVariantReadMask = &fieldmaskpb.FieldMask{
 		Paths: []string{
@@ -345,6 +358,7 @@ func (i *verdictIngester) ingestTestVerdicts(ctx context.Context, payload *tasks
 
 	if nextPageToken == "" {
 		// In the last task.
+		verdictIngestionLatency.Add(ctx, time.Since(inv.CreateTime.AsTime()).Seconds(), payload.Project)
 		taskCounter.Add(ctx, 1, payload.Project, "success")
 	}
 	return nil

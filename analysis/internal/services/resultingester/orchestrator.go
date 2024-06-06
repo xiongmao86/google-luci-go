@@ -31,6 +31,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/common/tsmon/distribution"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/resultdb/pbutil"
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server"
@@ -57,6 +61,18 @@ const (
 
 // Keep checkpoints for 90 days, so that task retries within 90 days are safe.
 const checkpointTTL = 90 * 24 * time.Hour
+
+var runIngestionLatency = metric.NewCumulativeDistribution(
+	"analysis/ingestion/run_ingestion_latency",
+	"The latency between an export root invocation being created and test runs being ingested. Count of included invocations by latency bucket.",
+
+	&types.MetricMetadata{
+		Units: types.Seconds,
+	},
+	distribution.DefaultBucketer,
+	// The LUCI Project of the export root.
+	field.String("project"),
+)
 
 var resultIngestion = tq.RegisterTaskClass(tq.TaskClass{
 	ID:        resultIngestionTaskClass,
@@ -220,6 +236,10 @@ func (o *orchestrator) run(ctx context.Context, payload *taskspb.IngestTestResul
 				return transient.Tag.Apply(errors.Annotate(err, "ingest: %q", sink.Name()).Err())
 			}
 		}
+	}
+
+	if rsp.NextPageToken == "" {
+		runIngestionLatency.Add(ctx, time.Since(partitionTime).Seconds(), rootProject)
 	}
 
 	return nil
