@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11440ab_e9952d1e",
+        "filename": "milo/ui/src/build/legacy/build_page/build_id_bar.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-07T04:28:24Z",
+      "side": 1,
+      "message": "would MUI breadcrumbs work here https://mui.com/material-ui/react-breadcrumbs/?",
+      "revId": "62fd8215e45737445a31a87b52541427cba95df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df57dcd_149e186b",
+        "filename": "milo/ui/src/build/legacy/build_page/build_id_bar.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-07T04:28:24Z",
+      "side": 1,
+      "message": "There is also a divider here https://mui.com/material-ui/react-divider/",
+      "revId": "62fd8215e45737445a31a87b52541427cba95df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
