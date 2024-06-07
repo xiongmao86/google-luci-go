@@ -22,6 +22,30 @@
       },
       "revId": "919993c1b4d48c6d15b11271f3f3d315a6ec26aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955b41a2_9590628c",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-06-07T16:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d1f17f6_ba7e1317",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 28
+      },
+      "revId": "919993c1b4d48c6d15b11271f3f3d315a6ec26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
