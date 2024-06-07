@@ -33,6 +33,24 @@
       "message": "Some stuff is working, e.g. redirects like https://luci-milo-dev.appspot.com/swarming/task/6a08c4c30e653e10?server\u003dchromium-swarm-dev.appspot.com",
       "revId": "d8470f5ed1fe63d1fa155bb42c6a76f0c73edc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7630d4c_74f7f3a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-07T00:06:47Z",
+      "side": 1,
+      "message": "Yes. That\u0027s what I remembered. The plan was to delete the entire thing since it never worked for so long, and we never had any user complaints.",
+      "parentUuid": "060afd47_02c7a145",
+      "revId": "d8470f5ed1fe63d1fa155bb42c6a76f0c73edc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
