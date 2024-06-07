@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d57962b_3ecbbfa1",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-07T04:27:39Z",
+      "side": 1,
+      "message": "recommend to hook up your own export entry point, no need to re-use the same top-level structure as the ResultDB test result/artifact BigQuery exports here (which are being deprecated). The absence of luci.resultdb.v1.BigQueryExport message for this type will make that tricky anyway.",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0999e2ff_8f26bfb3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn b.exportInvocationsToBigQuery(ctx, invocations.ID(task.InvocationId), task.BqExport)\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 341,
+                "startChar": 0,
+                "endLine": 342,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(b.exportInvocationsToBigQuery(ctx, invID, bqExport), \"export invocations\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef73f60dac280bfee448db819749e1594fb5d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6ce7c3_ab0d6724",
+        "filename": "resultdb/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-07T04:27:39Z",
+      "side": 1,
+      "message": "This can be dropped, this export is not configurable or user-triggerable.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f4d4d4a_b3af4fce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/tasks/taskspb/tasks.proto",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ef73f60dac280bfee448db819749e1594fb5d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c89a5a_cc9bd6a0",
+        "filename": "resultdb/proto/bq/invocation_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-07T04:27:39Z",
+      "side": 1,
+      "message": "maybe stick just the invocation_id here for now? (instead of name)\n\ninvocation_id is useful for joining from our test result/test verdict exports which have just the invocation ID.\n\nE.g. \n- https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/proto/bq/test_verdict_row.proto;l\u003d69?q\u003dtest_verdict_row\u0026ss\u003dchromium%2Finfra%2Finfra_superproject\n- https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/proto/bq/test_result_row.proto;l\u003d96\n- https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/proto/bq/common.proto;l\u003d27",
+      "fixSuggestions": [
+        {
+          "fixId": "84651d25_83b539c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/invocation_row.proto",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  // The ID of the invocation.\n  string invocation_id \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef73f60dac280bfee448db819749e1594fb5d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b9f3f8_30fcc920",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-07T04:27:39Z",
+      "side": 1,
+      "message": "Please drop this one, I don\u0027t think we need this export to be configurable through buildbucket or from the builder, it should be automatic for all invocations.",
+      "revId": "ef73f60dac280bfee448db819749e1594fb5d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
