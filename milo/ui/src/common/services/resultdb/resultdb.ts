@@ -24,6 +24,8 @@ import { logging } from '@/common/tools/logging';
 import { cached, CacheOption } from '@/generic_libs/tools/cached_fn';
 import { PrpcClientExt } from '@/generic_libs/tools/prpc_client_ext';
 import { sha256 } from '@/generic_libs/tools/utils';
+import { GetInstructionRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+import { Instruction } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/instruction.pb';
 
 /* eslint-disable max-len */
 /**
@@ -412,6 +414,14 @@ export class ResultDb {
       'QueryTestMetadata',
       req,
     )) as QueryTestMetadataResponse;
+  }
+
+  async getInstruction(req: GetInstructionRequest, cacheOpt: CacheOption = {}) {
+    return (await this.cachedCallFn(
+      cacheOpt,
+      'GetInstruction',
+      req,
+    )) as Instruction;
   }
 }
 
