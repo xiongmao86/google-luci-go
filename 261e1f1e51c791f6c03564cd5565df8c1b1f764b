@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7f7a65_6aeeb01c",
+        "filename": "milo/ui/src/common/components/timestamp/constants.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-07T04:37:27Z",
+      "side": 1,
+      "message": "nit: Add typing with TimeZoneConfig. Also perhaps move the TimeZoneConfig interface here.",
+      "revId": "261e1f1e51c791f6c03564cd5565df8c1b1f764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9438005_e2a13531",
+        "filename": "milo/ui/src/common/components/timestamp/timestamp.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-07T04:37:27Z",
+      "side": 1,
+      "message": "can we use a more descriptive name, such as extraTimezones?",
+      "revId": "261e1f1e51c791f6c03564cd5565df8c1b1f764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd2316f_c7947b2a",
+        "filename": "milo/ui/src/common/components/timestamp/timestamp.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-07T04:37:27Z",
+      "side": 1,
+      "message": "Since we have been mostly desctructing the props like `{datetime} : Props`, can we keep it the same here?",
+      "revId": "261e1f1e51c791f6c03564cd5565df8c1b1f764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
