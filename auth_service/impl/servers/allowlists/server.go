@@ -27,7 +27,7 @@ import (
 
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/model"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/allowlistcfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 )
 
 // Server implements Allowlists server.
@@ -48,7 +48,7 @@ func (*Server) ListAllowlists(ctx context.Context, _ *emptypb.Empty) (*rpcpb.Lis
 		allowlistList[idx] = entity.ToProto()
 	}
 
-	metadata, err := allowlistcfg.GetMetadata(ctx)
+	metadata, err := srvcfg.Allowlists.GetMetadata(ctx)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to get config metadata: %s", err)
 	}

@@ -26,7 +26,7 @@ import (
 	"go.chromium.org/luci/server/auth/service/protocol"
 
 	"go.chromium.org/luci/auth_service/api/configspb"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -45,7 +45,7 @@ func TestGetPath(t *testing.T) {
 		Convey("empty if not set in settings.cfg", func() {
 			// Set up settings config.
 			cfg := &configspb.SettingsCfg{}
-			So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+			So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 			gsPath, err := GetPath(ctx)
 			So(err, ShouldBeNil)
@@ -57,7 +57,7 @@ func TestGetPath(t *testing.T) {
 			cfg := &configspb.SettingsCfg{
 				AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db//",
 			}
-			So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+			So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 			gsPath, err := GetPath(ctx)
 			So(err, ShouldBeNil)
@@ -95,7 +95,7 @@ func TestUploadAuthDB(t *testing.T) {
 
 		Convey("exits early if not configured", func() {
 			// Set up settings config with no GS path.
-			So(settingscfg.SetConfig(ctx, &configspb.SettingsCfg{}), ShouldBeNil)
+			So(srvcfg.Settings.SetConfig(ctx, &configspb.SettingsCfg{}), ShouldBeNil)
 			// There should be no client calls.
 			So(UploadAuthDB(ctx, signedAuthDB, rev, readers, false), ShouldBeNil)
 		})
@@ -105,7 +105,7 @@ func TestUploadAuthDB(t *testing.T) {
 			cfg := &configspb.SettingsCfg{
 				AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db",
 			}
-			So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+			So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 			// Define expected client calls.
 			expectedACLs := []storage.ACLRule{
@@ -145,7 +145,7 @@ func TestUpdateReaders(t *testing.T) {
 		readers := stringset.NewFromSlice("someone@example.com", "a@b.com")
 		Convey("exits early if not configured", func() {
 			// Set up settings config with no GS path.
-			So(settingscfg.SetConfig(ctx, &configspb.SettingsCfg{}), ShouldBeNil)
+			So(srvcfg.Settings.SetConfig(ctx, &configspb.SettingsCfg{}), ShouldBeNil)
 			// There should be no client calls.
 			So(UpdateReaders(ctx, readers, false), ShouldBeNil)
 		})
@@ -155,7 +155,7 @@ func TestUpdateReaders(t *testing.T) {
 			cfg := &configspb.SettingsCfg{
 				AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db",
 			}
-			So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+			So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 			// Define expected client calls.
 			dbUpdate := mockClient.Client.EXPECT().UpdateReadACL(gomock.Any(),

@@ -31,7 +31,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	"go.chromium.org/luci/auth_service/api/configspb"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 	"go.chromium.org/luci/auth_service/internal/gs"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -120,7 +120,7 @@ func TestAuthorizeReader(t *testing.T) {
 		cfg := &configspb.SettingsCfg{
 			AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db",
 		}
-		So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+		So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 		Convey("disallows long emails", func() {
 			testEmail := strings.Repeat("a", MaxReaderEmailLength-12) + "@example.com"
@@ -192,7 +192,7 @@ func TestDeauthorizeReader(t *testing.T) {
 		cfg := &configspb.SettingsCfg{
 			AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db",
 		}
-		So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+		So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 		// Add an authorized user.
 		So(datastore.Put(ctx, testReader(ctx, "someone@example.com")),
@@ -240,7 +240,7 @@ func TestRevokeStaleReaderAccess(t *testing.T) {
 		cfg := &configspb.SettingsCfg{
 			AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db",
 		}
-		So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+		So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 		// Add existing readers.
 		err := datastore.Put(ctx,

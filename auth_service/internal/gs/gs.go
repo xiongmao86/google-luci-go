@@ -28,7 +28,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth/service/protocol"
 
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 )
 
 // mockedGSClientKey is the context key to indicate using a mocked GS
@@ -52,7 +52,7 @@ func constructReadACLs(readers stringset.Set) []storage.ACLRule {
 
 // GetPath returns the sanitized Google Storage path from settings.cfg.
 func GetPath(ctx context.Context) (string, error) {
-	cfg, err := settingscfg.Get(ctx)
+	cfg, err := srvcfg.Settings.Get(ctx)
 	if err != nil {
 		return "", errors.Annotate(err, "error getting settings.cfg").Err()
 	}

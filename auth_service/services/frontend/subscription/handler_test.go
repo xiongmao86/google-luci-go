@@ -35,7 +35,7 @@ import (
 
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/model"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 	"go.chromium.org/luci/auth_service/internal/gs"
 	"go.chromium.org/luci/auth_service/internal/pubsub"
 
@@ -62,7 +62,7 @@ func TestCheckAccess(t *testing.T) {
 
 		// Set up settings config.
 		cfg := &configspb.SettingsCfg{}
-		So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+		So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 		// Set up an authorized user.
 		So(model.AuthorizeReader(ctx, "someone@example.com"), ShouldBeNil)
@@ -141,7 +141,7 @@ func TestAuthorize(t *testing.T) {
 		cfg := &configspb.SettingsCfg{
 			AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db",
 		}
-		So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+		So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 		Convey("user must use email-based auth", func() {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
@@ -254,7 +254,7 @@ func TestDeauthorize(t *testing.T) {
 		cfg := &configspb.SettingsCfg{
 			AuthDbGsPath: "chrome-infra-auth-test.appspot.com/auth-db",
 		}
-		So(settingscfg.SetConfig(ctx, cfg), ShouldBeNil)
+		So(srvcfg.Settings.SetConfig(ctx, cfg), ShouldBeNil)
 
 		Convey("user must use email-based auth", func() {
 			ctx = auth.WithState(ctx, &authtest.FakeState{

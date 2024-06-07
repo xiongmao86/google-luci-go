@@ -37,7 +37,7 @@ import (
 
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/info"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 	"go.chromium.org/luci/auth_service/testsupport"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -326,7 +326,7 @@ func TestIngestTarball(t *testing.T) {
 
 		Convey("with importer configuration set", func() {
 			// Set up imports config for the test cases below.
-			So(importscfg.SetConfig(ctx, testConfig), ShouldBeNil)
+			So(srvcfg.Imports.SetConfig(ctx, testConfig), ShouldBeNil)
 
 			Convey("invalid tarball name", func() {
 				_, _, err := IngestTarball(ctx, "", nil)

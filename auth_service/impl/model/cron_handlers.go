@@ -26,14 +26,10 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
+	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/allowlistcfg"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/oauthcfg"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/permissionscfg"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/securitycfg"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/settingscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 	"go.chromium.org/luci/auth_service/internal/configs/validation"
 	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/auth_service/internal/pubsub"
@@ -77,7 +73,7 @@ func ServiceConfigCronHandler(dryRun bool) func(context.Context) error {
 	return func(ctx context.Context) error {
 		historicalComment := "Updated from update-config cron"
 
-		if err := fetchServiceConfigs(ctx); err != nil {
+		if err := refreshServiceConfigs(ctx); err != nil {
 			return err
 		}
 
@@ -94,7 +90,7 @@ func ServiceConfigCronHandler(dryRun bool) func(context.Context) error {
 		// TODO(b/302615672): Remove this once Auth Service has been fully
 		// migrated to Auth Service v2 because the GroupImporterConfig entity is
 		// redundant.
-		importsConfig, importsMeta, err := importscfg.GetWithMetadata(ctx)
+		importsConfig, importsMeta, err := srvcfg.Imports.GetWithMetadata(ctx)
 		if err != nil {
 			return err
 		}
@@ -106,48 +102,33 @@ func ServiceConfigCronHandler(dryRun bool) func(context.Context) error {
 	}
 }
 
-// fetchServiceConfigs updates the cached service configs to be the latest from
-// LUCI Config.
-func fetchServiceConfigs(ctx context.Context) error {
-	eg, childCtx := errgroup.WithContext(ctx)
+type updatableConfig interface {
+	Update(context.Context) (*config.Meta, error)
+}
+
+// refreshServiceConfigs updates the cached service configs to be the latest
+// from LUCI Config.
+func refreshServiceConfigs(ctx context.Context) error {
+	toRefresh := [5]updatableConfig{
+		srvcfg.Allowlists,
+		srvcfg.Imports,
+		srvcfg.OAuth,
+		srvcfg.Security,
+		srvcfg.Settings,
+	}
 
 	// Log the error in each, so details aren't lost if there are multiple
 	// errors.
-	eg.Go(func() error {
-		if err := allowlistcfg.Update(childCtx); err != nil {
-			logging.Errorf(childCtx, err.Error())
-			return err
-		}
-		return nil
-	})
-	eg.Go(func() error {
-		if err := importscfg.Update(childCtx); err != nil {
-			logging.Errorf(childCtx, err.Error())
-			return err
-		}
-		return nil
-	})
-	eg.Go(func() error {
-		if err := oauthcfg.Update(childCtx); err != nil {
-			logging.Errorf(childCtx, err.Error())
-			return err
-		}
-		return nil
-	})
-	eg.Go(func() error {
-		if err := securitycfg.Update(childCtx); err != nil {
-			logging.Errorf(childCtx, err.Error())
-			return err
-		}
-		return nil
-	})
-	eg.Go(func() error {
-		if err := settingscfg.Update(childCtx); err != nil {
-			logging.Errorf(childCtx, err.Error())
-			return err
-		}
-		return nil
-	})
+	eg, childCtx := errgroup.WithContext(ctx)
+	for _, cfg := range toRefresh {
+		eg.Go(func() error {
+			if _, err := cfg.Update(childCtx); err != nil {
+				logging.Errorf(childCtx, err.Error())
+				return err
+			}
+			return nil
+		})
+	}
 
 	return eg.Wait()
 }
@@ -155,7 +136,7 @@ func fetchServiceConfigs(ctx context.Context) error {
 // applyAllowlistUpdate applies the current ip_allowlist.cfg to all
 // AuthIPAllowlist entities.
 func applyAllowlistUpdate(ctx context.Context, historicalComment string, dryRun bool) error {
-	cfg, err := allowlistcfg.Get(ctx)
+	cfg, err := srvcfg.Allowlists.Get(ctx)
 	if err != nil {
 		return err
 	}
@@ -175,11 +156,11 @@ func applyAllowlistUpdate(ctx context.Context, historicalComment string, dryRun 
 // applyGlobalConfigUpdate applies the current oauth.cfg and security.cfg
 // to the AuthGlobalConfig entity.
 func applyGlobalConfigUpdate(ctx context.Context, historicalComment string, dryRun bool) error {
-	oauthConfig, err := oauthcfg.Get(ctx)
+	oauthConfig, err := srvcfg.OAuth.Get(ctx)
 	if err != nil {
 		return err
 	}
-	securityConfig, err := securitycfg.Get(ctx)
+	securityConfig, err := srvcfg.Security.Get(ctx)
 	if err != nil {
 		return err
 	}
@@ -198,10 +179,10 @@ func RealmsConfigCronHandler(dryRun bool) func(context.Context) error {
 		historicalComment := "Updated from update-realms cron"
 
 		// permissions.cfg handling.
-		if err := permissionscfg.Update(ctx); err != nil {
+		if _, err := srvcfg.Permissions.Update(ctx); err != nil {
 			return err
 		}
-		permsCfg, permsMeta, err := permissionscfg.GetWithMetadata(ctx)
+		permsCfg, permsMeta, err := srvcfg.Permissions.GetWithMetadata(ctx)
 		if err != nil {
 			return err
 		}

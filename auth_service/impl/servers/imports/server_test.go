@@ -37,7 +37,7 @@ import (
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/impl/model"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 	"go.chromium.org/luci/auth_service/testsupport"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -87,7 +87,7 @@ func TestIngestTarball(t *testing.T) {
 				},
 			},
 		}
-		So(importscfg.SetConfig(ctx, testConfig), ShouldBeNil)
+		So(srvcfg.Imports.SetConfig(ctx, testConfig), ShouldBeNil)
 		So(datastore.Put(ctx, &model.AuthDBSnapshotLatest{
 			Kind:         "AuthDBSnapshotLatest",
 			ID:           "latest",

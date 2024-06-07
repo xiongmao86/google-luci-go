@@ -38,7 +38,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/auth_service/api/configspb"
-	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg"
 )
 
 // Imports groups from some external tar.gz bundle or plain text list.
@@ -212,7 +212,7 @@ func IngestTarball(ctx context.Context, name string, content io.Reader) ([]strin
 		return nil, 0, errors.New("invalid - empty tarball name")
 	}
 
-	importsConfig, err := importscfg.Get(ctx)
+	importsConfig, err := srvcfg.Imports.Get(ctx)
 	if err != nil {
 		return nil, 0, errors.New("not configured")
 	}

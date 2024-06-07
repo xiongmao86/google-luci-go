@@ -1,4 +1,4 @@
-// Copyright 2022 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package allowlistcfg
+package srvcfg
 
 import (
 	"context"
@@ -27,10 +27,11 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-func TestConfigContext(t *testing.T) {
+func TestCachedConfig(t *testing.T) {
 	t.Parallel()
+
 	ctx := memory.Use(context.Background())
-	allowlistCfg := &configspb.IPAllowlistConfig{
+	testAllowlistCfg := &configspb.IPAllowlistConfig{
 		IpAllowlists: []*configspb.IPAllowlistConfig_IPAllowlist{
 			{
 				Name: "test-allowlist-1",
@@ -55,29 +56,33 @@ func TestConfigContext(t *testing.T) {
 	}
 
 	Convey("Getting without setting fails", t, func() {
-		_, err := Get(ctx)
+		_, err := Allowlists.Get(ctx)
 		So(err, ShouldNotBeNil)
 
-		_, err = GetMetadata(ctx)
+		_, err = Allowlists.GetMetadata(ctx)
 		So(err, ShouldNotBeNil)
 	})
 
-	Convey("Testing basic Config operations", t, func() {
-		So(SetConfig(ctx, allowlistCfg), ShouldBeNil)
-		cfgFromGet, err := Get(ctx)
+	Convey("Get works", t, func() {
+		// Set up for test.
+		So(Allowlists.SetConfig(ctx, testAllowlistCfg), ShouldBeNil)
+
+		cfgFromGet, err := Allowlists.Get(ctx)
 		So(err, ShouldBeNil)
-		So(cfgFromGet, ShouldResembleProto, allowlistCfg)
+		So(cfgFromGet, ShouldResembleProto, testAllowlistCfg)
 	})
 
-	Convey("Testing config operations with metadata", t, func() {
-		metadata := &config.Meta{
+	Convey("GetMetadata works", t, func() {
+		// Set up for test.
+		meta := &config.Meta{
 			Path:     "ip_allowlist.cfg",
 			Revision: "123abc",
 			ViewURL:  "https://example.com/config/revision/123abc",
 		}
-		So(SetConfigWithMetadata(ctx, allowlistCfg, metadata), ShouldBeNil)
-		metadataFromGet, err := GetMetadata(ctx)
+		So(Allowlists.SetConfigWithMetadata(ctx, testAllowlistCfg, meta), ShouldBeNil)
+
+		metadataFromGet, err := Allowlists.GetMetadata(ctx)
 		So(err, ShouldBeNil)
-		So(metadataFromGet, ShouldResembleProto, metadata)
+		So(metadataFromGet, ShouldResembleProto, meta)
 	})
 }
