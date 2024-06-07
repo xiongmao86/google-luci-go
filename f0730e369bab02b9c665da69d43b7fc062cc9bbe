@@ -16,6 +16,24 @@
       "message": "should we move this to a prop that is called iconProps? I see this pattern in most wrapper components in MUI, where if you pass SX styles or props for inner components you would pass it in a prop called `{innerComponent}Sx`.",
       "revId": "f0730e369bab02b9c665da69d43b7fc062cc9bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c45d35_e1e4053b",
+        "filename": "milo/ui/src/build/components/build_status_icon.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-07T04:45:40Z",
+      "side": 1,
+      "message": "Sounds good.\n\nBut for simple components (i.e. there\u0027s only one inner component or only one inner component matters), I think extending the Props is simpler. It makes overriding the default props a lot less verbose.\n\nThe downside is that we don\u0027t have the flexibility to customize individual components. But this hardly matters for simple components.\n\nSo let\u0027s keep this as is.\nAnd for any customizing any complex component in the future, let\u0027s follow your suggestion (the MUI standard).",
+      "parentUuid": "4061f5dd_51dd7e1c",
+      "revId": "f0730e369bab02b9c665da69d43b7fc062cc9bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
