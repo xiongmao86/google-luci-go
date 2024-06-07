@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863e2f54_a5f43c3d",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-07T16:22:10Z",
+      "side": 1,
+      "message": "Let\u0027s log this at error level because we have error reporting enabled. So if a new type of failure is discovered, an email will be sent to g/chrome-infra-cq-alerts ([example](https://groups.google.com/a/google.com/g/chrome-infra-cq-alerts/c/BPDUPgPz5Aw/m/QDJ-ZytuFQAJ)). With that said, I think I really need to route this to the team instead of me and Scott monitoring such email.",
+      "range": {
+        "startLine": 160,
+        "startChar": 10,
+        "endLine": 160,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2db5fada_52d6c72f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/acls/membership.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Errorf(ctx, \"Unable to get account information, unable to check linked accounts: %v\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5876e6599fecf2d6f3bbe69be7b0c90157be0dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
