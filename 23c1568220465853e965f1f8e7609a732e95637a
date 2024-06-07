@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a709cf13_87b41f6e",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-06-07T14:11:30Z",
+      "side": 1,
+      "message": "service -\u003e instance?",
+      "revId": "23c1568220465853e965f1f8e7609a732e95637a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc40218_b22d1d05",
+        "filename": "cipkg/core/action.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2024-06-07T14:11:30Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 74,
+        "startChar": 71,
+        "endLine": 74,
+        "endChar": 78
+      },
+      "revId": "23c1568220465853e965f1f8e7609a732e95637a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
