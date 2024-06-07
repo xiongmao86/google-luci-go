@@ -22,6 +22,30 @@
       },
       "revId": "7c6c0279a6d89bc007ffab8cb0acd0214aa2efa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f621ca70_2bd720c2",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_high_latency.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-07T04:18:16Z",
+      "side": 1,
+      "message": "When viewing these things in cloud trace, the request URL is visible, which includes the task name. So usually it is usually pretty clear from the context what you are looking at.\n\nThat said, technically the trace name is different, analyzeSingleBatch vs analyzeSingleRunBatch 😊 ...",
+      "parentUuid": "20e843ab_df4f44e8",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 101
+      },
+      "revId": "7c6c0279a6d89bc007ffab8cb0acd0214aa2efa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
