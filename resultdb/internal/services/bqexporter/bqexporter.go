@@ -133,6 +133,15 @@ var ArtifactTasks = tq.RegisterTaskClass(tq.TaskClass{
 	RoutingPrefix: "/internal/tasks/bqexporter",
 })
 
+// InvocationTasks describes how to route bq invocation export tasks.
+var InvocationTasks = tq.RegisterTaskClass(tq.TaskClass{
+	ID:            "bq-invocation-export",
+	Prototype:     &taskspb.ExportInvocationToBQ{},
+	Kind:          tq.Transactional,
+	Queue:         "bqinvocationexports",
+	RoutingPrefix: "/internal/tasks/bqexporter",
+})
+
 // InitServer initializes a bqexporter server.
 func InitServer(srv *server.Server, opts Options) error {
 	if opts.ArtifactRBEInstance == "" {
@@ -158,6 +167,10 @@ func InitServer(srv *server.Server, opts Options) error {
 		task := msg.(*taskspb.ExportInvocationArtifactsToBQ)
 		return b.exportResultsToBigQuery(ctx, invocations.ID(task.InvocationId), task.BqExport)
 	})
+	InvocationTasks.AttachHandler(func(ctx context.Context, msg proto.Message) error {
+		task := msg.(*taskspb.ExportInvocationToBQ)
+		return b.exportInvocationToBigQuery(ctx, invocations.ID(task.InvocationId))
+	})
 	return nil
 }
 
@@ -177,13 +190,13 @@ func getLUCIProject(ctx context.Context, invID invocations.ID) (string, error) {
 	return project, nil
 }
 
-func getBQClient(ctx context.Context, luciProject string, bqExport *pb.BigQueryExport) (*bigquery.Client, error) {
+func getBQClient(ctx context.Context, luciProject string, bqProject string) (*bigquery.Client, error) {
 	tr, err := auth.GetRPCTransport(ctx, auth.AsProject, auth.WithProject(luciProject), auth.WithScopes(bigquery.Scope))
 	if err != nil {
 		return nil, err
 	}
 
-	return bigquery.NewClient(ctx, bqExport.Project, option.WithHTTPClient(&http.Client{
+	return bigquery.NewClient(ctx, bqProject, option.WithHTTPClient(&http.Client{
 		Transport: tr,
 	}))
 }
@@ -264,8 +277,7 @@ func (b *bqExporter) insertRowsWithRetries(ctx context.Context, ins inserter, ro
 	}, retry.LogCallback(ctx, "bigquery_put"))
 }
 
-// exportResultsToBigQuery exports results of an invocation to a BigQuery table.
-func (b *bqExporter) exportResultsToBigQuery(ctx context.Context, invID invocations.ID, bqExport *pb.BigQueryExport) error {
+func getContextAndBQTable(ctx context.Context, invID invocations.ID, bqProject string, bqDataset string, bqTable string) (context.Context, *bigquery.Table, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 	ctx = span.ModifyRequestOptions(ctx, func(opts *span.RequestOptions) {
@@ -275,19 +287,28 @@ func (b *bqExporter) exportResultsToBigQuery(ctx context.Context, invID invocati
 
 	luciProject, err := getLUCIProject(ctx, invID)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	ctx = span.ModifyRequestOptions(ctx, func(opts *span.RequestOptions) {
 		opts.Tag = "bqexporter,proj=" + luciProject
 	})
 
-	client, err := getBQClient(ctx, luciProject, bqExport)
+	client, err := getBQClient(ctx, luciProject, bqProject)
 	if err != nil {
-		return errors.Annotate(err, "new bq client").Err()
+		return nil, nil, errors.Annotate(err, "new bq client").Err()
 	}
 	defer client.Close()
 
-	table := client.Dataset(bqExport.Dataset).Table(bqExport.Table)
+	table := client.Dataset(bqDataset).Table(bqTable)
+	return ctx, table, nil
+}
+
+// exportResultsToBigQuery exports results of an invocation to a BigQuery table.
+func (b *bqExporter) exportResultsToBigQuery(ctx context.Context, invID invocations.ID, bqExport *pb.BigQueryExport) error {
+	ctx, table, err := getContextAndBQTable(ctx, invID, bqExport.Project, bqExport.Dataset, bqExport.Table)
+	if err != nil {
+		return err
+	}
 	ins := table.Inserter()
 
 	// Both test results and test artifacts tables are partitioned by partition_time.
@@ -314,9 +335,9 @@ func (b *bqExporter) exportResultsToBigQuery(ctx context.Context, invID invocati
 			if !transient.Tag.In(err) {
 				err = tq.Fatal.Apply(err)
 			}
-			return errors.Annotate(err, "ensure text artifacts bq table").Err()
+			return errors.Annotate(err, "ensure test artifacts bq table").Err()
 		}
-		return errors.Annotate(b.exportTextArtifactsToBigQuery(ctx, ins, invID, bqExport), "export text artifacts").Err()
+		return errors.Annotate(b.exportTextArtifactsToBigQuery(ctx, ins, invID, bqExport), "export test artifacts").Err()
 	case nil:
 		return fmt.Errorf("bqExport.ResultType is unspecified")
 	default:
@@ -355,7 +376,13 @@ func Schedule(ctx context.Context, invID invocations.ID) error {
 		default:
 			return errors.Reason("bqexport.ResultType is required").Err()
 		}
-
 	}
+
+	tq.MustAddTask(ctx, &tq.Task{
+		Payload: &taskspb.ExportInvocationToBQ{
+			InvocationId: string(invID),
+		},
+		Title: string(invID),
+	})
 	return nil
 }
