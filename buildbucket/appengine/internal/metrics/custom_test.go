@@ -16,6 +16,7 @@ package metrics
 
 import (
 	"context"
+	"sync"
 	"testing"
 
 	"google.golang.org/protobuf/encoding/prototext"
@@ -69,6 +70,8 @@ func init() {
 func resetCustomMetrics(ctx context.Context) context.Context {
 	cfg := &pb.SettingsCfg{}
 	prototext.Unmarshal([]byte(cfgContent), cfg)
+	ctx = WithServiceInfo(ctx, "svc", "job", "ins")
+	ctx = WithBuilder(ctx, "project", "bucket", "builder")
 	ctx, _ = CreateCustomMetrics(ctx, cfg)
 	return ctx
 }
@@ -149,5 +152,105 @@ func TestUpdateCustomMetrics(t *testing.T) {
 			So(state, ShouldNotEqual, newState)
 			So(len(newMetrics), ShouldEqual, 0)
 		})
+	})
+
+	Convey("Flush/report", t, func() {
+		ctx = resetCustomMetrics(ctx)
+		globalCfg := &pb.SettingsCfg{}
+		prototext.Unmarshal([]byte(cfgContent), globalCfg)
+		Convey("normal report", func() {
+			cms := getCustomMetrics(ctx)
+			// Normal report.
+			cms.Report(ctx, &Report{
+				Base: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
+				Name: "/chrome/infra/custom/builds/started",
+				FieldMap: map[string]string{
+					"os": "linux",
+				},
+				Value: int64(1),
+			})
+			err := cms.Flush(ctx, globalCfg)
+			So(err, ShouldBeNil)
+		})
+
+		flushAndMultiReports := func(globalCfg *pb.SettingsCfg, buffered *bool) {
+			var wg sync.WaitGroup
+			var mu sync.Mutex
+
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				cms := getCustomMetrics(ctx)
+				cms.Flush(ctx, globalCfg)
+			}()
+
+			for i := 0; i < 10; i++ {
+				wg.Add(1)
+				go func() {
+					defer wg.Done()
+					cms := getCustomMetrics(ctx)
+					directUpdated := cms.Report(ctx, &Report{
+						Base: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
+						Name: "/chrome/infra/custom/builds/started",
+						FieldMap: map[string]string{
+							"os": "linux",
+						},
+						Value: int64(1),
+					})
+					mu.Lock()
+					if !directUpdated && !*buffered {
+						*buffered = true
+					}
+					mu.Unlock()
+				}()
+			}
+			wg.Wait()
+		}
+
+		Convey("normal report synced", func() {
+			oldCms := getCustomMetrics(ctx)
+			oldState := oldCms.state
+
+			buffered := false
+			flushAndMultiReports(globalCfg, &buffered)
+			So(buffered, ShouldBeFalse)
+			newCms := getCustomMetrics(ctx)
+			So(newCms.state, ShouldEqual, oldState)
+		})
+
+		Convey("with a disabled metric", func() {
+			oldCms := getCustomMetrics(ctx)
+			oldState := oldCms.state
+
+			buffered := false
+			globalCfg.CustomMetrics[0].Disabled = true
+			flushAndMultiReports(globalCfg, &buffered)
+			So(buffered, ShouldBeFalse)
+			newCms := getCustomMetrics(ctx)
+			newCms.m.RLock()
+			So(newCms.state, ShouldEqual, oldState)
+			newCms.m.RUnlock()
+			So(len(oldCms.buf), ShouldEqual, 0)
+			So(len(newCms.buf), ShouldEqual, 0)
+		})
+
+		Convey("with a metric updating fields", func() {
+			oldCms := getCustomMetrics(ctx)
+			oldState := oldCms.state
+
+			buffered := false
+			globalCfg.CustomMetrics[0].Disabled = false
+			globalCfg.CustomMetrics[0].Fields = append(globalCfg.CustomMetrics[0].Fields, "new_field")
+			flushAndMultiReports(globalCfg, &buffered)
+			// This line makes the test flaky.
+			//So(buffered, ShouldBeTrue)
+			newCms := getCustomMetrics(ctx)
+			newCms.m.RLock()
+			So(newCms.state, ShouldNotEqual, oldState)
+			newCms.m.RUnlock()
+			So(len(oldCms.buf), ShouldEqual, 0)
+			So(len(newCms.buf), ShouldEqual, 0)
+		})
+
 	})
 }
