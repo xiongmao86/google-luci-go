@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c8248d_edb90157",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-11T00:59:05Z",
+      "side": 1,
+      "message": "PTAL. Preparing to remove swarming-go-api-allowlist and open this implementation to all clients. I re-reviewed all ACL logic and this is the only potentially problematic place I\u0027ve found so far.\n\nI\u0027ll also double-check ACLs on chromium-swarm-dev for real once it is deployed there.",
+      "revId": "1b2fbd6c5938a2dcf23512a86e7ec1197f32fdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
