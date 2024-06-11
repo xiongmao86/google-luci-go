@@ -123,6 +123,24 @@
       "parentUuid": "ee496ca6_98c787f5",
       "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0543c683_88e854d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-11T22:38:38Z",
+      "side": 1,
+      "message": "Done.\n\nReport() and Flush() are added in a follow-up CL https://crrev.com/c/5623610. The new patch in this CL is similar to before with addition to wrappers of each metric types.",
+      "parentUuid": "ce4f5dac_167418c5",
+      "revId": "14eb98ad8f36a806398a99b3859a5fd1cba630b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
