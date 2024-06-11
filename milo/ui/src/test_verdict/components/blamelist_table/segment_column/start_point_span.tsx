@@ -50,14 +50,19 @@ export function StartPointSpan({ position }: StartPointSpanProps) {
           <Span
             sx={{
               border: 'solid 1px',
-              borderTop:
-                firstSP.startPositionUpperBound99th === position
-                  ? undefined
-                  : 'none',
-              borderBottom:
-                firstSP.startPositionLowerBound99th === position
-                  ? undefined
-                  : 'none',
+              ...(firstSP.startPositionUpperBound99th === position
+                ? { borderTopLeftRadius: '10px', borderTopRightRadius: '10px' }
+                : {
+                    borderTop: 'none',
+                  }),
+              ...(firstSP.startPositionLowerBound99th === position
+                ? {
+                    borderBottomLeftRadius: '10px',
+                    borderBottomRightRadius: '10px',
+                  }
+                : {
+                    borderBottom: 'none',
+                  }),
               borderColor: 'var(--canceled-color)',
               backgroundColor: 'var(--canceled-bg-color)',
             }}

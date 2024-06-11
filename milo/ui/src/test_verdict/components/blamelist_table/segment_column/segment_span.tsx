@@ -51,9 +51,19 @@ export function SegmentSpan({ position }: SegmentSpanProps) {
           <Span
             sx={{
               border: 'solid 1px',
-              borderBottom:
-                segment.startPosition === position ? undefined : 'none',
-              borderTop: segment.endPosition === position ? undefined : 'none',
+              ...(segment.startPosition === position
+                ? {
+                    borderBottomLeftRadius: '10px',
+                    borderBottomRightRadius: '10px',
+                  }
+                : {
+                    borderBottom: 'none',
+                  }),
+              ...(segment.endPosition === position
+                ? { borderTopLeftRadius: '10px', borderTopRightRadius: '10px' }
+                : {
+                    borderTop: 'none',
+                  }),
               borderColor: getBorderColor(segment),
               backgroundColor: getBackgroundColor(segment),
             }}
