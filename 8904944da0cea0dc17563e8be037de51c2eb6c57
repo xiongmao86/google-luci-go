@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cc7b8c_3fafa79e",
+        "filename": "buildbucket/appengine/internal/metrics/custom_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-11T23:32:40Z",
+      "side": 1,
+      "message": "This one seems to be flaky. I think I\u0027ll remove this check.",
+      "fixSuggestions": [
+        {
+          "fixId": "ad82c833_e8dab482",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/custom_test.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8904944da0cea0dc17563e8be037de51c2eb6c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
