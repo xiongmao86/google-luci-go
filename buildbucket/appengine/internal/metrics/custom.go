@@ -76,7 +76,6 @@ func (c *counter) report(ctx context.Context, value any, fields []any) {
 		panic(fmt.Sprintf("cannot convert %q to int64", value))
 	}
 	c.Add(ctx, v, fields...)
-	return
 }
 
 type cumulativeDistribution struct {
@@ -90,7 +89,6 @@ func (cd *cumulativeDistribution) report(ctx context.Context, value any, fields 
 		panic(fmt.Sprintf("cannot convert %q to float64", value))
 	}
 	cd.Add(ctx, v, fields...)
-	return
 }
 
 type float struct {
@@ -104,7 +102,6 @@ func (f *float) report(ctx context.Context, value any, fields []any) {
 		panic(fmt.Sprintf("cannot convert %q to float64", value))
 	}
 	f.Set(ctx, v, fields...)
-	return
 }
 
 type int struct {
@@ -118,7 +115,6 @@ func (i *int) report(ctx context.Context, value any, fields []any) {
 		panic(fmt.Sprintf("cannot convert %q to int64", value))
 	}
 	i.Set(ctx, v, fields...)
-	return
 }
 
 // withCustomMetrics returns a new context with the given map of custom metrics.
@@ -152,8 +148,11 @@ func getCustomMetricsMap(ctx context.Context) map[pb.CustomBuildMetricBase]map[s
 type CustomMetrics struct {
 	metrics map[pb.CustomBuildMetricBase]map[string]CustomMetric
 	state   *tsmon.State
-	buf     []*Report
 	m       sync.RWMutex
+
+	buf   []*Report
+	bm    sync.Mutex
+	bufWG sync.WaitGroup
 }
 
 type Report struct {
@@ -161,6 +160,165 @@ type Report struct {
 	Name     string
 	FieldMap map[string]string
 	Value    any
+}
+
+func (cms *CustomMetrics) getCustomMetric(base pb.CustomBuildMetricBase, name string) CustomMetric {
+	cmsWithBase, ok := cms.metrics[base]
+	if !ok {
+		return nil
+	}
+	return cmsWithBase[name]
+}
+
+// Report tries to report a metric. If it couldn't do the report directly (e.g.
+// a metric state recreation is happening), it will save the report to a buffer.
+// Returns a bool to indicate if it's a direct report or not (mostly for testing).
+func (cms *CustomMetrics) Report(ctx context.Context, r *Report) bool {
+	cms.m.RLock()
+	defer cms.m.RUnlock()
+
+	if cms.state != nil {
+		cm := cms.getCustomMetric(r.Base, r.Name)
+		if cm == nil || cm.getDisabled() {
+			return false
+		}
+		fields := convertFields(cm.getFields(), r.FieldMap)
+		cm.report(ctx, r.Value, fields)
+		return true
+	}
+
+	// Recreating state. Save the report in buffer for now.
+	// Use the WaitGroup so that Flush could wait for all the Reports to be added
+	// into the buffer.
+	cms.bufWG.Add(1)
+	go func() {
+		defer cms.bufWG.Done()
+		cms.bm.Lock()
+		cms.buf = append(cms.buf, r)
+		cms.bm.Unlock()
+	}()
+	return false
+}
+
+func convertFields(fieldKeys []string, fieldMap map[string]string) []any {
+	fields := make([]any, len(fieldKeys))
+	var ok bool
+	for i, fk := range fieldKeys {
+		if fields[i], ok = fieldMap[fk]; !ok {
+			fields[i] = ""
+		}
+	}
+	return fields
+}
+
+// Flush flushes all stored metrics.
+// But before flush, it also checks if there's any change in service config
+// that requires to re-create cms.state. If yes, it'll reset cms.state - so the
+// upcoming reports can be buffered, then re-creates cms.state. After cms.state
+// is recreated, it then adds all the buffered reports to the new state.
+//
+// Called by a backendground job periodically.
+func (cms *CustomMetrics) Flush(ctx context.Context, globalCfg *pb.SettingsCfg) error {
+	cms.m.RLock()
+	state := cms.state
+	cms.m.RUnlock()
+
+	if state == nil {
+		return nil
+	}
+
+	// I expect updates on custom metrics in service config is rare, so check if
+	// a recreation is needed first.
+	needRecreate := checkUpdates(cms.metrics, globalCfg)
+	if needRecreate {
+		// reset cms.state for recreation.
+		cms.m.Lock()
+		cms.state = nil
+		cms.m.Unlock()
+	}
+
+	defer func() {
+		if cms.state == nil {
+			// Restore the old state if something's wrong.
+			cms.m.Lock()
+			cms.state = state
+			cms.m.Unlock()
+		}
+
+		// Wait for all reports to be added to buffer then report all of them.
+		// By now cms.state has been either recreated or restored, so new Reports
+		// will not use the buffer.
+		// Should be safe since Flush is called by a backendground job periodically,
+		// so there should not be multiple Flush running currenctly.
+		cms.bufWG.Wait()
+		cms.bm.Lock()
+		for _, report := range cms.buf {
+			cms.Report(ctx, report)
+		}
+		cms.buf = nil
+		cms.bm.Unlock()
+	}()
+
+	// Actual flush.
+	if err := state.Flush(ctx, nil); err != nil {
+		return err
+	}
+
+	if !needRecreate {
+		return nil
+	}
+
+	// Check `globalCfg` and create a new state.
+	// It is safe to just replace cm.state, since we flushed all data in it and
+	// all new data is currently being accumulated in cm.buf.
+	// update cm.state and cm.metrics according to new config.
+	newMetrics, newState, err := updateCustomMetrics(ctx, cms.metrics, state, globalCfg)
+	if err != nil {
+		return err
+	}
+	cms.m.Lock()
+	cms.metrics = newMetrics
+	cms.state = newState
+	cms.m.Unlock()
+	return nil
+}
+
+// checkUpdates checks if there's any update for custom metrics in service config that
+// requires to recreate metric state.
+func checkUpdates(v2Custom map[pb.CustomBuildMetricBase]map[string]CustomMetric, globalCfg *pb.SettingsCfg) bool {
+	if len(globalCfg.GetCustomMetrics()) == 0 && len(v2Custom) == 0 {
+		return false
+	}
+
+	seen := stringset.New(len(globalCfg.CustomMetrics))
+	for _, cm := range globalCfg.CustomMetrics {
+		seen.Add(cm.Name)
+		ms, ok := v2Custom[cm.GetMetricBase()]
+		if !ok {
+			// Adding a new metric in a new base, can be done in place.
+			continue
+		}
+		if m, ok := ms[cm.Name]; ok {
+			// Enable/Disable an existing metric can be done in place, no need to
+			// check here.
+
+			if !stringsEqual(m.getFields(), cm.Fields) {
+				// Change an existing metric's fields.
+				return true
+			}
+		}
+		// Adding a new metric can be done in place.
+	}
+
+	for _, cms := range v2Custom {
+		for name := range cms {
+			if !seen.Has(name) {
+				// A metric is removed.
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // CreateCustomMetrics reates a CustomMetrics with dedicated tsmon.State to
@@ -190,7 +348,6 @@ func createCustomMetrics(globalCfg *pb.SettingsCfg) (*CustomMetrics, error) {
 	return &CustomMetrics{
 		metrics: v2Custom,
 		state:   state,
-		m:       sync.RWMutex{},
 	}, nil
 }
 
@@ -212,7 +369,7 @@ func createCustomMetricMap(globalCfg *pb.SettingsCfg, registry *registry.Registr
 			ms = make(map[string]CustomMetric)
 			v2Custom[cm.GetMetricBase()] = ms
 		}
-		nm, err := newMetric(cm, registry)
+		nm, err := createMetric(cm, registry)
 		if err != nil {
 			return nil, err
 		}
@@ -221,7 +378,7 @@ func createCustomMetricMap(globalCfg *pb.SettingsCfg, registry *registry.Registr
 	return v2Custom, nil
 }
 
-func newMetric(cm *pb.CustomMetric, registry *registry.Registry) (CustomMetric, error) {
+func createMetric(cm *pb.CustomMetric, registry *registry.Registry) (CustomMetric, error) {
 	fields := make([]field.Field, len(cm.Fields))
 	for i, f := range cm.Fields {
 		fields[i] = field.String(f)
@@ -313,7 +470,7 @@ func updateCustomMetrics(ctx context.Context, v2Custom map[pb.CustomBuildMetricB
 		}
 
 		// Adding a metric can be done in-place.
-		nm, err := newMetric(cm, state.Registry())
+		nm, err := createMetric(cm, state.Registry())
 		if err != nil {
 			return v2Custom, state, err
 		}
@@ -344,7 +501,6 @@ func updateCustomMetrics(ctx context.Context, v2Custom map[pb.CustomBuildMetricB
 	if updated {
 		logging.Infof(ctx, "updated custom metrics")
 	}
-
 	return v2Custom, state, nil
 }
 
