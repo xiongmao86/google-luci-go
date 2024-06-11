@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78aee0d9_b02f6ce5",
+        "filename": "resultdb/proto/bq/invocation_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-11T01:40:56Z",
+      "side": 1,
+      "message": "nit: delete empty line to join the comments together",
+      "fixSuggestions": [
+        {
+          "fixId": "000224c7_a439a52f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/invocation_row.proto",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "18e1d8eb015bd079b25b1e7539f26acf22708766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0e6d69_2b9fd59a",
+        "filename": "resultdb/proto/bq/invocation_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-11T01:40:56Z",
+      "side": 1,
+      "message": "https://cloud.google.com/bigquery/docs/write-api#data_type_conversions\nThe only proto type that is compatible with the bq_type of JSON is \u0027string\u0027.\n\n(You\u0027ll need to serialise the field to a JSON blob before assigning it.)",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79353f8d_86d1eb04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/invocation_row.proto",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  string properties \u003d 10 [(bqschema.options).bq_type \u003d \"JSON\"];\n"
+            },
+            {
+              "path": "resultdb/proto/bq/invocation_row.proto",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  map\u003cstring, string\u003e extended_properties \u003d 11 [(bqschema.options).bq_type \u003d \"JSON\"];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18e1d8eb015bd079b25b1e7539f26acf22708766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5b960c_ed98dd70",
+        "filename": "resultdb/proto/bq/invocation_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-11T01:40:56Z",
+      "side": 1,
+      "message": "https://cloud.google.com/bigquery/docs/write-api#data_type_conversions\nThe only proto type that is compatible with the bq_type of JSON is \u0027string\u0027.\n\n(You\u0027ll need to serialise the field to a JSON blob before assigning it.)",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "05b84108_38dbab2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/invocation_row.proto",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  map\u003cstring, google.protobuf.Struct\u003e extended_properties \u003d 11 [(bqschema.options).bq_type \u003d \"JSON\", (bqschema.options).bq_field_schema \u003d \"JSON\"];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18e1d8eb015bd079b25b1e7539f26acf22708766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
