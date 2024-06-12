@@ -16,6 +16,24 @@
       "message": "This link will require converting commit position to commit hash, I don\u0027t think there is a efficient way to do it now except for chromium. What about link to the detail page here, and get rid of the detail link.",
       "revId": "ebbf365d809f6fdaae4a56bf3b4fd7ce7405b030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e436d95_cbbbba50",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_table/regression_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-12T03:44:41Z",
+      "side": 1,
+      "message": "We already have a details link just a few columns away.\n\nI think it\u0027s still nice to show the commit count.\n\nWhether we should just turn this into text rather than a link is debatable.",
+      "parentUuid": "4fd40f73_3b2c902e",
+      "revId": "ebbf365d809f6fdaae4a56bf3b4fd7ce7405b030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
