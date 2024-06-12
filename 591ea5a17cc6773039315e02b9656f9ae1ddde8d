@@ -16,6 +16,24 @@
       "message": "I think that using `jest.runAllTimersAsync())` is a better way to do it, rather than waiting for 1s, but when I used this (and enabled `jest.useFakeTimers()`), the test timed out waiting for runAllTimersAsync.\n\nMaybe there is something I am missing here?",
       "revId": "591ea5a17cc6773039315e02b9656f9ae1ddde8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff55589_c2fcb761",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-12T23:55:02Z",
+      "side": 1,
+      "message": "that\u0027s odd. I can\u0027t think of a reason for that. Let me check out the branch and try it.",
+      "parentUuid": "fdc22538_ae5f299c",
+      "revId": "591ea5a17cc6773039315e02b9656f9ae1ddde8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
