@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc22538_ae5f299c",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T23:44:28Z",
+      "side": 1,
+      "message": "I think that using `jest.runAllTimersAsync())` is a better way to do it, rather than waiting for 1s, but when I used this (and enabled `jest.useFakeTimers()`), the test timed out waiting for runAllTimersAsync.\n\nMaybe there is something I am missing here?",
+      "revId": "591ea5a17cc6773039315e02b9656f9ae1ddde8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
