@@ -190,13 +190,13 @@ func getLUCIProject(ctx context.Context, invID invocations.ID) (string, error) {
 	return project, nil
 }
 
-func getBQClient(ctx context.Context, luciProject string, bqExport *pb.BigQueryExport) (*bigquery.Client, error) {
+func getBQClient(ctx context.Context, luciProject string, bqProject string) (*bigquery.Client, error) {
 	tr, err := auth.GetRPCTransport(ctx, auth.AsProject, auth.WithProject(luciProject), auth.WithScopes(bigquery.Scope))
 	if err != nil {
 		return nil, err
 	}
 
-	return bigquery.NewClient(ctx, bqExport.Project, option.WithHTTPClient(&http.Client{
+	return bigquery.NewClient(ctx, bqProject, option.WithHTTPClient(&http.Client{
 		Transport: tr,
 	}))
 }
@@ -294,7 +294,7 @@ func (b *bqExporter) exportResultsToBigQuery(ctx context.Context, invID invocati
 		opts.Tag = "bqexporter,proj=" + luciProject
 	})
 
-	client, err := getBQClient(ctx, luciProject, bqExport)
+	client, err := getBQClient(ctx, luciProject, bqExport.Project)
 	if err != nil {
 		return errors.Annotate(err, "new bq client").Err()
 	}
@@ -369,12 +369,11 @@ func Schedule(ctx context.Context, invID invocations.ID) error {
 			return errors.Reason("bqexport.ResultType is required").Err()
 		}
 	}
-	// TODO(crbug.com/341362001): Enable after implementing the invocation export
-	// tq.MustAddTask(ctx, &tq.Task{
-	// 	Payload: &taskspb.ExportInvocationToBQ{
-	// 		InvocationId: string(invID),
-	// 	},
-	// 	Title: string(invID),
-	// })
+	tq.MustAddTask(ctx, &tq.Task{
+		Payload: &taskspb.ExportInvocationToBQ{
+			InvocationId: string(invID),
+		},
+		Title: string(invID),
+	})
 	return nil
 }
