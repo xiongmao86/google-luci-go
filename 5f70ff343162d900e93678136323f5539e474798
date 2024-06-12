@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df673ed_ff7a47c9",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-12T00:30:02Z",
+      "side": 1,
+      "message": "tiny nit: we have been using all caps `INSTRUCTION_TARGET_DISPLAY_MAP` for constant maps.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "5f70ff343162d900e93678136323f5539e474798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3de05d9_8e2991de",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-12T00:30:02Z",
+      "side": 1,
+      "message": "`data` will cause the target instruction to be reset every time the query refreshes (e.g. on window refocus).\n`targetedInstructions` will cause the target instruction to be reset every time the component rerenders.\n\nI think you want to compute the default target outside of the useEffect hook.\nThen set current target when\n1. the default target changes, and\n2. the current target is UNSPECIFIED.",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 32
+      },
+      "revId": "5f70ff343162d900e93678136323f5539e474798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
