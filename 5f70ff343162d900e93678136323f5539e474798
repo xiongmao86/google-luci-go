@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabbf87b_6def3444",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T02:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3df673ed_ff7a47c9",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "5f70ff343162d900e93678136323f5539e474798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3de05d9_8e2991de",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Maybe also change the current target when it\u0027s not a valid target (not in the targetedInstructions).\n\nThis allows us to handle the case where the component gets a new instruction name on re-render.\n\nisCurrentTargetValid should also be computed outside of the useEffect hook.",
       "parentUuid": "e3de05d9_8e2991de",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 32
+      },
+      "revId": "5f70ff343162d900e93678136323f5539e474798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a063197_edd5dcf4",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T02:18:28Z",
+      "side": 1,
+      "message": "I modified the code. Could you please have a look?",
+      "parentUuid": "2c4bd26f_67efe64f",
       "range": {
         "startLine": 83,
         "startChar": 6,
