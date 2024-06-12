@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0f7982_0eef10a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d38ff7_7a80d40e",
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dc62ea6_31a59914",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-11T01:38:47Z",
       "side": 1,
       "message": "nit: `number` should be enough.",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771395da_7ab9eb90",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc62ea6_31a59914",
       "range": {
         "startLine": 67,
         "startChar": 14,
@@ -87,6 +129,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a774c81_e58c7432",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d32e060f_f9675318",
+      "range": {
+        "startLine": 82,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b038cd7a_1dbbac15",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f26ffb98_087246c0",
+      "range": {
+        "startLine": 82,
+        "startChar": 42,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7a847f_faa8fc7e",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-06-11T01:38:47Z",
       "side": 1,
       "message": "nit: maybe use an `\u003cAlert /\u003e` instead?",
+      "range": {
+        "startLine": 90,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa21f66_b2b20d36",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7a847f_faa8fc7e",
       "range": {
         "startLine": 90,
         "startChar": 14,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f70e72_fb5d6a33",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99bcec70_2c911d0d",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01466d1c_7277d3a5",
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ad8d5e_b0f42577",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01466d1c_7277d3a5",
+      "range": {
+        "startLine": 132,
+        "startChar": 52,
+        "endLine": 132,
+        "endChar": 74
+      },
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f71b7d04_3dfa4749",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-06-11T01:38:47Z",
       "side": 1,
       "message": "tiny nit:\n```suggestion\n      /\u003e\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "74635ce80a0bc29325479c59e15d8890e3084c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a790466_a2862a33",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_hint.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T00:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f71b7d04_3dfa4749",
       "range": {
         "startLine": 68,
         "startChar": 6,
