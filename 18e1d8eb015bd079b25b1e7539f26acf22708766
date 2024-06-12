@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0f5683_b1119552",
+        "filename": "resultdb/proto/bq/invocation_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-12T04:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78aee0d9_b02f6ce5",
+      "revId": "18e1d8eb015bd079b25b1e7539f26acf22708766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce0e6d69_2b9fd59a",
@@ -87,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771c106b_eb1a61fb",
+        "filename": "resultdb/proto/bq/invocation_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-12T04:53:32Z",
+      "side": 1,
+      "message": "Done. Added a new bqutil lib `json.go` for marshaling",
+      "parentUuid": "ce0e6d69_2b9fd59a",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "18e1d8eb015bd079b25b1e7539f26acf22708766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af5b960c_ed98dd70",
@@ -124,6 +166,30 @@
           ]
         }
       ],
+      "revId": "18e1d8eb015bd079b25b1e7539f26acf22708766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5db05ff_744304ac",
+        "filename": "resultdb/proto/bq/invocation_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-12T04:53:32Z",
+      "side": 1,
+      "message": "Done. Added a new bqutil lib `json.go` for marshaling",
+      "parentUuid": "af5b960c_ed98dd70",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 38
+      },
       "revId": "18e1d8eb015bd079b25b1e7539f26acf22708766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
