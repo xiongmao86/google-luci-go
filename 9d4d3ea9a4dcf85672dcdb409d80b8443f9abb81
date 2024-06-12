@@ -117,6 +117,30 @@
       },
       "revId": "9d4d3ea9a4dcf85672dcdb409d80b8443f9abb81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2fb7bb_52621135",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T04:06:40Z",
+      "side": 1,
+      "message": "Thanks. That looks cleaner. I will do it in another CL, as this one is already submitted.",
+      "parentUuid": "93c4a610_bc517023",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "9d4d3ea9a4dcf85672dcdb409d80b8443f9abb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
