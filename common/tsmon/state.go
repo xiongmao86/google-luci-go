@@ -62,6 +62,11 @@ func GetState(ctx context.Context) *State {
 	return stateFromContext(ctx)
 }
 
+// GetGlobalState returns the global State.
+func GetGlobalState() *State {
+	return globalState
+}
+
 // Callbacks returns all registered Callbacks.
 func (s *State) Callbacks() []Callback {
 	s.mu.RLock()
