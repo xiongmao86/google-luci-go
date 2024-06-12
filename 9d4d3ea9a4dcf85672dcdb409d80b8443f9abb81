@@ -93,6 +93,30 @@
       },
       "revId": "9d4d3ea9a4dcf85672dcdb409d80b8443f9abb81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c4a610_bc517023",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-12T03:49:00Z",
+      "side": 1,
+      "message": "Ack.\n\nI think you can fix this by removing the `useEffect` in L83.\nJust set the current target directly in the render function (when the current target is not valid and the new default target is valid).\n\nThis will cause react to abort the current render and re-renders the component immediately. Therefore you won\u0027t have a cycle where the `\u003cTabs /\u003e` has no child.\n\nFeel free to fix it in a follow up CL or leave it as is.",
+      "parentUuid": "2cc4f0f5_1aff1184",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "9d4d3ea9a4dcf85672dcdb409d80b8443f9abb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
