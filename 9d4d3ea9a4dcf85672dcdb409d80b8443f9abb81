@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa9e8a5_2240070d",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T03:17:50Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "0cf076d2_45369ade",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "9d4d3ea9a4dcf85672dcdb409d80b8443f9abb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "869c0717_5885f622",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-12T02:54:10Z",
       "side": 1,
       "message": "Q: why is this needed?",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "9d4d3ea9a4dcf85672dcdb409d80b8443f9abb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc4f0f5_1aff1184",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-12T03:17:50Z",
+      "side": 1,
+      "message": "It is there because otherwise, the console log will complain\n\n\"MUI: The `value` provided to the Tabs component is invalid.\nNone of the Tabs\u0027 children match with \"0\".\nYou can provide one of the following values: 1, 2.\"\n\nI think this maybe because there is a latency between the first render of the tabs and when the useEffect() get called (which update it to the correct currentTarget value)",
+      "parentUuid": "869c0717_5885f622",
       "range": {
         "startLine": 107,
         "startChar": 15,
