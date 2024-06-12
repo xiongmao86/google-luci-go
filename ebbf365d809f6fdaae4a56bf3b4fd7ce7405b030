@@ -34,6 +34,24 @@
       "parentUuid": "4fd40f73_3b2c902e",
       "revId": "ebbf365d809f6fdaae4a56bf3b4fd7ce7405b030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12770ef_bd446918",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_table/regression_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-12T03:47:17Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "7e436d95_cbbbba50",
+      "revId": "ebbf365d809f6fdaae4a56bf3b4fd7ce7405b030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
