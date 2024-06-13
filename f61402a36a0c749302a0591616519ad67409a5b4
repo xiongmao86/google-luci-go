@@ -1,0 +1,402 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7976bab_48d6eeee",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "optional: elsewhere, we typically name this cloudProject IIRC",
+      "range": {
+        "startLine": 193,
+        "startChar": 58,
+        "endLine": 193,
+        "endChar": 67
+      },
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc23d5c_876049c7",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "Fill in this test?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 74
+      },
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef2c96c_e0fe4e81",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "We don\u0027t actually need to do this, the only thing we need is the current invocation.\n\nEvery invocation will be finalized at some point, so if the finalization triggers the export, you will export each invocation.\n\nFor the other exports, usually only one invocation in the invocation graph has the export configured (the root invocation, typically), so they need to do this traversal.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1d70de9_ce86ce7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\tinvIDs invocations.IDSet,\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\tinvMap, err :\u003d invocations.ReadBatch(ctx, invIDs)\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "\tbatchC :\u003d make(chan []rowInput)\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "\t// Batch exports rows to BigQuery.\n\teg, ctx :\u003d errgroup.WithContext(ctx)\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "\teg.Go(func() error {\n\t\treturn b.batchExportRows(ctx, ins, batchC, func(ctx context.Context, err bigquery.PutMultiError, rows []*bq.Row) {\n\t\t\t// Print up to 10 errors.\n\t\t\tfor i :\u003d 0; i \u003c 10 \u0026\u0026 i \u003c len(err); i++ {\n\t\t\t\tinvRow :\u003d rows[err[i].RowIndex].Message.(*bqpb.InvocationRow)\n\t\t\t\tlogging.Errorf(ctx, \"failed to insert row for %s: %s\", invRow.Id, err[i].Error())\n\t\t\t}\n\t\t\tif len(err) \u003e 10 {\n\t\t\t\tlogging.Errorf(ctx, \"%d more row insertions failed\", len(err)-10)\n\t\t\t}\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "\t})\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "\teg.Go(func() error {\n\t\tdefer close(batchC)\n\t\treturn b.queryInvocations(ctx, invocations.NewIDSet(invID), exported, batchC)\n\t})\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d eg.Wait(); err !\u003d nil {\n\t\treturn errors.Annotate(err, \"exporting batch\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c43a498_3d604e58",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "nit/preexisting: can we rename this?\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 153,
+        "startChar": 21,
+        "endLine": 153,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1318196b_5586ca81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "\tclient, err :\u003d getBQClient(ctx, \"luci-resultdb\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550d7235_a435eac5",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "Please add:\n\n- Clustering: by project, then invocation_id\n- Description: Something suitable for folks to read when looking at the table in BigQuery.\n- MetadataVersionKey so that it is easier to roll out table metadata changes in future.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/testverdicts/schema.go;l\u003d65?q\u003dtableMetadata%20lang:go",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d15679a8_a1d71df4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\t\tDescription: \"Invocation rows exported from ResultDB\",\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "\t\tClustering: \u0026bigquery.Clustering{\n\t\t\tFields: []string{\"project\", \"id\"},\n\t\t},\n\t\tMetadataVersionKey: \"metadata_version\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3bf0a69_31e36304",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "Suggest moving this up to init, similar to \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/testverdicts/schema.go?q\u003dtableMetadata%20lang:go",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d459ad40_8993dcb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "var (\n\tinvocationRowSchema bigquery.Schema\n\ttableMetadata       *bigquery.TableMetadata\n)\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\ttableMetadata \u003d \u0026bigquery.TableMetadata{\n\t\tSchema: invocationRowSchema.Relax(),\n\t\tTimePartitioning: \u0026bigquery.TimePartitioning{\n\t\t\tField:      \"partition_time\",\n\t\t\tExpiration: partitionExpirationTime,\n\t\t},\n\t}\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106c6036_c617c89c",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "please pass the bq.UpdateMetadata() option here too\n\nSee: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/testverdicts/client.go;l\u003d93",
+      "range": {
+        "startLine": 178,
+        "startChar": 62,
+        "endLine": 178,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c5e30f2_8acc6493",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d schemaApplyer.EnsureTable(ctx, table, tableMetadata, bq.TableUpdateMetadata()); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574b1078_5eda4a39",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-13T05:22:28Z",
+      "side": 1,
+      "message": "As per above, this can be dramatically simplified, just need to read the one invocation row and export it. Should make writing the tests easier too 😊",
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
