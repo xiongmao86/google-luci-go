@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c58b2ee_6369e000",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-13T03:27:14Z",
+      "side": 1,
+      "message": "I think the globs should appear before the subgroups, because they\u0027re \"directly\" defined in the group.",
+      "revId": "368abf7b82e1fd2b81fd07095c5f6f5f63ad5196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd046f97_99173448",
+        "filename": "milo/ui/src/authdb/components/groups_list_item.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-13T03:27:14Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "368abf7b82e1fd2b81fd07095c5f6f5f63ad5196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

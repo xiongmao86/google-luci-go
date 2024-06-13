@@ -22,6 +22,30 @@
       },
       "revId": "312ca87c471ef0b7f7f814758cc48797954fbb0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4296e61_5a8411fa",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-13T03:27:14Z",
+      "side": 0,
+      "message": "I played around in the demo app. I\u0027m confused on how exactly the submit button, edit modes, and ticks all work.\n\nFor description, owners, subgroups and globs, I can make a change, then turn edit mode off. The change is displayed, but the submit button disappears (e.g. if I add \"banana\" to the current description).\n\nFor the members list though, if I make a change then turn edit mode off, it resets to the initial members and the submit button disappears.",
+      "parentUuid": "1b907e41_b1962b5a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "312ca87c471ef0b7f7f814758cc48797954fbb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
