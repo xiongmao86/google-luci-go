@@ -137,6 +137,13 @@ func validateCustomMetric(ctx *validation.Context, cm *pb.CustomMetric) {
 		ctx.Errorf("%q is reserved by Buildbucket", cm.Name)
 	}
 
+	base := cm.GetMetricBase()
+	if (base == pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT ||
+		base == pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT ||
+		base == pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED) && len(cm.GetFields()) > 0 {
+		ctx.Errorf("custom builder metric cannot have additional fields")
+	}
+
 	seen := stringset.New(len(cm.GetFields()))
 	for _, field := range cm.GetFields() {
 		if err := registry.ValidateMetricFieldName(field); err != nil {
