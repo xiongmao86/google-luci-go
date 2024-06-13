@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70e3bd1_77cdc47c",
+        "filename": "auth_service/services/frontend/static/js/change_log.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-06-13T21:26:18Z",
+      "side": 0,
+      "message": "What\u0027s this for? (prefer unrelated changes in separate CLs, assuming this is an unrelated change)",
+      "revId": "312ca87c471ef0b7f7f814758cc48797954fbb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

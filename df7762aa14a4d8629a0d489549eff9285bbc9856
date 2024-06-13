@@ -16,6 +16,23 @@
       "message": "Screenshot: https://screenshot.googleplex.com/9UTjikYhvhXdGtT\n\nI would normally upload a version but seems I\u0027ve lost the permissions for app version upload. I\u0027ve created b/346918599 so I can follow up on that.",
       "revId": "df7762aa14a4d8629a0d489549eff9285bbc9856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e112c7a_38cd2e3d",
+        "filename": "auth_service/services/frontend/templates/pages/change_log.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-06-13T21:26:18Z",
+      "side": 1,
+      "message": "Do you want frontend dev review?\n\nPlopping a style down like this in a template seems kinda bad.  It should be in the sitewide stylesheet.",
+      "revId": "df7762aa14a4d8629a0d489549eff9285bbc9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
