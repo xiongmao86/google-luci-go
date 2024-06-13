@@ -22,6 +22,30 @@
       },
       "revId": "8bc8c9d304032598fef4c903b386248e915b68bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b66e3a8_ac3cc02f",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-13T00:02:33Z",
+      "side": 1,
+      "message": "No, it is not needed. I\u0027ve removed it.",
+      "parentUuid": "69ddf9f3_1d638242",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 67
+      },
+      "revId": "8bc8c9d304032598fef4c903b386248e915b68bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
