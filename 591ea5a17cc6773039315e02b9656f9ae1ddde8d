@@ -52,6 +52,24 @@
       "parentUuid": "eff55589_c2fcb761",
       "revId": "591ea5a17cc6773039315e02b9656f9ae1ddde8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954b01c0_183eac67",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-13T01:58:54Z",
+      "side": 1,
+      "message": "Thank you for looking into this. I have updated it to use `advanceTimersByTimeAsync`",
+      "parentUuid": "dbc9ad1e_c06f98db",
+      "revId": "591ea5a17cc6773039315e02b9656f9ae1ddde8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
