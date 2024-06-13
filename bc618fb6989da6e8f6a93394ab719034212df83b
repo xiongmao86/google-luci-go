@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "bc618fb6989da6e8f6a93394ab719034212df83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c01007b_ac1c5383",
+        "filename": "common/tsmon/metric/metric.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T21:34:44Z",
+      "side": 1,
+      "message": "I would not necessarily assume that the global state is set with registry.Global. It\u0027s changeable.\n\nI think this should be `return tsmon.GetState(ctx).Registry()`?",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "bc618fb6989da6e8f6a93394ab719034212df83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a26569_bd774295",
+        "filename": "common/tsmon/metric/metric_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T21:34:44Z",
+      "side": 1,
+      "message": "Can you also add test the following behaviour?\n\nIf a metric is created with a state, changing the global has no impact on the metric.",
+      "range": {
+        "startLine": 417,
+        "startChar": 1,
+        "endLine": 417,
+        "endChar": 28
+      },
+      "revId": "bc618fb6989da6e8f6a93394ab719034212df83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
