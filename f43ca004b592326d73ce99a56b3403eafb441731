@@ -16,6 +16,41 @@
       "message": "PTAL",
       "revId": "f43ca004b592326d73ce99a56b3403eafb441731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8d0ea5_56f9b589",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-13T01:00:39Z",
+      "side": 1,
+      "message": "I also need to add check on default fields... Will add that",
+      "fixSuggestions": [
+        {
+          "fixId": "f1187f4b_440eeaa2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/config/config.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "\tif base !\u003d pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_UNSPECIFIED {\n\t\tif len(cm.GetFields()) \u003e 0 {\n\t\t\tctx.Errorf(\"custom builder metric cannot have additional fields\")\n\t\t}\n\t\tif base \u003d\u003d pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT \u0026\u0026 len(cm.GetFields()) \u003d\u003d 0 {\n\t\t\tctx.Errorf(\"consecutive failure count metric must have at least one field\")\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f43ca004b592326d73ce99a56b3403eafb441731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
