@@ -397,6 +397,24 @@ func TestConfig(t *testing.T) {
 				So(validateSettingsCfg(vctx, configSet, path, content), ShouldBeNil)
 				So(vctx.Finalize().Error(), ShouldContainSubstring, `"status" is duplicated`)
 			})
+
+			Convey("additional fields for builder metrics", func() {
+				content := []byte(`
+						logdog {
+							hostname: "logs.chromium.org"
+						}
+						resultdb {
+							hostname: "results.api.cr.dev"
+						}
+						custom_metrics {
+							name: "/chrome/infra/custom/builds/count",
+							fields: "status",
+							metric_base: CUSTOM_BUILD_METRIC_BASE_COUNT,
+						}
+					`)
+				So(validateSettingsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, `custom builder metric cannot have additional fields`)
+			})
 		})
 
 		Convey("OK", func() {

@@ -389,12 +389,20 @@ message CustomMetric {
   // Description of the metric.
   string description = 2;
 
-  // Metric field names.
+  // Metric field names in addition to the default ones.
+  //
+  // For the default fields, see http://shortn/_YHXFkRb0my.
   //
   // Each builder that uses this metric must specify how to populate each
   // field's value in their configurations, see BuilderConfig.CustomBuildMetric.Fields.
   //
+  //
   // Must not have duplicates.
+  //
+  // Must be empty if it's a customed builder metric, i.e. it's one of
+  // * CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED
+  // * CUSTOM_BUILD_METRIC_BASE_COUNT
+  // * CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT
   //
   // The value type of all metric fields is always string.
   // Each Field must conform to ^[A-Za-z_][A-Za-z0-9_]*$ (See
