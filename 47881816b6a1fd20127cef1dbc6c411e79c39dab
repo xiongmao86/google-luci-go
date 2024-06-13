@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d34ea79_d3fd9121",
+        "filename": "analysis/internal/testresults/stability/query_stability.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-13T06:24:40Z",
+      "side": 1,
+      "message": "Do we need to care if this span over weekend?",
+      "revId": "47881816b6a1fd20127cef1dbc6c411e79c39dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
