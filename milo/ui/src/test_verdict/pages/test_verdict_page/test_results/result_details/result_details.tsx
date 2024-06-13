@@ -11,8 +11,11 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { Box, Collapse, Divider, IconButton } from '@mui/material';
 import Grid from '@mui/material/Grid';
+import { useState } from 'react';
 
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
@@ -22,12 +25,53 @@ import { getSelectedResultIndex } from '../utils';
 import { ResultDataProvider } from './context';
 import { ResultArtifacts } from './result_artifacts';
 import { ResultBasicInfo } from './result_basic_info';
+import { ResultLogs } from './result_logs';
 import { ResultTags } from './result_tags';
+
+function TopPanel() {
+  const [topPanelExpanded, setTopPanelExpanded] = useState(true);
+
+  function handleToggleTopPanel() {
+    setTopPanelExpanded(!topPanelExpanded);
+  }
+
+  return (
+    <>
+      <Collapse in={topPanelExpanded}>
+        <Grid
+          item
+          container
+          flexDirection="column"
+          sx={{
+            width: '100%',
+          }}
+        >
+          <ResultBasicInfo />
+          <ResultTags />
+          <ResultArtifacts />
+        </Grid>
+      </Collapse>
+      <Divider
+        sx={{
+          padding: 0,
+          mt: 1,
+        }}
+      >
+        <IconButton size="small" onClick={handleToggleTopPanel}>
+          {topPanelExpanded ? (
+            <ExpandLessIcon fontSize="small" />
+          ) : (
+            <ExpandMoreIcon fontSize="small" />
+          )}
+        </IconButton>
+      </Divider>
+    </>
+  );
+}
 
 export function ResultDetails() {
   const [searchParams] = useSyncedSearchParams();
   const results = useResults();
-
   const selecteResultIndex = getSelectedResultIndex(searchParams);
 
   if (selecteResultIndex === null) {
@@ -45,18 +89,14 @@ export function ResultDetails() {
 
   return (
     <ResultDataProvider result={result.result}>
-      <Grid
-        item
-        container
-        flexDirection="column"
+      <TopPanel />
+      <Box
         sx={{
-          mb: 2,
+          height: '100%',
         }}
       >
-        <ResultBasicInfo />
-        <ResultTags />
-        <ResultArtifacts />
-      </Grid>
+        <ResultLogs /> 
+      </Box>
     </ResultDataProvider>
   );
 }
