@@ -45,20 +45,26 @@ release tag numbers.
 -->
 
 <!-- Add new changes here. See the instruction above for more details. -->
+<!-- __RELEASE__: 6 -->
+### 2024-06-12
+A new [Recent Test Regressions Page](/ui/labs/p/chromium/regressions) (beta) is now available.
+This page allows you to view any test failures that started recently, along with blamelists of the cls or versions that most likely caused them.
+
+You can access it via the side menu.
 
 <!-- __RELEASE__: 5 -->
-## 2023-11-07
- [LUCI Analysis](https://luci-analysis.appspot.com) is now using problem-based bug management.
-
- You will now see a more detailed description of problem(s) a bug has been
- filed for on the LUCI Analysis rule page and new, more descriptive, bug comments.
-
-<!-- __RELEASE__: 4 -->
 <br/><br/><br/>
 
 # Past releases
+## 2023-11-07
+[LUCI Analysis](https://luci-analysis.appspot.com) is now using problem-based bug management.
+
+You will now see a more detailed description of problem(s) a bug has been
+filed for on the LUCI Analysis rule page and new, more descriptive, bug comments.
+
+<!-- __RELEASE__: 4 -->
 ## 2023-10-25
- LUCI is now [finding and bisecting test failures](/ui/p/chromium/bisection/test-analysis).
+LUCI is now [finding and bisecting test failures](/ui/p/chromium/bisection/test-analysis).
 <!-- __RELEASE__: 3 -->
  If your CL is found to have caused test failures, LUCI may comment on your CL or create a revert CL
 (but, unlike compile failures, the revert will not be submitted automatically).  If you see one of these comments, please investigate and revert or fix your CL.
