@@ -18,10 +18,12 @@ import (
 	"context"
 	"reflect"
 	"testing"
+	"time"
 
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/registry"
+	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
 	"go.chromium.org/luci/common/tsmon/types"
 
@@ -408,5 +410,37 @@ func TestMetricsWithTimeUnit(t *testing.T) {
 			So(func() { NewString("time/string", "desc", anno) }, ShouldPanic)
 			So(func() { NewBool("time/bool", "desc", anno) }, ShouldPanic)
 		})
+	})
+}
+
+func TestMetricsWithState(t *testing.T) {
+	Convey("check", t, func() {
+		c := makeContext()
+		st := tsmon.NewState()
+		registry := registry.NewRegistry()
+		st.SetRegistry(registry)
+		st.SetStore(store.NewInMemory(&target.Task{}))
+		opt := &Options{
+			TargetType: target.TaskType,
+			State:      st,
+		}
+		metric := NewCounterWithOptions("state/test/1", opt, "desc", nil)
+		var registered types.Metric
+		st.Registry().Iter(func(m types.Metric) {
+			if reflect.DeepEqual(m.Info(), metric.Info()) {
+				registered = m
+			}
+		})
+		So(registered, ShouldNotBeNil)
+
+		So(metric.Get(c), ShouldEqual, 0)
+
+		metric.Add(c, 3)
+		So(metric.Get(c), ShouldEqual, 3)
+
+		metric.Add(c, 2)
+		So(metric.Get(c), ShouldEqual, 5)
+		So(st.Store().Get(c, metric, time.Time{}, []any{}), ShouldEqual, 5)
+		So(tsmon.Store(c).Get(c, metric, time.Time{}, []any{}), ShouldBeNil)
 	})
 }
