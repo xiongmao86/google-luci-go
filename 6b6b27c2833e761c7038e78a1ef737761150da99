@@ -1,0 +1,253 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48dc617e_40f4babe",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "I\u0027d name those as\n- isDisabled()\n- disable()\n- enable()\n\nthose would look more intuitive from call sites?\n\n---------------------\nP.S. I saw how they are used in other places. While the current get()/set() functions would result in shorter lines in the callsite. However, I also left a comment about additional logging, like\n```\nlogging.Infof(ctx, \"disabling metric %s ...\")\nlogging.Infof(ctx, \"enabling metric %s ...\")\n```\n\nIf the logging sounds good, `isDisable()`/`enable()`/`disable()` may look better. Please make your own justification.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3790774a_9b9fabc6",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "creates",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 29
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8a7ca6_1b1c94d0",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "I\u0027d name it `NewCustomMetrics`. I think `New` is a more popular prefix used for constructor functions, and it\u0027s also true in infra.\n(and L151 is named `newState`, not `createState`)\n\n\nNew: (689)\nhttps://source.chromium.org/search?q\u003dlang:go%20func%5C%20New.%2B\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Fgo.chromium.org%2Fluci%2F\n\n\nCreate: (75)\nhttps://source.chromium.org/search?q\u003dlang:go%20func%5C%20Create.%2B\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Fgo.chromium.org%2Fluci%2F",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c137746_8fd31156",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "I don\u0027t see context association in this function.",
+      "range": {
+        "startLine": 136,
+        "startChar": 51,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98002a97_583029e6",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "could shorten as follows?\n\n```\nms, ok :\u003d v2Custom[...]\nif !ok {\n    ms \u003d make(...)\n    ...\n}\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dbf16387_476e0b52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/custom.go",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "\t\tms, ok :\u003d v2Custom[cm.GetMetricBase()]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a061d4_beb38d44",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "It should be `description`. (and at L210, L216, L222, too)\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/proto/service_config.proto;l\u003d390",
+      "range": {
+        "startLine": 198,
+        "startChar": 46,
+        "endLine": 198,
+        "endChar": 48
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcd6bc6_6c3386a6",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "I think logging here would be useful for tracing, like\n\n```\nlogging.SetField(ctx, \"custom_metric_name: cm.Name)\nlogging.Infof(ctx, \"disabling metric %s ...\")\nlogging.Infof(ctx, \"enabling metric %s ...\")\nlogging.Infof(ctx, \"receiving metric def changes: ...\")\n```\n\nThose logs could be handy for tracking a history of metric addition/removal/modification for a given metric, in case someone asks\n- \"why isn\u0027t this shown up\"\n- \"why did this stop reporting for x hours\"\n- and many others.\n\nThese logs could be especially helpful for troopers who may not have a full context and implementation details of this project",
+      "range": {
+        "startLine": 256,
+        "startChar": 3,
+        "endLine": 259,
+        "endChar": 4
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09374820_68dd94ef",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "logging here could be helpful for reasoning the logs in L294.\n\n```\nlogging.Infof(ctx, \"metric %s no longer exists; request recreating all the metric definitions to stop reporting the no-longer-existing metric\")\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 3,
+        "endLine": 282,
+        "endChar": 23
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2b7926_e738265e",
+        "filename": "buildbucket/appengine/internal/metrics/custom_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "\u003e Error return value of `prototext.Unmarshal` is not checked\n\nPlease fix. I think this lint can be killed by\n```\n_ \u003d prototext.Unmarshal(...)\n```",
+      "parentUuid": "d09c76f5_dc92d1dd",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928eb757_48ae63c1",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-13T20:02:54Z",
+      "side": 1,
+      "message": "in my understanding to Vadim\u0027s proposal, the metric definition changes will be picked up and applied by`updateCustomMetrics()` after Flush().\n\nIn other words, those changes won\u0027t have to wait for the next service start, but next flush(), which will probably happen once every minute. If that\u0027s correct, please update this inline comment.",
+      "range": {
+        "startLine": 413,
+        "startChar": 2,
+        "endLine": 416,
+        "endChar": 11
+      },
+      "revId": "6b6b27c2833e761c7038e78a1ef737761150da99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
