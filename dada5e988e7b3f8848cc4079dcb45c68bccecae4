@@ -16,6 +16,24 @@
       "message": "This page allows you to view any test failures that started recently, along with blamelists of the cls or versions that most likely caused them.",
       "revId": "dada5e988e7b3f8848cc4079dcb45c68bccecae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e0cd62_0892cf55",
+        "filename": "milo/ui/RELEASE_NOTES.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-13T02:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60261785_52d83500",
+      "revId": "dada5e988e7b3f8848cc4079dcb45c68bccecae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
