@@ -16,6 +16,24 @@
       "message": "What\u0027s this for? (prefer unrelated changes in separate CLs, assuming this is an unrelated change)",
       "revId": "312ca87c471ef0b7f7f814758cc48797954fbb0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4195caa6_9a8de3cb",
+        "filename": "auth_service/services/frontend/static/js/change_log.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-13T23:50:17Z",
+      "side": 0,
+      "message": "Good point. Done, created http://crrev/c/5632374",
+      "parentUuid": "e70e3bd1_77cdc47c",
+      "revId": "312ca87c471ef0b7f7f814758cc48797954fbb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

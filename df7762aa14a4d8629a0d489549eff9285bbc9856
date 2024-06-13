@@ -33,6 +33,24 @@
       "message": "Do you want frontend dev review?\n\nPlopping a style down like this in a template seems kinda bad.  It should be in the sitewide stylesheet.",
       "revId": "df7762aa14a4d8629a0d489549eff9285bbc9856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ccd11e_89136c42",
+        "filename": "auth_service/services/frontend/templates/pages/change_log.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-13T23:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e112c7a_38cd2e3d",
+      "revId": "df7762aa14a4d8629a0d489549eff9285bbc9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
