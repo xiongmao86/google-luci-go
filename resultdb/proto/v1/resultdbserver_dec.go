@@ -345,3 +345,20 @@ func (s *DecoratedResultDB) GetInstruction(ctx context.Context, req *GetInstruct
 	}
 	return
 }
+
+func (s *DecoratedResultDB) QueryInstructionDependencies(ctx context.Context, req *QueryInstructionDependenciesRequest) (rsp *QueryInstructionDependenciesResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryInstructionDependencies", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryInstructionDependencies(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryInstructionDependencies", rsp, err)
+	}
+	return
+}

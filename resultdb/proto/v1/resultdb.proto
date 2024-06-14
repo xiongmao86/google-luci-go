@@ -147,6 +147,12 @@ service ResultDB {
   // If the instruction contains placeholders, they will not be replaced.
   // The callers of this RPC are responsible to populate the placeholders with real data.
   rpc GetInstruction(GetInstructionRequest) returns (Instruction) {};
+
+  // Retrieves the instruction's dependency chain for a given target.
+  // A maximum depth can be specified for the maximum number of dependency node will be returned.
+  // If an error occur while traversing (e.g. circular dependency, permission, not found...),
+  // the chain will stop and the rpc will return whatever it has found so far.
+  rpc QueryInstructionDependencies(QueryInstructionDependenciesRequest) returns (QueryInstructionDependenciesResponse) {};
 }
 
 // A request message for GetInvocation RPC.
@@ -748,4 +754,43 @@ message GetInstructionRequest {
   // Name of the instruction. The format is:
   // invocations/{invocation_id}/instructions/{instruction_id}
   string name = 1;
+}
+
+// Request for QueryInstructionDependencies RPC.
+message QueryInstructionDependenciesRequest {
+  // Name of the instruction to query for dependency. The format is:
+  // invocations/{invocation_id}/instructions/{instruction_id}
+  string name = 1;
+
+  // The target of to query for dependency, e.g. LOCAL
+  InstructionTarget target = 2;
+
+  // The maximum depth to traverse the dependency chain. Default is 5.
+  // The maximum value we support is 10.
+  int32 limit = 3;  
+}
+
+// Response for QueryInstructionDependencies RPC.
+message QueryInstructionDependenciesResponse {
+  // List of dependencies.
+  // The list will be sorted by the position in the dependency chain.
+  // The direct dependency will be at position 0.
+  repeated InstructionDependencyNode nodes = 1;
+}
+
+// Capture information about a dependency.
+message InstructionDependencyNode {
+  // The instruction name that the dependency belongs to.
+  // The format is invocations/{invocation_id}/instructions/{instruction_id}.
+  // We need this for the UI to resolve the placeholders of the content.
+  string instruction_name = 1;
+
+  // Content of the dependency.
+  // Placeholders (if existed) will be returned as-is.
+  string content = 2;
+
+  // In case the traversal encounter an error, the error will be returned in this field.
+  // If an error is returned, it will only be returned in the last dependency node,
+  // after that, the chain will stop.
+  string error = 3;
 }
