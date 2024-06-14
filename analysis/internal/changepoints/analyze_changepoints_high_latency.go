@@ -266,7 +266,15 @@ func insertVerdictIntoInputBuffer(tvb *testvariantbranch.Entry, tv *rdbpb.TestVa
 		}
 	}
 
-	runs, err := testvariantbranch.ToRuns(tv, payload.PartitionTime.AsTime(), claimedInvs, src)
+	partitionTime := payload.PartitionTime.AsTime()
+	// TODO: Remove this if statement and make using the invocation creation time
+	// the only path once old protos have been flushed out. If you are reading
+	// this in August 2024 or later, this can now be actioned.
+	if payload.Invocation.CreationTime != nil {
+		partitionTime = payload.Invocation.CreationTime.AsTime()
+	}
+
+	runs, err := testvariantbranch.ToRuns(tv, partitionTime, claimedInvs, src)
 	if err != nil {
 		return nil, false, err
 	}
