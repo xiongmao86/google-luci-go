@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a768f371_a13137dd",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-14T11:42:27Z",
+      "side": 1,
+      "message": "Clar: We don\u0027t use invocation creation time for presubmit?",
+      "revId": "a6ff42a362f116412c5d09e815d2ea04ea6735dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50eda71_d5b44903",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-14T11:42:27Z",
+      "side": 1,
+      "message": "InvocationResult.CreationTime?",
+      "range": {
+        "startLine": 473,
+        "startChar": 46,
+        "endLine": 473,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34022e93_a3f99107",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO: remove if statement and always use InvocationResult.CreationTime\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6ff42a362f116412c5d09e815d2ea04ea6735dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
