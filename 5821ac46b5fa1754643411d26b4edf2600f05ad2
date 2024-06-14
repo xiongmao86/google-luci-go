@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a307e428_eaaa9750",
+        "filename": "buildbucket/appengine/common/buildcel/build_cel_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-14T18:08:49Z",
+      "side": 1,
+      "message": "can you also add a case where the predicates are not a boolean expression, similar to L125.",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "5821ac46b5fa1754643411d26b4edf2600f05ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
