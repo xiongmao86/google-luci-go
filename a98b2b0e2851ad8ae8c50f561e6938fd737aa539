@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5564dc0d_157dd4bb",
+        "filename": "milo/ui/src/common/tools/time_utils/time_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-14T01:47:10Z",
+      "side": 1,
+      "message": "q: Why do we use two different comment block formats, we use /**/ and //",
+      "revId": "a98b2b0e2851ad8ae8c50f561e6938fd737aa539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
