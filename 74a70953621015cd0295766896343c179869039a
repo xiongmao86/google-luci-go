@@ -22,6 +22,30 @@
       },
       "revId": "74a70953621015cd0295766896343c179869039a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab313edc_1200ed6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-14T23:34:12Z",
+      "side": 1,
+      "message": "Initially I had this idea because I want to make it clear that the custom builder metrics cannot have additional fields, so I thought it\u0027ll be easier just to omit the base metric fields and check if fields is empty. Also both status and experiments needs special cel handling, I thought I could get away with it by using the values populated by the standard metric.\n\nBut I agree with your points on intuitivity and claririty. So yeah I\u0027ll make the needed changes.",
+      "parentUuid": "33aa0c59_25d3d4a0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 275
+      },
+      "revId": "74a70953621015cd0295766896343c179869039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
