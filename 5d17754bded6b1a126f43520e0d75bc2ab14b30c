@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d2b3b3_ba2a8a46",
+        "filename": "milo/ui/src/build/legacy/build_page/build_id_bar_v2/build_id_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-14T05:47:28Z",
+      "side": 1,
+      "message": "q: would it be better to export the loading state of the query to make it more explicit that loading is happening?",
+      "revId": "5d17754bded6b1a126f43520e0d75bc2ab14b30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01ba5a8_4664e0d1",
+        "filename": "milo/ui/src/build/legacy/build_page/build_id_bar_v2/build_id_display.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-06-14T05:47:28Z",
+      "side": 1,
+      "message": "tiny nit: extract component to shorten this HtmlTooltop declaration",
+      "revId": "5d17754bded6b1a126f43520e0d75bc2ab14b30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
