@@ -40,7 +40,7 @@ export function BuildStatusIcon({
 }: BuildStatusIconProps) {
   return (
     <Icon
-      className={BUILD_STATUS_CLASS_MAP[status]}
+      className={`${BUILD_STATUS_CLASS_MAP[status]}`}
       sx={{ verticalAlign: 'middle', ...sx }}
       {...props}
     >
