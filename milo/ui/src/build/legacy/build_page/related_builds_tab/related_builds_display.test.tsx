@@ -89,18 +89,12 @@ describe('RelatedBuildsDisplay', () => {
     searchBuildsMock.mockImplementation(async (req) => {
       if (req.predicate?.tags[0].value === 'commit/gitiles/1234') {
         return SearchBuildsResponse.fromPartial({
-          builds: [
-            createMockBuild('00001'),
-            createMockBuild('00002'),
-          ] as ReadonlyArray<Build>,
+          builds: [createMockBuild('00001'), createMockBuild('00002')],
         });
       }
 
       return SearchBuildsResponse.fromPartial({
-        builds: [
-          createMockBuild('00002'),
-          createMockBuild('00003'),
-        ] as ReadonlyArray<Build>,
+        builds: [createMockBuild('00002'), createMockBuild('00003')],
       });
     });
     render(
@@ -127,7 +121,7 @@ describe('RelatedBuildsDisplay', () => {
               key: 'buildset',
               value: 'commit/gitiles/1234',
             },
-          ] as ReadonlyArray<StringPair>,
+          ],
         },
       }),
     );
@@ -141,7 +135,7 @@ describe('RelatedBuildsDisplay', () => {
               key: 'buildset',
               value: 'commit/gitiles/5678',
             },
-          ] as ReadonlyArray<StringPair>,
+          ],
         },
       }),
     );
@@ -166,10 +160,7 @@ describe('RelatedBuildsDisplay', () => {
     searchBuildsMock.mockImplementation(async (req) => {
       if (req.predicate?.tags[0].value === 'commit/git/1234') {
         return SearchBuildsResponse.fromPartial({
-          builds: [
-            createMockBuild('00001'),
-            createMockBuild('00002'),
-          ] as ReadonlyArray<Build>,
+          builds: [createMockBuild('00001'), createMockBuild('00002')],
         });
       }
 
