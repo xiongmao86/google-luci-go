@@ -34,6 +34,47 @@
       ],
       "revId": "17f8516db7b027b11487a077a6faba97215101a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e271ac_01bb239c",
+        "filename": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-14T03:51:05Z",
+      "side": 1,
+      "message": "It does return nil if the error is nil. I mostly used this style because the existing code was doing it...",
+      "parentUuid": "2df4658e_2debd06a",
+      "revId": "17f8516db7b027b11487a077a6faba97215101a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a96f891_01dd4978",
+        "filename": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-14T03:51:05Z",
+      "side": 1,
+      "message": "See here ^",
+      "range": {
+        "startLine": 290,
+        "startChar": 9,
+        "endLine": 290,
+        "endChar": 25
+      },
+      "revId": "17f8516db7b027b11487a077a6faba97215101a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
