@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565f5456_4f523083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Can you take a look?\n\nAs switching to the bq Writer API, I am sure about the correct way of init and close `bqutil.Client` and `bqutil.NewWriterClient` (as I saw lint errors like \"return value of bqClient.Close is not checked\")",
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd30bd6_377d1dca",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Hey @meiring@google.com, I am not sure how to add a \"success\" test case, as I don\u0027t know how to inject fake bqClient and mwClient. Any suggestions?",
+      "range": {
+        "startLine": 257,
+        "startChar": 9,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

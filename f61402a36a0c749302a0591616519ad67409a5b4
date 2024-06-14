@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48075b43_5c706297",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Reverted the change as it won\u0027t be called by invocation_row.go",
+      "parentUuid": "c7976bab_48d6eeee",
+      "range": {
+        "startLine": 193,
+        "startChar": 58,
+        "endLine": 193,
+        "endChar": 67
+      },
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fc23d5c_876049c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-13T05:22:28Z",
       "side": 1,
       "message": "Fill in this test?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 74
+      },
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884b7e86_b2c81721",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fc23d5c_876049c7",
       "range": {
         "startLine": 257,
         "startChar": 2,
@@ -188,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d14bca_8266560c",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Ah, I see. This makes the export much easier :)",
+      "parentUuid": "7ef2c96c_e0fe4e81",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c43a498_3d604e58",
@@ -225,6 +297,30 @@
           ]
         }
       ],
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bfe581_c90400ce",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Did not rename as it now calls a different func `bqutil.Client`",
+      "parentUuid": "3c43a498_3d604e58",
+      "range": {
+        "startLine": 153,
+        "startChar": 21,
+        "endLine": 153,
+        "endChar": 35
+      },
       "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +372,30 @@
           ]
         }
       ],
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716923f8_73cc9c89",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550d7235_a435eac5",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 4
+      },
       "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -341,6 +461,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995b6c94_94220160",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3bf0a69_31e36304",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 2
+      },
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "106c6036_c617c89c",
@@ -382,6 +526,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee24354_87db2bc8",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106c6036_c617c89c",
+      "range": {
+        "startLine": 178,
+        "startChar": 62,
+        "endLine": 178,
+        "endChar": 63
+      },
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "574b1078_5eda4a39",
@@ -395,6 +563,24 @@
       "writtenOn": "2024-06-13T05:22:28Z",
       "side": 1,
       "message": "As per above, this can be dramatically simplified, just need to read the one invocation row and export it. Should make writing the tests easier too 😊",
+      "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95ddc04_6ee3e17a",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-14T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "574b1078_5eda4a39",
       "revId": "f61402a36a0c749302a0591616519ad67409a5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
