@@ -22,6 +22,30 @@
       },
       "revId": "9195c469931e3598fd0ffd7ea3bb8756ab60cc92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fccdb27_46746784",
+        "filename": "cv/internal/configs/validation/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-14T23:49:13Z",
+      "side": 1,
+      "message": "sadly no. env is not a package. It\u0027s a struct that needs to be passed around and it\u0027s not available at the initialization time.",
+      "parentUuid": "44770deb_da887e39",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "9195c469931e3598fd0ffd7ea3bb8756ab60cc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
