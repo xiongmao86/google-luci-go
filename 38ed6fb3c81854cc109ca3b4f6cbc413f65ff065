@@ -34,6 +34,24 @@
       ],
       "revId": "38ed6fb3c81854cc109ca3b4f6cbc413f65ff065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ef7390_10c47bc4",
+        "filename": "buildbucket/appengine/common/buildcel/build_cel_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-14T17:38:41Z",
+      "side": 0,
+      "message": "Empty predicates is rejected, it\u0027ll return an error. Added a test for that",
+      "parentUuid": "795390db_620c079f",
+      "revId": "38ed6fb3c81854cc109ca3b4f6cbc413f65ff065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
