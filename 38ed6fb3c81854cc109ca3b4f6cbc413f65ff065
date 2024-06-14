@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795390db_620c079f",
+        "filename": "buildbucket/appengine/common/buildcel/build_cel_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-14T17:27:06Z",
+      "side": 0,
+      "message": "Can we add a new test to make sure that calling `BoolEval` on any input with an empty list of predicates returns true? I think that is the most logical thing for it to do since `true` is the identity element of `and` and predicates are implicitly `and`ed together.\n\nAlso, I checked the AI suggestion and it works. Sometimes it does, sometimes it doesn\u0027t, but this time it worked.",
+      "fixSuggestions": [
+        {
+          "fixId": "223164a8_263b4a40",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/common/buildcel/build_cel_test.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\t\tConvey(\"empty\", func() {\n\t\t\tpass, err :\u003d BoolEval(\u0026pb.Build{}, []string{})\n\t\t\tSo(err, ShouldBeNil)\n\t\t\tSo(pass, ShouldBeTrue)\n\t\t})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38ed6fb3c81854cc109ca3b4f6cbc413f65ff065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
