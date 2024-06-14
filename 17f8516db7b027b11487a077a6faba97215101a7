@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df4658e_2debd06a",
+        "filename": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-14T03:49:07Z",
+      "side": 1,
+      "message": "Do we need to handle the case of err \u003d\u003d nil separately? Does `errors.Annotate(err, \"batch export rows\").Err()` return nil if err \u003d\u003d ni;?",
+      "fixSuggestions": [
+        {
+          "fixId": "327599a6_a3127f55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/text_artifact_row.go",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err !\u003d nil {\n\t\t\treturn errors.Annotate(err, \"batch export rows\").Err()\n\t\t}\n\t\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17f8516db7b027b11487a077a6faba97215101a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
