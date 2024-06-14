@@ -16,6 +16,24 @@
       "message": "nit: while you are at it, you may fix guarantee as well?",
       "revId": "57eb2aa04581c3f5892712a1dba554ba4b7ea0f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e636e58_4bd182b4",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-14T06:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd07ef53_ae30b7bb",
+      "revId": "57eb2aa04581c3f5892712a1dba554ba4b7ea0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
