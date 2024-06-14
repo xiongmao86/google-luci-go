@@ -16,6 +16,24 @@
       "message": "q: Why do we use two different comment block formats, we use /**/ and //",
       "revId": "a98b2b0e2851ad8ae8c50f561e6938fd737aa539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a594ecc6_69262cb4",
+        "filename": "milo/ui/src/common/tools/time_utils/time_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-14T01:57:58Z",
+      "side": 1,
+      "message": "`//` for implementation notes (don\u0027t show on hover).\n`/** */` for function documents (shows up on hover).",
+      "parentUuid": "5564dc0d_157dd4bb",
+      "revId": "a98b2b0e2851ad8ae8c50f561e6938fd737aa539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
