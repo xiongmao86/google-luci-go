@@ -23,12 +23,26 @@ import (
 	"go.chromium.org/luci/common/tsmon/types"
 
 	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
+	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 var (
+	baseFields = map[pb.CustomBuildMetricBase][]string{
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT:                     []string{"status"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED:                   []string{"experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED:                   []string{"experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED:                 []string{"status", "experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS:           []string{"status", "experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS:             []string{"status", "experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS:      []string{"experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT: []string{"experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED:         nil,
+	}
+
 	opt = &metric.Options{
 		TargetType: (&bbmetrics.BuilderTarget{}).Type(),
 	}
+
 	// V2 is a collection of metric objects for V2 metrics.
 	// Note: when adding new metrics here, please also update bbInternalMetrics
 	// in config/config.go.
