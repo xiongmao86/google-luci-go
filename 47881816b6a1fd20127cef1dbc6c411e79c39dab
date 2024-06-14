@@ -16,6 +16,24 @@
       "message": "Do we need to care if this span over weekend?",
       "revId": "47881816b6a1fd20127cef1dbc6c411e79c39dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c200abdf_51755191",
+        "filename": "analysis/internal/testresults/stability/query_stability.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-14T03:06:13Z",
+      "side": 1,
+      "message": "This metric will be used by Chrome Browser not to decide whether to exonerate, but whether to retry, as part of the strategy to control data cannibalization. Lower value for this metric \u003d more retries.\n\nI don\u0027t think this part is worth the complexity of the weekday hours calculation, and in the previous implementation we did not do so either.",
+      "parentUuid": "5d34ea79_d3fd9121",
+      "revId": "47881816b6a1fd20127cef1dbc6c411e79c39dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
