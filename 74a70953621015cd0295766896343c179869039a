@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33aa0c59_25d3d4a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-14T21:13:37Z",
+      "side": 1,
+      "message": "A discussion idea.\n\nWDYT of adding the default fields in lucicfg library? The main advantages are the intuitivity and claririty.\n\nLet\u0027s compare the following configs.\n\n```\ncustom_metrics {\n    name: \"/chrome/infra/custom/builds/started\",\n    fields: \"os\",\n    fields: \"branch\",\n    metric_base: CUSTOM_BUILD_METRIC_BASE_STARTED,\n}\n\ncustom_metrics {\n    name: \"/chrome/infra/custom/builds/completed\",\n    fields: \"status\",\n    fields: \"os\",\n    fields: \"branch\",\n    metric_base: CUSTOM_BUILD_METRIC_BASE_COMPLETED,\n}\n```\n\n1) I\u0027d argue that showing the default fields in the config is better because people can easily search and find the full metric definitions without opening up the metric in http://qe.\n\n2) if we ever add a new metric field into those standard metrics, it\u0027d be easier to perform gradual migrations if the metric fields are fully configured in the configs.\n\n3) Can easily implement checking field duplicates in lucicfg.\n4) More flexibility\nIn a very edge, corner case, if there are needs for infra teams to modify the expression for `metric:status`, for instance, moving all field definitions into configs gives us more flexibility.\n5) I don\u0027t see much benefit of defining the auto-inherited fields in the server code.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 275
+      },
+      "revId": "74a70953621015cd0295766896343c179869039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
