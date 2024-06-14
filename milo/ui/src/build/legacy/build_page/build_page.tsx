@@ -52,7 +52,7 @@ import {
 
 import { CountIndicator } from '../../../test_verdict/legacy/test_results_tab/count_indicator';
 
-import { BuildIdBar } from './build_id_bar';
+import { BuildIdBar } from './build_id_bar_v2';
 import { BuildLitEnvProvider } from './build_lit_env_provider';
 import { ChangeConfigDialog } from './change_config_dialog';
 import { BuildContextProvider } from './context';
