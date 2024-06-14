@@ -369,12 +369,11 @@ func Schedule(ctx context.Context, invID invocations.ID) error {
 			return errors.Reason("bqexport.ResultType is required").Err()
 		}
 	}
-	// TODO(crbug.com/341362001): Enable after implementing the invocation export
-	// tq.MustAddTask(ctx, &tq.Task{
-	// 	Payload: &taskspb.ExportInvocationToBQ{
-	// 		InvocationId: string(invID),
-	// 	},
-	// 	Title: string(invID),
-	// })
+	tq.MustAddTask(ctx, &tq.Task{
+		Payload: &taskspb.ExportInvocationToBQ{
+			InvocationId: string(invID),
+		},
+		Title: string(invID),
+	})
 	return nil
 }

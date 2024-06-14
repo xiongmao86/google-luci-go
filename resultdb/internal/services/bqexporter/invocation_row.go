@@ -16,14 +16,19 @@ package bqexporter
 
 import (
 	"context"
+	"fmt"
 
 	"cloud.google.com/go/bigquery"
+	"cloud.google.com/go/bigquery/storage/managedwriter/adapt"
 	"github.com/golang/protobuf/descriptor"
 	desc "github.com/golang/protobuf/protoc-gen-go/descriptor"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/descriptorpb"
 
+	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/bqutil"
 	"go.chromium.org/luci/resultdb/internal/invocations"
@@ -31,14 +36,40 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
-var invocationRowSchema bigquery.Schema
+// The cloud project to store the BigQuery Table
+const projectID = "luci-resultdb"
+
+// invocationTableName is the name of the exported BigQuery table.
+const invocationTableName = "invocations"
 
 const invocationRowMessage = "luci.resultdb.bq.InvocationRow"
 
+var invocationTableMetadata *bigquery.TableMetadata
+
+// invocationTableSchemaDescriptor is a self-contained DescriptorProto for
+// describing row protocol buffers sent to the BigQuery Write API.
+var invocationTableSchemaDescriptor *descriptorpb.DescriptorProto
+
 func init() {
 	var err error
-	if invocationRowSchema, err = generateInvocationRowSchema(); err != nil {
+	var schema bigquery.Schema
+	if schema, err = generateInvocationRowSchema(); err != nil {
 		panic(err)
+	}
+	if invocationTableSchemaDescriptor, err = generateInvocationRowSchemaDescriptor(); err != nil {
+		panic(err)
+	}
+	invocationTableMetadata = &bigquery.TableMetadata{
+		TimePartitioning: &bigquery.TimePartitioning{
+			Field:      "partition_time",
+			Expiration: partitionExpirationTime,
+		},
+		Clustering: &bigquery.Clustering{
+			Fields: []string{"project", "id"},
+		},
+		Description: "Contains invocations produced by all LUCI Projects.",
+		Schema:      schema.Relax(),
+		Labels:      map[string]string{bq.MetadataVersionKey: "1"},
 	}
 }
 
@@ -49,21 +80,24 @@ func generateInvocationRowSchema() (schema bigquery.Schema, err error) {
 	return bqutil.GenerateSchema(fdset, invocationRowMessage)
 }
 
-// invocationRowInput is information required to generate an invocation BigQuery row.
-type invocationRowInput struct {
-	inv *pb.Invocation
+func generateInvocationRowSchemaDescriptor() (*desc.DescriptorProto, error) {
+	m := &bqpb.InvocationRow{}
+	descriptorProto, err := adapt.NormalizeDescriptor(m.ProtoReflect().Descriptor())
+	if err != nil {
+		return nil, err
+	}
+	return descriptorProto, nil
 }
 
-func (i *invocationRowInput) row() proto.Message {
-	inv := i.inv
+func prepareInvocationRow(inv *pb.Invocation) (*bqpb.InvocationRow, error) {
 	project, realm := realms.Split(inv.Realm)
 	propertiesJSON, err := bqutil.MarshalStructPB(inv.Properties)
 	if err != nil {
-		panic(errors.Annotate(err, "marshal properties").Err())
+		return nil, errors.Annotate(err, "marshal properties").Err()
 	}
 	extendedPropertiesJSON, err := bqutil.MarshalStringStructPBMap(inv.ExtendedProperties)
 	if err != nil {
-		panic(errors.Annotate(err, "marshal extended_properties").Err())
+		return nil, errors.Annotate(err, "marshal extended_properties").Err()
 	}
 
 	return &bqpb.InvocationRow{
@@ -79,16 +113,53 @@ func (i *invocationRowInput) row() proto.Message {
 		Properties:          propertiesJSON,
 		ExtendedProperties:  extendedPropertiesJSON,
 		PartitionTime:       inv.CreateTime,
-	}
+	}, nil
 }
 
-func (i *invocationRowInput) id() []byte {
-	return []byte(i.inv.Name)
+func insertInvocationRow(ctx context.Context, row *bqpb.InvocationRow) error {
+	// Create bigquery clients
+	bqClient, err := bqutil.Client(ctx, projectID)
+	if err != nil {
+		return errors.Annotate(err, "creating BQ client").Err()
+	}
+	defer bqClient.Close()
+	mwClient, err := bqutil.NewWriterClient(ctx, projectID)
+	if err != nil {
+		return errors.Annotate(err, "creating managed writer client").Err()
+	}
+	defer mwClient.Close()
+
+	// Ensure the schema
+	table := bqClient.Dataset(bqutil.InternalDatasetID).Table(invocationTableName)
+	if err := schemaApplyer.EnsureTable(ctx, table, invocationTableMetadata, bq.UpdateMetadata()); err != nil {
+		return errors.Annotate(err, "ensure invocations bq table").Err()
+	}
+
+	// Inserts the row in BigQuery.
+	tableName := fmt.Sprintf("projects/%s/datasets/%s/tables/%s", projectID, bqutil.InternalDatasetID, invocationTableName)
+	writer := bqutil.NewWriter(mwClient, tableName, invocationTableSchemaDescriptor)
+	payload := make([]proto.Message, 1)
+	payload[0] = row
+	return writer.AppendRowsWithDefaultStream(ctx, payload)
 }
 
 // exportInvocationToBigQuery queries all reachable invocations from an
-// invocation ID in Spanner then exports them to BigQuery.
+// invocation ID in Spanner then exports them to BigQuery
+// project "luci-resultdb", dataset "internal", table "invocations"
 func (b *bqExporter) exportInvocationToBigQuery(ctx context.Context, invID invocations.ID) error {
-	// TODO(crbug.com/341362001): Add the implementation
-	return nil
+	// Get the invocation to be exported
+	ctx, cancel := span.ReadOnlyTransaction(ctx)
+	defer cancel()
+	inv, err := invocations.Read(ctx, invID)
+	if err != nil {
+		return errors.Annotate(err, "error reading invocation").Err()
+	}
+	if inv.State != pb.Invocation_FINALIZED {
+		return errors.Reason("%s not finalized", invID.Name()).Err()
+	}
+	row, err := prepareInvocationRow(inv)
+	if err != nil {
+		return errors.Annotate(err, "prepare invocation row").Err()
+	}
+	return insertInvocationRow(ctx, row)
 }
