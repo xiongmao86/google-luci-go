@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba24571_77c750f6",
+        "filename": "buildbucket/appengine/common/buildcel/build_cel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-15T00:51:00Z",
+      "side": 1,
+      "message": "this is basically a copy of `b.ExperiemntString()` but without IterExperiments() which would filter out experiments with \"-\" prefixes, and has special treatments for `luci.non_production`.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d266-283\n\nI think it\u0027s hard to access the build object from this function, and I could think of the following.\n\n1) Add `JoinExperiments(experiments []string) string`\nthen, both `build.go:ExperimentsString()` and `toExpString()` can use it.\n2) Make it a build-level function, like `b.experiments_string()` in go/cel.\n3) do some hacks in Eval(). Thus, in go/cel, the type of `b.Experiments` becomes a string, and the lists are joined at the time of `Eval()`.\n\nI think I\u0027d lean or either (1) or (2). WDYT?",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 25
+      },
+      "revId": "422c759aca7b322fc81e6a662fad19f38aea1f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
