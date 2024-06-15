@@ -87,6 +87,30 @@
       },
       "revId": "afaccbf973dc8e004bb03305c9f053aa8068b6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076deaba_e6d6f548",
+        "filename": "buildbucket/appengine/common/buildcel/build_cel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-15T00:20:32Z",
+      "side": 1,
+      "message": "ok never mind. I found where I got wrong. This is not to convert a number to a string. This helper is to print out the string version of the corresponding enum numeric value. sorry for wrong comments 😞  lgtm",
+      "parentUuid": "6a556482_0a2da3df",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 1
+      },
+      "revId": "afaccbf973dc8e004bb03305c9f053aa8068b6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
