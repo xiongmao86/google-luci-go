@@ -39,6 +39,30 @@
       },
       "revId": "afaccbf973dc8e004bb03305c9f053aa8068b6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e005909d_58be6fe2",
+        "filename": "buildbucket/appengine/common/buildcel/build_cel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-15T00:11:09Z",
+      "side": 1,
+      "message": "(I think you could try it in build_cel_test.go. Let me know if works)\n\n```\nmatched, err :\u003d BoolEval(b, []string{`string(build.status)\u003d\u003d\"SUCCESS\"`)\n```",
+      "parentUuid": "f59737c1_cc68e58f",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 1
+      },
+      "revId": "afaccbf973dc8e004bb03305c9f053aa8068b6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
