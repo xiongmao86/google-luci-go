@@ -20,6 +20,101 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a82bd2e_22b37ba9",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-17T05:02:40Z",
+      "side": 1,
+      "message": "Over here you\u0027ll want create your BigQuery/managed writer client and then pass it to your InvocationTasks handler.",
+      "fixSuggestions": [
+        {
+          "fixId": "ef2dbd22_4b35fb3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\"google.golang.org/api/option\"\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\n\t// BigQuery client for writing invocation data.\n\tbqClient *bigquery.Client\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "\n\tbqClient, err :\u003d bigquery.NewClient(srv.Context, \"luci-resultdb\", option.WithHTTPClient(\u0026http.Client{\n\t\tTransport: auth.GetRPCTransport(srv.Context, auth.AsSelf),\n\t}))\n\tif err !\u003d nil {\n\t\treturn err\n\t}\n\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\tbqClient:     bqClient,\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn b.exportInvocationToBigQuery(ctx, invocations.ID(task.InvocationId), task.BqExport)\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/bqexporter.go",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "\ttable :\u003d b.bqClient.Dataset(bqExport.Dataset).Table(bqExport.Table)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd30bd6_377d1dca",
         "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
         "patchSetId": 10
@@ -37,6 +132,81 @@
         "endLine": 257,
         "endChar": 39
       },
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aacd39f_84e4a94b",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-17T05:02:40Z",
+      "side": 1,
+      "message": "You\u0027ll want to keep the BigQuery and WriterClients around longer than a single export, so you can we BigQuery\u0027s connection pooling. To achieve that, you can use a pattern like this:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/clustering/rules/exporter/client.go;l\u003d45?q\u003dNewWriterClient\u0026type\u003dcs",
+      "parentUuid": "ffd30bd6_377d1dca",
+      "range": {
+        "startLine": 257,
+        "startChar": 9,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7493111_97166e59",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-17T05:02:40Z",
+      "side": 1,
+      "message": "This is a resource you\u0027ll want to re-use between exports, as BigQuery client uses connection pooling.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d12620b_b2d37259",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "func insertInvocationRow(ctx context.Context, bqClient *bigquery.Client, mwClient *bigquery.Client, row *bqpb.InvocationRow) error {\n"
+            },
+            {
+              "path": "resultdb/internal/services/bqexporter/invocation_row.go",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "\t// Create bigquery clients\n\tbqClient, err :\u003d bqutil.Client(ctx, projectID)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"creating BQ client\").Err()\n\t}\n\tdefer bqClient.Close()\n\tmwClient, err :\u003d bqutil.NewWriterClient(ctx, projectID)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"creating managed writer client\").Err()\n\t}\n\tdefer mwClient.Close()\n\treturn insertInvocationRow(ctx, bqClient, mwClient, row)\n"
+            }
+          ]
+        }
+      ],
       "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
