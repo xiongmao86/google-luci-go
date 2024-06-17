@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6adba16_9a24b3ef",
+        "filename": "auth_service/services/frontend/templates/pages/listing.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-06-17T22:49:40Z",
+      "side": 1,
+      "message": "```suggestion\n{{define \"title\"}}Auth Service - Group Listing{{end}}\n```",
+      "revId": "6e1b4e25587c3bd6e0a0668e9aea664b649bbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
