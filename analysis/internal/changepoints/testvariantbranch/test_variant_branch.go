@@ -50,6 +50,11 @@ const (
 	StatisticsRetentionDays = 11
 )
 
+var (
+	// MaxFuture is the furthest date in the future that is used in date ranges.
+	MaxFuture = time.Date(9999, 12, 31, 23, 59, 59, 999999999, time.UTC)
+)
+
 // Entry represents one row in the TestVariantBranch spanner table.
 // See go/luci-test-variant-analysis-design for details.
 type Entry struct {
@@ -598,4 +603,56 @@ func (tvb *Entry) HourlyStatistics() map[int64]HourlyStats {
 		result[hour] = stats
 	}
 	return result
+}
+
+// PartitionTimeRangeForSourcePositionRange returns the range of partition
+// times seen for test results with the given source position range. This
+// only considers test results ingested into the changepoint analysis.
+//
+// The specified range start position is inclusive and end position is exclusive.
+// The returned start time is inclusive and end time is exclusive.
+func (tvb *Entry) PartitionTimeRangeForSourcePositionRange(startPosition, endPosition int64) (start, end time.Time) {
+	if startPosition > endPosition {
+		panic("start position must be less than or equal to end position")
+	}
+
+	oldestPosition := int64(math.MaxInt64)
+	if len(tvb.InputBuffer.ColdBuffer.Runs) > 0 {
+		oldestPosition = tvb.InputBuffer.ColdBuffer.Runs[0].CommitPosition
+	}
+	if hotPosition := tvb.InputBuffer.HotBuffer.Runs[0].CommitPosition; hotPosition < oldestPosition {
+		oldestPosition = hotPosition
+	}
+	if startPosition <= oldestPosition && tvb.FinalizingSegment != nil {
+		// The requested source position range is not exclusively
+		// covered by the input buffer. We cannot compute the bound on the
+		// partition time range. Be conservative and say the test result
+		// could have any partition time.
+		return time.Time{}, MaxFuture
+	}
+
+	start = MaxFuture
+	end = time.Time{}
+	var partitionHours []time.Time
+	for _, run := range tvb.InputBuffer.ColdBuffer.Runs {
+		if startPosition <= run.CommitPosition && run.CommitPosition < endPosition {
+			partitionHours = append(partitionHours, run.Hour)
+		}
+	}
+	for _, run := range tvb.InputBuffer.HotBuffer.Runs {
+		if startPosition <= run.CommitPosition && run.CommitPosition < endPosition {
+			partitionHours = append(partitionHours, run.Hour)
+		}
+	}
+	for _, hour := range partitionHours {
+		if hour.Before(start) {
+			start = hour
+		}
+		if hour.After(end) {
+			end = hour
+		}
+	}
+	// The partition hour of a test run is a truncation of the actual partition time.
+	// Add one hour to correctly obtain the end time of the range.
+	return start, end.Add(time.Hour)
 }

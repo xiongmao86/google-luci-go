@@ -103,6 +103,51 @@ type Changelist struct {
 // Only return commits within the last 90 days.
 func (c *ReadClient) ReadTestVerdictsPerSourcePosition(ctx context.Context, options ReadTestVerdictsPerSourcePositionOptions) ([]*CommitWithVerdicts, error) {
 	query := `
+	WITH test_verdicts AS (
+		SELECT
+			-- All of these should be the same for all test results in a verdict.
+			ANY_VALUE(invocation.id) as invocation_id,
+			ANY_VALUE(invocation.realm) as realm,
+			ANY_VALUE(sources) as sources,
+			ANY_VALUE(source_ref) as source_ref,
+			ANY_VALUE(partition_time) as partition_time,
+
+			COUNTIF(expected) as expected_count,
+			COUNTIF(NOT COALESCE(expected, FALSE)) as unexpected_count,
+			AVG(IF(status = "PASS",duration_secs, NULL)) as avg_passed_duration,
+		FROM internal.test_results
+		WHERE project = @project
+			AND test_id = @testID
+			AND variant_hash = @variantHash
+			AND source_ref_hash = @refHash
+			AND sources.gitiles_commit.position > @positionMustGreater
+			AND partition_time >= @minPartitionTime
+			AND partition_time < @maxPartitionTime
+			-- Skipped results.
+			AND status <> 'SKIP'
+		GROUP BY invocation.id
+	)
+
+	SELECT
+		sources.gitiles_commit.position as Position,
+		ANY_VALUE(sources.gitiles_commit.commit_hash) as CommitHash,
+		ANY_VALUE(source_ref) as Ref,
+		ARRAY_AGG(STRUCT(@testID as TestID,
+									@variantHash as VariantHash,
+									@refHash as RefHash,
+									invocation.id as InvocationID,
+									IF(unexpected_count > 0, ) status as Status,
+									avg_passed_duration * 1000000.0 as PassedAvgDurationUsec,
+									(SELECT ARRAY_AGG(STRUCT(host as Host, change as Change, patchset as Patchset, owner_kind as OwnerKind)) FROM UNNEST(sources.changelists)) as Changelists,
+									realm IN UNNEST(@allowedRealms) as HasAccess,
+									partition_time as PartitionTime) ORDER BY partition_time DESC LIMIT 20) as TestVerdicts
+	FROM test_verdicts
+	GROUP BY sources.gitiles_commit.position
+	ORDER BY sources.gitiles_commit.position
+	LIMIT @limit	
+	`
+
+	query := `
 	SELECT
 		sources.gitiles_commit.position as Position,
 		ANY_VALUE(sources.gitiles_commit.commit_hash) as CommitHash,

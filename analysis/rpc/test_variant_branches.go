@@ -324,6 +324,30 @@ func (s *testVariantBranchesServer) QuerySourcePositions(ctx context.Context, re
 			return nil, err
 		}
 	}
+
+	refHashBytes, err := hex.DecodeString(req.RefHash)
+	if err != nil {
+		// This should not happen as request validation checks RefHash is valid.
+		return nil, errors.Annotate(err, "decode ref hash").Err()
+	}
+
+	key := testvariantbranch.Key{
+		Project:     req.Project,
+		TestID:      req.TestId,
+		VariantHash: req.VariantHash,
+		RefHash:     testvariantbranch.RefHash(refHashBytes),
+	}
+	entry, err := testvariantbranch.ReadOne(span.Single(ctx), key)
+	if err != nil {
+		return nil, errors.Annotate(err, "read test variant branch").Err()
+	}
+	if entry == nil {
+		return nil, appstatus.Error(codes.NotFound, "test variant branch not found")
+	}
+
+	// N.B. method's start position is inclusive and end position is exclusive.
+	entry.PartitionTimeRangeForSourcePositionRange(startPosition-pageSize+1, startPosition+1)
+
 	options := testverdicts.ReadTestVerdictsPerSourcePositionOptions{
 		Project:       req.Project,
 		TestID:        req.TestId,
