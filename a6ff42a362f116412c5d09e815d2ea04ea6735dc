@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d0db8c_0621792c",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-17T00:06:10Z",
+      "side": 1,
+      "message": "Correct, for presubmit data we use the presubmit creation time to make sure all data for a CL is in the same partition.",
+      "parentUuid": "a768f371_a13137dd",
+      "revId": "a6ff42a362f116412c5d09e815d2ea04ea6735dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50eda71_d5b44903",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "a6ff42a362f116412c5d09e815d2ea04ea6735dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b757542c_ae73cb3e",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-17T00:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50eda71_d5b44903",
+      "range": {
+        "startLine": 473,
+        "startChar": 46,
+        "endLine": 473,
+        "endChar": 70
+      },
       "revId": "a6ff42a362f116412c5d09e815d2ea04ea6735dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
