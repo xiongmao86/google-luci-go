@@ -30,9 +30,10 @@ import {useState, useEffect} from 'react';
 interface GroupsFormListProps {
     initialItems: string[];
     name: string;
+    changeItems: (items: string[]) => void;
 }
 
-export function GroupsFormList({ initialItems, name } :GroupsFormListProps) {
+export function GroupsFormList({ initialItems, name, changeItems } :GroupsFormListProps) {
     const [editMode, setEditMode] = useState<boolean>();
     const [items, setItems] = useState<string[]>(initialItems);
     const [addingItem, setAddingItem] = useState<boolean>();
@@ -61,6 +62,10 @@ export function GroupsFormList({ initialItems, name } :GroupsFormListProps) {
           addToItems();
         }
       }
+      
+    useEffect(() => {
+      changeItems(items)
+    }, [items])
 
     useEffect(() => {
         setItems(initialItems)

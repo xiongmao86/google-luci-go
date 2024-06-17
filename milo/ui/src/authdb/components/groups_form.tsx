@@ -70,13 +70,16 @@ export function GroupsForm({ name } : GroupsFormProps) {
   const [ownersMode, setOwnersMode] = useState<boolean>();
   const [description, setDescription] = useState<string>();
   const [owners, setOwners] = useState<string>();
+  const [members, setMembers] = useState<string[]>();
+  const [globs, setGlobs] = useState<string[]>();
+  const [subgroups, setSubgroups] = useState<string[]>();
 
   const client = useAuthServiceClient();
     const {
       isLoading,
       isError,
       data: response,
-      error
+      error,
     } = useQuery({
       ...client.GetGroup.query({"name": name}),
       onSuccess: (response) => {
@@ -84,13 +87,17 @@ export function GroupsForm({ name } : GroupsFormProps) {
           setDescription(initialDescription);
           let initialOwners: string = response?.owners || "";
           setOwners(initialOwners);
+          const membersInitial: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
+          setMembers(membersInitial);
+          const subgroupsInitial: string[] = (response?.nested || []) as string[];
+          setSubgroups(subgroupsInitial);
+          const globsInitial: string[] = (response?.globs || []) as string[];
+          setGlobs(globsInitial);
           setReadonlyMode();
       },
     })
-    const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
-    const subgroups: string[] = (response?.nested || []) as string[];
-    const globs: string[] = (response?.globs || []) as string[];
-
+    const etag: string = response?.etag || "";
+    
     const setReadonlyMode = () => {
       setDescriptionMode(false);
       setOwnersMode(false);
@@ -130,6 +137,38 @@ export function GroupsForm({ name } : GroupsFormProps) {
           }
         });
       }
+    }
+
+    const addPrefix = (prefix: string, str: string) => {
+      return str.indexOf(':') == -1 ? prefix + ':' + str : str;
+    };
+
+    const addPrefixToItems = (prefix: string, items: string[]) => {
+      return items.map((item) => addPrefix(prefix, item));
+    }
+
+    const submitEditedForm = () => {
+      const editedForm = {
+        "name": name,
+        "description": description,
+        "owners": owners,
+        "etag": etag,
+        "nested": subgroups,
+        "members": addPrefixToItems('user', members || []),
+        "globs": globs,
+      };
+    }
+
+    const handleMembersChange = (newMembers: string[]) => {
+      setMembers(newMembers);
+    }
+
+    const handleSubgroupsChange = (newSubgroups: string[]) => {
+      setSubgroups(newSubgroups);
+    }
+
+    const handleGlobsChange = (newGlobs: string[]) => {
+      setGlobs(newGlobs);
     }
 
     if (isLoading) {
@@ -202,10 +241,10 @@ export function GroupsForm({ name } : GroupsFormProps) {
               </TableRow>
           </Table>
         </TableContainer>
-          <GroupsFormList name='Members' initialItems={members}/>
-          <GroupsFormList name='Globs' initialItems={globs}/>
-          <GroupsFormList name='Subgroups' initialItems={subgroups}/>
-          <Button variant="contained" disableElevation style={{width: '15%', marginTop: '15px'}}>
+          <GroupsFormList name='Members' initialItems={members || []} changeItems={handleMembersChange}/>
+          <GroupsFormList name='Globs' initialItems={globs || []} changeItems={handleGlobsChange}/>
+          <GroupsFormList name='Subgroups' initialItems={subgroups || []} changeItems={handleSubgroupsChange}/>
+          <Button variant="contained" disableElevation style={{width: '15%', marginTop: '15px'}} onClick={submitEditedForm}>
             Submit
           </Button>
       </FormControl>
