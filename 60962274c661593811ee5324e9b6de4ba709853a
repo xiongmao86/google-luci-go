@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcf5456_b21b6c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-17T18:02:04Z",
+      "side": 1,
+      "message": "You\u0027ll also need to regen the proto by running `go generate` under `common/proto/gerrit` directory.",
+      "revId": "60962274c661593811ee5324e9b6de4ba709853a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
