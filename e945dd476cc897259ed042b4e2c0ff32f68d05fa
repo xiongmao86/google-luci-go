@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e092b4ca_59002646",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd4e800_209e807d",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 64
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d03fe0_119ef5bd",
@@ -113,6 +137,30 @@
           ]
         }
       ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3181bc16_20fb7443",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d03fe0_119ef5bd",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 37
+      },
       "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d8c335_409a13d1",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a09faa8_fff41bc7",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9fbc270_2a659968",
@@ -181,6 +253,30 @@
       "writtenOn": "2024-06-18T06:24:43Z",
       "side": 1,
       "message": "readability: prefer to limit how many values are returned from a method\n\nSuggested approach:\n- Re-parse the InvocationID out here and discard the error or write a MustParseInstructionName that panics if there is an error.\n- Write a method to adjust maxDepth to the default value if it is 0, similar to AdjustResultLimit / ValidateResultLimit. Then maxDepth need not be returned from this method:\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/testvariants/query.go;l\u003d71?q\u003dValidateResultLimit\u0026type\u003dcs",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a97fba1_b4dd3e76",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9fbc270_2a659968",
       "range": {
         "startLine": 65,
         "startChar": 2,
@@ -228,6 +324,30 @@
           ]
         }
       ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbec214_06a38628",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ebcd893_3024bab7",
+      "range": {
+        "startLine": 116,
+        "startChar": 20,
+        "endLine": 116,
+        "endChar": 41
+      },
       "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -297,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce594fca_6782df5d",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab40a04_8fb25813",
+      "range": {
+        "startLine": 126,
+        "startChar": 20,
+        "endLine": 126,
+        "endChar": 49
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5905a7f_91ce0488",
@@ -340,6 +484,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9966527f_caf2529b",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Changed it to lowercase.\n\nWould you mind explaining about \"this hides the instruction we did successfully retrieve\"? The code is creating a new \"Error node\" for the not-found instruction. Is it not what you expect?",
+      "parentUuid": "a5905a7f_91ce0488",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 55
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "177dd349_11aa6e18",
         "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
         "patchSetId": 6
@@ -375,6 +543,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "177dd349_11aa6e18",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 76
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60e8dfb_15d81e4c",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10dff80f_70effd08",
       "range": {
         "startLine": 152,
         "startChar": 21,
@@ -575,6 +767,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8a87b7_dad495b8",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c405f3f_b797c450",
+      "range": {
+        "startLine": 765,
+        "startChar": 49,
+        "endLine": 765,
+        "endChar": 51
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d57702_be56e74b",
@@ -660,6 +876,30 @@
       "side": 1,
       "message": "Updated the comments to make it clearer.",
       "parentUuid": "f4dc481f_0ad56edc",
+      "range": {
+        "startLine": 790,
+        "startChar": 3,
+        "endLine": 790,
+        "endChar": 54
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a929b14b_ff73d2d6",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T08:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360ec6dc_4c66fbf2",
       "range": {
         "startLine": 790,
         "startChar": 3,
