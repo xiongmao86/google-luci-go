@@ -722,6 +722,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94b0813f_97b30e05",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T11:41:21Z",
+      "side": 1,
+      "message": "So I think we have 2 options:\n\n1. Keep this CL as-is (maintain 2 RPCs, 1 to get for the \"main\" instruction, the other is to get the dependency chain given a target)\n\nor\n\n2. Having an RPC (QueryInstruction) to return the \"main\" instruction, and also return all the dependency chains for all targets. I think the main advantage of this is to simplify the UI a bit, with the cost of some latency + maybe unused field?",
+      "parentUuid": "87852343_2c3c250f",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb4f4c1a_7133ab30",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 6
