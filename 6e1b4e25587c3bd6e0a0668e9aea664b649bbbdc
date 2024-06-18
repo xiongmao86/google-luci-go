@@ -16,6 +16,24 @@
       "message": "```suggestion\n{{define \"title\"}}Auth Service - Group Listing{{end}}\n```",
       "revId": "6e1b4e25587c3bd6e0a0668e9aea664b649bbbdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431db8c0_4c9e45a5",
+        "filename": "auth_service/services/frontend/templates/pages/listing.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-18T00:08:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a6adba16_9a24b3ef",
+      "revId": "6e1b4e25587c3bd6e0a0668e9aea664b649bbbdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
