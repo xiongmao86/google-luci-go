@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c729b6b6_d2c4d1cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T07:30:12Z",
+      "side": 1,
+      "message": "In the middle of updating my CL to address comments, but I wanted to reply to your comment, so I reply together with other comments (I have not sent a new patch, will send out later)",
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fd4e800_209e807d",
@@ -258,6 +275,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ab40a04_8fb25813",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T07:30:12Z",
+      "side": 1,
+      "message": "Made this lower case. The InstructionName field should provide the context about the invocation / instruction.",
+      "parentUuid": "0c07fde3_a2bfe1d3",
+      "range": {
+        "startLine": 126,
+        "startChar": 20,
+        "endLine": 126,
+        "endChar": 49
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5905a7f_91ce0488",
         "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
         "patchSetId": 6
@@ -310,6 +351,30 @@
       "writtenOn": "2024-06-18T06:24:43Z",
       "side": 1,
       "message": "make lowercase to be consistent with our other server errors?",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 76
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10dff80f_70effd08",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T07:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177dd349_11aa6e18",
       "range": {
         "startLine": 152,
         "startChar": 21,
@@ -441,6 +506,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87852343_2c3c250f",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T07:30:12Z",
+      "side": 1,
+      "message": "1) If we don\u0027t want to resolve all chains, we would need a target to load. It would require us to load the instruction first, as without it we wouldn\u0027t know what target to load. (An instruction may or may not have LOCAL, REMOTE or PREBUILT targets).\n\n2) I think there will be benefit in fewer load (it can only happen if we combine all chains as in point 1). But the UI can already load an display an instruction (without dependency) - so actually it is only missing the dependency part.\n\n3) Acknowledged.",
+      "parentUuid": "cf1fa5fd_330a9ef0",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb4f4c1a_7133ab30",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 6
@@ -452,6 +541,30 @@
       "writtenOn": "2024-06-18T06:24:43Z",
       "side": 1,
       "message": "tiny nit: full stop.",
+      "range": {
+        "startLine": 765,
+        "startChar": 49,
+        "endLine": 765,
+        "endChar": 51
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c405f3f_b797c450",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T07:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4f4c1a_7133ab30",
       "range": {
         "startLine": 765,
         "startChar": 49,
@@ -522,6 +635,30 @@
       "writtenOn": "2024-06-18T07:01:23Z",
       "side": 1,
       "message": "I see! Yes, I forgot about that. Could you add the example in the field description? I think it will be much clearer.",
+      "parentUuid": "f4dc481f_0ad56edc",
+      "range": {
+        "startLine": 790,
+        "startChar": 3,
+        "endLine": 790,
+        "endChar": 54
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360ec6dc_4c66fbf2",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T07:30:12Z",
+      "side": 1,
+      "message": "Updated the comments to make it clearer.",
       "parentUuid": "f4dc481f_0ad56edc",
       "range": {
         "startLine": 790,
