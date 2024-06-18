@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7340df_8733290c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-18T07:59:14Z",
+      "side": 1,
+      "message": "I forgot I still don\u0027t have version upload permission. Screenshot instead: https://screenshot.googleplex.com/8YdhtrL5MBPbvCx",
+      "revId": "6759ccbcc9c43f085b2a913826bc9220131dc962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
