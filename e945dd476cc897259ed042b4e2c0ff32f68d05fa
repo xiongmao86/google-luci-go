@@ -746,6 +746,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "392088f7_37f2d162",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T21:32:23Z",
+      "side": 1,
+      "message": "I think I can try (2) to see how it works, given that we do not expect instructions to have long dependency chain across different targets. I don\u0027t think it would require too much change.",
+      "parentUuid": "94b0813f_97b30e05",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb4f4c1a_7133ab30",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 6
