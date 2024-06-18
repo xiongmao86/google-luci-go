@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55204a95_f1499dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T01:17:07Z",
+      "side": 1,
+      "message": "Implement the clients in https://crrev.com/c/5617950/10..12\nPlease take a look. Thanks :)",
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

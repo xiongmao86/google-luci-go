@@ -113,6 +113,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f1d850_dd1b248b",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T01:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a82bd2e_22b37ba9",
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffd30bd6_377d1dca",
@@ -150,6 +168,30 @@
       "side": 1,
       "message": "You\u0027ll want to keep the BigQuery and WriterClients around longer than a single export, so you can we BigQuery\u0027s connection pooling. To achieve that, you can use a pattern like this:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/clustering/rules/exporter/client.go;l\u003d45?q\u003dNewWriterClient\u0026type\u003dcs",
       "parentUuid": "ffd30bd6_377d1dca",
+      "range": {
+        "startLine": 257,
+        "startChar": 9,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf141c7d_78c72fbd",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T01:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aacd39f_84e4a94b",
       "range": {
         "startLine": 257,
         "startChar": 9,
@@ -207,6 +249,30 @@
           ]
         }
       ],
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e34c5a_c31a0588",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T01:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7493111_97166e59",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
       "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
