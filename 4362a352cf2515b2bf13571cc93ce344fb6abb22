@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143a91e5_f685e9c8",
+        "filename": "milo/ui/src/common/components/duration_badge/duration_badge.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T23:56:04Z",
+      "side": 1,
+      "message": "Clar: Why can\u0027t we just call render(...) here, but need to assign to rerender? Is it for updating the same element, while calling `render` will render a different element?",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 12
+      },
+      "revId": "4362a352cf2515b2bf13571cc93ce344fb6abb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
