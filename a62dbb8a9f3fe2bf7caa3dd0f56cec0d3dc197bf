@@ -16,6 +16,29 @@
       "message": "The latest change can be viewed in https://crrev.com/c/5617950/12..13.\nThanks :)",
       "revId": "a62dbb8a9f3fe2bf7caa3dd0f56cec0d3dc197bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbdccd9_b62201df",
+        "filename": "resultdb/internal/services/bqexporter/invocation_client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T23:38:52Z",
+      "side": 1,
+      "message": "for next time: `[]proto.Message{row}` is shorter.",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "revId": "a62dbb8a9f3fe2bf7caa3dd0f56cec0d3dc197bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
