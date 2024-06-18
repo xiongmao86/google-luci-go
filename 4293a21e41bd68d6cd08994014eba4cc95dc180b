@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715f20ee_4009e1a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T23:59:43Z",
+      "side": 1,
+      "message": "Lost the CR+1 after adding `finalizer_test.go`. Can you stamp again? Thanks",
+      "revId": "4293a21e41bd68d6cd08994014eba4cc95dc180b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
