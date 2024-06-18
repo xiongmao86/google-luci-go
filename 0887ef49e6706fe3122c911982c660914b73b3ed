@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a0ac374_98ead25b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T23:26:51Z",
+      "side": 1,
+      "message": "pre-existing: small point I stumbled upon when looking at this before.\n\nPer https://google.aip.dev/131, https://google.aip.dev/122 this Instruction message really aught have a name field if we are treating an Instruction as a resource (which I think we are). When someone is uploading one to inside an Invocation message, the field need not be user-writable however (it can be set indirectly via instruction_id, see https://google.aip.dev/133 for precedent).",
+      "range": {
+        "startLine": 149,
+        "startChar": 53,
+        "endLine": 149,
+        "endChar": 64
+      },
+      "revId": "0887ef49e6706fe3122c911982c660914b73b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "816d4a00_ae4a0aeb",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 7
