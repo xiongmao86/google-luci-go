@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "20f2ce76_74b0de6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T23:50:26Z",
+      "side": 1,
+      "message": "Thanks for the review. Landing now",
+      "revId": "743bc1a5359db5158541ee3745c89fbd5769d6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "443d198b_8bce42e3",
         "filename": "resultdb/internal/ensureviews/ensure_views.go",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2024-06-18T23:47:15Z",
       "side": 1,
       "message": "Great :) ... love to see code that has obviously no security holes as opposed to no obvious security holes.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "743bc1a5359db5158541ee3745c89fbd5769d6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc742477_a86c04f2",
+        "filename": "resultdb/internal/ensureviews/ensure_views.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T23:50:26Z",
+      "side": 1,
+      "message": "😄. Credit to you as I copied it from luci-analysis",
+      "parentUuid": "443d198b_8bce42e3",
       "range": {
         "startLine": 42,
         "startChar": 2,
