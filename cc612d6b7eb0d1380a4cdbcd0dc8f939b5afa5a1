@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3845b0f_e1bd00f1",
+        "filename": "cv/internal/acls/membership.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-18T20:30:13Z",
+      "side": 1,
+      "message": "Let\u0027s do warning. I don\u0027t think we can do anything to this error log.",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "cc612d6b7eb0d1380a4cdbcd0dc8f939b5afa5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
