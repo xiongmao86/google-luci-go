@@ -393,6 +393,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7455bf2e_3541dee4",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T06:48:14Z",
+      "side": 1,
+      "message": "There are a few reasons that I prefer separating into 2 separate RPCs instead of combining them.\n\n1. To query for a dependency, we need a target (e.g. LOCAL vs REMOTE), as each target may have different dependency chain. If we want to return all information in 1 RPC, we need to return the dependency chains for all targets, which may lead to bigger response size and wasteful (unused data).\n\n2. In the UI, we do not load the dependency by default, it loads after a user clicks on an \"expand button\" (We may decide to auto-load it, but I think it\u0027s better to keep them as independent).\n\n3. Arguably, the loading of dependency may take more time than loading the instruction itself. So merging the RPC will lead to higher latency to show the most important data (the instruction itself).",
+      "parentUuid": "a52a56dd_7ee32cb9",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb4f4c1a_7133ab30",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 6
@@ -427,6 +451,30 @@
       "writtenOn": "2024-06-18T06:24:43Z",
       "side": 1,
       "message": "clar: What does this mean?",
+      "range": {
+        "startLine": 790,
+        "startChar": 3,
+        "endLine": 790,
+        "endChar": 54
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4dc481f_0ad56edc",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-18T06:48:14Z",
+      "side": 1,
+      "message": "This means if the content contains something like \"{{build.id}}\", it will be returned as-is (e.g. \"{{build.id}}\"). The resolving of placeholders will happen at the UI side.",
+      "parentUuid": "b3d57702_be56e74b",
       "range": {
         "startLine": 790,
         "startChar": 3,
