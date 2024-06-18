@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d485a7_20c21972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "The latest change can be viewed in https://crrev.com/c/5617950/12..13.\nThanks :)",
+      "revId": "a62dbb8a9f3fe2bf7caa3dd0f56cec0d3dc197bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

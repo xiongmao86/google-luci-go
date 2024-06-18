@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08681ef6_03757ba1",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb9d214_f221b615",
+      "range": {
+        "startLine": 157,
+        "startChar": 45,
+        "endLine": 157,
+        "endChar": 57
+      },
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcde707f_e9a4af6f",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-06-18T06:39:41Z",
       "side": 1,
       "message": "tiny nit: Assert length of invClient.Rows is 1 first? (avoids test blowing up with index out of range if nothing is exported, and catches duplicate export)",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 27
+      },
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66413ee6_3d6f50a5",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcde707f_e9a4af6f",
       "range": {
         "startLine": 320,
         "startChar": 4,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cfb5a9_38116ac8",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac0fccbc_6f2274c2",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f060e125_b1e41a59",
@@ -135,6 +207,30 @@
       "writtenOn": "2024-06-18T01:37:00Z",
       "side": 1,
       "message": "please delete",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee86ccc_75348c6e",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f060e125_b1e41a59",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -182,6 +278,30 @@
           ]
         }
       ],
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598e231d_a4f83e5d",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d51603c9_96a0fd8f",
+      "range": {
+        "startLine": 159,
+        "startChar": 30,
+        "endLine": 159,
+        "endChar": 37
+      },
       "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -237,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75424bbe_1ced21c3",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8183d74_852f7922",
+      "range": {
+        "startLine": 212,
+        "startChar": 63,
+        "endLine": 212,
+        "endChar": 75
+      },
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8dbe96_3aa25771",
@@ -250,6 +394,30 @@
       "writtenOn": "2024-06-18T01:37:00Z",
       "side": 1,
       "message": "nit: prepareInvocationRow?",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b15317_f8021db1",
+        "filename": "resultdb/internal/services/bqexporter/invocation_row_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8dbe96_3aa25771",
       "range": {
         "startLine": 34,
         "startChar": 9,

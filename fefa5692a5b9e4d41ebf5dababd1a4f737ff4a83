@@ -226,6 +226,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7d852d_0043f2b8",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-18T07:17:16Z",
+      "side": 1,
+      "message": "Thanks for double checking :)",
+      "parentUuid": "706596cf_c5b951b2",
+      "range": {
+        "startLine": 257,
+        "startChar": 9,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7493111_97166e59",
