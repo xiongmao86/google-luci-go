@@ -1,0 +1,440 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b1a780_1de3e7c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "Sorry for the slow review.",
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd4e800_209e807d",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "\"name\" (errors should be annotated with path of offending field only)",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "493651b8_9eaff56f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", \"\", 0, errors.Annotate(err, \"name\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d03fe0_119ef5bd",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "nit: \"limit: must be non-negative\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4501249_bb063c9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", \"\", 0, errors.New(\"limit: must be non-negative\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a09faa8_fff41bc7",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "\"limit: exceeds maximum of 10\" (annotate error with field path)\n \nN.B. some other services just coerce the limit if it exceeds the allowed maximum.",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32374615_9a50cca4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\tif maxDepth \u003e 10 {\n\t\tmaxDepth \u003d 10\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fbc270_2a659968",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "readability: prefer to limit how many values are returned from a method\n\nSuggested approach:\n- Re-parse the InvocationID out here and discard the error or write a MustParseInstructionName that panics if there is an error.\n- Write a method to adjust maxDepth to the default value if it is 0, similar to AdjustResultLimit / ValidateResultLimit. Then maxDepth need not be returned from this method:\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/testvariants/query.go;l\u003d71?q\u003dValidateResultLimit\u0026type\u003dcs",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebcd893_3024bab7",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "make lowercase to be consistent with our other server errors?\n\noptional: include detailed error information (e.g. not member of realm XYZ ...) as we do for such errors in general",
+      "range": {
+        "startLine": 116,
+        "startChar": 20,
+        "endLine": 116,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65da7be9_059d074d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tError:           err.Error(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c07fde3_a2bfe1d3",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "make lowercase to be consistent with our other server errors?\n\noptional: specify the invocation/instruction involved in the cycle.",
+      "range": {
+        "startLine": 126,
+        "startChar": 20,
+        "endLine": 126,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "613d06c9_d3edcea1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tError:           \"Dependency cycle detected.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5905a7f_91ce0488",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "make lowercase to be consistent with our other server errors?\n\nshould this not produce a new node for the dependency.InstructionId/invocation with the error \"not found\" (this hides the instruction we did successfully retrieve?)",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c500352e_633ef156",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tError:           \"Targeted instruction not found. This is likely due to a permission issue.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177dd349_11aa6e18",
+        "filename": "resultdb/internal/services/resultdb/query_instruction_dependencies.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "make lowercase to be consistent with our other server errors?",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 76
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52a56dd_7ee32cb9",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "It seems we now have two RPCs, one to get a single instruction and one to get its dependencies. In my mind, having one RPC that does both may be more ergonomic for the UI as we generally show an instruction with its dependencies?\n\nAnd this would reduce the number of RPCs the UI has to make in general...\n\nSomething like...\n\n```\nrpc QueryInstruction(QueryInstructionRequest, QueryInstructionResponse)\n\nmessage QueryInstruction {\n ... same as QueryInstructionDependenciesRequest ...\n}\n\nmessage QueryInstructionResponse {\n    message Instruction {\n         string instruction_name \u003d 1;\n         string content \u003d 2;\n         string error \u003d 3;\n    }\n    // List of instructions, starting with the requested instruction\n    // and proceeding to its parent, then its parent\u0027s parent, etc.\n    repeated Instruction instructions \u003d 1;\n}\n```",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f23947e_bfef7a9c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "  // Retrieves the instruction\u0027s dependency chain for a given target and a given depth.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "  rpc GetInstructionDependencies(GetInstructionDependenciesRequest) returns (GetInstructionDependenciesResponse) {};\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 759,
+                "startChar": 0,
+                "endLine": 761,
+                "endChar": 0
+              },
+              "replacement": "// Request for GetInstructionDependencies RPC.\nmessage GetInstructionDependenciesRequest {\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 773,
+                "startChar": 0,
+                "endLine": 775,
+                "endChar": 0
+              },
+              "replacement": "// Response for GetInstructionDependencies RPC.\nmessage GetInstructionDependenciesResponse {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4f4c1a_7133ab30",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "tiny nit: full stop.",
+      "range": {
+        "startLine": 765,
+        "startChar": 49,
+        "endLine": 765,
+        "endChar": 51
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d57702_be56e74b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:24:43Z",
+      "side": 1,
+      "message": "clar: What does this mean?",
+      "range": {
+        "startLine": 790,
+        "startChar": 3,
+        "endLine": 790,
+        "endChar": 54
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
