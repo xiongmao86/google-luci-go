@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816d4a00_ae4a0aeb",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T23:15:23Z",
+      "side": 1,
+      "message": "optional: inline this inside QueryInstructionDependenciesResponse for now (unlikely to be re-used elsewhere?)\noptional: rename to InstructionDependency or just Instruction to minimise filler text.",
+      "range": {
+        "startLine": 784,
+        "startChar": 8,
+        "endLine": 784,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c80694b_338065d3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 780,
+                "startChar": 0,
+                "endLine": 781,
+                "endChar": 0
+              },
+              "replacement": "  repeated InstructionDependency nodes \u003d 1;\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 783,
+                "startChar": 0,
+                "endLine": 785,
+                "endChar": 0
+              },
+              "replacement": "// Captures information about an instruction dependency.\nmessage InstructionDependency {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0887ef49e6706fe3122c911982c660914b73b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

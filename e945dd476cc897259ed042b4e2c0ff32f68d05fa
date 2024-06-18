@@ -768,6 +768,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43feaa46_702658a2",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T23:15:23Z",
+      "side": 1,
+      "message": "Thanks for all the explanation, I understand now.\nContinuing with current plan (1) seems fine with me.",
+      "parentUuid": "392088f7_37f2d162",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb4f4c1a_7133ab30",
