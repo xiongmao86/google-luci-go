@@ -78,6 +78,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcde707f_e9a4af6f",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:39:41Z",
+      "side": 1,
+      "message": "tiny nit: Assert length of invClient.Rows is 1 first? (avoids test blowing up with index out of range if nothing is exported, and catches duplicate export)",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 27
+      },
+      "revId": "ea7ea5c38d127ff1d717f0a384955343d245de48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac0fccbc_6f2274c2",
         "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
         "patchSetId": 12

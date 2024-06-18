@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "706596cf_c5b951b2",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T06:39:41Z",
+      "side": 1,
+      "message": "Oh, I don\u0027t think I answered this question. But looking at the code, it looks adequate, you have a fake fakeInvClient you are using for testing.\n\nWe usually can\u0027t test the actual code that makes the BigQuery calls as BigQuery does not provide a fake for us. Which is why we try to keep code that touches BigQuery minimal and hide it behind an interface we can replace with a fake for our end-to-end tests.",
+      "parentUuid": "cf141c7d_78c72fbd",
+      "range": {
+        "startLine": 257,
+        "startChar": 9,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "fefa5692a5b9e4d41ebf5dababd1a4f737ff4a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7493111_97166e59",
         "filename": "resultdb/internal/services/bqexporter/invocation_row.go",
         "patchSetId": 10
