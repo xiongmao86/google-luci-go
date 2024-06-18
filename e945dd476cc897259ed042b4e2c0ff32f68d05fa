@@ -417,6 +417,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf1fa5fd_330a9ef0",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T07:01:23Z",
+      "side": 1,
+      "message": "I am not quite across the UI of this, so please tell me if this does not make sense...\n\nRe:\n1. Acknowledged, though the proposal was to keep the target in the combined RPC to avoid resolving all chains? (i.e. similar structure as current RPC, but include the first invocation\u0027s details)\n2. Note 100% sure how this factors into things, surely from a UI perspective the fewer loads the simpler? And IIRC, its not as if we are preloading all instructions for all test results (only when user expands test result) so the server load should be pretty negligable...\n3. If we were resolving the invocation graph for each invocation I think this point would make sense but IIUC it is a straight invocation (single row) lookup which IIRC is millisecond-level latency, so I don\u0027t think there is a user-perceptible latency difference here...",
+      "parentUuid": "7455bf2e_3541dee4",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb4f4c1a_7133ab30",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 6
@@ -475,6 +499,30 @@
       "side": 1,
       "message": "This means if the content contains something like \"{{build.id}}\", it will be returned as-is (e.g. \"{{build.id}}\"). The resolving of placeholders will happen at the UI side.",
       "parentUuid": "b3d57702_be56e74b",
+      "range": {
+        "startLine": 790,
+        "startChar": 3,
+        "endLine": 790,
+        "endChar": 54
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4066d545_a6e8ee23",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-18T07:01:23Z",
+      "side": 1,
+      "message": "I see! Yes, I forgot about that. Could you add the example in the field description? I think it will be much clearer.",
+      "parentUuid": "f4dc481f_0ad56edc",
       "range": {
         "startLine": 790,
         "startChar": 3,
