@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3324ddb_43c856e2",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-06-19T03:14:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cc844851_d34a98a2",
+      "revId": "009c4d4996e1f18be0a2f873b1e7575f028a746d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f15a9d88_af8970be",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b4bad3_2155b143",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-06-19T03:14:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f15a9d88_af8970be",
+      "revId": "009c4d4996e1f18be0a2f873b1e7575f028a746d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9caeef19_4e756ba7",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-06-19T02:07:11Z",
       "side": 1,
       "message": "(Also in another CL) I think it would make more sense that the groups page has a groups list component, and a group form component, instead of the groups list component having a group form component within it.",
+      "revId": "009c4d4996e1f18be0a2f873b1e7575f028a746d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee2fc5f0_2dbd6bef",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-06-19T03:14:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9caeef19_4e756ba7",
       "revId": "009c4d4996e1f18be0a2f873b1e7575f028a746d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
