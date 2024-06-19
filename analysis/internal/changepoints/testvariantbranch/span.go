@@ -133,6 +133,17 @@ func Read(ctx context.Context, ks []Key) ([]*Entry, error) {
 	return result, nil
 }
 
+// ReadOne fetches a single record from the TestVariantBranch table.
+// If no record is found, ReadOne returns nil.
+// This function assumes that it is running inside a transaction.
+func ReadOne(ctx context.Context, key Key) (*Entry, error) {
+	result, err := Read(ctx, []Key{key})
+	if err != nil {
+		return nil, err
+	}
+	return result[0], nil
+}
+
 // QueryVariantBranchesOptions specifies options for QueryVariantBranches().
 type QueryVariantBranchesOptions struct {
 	PageSize  int
