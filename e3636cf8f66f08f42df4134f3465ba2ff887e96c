@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0ec8d0_dbd768e5",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-06-19T17:12:49Z",
+      "side": 1,
+      "message": "Is this change safe? Previously we didn\u0027t error out and kept going instead.\n\nCould this lead to leaking VMs?",
+      "revId": "e3636cf8f66f08f42df4134f3465ba2ff887e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
