@@ -1364,6 +1364,174 @@ func TestOutOfOrderRuns(t *testing.T) {
 	})
 }
 
+func TestPartitionTimeRangeForSourcePositionRange(t *testing.T) {
+	Convey("Test partition time range for source position range", t, func() {
+		tvb := &Entry{
+			IsNew:       true,
+			Project:     "proj_3",
+			TestID:      "test_id_3",
+			VariantHash: "variant_hash_3",
+			RefHash:     []byte("refhash3"),
+			SourceRef: &pb.SourceRef{
+				System: &pb.SourceRef_Gitiles{
+					Gitiles: &pb.GitilesRef{
+						Host:    "host_3",
+						Project: "proj_3",
+						Ref:     "ref_3",
+					},
+				},
+			},
+			InputBuffer: &inputbuffer.Buffer{
+				HotBufferCapacity: 100,
+				HotBuffer: inputbuffer.History{
+					Runs: []inputbuffer.Run{
+						{
+							CommitPosition: 20,
+							Hour:           time.Unix(20*3600, 0),
+							Expected:       inputbuffer.ResultCounts{PassCount: 1},
+						},
+						{
+							CommitPosition: 40,
+							Hour:           time.Unix(40*3600, 0),
+							Expected:       inputbuffer.ResultCounts{PassCount: 1},
+						},
+					},
+				},
+				ColdBufferCapacity: 2000,
+				ColdBuffer: inputbuffer.History{
+					Runs: []inputbuffer.Run{
+						{
+							CommitPosition: 10,
+							Hour:           time.Unix(10*3600, 0),
+							Expected:       inputbuffer.ResultCounts{PassCount: 1},
+						},
+						{
+							CommitPosition: 30,
+							Hour:           time.Unix(30*3600, 0),
+							Expected:       inputbuffer.ResultCounts{PassCount: 1},
+						},
+					},
+				},
+			},
+			FinalizingSegment: &cpb.Segment{
+				State:         cpb.SegmentState_FINALIZING,
+				StartPosition: 1,
+			},
+		}
+
+		Convey("From empty", func() {
+			tvb.InputBuffer.ColdBuffer.Runs = nil
+			tvb.InputBuffer.HotBuffer.Runs = nil
+			tvb.FinalizingSegment = nil
+
+			// There is no test run in this source position range. The returned
+			// start time and end time should indicate there range is empty.
+			startTime, endTime := tvb.PartitionTimeRangeForSourcePositionRange(20, 10)
+			So(endTime.Before(startTime), ShouldBeTrue)
+			So(!startTime.After(MaxFuture), ShouldBeTrue)
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(10, 9)
+			So(endTime.Before(startTime), ShouldBeTrue)
+			So(!startTime.After(MaxFuture), ShouldBeTrue)
+		})
+		Convey("No finalizing segment", func() {
+			// The absence of a finalizing segment indicates that no verdicts have
+			// been evicted from the input buffer yet. The method can offer better
+			// performance in this case.
+			tvb.FinalizingSegment = nil
+
+			// There is no test run in this source position range. The returned
+			// start time and end time should indicate there range is empty.
+			startTime, endTime := tvb.PartitionTimeRangeForSourcePositionRange(2, 1)
+			So(startTime, ShouldEqual, time.Unix(10*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(11*3600, 0))
+
+			// There is no test run in this source position range. The returned
+			// start time and end time should indicate there range is empty.
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(50, 40)
+			So(endTime.Before(startTime), ShouldBeTrue)
+			So(!startTime.After(MaxFuture), ShouldBeTrue)
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(30, 9)
+			So(startTime, ShouldEqual, time.Unix(10*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(31*3600, 0))
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(30, 10)
+			So(startTime, ShouldEqual, time.Unix(20*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(31*3600, 0))
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(30, 29)
+			So(startTime, ShouldEqual, time.Unix(30*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(31*3600, 0))
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(31, 30)
+			So(startTime, ShouldEqual, time.Unix(40*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(41*3600, 0))
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(31, 29)
+			So(startTime, ShouldEqual, time.Unix(30*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(41*3600, 0))
+
+			// The behaviour of this particular case is not very important as
+			// QuerySourcePositions will not be able to find a test result at
+			// or after position 41 and thus will not be able to fetch the commit
+			// history for the range.
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(41, 30)
+			So(startTime, ShouldEqual, time.Unix(40*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(41*3600, 0))
+		})
+		Convey("With finalizing segment", func() {
+			// The presence of a finalizing segment indicates that verdicts have
+			// been evicted from the input buffer.
+			// If the queried range is outside the range we have in the input
+			// buffer, we must now be conservative and indicate an open time range.
+
+			startTime, endTime := tvb.PartitionTimeRangeForSourcePositionRange(2, 1)
+			So(startTime, ShouldEqual, time.Time{})
+			So(endTime, ShouldEqual, MaxFuture)
+			So(!startTime.After(MaxFuture), ShouldBeTrue)
+
+			// This range is covered by the input buffer but there are no verdicts,
+			// so we can return an empty range.
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(50, 40)
+			So(endTime.Before(startTime), ShouldBeTrue)
+
+			// This is a query for source positions [30, 10] inclusive (plus the source
+			// position nearest to but not before 30). While 10 is in the input buffer,
+			// some verdicts at position 10 may already have been evicted and therefore
+			// we must be conservative.
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(30, 9)
+			So(startTime, ShouldEqual, time.Time{})
+			So(endTime, ShouldEqual, MaxFuture)
+			So(!startTime.After(MaxFuture), ShouldBeTrue)
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(30, 10)
+			So(startTime, ShouldEqual, time.Unix(20*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(31*3600, 0))
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(30, 29)
+			So(startTime, ShouldEqual, time.Unix(30*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(31*3600, 0))
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(31, 30)
+			So(startTime, ShouldEqual, time.Unix(40*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(41*3600, 0))
+
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(31, 29)
+			So(startTime, ShouldEqual, time.Unix(30*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(41*3600, 0))
+
+			// The behaviour of this particular case is not very important as
+			// QuerySourcePositions will not be able to find a test result at
+			// or after position 41 and thus will not be able to fetch the commit
+			// history for the range.
+			startTime, endTime = tvb.PartitionTimeRangeForSourcePositionRange(41, 30)
+			So(startTime, ShouldEqual, time.Unix(40*3600, 0))
+			So(endTime, ShouldEqual, time.Unix(41*3600, 0))
+		})
+	})
+}
+
 func makeKey(proj string, testID string, variantHash string, refHash RefHash) Key {
 	return Key{
 		Project:     proj,
@@ -1374,9 +1542,9 @@ func makeKey(proj string, testID string, variantHash string, refHash RefHash) Ke
 }
 
 func BenchmarkEncodeSegments(b *testing.B) {
-	// Result when test added:
+	// Last Result (June 2024):
 	// cpu: Intel(R) Xeon(R) CPU @ 2.00GHz
-	// BenchmarkEncodeSegments-96    	    3343	    328663 ns/op	   14598 B/op	       3 allocs/op
+	// BenchmarkEncodeSegments-96    	    3009	    409515 ns/op	   14600 B/op	       3 allocs/op
 	b.StopTimer()
 	segs := testSegments()
 	b.StartTimer()
@@ -1389,9 +1557,9 @@ func BenchmarkEncodeSegments(b *testing.B) {
 }
 
 func BenchmarkDecodeSegments(b *testing.B) {
-	// Result when test added:
+	// Last Result (June 2024):
 	// cpu: Intel(R) Xeon(R) CPU @ 2.00GHz
-	// BenchmarkDecodeSegments-96    	   10663	    111653 ns/op	   53190 B/op	     510 allocs/op
+	// BenchmarkDecodeSegments-96    	    9796	    115767 ns/op	   61320 B/op	     510 allocs/op
 	b.StopTimer()
 	segs := testSegments()
 	encodedSegs, err := EncodeSegments(segs)
@@ -1408,9 +1576,9 @@ func BenchmarkDecodeSegments(b *testing.B) {
 }
 
 func BenchmarkEncodeStatistics(b *testing.B) {
-	// Result when test added:
+	// Last Result (June 2024):
 	// cpu: Intel(R) Xeon(R) CPU @ 2.00GHz
-	// BenchmarkEncodeStatistics-96    	   15578	     71829 ns/op	    8321 B/op	       3 allocs/op
+	// BenchmarkEncodeStatistics-96    	   32332	     35178 ns/op	    8704 B/op	       3 allocs/op
 	b.StopTimer()
 	stats := testStatistics()
 	b.StartTimer()
@@ -1423,9 +1591,9 @@ func BenchmarkEncodeStatistics(b *testing.B) {
 }
 
 func BenchmarkDecodeStatistics(b *testing.B) {
-	// Result when test added:
+	// Last Result (June 2024):
 	// cpu: Intel(R) Xeon(R) CPU @ 2.00GHz
-	// BenchmarkDecodeStatistics-96    	   18616	     61122 ns/op	   34236 B/op	     276 allocs/op
+	// BenchmarkDecodeStatistics-96    	   22414	     52413 ns/op	   32457 B/op	     275 allocs/op
 	b.StopTimer()
 	stats := testStatistics()
 	encodedStats, err := EncodeStatistics(stats)

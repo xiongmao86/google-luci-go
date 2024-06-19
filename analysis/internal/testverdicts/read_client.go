@@ -56,6 +56,12 @@ type ReadTestVerdictsPerSourcePositionOptions struct {
 	PositionMustGreater int64
 	// The maximum number of commits to return.
 	NumCommits int64
+	// The start of the partition time range to query, inclusive. Partition
+	// times is taken to be invocation creation times.
+	StartPartitionTime time.Time
+	// The end of the partition time range to query, exclusive. Partition
+	// times is taken to be invocation creation times.
+	EndPartitionTime time.Time
 }
 
 // CommitWithVerdicts represents a commit with test verdicts.
@@ -104,6 +110,12 @@ type Changelist struct {
 // ReadTestVerdictsPerSourcePosition returns commits with test verdicts in source position ascending order.
 // Only return commits within the last 90 days.
 func (c *ReadClient) ReadTestVerdictsPerSourcePosition(ctx context.Context, options ReadTestVerdictsPerSourcePositionOptions) ([]*CommitWithVerdicts, error) {
+	if !options.EndPartitionTime.After(options.StartPartitionTime) {
+		// The partition time range to be queried is empty. There is no point
+		// querying BigQuery.
+		return nil, nil
+	}
+
 	query := `
 	SELECT
 		sources.gitiles_commit.position as Position,
@@ -125,7 +137,21 @@ func (c *ReadClient) ReadTestVerdictsPerSourcePosition(ctx context.Context, opti
 		AND variant_hash = @variantHash
 		AND source_ref_hash = @refHash
 		AND sources.gitiles_commit.position > @positionMustGreater
-		AND partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 90 day)
+
+		-- The partition time range specified in the SQL parameters is invocation creation time.
+		-- The test_verdicts uses invocation creation time as the partition time for CI data,
+		-- but not for data related to LUCI CV presubmit, for which LUCI CV start time is used.
+		-- Correct for this, and assume LUCI CV start time is at most 2 days before invocation
+		-- creation time.
+		AND partition_time >= TIMESTAMP_SUB(@partitionStartTime, INTERVAL 2 DAY)
+		AND partition_time < @partitionEndTime
+		AND (
+			-- CI data can be used in changepoint analysis, or
+			(sources.changelists IS NULL OR ARRAY_LENGTH(sources.changelists) = 0) OR
+			-- CQ data, where the CL was submitted in the CQ run.
+			(ARRAY_LENGTH(sources.changelists) > 0 AND change_verifier_run.mode = 'FULL_RUN' AND change_verifier_run.status = 'SUCCEEDED')
+		)
+		AND NOT sources.is_dirty
 	GROUP BY sources.gitiles_commit.position
 	ORDER BY sources.gitiles_commit.position
 	LIMIT @limit
@@ -140,6 +166,8 @@ func (c *ReadClient) ReadTestVerdictsPerSourcePosition(ctx context.Context, opti
 		{Name: "positionMustGreater", Value: options.PositionMustGreater},
 		{Name: "limit", Value: options.NumCommits},
 		{Name: "allowedRealms", Value: options.AllowedRealms},
+		{Name: "partitionStartTime", Value: options.StartPartitionTime},
+		{Name: "partitionEndTime", Value: options.EndPartitionTime},
 	}
 	job, err := q.Run(ctx)
 	if err != nil {
