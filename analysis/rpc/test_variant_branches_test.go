@@ -625,7 +625,7 @@ func TestTestVariantBranchesServer(t *testing.T) {
 		})
 
 		Convey("QuerySourcePositions", func() {
-			ctx = auth.WithState(ctx, &authtest.FakeState{
+			authState := &authtest.FakeState{
 				Identity: "user:someone@example.com",
 				IdentityPermissions: []authtest.RealmPermission{
 					{
@@ -637,8 +637,9 @@ func TestTestVariantBranchesServer(t *testing.T) {
 						Permission: rdbperms.PermListTestExonerations,
 					},
 				},
-				IdentityGroups: []string{"luci-analysis-access"},
-			})
+				IdentityGroups: []string{"luci-analysis-access", "googlers"},
+			}
+			ctx = auth.WithState(ctx, authState)
 			var1 := pbutil.Variant("key1", "val1", "key2", "val1")
 			ref := &pb.SourceRef{
 				System: &pb.SourceRef_Gitiles{
@@ -650,6 +651,50 @@ func TestTestVariantBranchesServer(t *testing.T) {
 				},
 			}
 			refhash := hex.EncodeToString(pbutil.SourceRefHash(ref))
+
+			tvb := &testvariantbranch.Entry{
+				Project:     "project",
+				TestID:      "testid",
+				Variant:     var1,
+				VariantHash: pbutil.VariantHash(var1),
+				SourceRef:   ref,
+				RefHash:     pbutil.SourceRefHash(ref),
+				InputBuffer: &inputbuffer.Buffer{
+					HotBufferCapacity: 100,
+					HotBuffer: inputbuffer.History{
+						Runs: []inputbuffer.Run{
+							{
+								CommitPosition: 900,
+								Hour:           time.Unix(900*3600, 0),
+								Expected:       inputbuffer.ResultCounts{PassCount: 1},
+							},
+							{
+								CommitPosition: 1001,
+								Hour:           time.Unix(1001*3600, 0),
+								Expected:       inputbuffer.ResultCounts{PassCount: 1},
+							},
+							{
+								CommitPosition: 1002,
+								Hour:           time.Unix(1002*3600, 0),
+								Expected:       inputbuffer.ResultCounts{PassCount: 1},
+							},
+							{
+								CommitPosition: 1200,
+								Hour:           time.Unix(1200*3600, 0),
+								Expected:       inputbuffer.ResultCounts{PassCount: 1},
+							},
+							{
+								CommitPosition: 1300,
+								Hour:           time.Unix(1300*3600, 0),
+								Expected:       inputbuffer.ResultCounts{PassCount: 1},
+							},
+						},
+					},
+				},
+			}
+			err := testvariantbranch.SetForTesting(ctx, []*testvariantbranch.Entry{tvb})
+			So(err, ShouldBeNil)
+
 			req := &pb.QuerySourcePositionsRequest{
 				Project:             "project",
 				TestId:              "testid",
@@ -661,21 +706,26 @@ func TestTestVariantBranchesServer(t *testing.T) {
 			}
 
 			Convey("unauthorised requests are rejected", func() {
-				ctx = auth.WithState(ctx, &authtest.FakeState{
-					Identity:       "user:someone@example.com",
-					IdentityGroups: []string{"luci-analysis-access"},
+				Convey("no realm access", func() {
+					authState.IdentityPermissions = nil
+
+					res, err := server.QuerySourcePositions(ctx, req)
+					So(err, ShouldBeRPCPermissionDenied, `caller does not have permissions [resultdb.testResults.list resultdb.testExonerations.list] in any realm in project "project"`)
+					So(res, ShouldBeNil)
 				})
-				res, err := server.QuerySourcePositions(ctx, req)
-				So(err, ShouldErrLike, `caller does not have permission`, `in any realm in project "project"`)
-				So(err, ShouldHaveGRPCStatus, codes.PermissionDenied)
-				So(res, ShouldBeNil)
+				Convey("no group access", func() {
+					authState.IdentityGroups = removeGroup(authState.IdentityGroups, "googlers")
+
+					res, err := server.QuerySourcePositions(ctx, req)
+					So(err, ShouldBeRPCPermissionDenied, `not a member of googlers`)
+					So(res, ShouldBeNil)
+				})
 			})
 
 			Convey("invalid requests are rejected", func() {
 				req.PageSize = -1
 				res, err := server.QuerySourcePositions(ctx, req)
-				So(err, ShouldNotBeNil)
-				So(err, ShouldHaveGRPCStatus, codes.InvalidArgument)
+				So(err, ShouldBeRPCInvalidArgument)
 				So(res, ShouldBeNil)
 			})
 
@@ -706,9 +756,7 @@ func TestTestVariantBranchesServer(t *testing.T) {
 				}
 
 				res, err := server.QuerySourcePositions(ctx, req)
-				So(err, ShouldNotBeNil)
-				So(err, ShouldErrLike, `cannot find source positions because test verdicts is too sparse`)
-				So(err, ShouldHaveGRPCStatus, codes.NotFound)
+				So(err, ShouldBeRPCNotFound, `cannot find source positions because test verdicts is too sparse`)
 				So(res, ShouldBeNil)
 			})
 
@@ -792,7 +840,8 @@ func TestTestVariantBranchesServer(t *testing.T) {
 
 				res, err := server.QuerySourcePositions(ctx, req)
 				So(err, ShouldBeNil)
-				cwvs := []*pb.SourcePosition{}
+
+				expectedSourcePositions := []*pb.SourcePosition{}
 				for i := req.StartSourcePosition; i > req.StartSourcePosition-int64(req.PageSize); i-- {
 					cwv := &pb.SourcePosition{
 						Commit:   makeFakeCommit(int32(i - req.StartSourcePosition + int64(req.PageSize))),
@@ -810,16 +859,21 @@ func TestTestVariantBranchesServer(t *testing.T) {
 							Changelists:       []*pb.Changelist{},
 						}}
 					}
-					cwvs = append(cwvs, cwv)
+					expectedSourcePositions = append(expectedSourcePositions, cwv)
 				}
 				// Query commits 1100 to 990 (111 commits). Next page will start from 989.
 				nextPageToken := pagination.Token(fmt.Sprintf("%d", 989))
 				So(res, ShouldResembleProto, &pb.QuerySourcePositionsResponse{
-					SourcePositions: cwvs,
+					SourcePositions: expectedSourcePositions,
 					NextPageToken:   nextPageToken,
 				})
-			})
 
+				// The partition time range to query was calculated correctly based
+				// on verdicts in the input buffer.
+				So(tvc.ReadTestVerdictsPerSourcePositionRequests, ShouldHaveLength, 1)
+				So(tvc.ReadTestVerdictsPerSourcePositionRequests[0].StartPartitionTime, ShouldEqual, time.Unix(1001*3600, 0))
+				So(tvc.ReadTestVerdictsPerSourcePositionRequests[0].EndPartitionTime, ShouldEqual, time.Unix(1201*3600, 0))
+			})
 		})
 		Convey("QueryChangepointAIAnalysis", func() {
 			authState := &authtest.FakeState{
