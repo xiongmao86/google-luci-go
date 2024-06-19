@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc844851_d34a98a2",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-19T02:07:11Z",
+      "side": 1,
+      "message": "The padding on the left makes the icon off centre. What about `ml:1.5` instead,so the button is still offset from the heading?",
+      "revId": "009c4d4996e1f18be0a2f873b1e7575f028a746d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15a9d88_af8970be",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-19T02:07:11Z",
+      "side": 1,
+      "message": "(Maybe in another CL) The groups list is really quite wide. Maybe a 3/9 or 4/8 split instead?",
+      "revId": "009c4d4996e1f18be0a2f873b1e7575f028a746d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9caeef19_4e756ba7",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-19T02:07:11Z",
+      "side": 1,
+      "message": "(Also in another CL) I think it would make more sense that the groups page has a groups list component, and a group form component, instead of the groups list component having a group form component within it.",
+      "revId": "009c4d4996e1f18be0a2f873b1e7575f028a746d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
