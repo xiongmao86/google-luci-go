@@ -816,6 +816,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a272441_f54842ae",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-19T05:39:56Z",
+      "side": 1,
+      "message": "I updated the CL using (2). Would you mind having a look again?",
+      "parentUuid": "d450b2fe_f42422bb",
+      "range": {
+        "startLine": 760,
+        "startChar": 8,
+        "endLine": 760,
+        "endChar": 43
+      },
+      "revId": "e945dd476cc897259ed042b4e2c0ff32f68d05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb4f4c1a_7133ab30",
