@@ -531,10 +531,10 @@ func setupTestVariantAnalysis(ctx context.Context, partitionTime time.Time) *tes
 			},
 		},
 	}
-	var hs inputbuffer.HistorySerializer
-	m, err := branch.ToMutation(&hs)
-	So(err, ShouldBeNil)
-	testutil.MustApply(ctx, m)
+	err := testvariantbranch.SetForTesting(ctx, []*testvariantbranch.Entry{branch})
+	if err != nil {
+		panic(err)
+	}
 	return branch
 }
 

@@ -27,7 +27,6 @@ import (
 	tu "go.chromium.org/luci/analysis/internal/changepoints/testutil"
 	"go.chromium.org/luci/analysis/internal/changepoints/testvariantbranch"
 	clusteringpb "go.chromium.org/luci/analysis/internal/clustering/proto"
-	"go.chromium.org/luci/analysis/internal/testutil"
 	"go.chromium.org/luci/analysis/pbutil"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 
@@ -112,10 +111,8 @@ func TestQueryForClustering(t *testing.T) {
 				},
 			},
 		}
-		var hs inputbuffer.HistorySerializer
-		mutation, err := tvb.ToMutation(&hs)
+		err := testvariantbranch.SetForTesting(ctx, []*testvariantbranch.Entry{tvb})
 		So(err, ShouldBeNil)
-		testutil.MustApply(ctx, mutation)
 
 		tvs := []*rdbpb.TestVariant{
 			{

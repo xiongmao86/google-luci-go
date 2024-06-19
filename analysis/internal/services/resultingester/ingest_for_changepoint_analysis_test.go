@@ -268,13 +268,7 @@ func createTestVariantBranchRecords(ctx context.Context) error {
 			},
 		},
 	}
-	var hs inputbuffer.HistorySerializer
-	m, err := existingRecord.ToMutation(&hs)
-	if err != nil {
-		return err
-	}
-	_, err = span.Apply(ctx, []*spanner.Mutation{m})
-	return err
+	return testvariantbranch.SetForTesting(ctx, []*testvariantbranch.Entry{existingRecord})
 }
 
 func expectedExports() []*bqpb.TestVariantBranchRow {
