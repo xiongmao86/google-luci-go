@@ -340,6 +340,12 @@ func (s *testVariantBranchesServer) QuerySourcePositions(ctx context.Context, re
 	if err != nil {
 		return nil, errors.Annotate(err, "read test verdicts from BigQuery").Err()
 	}
+
+	// Android test results are not supported.
+	if len(commitsWithVerdicts) > 0 && commitsWithVerdicts[0].Realm == "infra-internal:ants-experiment" {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "QuerySourcePositions doesn't support Android test results")
+	}
+
 	// Gitiles log requires us to supply a commit hash to fetch a commit log.
 	// Ideally, if we know the commit hash of the requested startPosition, we can just
 	// call gitiles with that, and page (backwards) through the commit history.
@@ -418,7 +424,11 @@ func toVerdictsProto(bqVerdicts []*testverdicts.TestVerdict) []*pb.TestVerdict {
 		if tv.PassedAvgDurationUsec.Valid {
 			tvpb.PassedAvgDuration = durationpb.New(time.Duration(int(tv.PassedAvgDurationUsec.Float64*1000)) * time.Millisecond)
 		}
-		for _, cl := range tv.Changelists {
+		changeLists := tv.HighLatencyChangelists
+		if len(tv.HighLatencyChangelists) == 0 {
+			changeLists = tv.LowLatencyChangelists
+		}
+		for _, cl := range changeLists {
 			tvpb.Changelists = append(tvpb.Changelists, &pb.Changelist{
 				Host:      cl.Host.String(),
 				Change:    cl.Change.Int64,
