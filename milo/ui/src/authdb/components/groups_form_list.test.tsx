@@ -24,7 +24,7 @@ describe('<GroupsFormList />', () => {
     beforeEach(async () => {
         render(
           <FakeContextProvider>
-            <GroupsFormList name='Members' initialItems={mockGroup.members as string[]}/>
+            <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} changeItems={([]) => {}}/>
           </FakeContextProvider>,
         );
         await screen.findByTestId('groups-form-list');
