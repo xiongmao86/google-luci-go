@@ -50,6 +50,15 @@ const (
 	StatisticsRetentionDays = 11
 )
 
+var (
+	// MaxFuture is the furthest date in the future that is used in date ranges.
+	//
+	// Note: To avoid problems with BigQuery, we use the max value of a timestamp
+	// in BigQuery.
+	// https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#timestamp_type
+	MaxFuture = time.Date(9999, 12, 31, 23, 59, 59, 999999000, time.UTC)
+)
+
 // Entry represents one row in the TestVariantBranch spanner table.
 // See go/luci-test-variant-analysis-design for details.
 type Entry struct {
@@ -598,4 +607,101 @@ func (tvb *Entry) HourlyStatistics() map[int64]HourlyStats {
 		result[hour] = stats
 	}
 	return result
+}
+
+// PartitionTimeRangeForSourcePositionRange returns the range of partition
+// times seen for test results with the given source position range. This
+// only considers test results ingested into the changepoint analysis.
+//
+// StartPosition is the newest (largest) position to include in the result.
+// If there is no such position, the range is extended to include the first
+// next newer (larger) position. (It is assumed the caller requires a test
+// result with a position at or newer than the requested start position so that
+// it can fetch the commit history for the range.)
+//
+// EndPosition is the oldest (smallest) position to include in the result, and
+// is exclusive. It holds that EndPosition < StartPosition.
+//
+// The returned start time is inclusive and end time is exclusive, with
+// startTime < endTime holding unless it is known the queried range of source
+// positions is empty.
+//
+// The partition time scheme used in changepoint analysis is the
+// time the (root) invocations of test runs were created.
+func (tvb *Entry) PartitionTimeRangeForSourcePositionRange(startPosition, endPosition int64) (start, end time.Time) {
+	if startPosition < endPosition {
+		panic("start position must be greater than or equal to end position")
+	}
+
+	oldestPosition := int64(math.MaxInt64)
+	if len(tvb.InputBuffer.ColdBuffer.Runs) > 0 {
+		oldestPosition = tvb.InputBuffer.ColdBuffer.Runs[0].CommitPosition
+	}
+	if len(tvb.InputBuffer.HotBuffer.Runs) > 0 {
+		oldestHotPosition := tvb.InputBuffer.HotBuffer.Runs[0].CommitPosition
+		if oldestHotPosition < oldestPosition {
+			oldestPosition = oldestHotPosition
+		}
+	}
+	if endPosition < oldestPosition && tvb.FinalizingSegment != nil {
+		// The requested source position range is not exclusively
+		// covered by the input buffer. As we do not have all verdicts
+		// in that range, we cannot compute the bound on the partition
+		// time range. Be conservative and say the test result could
+		// have any partition time.
+		return time.Time{}, MaxFuture
+	}
+
+	// Record the partition hour and position of the first test run
+	// that is nearest to but greater than or equal to the requested
+	// start position.
+	gteStartPosition := int64(math.MaxInt64)
+	var gteStartPartitionHour time.Time
+
+	// Record the partition hours of test runs within the requested
+	// range.
+	var partitionHours []time.Time
+	for _, run := range tvb.InputBuffer.ColdBuffer.Runs {
+		if endPosition < run.CommitPosition && run.CommitPosition <= startPosition {
+			partitionHours = append(partitionHours, run.Hour)
+		}
+		if startPosition <= run.CommitPosition && run.CommitPosition < gteStartPosition {
+			gteStartPosition = run.CommitPosition
+			gteStartPartitionHour = run.Hour
+		}
+	}
+	for _, run := range tvb.InputBuffer.HotBuffer.Runs {
+		if endPosition < run.CommitPosition && run.CommitPosition <= startPosition {
+			partitionHours = append(partitionHours, run.Hour)
+		}
+		if startPosition <= run.CommitPosition && run.CommitPosition < gteStartPosition {
+			gteStartPosition = run.CommitPosition
+			gteStartPartitionHour = run.Hour
+		}
+	}
+
+	// Compute the final time range.
+	start = MaxFuture
+	endHour := time.Time{}
+
+	// Include the partition hour of the test run at or newer than
+	// (but not older than) the requested start position.
+	if gteStartPosition != math.MaxInt64 {
+		start = gteStartPartitionHour
+		endHour = gteStartPartitionHour
+	}
+	// Include the partition hours of all results in the requested
+	// range.
+	for _, hour := range partitionHours {
+		if hour.Before(start) {
+			start = hour
+		}
+		if hour.After(endHour) {
+			endHour = hour
+		}
+	}
+
+	// The partition hour of a test run is a truncation of the actual partition time.
+	// Add one hour to correctly obtain the end time of the range.
+	return start, endHour.Add(time.Hour)
 }
