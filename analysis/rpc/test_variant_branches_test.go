@@ -759,8 +759,7 @@ func TestTestVariantBranchesServer(t *testing.T) {
 									Float64: 0.001,
 									Valid:   true,
 								},
-								Changelists: []*testverdicts.Changelist{},
-								HasAccess:   false,
+								HasAccess: false,
 							},
 						},
 					},
@@ -782,8 +781,11 @@ func TestTestVariantBranchesServer(t *testing.T) {
 									Float64: 0.001,
 									Valid:   true,
 								},
-								Changelists: []*testverdicts.Changelist{},
-								HasAccess:   true,
+								HighLatencyChangelists: []*testverdicts.Changelist{},
+								LowLatencyChangelists: []*testverdicts.Changelist{{
+									Host: bigquery.NullString{StringVal: "host", Valid: true},
+								}},
+								HasAccess: true,
 							},
 						},
 					},
@@ -807,7 +809,7 @@ func TestTestVariantBranchesServer(t *testing.T) {
 							Status:            pb.TestVerdictStatus_EXPECTED,
 							PartitionTime:     timestamppb.New(time.Unix(1000, 0)),
 							PassedAvgDuration: durationpb.New(time.Duration(1) * time.Millisecond),
-							Changelists:       []*pb.Changelist{},
+							Changelists:       []*pb.Changelist{{Host: "host"}},
 						}}
 					}
 					cwvs = append(cwvs, cwv)
