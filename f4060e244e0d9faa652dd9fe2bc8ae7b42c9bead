@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f48ff0_6bb76370",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-19T22:39:03Z",
+      "side": 1,
+      "message": "this is not true. QuerySourcePositions is used by the blamelist overlay, which can query the entire history of a test variant branch.\n\nIt really depends on which tile user decided to click on. More often than not, that\u0027s going to be the latest segment/changepoint confidence interval but there\u0027s no guarantee.",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "f4060e244e0d9faa652dd9fe2bc8ae7b42c9bead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88d219c_0d105bbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-19T22:39:03Z",
+      "side": 1,
+      "message": "this also means that those verdicts not used by changepoint analysis will not show up when user expand the entry.\nWhich I think we discussed that ideally we want to show them as well? just not in the verdict icon column in the blamelist overlay.\n\nI think it might be better to return all verdicts with a flag to indicate whether its used in changepoint analysis.\n\nBut I\u0027m also happy to just exclude those verdicts for now, until we figure out a proper way to display those extra verdicts (e.g. with proper gerrit/cv integration).",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "f4060e244e0d9faa652dd9fe2bc8ae7b42c9bead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
