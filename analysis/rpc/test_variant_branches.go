@@ -424,7 +424,11 @@ func toVerdictsProto(bqVerdicts []*testverdicts.TestVerdict) []*pb.TestVerdict {
 		if tv.PassedAvgDurationUsec.Valid {
 			tvpb.PassedAvgDuration = durationpb.New(time.Duration(int(tv.PassedAvgDurationUsec.Float64*1000)) * time.Millisecond)
 		}
-		for _, cl := range tv.Changelists {
+		changeLists := tv.HighLatencyChangelists
+		if len(tv.HighLatencyChangelists) == 0 {
+			changeLists = tv.LowLatencyChangelists
+		}
+		for _, cl := range changeLists {
 			tvpb.Changelists = append(tvpb.Changelists, &pb.Changelist{
 				Host:      cl.Host.String(),
 				Change:    cl.Change.Int64,
