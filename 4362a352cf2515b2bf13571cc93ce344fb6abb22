@@ -22,6 +22,30 @@
       },
       "revId": "4362a352cf2515b2bf13571cc93ce344fb6abb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6549632d_70e8e1e4",
+        "filename": "milo/ui/src/common/components/duration_badge/duration_badge.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-19T00:00:37Z",
+      "side": 1,
+      "message": "\u003e Is it for updating the same element, while calling render will render a different element?\n\nYes. Calling render again will create another element.\nI don\u0027t know whether the old element will be removed from DOM.\nBut the react state will not be preserved (if any).\nIn this particular test we probably can run `cleanup()` then render again. But rerender is easier and more standard.",
+      "parentUuid": "143a91e5_f685e9c8",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 12
+      },
+      "revId": "4362a352cf2515b2bf13571cc93ce344fb6abb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
