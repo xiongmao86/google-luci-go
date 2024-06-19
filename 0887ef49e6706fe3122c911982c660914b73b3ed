@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd09ad26_1f009731",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-19T00:50:15Z",
+      "side": 1,
+      "message": "Acknowledged. I\u0027ll add a TODO for now and address in another CL.",
+      "parentUuid": "9a0ac374_98ead25b",
+      "range": {
+        "startLine": 149,
+        "startChar": 53,
+        "endLine": 149,
+        "endChar": 64
+      },
+      "revId": "0887ef49e6706fe3122c911982c660914b73b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "816d4a00_ae4a0aeb",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "0887ef49e6706fe3122c911982c660914b73b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a313d2b2_f89be657",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-19T00:50:15Z",
+      "side": 1,
+      "message": "Changed the name to just \"Node\" and moved it in \"InstructionDependencyChain\"",
+      "parentUuid": "816d4a00_ae4a0aeb",
+      "range": {
+        "startLine": 784,
+        "startChar": 8,
+        "endLine": 784,
+        "endChar": 33
+      },
       "revId": "0887ef49e6706fe3122c911982c660914b73b3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
