@@ -309,6 +309,11 @@ func validateBatchGetTestVariantBranchRequest(req *pb.BatchGetTestVariantBranchR
 
 // QuerySourcePositions returns commits and the test verdicts at these commits, starting from a source position.
 func (s *testVariantBranchesServer) QuerySourcePositions(ctx context.Context, req *pb.QuerySourcePositionsRequest) (*pb.QuerySourcePositionsResponse, error) {
+	// Currently, we only allow Googlers to use this API.
+	// TODO: implement proper ACL check with realms.
+	if err := checkAllowed(ctx, googlerOnlyGroup); err != nil {
+		return nil, err
+	}
 	allowedRealms, err := perms.QueryRealmsNonEmpty(ctx, req.Project, nil, perms.ListTestResultsAndExonerations...)
 	if err != nil {
 		return nil, err
@@ -316,7 +321,9 @@ func (s *testVariantBranchesServer) QuerySourcePositions(ctx context.Context, re
 	if err := validateQuerySourcePositionsRequest(req); err != nil {
 		return nil, invalidArgumentError(err)
 	}
+
 	pageSize := int64(pageSizeLimiter.Adjust(req.PageSize))
+
 	startPosition := req.StartSourcePosition
 	if req.PageToken != "" {
 		startPosition, err = parseQuerySourcePositionsPageToken(req.PageToken)
@@ -324,6 +331,31 @@ func (s *testVariantBranchesServer) QuerySourcePositions(ctx context.Context, re
 			return nil, err
 		}
 	}
+
+	refHashBytes, err := hex.DecodeString(req.RefHash)
+	if err != nil {
+		// This should not happen as request validation checks RefHash is valid.
+		return nil, errors.Annotate(err, "decode ref hash").Err()
+	}
+
+	key := testvariantbranch.Key{
+		Project:     req.Project,
+		TestID:      req.TestId,
+		VariantHash: req.VariantHash,
+		RefHash:     testvariantbranch.RefHash(refHashBytes),
+	}
+	entry, err := testvariantbranch.ReadOne(span.Single(ctx), key)
+	if err != nil {
+		return nil, errors.Annotate(err, "read test variant branch").Err()
+	}
+	if entry == nil {
+		return nil, appstatus.Error(codes.NotFound, "test variant branch not found")
+	}
+
+	// N.B. start position is inclusive and end position is exclusive.
+	// start partition time is inclusive and end partition time is exclusive.
+	startPartitionTime, endPartitionTime := entry.PartitionTimeRangeForSourcePositionRange(startPosition, startPosition-pageSize)
+
 	options := testverdicts.ReadTestVerdictsPerSourcePositionOptions{
 		Project:       req.Project,
 		TestID:        req.TestId,
@@ -335,6 +367,8 @@ func (s *testVariantBranchesServer) QuerySourcePositions(ctx context.Context, re
 		// greater than startPosition unless no such commit exists.
 		PositionMustGreater: startPosition - pageSize,
 		NumCommits:          pageSize,
+		StartPartitionTime:  startPartitionTime,
+		EndPartitionTime:    endPartitionTime,
 	}
 	commitsWithVerdicts, err := s.testVerdictClient.ReadTestVerdictsPerSourcePosition(ctx, options)
 	if err != nil {
@@ -398,6 +432,7 @@ func (s *testVariantBranchesServer) QuerySourcePositions(ctx context.Context, re
 		}
 		res = append(res, cwv)
 	}
+
 	// Page token contains the source position where next page should start from.
 	nextPageToken := pagination.Token(fmt.Sprintf("%d", startPosition-pageSize))
 	return &pb.QuerySourcePositionsResponse{
