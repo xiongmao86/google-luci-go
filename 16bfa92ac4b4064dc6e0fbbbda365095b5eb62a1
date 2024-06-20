@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6182c0d_1c76b1da",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T06:24:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f6b9c5b_17eee6bf",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7d67e0f_3ad658da",
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/proto/v1/resultdb.proto\n\nSo position [0] is the direct dependency.\n\nI think it makes sense to order this way, because we don\u0027t have a \"root dependency\", and we only travel until we stop. Each dependency does not really correspond to a buildbucket build, so I don\u0027t think we need to align with them.",
       "parentUuid": "19fb6124_5207edd0",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd071cc4_2a614cf7",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T06:24:35Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "d143d10e_de056396",
       "range": {
         "startLine": 140,
         "startChar": 19,
