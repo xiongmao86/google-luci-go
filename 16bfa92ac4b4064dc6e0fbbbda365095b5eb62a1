@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a481facb_577fc55a",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T05:54:42Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ebc5c5f_00eb09e4",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T05:54:42Z",
+      "side": 1,
+      "message": "optional: \u003cExpandableEntry /\u003e is good at displaying an entry in heavily nested environment. If that\u0027s not the case, you can also use MUI Accordion.\n\nBut also feel free to keep it as is.",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b045634c_bcbd026f",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T05:54:42Z",
+      "side": 1,
+      "message": "Q: when would this error happen?",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0b7d9a_9c76feef",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T05:54:42Z",
+      "side": 1,
+      "message": "Q: why is this needed?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43809bcd_7b55270c",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T05:54:42Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed.\nYou either need to `chain \u0026\u0026` or `chain?.` but not both",
+      "range": {
+        "startLine": 138,
+        "startChar": 22,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fb6124_5207edd0",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-20T05:54:42Z",
+      "side": 1,
+      "message": "Q: is the dependency array ordered from closest parent -\u003e root?\nBuildbucket Build.ancestor_ids is order from root -\u003e closest parent.\n\nI don\u0027t know if there\u0027s a best practice, is it worse aligning with them on the order?",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
