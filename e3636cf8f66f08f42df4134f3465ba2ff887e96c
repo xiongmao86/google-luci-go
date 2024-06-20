@@ -16,6 +16,24 @@
       "message": "Is this change safe? Previously we didn\u0027t error out and kept going instead.\n\nCould this lead to leaking VMs?",
       "revId": "e3636cf8f66f08f42df4134f3465ba2ff887e96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d30f2ab_14802218",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-06-20T16:59:12Z",
+      "side": 1,
+      "message": "i did not change logic only error message.",
+      "parentUuid": "5a0ec8d0_dbd768e5",
+      "revId": "e3636cf8f66f08f42df4134f3465ba2ff887e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
