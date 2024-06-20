@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d37ec4_f1811caa",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-20T06:20:45Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a481facb_577fc55a",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ebc5c5f_00eb09e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-20T05:54:42Z",
       "side": 1,
       "message": "optional: \u003cExpandableEntry /\u003e is good at displaying an entry in heavily nested environment. If that\u0027s not the case, you can also use MUI Accordion.\n\nBut also feel free to keep it as is.",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8970d73_8f8fe89b",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-20T06:20:45Z",
+      "side": 1,
+      "message": "Noted. I will keep it as-is for now.",
+      "parentUuid": "9ebc5c5f_00eb09e4",
       "range": {
         "startLine": 41,
         "startChar": 7,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6b9c5b_17eee6bf",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-20T06:20:45Z",
+      "side": 1,
+      "message": "It may happen in a few occasions:\n- The user does not have permission to access a dependency\n- A dependency cycle is detected\n- A dependency on a test result instruction is detected (we only allow dependency on a step instruction, not step instruction).\n- The dependency is not found.\n\nIn such cases, the last node of the dependency chain will contain the error.",
+      "parentUuid": "b045634c_bcbd026f",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7d67e0f_3ad658da",
@@ -107,6 +179,30 @@
       "writtenOn": "2024-06-20T06:10:52Z",
       "side": 1,
       "message": "Isn\u0027t this meant to be markdown rendered?",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe17beb_111e2b59",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-20T06:20:45Z",
+      "side": 1,
+      "message": "Yes, it will be replaced with markdown render (and placeholder replacement). It will be in a different CL.",
+      "parentUuid": "d7d67e0f_3ad658da",
       "range": {
         "startLine": 57,
         "startChar": 30,
@@ -164,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda60e19_0f783111",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-20T06:20:45Z",
+      "side": 1,
+      "message": "Thank you. I didn\u0027t know that.",
+      "parentUuid": "ed4dd64f_ce38f8b2",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43809bcd_7b55270c",
@@ -187,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "229539f1_a2dee1ca",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-20T06:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43809bcd_7b55270c",
+      "range": {
+        "startLine": 138,
+        "startChar": 22,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19fb6124_5207edd0",
@@ -200,6 +344,30 @@
       "writtenOn": "2024-06-20T05:54:42Z",
       "side": 1,
       "message": "Q: is the dependency array ordered from closest parent -\u003e root?\nBuildbucket Build.ancestor_ids is order from root -\u003e closest parent.\n\nI don\u0027t know if there\u0027s a best practice, is it worse aligning with them on the order?",
+      "range": {
+        "startLine": 140,
+        "startChar": 19,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d143d10e_de056396",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-20T06:20:45Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/proto/v1/resultdb.proto\n\nSo position [0] is the direct dependency.\n\nI think it makes sense to order this way, because we don\u0027t have a \"root dependency\", and we only travel until we stop. Each dependency does not really correspond to a buildbucket build, so I don\u0027t think we need to align with them.",
+      "parentUuid": "19fb6124_5207edd0",
       "range": {
         "startLine": 140,
         "startChar": 19,
