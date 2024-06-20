@@ -25,7 +25,7 @@ import { useDebounce } from 'react-use';
 import { Artifact } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb';
 import { ArtifactLink } from '@/test_verdict/components/artifact_link';
 
-import { useInvArtifacts, useResultArtifacts } from '../context';
+import { useInvArtifacts, useResultArtifacts } from '../hooks';
 
 interface ProcessedArtifacts {
   textDiff?: Artifact;
@@ -107,7 +107,9 @@ function ArtifactsAccordion({
   >([]);
 
   useEffect(() => {
-    setFilteredLinkArtifacts(filterArtifacts(currentTerm, processedArtifacts.links));
+    setFilteredLinkArtifacts(
+      filterArtifacts(currentTerm, processedArtifacts.links),
+    );
   }, [processedArtifacts.links, currentTerm]);
 
   function handleExpandedClicked(isExpanded: boolean) {
@@ -140,9 +142,7 @@ function ArtifactsAccordion({
         >
           <SearchInput
             label={searchLabel}
-            onSearchTermChange={(term) =>
-              setCurrentTerm(term)
-            }
+            onSearchTermChange={(term) => setCurrentTerm(term)}
           />
         </Grid>
         <Grid
