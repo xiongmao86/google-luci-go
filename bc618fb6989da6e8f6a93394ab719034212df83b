@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2232d1_ff586034",
+        "filename": "common/tsmon/metric/metric.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-20T22:51:20Z",
+      "side": 1,
+      "message": "ah yeah....`registry.Global` makes sense, especially `nil opt` (or with `nil registry`) was passed into the `NewXXXWithOptions`.",
+      "parentUuid": "0bd7aa27_2effe068",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "bc618fb6989da6e8f6a93394ab719034212df83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a26569_bd774295",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Do you mean changing the global state or something else?",
       "parentUuid": "85a26569_bd774295",
+      "range": {
+        "startLine": 417,
+        "startChar": 1,
+        "endLine": 417,
+        "endChar": 28
+      },
+      "revId": "bc618fb6989da6e8f6a93394ab719034212df83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb3e99c_1b3c0b3f",
+        "filename": "common/tsmon/metric/metric_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-20T22:51:20Z",
+      "side": 1,
+      "message": "Yes, I\u0027d just add additional So() with register.Global to ensure that the global state stays the same, while the new metric appears in and makes storage changes to the new state.",
+      "parentUuid": "ebc1e996_7ef2aaba",
       "range": {
         "startLine": 417,
         "startChar": 1,
