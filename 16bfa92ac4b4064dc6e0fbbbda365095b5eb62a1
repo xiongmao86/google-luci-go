@@ -72,6 +72,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "905033c5_d83a2f47",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-20T06:10:52Z",
+      "side": 1,
+      "message": "If invalid instruction dependencies were uploaded.  These can\u0027t all be checked at upload time, so there is some small possibility of errors at read time if a recipe is misbehaving.",
+      "parentUuid": "b045634c_bcbd026f",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d67e0f_3ad658da",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-20T06:10:52Z",
+      "side": 1,
+      "message": "Isn\u0027t this meant to be markdown rendered?",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab0b7d9a_9c76feef",
         "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
         "patchSetId": 8
@@ -83,6 +130,30 @@
       "writtenOn": "2024-06-20T05:54:42Z",
       "side": 1,
       "message": "Q: why is this needed?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "16bfa92ac4b4064dc6e0fbbbda365095b5eb62a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4dd64f_ce38f8b2",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-20T06:10:52Z",
+      "side": 1,
+      "message": "See the refetch... options here to avoid the use of this: https://tanstack.com/query/latest/docs/framework/react/reference/useQuery",
+      "parentUuid": "ab0b7d9a_9c76feef",
       "range": {
         "startLine": 60,
         "startChar": 2,
