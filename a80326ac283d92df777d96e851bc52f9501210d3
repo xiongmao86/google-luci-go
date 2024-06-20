@@ -33,6 +33,24 @@
       "message": "I once again think we should just get rid of the registry. It adds unnecessary complexity.\n\nOne registry can be shared by multiple states. In particular the default registry is shared by many states (if they don\u0027t specify their own).\n\nThe premise of this CL seems to be to simplify creating \"isolated\" states, each having their own metrics.\n\nSo this will work fine:\n\n```\ns1 :\u003d NewState()\ns1.SetRegistry(NewRegistry())\ns2 :\u003d NewState()\ns2.SetRegistry(NewRegistry())\n\nm1 :\u003d NewIntWithOptions(\"some/metric\", ..., Options{State: s1})\nm2 :\u003d NewIntWithOptions(\"some/metric\", ..., Options{State: s1})\n```\n\nBut this will panic:\n\n```\ns1 :\u003d NewState()\ns2 :\u003d NewState()\n\nm1 :\u003d NewIntWithOptions(\"some/metric\", ..., Options{State: s1})\nm2 :\u003d NewIntWithOptions(\"some/metric\", ..., Options{State: s1})\n```\n\n(because it will try to double-register a metric in the default registry)\n\nI don\u0027t like this subtlety...\n\nI also don\u0027t really like associating State directly with Metric. Before this CL we had relatively clean separation of concerns: Registry and Metric were carrying \"type information\" and had no dynamically changing data, and State was carrying actual values and was living exclusively in the context.\n\nNow by putting State directly into Metric, we are mixing static \"type information\" with dynamical values.",
       "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdeb74d4_378ca612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-20T23:16:12Z",
+      "side": 1,
+      "message": "+1 for removing the registry, if it allows us to keep metric objects from the state. Although it might prevent silly mistakes from copy\u0026bara, i\u0027d rather keep metric objects static w/o state.",
+      "parentUuid": "8ac73507_985ba103",
+      "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
