@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8a6e10_bee4650e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-21T01:09:42Z",
+      "side": 1,
+      "message": "As discussed, we are abandoning this one in favour of the new strategy.",
+      "revId": "6291ccc56999caf1c2ff0e391fcac597d8c41f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
