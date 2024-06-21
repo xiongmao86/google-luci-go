@@ -123,6 +123,24 @@
       "parentUuid": "df7dd934_4448943e",
       "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd4d088_e8e095d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-21T21:29:05Z",
+      "side": 1,
+      "message": "thanks, Chan. @vadimsh@chromium.org let us know if we are on the same page.",
+      "parentUuid": "00e2313c_601f034d",
+      "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
