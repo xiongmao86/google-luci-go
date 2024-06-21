@@ -466,7 +466,7 @@ message TaskSlice {
 message SwarmingTaskBackendConfig {
   // Task priority, the lower the more important.
   //
-  // Valid values are between 1 and 255.
+  // Valid values are between 0 and 255.
   int32 priority = 1;
 
   // Maximum delay (in seconds) between bot pings before the bot is considered
