@@ -51,6 +51,24 @@
       "parentUuid": "8ac73507_985ba103",
       "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cca7fd_2fb3db1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T20:12:25Z",
+      "side": 1,
+      "message": "\u003e I also don\u0027t really like associating State directly with Metric. Before this CL we had relatively clean separation of concerns: Registry and Metric were carrying \"type information\" and had no dynamically changing data, and State was carrying actual values and was living exclusively in the context.\n\nThe reason for associating State with Metric, is because I think we want to use a separate state for custom metrics from the standard ones. Also we want to recreate the state if there are changes on the custom metrics during flush (as discussed in https://crrev.com/c/5580928).\n\nI think we didn\u0027t need to associate State with Metric because we only use one state, now with multiple states, it feels natural to add State to Metric.\n\n--------------------\n\nTo leave State out of Metric, I suppose I could add a context containing the state to be part of metric options instead (I don\u0027t want to add context to the function signature since that\u0027ll be a disruptive change). But I don\u0027t really see how that\u0027ll be a better implementation than directly add State in the metric options.",
+      "parentUuid": "fdeb74d4_378ca612",
+      "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
