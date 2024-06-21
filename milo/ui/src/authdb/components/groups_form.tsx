@@ -29,8 +29,8 @@ import Typography from '@mui/material/Typography';
 import { FormControl } from '@mui/material';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { useQuery } from '@tanstack/react-query';
-import { useState, useEffect } from 'react';
-import { GroupsFormList } from '@/authdb/components/groups_form_list';
+import { useState, useEffect, useRef, createRef } from 'react';
+import { GroupsFormList, FormListElement} from '@/authdb/components/groups_form_list';
 
 interface GroupsFormProps {
     name: string;
@@ -71,6 +71,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
   const [owners, setOwners] = useState<string>();
   const [showOwnersEdit, setShowOwnersEdit] = useState<boolean>();
   const [showDescriptionEdit, setShowDescriptionEdit] = useState<boolean>();
+  const childRef = createRef<FormListElement>();
 
   const client = useAuthServiceClient();
     const {
@@ -131,6 +132,10 @@ export function GroupsForm({ name } : GroupsFormProps) {
           }
         });
       }
+    }
+    
+    const submitForm = () => {
+      console.log(childRef.current?.getItems());
     }
 
     if (isLoading) {
@@ -205,10 +210,10 @@ export function GroupsForm({ name } : GroupsFormProps) {
             </TableRow>
           </Table>
         </TableContainer>
-          <GroupsFormList name='Members' initialItems={members}/>
+          <GroupsFormList name='Members' initialItems={members} ref={childRef}/>
           <GroupsFormList name='Globs' initialItems={globs}/>
           <GroupsFormList name='Subgroups' initialItems={subgroups}/>
-          <Button variant="contained" disableElevation style={{width: '15%'}} sx={{mt: 1.5, ml: 1.5}}>
+          <Button variant="contained" disableElevation style={{width: '15%'}} sx={{mt: 1.5, ml: 1.5}} onClick={submitForm}>
             Submit
           </Button>
       </FormControl>
