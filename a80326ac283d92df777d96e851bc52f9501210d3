@@ -159,6 +159,24 @@
       "parentUuid": "6fd4d088_e8e095d3",
       "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be389d19_ade1af06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T23:03:49Z",
+      "side": 1,
+      "message": "I actually once again have a change of mind... Now I think I\u0027ll just abandon this CL and keep registry as it is.\n\n\u003e The only significant downside of removing the registry is that we won\u0027t be able to easily catch bugs when the same metric is reported with different types or fields. \n\nBesides this, another bug we cannot catch would be accidentally reusing the same metric name (with the same type and fields) for 2 metrics: for example in BB build_create_count and build_start_count are both Counters and have the same fields, if the same metric name is used for both metrics by accident, there will not be any error reported or logged, only wrong data - which I believe is what Scott called silly mistakes from copy\u0026paste.",
+      "parentUuid": "d9a5986b_48b30c29",
+      "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
