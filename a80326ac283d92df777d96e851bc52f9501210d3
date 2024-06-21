@@ -141,6 +141,24 @@
       "parentUuid": "00e2313c_601f034d",
       "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a5986b_48b30c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-21T21:36:42Z",
+      "side": 1,
+      "message": "Yes, if we remove the registry then there\u0027s no need to have NewXXXWithOptions method and metrics can be created whenever.\n\nThe state will be passes through the context, as it is passed now.\n\nThe only significant downside of removing the registry is that we won\u0027t be able to easily catch bugs when the same metric is reported with different types or fields. Right now attempting to create such metric will cause a panic during startup (this panics happens when the metric is added to the registry, it panics if there\u0027s already such metric there).\n\nWe have 3 options to deal with this issue when removing the registry:\n1. Ignore it. The inconsistency is data will be caught by ProdX and it will increase our number of errors there.\n2. Detect it in State or during flush and:\n  a) Also panic.\n  b) Ignore one of the points, emit an error in the log.\n  \nI think 2a) is too harsh (since now the panic will happen unreliably, only when incompatible metric points are actually reported at the same time). So I think 2b) would be the best compromise.",
+      "parentUuid": "6fd4d088_e8e095d3",
+      "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
