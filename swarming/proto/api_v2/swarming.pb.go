@@ -1670,7 +1670,7 @@ type SwarmingTaskBackendConfig struct {
 
 	// Task priority, the lower the more important.
 	//
-	// Valid values are between 1 and 255.
+	// Valid values are between 0 and 255.
 	Priority int32 `protobuf:"varint,1,opt,name=priority,proto3" json:"priority,omitempty"`
 	// Maximum delay (in seconds) between bot pings before the bot is considered
 	// dead while running a task.
