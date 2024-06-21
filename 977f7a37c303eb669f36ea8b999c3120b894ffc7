@@ -16,6 +16,116 @@
       "message": "PTAL",
       "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1d1d32_54753012",
+        "filename": "swarming/proto/api_v2/swarming.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-21T00:39:37Z",
+      "side": 1,
+      "message": "this change will be overwritten, the source of truth for this file is still in luci-py: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/proto/api_v2/swarming.proto#469",
+      "range": {
+        "startLine": 469,
+        "startChar": 30,
+        "endLine": 469,
+        "endChar": 31
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293b9106_62a9c29e",
+        "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-21T00:39:37Z",
+      "side": 1,
+      "message": "this is unnecessary complication\n\ngoroutines do not do any RPCs nor some super expensive computations: running them in parallel will not be much faster than serially",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfee035_d91718c7",
+        "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-21T00:39:37Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ffc6e5_36af01b5",
+        "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-21T00:39:37Z",
+      "side": 1,
+      "message": "\u003c\u003d ?\n\nor the error message should be \"between 0 and ...\"",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92c45919_d3598370",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/rpcs/taskbackend_validate_configs.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "\tif p \u003c 1 || p \u003e maxPriority {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
