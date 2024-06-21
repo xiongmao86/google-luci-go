@@ -281,8 +281,9 @@ func TestValidateUpdateInvocationRequest(t *testing.T) {
 				request.Invocation.Instructions = &pb.Instructions{
 					Instructions: []*pb.Instruction{
 						{
-							Id:   "step",
-							Type: pb.InstructionType_STEP_INSTRUCTION,
+							Id:              "step",
+							Type:            pb.InstructionType_STEP_INSTRUCTION,
+							DescriptiveName: "Step Instruction",
 							TargetedInstructions: []*pb.TargetedInstruction{
 								{
 									Targets: []pb.InstructionTarget{
@@ -300,8 +301,9 @@ func TestValidateUpdateInvocationRequest(t *testing.T) {
 							},
 						},
 						{
-							Id:   "test",
-							Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+							Id:              "test",
+							Type:            pb.InstructionType_TEST_RESULT_INSTRUCTION,
+							DescriptiveName: "Test Instruction",
 							TargetedInstructions: []*pb.TargetedInstruction{
 								{
 									Targets: []pb.InstructionTarget{
@@ -333,8 +335,9 @@ func TestValidateUpdateInvocationRequest(t *testing.T) {
 				request.Invocation.Instructions = &pb.Instructions{
 					Instructions: []*pb.Instruction{
 						{
-							Id:   "instruction1",
-							Type: pb.InstructionType_STEP_INSTRUCTION,
+							Id:              "instruction1",
+							Type:            pb.InstructionType_STEP_INSTRUCTION,
+							DescriptiveName: "Step Instruction",
 							TargetedInstructions: []*pb.TargetedInstruction{
 								{
 									Targets: []pb.InstructionTarget{
@@ -937,8 +940,9 @@ func TestUpdateInvocation(t *testing.T) {
 			instructions := &pb.Instructions{
 				Instructions: []*pb.Instruction{
 					{
-						Id:   "step",
-						Type: pb.InstructionType_STEP_INSTRUCTION,
+						Id:              "step",
+						Type:            pb.InstructionType_STEP_INSTRUCTION,
+						DescriptiveName: "Step instruction",
 						TargetedInstructions: []*pb.TargetedInstruction{
 							{
 								Targets: []pb.InstructionTarget{
@@ -956,8 +960,9 @@ func TestUpdateInvocation(t *testing.T) {
 						},
 					},
 					{
-						Id:   "test",
-						Type: pb.InstructionType_TEST_RESULT_INSTRUCTION,
+						Id:              "test",
+						Type:            pb.InstructionType_TEST_RESULT_INSTRUCTION,
+						DescriptiveName: "Test instruction",
 						TargetedInstructions: []*pb.TargetedInstruction{
 							{
 								Targets: []pb.InstructionTarget{
