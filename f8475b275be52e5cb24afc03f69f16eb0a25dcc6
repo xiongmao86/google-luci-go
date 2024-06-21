@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40309e0a_aca503d4",
+        "filename": "analysis/internal/admin/decorator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-21T02:05:55Z",
+      "side": 1,
+      "message": "return an error if it is not allowed?",
+      "fixSuggestions": [
+        {
+          "fixId": "1077eb47_f5b72e7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/admin/decorator.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "// Checks if this call is allowed, returns an error if it is not.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8475b275be52e5cb24afc03f69f16eb0a25dcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
