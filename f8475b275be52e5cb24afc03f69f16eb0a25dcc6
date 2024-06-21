@@ -34,6 +34,24 @@
       ],
       "revId": "f8475b275be52e5cb24afc03f69f16eb0a25dcc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732c9f75_3d5ed069",
+        "filename": "analysis/internal/admin/decorator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-21T04:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40309e0a_aca503d4",
+      "revId": "f8475b275be52e5cb24afc03f69f16eb0a25dcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
