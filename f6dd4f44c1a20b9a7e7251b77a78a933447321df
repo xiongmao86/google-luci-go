@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c89bd32_dd41a9c2",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-21T04:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8383979b_41050c59",
+      "revId": "f6dd4f44c1a20b9a7e7251b77a78a933447321df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323f2510_f999f50b",
@@ -69,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedfb85e_925c3f3b",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-21T04:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323f2510_f999f50b",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "f6dd4f44c1a20b9a7e7251b77a78a933447321df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd26f2f7_b28682b3",
@@ -106,6 +148,30 @@
           ]
         }
       ],
+      "revId": "f6dd4f44c1a20b9a7e7251b77a78a933447321df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c93585d_99a04571",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-21T04:33:19Z",
+      "side": 1,
+      "message": "This is needed to create alias from the nested fields so that it can be mapped to the go struct.",
+      "parentUuid": "cd26f2f7_b28682b3",
+      "range": {
+        "startLine": 160,
+        "startChar": 9,
+        "endLine": 160,
+        "endChar": 147
+      },
       "revId": "f6dd4f44c1a20b9a7e7251b77a78a933447321df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
