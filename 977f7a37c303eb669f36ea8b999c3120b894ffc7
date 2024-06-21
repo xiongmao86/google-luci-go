@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d783e5_ec5268b0",
+        "filename": "swarming/proto/api_v2/swarming.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T22:50:29Z",
+      "side": 1,
+      "message": "Got it. Thanks for confirming.",
+      "parentUuid": "be6e7a68_a610d2a1",
+      "range": {
+        "startLine": 469,
+        "startChar": 30,
+        "endLine": 469,
+        "endChar": 31
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "293b9106_62a9c29e",

@@ -22,6 +22,30 @@
       },
       "revId": "1ef22964f399c1bc554366e3eeaa63c186ca0a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0896a0e_35db163c",
+        "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T22:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d87e7b_6dee0835",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "1ef22964f399c1bc554366e3eeaa63c186ca0a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
