@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cce3f63c_d5b5d96d",
+        "filename": "swarming/proto/api_v2/swarming.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T17:39:21Z",
+      "side": 1,
+      "message": "OK I\u0027ll revert here and make a separate change in luci-py.\n\nI do want to confirm - is 0 a valid value for priority? From https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/server/task_request.py;l\u003d1996 I think it is.",
+      "parentUuid": "4f1d1d32_54753012",
+      "range": {
+        "startLine": 469,
+        "startChar": 30,
+        "endLine": 469,
+        "endChar": 31
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "293b9106_62a9c29e",
         "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-21T00:39:37Z",
       "side": 1,
       "message": "this is unnecessary complication\n\ngoroutines do not do any RPCs nor some super expensive computations: running them in parallel will not be much faster than serially",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34e4c0f_7091e48e",
+        "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T17:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293b9106_62a9c29e",
       "range": {
         "startLine": 64,
         "startChar": 1,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-06-21T00:39:37Z",
       "side": 1,
       "message": "nit: unnecessary",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b5cb17_c3bbe897",
+        "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T17:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcfee035_d91718c7",
       "range": {
         "startLine": 147,
         "startChar": 1,
@@ -124,6 +196,30 @@
           ]
         }
       ],
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30a0d39_cf13a2f3",
+        "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T17:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55ffc6e5_36af01b5",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 7
+      },
       "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
