@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be6e7a68_a610d2a1",
+        "filename": "swarming/proto/api_v2/swarming.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-21T22:33:03Z",
+      "side": 1,
+      "message": "Technically yes, but it will be silently downgraded to 20 unless the caller is in a special group: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/server/task_request.py;l\u003d1904?q\u003dallow_high_priority%20lang:py\u0026ss\u003dchromium",
+      "parentUuid": "cce3f63c_d5b5d96d",
+      "range": {
+        "startLine": 469,
+        "startChar": 30,
+        "endLine": 469,
+        "endChar": 31
+      },
+      "revId": "977f7a37c303eb669f36ea8b999c3120b894ffc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "293b9106_62a9c29e",
         "filename": "swarming/server/rpcs/taskbackend_validate_configs.go",
         "patchSetId": 5
