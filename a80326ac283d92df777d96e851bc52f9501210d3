@@ -87,6 +87,24 @@
       "parentUuid": "89cca7fd_2fb3db1e",
       "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7dd934_4448943e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-21T20:43:14Z",
+      "side": 1,
+      "message": "Just to be clear, `ResetCumulativeMetrics()` can be implemented w/o registry.\n\nIt\u0027d be something like below\n```\nfunc (s *inMemoryStore) ResetCumulativeMetrics(ctx context.Context) {\n    s.dataLock.Lock()\n    defer s.dataLock.Unlock()\n\n    for _, m :\u003d range s.data {\n        if m.ValueType.IsCumulative() {\n            s.Reset(ctx, m)\n        }\n    }\n}\n```\n\n\u003e we want to use a separate state for custom metrics from the standard ones. Also we want to recreate the state if there are changes on the custom metrics during flush\n\nYes, but w/o registry, we can still decouple state from metric objects. Metric objects just describe the metric information, and the state will be managed separately by the application.\n\nif there was no registry in the first place,\n1. custom metrics wouldn\u0027t panic when custom metric objects for the same metric definition are declared multiple times for each of config revisions.\n2. application (i.e., bb in this context) is responsible for setting up the context with an appropriate state, and this is the existing flow. For instance, BB could maintain a tsmon state with dedicated storage for each config revision, and it just needs to set the context with the dedicated tsmon state for a config revision in rpc handlers. Therefore, metric objects could continue being decoupled from State objects.\n\nIn short, this is all because of the global registry which would panic when there are multiple metric objects for a single metric identity, but this restriction conceptually conflicts with what BB needs. That is, BB needs to declare multiple versions of the same metric objects to handle metric definition changes in the config.\n\nSo, if we could keep metric objects being stateless, I\u0027d remove registry. The downside is that it won\u0027t prevent silly mistakes from copy\u0026pasta but well, we need to make a choice, and removing registry seems to be a better decision.",
+      "parentUuid": "f5e2c5bf_0d731576",
+      "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
