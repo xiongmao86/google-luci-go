@@ -292,6 +292,12 @@ func ValidateInstruction(instruction *pb.Instruction) error {
 	if instruction.Type == pb.InstructionType_INSTRUCTION_TYPE_UNSPECIFIED {
 		return errors.Reason("type: unspecified").Err()
 	}
+	if instruction.DescriptiveName == "" {
+		return errors.Reason("descriptive_name: unspecified").Err()
+	}
+	if len(instruction.DescriptiveName) > 100 {
+		return errors.Reason("descriptive_name: bigger than 100 bytes").Err()
+	}
 	targetMap := map[pb.InstructionTarget]bool{}
 	for i, targetedInstruction := range instruction.TargetedInstructions {
 		err := ValidateTargetedInstruction(targetedInstruction, targetMap)
