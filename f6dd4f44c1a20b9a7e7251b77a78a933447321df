@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8383979b_41050c59",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-21T01:22:48Z",
+      "side": 1,
+      "message": "optional: for consideration: should we filter out sources.is_dirty data?",
+      "revId": "f6dd4f44c1a20b9a7e7251b77a78a933447321df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323f2510_f999f50b",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-21T01:22:48Z",
+      "side": 1,
+      "message": "maybe: test_verdicts_with_status (context no longer has low and high latency queries so this name seems more appropriate?)",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4158dd21_ae3205cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/testresults/read_client.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "\t\ttest_verdicts_with_status AS (\n"
+            },
+            {
+              "path": "analysis/internal/testresults/read_client.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\tFROM test_verdicts_with_status\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6dd4f44c1a20b9a7e7251b77a78a933447321df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd26f2f7_b28682b3",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-21T01:22:48Z",
+      "side": 1,
+      "message": "Is this (SELECT ARRAY_AGG(STRUCT()) ... FROM UNNEST(sources.changelists)) still required now we are not merging the two tables and don\u0027t need the type conversion? Does directly using `sources.changelists` work?",
+      "range": {
+        "startLine": 160,
+        "startChar": 9,
+        "endLine": 160,
+        "endChar": 147
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c954b64_81ce11e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/testresults/read_client.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\t\t\tsources.changelists AS Changelists,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6dd4f44c1a20b9a7e7251b77a78a933447321df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
