@@ -69,6 +69,24 @@
       "parentUuid": "fdeb74d4_378ca612",
       "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e2c5bf_0d731576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-21T20:19:37Z",
+      "side": 1,
+      "message": "And about removing registry, I think we\u0027d still need registry by `ResetCumulativeMetrics`. \n\nI think the actual annoying part is the global one. I think we could git rid of that and create/set separate registries with each state (like state has separate stores).",
+      "parentUuid": "89cca7fd_2fb3db1e",
+      "revId": "a80326ac283d92df777d96e851bc52f9501210d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
