@@ -25,6 +25,7 @@ import '@/common/components/instruction_hint';
 import '@/generic_libs/components/pin_toggle';
 import './step_cluster';
 
+import { pairsToPlaceholderDict, toPlaceHolderDict } from '@/common/components/instruction_hint/utils';
 import {
   HideTooltipEventDetail,
   ShowTooltipEventDetail,
@@ -199,6 +200,31 @@ export class BuildPageStepEntryElement
     `;
   }
 
+  private instructionPlaceHolderDataStr() {
+    const build = this.store.buildPage.build!;
+    const tagsDict = pairsToPlaceholderDict(build.data.tags);
+
+    const inputPropertiesDict = toPlaceHolderDict(build.data.input?.properties);
+    const outputPropertiesDict = toPlaceHolderDict(
+      build.data.output?.properties,
+    );
+
+    const result = {
+      build: {
+        id: build.data.id,
+        builder: {
+          project: build.data.builder.project,
+          bucket: build.data.builder.bucket,
+          builder: build.data.builder.builder,
+        },
+        tags: tagsDict,
+        inputProperties: inputPropertiesDict,
+        outputProperties: outputPropertiesDict,
+      },
+    };
+    return JSON.stringify(result);
+  }
+
   connectedCallback() {
     super.connectedCallback();
     this.addDisposer(
@@ -262,6 +288,7 @@ export class BuildPageStepEntryElement
                   '/instructions/' +
                   this.step.instructionID}
                   title="How to reproduce this step"
+                  placeholder-data=${this.instructionPlaceHolderDataStr()}
                 ></milo-instruction-hint>`
               : html``}
             <milo-pin-toggle
