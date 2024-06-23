@@ -32,6 +32,13 @@ export class InstructionHintElement extends ReactLitElement {
         attribute: 'title',
         type: String,
       },
+      placeholderData: {
+        attribute: 'placeholder-data',
+        // We should use type Object or Map here, but somehow it does not work with lit bindings.
+        // So we use string instead.
+        // This is the json-serialized string of the placeholder data.
+        type: String,
+      },
     };
   }
 
@@ -61,6 +68,19 @@ export class InstructionHintElement extends ReactLitElement {
     this.requestUpdate('title', oldVal);
   }
 
+  private _placeholderData = '';
+  get placeholderData() {
+    return this._placeholderData;
+  }
+  set placeholderData(newVal: string) {
+    if (newVal === this._placeholderData) {
+      return;
+    }
+    const oldVal = this._placeholderData;
+    this._placeholderData = newVal;
+    this.requestUpdate('placeholderData', oldVal);
+  }
+
   private cache: EmotionCache | undefined = undefined;
 
   renderReact() {
@@ -79,6 +99,7 @@ export class InstructionHintElement extends ReactLitElement {
         <InstructionHint
           instructionName={this.instructionName}
           title={this.title}
+          placeholderData={JSON.parse(this.placeholderData)}
         />
       </CacheProvider>
     );

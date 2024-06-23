@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { StringPair } from '@/common/services/common';
 import {
   Instruction,
   InstructionTarget,
@@ -40,4 +41,27 @@ export function targetedInstructionMap(
     [...map.entries()].sort(([target1], [target2]) => target1 - target2),
   );
   return sortedMap;
+}
+
+export function toPlaceHolderDict(data: unknown): { [key: string]: unknown } {
+  const result: { [key: string]: unknown } = {};
+  if (data) {
+    const propertiesArray = Object.entries(data);
+    for (const [key, value] of propertiesArray) {
+      result[key] = value || '';
+    }
+  }
+  return result;
+}
+
+export function pairsToPlaceholderDict(
+  data: readonly StringPair[] | undefined,
+): {
+  [key: string]: unknown;
+} {
+  const result: { [key: string]: string } = {};
+  for (const pair of data || []) {
+    result[pair.key] = pair.value || '';
+  }
+  return result;
 }

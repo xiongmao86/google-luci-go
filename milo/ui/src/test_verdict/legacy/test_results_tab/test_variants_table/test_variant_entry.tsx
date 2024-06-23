@@ -28,6 +28,7 @@ import '@/generic_libs/components/copy_to_clipboard';
 import '@/test_verdict/components/result_entry';
 import '@/common/components/instruction_hint';
 import { MAY_REQUIRE_SIGNIN, OPTIONAL_RESOURCE } from '@/common/common_tags';
+import { pairsToPlaceholderDict, toPlaceHolderDict } from '@/common/components/instruction_hint/utils';
 import {
   VARIANT_STATUS_CLASS_MAP,
   VARIANT_STATUS_ICON_MAP,
@@ -263,6 +264,23 @@ export class TestVariantEntryElement
     return this.columnGetters.map((fn) => fn(this.variant));
   }
 
+  @computed
+  private get instructionPlaceHolderDataStr() {
+    const metadataDict = toPlaceHolderDict(this.variant.testMetadata);
+    const variantDict = toPlaceHolderDict(this.variant.variant?.def);
+    const resultBundle = this.variant.results || [];
+    const tagDict = pairsToPlaceholderDict(resultBundle[0].result.tags);
+    const result = {
+      test: {
+        id: this.variant.testId,
+        metadata: metadataDict,
+        variant: variantDict,
+        tags: tagDict,
+      },
+    };
+    return JSON.stringify(result);
+  }
+
   constructor() {
     super();
     makeObservable(this);
@@ -373,6 +391,7 @@ export class TestVariantEntryElement
               ? html`<milo-instruction-hint
                   instruction-name=${this.variant.instruction?.instruction}
                   title="How to reproduce this test result"
+                  placeholder-data=${this.instructionPlaceHolderDataStr}
                 ></milo-instruction-hint>`
               : html``}
             <milo-copy-to-clipboard
