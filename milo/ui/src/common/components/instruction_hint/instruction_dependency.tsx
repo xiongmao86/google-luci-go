@@ -16,12 +16,15 @@ import { AlertTitle, Typography } from '@mui/material';
 import Alert from '@mui/material/Alert';
 import { useState } from 'react';
 
+import { renderMarkdown } from '@/common/tools/markdown/utils';
 import {
   ExpandableEntry,
   ExpandableEntryBody,
   ExpandableEntryHeader,
 } from '@/generic_libs/components/expandable_entry';
 import { InstructionDependencyChain_Node } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+
+import { SanitizedHtml } from '../sanitized_html';
 
 export interface InstructionDependencyProps {
   readonly dependencyNode: InstructionDependencyChain_Node;
@@ -53,10 +56,20 @@ export function InstructionDependency({
             component="span"
             sx={{ color: 'var(--default-text-color)' }}
           >
-            {dependencyNode.content}
+            <SanitizedHtml
+              html={resolveMustacheMarkdown(dependencyNode.content)}
+            />
           </Typography>
         )}
       </ExpandableEntryBody>
     </ExpandableEntry>
   );
+}
+
+function resolveMustacheMarkdown(content: string | undefined): string {
+  if (content === undefined) {
+    return '';
+  }
+  // TODO: Get query buildbucket data for placeholder data.
+  return renderMarkdown(content || '');
 }
