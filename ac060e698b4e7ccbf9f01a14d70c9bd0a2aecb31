@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6a6ec9e_ce48aaee",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-24T22:19:55Z",
+      "side": 1,
+      "message": "WDYT of allowing both to be independently set? The server logic will make a choice, if both are set. In other words, if both are set, the generated proto config will show both field values.\n\nThe reason is that it\u0027d be easier to clean up configs with tree-status-host later.\nLet\u0027s say that all the known starlark configs have been updated with `status_name`. Then, it\u0027d not be easy to find what starlark files are still having the param, because the generated cfg wouldn\u0027t contain the field values set, when the status_name is set.",
+      "parentUuid": "92a42ee8_fb97e132",
+      "range": {
+        "startLine": 1143,
+        "startChar": 0,
+        "endLine": 1146,
+        "endChar": 100
+      },
+      "revId": "ac060e698b4e7ccbf9f01a14d70c9bd0a2aecb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39907eea_3eb9c7f2",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
         "patchSetId": 2
@@ -90,6 +114,29 @@
         "startChar": 27,
         "endLine": 102,
         "endChar": 44
+      },
+      "revId": "ac060e698b4e7ccbf9f01a14d70c9bd0a2aecb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130c79a0_796e6ffd",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-24T22:19:55Z",
+      "side": 1,
+      "message": "It looks like all params without trailing `Required` are considered as Optional params.\n\nFor instance, if I take a look at https://screenshot.googleplex.com/7zNHTgU4q9cWz6R, all options, except for `watch` are categorized as Optional.\n\nSo...I\u0027d remove this trailing tag. The doc string of other optional params in this function don\u0027t have it either.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
       },
       "revId": "ac060e698b4e7ccbf9f01a14d70c9bd0a2aecb31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
