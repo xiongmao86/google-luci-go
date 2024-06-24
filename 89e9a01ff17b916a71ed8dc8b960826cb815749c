@@ -16,6 +16,70 @@
       "message": "@meiring@google.com: It seems vote was reset after the new patchset. Would you mind +1 again? Thannk you",
       "revId": "89e9a01ff17b916a71ed8dc8b960826cb815749c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9934072b_466419e3",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T23:30:05Z",
+      "side": 1,
+      "message": "optional: nit: if we are going to have Instructions.Name set when instructions are returned as part of the Invocation record in GetInvocation, then it should also be set in the response to CreateInvocation and UpdateInvocation, as these too return the created/updated resource.",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ae01bd1_84586f91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/invocations/read.go",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tinv.Instructions \u003d instructionutil.InstructionsWithNames(inv.Instructions, id.String())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89e9a01ff17b916a71ed8dc8b960826cb815749c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6daf19b_a61850d8",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T23:30:05Z",
+      "side": 1,
+      "message": "See comment above",
+      "range": {
+        "startLine": 368,
+        "startChar": 23,
+        "endLine": 368,
+        "endChar": 26
+      },
+      "revId": "89e9a01ff17b916a71ed8dc8b960826cb815749c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
