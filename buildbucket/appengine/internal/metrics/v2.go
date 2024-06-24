@@ -15,6 +15,7 @@
 package metrics
 
 import (
+	"fmt"
 	"math"
 
 	"go.chromium.org/luci/common/tsmon/distribution"
@@ -23,9 +24,37 @@ import (
 	"go.chromium.org/luci/common/tsmon/types"
 
 	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
+	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
+func stringsToFields(fieldStrings []string) []field.Field {
+	fields := make([]field.Field, len(fieldStrings))
+	for i, s := range fieldStrings {
+		fields[i] = field.String(s)
+	}
+	return fields
+}
+
+func generateBaseFields(base pb.CustomBuildMetricBase) []field.Field {
+	fieldStrings, ok := BaseFields[base]
+	if !ok {
+		panic(fmt.Sprintf("invalid base %s", base.String()))
+	}
+	return stringsToFields(fieldStrings)
+}
+
 var (
+	BaseFields = map[pb.CustomBuildMetricBase][]string{
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT:                     []string{"status"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED:                   []string{"experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED:                   []string{"experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED:                 []string{"status", "experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS:           []string{"status", "experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS:             []string{"status", "experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS:      []string{"experiments"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT: []string{"status"},
+		pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED:         nil,
+	}
 	opt = &metric.Options{
 		TargetType: (&bbmetrics.BuilderTarget{}).Type(),
 	}
