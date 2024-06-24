@@ -43,3 +43,38 @@ message EchoResponse {
   // The message, which was provided in the request.
   string message = 1;
 }
+
+message File {
+  // Name of the file.
+  optional string file_name = 1;
+  // Functions that are part of the file.
+  repeated string function_name = 2;
+
+  // Builder contains the builder name, architecture, and OS.
+  // Includes the test suites that are part of the builder.
+  message Builder {
+    // Name of the builder.
+    optional string builder_name = 1;
+    // Architecture of the builder.
+    optional string architecture = 2;
+    // OS of the builder.
+    optional string os = 3;
+    // Test suites that are part of the builder.
+    repeated string test_suites = 4;
+  }
+
+  // Builders that are part of the file.
+  repeated Builder builder = 3;
+}
+
+message CoverageMappingQuery {
+  // Source file name to query against.
+  string file_name = 1;
+  // Builder name to query against.
+  string builder_name = 2;
+}
+
+message CoverageMappingResponse {
+  // Matching Test Suites based on File and Builder.
+  repeated string test_suite_names = 1;
+}
