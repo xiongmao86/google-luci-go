@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a42ee8_fb97e132",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-06-24T22:00:41Z",
+      "side": 1,
+      "message": "nit: Add a check that they weren\u0027t both set.",
+      "range": {
+        "startLine": 1143,
+        "startChar": 0,
+        "endLine": 1146,
+        "endChar": 100
+      },
+      "revId": "ac060e698b4e7ccbf9f01a14d70c9bd0a2aecb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39907eea_3eb9c7f2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-06-24T22:00:41Z",
+      "side": 1,
+      "message": "`will not be submitted`?",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 44
+      },
+      "revId": "ac060e698b4e7ccbf9f01a14d70c9bd0a2aecb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
