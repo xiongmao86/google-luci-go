@@ -113,6 +113,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2253bc4e_72044f2c",
+        "filename": "resultdb/internal/services/recorder/create_invocation_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-24T23:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d91dba7_49684009",
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "894dff2e_e0f0f93d",
@@ -126,6 +144,30 @@
       "writtenOn": "2024-06-24T05:18:34Z",
       "side": 1,
       "message": "optional: extract as constant to be consistent with other code above.",
+      "range": {
+        "startLine": 298,
+        "startChar": 39,
+        "endLine": 298,
+        "endChar": 42
+      },
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b392ed7_de88204c",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-24T23:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "894dff2e_e0f0f93d",
       "range": {
         "startLine": 298,
         "startChar": 39,
@@ -159,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed45d774_4fd7c873",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-24T23:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee73623_34908f79",
+      "range": {
+        "startLine": 299,
+        "startChar": 42,
+        "endLine": 299,
+        "endChar": 53
+      },
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6848fb1_fdc1d924",
@@ -172,6 +238,30 @@
       "writtenOn": "2024-06-24T05:18:34Z",
       "side": 1,
       "message": "optional: rename to title ?",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bcce6b_d254a5cc",
+        "filename": "resultdb/proto/v1/instruction.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-24T23:00:58Z",
+      "side": 1,
+      "message": "Actually I prefer the name descriptive_name, the reason is that we may decide to display it like \"Dependency: \u003cdescriptive_name\u003e\", I think if we use \"title\", it may suggest that it will be displayed as standalone.",
+      "parentUuid": "b6848fb1_fdc1d924",
       "range": {
         "startLine": 67,
         "startChar": 9,
