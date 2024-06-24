@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e47f62_a218c0c7",
+        "filename": "analysis/internal/services/backfill/backfill.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-24T04:45:30Z",
+      "side": 1,
+      "message": "TIMESTAMP_ADD(@partitionDay, INTERVAL 3 DAY) \u003c partition_time?",
+      "fixSuggestions": [
+        {
+          "fixId": "4c176533_040da2db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/backfill/backfill.go",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tWHERE TIMESTAMP_ADD(@partitionDay, INTERVAL 3 DAY) \u003c partition_time AND partition_time \u003e\u003d @partitionDay\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea2c35d4ba617f9df6ee3b48cfbb4863637aff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
