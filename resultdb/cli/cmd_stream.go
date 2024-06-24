@@ -126,7 +126,7 @@ func cmdStream(p Params) *subcommands.Command {
 				It must start with "//".
 			`))
 			r.Flags.Var(flag.StringPairs(r.tags), "tag", text.Doc(`
-				Tag to add to every test result in "key:value" format.
+				Tag to add to every associated invocation and test result in "key:value" format.
 				A key can be repeated.
 			`))
 			r.Flags.BoolVar(&r.coerceNegativeDuration, "coerce-negative-duration",
@@ -611,6 +611,7 @@ func (r *streamRun) createInvocation(ctx context.Context, realm string) (ret luc
 		InvocationId: invID,
 		Invocation: &pb.Invocation{
 			Realm: realm,
+			Tags: r.tags,
 		},
 	}, grpc.Header(&md))
 	if err != nil {
