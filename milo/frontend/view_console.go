@@ -31,9 +31,11 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/caching/layered"
 	"go.chromium.org/luci/server/router"
@@ -47,6 +49,7 @@ import (
 	"go.chromium.org/luci/milo/internal/projectconfig"
 	"go.chromium.org/luci/milo/internal/utils"
 	projectconfigpb "go.chromium.org/luci/milo/proto/projectconfig"
+	tspb "go.chromium.org/luci/tree_status/proto/v1"
 )
 
 func logTimer(c context.Context, message string) func() {
@@ -279,7 +282,42 @@ var treeStatusCache = layered.RegisterCache(layered.Parameters[*ui.TreeStatus]{
 
 // getTreeStatus returns the current tree status from the chromium-status app.
 // This never errors, instead it constructs a fake purple TreeStatus
-func getTreeStatus(c context.Context, host string) *ui.TreeStatus {
+// Host is the url of an old style chromium-sttus host.
+// Name is the nameof the tree in the LUCI Tree Status service.
+// If both name and host are provided, host will be ignored.
+func getTreeStatus(c context.Context, host string, name string) *ui.TreeStatus {
+	if name != "" {
+		status, err := treeStatusCache.GetOrCreate(c, name, func() (v *ui.TreeStatus, exp time.Duration, err error) {
+			luciTreeStatusHost := "luci-tree-status.appspot.com"
+			client, err := NewTreeStatusClient(c, luciTreeStatusHost)
+			if err != nil {
+				return nil, 0, errors.Annotate(err, "creating tree status client").Err()
+			}
+			response, err := client.GetStatus(c, &tspb.GetStatusRequest{Name: fmt.Sprintf("trees/%s/status/latest", name)})
+			if err != nil {
+				return nil, 0, errors.Annotate(err, "calling GetStatus").Err()
+			}
+			out := &ui.TreeStatus{
+				Username:        response.CreateUser,
+				GeneralState:    ui.TreeStatusState(response.GeneralState.String()),
+				Date:            response.CreateTime.AsTime().Format("2006-01-02T15:04:05.999999"),
+				Message:         response.Message,
+				CanCommitFreely: response.GeneralState == tspb.GeneralState_OPEN,
+			}
+			return out, 30 * time.Second, nil
+		})
+
+		if err != nil {
+			// Generate a fake tree status.
+			logging.WithError(err).Errorf(c, "loading tree status")
+			status = &ui.TreeStatus{
+				GeneralState: "maintenance",
+				Message:      "could not load tree status",
+			}
+		}
+		return status
+	}
+	// TODO: Delete this after migrating configs.
 	q := url.Values{}
 	q.Add("format", "json")
 	url := (&url.URL{
@@ -306,6 +344,23 @@ func getTreeStatus(c context.Context, host string) *ui.TreeStatus {
 	}
 
 	return status
+}
+
+func NewTreeStatusClient(ctx context.Context, luciTreeStatusHost string) (tspb.TreeStatusClient, error) {
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, err
+	}
+	rpcOpts := prpc.DefaultOptions()
+	rpcOpts.Insecure = lhttp.IsLocalHost(luciTreeStatusHost)
+	prpcClient := &prpc.Client{
+		C:                     &http.Client{Transport: t},
+		Host:                  luciTreeStatusHost,
+		Options:               rpcOpts,
+		MaxConcurrentRequests: 100,
+	}
+
+	return tspb.NewTreeStatusPRPCClient(prpcClient), nil
 }
 
 var oncallDataCache = layered.RegisterCache(layered.Parameters[*ui.Oncall]{
@@ -426,10 +481,14 @@ func consoleHeader(c context.Context, project string, header *projectconfigpb.He
 			}
 			return nil
 		}
-		if header.TreeStatusHost != "" {
+		if header.TreeStatusHost != "" || header.TreeName != "" {
 			ch <- func() error {
-				treeStatus = getTreeStatus(c, header.TreeStatusHost)
-				treeStatus.URL = &url.URL{Scheme: "https", Host: header.TreeStatusHost}
+				treeStatus = getTreeStatus(c, header.TreeStatusHost, header.TreeName)
+				if header.TreeName != "" {
+					treeStatus.URL = &url.URL{Scheme: "https", Path: "/ui/labs/tree-status/" + header.TreeName}
+				} else {
+					treeStatus.URL = &url.URL{Scheme: "https", Host: header.TreeStatusHost}
+				}
 				return nil
 			}
 		}

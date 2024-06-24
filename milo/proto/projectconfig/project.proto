@@ -156,10 +156,19 @@ message Header {
   // ConsoleGroups are groups of console summaries, each optionally named.
   repeated ConsoleSummaryGroup console_groups = 3;
 
+  // DEPRECATED: Use tree_name instead.
   // TreeStatusHost is the hostname of the chromium-status instance where
   // the tree status of this console is hosted.  If provided, this will appear
   // as the bar at the very top of the page.
+  // If tree_name is also set, tree_name will take precedence and this value will be ignored.
   string tree_status_host = 4;
+
+  // TreeName is the name of the tree status tree where
+  // the tree status of this console is hosted.  If provided, this will appear
+  // as the bar at the very top of the page.
+  // If tree_status_host is also set, this value will take precedence.
+  string tree_name = 6;
+
 
   // Id is a reference to the header.
   string id = 5;
