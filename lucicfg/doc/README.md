@@ -2299,27 +2299,7 @@ This optional rule can be used to set global CQ parameters that apply to all
 ### luci.cq_group {#luci.cq-group}
 
 ```python
-luci.cq_group(
-    # Required arguments.
-    watch,
-
-    # Optional arguments.
-    name = None,
-    acls = None,
-    allow_submit_with_open_deps = None,
-    allow_owner_if_submittable = None,
-    trust_dry_runner_deps = None,
-    allow_non_owner_dry_runner = None,
-    tree_status_host = None,
-    retry_config = None,
-    cancel_stale_tryjobs = None,
-    verifiers = None,
-    additional_modes = None,
-    user_limits = None,
-    user_limit_default = None,
-    post_actions = None,
-    tryjob_experiments = None,
-)
+luci.cq_group()
 ```
 
 
@@ -2337,24 +2317,6 @@ See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cv/#l
 follow instructions at http://go/luci/cv/gerrit-pubsub to ensure that
 pub/sub integration is enabled for the Gerrit host.
 
-#### Arguments {#luci.cq-group-args}
-
-* **name**: a human- and machine-readable name this CQ group. Must be unique within this project. This is used in messages posted to users and in monitoring data. Must match regex `^[a-zA-Z][a-zA-Z0-9_-]*$`.
-* **watch**: either a single [cq.refset(...)](#cq.refset) or a list of [cq.refset(...)](#cq.refset) (one per repo), defining what set of refs the CQ should monitor for pending CLs. Required.
-* **acls**: list of [acl.entry(...)](#acl.entry) objects with ACLs specific for this CQ group. Only `acl.CQ_*` roles are allowed here. By default ACLs are inherited from [luci.project(...)](#luci.project) definition. At least one `acl.CQ_COMMITTER` entry should be provided somewhere (either here or in [luci.project(...)](#luci.project)).
-* **allow_submit_with_open_deps**: controls how a CQ full run behaves when the current Gerrit CL has open dependencies (not yet submitted CLs on which *this* CL depends). If set to False (default), the CQ will abort a full run attempt immediately if open dependencies are detected. If set to True, then the CQ will not abort a full run, and upon passing all other verifiers, the CQ will attempt to submit the CL regardless of open dependencies and whether the CQ verified those open dependencies. In turn, if the Gerrit project config allows this, Gerrit will submit all dependent CLs first and then this CL.
-* **allow_owner_if_submittable**: allow CL owner to trigger CQ after getting `Code-Review` and other approvals regardless of `acl.CQ_COMMITTER` or `acl.CQ_DRY_RUNNER` roles. Only `cq.ACTION_*` are allowed here. Default is `cq.ACTION_NONE` which grants no additional permissions. CL owner is user owning a CL, i.e. its first patchset uploader, not to be confused with OWNERS files. **WARNING**: using this option is not recommended if you have sticky `Code-Review` label because this allows a malicious developer to upload a good looking patchset at first, get code review approval, and then upload a bad patchset and CQ it right away.
-* **trust_dry_runner_deps**: consider CL dependencies that are owned by members of the `acl.CQ_DRY_RUNNER` role as trusted, even if they are not approved. By default, unapproved dependencies are only trusted if they are owned by members of the `acl.CQ_COMMITER` role. This allows CQ dry run on CLs with unapproved dependencies owned by members of `acl.CQ_DRY_RUNNER` role.
-* **allow_non_owner_dry_runner**: allow members of the `acl.CQ_DRY_RUNNER` role to trigger DRY_RUN CQ on CLs that are owned by someone else, if all the CL dependencies are trusted.
-* **tree_status_host**: a hostname of the project tree status app (if any). It is used by the CQ to check the tree status before committing a CL. If the tree is closed, then the CQ will wait until it is reopened.
-* **retry_config**: a new [cq.retry_config(...)](#cq.retry-config) struct or one of `cq.RETRY_*` constants that define how CQ should retry failed builds. See [CQ](#cq-doc) for more info. Default is `cq.RETRY_TRANSIENT_FAILURES`.
-* **cancel_stale_tryjobs**: unused anymore, but kept for backward compatibility.
-* **verifiers**: a list of [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) specifying what checks to run on a pending CL. See [luci.cq_tryjob_verifier(...)](#luci.cq-tryjob-verifier) for all details. As a shortcut, each entry can also either be a dict or a string. A dict is an alias for `luci.cq_tryjob_verifier(**entry)` and a string is an alias for `luci.cq_tryjob_verifier(builder = entry)`.
-* **additional_modes**: either a single [cq.run_mode(...)](#cq.run-mode) or a list of [cq.run_mode(...)](#cq.run-mode) defining additional run modes supported by this CQ group apart from standard DRY_RUN and FULL_RUN. If specified, CQ will create the Run with the first mode for which triggering conditions are fulfilled. If there is no such mode, CQ will fallback to standard DRY_RUN or FULL_RUN.
-* **user_limits**: a list of [cq.user_limit(...)](#cq.user-limit) or None. **WARNING**: Please contact luci-eng@ before setting this param. They specify per-user limits/quotas for given principals. At the time of a Run start, CV looks up and applies the first matching [cq.user_limit(...)](#cq.user-limit) to the Run, and postpones the start if limits were reached already. If none of the user_limit(s) were applicable, `user_limit_default` will be applied instead. Each [cq.user_limit(...)](#cq.user-limit) must specify at least one user or group.
-* **user_limit_default**: [cq.user_limit(...)](#cq.user-limit) or None. **WARNING*:: Please contact luci-eng@ before setting this param. If none of limits in `user_limits` are applicable and `user_limit_default` is not specified, the user is granted unlimited runs and tryjobs. `user_limit_default` must not specify users and groups.
-* **post_actions**: a list of post actions or None. Please refer to cq.post_action_* for all the available post actions. e.g., [cq.post_action_gerrit_label_votes(...)](#cq.post-action-gerrit-label-votes)
-* **tryjob_experiments**: a list of [cq.tryjob_experiment(...)](#cq.tryjob-experiment) or None. The experiments will be enabled when launching Tryjobs if condition is met.
 
 
 
