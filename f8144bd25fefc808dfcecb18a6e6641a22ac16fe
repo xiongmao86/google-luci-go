@@ -1,0 +1,185 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0c8f87_d326ad3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T05:18:34Z",
+      "side": 1,
+      "message": "Looks good, thanks for addressing the issue with the missing resource name.",
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d91dba7_49684009",
+        "filename": "resultdb/internal/services/recorder/create_invocation_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T05:18:34Z",
+      "side": 1,
+      "message": "On the storage write path (in create/update invocation), should we ignoring and dropping the provided instruction name (if any)?\n\nAt the moment, it seems we persist the user-provided value to Spanner (which is not validated and could have any length).\n\nFrankly, I would be OK to provide a validation error if someone tries to set the instruction name in a create/update Invocation call, but https://google.aip.dev/133 says for Create RPCs \"The name field on the resource must be ignored.\" Even though that is technically only for the case the resource being created is at the top-level, not necessarily in a nested collection, it seems persuasive.",
+      "fixSuggestions": [
+        {
+          "fixId": "de2408b1_0450e56b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/recorder/create_invocation_test.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/recorder/create_invocation_test.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/recorder/create_invocation_test.go",
+              "range": {
+                "startLine": 385,
+                "startChar": 0,
+                "endLine": 465,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/internal/services/recorder/create_invocation_test.go",
+              "range": {
+                "startLine": 554,
+                "startChar": 0,
+                "endLine": 555,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tId:              \"step\",\n"
+            },
+            {
+              "path": "resultdb/internal/services/recorder/create_invocation_test.go",
+              "range": {
+                "startLine": 567,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tId:                   \"test\",\n"
+            },
+            {
+              "path": "resultdb/internal/services/recorder/create_invocation_test.go",
+              "range": {
+                "startLine": 573,
+                "startChar": 0,
+                "endLine": 574,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tSo(err, ShouldErrLike, `instructions: instructions[1]: id: \"test\" is re-used at index 0`)\n"
+            },
+            {
+              "path": "resultdb/internal/services/recorder/create_invocation_test.go",
+              "range": {
+                "startLine": 742,
+                "startChar": 0,
+                "endLine": 743,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894dff2e_e0f0f93d",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T05:18:34Z",
+      "side": 1,
+      "message": "optional: extract as constant to be consistent with other code above.",
+      "range": {
+        "startLine": 298,
+        "startChar": 39,
+        "endLine": 298,
+        "endChar": 42
+      },
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee73623_34908f79",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T05:18:34Z",
+      "side": 1,
+      "message": "optional: nit: exceeds (terminology consistent with other errors above)",
+      "range": {
+        "startLine": 299,
+        "startChar": 42,
+        "endLine": 299,
+        "endChar": 53
+      },
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6848fb1_fdc1d924",
+        "filename": "resultdb/proto/v1/instruction.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T05:18:34Z",
+      "side": 1,
+      "message": "optional: rename to title ?",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "f8144bd25fefc808dfcecb18a6e6641a22ac16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
