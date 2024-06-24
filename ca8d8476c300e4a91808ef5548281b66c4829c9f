@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84eb0232_7572b6a9",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T05:22:40Z",
+      "side": 1,
+      "message": "Please run `go generate` in this directory and add the generated files before submitting this CL.",
+      "revId": "ca8d8476c300e4a91808ef5548281b66c4829c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9357e437_8c8bf910",
         "filename": "resultdb/proto/v1/experiments.proto",
         "patchSetId": 1
