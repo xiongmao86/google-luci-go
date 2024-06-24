@@ -43,3 +43,27 @@ message EchoResponse {
   // The message, which was provided in the request.
   string message = 1;
 }
+
+message File {
+  // Name of the file.
+  string file_name = 1;
+  // Functions that are part of the file.
+  // Max 50 KB worth of function names as measured.
+  repeated string function_name = 2;
+
+  // Builder contains the builder name, architecture, and OS.
+  // Includes the test suites that are part of the builder.
+  message Builder {
+    // Name of the builder.
+    string builder_name = 1;
+    // Architecture of the builder.
+    string architecture = 2;
+    // OS of the builder.
+    string os = 3;
+    // Test suites that are part of the builder.
+    repeated string test_suites = 4;
+  }
+
+  // Builders that are part of the file.
+  repeated Builder builder = 3;
+}
