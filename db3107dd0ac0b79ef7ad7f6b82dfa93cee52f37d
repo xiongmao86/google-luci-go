@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "711b49ca_360e78e0",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-24T21:42:39Z",
+      "side": 1,
+      "message": "oops. I think the doc was badly formatted before. fxied.",
+      "parentUuid": "deb835fe_f1ee8781",
+      "range": {
+        "startLine": 2302,
+        "startChar": 0,
+        "endLine": 2302,
+        "endChar": 15
+      },
+      "revId": "db3107dd0ac0b79ef7ad7f6b82dfa93cee52f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c912c457_78bcb9cb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-24T21:31:32Z",
       "side": 1,
       "message": "While I believe that this is fine, can you confirm that the character set of `hostname()` is the set that Milo allows?",
+      "range": {
+        "startLine": 232,
+        "startChar": 37,
+        "endLine": 232,
+        "endChar": 45
+      },
+      "revId": "db3107dd0ac0b79ef7ad7f6b82dfa93cee52f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ed7d88_4ce4f69c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-06-24T21:42:39Z",
+      "side": 1,
+      "message": "crap. bad copy pasting...",
+      "parentUuid": "c912c457_78bcb9cb",
       "range": {
         "startLine": 232,
         "startChar": 37,
