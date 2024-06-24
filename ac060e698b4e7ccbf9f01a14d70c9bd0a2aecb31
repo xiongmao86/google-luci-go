@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce38d983_e497e124",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-24T23:15:35Z",
+      "side": 1,
+      "message": "Never mind. Rob\u0027s suggestion seems to be the best.",
+      "parentUuid": "ad2cdcf9_18100326",
+      "range": {
+        "startLine": 1143,
+        "startChar": 0,
+        "endLine": 1146,
+        "endChar": 100
+      },
+      "revId": "ac060e698b4e7ccbf9f01a14d70c9bd0a2aecb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39907eea_3eb9c7f2",
