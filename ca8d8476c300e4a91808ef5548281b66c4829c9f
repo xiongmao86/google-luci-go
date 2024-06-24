@@ -1,0 +1,133 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9357e437_8c8bf910",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T03:44:36Z",
+      "side": 1,
+      "message": "We generally do not use \u0027optional\u0027 in ResultDB API surface unless field presence detection is required.\n\nIn this case, both an unspecified field and and empty field I expect will be invalid, so the optionality simply creates more permutations to deal with.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d2d76230_389496cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  string file_name \u003d 1;\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    string builder_name \u003d 1;\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    string architecture \u003d 2;\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    string os \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca8d8476c300e4a91808ef5548281b66c4829c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f47340be_94aac168",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T03:44:36Z",
+      "side": 1,
+      "message": "Suggest explicitly limiting this to some number, e.g. 50 KB worth of function name.\n\nServer responses have a maximum total size, as do Spanner cells (10 MB from memory). Setting explicit limits will make clear to clients what they can/cannot do and allow reasoning about what server implementations are suitable, where pagination is needed, etc.",
+      "fixSuggestions": [
+        {
+          "fixId": "86e8f79c_4716af3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  // Max 50 KB worth of function names as measured.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca8d8476c300e4a91808ef5548281b66c4829c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f467947_79d22666",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T03:44:36Z",
+      "side": 1,
+      "message": "see note about optional",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "ca8d8476c300e4a91808ef5548281b66c4829c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
