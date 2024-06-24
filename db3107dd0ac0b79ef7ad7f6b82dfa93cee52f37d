@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb835fe_f1ee8781",
+        "filename": "lucicfg/doc/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-24T21:31:32Z",
+      "side": 1,
+      "message": "do you know how the changes on this doc are made? I wonder why all params are removed.",
+      "range": {
+        "startLine": 2302,
+        "startChar": 0,
+        "endLine": 2302,
+        "endChar": 15
+      },
+      "revId": "db3107dd0ac0b79ef7ad7f6b82dfa93cee52f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c912c457_78bcb9cb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-24T21:31:32Z",
+      "side": 1,
+      "message": "While I believe that this is fine, can you confirm that the character set of `hostname()` is the set that Milo allows?",
+      "range": {
+        "startLine": 232,
+        "startChar": 37,
+        "endLine": 232,
+        "endChar": 45
+      },
+      "revId": "db3107dd0ac0b79ef7ad7f6b82dfa93cee52f37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
