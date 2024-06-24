@@ -34,6 +34,24 @@
       ],
       "revId": "ea2c35d4ba617f9df6ee3b48cfbb4863637aff9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6eeff9d_29851ca2",
+        "filename": "analysis/internal/services/backfill/backfill.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-24T04:46:53Z",
+      "side": 1,
+      "message": "Negative, we want to bound partition time by partitionDay + 3 days (on the upper side) and partitionDay (on the lower side).\nIf we lower-bound by partitionDay + 3, then the second part of the AND is redundant.",
+      "parentUuid": "59e47f62_a218c0c7",
+      "revId": "ea2c35d4ba617f9df6ee3b48cfbb4863637aff9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
