@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0631a0e8_2cc4cd76",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T00:08:02Z",
+      "side": 1,
+      "message": "I think CreateInvocation already returned the name. I\u0027ve updated the UpdateInvocation.",
+      "parentUuid": "9934072b_466419e3",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 89
+      },
+      "revId": "89e9a01ff17b916a71ed8dc8b960826cb815749c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6daf19b_a61850d8",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-06-24T23:30:05Z",
       "side": 1,
       "message": "See comment above",
+      "range": {
+        "startLine": 368,
+        "startChar": 23,
+        "endLine": 368,
+        "endChar": 26
+      },
+      "revId": "89e9a01ff17b916a71ed8dc8b960826cb815749c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987e99b3_d5625fc0",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T00:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6daf19b_a61850d8",
       "range": {
         "startLine": 368,
         "startChar": 23,
