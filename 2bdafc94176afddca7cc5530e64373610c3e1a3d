@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c769445d_9e924ca6",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-25T05:25:44Z",
+      "side": 1,
+      "message": "Can this TODO be fixed now? If yes, happy to have that in a separate CL.",
+      "revId": "2bdafc94176afddca7cc5530e64373610c3e1a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f49901_836fafa7",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-25T05:25:44Z",
+      "side": 1,
+      "message": "e.PresubmitResult.CreationTime? \nI guess this doesn\u0027t matter too much as we don\u0027t ingestion task with no invocation anyway.",
+      "fixSuggestions": [
+        {
+          "fixId": "9225ca5f_32deb436",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/ingestion/join/join.go",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 488,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tPartitionTime: e.PresubmitResult.CreationTime,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2bdafc94176afddca7cc5530e64373610c3e1a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
