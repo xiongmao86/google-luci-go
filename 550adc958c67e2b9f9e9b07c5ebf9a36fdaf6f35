@@ -81,6 +81,24 @@
       ],
       "revId": "550adc958c67e2b9f9e9b07c5ebf9a36fdaf6f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c730e7_81da0433",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-25T07:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e8f10a_6a8a3831",
+      "revId": "550adc958c67e2b9f9e9b07c5ebf9a36fdaf6f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
