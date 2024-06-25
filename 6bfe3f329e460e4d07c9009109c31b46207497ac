@@ -16,6 +16,219 @@
       "message": "PTAL.\n\nI separated this CL into 2:\n- This CL only has the logic to create custom metrics from scratch.\n- https://crrev.com/c/5623610 adds the Report/Flush functions and the logic to update/recreate custom metrics.",
       "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cca4c4_b29bc15a",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "it is unused it, but generally looks weird since it returns a map, but doesn\u0027t return a mutex protect it\n\nConsider wrapping access to the map via methods of CustomMetrics and getting rid of this function.",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9c0c57_a76805ea",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "appears to be unused, please add it later when it is used",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4c43a2_6f96ec64",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "Is this still true? How does it handle changes to SettingsCfg then?",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 58
+      },
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8121d289_d78ae308",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "super nit: WithCustomMetrics\n\nNewCustomMetrics is for functions that just create something and return it. \"With...\" is for functions that add stuff into the context.\n\nOr keep NewCustomMetrics as is (making it a pure constructor that doesn\u0027t mess with a context) and make withCustomMetrics public (to explicitly mess with the context).",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854fc74c_d5bd9d89",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "I think this might be dangerous/unexpected. E.g. I\u0027d expect `getCustomMetrics(NewCustomMetrics(...))` to return non-nil, and `tsmon.GetState(NewCustomMetrics(...))` to return an empty tsmon state (instead of the default process-global tsmon state).",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb9b1c12_77bdbc31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/custom.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcba19d_e2b8fe74",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "it may be more readable to use a composite key instead of a map of maps\n\n```\ntype customMetricMapKey struct {\n  base pb.CustomBuildMetricBase\n  name string\n}\n\nmap[customMetricMapKey]CustomMetric\n```\n\nDepends on how the map is iterated (do you need to group by CustomBuildMetricBase?)",
+      "range": {
+        "startLine": 156,
+        "startChar": 84,
+        "endLine": 156,
+        "endChar": 136
+      },
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076aaef4_17b26dcb",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "I thought we wanted to add all default fields as well?",
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09d9194_9511a841",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "nit: this can be a shared global variable, no need to create it each time (IIRC, it does a loop and some computations, no need to redo them)",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 60
+      },
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1188b2_478c6916",
+        "filename": "buildbucket/proto/pb.discovery.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 3201,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-25T22:54:09Z",
+      "side": 1,
+      "message": "This probably shouldn\u0027t be in the CL since it doesn\u0027t touch any proto files.",
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
