@@ -140,6 +140,30 @@
       },
       "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b920d9_4a40f2d6",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-25T03:52:56Z",
+      "side": 1,
+      "message": "Ack. As long as we can do it in a backward compatible way, happy to merge it as is.",
+      "parentUuid": "7df953d0_c43235c7",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
