@@ -14,15 +14,25 @@
 
 import { AlertTitle, Typography } from '@mui/material';
 import Alert from '@mui/material/Alert';
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { SanitizedHtml } from '@/common/components/sanitized_html';
-import { renderMarkdown } from '@/common/tools/markdown/utils';
+import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
+import {
+  pairsToPlaceholderDict,
+  resolveMustacheMarkdown,
+} from '@/common/tools/instruction/instruction_utils';
 import {
   ExpandableEntry,
   ExpandableEntryBody,
   ExpandableEntryHeader,
 } from '@/generic_libs/components/expandable_entry';
+import { Build } from '@/proto/go.chromium.org/luci/buildbucket/proto/build.pb';
+import {
+  BuildsClientImpl,
+  GetBuildRequest,
+} from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
 import { InstructionDependencyChain_Node } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 
 export interface InstructionDependencyProps {
@@ -33,15 +43,43 @@ export function InstructionDependency({
   dependencyNode,
 }: InstructionDependencyProps) {
   const [expanded, setExpanded] = useState(false);
-  // TODO: Perhaps it's better to introduce "descriptive name" for instruction,
-  // instead of using instruction ID.
-  const instructionId = dependencyNode.instructionName.match(
-    /invocations\/[^/]+\/instructions\/([^/]+)/,
-  )?.[1];
+  const match = dependencyNode.instructionName.match(
+    /invocations\/([^/]+)\/instructions\/([^/]+)/,
+  );
+  const instructionID = match ? match[2] : '';
+  const invocationID = match ? match[1] : '';
+  const buildID = buildIDFromInvocationID(invocationID);
+  const displayName = dependencyNode.descriptiveName || instructionID;
+  const fieldMask = Object.freeze([
+    'id',
+    'builder',
+    'input',
+    'output',
+    'tags',
+  ] as const);
+  const client = usePrpcServiceClient({
+    host: SETTINGS.buildbucket.host,
+    ClientImpl: BuildsClientImpl,
+  });
+  const { data } = useQuery({
+    ...client.GetBuild.query(
+      GetBuildRequest.fromPartial({
+        id: buildID,
+        mask: {
+          fields: fieldMask,
+        },
+      }),
+    ),
+    // We only fetch when the dialog is open.
+    enabled:
+      shouldLoadBuild(dependencyNode.content) && buildID !== '' && expanded,
+  });
+  const placeholderData = instructionPlaceHolderData(data);
+
   return (
     <ExpandableEntry expanded={expanded}>
       <ExpandableEntryHeader onToggle={(expanded) => setExpanded(expanded)}>
-        Dependency: {instructionId}
+        Dependency: {displayName}
       </ExpandableEntryHeader>
       <ExpandableEntryBody>
         {dependencyNode.error && (
@@ -56,7 +94,10 @@ export function InstructionDependency({
             sx={{ color: 'var(--default-text-color)' }}
           >
             <SanitizedHtml
-              html={resolveMustacheMarkdown(dependencyNode.content)}
+              html={resolveMustacheMarkdown(
+                dependencyNode.content,
+                placeholderData,
+              )}
             />
           </Typography>
         )}
@@ -65,10 +106,38 @@ export function InstructionDependency({
   );
 }
 
-function resolveMustacheMarkdown(content: string | undefined): string {
-  if (content === undefined) {
-    return '';
+function instructionPlaceHolderData(build: Build | undefined) {
+  if (build === undefined) {
+    return {};
   }
-  // TODO: Get query buildbucket data for placeholder data.
-  return renderMarkdown(content || '');
+  const tagsDict = pairsToPlaceholderDict(build.tags);
+
+  const result = {
+    build: {
+      id: build.id,
+      builder: {
+        project: build.builder?.project,
+        bucket: build.builder?.bucket,
+        builder: build.builder?.builder,
+      },
+      tags: tagsDict,
+      inputProperties: build.input?.properties || {},
+      outputProperties: build.output?.properties || {},
+    },
+  };
+  return result;
+}
+
+function buildIDFromInvocationID(invocationID: string): string {
+  const match = invocationID.match(/^build-(\d+)$/);
+  return match ? match[1] : '';
+}
+
+// A quick way to know if we need to load build from buildbucket.
+// We check for the present of the {{build...}} tag
+function shouldLoadBuild(content: string | undefined): boolean {
+  if (content === undefined) {
+    return false;
+  }
+  return /{{build\..*}}/.test(content);
 }
