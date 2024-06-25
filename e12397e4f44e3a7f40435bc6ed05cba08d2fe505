@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51893be5_3cb4a796",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-25T05:26:38Z",
+      "side": 1,
+      "message": "Rather than overloading the existing flag, should this be a separate flag, e.g. -inv-tag?",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "008eeec3_8a8319c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tTag to add to every associated test result in \"key:value\" format.\n"
+            },
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tr.Flags.Var(flag.StringPairs(r.invTags), \"inv-tag\", text.Doc(`\n\t\t\t\tTag to add to the associated invocation in \"key:value\" format.\n\t\t\t\tA key can be repeated.\n\t\t\t\tCannot be used in conjunction with -tags.\n\t\t\t`))\n"
+            },
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\tinvTags                  strpair.Map\n"
+            },
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 318,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "\tif len(r.tags) \u003e 0 \u0026\u0026 len(r.invTags) \u003e 0 {\n\t\treturn errors.Reason(\"cannot specify both -tags and -inv-tags at the same time\").Err()\n\t}\n"
+            },
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 469,
+                "startChar": 0,
+                "endLine": 470,
+                "endChar": 0
+              },
+              "replacement": "\t\tBaseTags:                pbutil.FromStrpairMap(r.invTags),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e12397e4f44e3a7f40435bc6ed05cba08d2fe505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8332ec_43fa0c5f",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-25T05:26:38Z",
+      "side": 1,
+      "message": "I believe only ChromeOS is using the `-new` flag and therefore executing this path.\n\nMost `rdb stream` usages are uploading to an existing invocation, which may already have tags set. If we are going to do a read-mutate-write rather than nuke the exising tags, then implementation/support for etags in GetInvocation/UpdateInvocation (https://google.aip.dev/154) may be required to do this in a safe (race-free) way.",
+      "range": {
+        "startLine": 614,
+        "startChar": 3,
+        "endLine": 614,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ebef45d1_6855af4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/flag/stringlistflag\"\n"
+            },
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tr.Flags.Var(stringlistflag.FlagArg(r.tags), \"tag\", text.Doc(`\n"
+            },
+            {
+              "path": "resultdb/cli/cmd_stream.go",
+              "range": {
+                "startLine": 613,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tRealm:   realm,\n\t\t\tTags:    pbutil.FromStrpairMap(r.tags),\n\t\t\tSources: \u0026pb.Sources{\n\t\t\t\tGitilesCommit: \u0026pb.GitilesCommit{\n\t\t\t\t\tHost:       \"chromium.googlesource.com\",\n\t\t\t\t\tProject:    \"chromium/src\",\n\t\t\t\t\tRef:        \"refs/heads/main\",\n\t\t\t\t\tCommitHash: \"0883bf5b4d1180f48816133f51525d1f2cd7b1e4\",\n\t\t\t\t},\n\t\t\t},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e12397e4f44e3a7f40435bc6ed05cba08d2fe505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
