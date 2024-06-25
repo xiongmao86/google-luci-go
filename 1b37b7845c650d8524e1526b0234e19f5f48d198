@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf7a9f4_969427dc",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-25T03:10:00Z",
+      "side": 1,
+      "message": "tiny nit: long term we should do some error handling. For now, maybe just log it.\n```\nlogging.warn(...); // or .error\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 14
+      },
+      "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fc6c2c_2ecf0dd7",
+        "filename": "milo/ui/src/common/components/instruction_hint/lit_bindings.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-25T03:10:00Z",
+      "side": 1,
+      "message": "outdated",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82294037_e42eda64",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-25T03:10:00Z",
+      "side": 1,
+      "message": "tag keys can be repeated. This will cause later values of the same key to override the previous value.\nIs this intentional?",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -283,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e40219_8ca9076f",
+        "filename": "milo/ui/src/common/components/instruction_hint/utils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-25T03:10:00Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s keep it as it for now.",
+      "parentUuid": "ea41fa34_13da185a",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e50bec_553ca17d",
