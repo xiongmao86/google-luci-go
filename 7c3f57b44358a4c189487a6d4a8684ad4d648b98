@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5b9163_1e82446a",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:00:15Z",
+      "side": 1,
+      "message": "You are correct. We don\u0027t really need this.",
+      "parentUuid": "acbc1fa0_424d7c05",
+      "range": {
+        "startLine": 207,
+        "startChar": 32,
+        "endLine": 207,
+        "endChar": 49
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ec9894d_23b3e411",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-23T23:26:00Z",
       "side": 1,
       "message": "I think you can use the dot notation to pass in an object.\n```\n.placeholderData\u003d${this.instructionPlaceHolderData}\n```\n\nAlternatively, setting `type: Object` on this property should cause it to automatically parse the JSON string.\n\nBut I haven\u0027t tried either approach with the lit biding.",
+      "range": {
+        "startLine": 291,
+        "startChar": 18,
+        "endLine": 291,
+        "endChar": 74
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d502ca53_643afc1d",
+        "filename": "milo/ui/src/build/legacy/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:00:15Z",
+      "side": 1,
+      "message": "Thank you. It worked.",
+      "parentUuid": "1ec9894d_23b3e411",
       "range": {
         "startLine": 291,
         "startChar": 18,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6562722_88f90479",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:00:15Z",
+      "side": 1,
+      "message": "I am not sure, `Mustache.render()` receives an object as argument. I guess it is ok to have the object here, since it will be passed directly to `Mustache.render`.\n\nI am happy for any suggestion to make the type stricter.",
+      "parentUuid": "e0d8a857_ab3d2d6f",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "524adb5d_a0cae1ce",
         "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-23T23:26:00Z",
       "side": 1,
       "message": "what happens when the content is trying to access a placeholder data that don\u0027t exist? Does it throw?\nIf yes, we probably need to handle the error so a bad template does not break the entire page.",
+      "range": {
+        "startLine": 177,
+        "startChar": 35,
+        "endLine": 177,
+        "endChar": 41
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23ca752_2a9984fa",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:00:15Z",
+      "side": 1,
+      "message": "It will replace that placeholder with empty string, so I don\u0027t think it will throw.\n\nBut I agree to be careful here and just catch the error.",
+      "parentUuid": "524adb5d_a0cae1ce",
       "range": {
         "startLine": 177,
         "startChar": 35,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ee0d0a_cd2869c1",
+        "filename": "milo/ui/src/common/components/instruction_hint/lit_bindings.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2e401f_90a26ad9",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc6ae9a_1a9d6640",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea41fa34_13da185a",
+        "filename": "milo/ui/src/common/components/instruction_hint/utils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:00:15Z",
+      "side": 1,
+      "message": "I tried to change it to StringPair from generated code binding, but the clients calling this function still use the StringPair from \u0027@/common/services/common\u0027, like build.data.tags, and resultBundle[0].result.tags, so this will result in a mismatch.",
+      "parentUuid": "6fc6ae9a_1a9d6640",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e50bec_553ca17d",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-06-23T23:26:00Z",
       "side": 1,
       "message": "We haven\u0027t enforced this yet and there are quite a few places we do this.\nBut generally speaking, we don\u0027t want to do deep imports into a module (anything that has a index.ts).\nThis gives us ability to create inner modules that make heavy assumption on how they are used.\n\nMaybe extract this to a separate module under `@/common/tools`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 59,
+        "endLine": 31,
+        "endChar": 101
+      },
+      "revId": "7c3f57b44358a4c189487a6d4a8684ad4d648b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1abd8a_f5f728ac",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variant_entry.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:00:15Z",
+      "side": 1,
+      "message": "Moved this to @common/tools/instruction",
+      "parentUuid": "89e50bec_553ca17d",
       "range": {
         "startLine": 31,
         "startChar": 59,
