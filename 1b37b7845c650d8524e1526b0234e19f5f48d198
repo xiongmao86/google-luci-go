@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "293ecf82_f95dbf62",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dialog.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf7a9f4_969427dc",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 14
+      },
+      "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66fc6c2c_2ecf0dd7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "def0003a_2d8af95e",
+        "filename": "milo/ui/src/common/components/instruction_hint/lit_bindings.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:48:24Z",
+      "side": 1,
+      "message": "Thanks. Removed.",
+      "parentUuid": "66fc6c2c_2ecf0dd7",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82294037_e42eda64",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-25T03:10:00Z",
       "side": 1,
       "message": "tag keys can be repeated. This will cause later values of the same key to override the previous value.\nIs this intentional?",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "1b37b7845c650d8524e1526b0234e19f5f48d198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df953d0_c43235c7",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-25T03:48:24Z",
+      "side": 1,
+      "message": "Frankly I would only expect the replacement of primitive types (string, int...). For array, my take is that we do not support it (at least for v1). We can add support later if requested.",
+      "parentUuid": "82294037_e42eda64",
       "range": {
         "startLine": 47,
         "startChar": 16,
