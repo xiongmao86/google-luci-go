@@ -22,6 +22,30 @@
       },
       "revId": "550adc958c67e2b9f9e9b07c5ebf9a36fdaf6f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec33b29_26664d21",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-25T07:16:30Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "9285897c_3c4727e0",
+      "range": {
+        "startLine": 414,
+        "startChar": 46,
+        "endLine": 414,
+        "endChar": 55
+      },
+      "revId": "550adc958c67e2b9f9e9b07c5ebf9a36fdaf6f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
