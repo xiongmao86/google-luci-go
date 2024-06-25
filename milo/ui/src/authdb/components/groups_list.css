@@ -24,3 +24,11 @@
     display: flex;
     flex-direction: row;
 }
+
+.item-row .remove-icon {
+    display: none;
+}
+
+.item-row:hover .remove-icon {
+    display: flex;
+}
