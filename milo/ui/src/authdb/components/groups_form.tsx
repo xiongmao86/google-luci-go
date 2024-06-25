@@ -64,6 +64,12 @@ function stripPrefix (prefix: string, str: string) {
     }
 };
 
+// True if group name starts with '<something>/' prefix, where
+// <something> is a non-empty string.
+function isExternalGroupName(name: string) {
+  return name.indexOf('/') > 0;
+}
+
 export function GroupsForm({ name } : GroupsFormProps) {
   const [descriptionMode, setDescriptionMode] = useState<boolean>();
   const [ownersMode, setOwnersMode] = useState<boolean>();
@@ -71,6 +77,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
   const [owners, setOwners] = useState<string>();
   const [showOwnersEdit, setShowOwnersEdit] = useState<boolean>();
   const [showDescriptionEdit, setShowDescriptionEdit] = useState<boolean>();
+  const [isExternal, setIsExternal] = useState<boolean>();
 
   const client = useAuthServiceClient();
     const {
@@ -86,6 +93,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
           let initialOwners: string = response?.owners || "";
           setOwners(initialOwners);
           setReadonlyMode();
+          setIsExternal(isExternalGroupName(response?.name!));
       },
     })
     const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
@@ -157,6 +165,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
       <ThemeProvider theme={theme}>
       <FormControl data-testid="groups-form" style={{width:'100%'}}>
         <Typography variant="h5" sx={{pl: 1.5}}> {name} </Typography>
+        {!isExternal &&
         <TableContainer sx={{ p: 0, width: '100%' }} >
           <Table onMouseEnter={() => setShowDescriptionEdit(true)} onMouseLeave={() => setShowDescriptionEdit(false)}>
             <TableRow>
@@ -205,12 +214,17 @@ export function GroupsForm({ name } : GroupsFormProps) {
             </TableRow>
           </Table>
         </TableContainer>
+        }
           <GroupsFormList name='Members' initialItems={members}/>
-          <GroupsFormList name='Globs' initialItems={globs}/>
+          {!isExternal && <GroupsFormList name='Globs' initialItems={globs}/>}
+          {!isExternal &&
+          <>
           <GroupsFormList name='Subgroups' initialItems={subgroups}/>
           <Button variant="contained" disableElevation style={{width: '15%'}} sx={{mt: 1.5, ml: 1.5}}>
             Submit
           </Button>
+          </>
+          }
       </FormControl>
       </ThemeProvider>
     </Box>
