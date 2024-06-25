@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5b3887_ab886db6",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-25T18:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ac9935_7cbb2f9f",
+      "range": {
+        "startLine": 48,
+        "startChar": 79,
+        "endLine": 48,
+        "endChar": 87
+      },
+      "revId": "fd1c55c5530bee58bfd3cf5cb788c5e27e26b39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec30070e_5f4bdb71",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-25T17:34:44Z",
       "side": 1,
       "message": "What functionality does remain then? Do `predicates` still work?\n\nMaybe we should just remove CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED etc entirely for now and add them later as a separate feature.",
+      "range": {
+        "startLine": 402,
+        "startChar": 5,
+        "endLine": 403,
+        "endChar": 13
+      },
+      "revId": "fd1c55c5530bee58bfd3cf5cb788c5e27e26b39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c238c79_a2bf97c7",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-25T18:44:04Z",
+      "side": 1,
+      "message": "`predicates` still work. So users can choose to filter certain builds from a builder and report them to a custom metric.\n\nI expect users may want CUSTOM_BUILD_METRIC_BASE_COUNT, so I\u0027m not sure if we could push this further in the future.",
+      "parentUuid": "ec30070e_5f4bdb71",
       "range": {
         "startLine": 402,
         "startChar": 5,
