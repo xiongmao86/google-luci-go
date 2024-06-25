@@ -26,9 +26,17 @@
 }
 
 .item-row .remove-icon {
+<<<<<<< PATCH SET (bffd86 [auth-service-ui] display only members for external groups)
+    display: none;
+}
+
+.item-row:hover .remove-icon {
+    display: flex;
+=======
     visibility: hidden;
 }
 
 .item-row:hover .remove-icon {
     visibility: visible;
+>>>>>>> BASE      (521dab [auth-service-ui] groups form list edit mode change)
 }
