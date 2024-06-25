@@ -34,6 +34,24 @@
       ],
       "revId": "8904944da0cea0dc17563e8be037de51c2eb6c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c738a3_5ad46dcb",
+        "filename": "buildbucket/appengine/internal/metrics/custom_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-25T21:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3cc7b8c_3fafa79e",
+      "revId": "8904944da0cea0dc17563e8be037de51c2eb6c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
