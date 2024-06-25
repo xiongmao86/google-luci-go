@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcfc2ae_b3d3ff11",
+        "filename": "gce/appengine/backend/internal/metrics/instances.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-06-25T21:56:36Z",
+      "side": 1,
+      "message": "Are you sure this won\u0027t break some alert? or a precomputed metric?",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "6b2e3a7482aa5db14390018d43b80a192c2c5783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
