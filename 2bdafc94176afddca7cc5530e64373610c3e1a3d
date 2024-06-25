@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3a622e_38e0e0f9",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-25T05:29:32Z",
+      "side": 1,
+      "message": "We only rolled this out a week ago, I think there is no harm waiting a little longer to ensure there is no late joiners.",
+      "parentUuid": "c769445d_9e924ca6",
+      "revId": "2bdafc94176afddca7cc5530e64373610c3e1a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f49901_836fafa7",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "2bdafc94176afddca7cc5530e64373610c3e1a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b91483_b5ee176f",
+        "filename": "analysis/internal/ingestion/join/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-25T05:29:32Z",
+      "side": 1,
+      "message": "Yes, exactly. I made it the same as the build-only case to reduce the number of permutations.",
+      "parentUuid": "02f49901_836fafa7",
       "revId": "2bdafc94176afddca7cc5530e64373610c3e1a3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
