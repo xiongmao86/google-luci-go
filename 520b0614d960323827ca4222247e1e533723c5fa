@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5d14f2_9e7e6426",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-25T01:30:40Z",
+      "side": 1,
+      "message": "I think there\u0027s a way to show elements on hover just using CSS.\n\nYou could make a custom class e.g. `hoverRowIcon` then have the stylesheet specify\n```\ntr .hoverRowIcon {\n   display: none;\n}\ntr:hover .hoverRowIcon {\n   display: block;\n}\n```\nNot 100% sure though. Maybe play around to see if you can do it without the added state variable?",
+      "revId": "520b0614d960323827ca4222247e1e533723c5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
