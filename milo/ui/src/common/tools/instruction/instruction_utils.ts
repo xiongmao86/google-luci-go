@@ -13,7 +13,11 @@
 // limitations under the License.
 
 // Use StringPair from @/common/services/common because the clients still use it.
+import Mustache from 'mustache';
+
 import { StringPair } from '@/common/services/common';
+import { logging } from '@/common/tools/logging';
+import { renderMarkdown } from '@/common/tools/markdown/utils';
 import {
   Instruction,
   InstructionTarget,
@@ -56,4 +60,23 @@ export function pairsToPlaceholderDict(
     result[pair.key] = pair.value || '';
   }
   return result;
+}
+
+export function resolveMustacheMarkdown(
+  content: string | undefined,
+  placeholderData: object,
+): string {
+  if (content === undefined) {
+    return '';
+  }
+  try {
+    // Mustache.render replaces placeholder with empty string ''
+    // if the value is not found. But we handle the error just in case
+    // so a bad template does not break the whole page.
+    const markDownContent = Mustache.render(content, placeholderData);
+    return renderMarkdown(markDownContent || '');
+  } catch (error) {
+    logging.warn('error rendering markdown', error);
+    return '';
+  }
 }
