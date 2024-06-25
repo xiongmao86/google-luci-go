@@ -64,6 +64,12 @@ function stripPrefix (prefix: string, str: string) {
     }
 };
 
+// True if group name starts with '<something>/' prefix, where
+// <something> is a non-empty string.
+function isExternalGroupName(name: string) {
+  return name.indexOf('/') > 0;
+}
+
 export function GroupsForm({ name } : GroupsFormProps) {
   const [descriptionMode, setDescriptionMode] = useState<boolean>();
   const [ownersMode, setOwnersMode] = useState<boolean>();
