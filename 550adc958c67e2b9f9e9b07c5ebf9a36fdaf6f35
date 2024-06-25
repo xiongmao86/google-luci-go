@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9285897c_3c4727e0",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-25T07:15:31Z",
+      "side": 1,
+      "message": "Just to confirm, when we want to query the latest source position, we just need to pass in `lastKnownCP + 1` right?",
+      "range": {
+        "startLine": 414,
+        "startChar": 46,
+        "endLine": 414,
+        "endChar": 55
+      },
+      "revId": "550adc958c67e2b9f9e9b07c5ebf9a36fdaf6f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
