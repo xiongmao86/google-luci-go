@@ -22,6 +22,30 @@
       },
       "revId": "173bcf1c0eac429ab0c02adab0f0f98023037922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b7b77c_4c437b7d",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-06-25T05:37:22Z",
+      "side": 0,
+      "message": "Is this demoing the latest patchset? If yes, the remove icon does appear on hover, but not at a consistent place. Maybe the remove button could be in its own table cell, then they would all appear aligned in the same column.",
+      "parentUuid": "911345eb_effdcf9a",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "173bcf1c0eac429ab0c02adab0f0f98023037922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
