@@ -46,6 +46,41 @@
       },
       "revId": "550adc958c67e2b9f9e9b07c5ebf9a36fdaf6f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e8f10a_6a8a3831",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-25T07:49:38Z",
+      "side": 1,
+      "message": "Set a limit to the number of verdicts here.  Maybe at most 20 test verdicts?",
+      "fixSuggestions": [
+        {
+          "fixId": "fa80793a_127a0c96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/test_variant_branches.proto",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 459,
+                "endChar": 0
+              },
+              "replacement": "    // At most 20 test verdicts will be returned here.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "550adc958c67e2b9f9e9b07c5ebf9a36fdaf6f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
