@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163cb2fd_df2f0bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-25T21:59:23Z",
+      "side": 1,
+      "message": "PTAL.\n\nI separated this CL into 2:\n- This CL only has the logic to create custom metrics from scratch.\n- https://crrev.com/c/5623610 adds the Report/Flush functions and the logic to update/recreate custom metrics.",
+      "revId": "6bfe3f329e460e4d07c9009109c31b46207497ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
