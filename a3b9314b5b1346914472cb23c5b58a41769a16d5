@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7015d62c_d05a9cd2",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-25T04:23:56Z",
+      "side": 1,
+      "message": "Note, the order of iterating over a map is not fixed, so if a line has both VERBOSE and FATAL in it e.g.\n\n```\n[Time:VERBOSE] FATAL ERROR\n```\nor\n```\n[Time:FATAL] V Message\n```\n\nThen it is not determined whether the result of this method will be to extract a severity of fatal or verbose. To ensure determinism, defining this is a slice of structs, e.g.\n\n```\ntype severity struct {\n   Name string\n   Regexps []*regexp.Regexp\n}\n\nvar severities \u003d []severity{\n {\n   Name: \"FATAL\",\n   Regexps: []*regexp.Regexp{\n       regexp.MustCompile(...),\n       ...\n   },\n },\n ...\n}\n```\n\nwould be better.\n\nI assume we prefer to preferentially extract fatal errors over verbose, etc.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fbeff1a0_0f59e754",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/artifact_line.go",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "\t\tregexp.MustCompile(`FATAL`), // FATAL is the highest severity\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3b9314b5b1346914472cb23c5b58a41769a16d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
