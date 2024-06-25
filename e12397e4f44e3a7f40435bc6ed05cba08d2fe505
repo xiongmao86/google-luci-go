@@ -141,6 +141,30 @@
       ],
       "revId": "e12397e4f44e3a7f40435bc6ed05cba08d2fe505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c41190_1d56e8f1",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2024-06-25T21:35:47Z",
+      "side": 1,
+      "message": "\u003e Most rdb stream usages are uploading to an existing invocation\n\nI see. Do you know when these invocations are created (and who creates them)?\n\n\n\u003e implementation/support for etags in GetInvocation/UpdateInvocation\n\nGotcha. I will mark the CL as WIP for now and look into more",
+      "parentUuid": "0a8332ec_43fa0c5f",
+      "range": {
+        "startLine": 614,
+        "startChar": 3,
+        "endLine": 614,
+        "endChar": 40
+      },
+      "revId": "e12397e4f44e3a7f40435bc6ed05cba08d2fe505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
