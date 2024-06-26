@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57228924_346513eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-26T00:11:22Z",
+      "side": 1,
+      "message": "Looks awesome, thanks for this Weiwei!",
+      "revId": "2824190d95bd94676e0a6b4fef8ff90b6b492d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da7cc89_a46e9d72",
+        "filename": "milo/ui/src/testing_tools/resultdb_reporter/resultdb_reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-06-26T00:11:22Z",
+      "side": 1,
+      "message": "This is unusual for a test id, but it seems valid",
+      "revId": "2824190d95bd94676e0a6b4fef8ff90b6b492d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
