@@ -21,25 +21,28 @@ import { act } from 'react';
 
 describe('<GroupsFormList />', () => {
     const mockGroup = createMockGroupIndividual('123');
-    beforeEach(async () => {
-        render(
-          <FakeContextProvider>
-            <GroupsFormList name='Members' initialItems={mockGroup.members as string[]}/>
-          </FakeContextProvider>,
-        );
-        await screen.findByTestId('groups-form-list');
-    });
-
     test('displays items in readonly mode', async () => {
-        // Check each member is displayed.
-        for (let i = 0; i < mockGroup.members.length; i++) {
-            expect(screen.getByText(mockGroup.members[i])).toBeInTheDocument();
-        }
-        // Check no remove button exists on readonly.
-        expect(screen.queryAllByTestId('remove-button')).toHaveLength(0);
+      render(
+        <FakeContextProvider>
+          <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={false}/>
+        </FakeContextProvider>,
+      );
+      await screen.findByTestId('groups-form-list');
+      // Check each member is displayed.
+      for (let i = 0; i < mockGroup.members.length; i++) {
+          expect(screen.getByText(mockGroup.members[i])).toBeInTheDocument();
+      }
+      // Check no remove button exists on readonly.
+      expect(screen.queryAllByTestId('remove-button')).toHaveLength(0);
     });
 
   test('shows remove button on hover', async () => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={false}/>
+      </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form-list');
     // Simulate mouse enter event each row.
     for (let i = 0; i < mockGroup.members.length; i++) {
       const row = screen.getByTestId(`item-row-${mockGroup.members[i]}`);
@@ -49,6 +52,12 @@ describe('<GroupsFormList />', () => {
   })
 
   test('can remove members', async () => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={false}/>
+      </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form-list');
     // Simulate mouse enter event each row.
     for (let i = 0; i < mockGroup.members.length; i++) {
       const row = screen.getByTestId(`item-row-${mockGroup.members[i]}`);
@@ -60,6 +69,12 @@ describe('<GroupsFormList />', () => {
   })
 
   test('shows add button', async () => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={false}/>
+      </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form-list');
     // Check that remove button exists for each member.
     const addButton = screen.queryByTestId('add-button');
     // Check add button appears on edit.
@@ -67,6 +82,12 @@ describe('<GroupsFormList />', () => {
   })
 
   test('can add members', async () => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={false}/>
+      </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form-list');
     // Click add button.
     const addButton = screen.queryByTestId('add-button');
     expect(addButton).not.toBeNull();
@@ -85,6 +106,12 @@ describe('<GroupsFormList />', () => {
   })
 
   test('can add members with enter button', async () => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={false}/>
+      </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form-list');
     // Click add button.
     const addButton = screen.queryByTestId('add-button');
     expect(addButton).not.toBeNull();
@@ -101,6 +128,12 @@ describe('<GroupsFormList />', () => {
   })
 
   test('clears textfield with clear button', async() => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={false}/>
+      </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form-list');
     // Click add button.
     const addButton = screen.queryByTestId('add-button');
     expect(addButton).not.toBeNull();
@@ -117,4 +150,30 @@ describe('<GroupsFormList />', () => {
     // CHeck textfield is empty.
     expect(textfield!.value).toBe('');
   })
+  
+  test('does not show add button in readonly mode', async() => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={true}/>
+      </FakeContextProvider>
+    )
+    await screen.findByTestId('groups-form-list');
+    const addButton = screen.queryByTestId('add-button');
+    expect(addButton).toBeNull();
+  });
+
+  test('does not show remove button on hover', async() => {
+    render(
+      <FakeContextProvider>
+        <GroupsFormList name='Members' initialItems={mockGroup.members as string[]} readOnly={true}/>
+      </FakeContextProvider>
+    )
+    await screen.findByTestId('groups-form-list');
+    // Simulate mouse enter event each row.
+    for (let i = 0; i < mockGroup.members.length; i++) {
+      const row = screen.getByTestId(`item-row-${mockGroup.members[i]}`);
+      fireEvent.mouseEnter(row);
+      expect(screen.queryByTestId(`remove-button-${mockGroup.members[i]}`)).toBeNull();
+    }
+  });
 });
