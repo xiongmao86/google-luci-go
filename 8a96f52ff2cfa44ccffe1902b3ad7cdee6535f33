@@ -34,6 +34,24 @@
       ],
       "revId": "8a96f52ff2cfa44ccffe1902b3ad7cdee6535f33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5f8a41_19342ea3",
+        "filename": "analysis/internal/testresults/lowlatency/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-26T07:57:52Z",
+      "side": 1,
+      "message": "The source is already grouped by RootInvocationID (i.e. to test verdicts) so I think it is OK?",
+      "parentUuid": "1240a076_89f4b76f",
+      "revId": "8a96f52ff2cfa44ccffe1902b3ad7cdee6535f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
