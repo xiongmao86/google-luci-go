@@ -33,6 +33,24 @@
       "message": "This is unusual for a test id, but it seems valid",
       "revId": "2824190d95bd94676e0a6b4fef8ff90b6b492d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b782072_a265c0ba",
+        "filename": "milo/ui/src/testing_tools/resultdb_reporter/resultdb_reporter.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-26T00:14:35Z",
+      "side": 1,
+      "message": "This is just my attempt to avoid test ID conflicts.\nHappy to change it to something else in a future version.",
+      "parentUuid": "3da7cc89_a46e9d72",
+      "revId": "2824190d95bd94676e0a6b4fef8ff90b6b492d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
