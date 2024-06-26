@@ -31,9 +31,10 @@ import './groups_list.css';
 interface GroupsFormListProps {
     initialItems: string[];
     name: string;
+    isExternal: boolean;
 }
 
-export function GroupsFormList({ initialItems, name } :GroupsFormListProps) {
+export function GroupsFormList({ initialItems, name, isExternal } :GroupsFormListProps) {
     const [items, setItems] = useState<string[]>(initialItems);
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
@@ -75,14 +76,16 @@ export function GroupsFormList({ initialItems, name } :GroupsFormListProps) {
       {items && items.map((item, index) =>
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-            <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
-              <CancelIcon/>
-            </IconButton>
+            {!isExternal &&
+              <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
+                <CancelIcon/>
+              </IconButton>
+            }
             <Typography variant="body2">{item}</Typography>
           </TableCell>
         </TableRow>
       )}
-      {addingItem && (
+      {!isExternal && addingItem && (
         <TableRow>
           <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
             <TextField label='Add New' style={{width: '100%'}} onChange={(e) => setCurrentItem(e.target.value)} onKeyDown={submitItem} value={currentItem} data-testid='add-textfield'></TextField>
@@ -99,7 +102,7 @@ export function GroupsFormList({ initialItems, name } :GroupsFormListProps) {
           </TableCell>
         </TableRow>)
       }
-      {!addingItem &&
+      {!isExternal && !addingItem &&
         <TableRow>
             <TableCell>
           <Button sx={{mt: '10px'}} variant="outlined" startIcon={<AddCircleIcon />} onClick={changeAddingItem} data-testid='add-button'>
