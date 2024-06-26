@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d26635_88a22359",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-26T02:03:53Z",
+      "side": 1,
+      "message": "I have moved it out of the function.\n\nI didn\u0027t use the `PARTIAL_BUILD_FIELD_MASK` because it does not have tags, inputProperties and outputProperties.",
+      "parentUuid": "dc178e0f_37cce8ab",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53ec4ba_51691804",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-26T01:16:24Z",
       "side": 1,
       "message": "You can use parseInvId from `@/test_verdict/tools/invocation_utils`.\nFeel free to move it to `@/common/tools`. (or instruction_hint to another place).",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 32
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368bfb6e_48e38bdb",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-26T02:03:53Z",
+      "side": 1,
+      "message": "Moved invocation_utils to @/common/tool.",
+      "parentUuid": "a53ec4ba_51691804",
       "range": {
         "startLine": 130,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e31a9f7_06fb3aab",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-26T02:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a91699_074fa3eb",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 51
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17edb509_1deb9b6c",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dea0cc_6dcf0caa",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-26T02:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17edb509_1deb9b6c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 81
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e99ea34_60175655",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-06-26T01:16:24Z",
       "side": 1,
       "message": "nit: resolve sounds a bit weird. Maybe just render?",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1925e7f6_c2aa2480",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-26T02:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e99ea34_60175655",
       "range": {
         "startLine": 65,
         "startChar": 16,
