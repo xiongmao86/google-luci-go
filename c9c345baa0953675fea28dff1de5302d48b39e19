@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc178e0f_37cce8ab",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-26T01:16:24Z",
+      "side": 1,
+      "message": "nit: move this out of the function (e.g. to L37).\nalternatively, you can use `PARTIAL_BUILD_FIELD_MASK`.\nThe downside is that we will query more fields than necessary.\nThe upside is that we are more likely to get a cache hit if another component happen to query the same build.",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53ec4ba_51691804",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-26T01:16:24Z",
+      "side": 1,
+      "message": "You can use parseInvId from `@/test_verdict/tools/invocation_utils`.\nFeel free to move it to `@/common/tools`. (or instruction_hint to another place).",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 32
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a91699_074fa3eb",
+        "filename": "milo/ui/src/common/components/instruction_hint/instruction_dependency.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-26T01:16:24Z",
+      "side": 1,
+      "message": "This is neat. But maybe add a unit test for the component to prevent this from breaking by a future CL.\n\nnit: use JSDoc syntax for better IDE integration.\n```\n/**\n * A quick way to ...\n */\n```",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 51
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17edb509_1deb9b6c",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-26T01:16:24Z",
+      "side": 1,
+      "message": "nit: maybe just remove this. I will migrate this to code generated version (in the future).",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 81
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e99ea34_60175655",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-26T01:16:24Z",
+      "side": 1,
+      "message": "nit: resolve sounds a bit weird. Maybe just render?",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "c9c345baa0953675fea28dff1de5302d48b39e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
