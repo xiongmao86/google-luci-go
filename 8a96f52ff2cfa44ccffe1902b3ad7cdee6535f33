@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1240a076_89f4b76f",
+        "filename": "analysis/internal/testresults/lowlatency/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-06-26T07:50:52Z",
+      "side": 1,
+      "message": "I think `Position, PartitionTime DESC, RootInvocationID` is not enough to order test results deterministically. Maybe `Position, PartitionTime DESC, RootInvocationID, invocationID, testID, resultID` ?",
+      "fixSuggestions": [
+        {
+          "fixId": "bc5046fb_1d53a7f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/testresults/lowlatency/span.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\tORDER BY Position, PartitionTime DESC, RootInvocationID, TestId`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a96f52ff2cfa44ccffe1902b3ad7cdee6535f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
