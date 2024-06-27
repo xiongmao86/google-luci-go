@@ -70,17 +70,8 @@ func init() {
 func resetCustomMetrics(ctx context.Context) context.Context {
 	cfg := &pb.SettingsCfg{}
 	_ = prototext.Unmarshal([]byte(cfgContent), cfg)
-	ctx = WithServiceInfo(ctx, "svc", "job", "ins")
-	ctx = WithBuilder(ctx, "project", "bucket", "builder")
 	ctx, _ = WithCustomMetrics(ctx, cfg)
 	return ctx
-}
-
-func getCurrentMetricsAndState(ctx context.Context) (map[pb.CustomBuildMetricBase]map[string]CustomMetric, *tsmon.State) {
-	cms := getCustomMetrics(ctx)
-	cms.m.RLock()
-	defer cms.m.RUnlock()
-	return cms.metrics, cms.state
 }
 
 func TestWithCustomMetrics(t *testing.T) {
@@ -91,7 +82,7 @@ func TestWithCustomMetrics(t *testing.T) {
 		_ = prototext.Unmarshal([]byte(cfgContent), globalCfg)
 
 		Convey("check metrics from test context", func() {
-			v2Custom, _ := getCurrentMetricsAndState(ctx)
+			v2Custom, _ := GetCustomMetricsAndState(ctx)
 			startM := v2Custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED]["/chrome/infra/custom/builds/started"]
 			_, ok := startM.(*counter)
 			So(ok, ShouldBeTrue)
@@ -117,7 +108,7 @@ func TestUpdateCustomMetrics(t *testing.T) {
 
 		Convey("disable existing", func() {
 			globalCfg.CustomMetrics[0].Disabled = true
-			v2Custom, state := getCurrentMetricsAndState(ctx)
+			v2Custom, state := GetCustomMetricsAndState(ctx)
 			newMetrics, newState, err := updateCustomMetrics(ctx, v2Custom, state, globalCfg)
 			So(err, ShouldBeNil)
 			So(v2Custom, ShouldEqual, newMetrics)
@@ -126,7 +117,7 @@ func TestUpdateCustomMetrics(t *testing.T) {
 		})
 		Convey("enable disabled", func() {
 			globalCfg.CustomMetrics[0].Disabled = false
-			v2Custom, state := getCurrentMetricsAndState(ctx)
+			v2Custom, state := GetCustomMetricsAndState(ctx)
 			newMetrics, newState, err := updateCustomMetrics(ctx, v2Custom, state, globalCfg)
 			So(err, ShouldBeNil)
 			So(v2Custom, ShouldEqual, newMetrics)
@@ -141,7 +132,7 @@ func TestUpdateCustomMetrics(t *testing.T) {
 					MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
 				},
 			})
-			v2Custom, state := getCurrentMetricsAndState(ctx)
+			v2Custom, state := GetCustomMetricsAndState(ctx)
 			newMetrics, newState, err := updateCustomMetrics(ctx, v2Custom, state, globalCfg)
 			So(err, ShouldBeNil)
 			So(v2Custom, ShouldEqual, newMetrics)
@@ -150,7 +141,7 @@ func TestUpdateCustomMetrics(t *testing.T) {
 		})
 		Convey("update existing one's fields", func() {
 			globalCfg.CustomMetrics[0].Fields = append(globalCfg.CustomMetrics[0].Fields, "new_field")
-			v2Custom, state := getCurrentMetricsAndState(ctx)
+			v2Custom, state := GetCustomMetricsAndState(ctx)
 			newMetrics, newState, err := updateCustomMetrics(ctx, v2Custom, state, globalCfg)
 			So(err, ShouldBeNil)
 			So(v2Custom, ShouldNotEqual, newMetrics)
@@ -159,7 +150,7 @@ func TestUpdateCustomMetrics(t *testing.T) {
 		})
 		Convey("remove metrics", func() {
 			globalCfg.CustomMetrics = nil
-			v2Custom, state := getCurrentMetricsAndState(ctx)
+			v2Custom, state := GetCustomMetricsAndState(ctx)
 			newMetrics, newState, err := updateCustomMetrics(ctx, v2Custom, state, globalCfg)
 			So(err, ShouldBeNil)
 			So(v2Custom, ShouldNotEqual, newMetrics)
