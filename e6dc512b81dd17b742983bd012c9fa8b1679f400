@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff60e29_3889eed1",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-27T23:38:17Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "675421aa_2f48b2cb",
+      "range": {
+        "startLine": 520,
+        "startChar": 45,
+        "endLine": 520,
+        "endChar": 71
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996a64f6_41ea9baa",
