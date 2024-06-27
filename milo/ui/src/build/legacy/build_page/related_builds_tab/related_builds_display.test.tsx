@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 import { act } from 'react';
 
+import { PARTIAL_BUILD_FIELD_MASK } from '@/build/constants';
+import { OutputBuild } from '@/build/types';
 import { NEVER_PROMISE } from '@/common/constants/utils';
+import { CategoryTree } from '@/generic_libs/tools/category_tree';
 import { Build } from '@/proto/go.chromium.org/luci/buildbucket/proto/build.pb';
 import {
   BuildsClientImpl,
@@ -26,10 +29,7 @@ import { Status } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
 import { RelatedBuildTable } from './related_build_table';
-import {
-  RELATED_BUILDS_FIELD_MASK,
-  RelatedBuildsDisplay,
-} from './related_builds_display';
+import { RelatedBuildsDisplay } from './related_builds_display';
 
 function createMockBuild(id: string): Build {
   return Build.fromPartial({
@@ -53,10 +53,12 @@ jest.mock('./related_build_table', () => {
 
 describe('RelatedBuildsDisplay', () => {
   let searchBuildsMock: jest.SpiedFunction<BuildsClientImpl['SearchBuilds']>;
+  let getBuildsMock: jest.SpiedFunction<BuildsClientImpl['GetBuild']>;
   let relatedBuildsTableSpy: jest.MockedFunction<typeof RelatedBuildTable>;
   beforeEach(() => {
     jest.useFakeTimers();
     relatedBuildsTableSpy = jest.mocked(RelatedBuildTable);
+    getBuildsMock = jest.spyOn(BuildsClientImpl.prototype, 'GetBuild');
     searchBuildsMock = jest.spyOn(BuildsClientImpl.prototype, 'SearchBuilds');
   });
 
@@ -67,19 +69,49 @@ describe('RelatedBuildsDisplay', () => {
     relatedBuildsTableSpy.mockReset();
   });
 
-  it('no buildset', async () => {
+  it('no buildset no descendant', async () => {
+    searchBuildsMock.mockResolvedValue(SearchBuildsResponse.fromPartial({}));
+    const selfBuild = Build.fromPartial({
+      id: '12345',
+      builder: {
+        project: 'proj',
+        bucket: 'bucket',
+        builder: 'builder',
+      },
+      ancestorIds: [],
+      tags: [{ key: 'otherkey', value: 'othervalue' }],
+    }) as OutputBuild;
     render(
       <FakeContextProvider>
-        <RelatedBuildsDisplay
-          buildTags={[{ key: 'otherkey', value: 'othervalue' }]}
-        />
+        <RelatedBuildsDisplay build={selfBuild} />
       </FakeContextProvider>,
     );
-    expect(searchBuildsMock).not.toHaveBeenCalled();
 
-    expect(
-      screen.getByText('No other builds found with the same buildset'),
-    ).toBeInTheDocument();
+    await act(() => jest.advanceTimersByTimeAsync(1000));
+
+    expect(getBuildsMock).not.toHaveBeenCalled();
+    expect(searchBuildsMock).toHaveBeenCalledTimes(1);
+    expect(searchBuildsMock).toHaveBeenNthCalledWith(
+      1,
+      SearchBuildsRequest.fromPartial({
+        predicate: {
+          descendantOf: '12345',
+        },
+        pageSize: searchBuildsMock.mock.calls[0][0].pageSize,
+        mask: { fields: PARTIAL_BUILD_FIELD_MASK },
+      }),
+    );
+
+    expect(relatedBuildsTableSpy).toHaveBeenLastCalledWith(
+      {
+        selfBuild: selfBuild,
+        buildTree: new CategoryTree([
+          [[...selfBuild.ancestorIds, selfBuild.id], selfBuild],
+        ]),
+        showLoadingBar: false,
+      },
+      expect.anything(),
+    );
   });
 
   it('can dedupe builds', async () => {
@@ -91,26 +123,37 @@ describe('RelatedBuildsDisplay', () => {
       }
 
       return SearchBuildsResponse.fromPartial({
-        builds: [createMockBuild('00002'), createMockBuild('00003')],
+        builds: [
+          createMockBuild('00002'),
+          createMockBuild('00003'),
+          createMockBuild('00004'),
+        ],
       });
     });
     render(
       <FakeContextProvider>
         <RelatedBuildsDisplay
-          buildTags={[
-            { key: 'otherkey', value: 'othervalue' },
-            { key: 'buildset', value: 'commit/git/1234' },
-            { key: 'buildset', value: 'commit/gitiles/1234' },
-            { key: 'buildset', value: 'commit/git/5678' },
-            { key: 'buildset', value: 'commit/gitiles/5678' },
-          ]}
+          build={
+            Build.fromPartial({
+              id: '00004',
+              tags: [
+                { key: 'otherkey', value: 'othervalue' },
+                { key: 'buildset', value: 'commit/git/1234' },
+                { key: 'buildset', value: 'commit/gitiles/1234' },
+                { key: 'buildset', value: 'commit/git/5678' },
+                { key: 'buildset', value: 'commit/gitiles/5678' },
+              ],
+            }) as OutputBuild
+          }
         />
       </FakeContextProvider>,
     );
     expect(searchBuildsMock).toHaveBeenCalledTimes(2);
     expect(searchBuildsMock).toHaveBeenCalledWith(
       SearchBuildsRequest.fromPartial({
-        fields: RELATED_BUILDS_FIELD_MASK,
+        mask: {
+          fields: PARTIAL_BUILD_FIELD_MASK,
+        },
         pageSize: 1000,
         predicate: {
           tags: [
@@ -124,7 +167,9 @@ describe('RelatedBuildsDisplay', () => {
     );
     expect(searchBuildsMock).toHaveBeenCalledWith(
       SearchBuildsRequest.fromPartial({
-        fields: RELATED_BUILDS_FIELD_MASK,
+        mask: {
+          fields: PARTIAL_BUILD_FIELD_MASK,
+        },
         pageSize: 1000,
         predicate: {
           tags: [
@@ -166,13 +211,17 @@ describe('RelatedBuildsDisplay', () => {
     render(
       <FakeContextProvider>
         <RelatedBuildsDisplay
-          buildTags={[
-            { key: 'otherkey', value: 'othervalue' },
-            { key: 'buildset', value: 'commit/git/1234' },
-            { key: 'buildset', value: 'commit/gitiles/1234' },
-            { key: 'buildset', value: 'commit/git/5678' },
-            { key: 'buildset', value: 'commit/gitiles/5678' },
-          ]}
+          build={
+            Build.fromPartial({
+              tags: [
+                { key: 'otherkey', value: 'othervalue' },
+                { key: 'buildset', value: 'commit/git/1234' },
+                { key: 'buildset', value: 'commit/gitiles/1234' },
+                { key: 'buildset', value: 'commit/git/5678' },
+                { key: 'buildset', value: 'commit/gitiles/5678' },
+              ],
+            }) as OutputBuild
+          }
         />
       </FakeContextProvider>,
     );
