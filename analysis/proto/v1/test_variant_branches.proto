@@ -457,7 +457,7 @@ message QuerySourceVerdictsResponse {
     // may have not been used in change point analysis as they pertain to test results
     // for unsubmitted code.
     // Limited to at most 20 test verdicts.
-    repeated luci.analysis.v1.TestVerdict verdicts = 3;
+    repeated TestVerdict verdicts = 3;
   }
   // Source verdicts in ascending order. Only source verdicts with results are returned.
   repeated SourceVerdict source_verdicts = 1;
