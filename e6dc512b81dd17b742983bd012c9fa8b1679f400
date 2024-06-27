@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcdd9c1f_a694d9e1",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-27T22:30:56Z",
+      "side": 1,
+      "message": "Should\u0027ve asked this in the RPC definition CL.\nBut is there any reason why start is inclusive and end is exclusive, not the other way around?\nI think the closest git command is\n`git log endHash...startHash` (when endHash and startHash are on the same branch) where the endHash is inclusive and the startHash is exclusive.\n\nFor a query construction perspective, if I need to get the latest commit, I need to pass in a commit position that have no matching commit (+1 from the current maximum), which is a bit weird.\n\nAnyway, this is very minor and feel free to keep it as is.",
+      "range": {
+        "startLine": 210,
+        "startChar": 43,
+        "endLine": 210,
+        "endChar": 52
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b511b7ea_22e7b311",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-27T22:30:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to match the proto description?\n\n```\n// The test verdicts at the source position. Note some of these test verdicts\n// may have not been used in change point analysis as they pertain to test results\n// for unsubmitted code.\n```",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 90
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1be74b9_3060b940",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-27T22:30:56Z",
+      "side": 1,
+      "message": "unrelated to the CL.\n\nhttps://google.aip.dev/211 does not seem to explain very well why authorization check must happen before request validation.\n\nValidating proto message first before doing authorization checks also \"ensures both a secure API surface and a consistent user experience\", and arguable does a better job since some validation before authorization check is unavoidable. What am I missing?",
+      "range": {
+        "startLine": 520,
+        "startChar": 45,
+        "endLine": 520,
+        "endChar": 71
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996a64f6_41ea9baa",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-27T22:30:56Z",
+      "side": 1,
+      "message": "a bit odd to sort verdicts within a source verdict by effective timestamp (partition time) in descending order, then sort source verdicts themselves by effective timestamp (commit position) in ascending order.\n\nI think we should either\n1. sort both by ascending order, or\n2. sort both by descending order, or\n3. sort source verdicts in descending order (when we order by commits, usually we want latest first), and sort verdicts in a source verdict in ascending order (when not in the context of a blamelist, we typically show earlier results first).\n\nI prefer 3) \u003e 2) \u003e\u003e 1).\nOption 3 and 2 give us opportunity to support pagination in the future in wanted.\nIf we do 1), changes are we need to reverse it in the UI anyway.",
+      "range": {
+        "startLine": 640,
+        "startChar": 24,
+        "endLine": 641,
+        "endChar": 39
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
