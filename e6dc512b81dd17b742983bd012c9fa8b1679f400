@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c03590c_2ee37071",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-27T23:37:07Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "d0123a63_2408e4ec",
+      "range": {
+        "startLine": 210,
+        "startChar": 43,
+        "endLine": 210,
+        "endChar": 52
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b511b7ea_22e7b311",
         "filename": "analysis/internal/testresults/read_client.go",
         "patchSetId": 4
