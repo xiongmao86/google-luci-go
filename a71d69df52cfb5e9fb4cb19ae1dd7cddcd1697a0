@@ -16,6 +16,93 @@
       "message": "PTAL",
       "revId": "a71d69df52cfb5e9fb4cb19ae1dd7cddcd1697a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e361bd64_a981c10a",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T01:15:55Z",
+      "side": 1,
+      "message": "this should be a method in `CustomMetrics`",
+      "range": {
+        "startLine": 511,
+        "startChar": 5,
+        "endLine": 511,
+        "endChar": 27
+      },
+      "revId": "a71d69df52cfb5e9fb4cb19ae1dd7cddcd1697a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bd00c4_0024b156",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T01:15:55Z",
+      "side": 1,
+      "message": "this can be precalculated to avoid allocating this map each time when reporting a metric (though this whole process generates a ton of temporary values anyway, so it doesn\u0027t really matter)",
+      "range": {
+        "startLine": 520,
+        "startChar": 1,
+        "endLine": 525,
+        "endChar": 2
+      },
+      "revId": "a71d69df52cfb5e9fb4cb19ae1dd7cddcd1697a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ce07df_4b03d7f1",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T01:15:55Z",
+      "side": 1,
+      "message": "by this point `metrics` can be already stale (if settings changed between getCustomMetricsByBase and Report). Will that be handled correctly?",
+      "range": {
+        "startLine": 544,
+        "startChar": 2,
+        "endLine": 549,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba1491fd_871f3a50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/custom.go",
+              "range": {
+                "startLine": 543,
+                "startChar": 0,
+                "endLine": 543,
+                "endChar": 0
+              },
+              "replacement": "\tif len(metricFields) \u003d\u003d 0 {\n\t\treturn\n\t}\n\n\t// Check if the metrics are still valid.\n\tmetrics \u003d getCustomMetricsByBase(cms, base)\n\tif len(metrics) \u003d\u003d 0 {\n\t\treturn\n\t}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a71d69df52cfb5e9fb4cb19ae1dd7cddcd1697a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
