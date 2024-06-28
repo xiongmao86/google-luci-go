@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caacb220_0578fea2",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-28T03:22:34Z",
+      "side": 1,
+      "message": "nit: remove space",
+      "range": {
+        "startLine": 420,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 5
+      },
+      "revId": "4dfb4eb1966e5698b598191e25eb9208bf51fb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
