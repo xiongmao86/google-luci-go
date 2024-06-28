@@ -16,6 +16,99 @@
       "message": "PTAL",
       "revId": "cc9e1ec9a6e311dd89aa0240be151b99556d5e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86d261c_cd6ebf98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-28T00:16:18Z",
+      "side": 1,
+      "message": "lgtm with comments on tests",
+      "revId": "cc9e1ec9a6e311dd89aa0240be151b99556d5e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a89d87_8785de11",
+        "filename": "swarming/server/model/taskresult_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-28T00:16:18Z",
+      "side": 1,
+      "message": "To test the case that the offset is over the last chunk, I think here we should have a test\n\n```\ngot, err :\u003d trs.GetOutput(ctx, 4*ChunkSize+1001, 1000)\nSo(err, ShouldBeNil)\nSo(got, ShouldHaveLength, 0)\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "35def6a3_ffb51072",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/model/taskresult_test.go",
+              "range": {
+                "startLine": 449,
+                "startChar": 0,
+                "endLine": 449,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// Reading all available data in the last chunk.\n\t\t\tgot, err :\u003d trs.GetOutput(ctx, 4*ChunkSize+1001, 1000)\n\t\t\tSo(err, ShouldBeNil)\n\t\t\tSo(got, ShouldHaveLength, 0)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc9e1ec9a6e311dd89aa0240be151b99556d5e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fdaa2c_c6314e1d",
+        "filename": "swarming/server/model/taskresult_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-28T00:16:18Z",
+      "side": 1,
+      "message": "This is already totally outset of the last chunk, right?",
+      "range": {
+        "startLine": 458,
+        "startChar": 33,
+        "endLine": 458,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72efd2f1_fafe9ed2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/model/taskresult_test.go",
+              "range": {
+                "startLine": 458,
+                "startChar": 0,
+                "endLine": 459,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tgot, err \u003d trs.GetOutput(ctx, int64(expectedOutput.Len())+100, 100)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc9e1ec9a6e311dd89aa0240be151b99556d5e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
