@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7aa6b1c_1d322fa7",
+        "filename": "swarming/server/model/taskresult_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:53:41Z",
+      "side": 1,
+      "message": "It is in the section below (using `expectedOutput.Len()` instead of `4*ChunkSize+1000`). I changed it to use `4*ChunkSize+1000` for explicitness.",
+      "parentUuid": "f4a89d87_8785de11",
+      "revId": "cc9e1ec9a6e311dd89aa0240be151b99556d5e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41fdaa2c_c6314e1d",
@@ -107,6 +125,30 @@
           ]
         }
       ],
+      "revId": "cc9e1ec9a6e311dd89aa0240be151b99556d5e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dbb822_52e698a6",
+        "filename": "swarming/server/model/taskresult_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:53:41Z",
+      "side": 1,
+      "message": "No, this is still in the last chunk, but this chunk itself is incomplete, i.e. there\u0027s two different cases:\n\n1. Read chunk #5, it has only 1000 bytes, try to read byte at e.g. offset 1100. Discover it is past the available data in the chunk.\n2. Attempt to read chunk #6 (that doesn\u0027t exist at all because there are 4 complete chunks and fifth is still being written and there\u0027s no sixth at all).\n\nThere are handled by two different code paths in the implementation.",
+      "parentUuid": "41fdaa2c_c6314e1d",
+      "range": {
+        "startLine": 458,
+        "startChar": 33,
+        "endLine": 458,
+        "endChar": 64
+      },
       "revId": "cc9e1ec9a6e311dd89aa0240be151b99556d5e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
