@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d957554_1bc9d2e3",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-28T18:36:07Z",
+      "side": 1,
+      "message": "Maybe I forgot an important piece. Why did we want an in-replace update?\n\nThere is nothing wrong with dumping the store and erase all the existing metric data, as long as they were flushed once. Could this be as simple as this? We may not even need a channel.\n\n```\n// Reload reloads the CustomMetrics based on the given config.\n//\n// If the cms is already loaded with an equivalent config,\n// this returns the current state.\n//\n// If the config is different, this recreates the states and metrics, and then\n// returns the previous state.\nfunction (cms ...) Reload(ctx, globalCfg) (err error, isReloaded) {\n    if !cms.isEqual(globalCfg) {\n        return cms.state, False\n    }\n\n    // lock to prevent any inflight Report().\n    cms.m.Lock()\n    defer cms.m.Unlock()\n    newCMs :\u003d newCustomMetrics(globalCfg)\n    prev :\u003d cms.state\n    cms.state \u003d newCMs.state\n    cms.metrics \u003d newCMs.metrics\n    return prev, True\n}\n\n// call this function in server.Main() by RunInBackground().\nfunction FlushCustomMetrics(ctx context.Context) error {\n    cms :\u003d metrics.GetCustomMetrics()\n    cfg :\u003d config.GetGlobalConfigs()\n    state, isReloaded :\u003d cms.reload(cfg)\n    \n    if isReloaded {\n       logging.Warnf(ctx, \"custom metrics recreated!\")\n    }\n    if state.Flush() !\u003d err {\n        // I think it\u0027s fine to loss the existing data.\n        logging.Errorf(ctx, \"error!\")\n    }\n```",
+      "parentUuid": "d1d8f105_a5f08daa",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 4
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a698e1d_6999e166",
         "filename": "buildbucket/appengine/internal/metrics/custom.go",
         "patchSetId": 10
@@ -278,6 +302,52 @@
         "startChar": 0,
         "endLine": 239,
         "endChar": 0
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890f01f6_04dbf4c6",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-28T18:36:07Z",
+      "side": 1,
+      "message": "can you add a check with panic here?\n\n```\nif cms.state !\u003d nil {\n    panic(\"bug: race or something\")\n}\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 21
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1f86aa_d227ade3",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-06-28T18:36:07Z",
+      "side": 1,
+      "message": "The occurrence of the custom metric definition changes in the service config would probably be very low. Possibly once a month-ish across all LUCI projects.\n\nTherefore, this function will likely do a full comparison and return at L315 at 99% chance. Could BB calculate the hash of the custom metrics proto and this function simply compares the hash?",
+      "range": {
+        "startLine": 279,
+        "startChar": 5,
+        "endLine": 279,
+        "endChar": 17
       },
       "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
