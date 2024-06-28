@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e4919a_623b5bac",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-28T03:16:28Z",
+      "side": 1,
+      "message": "\"test variant\" is usually a term that refers to the combination of test_id and variant/variant_hash.\n\nI don\u0027t have any particularly better naming ideas but just wanted to flag this in case you did.",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "adac9ff9_25d1e50b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/text_artifact_row.proto",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "  // The variant of the test result that contains the artifact,\n  // encoded as a JSON object like\n  // {\"builder\":\"linux-rel\",\"os\":\"Ubuntu-18.04\",...}\n  //\n  // This is the same as the test_variant field in the test result row.\n  //\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03dbdf70ad251b44896e56b3f295712a31d9cb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
