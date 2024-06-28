@@ -25,19 +25,29 @@ import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import {useState, useEffect} from 'react';
+import {useState, useEffect, forwardRef, useImperativeHandle} from 'react';
 
 interface GroupsFormListProps {
     initialItems: string[];
     name: string;
 }
+export interface FormListElement {
+  getItems: () => string[];
+}
 
-export function GroupsFormList({ initialItems, name } :GroupsFormListProps) {
+export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
+  (
+  {initialItems, name}, ref
+  ) => {
     const [editMode, setEditMode] = useState<boolean>();
     const [items, setItems] = useState<string[]>(initialItems);
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
     const [showEdit, setShowEdit] = useState<boolean>();
+
+    useImperativeHandle(ref, () => ({
+      getItems: () => items,
+    }));
 
     const changeEditMode = () => {
         setEditMode(!editMode);
@@ -126,3 +136,4 @@ export function GroupsFormList({ initialItems, name } :GroupsFormListProps) {
     </Table>
   </TableContainer>);
 }
+);
