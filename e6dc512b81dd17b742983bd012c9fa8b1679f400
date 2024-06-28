@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7cb742_8f6b5273",
+        "filename": "analysis/internal/testresults/read_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-28T02:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c03590c_2ee37071",
+      "range": {
+        "startLine": 210,
+        "startChar": 43,
+        "endLine": 210,
+        "endChar": 52
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b511b7ea_22e7b311",
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "I agree we should flip the order of source positions to match the UI, i.e. to 2 or 3. If you prefer the earliest verdicts first (i.e. 3) then let\u0027s do that.",
       "parentUuid": "0e988d65_f5a1d3bc",
+      "range": {
+        "startLine": 640,
+        "startChar": 24,
+        "endLine": 641,
+        "endChar": 39
+      },
+      "revId": "e6dc512b81dd17b742983bd012c9fa8b1679f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f214e4a_a555eeca",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-28T02:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9309565d_29275dd6",
       "range": {
         "startLine": 640,
         "startChar": 24,
