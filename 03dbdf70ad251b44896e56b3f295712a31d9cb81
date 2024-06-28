@@ -40,6 +40,30 @@
       ],
       "revId": "03dbdf70ad251b44896e56b3f295712a31d9cb81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c182386_ff97dc19",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-06-28T03:17:50Z",
+      "side": 1,
+      "message": "Thank you. Noted.",
+      "parentUuid": "c3e4919a_623b5bac",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "03dbdf70ad251b44896e56b3f295712a31d9cb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
