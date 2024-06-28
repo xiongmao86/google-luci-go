@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5354e78_836f2c81",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:31:52Z",
+      "side": 1,
+      "message": "nit: `cms.metrics[base][name]` (since reading nil map is allowed, it returns zero value)",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d8f105_a5f08daa",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:31:52Z",
+      "side": 1,
+      "message": "This looks relatively heavyweight for what it tries to do (too much synchronization overhead). I think a buffered channel will be faster and arguably cleaner.\n\n```\ntype ... struct {\n  m sync.RWLock\n  state *tsmon.State\n  buf chan *Report\n}\n\n// Invariant: either `state` is nil and `buf` is not-nil or\n// `state` is not-nil and `buf` is nil. They never both nil\n// and never both non-nil. Swaps happen under the write lock.\n\nfunc (cms ...) Report {\n  cms.m.RLock()\n  defer cms.m.RUnlock()\n  \n  if cms.state !\u003d nil {\n    ...\n    return true\n  }\n  \n  if ok :\u003d cms.buf \u003c- r; !ok {\n    // This can happen only if Flush is stuck for too long for some reason.\n    logging.Errorf(ctx, \"The buffer is full, dropping the report\")\n  }\n}\n\n\nfunc (cms ...) Flush() {\n  ...\n  \n  if !needFlush(...) {\n    ...\n    return\n  }\n  \n  buf :\u003d make(chan *Report, 10000)\n  \n  // Tell Report(...) to start buffering writes to `buf`.\n  cms.m.Lock()\n  cms.state \u003d nil\n  cms.buf \u003d buf\n  cms.m.Unlock()\n\n  defer func() {\n    cms.m.Lock()\n    // We are inside **the exclusive** lock. It means there\u0027s no one\n    // holding the reader lock, i.e. all `cms.buf \u003c- r` calls are done.\n    // Once we outside this section, new reports will be written to \n    // `state` directly.\n    cms.state \u003d state\n    cms.buf \u003d nil\n    cmd.m.Unlock()\n    \n    // Flush all pending reports.\n    close(buf)\n    for rep :\u003d range buf {\n      cms.Report(ctx, rep)\n    }\n  }()\n  \n  ...\n}\n```",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 4
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a698e1d_6999e166",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:31:52Z",
+      "side": 1,
+      "message": "nit: `fields[i] \u003d fieldMap[fk]`",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 3
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7960f18_321f8372",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:31:52Z",
+      "side": 1,
+      "message": "this should not be possible, should panic instead",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f20c25e_6ea5030b",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:31:52Z",
+      "side": 1,
+      "message": "I can\u0027t understand what is meant here",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 11
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d015863e_4a1679c6",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:31:52Z",
+      "side": 1,
+      "message": "It might be cleaner to handle `!needUpdate` completely separately. Because now the reader need to think what happens in this defer in these two different cases. In particular reading cms.state outside of any locks seems fishy (though it is likely fine in practice since it is written only by Flush which is not written concurrently). Anyhow it would be cleaner to split these cases IMO.\n\n```\n\nif !needUpdate {\n  return state.Flush(ctx, nil)\n}\n\ncms.m.Lock()\nif cms.state !\u003d state {\n  panic(\"unexpected state\")\n}\ncms.state \u003d nil\ncms.m.Unlock()\n\ndefer func() {\n  cmd.m.Lock()\n  if cms.state !\u003d nil {\n    panic(\"unexpected state\")\n  }\n  cmd.state \u003d state\n  cmd.m.Unlock()\n  \n  ...\n}()\n\n```\n\nAlso I think this defer should be solely responsible for restoring `cms.state` (and replacing `cms.metrics`) (i.e. overwrite the local `state` and let the defer install it back instead of duplicating the locking logic).",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4e4886_3b73ca47",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-06-28T00:31:52Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/slices#Equal",
+      "range": {
+        "startLine": 497,
+        "startChar": 5,
+        "endLine": 497,
+        "endChar": 17
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
