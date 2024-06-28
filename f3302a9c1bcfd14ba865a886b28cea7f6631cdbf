@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550a0a2a_098ddf1f",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-28T03:10:54Z",
+      "side": 1,
+      "message": "This method is called many times in a loop so the repeated tracing here may bloat your trace display.\n\nAnalytically it looks quite short (no RPCs or I/O, no big loops), so I think it may not be worth tracing at all - the BigQuery read and your grouping methods look more interesting culprits.",
+      "revId": "f3302a9c1bcfd14ba865a886b28cea7f6631cdbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
