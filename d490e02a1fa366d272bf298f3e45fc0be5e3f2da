@@ -16,6 +16,24 @@
       "message": "Concurrency stuff lgtm, but +1 to what Scott said. I think the code would be a bit simpler if we just recreate the metrics map each time config changes (which will be rare). No need for \"isEnabled\" as well now IIUC. And using the config preprocessing when checking for changes also sounds like a good idea, e.g. transform the config into a stringset of strings `\u003cCustomBuildMetricBase\u003e:\u003cname\u003e:\u003cfield1\u003e,\u003cfield2\u003e,\u003cfield3\u003e,...` (this is a simple function) and then compare such sets when checking for changes (which will also be essentially a one-liner `cur.Difference(new).Len() !\u003d 0 || new.Difference(cur).Len() !\u003d 0`. IMO this will be simpler to understand.",
       "revId": "d490e02a1fa366d272bf298f3e45fc0be5e3f2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e772267f_4267e825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-28T22:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94a52a5_c016b76c",
+      "revId": "d490e02a1fa366d272bf298f3e45fc0be5e3f2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

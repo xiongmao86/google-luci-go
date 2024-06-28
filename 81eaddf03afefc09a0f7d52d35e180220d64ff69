@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39201e7_9ed6d19b",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-28T22:07:18Z",
+      "side": 1,
+      "message": "Done on recreating state on every custom metrics update.\n\nFor blocking reports during creation - yes we could do that, but that will delay the RPCs reporting build event metrics, so it\u0027s better to buffer the data instead.",
+      "parentUuid": "7d957554_1bc9d2e3",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 4
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a698e1d_6999e166",
@@ -330,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb5f153_60f06994",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-28T22:07:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "890f01f6_04dbf4c6",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 21
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b1f86aa_d227ade3",
@@ -343,6 +391,30 @@
       "writtenOn": "2024-06-28T18:36:07Z",
       "side": 1,
       "message": "The occurrence of the custom metric definition changes in the service config would probably be very low. Possibly once a month-ish across all LUCI projects.\n\nTherefore, this function will likely do a full comparison and return at L315 at 99% chance. Could BB calculate the hash of the custom metrics proto and this function simply compares the hash?",
+      "range": {
+        "startLine": 279,
+        "startChar": 5,
+        "endLine": 279,
+        "endChar": 17
+      },
+      "revId": "81eaddf03afefc09a0f7d52d35e180220d64ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baaa5975_4530904f",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-06-28T22:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1f86aa_d227ade3",
       "range": {
         "startLine": 279,
         "startChar": 5,
