@@ -59,10 +59,12 @@ protoc \
   ./go.chromium.org/luci/bisection/proto/v1/analyses.proto \
   ./go.chromium.org/luci/buildbucket/proto/builder_service.proto \
   ./go.chromium.org/luci/buildbucket/proto/builds_service.proto \
+  ./go.chromium.org/luci/common/proto/gitiles/gitiles.proto \
   ./go.chromium.org/luci/luci_notify/api/service/v1/alerts.proto \
   ./go.chromium.org/luci/milo/proto/v1/rpc.proto \
   ./go.chromium.org/luci/resultdb/proto/v1/resultdb.proto \
   ./go.chromium.org/luci/resultdb/sink/proto/v1/sink.proto \
   ./go.chromium.org/luci/swarming/proto/api_v2/swarming.proto \
   ./go.chromium.org/luci/tree_status/proto/v1/tree_status.proto \
+  ./infra/appengine/cr-rev/frontend/api/v1/service.proto \
   ./infra/appengine/sheriff-o-matic/proto/v1/alerts.proto \

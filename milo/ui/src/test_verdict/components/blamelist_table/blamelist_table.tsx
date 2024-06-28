@@ -36,11 +36,21 @@ import {
   ToggleHeadCell,
   VirtualizedCommitTable,
 } from '@/gitiles/components/commit_table';
-import { getGitilesRepoURL } from '@/gitiles/tools/utils';
+import { useCrRevClient, useGitilesClient } from '@/gitiles/hooks/prpc_client';
+import {
+  getGitilesHostProject,
+  getGitilesRepoURL,
+} from '@/gitiles/tools/utils';
+import { OutputLogResponse } from '@/gitiles/types';
 import {
   QuerySourcePositionsRequest,
   QuerySourcePositionsResponse,
 } from '@/proto/go.chromium.org/luci/analysis/proto/v1/test_variant_branches.pb';
+import {
+  LogRequest,
+  LogResponse,
+} from '@/proto/go.chromium.org/luci/common/proto/gitiles/gitiles.pb';
+import { NumberingRequest } from '@/proto/infra/appengine/cr-rev/frontend/api/v1/service.pb';
 
 import { EntryContent } from './entry_content';
 import { BlamelistContextProvider } from './provider';
@@ -84,17 +94,66 @@ export function BlamelistTable({
   const lastPosition = segments[0].endPosition;
   const firstPosition = segments[segments.length - 1].startPosition;
 
-  const client = useTestVariantBranchesClient();
-  type QueryOpts = UseQueryOptions<
+  const crRevClient = useCrRevClient();
+  const numberingQuery = useQueries({
+    queries: Array(pageEnd - pageStart)
+      .fill(undefined)
+      .map((_, i) =>
+        crRevClient.Numbering.query(
+          NumberingRequest.fromPartial({
+            host: getGitilesHostProject(testVariantBranch.ref.gitiles.host),
+            repository: testVariantBranch.ref.gitiles.project,
+            positionRef: testVariantBranch.ref.gitiles.ref,
+            positionNumber: getPosition(
+              lastPosition,
+              (pageStart + i) * PAGE_SIZE,
+            ),
+          }),
+        ),
+      ),
+  });
+  for (const { isError, error } of numberingQuery) {
+    if (isError) {
+      throw error;
+    }
+  }
+
+  const gitilesClient = useGitilesClient(testVariantBranch.ref.gitiles.host);
+  type GitilesQueryOpts = UseQueryOptions<
+    LogResponse,
+    unknown,
+    OutputLogResponse
+  >;
+  const gitilesQueries = useQueries({
+    queries: numberingQuery.map<GitilesQueryOpts>((q) => ({
+      ...gitilesClient.Log.query(
+        LogRequest.fromPartial({
+          project: testVariantBranch.ref.gitiles.project,
+          committish: q.data?.gitHash,
+          pageSize: PAGE_SIZE,
+        }),
+      ),
+      select: (data) => data as OutputLogResponse,
+      enabled: !q.isLoading,
+    })),
+  });
+  for (const { isError, error } of gitilesQueries) {
+    if (isError) {
+      throw error;
+    }
+  }
+
+  const tvbClient = useTestVariantBranchesClient();
+  type VerdictsQueryOpts = UseQueryOptions<
     QuerySourcePositionsResponse,
     unknown,
     OutputQuerySourcePositionsResponse
   >;
-  const queries = useQueries({
+  const verdictQueries = useQueries({
     queries: Array(pageEnd - pageStart)
       .fill(undefined)
-      .map<QueryOpts>((_, i) => ({
-        ...client.QuerySourcePositions.query(
+      .map<VerdictsQueryOpts>((_, i) => ({
+        ...tvbClient.QuerySourcePositions.query(
           QuerySourcePositionsRequest.fromPartial({
             project: testVariantBranch.project,
             testId: testVariantBranch.testId,
@@ -113,7 +172,7 @@ export function BlamelistTable({
         staleTime: Infinity,
       })),
   });
-  for (const { isError, error } of queries) {
+  for (const { isError, error } of verdictQueries) {
     if (isError) {
       throw error;
     }
@@ -146,19 +205,21 @@ export function BlamelistTable({
           )}
           itemContent={(i) => {
             const position = getPosition(lastPosition, i);
-            const page = queries[Math.floor(i / PAGE_SIZE) - pageStart]?.data;
-            const sp = page?.sourcePositions[i % PAGE_SIZE];
+            const pageIndex = Math.floor(i / PAGE_SIZE) - pageStart;
+            const itemIndex = i % PAGE_SIZE;
+            const verdictPage = verdictQueries[pageIndex]?.data;
+            const verdicts = verdictPage?.sourcePositions[itemIndex].verdicts;
+            const commitPage = gitilesQueries[pageIndex]?.data;
+            const commit = commitPage?.log[itemIndex];
 
             return (
               <CommitTableRow
-                commit={sp?.commit || null}
-                content={<EntryContent verdicts={sp?.verdicts || null} />}
+                commit={commit || null}
+                content={<EntryContent verdicts={verdicts || null} />}
               >
                 <SegmentContentCell position={position} />
                 <ToggleContentCell />
-                <VerdictStatusesContentCell
-                  testVerdicts={sp?.verdicts || null}
-                />
+                <VerdictStatusesContentCell testVerdicts={verdicts || null} />
                 <PositionContentCell position={position} />
                 <TimeContentCell />
                 <AuthorContentCell />
