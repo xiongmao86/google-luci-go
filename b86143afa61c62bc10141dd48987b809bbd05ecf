@@ -16,6 +16,98 @@
       "message": "LGTM, but wait for Weiwei\u0027s review",
       "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9655ee_b1a8fea0",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-30T23:33:34Z",
+      "side": 1,
+      "message": "the tree status reported in the demo page seems to be different than the existing implementation?\nhttps://luci-milo-dev.appspot.com/p/chromium/g/chromium.dev/console\n\nIs this expected?",
+      "range": {
+        "startLine": 290,
+        "startChar": 5,
+        "endLine": 290,
+        "endChar": 18
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b035538a_0799337b",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-30T23:33:34Z",
+      "side": 1,
+      "message": "Q: When do we plan to do this?\nGiven that it\u0027s replacing the existing tree status app, shouldn\u0027t we move tree status out of lab first? (or at least before we define the tree-name on any project config)",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750044a9_52587d06",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-30T23:33:34Z",
+      "side": 1,
+      "message": "the string does not match the old status.\nI think this is causing the tree status chip to not be colored correctly.",
+      "range": {
+        "startLine": 311,
+        "startChar": 40,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89a602d_ddc2d80f",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-06-30T23:33:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this works well with the treeStatusCache.\nDifferent users have different credentials.\n\nHistorically, milo uses its own credential when querying data needed to display a page. We only check whether user has access to a page or not. Now we are moving to use user credential to query all the data in most places.\n\nWe should make a decision around\n1. whether we should change the ACL model around tree status on the console page, and\n2. if we do decide to change to use user credential, we need to use a different caching mechanism (or stop using a cache if the impact on load time is low).",
+      "range": {
+        "startLine": 369,
+        "startChar": 37,
+        "endLine": 369,
+        "endChar": 55
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
