@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b1e4d2_eb72d115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-30T23:41:41Z",
+      "side": 1,
+      "message": "Reading the contents of the directory after the tests has run is a little awkward but OK.",
+      "revId": "ea44180857b83463b26a5276270ae8c4ff476787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c2984a_c797b07a",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-06-30T23:41:41Z",
+      "side": 1,
+      "message": "May add that the directory will only be read after the tests command has run?",
+      "revId": "ea44180857b83463b26a5276270ae8c4ff476787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
