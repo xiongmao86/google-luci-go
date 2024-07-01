@@ -171,15 +171,18 @@ func NewLegacy(ctx context.Context, addr string, instance string, opts auth.Opti
 
 // Options returns CAS client options.
 func Options() []client.Opt {
+	rpcTimeouts := make(client.RPCTimeouts)
+	for k, v := range client.DefaultRPCTimeouts {
+		rpcTimeouts[k] = v
+	}
+
 	casConcurrency := runtime.NumCPU() * 2
 	if runtime.GOOS == "windows" {
 		// This is for better file write performance on Windows (http://b/171672371#comment6).
 		casConcurrency = runtime.NumCPU()
-	}
-
-	rpcTimeouts := make(client.RPCTimeouts)
-	for k, v := range client.DefaultRPCTimeouts {
-		rpcTimeouts[k] = v
+		// BUG(https://g-issues.chromium.org/issues/349853790) - encountered
+		// timeouts when uploading on Windows, so speculatively adjusting this.
+		rpcTimeouts["BatchUpdateBlobs"] = time.Minute * 2
 	}
 
 	// Extend the timeout for write operations beyond the default, as writes can
