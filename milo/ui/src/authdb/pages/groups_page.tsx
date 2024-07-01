@@ -19,11 +19,7 @@ import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 
 export function GroupsPage() {
   return (
-    <Grid container sx={{p: 1}}>
-      <Grid item xs={12}>
-        <GroupsList />
-      </Grid>
-    </Grid>
+        <GroupsList/>
   );
 }
 
@@ -32,7 +28,7 @@ export function Component() {
     // See the documentation for `<LoginPage />` for why we handle error this
     // way.
     <RecoverableErrorBoundary key="group">
-      <GroupsPage />
+      <GroupsPage/>
     </RecoverableErrorBoundary>
   );
 }

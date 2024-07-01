@@ -74,7 +74,7 @@ export function GroupsList() {
 
   const groups = (filteredGroups) ? filteredGroups : allGroups;
   return (
-    <Paper>
+    <Paper className="groups-paper">
       <Grid container className="groups-container">
         <Grid item xs={4}>
           <Box sx={{p: 2}}>
