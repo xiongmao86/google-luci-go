@@ -46,6 +46,76 @@
       },
       "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2696724a_1964e21e",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-02T23:51:59Z",
+      "side": 1,
+      "message": "It adds only 3-4 additional lines without additional complexity, but sure you are also right.\n\nPlease update the function description to state that this function must be called by a single background go-routine.",
+      "parentUuid": "091001d7_3e6f7446",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5c8e2b_2a7bc631",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-02T23:51:59Z",
+      "side": 1,
+      "message": "missing a verb.",
+      "range": {
+        "startLine": 223,
+        "startChar": 10,
+        "endLine": 223,
+        "endChar": 33
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f0f079_4897329d",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-02T23:51:59Z",
+      "side": 1,
+      "message": "Even if newCustomMetrics() fails, this state will be stored in cms.state in L225, and `currentCustomMetrics` and `cms.state` will be inconsistent.\n\nI believe L255 should be moved to L227.",
+      "range": {
+        "startLine": 253,
+        "startChar": 10,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
