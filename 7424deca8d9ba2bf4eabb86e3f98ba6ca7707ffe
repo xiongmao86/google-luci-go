@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3914da5a_a122bb56",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-02T21:50:17Z",
+      "side": 1,
+      "message": "I think it\u0027d be easier to manage logic cleaner with separate locks.\n\n```\n// Flush ...\nfunc (cms *CustomMetrics) Flush(ctx context.Context, ...) error {\n    // just to ensure that only one Flush can work at a given time.\n    // this removes many possible race conditions.\n    // in practice, this is supposed to be called by a single background\n    // goroutine anyways.\n    cms.flushLock.Lock()\n    defer cms.flushLock.Unlock()\n    return cms.flush(ctx, globalCfg)\n}\n\n// this is the real flush\nfunc (cms *CustomMetrics) flush(...) error {\n   // no fear of another ongoing flush() here.\n   //\n   // Acquire report lock to prevent any ongoing reports during\n   // flush().\n   cms.reportLock.RLock()\n   state :\u003d cms.state\n   ...\n}\n\nfunc (cms *CustomMetrics) report(..) error {\n   cms.reportLock.RLock()\n   ...\n}\n```",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
