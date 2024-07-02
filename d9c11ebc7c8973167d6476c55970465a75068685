@@ -16,6 +16,24 @@
       "message": "The group should have a `callerCanModify` boolean you can use instead - this will cover both external groups and the user having the correct permissions.",
       "revId": "d9c11ebc7c8973167d6476c55970465a75068685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6297fde4_635a0e5a",
+        "filename": "milo/ui/src/authdb/components/groups_list_item.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-02T05:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab57953a_c742bd05",
+      "revId": "d9c11ebc7c8973167d6476c55970465a75068685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
