@@ -33,6 +33,24 @@
       "message": "Should this be index `0`, or is the line under a duplicate?\n\nSimilar for line 43 in this file.",
       "revId": "2f946e6e442155a9c0cf34bc11fdf56801b3d1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662a3b27_128c8f74",
+        "filename": "milo/ui/src/authdb/components/groups_form.test.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-02T03:32:02Z",
+      "side": 1,
+      "message": "yup, fixed",
+      "parentUuid": "2a6453fe_f5ea2cfe",
+      "revId": "2f946e6e442155a9c0cf34bc11fdf56801b3d1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
