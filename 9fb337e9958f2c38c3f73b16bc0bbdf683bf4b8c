@@ -16,6 +16,24 @@
       "message": "I don\u0027t think you need an added prop to `GroupsListItem` - couldn\u0027t this just be `group.callerCanModify`?",
       "revId": "9fb337e9958f2c38c3f73b16bc0bbdf683bf4b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10760c90_b78495c1",
+        "filename": "milo/ui/src/authdb/components/groups_list_item.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-02T05:51:59Z",
+      "side": 1,
+      "message": "woops yep i forgot the whole group is passed in. xd",
+      "parentUuid": "dcf60d7e_bc093d99",
+      "revId": "9fb337e9958f2c38c3f73b16bc0bbdf683bf4b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
