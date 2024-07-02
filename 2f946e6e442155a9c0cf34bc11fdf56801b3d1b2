@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8239feac_9da8dc91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-02T01:03:36Z",
+      "side": 1,
+      "message": "LGTM % duplicate test line",
+      "revId": "2f946e6e442155a9c0cf34bc11fdf56801b3d1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6453fe_f5ea2cfe",
+        "filename": "milo/ui/src/authdb/components/groups_form.test.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-02T01:03:36Z",
+      "side": 1,
+      "message": "Should this be index `0`, or is the line under a duplicate?\n\nSimilar for line 43 in this file.",
+      "revId": "2f946e6e442155a9c0cf34bc11fdf56801b3d1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
