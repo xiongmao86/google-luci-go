@@ -27,7 +27,7 @@ describe('<GroupsListItem />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsListItem group={mockGroup} setSelected={() => {}} selected={false}/>
+            <GroupsListItem group={mockGroup} setSelected={() => {}} selected={false} callerCanModify={true}/>
         </List>
       </FakeContextProvider>,
     );

@@ -15,11 +15,14 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+import LockIcon from '@mui/icons-material/Lock';
+import IconButton from '@mui/material/IconButton';
 
 interface GroupsItemProps {
     readonly group: AuthGroup;
     setSelected: () => void;
     selected: boolean;
+    callerCanModify: boolean;
 }
 
 // True if group name starts with '<something>/' prefix, where
@@ -28,11 +31,12 @@ function isExternalGroupName(name: string) {
     return name.indexOf('/') > 0;
 }
 
-export function GroupsListItem({ group, setSelected, selected } :GroupsItemProps) {
-  let description = isExternalGroupName(group.name) ? 'External' : group.description;
+export function GroupsListItem({ group, setSelected, selected, callerCanModify } :GroupsItemProps) {
+  const isExternal = isExternalGroupName(group.name);
+  let description = isExternal ? 'External' : group.description;
 
   return (
-    <ListItem disablePadding sx={{maxWidth:'95vw'}}>
+      <ListItem disablePadding sx={{maxWidth:'95vw'}} style={{backgroundColor: callerCanModify ? 'white': '#ECECEC'}}>
       <ListItemButton
        onClick={setSelected}
        selected={selected}
@@ -49,6 +53,11 @@ export function GroupsListItem({ group, setSelected, selected } :GroupsItemProps
             }
         }}
         />
+      {!callerCanModify &&
+      <IconButton>
+          <LockIcon />
+      </IconButton>
+      }
       </ListItemButton>
     </ListItem>
   );
