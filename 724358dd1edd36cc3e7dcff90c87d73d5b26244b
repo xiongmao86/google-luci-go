@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9159ff6_5c7b86e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-07-02T17:31:23Z",
+      "side": 1,
+      "message": "Stamping to unblock submission since there\u0027s a good chance I\u0027ll be done for the day by the time you\u0027re back, but please adjust the limit before submitting.",
+      "revId": "724358dd1edd36cc3e7dcff90c87d73d5b26244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aec8373_a4d3b0d0",
+        "filename": "vpython/python/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-07-02T17:31:23Z",
+      "side": 1,
+      "message": "As mentioned in chat, a limit of 32 seems to resolve the issue while also being less restrictive for other (unaffected) configurations, so let\u0027s go with that instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 76
+      },
+      "revId": "724358dd1edd36cc3e7dcff90c87d73d5b26244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
