@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { AuthGroup, UpdateGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
@@ -28,9 +29,9 @@ import { TextareaAutosize } from '@mui/base/TextareaAutosize';
 import Typography from '@mui/material/Typography';
 import { FormControl } from '@mui/material';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
-import { useQuery } from '@tanstack/react-query';
-import { useState, useEffect } from 'react';
-import { GroupsFormList } from '@/authdb/components/groups_form_list';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { useState, useEffect, useRef, createRef } from 'react';
+import { GroupsFormList, FormListElement} from '@/authdb/components/groups_form_list';
 
 interface GroupsFormProps {
     name: string;
@@ -64,6 +65,16 @@ function stripPrefix (prefix: string, str: string) {
     }
 };
 
+// Appends '<prefix>:' to a string if it doesn't have a prefix.
+const addPrefix = (prefix: string, str: string) => {
+  return str.indexOf(':') == -1 ? prefix + ':' + str : str;
+};
+
+const addPrefixToItems = (prefix: string, items: string[]) => {
+  return items.map((item) => addPrefix(prefix, item));
+};
+
+
 export function GroupsForm({ name } : GroupsFormProps) {
   const [descriptionMode, setDescriptionMode] = useState<boolean>();
   const [ownersMode, setOwnersMode] = useState<boolean>();
@@ -71,6 +82,23 @@ export function GroupsForm({ name } : GroupsFormProps) {
   const [owners, setOwners] = useState<string>();
   const [showOwnersEdit, setShowOwnersEdit] = useState<boolean>();
   const [showDescriptionEdit, setShowDescriptionEdit] = useState<boolean>();
+  const [successEditedGroup, setSuccessEditedGroup] = useState<boolean>();
+  const [errorEditedGroup, setErrorEditedGroup] = useState<boolean>();
+  const membersRef = createRef<FormListElement>();
+  const subgroupsRef = createRef<FormListElement>();
+  const globsRef = createRef<FormListElement>();
+  
+  const updateMutation = useMutation({
+    mutationFn: (request: UpdateGroupRequest) => {
+      return client.UpdateGroup(request);
+    },
+    onSuccess: (response) => {
+      setSuccessEditedGroup(true);
+    },
+    onError: (error) => {
+      setErrorEditedGroup(true);
+    }
+  })
 
   const client = useAuthServiceClient();
     const {
@@ -91,6 +119,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
     const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
     const subgroups: string[] = (response?.nested || []) as string[];
     const globs: string[] = (response?.globs || []) as string[];
+    const etag = response?.etag;
 
     const setReadonlyMode = () => {
       setDescriptionMode(false);
@@ -131,6 +160,22 @@ export function GroupsForm({ name } : GroupsFormProps) {
           }
         });
       }
+    }
+
+    const submitForm = () => {
+      const editedMembers = addPrefixToItems('user', membersRef.current?.getItems()!);
+      const editedSubgroups = subgroupsRef.current?.getItems();
+      const editedGlobs = addPrefixToItems('user', globsRef.current?.getItems()!);
+      const editedGroup = AuthGroup.fromPartial({
+        "name": name,
+        "description": description || "",
+        "owners": owners || "",
+        "etag": etag || "",
+        "nested": editedSubgroups || [],
+        "members": editedMembers,
+        "globs": editedGlobs,
+      });
+      updateMutation.mutateAsync({'group': editedGroup, updateMask: undefined});
     }
 
     if (isLoading) {
@@ -205,12 +250,18 @@ export function GroupsForm({ name } : GroupsFormProps) {
             </TableRow>
           </Table>
         </TableContainer>
-          <GroupsFormList name='Members' initialItems={members}/>
-          <GroupsFormList name='Globs' initialItems={globs}/>
-          <GroupsFormList name='Subgroups' initialItems={subgroups}/>
-          <Button variant="contained" disableElevation style={{width: '15%'}} sx={{mt: 1.5, ml: 1.5}}>
+          <GroupsFormList name='Members' initialItems={members} ref={membersRef}/>
+          <GroupsFormList name='Globs' initialItems={globs} ref={globsRef}/>
+          <GroupsFormList name='Subgroups' initialItems={subgroups} ref={subgroupsRef}/>
+          <Button variant="contained" disableElevation style={{width: '15%'}} sx={{mt: 1.5, ml: 1.5}} onClick={submitForm}>
             Submit
           </Button>
+          {successEditedGroup &&
+          <Alert severity="success">Group updated.</Alert>      
+          }
+          {errorEditedGroup &&
+          <Alert severity="error">Error editing group</Alert>
+          }
       </FormControl>
       </ThemeProvider>
     </Box>
