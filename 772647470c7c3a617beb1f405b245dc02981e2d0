@@ -16,6 +16,105 @@
       "message": "I\u0027m sorry it is big, but it is mostly moving code around plus adding missing tests.",
       "revId": "772647470c7c3a617beb1f405b245dc02981e2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab7af1d_056021a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-02T22:02:32Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "772647470c7c3a617beb1f405b245dc02981e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84ca2bd_eb22036d",
+        "filename": "swarming/server/scan/active_jobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-02T22:02:32Z",
+      "side": 1,
+      "message": "scan_tasks.go runs the query with batch size 1200. Should the capacity here be 1200 as well?",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11657adf_ed85f139",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/active_jobs.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\tr.counts \u003d make(map[taskCounterKey]int64, 1200)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "772647470c7c3a617beb1f405b245dc02981e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d16148c_a9e87390",
+        "filename": "swarming/server/scan/scan_bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-02T22:02:32Z",
+      "side": 1,
+      "message": "It was 1000 before, I assume you intentionally increased it to 1200 here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 68,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9885073_2cde1f2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/scan_bots.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\tscanErr :\u003d dsmapperlite.Map(ctx, model.BotInfoQuery(), shardCount, 1000,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "772647470c7c3a617beb1f405b245dc02981e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
