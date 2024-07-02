@@ -78,6 +78,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "66cf1f07_b6b55e62",
+        "filename": "swarming/server/scan/active_jobs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-02T22:59:14Z",
+      "side": 1,
+      "message": "They are unrelated. This is just a guesstimate of how many different \"task classes\" there is.",
+      "parentUuid": "b84ca2bd_eb22036d",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "772647470c7c3a617beb1f405b245dc02981e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0d16148c_a9e87390",
         "filename": "swarming/server/scan/scan_bots.go",
         "patchSetId": 1
@@ -113,6 +137,30 @@
           ]
         }
       ],
+      "revId": "772647470c7c3a617beb1f405b245dc02981e2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbc462f_7a432b5d",
+        "filename": "swarming/server/scan/scan_bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-02T22:59:14Z",
+      "side": 1,
+      "message": "Yes. I learned recently that Cloud Datastore library internally paginates queries using page size 300, so I think using multiples of that is the most effective (though I\u0027m not 100% sure).",
+      "parentUuid": "0d16148c_a9e87390",
+      "range": {
+        "startLine": 68,
+        "startChar": 68,
+        "endLine": 68,
+        "endChar": 72
+      },
       "revId": "772647470c7c3a617beb1f405b245dc02981e2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
