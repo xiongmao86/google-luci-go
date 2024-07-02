@@ -228,6 +228,30 @@
       },
       "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc131ea_2289fe05",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-02T04:04:46Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s roll with the version first. We can always improve load time afterwards if needed.",
+      "parentUuid": "ea0f6616_0470bf01",
+      "range": {
+        "startLine": 369,
+        "startChar": 37,
+        "endLine": 369,
+        "endChar": 55
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
