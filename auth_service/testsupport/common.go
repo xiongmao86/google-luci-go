@@ -33,56 +33,8 @@ import (
 	"go.chromium.org/luci/auth_service/internal/permissions"
 )
 
-// BuildTargz builds a tar bundle.
-func BuildTargz(files map[string][]byte) []byte {
-	var buf bytes.Buffer
-	gzw := gzip.NewWriter(&buf)
-	tw := tar.NewWriter(gzw)
-	for name, body := range files {
-		hdr := &tar.Header{
-			Name: name,
-			Mode: 0600,
-			Size: int64(len(body)),
-		}
-		if err := tw.WriteHeader(hdr); err != nil {
-			return nil
-		}
-		if _, err := tw.Write(body); err != nil {
-			return nil
-		}
-	}
-	if err := tw.Flush(); err != nil {
-		return nil
-	}
-	if err := tw.Close(); err != nil {
-		return nil
-	}
-	if err := gzw.Flush(); err != nil {
-		return nil
-	}
-	if err := gzw.Close(); err != nil {
-		return nil
-	}
-	return buf.Bytes()
-}
-
-// SetTestContextSigner is a helper functionfor unit tests.
-//
-// It installs a test Signer implementation into the context, with the given
-// app ID and service account.
-func SetTestContextSigner(ctx context.Context, appID, serviceAccount string) context.Context {
-	return auth.ModifyConfig(ctx, func(cfg auth.Config) auth.Config {
-		cfg.Signer = signingtest.NewSigner(&signing.ServiceInfo{
-			AppID:              appID,
-			ServiceAccountName: serviceAccount,
-		})
-		return cfg
-	})
-}
-
-// PermissionsDB creates a PermissionsDB for tests.
-func PermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
-	db := permissions.NewPermissionsDB(&configspb.PermissionsConfig{
+func PermissionsCfg() *configspb.PermissionsConfig {
+	return &configspb.PermissionsConfig{
 		Role: []*configspb.PermissionsConfig_Role{
 			{
 				Name: "role/dev.a",
@@ -137,16 +89,81 @@ func PermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
 				Name: "role/implicitRoot",
 				Permissions: []*protocol.Permission{
 					{
-						Name: "luci.dev.implicitRoot",
+						Name:     "luci.dev.implicitRoot",
+						Internal: true,
+					},
+				},
+			},
+			{
+				Name: "role/luci.internal.tester",
+				Permissions: []*protocol.Permission{
+					{
+						Name: "luci.dev.p1",
 					},
 				},
 			},
 		},
 		Attribute: []string{"a1", "a2", "root"},
-	}, &config.Meta{
+	}
+}
+
+func PermissionsCfgMeta() *config.Meta {
+	return &config.Meta{
 		Path:     "permissions.cfg",
 		Revision: "123",
+	}
+}
+
+// BuildTargz builds a tar bundle.
+func BuildTargz(files map[string][]byte) []byte {
+	var buf bytes.Buffer
+	gzw := gzip.NewWriter(&buf)
+	tw := tar.NewWriter(gzw)
+	for name, body := range files {
+		hdr := &tar.Header{
+			Name: name,
+			Mode: 0600,
+			Size: int64(len(body)),
+		}
+		if err := tw.WriteHeader(hdr); err != nil {
+			return nil
+		}
+		if _, err := tw.Write(body); err != nil {
+			return nil
+		}
+	}
+	if err := tw.Flush(); err != nil {
+		return nil
+	}
+	if err := tw.Close(); err != nil {
+		return nil
+	}
+	if err := gzw.Flush(); err != nil {
+		return nil
+	}
+	if err := gzw.Close(); err != nil {
+		return nil
+	}
+	return buf.Bytes()
+}
+
+// SetTestContextSigner is a helper functionfor unit tests.
+//
+// It installs a test Signer implementation into the context, with the given
+// app ID and service account.
+func SetTestContextSigner(ctx context.Context, appID, serviceAccount string) context.Context {
+	return auth.ModifyConfig(ctx, func(cfg auth.Config) auth.Config {
+		cfg.Signer = signingtest.NewSigner(&signing.ServiceInfo{
+			AppID:              appID,
+			ServiceAccountName: serviceAccount,
+		})
+		return cfg
 	})
+}
+
+// PermissionsDB creates a PermissionsDB for tests.
+func PermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
+	db := permissions.NewPermissionsDB(PermissionsCfg(), PermissionsCfgMeta())
 	db.ImplicitRootBindings = func(s string) []*realmsconf.Binding { return nil }
 	if implicitRootBindings {
 		db.ImplicitRootBindings = func(projectID string) []*realmsconf.Binding {
