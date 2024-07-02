@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe22315_146759c5",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-02T03:58:40Z",
+      "side": 1,
+      "message": "Yes, this CL is querying the dev version of LUCI Tree Status (and I think it should).\n\nluci-milo-dev.appspot.com is querying the prod version of the soon-to-be-deprecated chromium-status (and similar) app, which is currently just a proxy to luci-tree-status prod. I don\u0027t know why it was set up this way (perhaps because there is no dev version of chromium-status?). But I think it makes more sense for Milo dev to query luci-tree-status-dev.",
+      "parentUuid": "2e9655ee_b1a8fea0",
+      "range": {
+        "startLine": 290,
+        "startChar": 5,
+        "endLine": 290,
+        "endChar": 18
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b035538a_0799337b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64e418a_97cf735a",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-02T03:58:40Z",
+      "side": 1,
+      "message": "The existing chromium-status app is redirecting to the lab version\n\nhttps://chromium-status.appspot.com/\n\nSo the console page in Milo prod now already leads to the lab https://ci.chromium.org/p/chromium/g/main/console.\n\nSo I don\u0027t think this CL really changes anything on that respect.",
+      "parentUuid": "b035538a_0799337b",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750044a9_52587d06",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-06-30T23:33:34Z",
       "side": 1,
       "message": "the string does not match the old status.\nI think this is causing the tree status chip to not be colored correctly.",
+      "range": {
+        "startLine": 311,
+        "startChar": 40,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c997e44f_4e5f0930",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-02T03:58:40Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "750044a9_52587d06",
       "range": {
         "startLine": 311,
         "startChar": 40,
@@ -124,6 +196,30 @@
       "side": 1,
       "message": "we might be able to fix the incorrect cache key by simply adding the user identity to the cache key. But please check the impact on load time.",
       "parentUuid": "e89a602d_ddc2d80f",
+      "range": {
+        "startLine": 369,
+        "startChar": 37,
+        "endLine": 369,
+        "endChar": 55
+      },
+      "revId": "b86143afa61c62bc10141dd48987b809bbd05ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0f6616_0470bf01",
+        "filename": "milo/frontend/view_console.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-02T03:58:40Z",
+      "side": 1,
+      "message": "I think it makes more sense to query using the user credential instead of service account credential.\n\nAs this is now per user identity, I don\u0027t think caching will help much (it will expire in 30 seconds anyway). Also adding the user identity into the cache key potentially will involve some privacy issue?\n\nDemo: https://16016-6ed0ef4-nqmtuan-treestatus-console-dot-luci-milo-dev.appspot.com/p/chromium/g/chromium.dev/console\n\nI don\u0027t really feel there is an impact on load time.",
+      "parentUuid": "e83c5d11_2ad26a3e",
       "range": {
         "startLine": 369,
         "startChar": 37,
