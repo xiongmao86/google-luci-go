@@ -22,6 +22,30 @@
       },
       "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091001d7_3e6f7446",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-02T22:45:39Z",
+      "side": 1,
+      "message": "If I understand you correctly, the proposal here is to add a separate flushLock, right? I\u0027m not sure that\u0027s necessary since Flush is called by a background job, so there should not be multiple flushes happening at the same time.",
+      "parentUuid": "3914da5a_a122bb56",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
