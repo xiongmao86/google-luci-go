@@ -72,6 +72,31 @@ message Segment {
   // Counts for runs in the input buffer can be obtained from the input
   // buffer.
   Counts finalized_counts = 10;
+
+  // The distribution of possible change point start (commit) positions.
+  //
+  // More specifically, for a range of left-tail probilities x_0, x_1, ...
+  // we store the upper bound k on the (unknown) true changepoint commit
+  // position C such that P(C <= k | Y) is approximately equal to x,
+  // where Y is the test history.
+  //
+  // To be precise,
+  // StartPositionDistribution[i] = the minimum value of k satisfying
+  //   P(C <= k | Y) >= x_i.
+  //
+  // The values of x used are contained in the implementation at
+  // model.TailLikelihoods.
+  //
+  // To aid compression, after the first position only position deltas
+  // are stored, i.e.
+  // start_position_distribution[0] = StartPositionDistribution[0],
+  // start_position_distribution[1] =
+  //    StartPositionDistribution[1] - StartPositionDistribution[0],
+  // start_position_distribution[2] =
+  //    StartPositionDistribution[2] - StartPositionDistribution[1], etc.
+  //
+  // Only set if has_start_changepoint is set.
+  repeated int64 start_position_distribution = 11;
 }
 
 enum SegmentState {
