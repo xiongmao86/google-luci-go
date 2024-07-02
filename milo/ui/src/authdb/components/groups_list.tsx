@@ -93,6 +93,7 @@ export function GroupsList() {
                 group={group}
                 setSelected={() => {setSelected(group.name)}}
                 selected={group.name === selectedGroup}
+                callerCanModify={group.callerCanModify}
               />
               ))}
             </List>
