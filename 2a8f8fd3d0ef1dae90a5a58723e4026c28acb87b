@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19ab947_22b2d131",
+        "filename": "milo/rpc/gitiles_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-03T05:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00dedbac_8b32b9a2",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "2a8f8fd3d0ef1dae90a5a58723e4026c28acb87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc684e93_c39ff198",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-07-03T04:52:20Z",
       "side": 1,
       "message": "I checked the existing calls in LUCI UI, we only source the gitiles commit from a buildbucket build. So this was fine. But adding the check just in case.",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 69
+      },
+      "revId": "2a8f8fd3d0ef1dae90a5a58723e4026c28acb87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960e0248_b04d14f1",
+        "filename": "milo/rpc/query_blamelist.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-03T05:02:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cc684e93_c39ff198",
       "range": {
         "startLine": 174,
         "startChar": 6,

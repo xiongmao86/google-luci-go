@@ -70,6 +70,30 @@
       },
       "revId": "691df14eb7b7d126bd5ae5239cd17c18bac03404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af76375f_12bd9648",
+        "filename": "milo/proto/v1/rpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-03T05:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b06572c8_2af54726",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "691df14eb7b7d126bd5ae5239cd17c18bac03404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
