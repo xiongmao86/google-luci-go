@@ -22,6 +22,30 @@
       },
       "revId": "691df14eb7b7d126bd5ae5239cd17c18bac03404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ff4f74_c9453eca",
+        "filename": "milo/proto/v1/rpc.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-03T04:52:20Z",
+      "side": 1,
+      "message": "How about ProxyGitilesLog?",
+      "parentUuid": "3089cdb5_b3ff0c0f",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "691df14eb7b7d126bd5ae5239cd17c18bac03404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

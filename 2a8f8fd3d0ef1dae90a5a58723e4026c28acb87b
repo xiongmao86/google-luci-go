@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc684e93_c39ff198",
+        "filename": "milo/rpc/query_blamelist.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-03T04:52:20Z",
+      "side": 1,
+      "message": "I checked the existing calls in LUCI UI, we only source the gitiles commit from a buildbucket build. So this was fine. But adding the check just in case.",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 69
+      },
+      "revId": "2a8f8fd3d0ef1dae90a5a58723e4026c28acb87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
