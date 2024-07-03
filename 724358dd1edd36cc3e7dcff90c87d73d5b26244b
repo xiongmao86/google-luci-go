@@ -39,6 +39,30 @@
       },
       "revId": "724358dd1edd36cc3e7dcff90c87d73d5b26244b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4ac55d_042c6a1a",
+        "filename": "vpython/python/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2024-07-03T01:10:30Z",
+      "side": 1,
+      "message": "Discussed offline, 4 is fine.",
+      "parentUuid": "5aec8373_a4d3b0d0",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 76
+      },
+      "revId": "724358dd1edd36cc3e7dcff90c87d73d5b26244b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
