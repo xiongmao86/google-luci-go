@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a18d010_61afb1a3",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-03T01:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3076d635_054898d0",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "14a88dec93e8209d6645c0e0fbbc3d964fd82f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae7a4f87_e6085445",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-07-02T23:33:06Z",
       "side": 1,
       "message": "what is rounded up here?\n\nShouldn\u0027t this be\n`round the desired tail probability down to the previous smaller entry`?",
+      "range": {
+        "startLine": 143,
+        "startChar": 32,
+        "endLine": 143,
+        "endChar": 65
+      },
+      "revId": "14a88dec93e8209d6645c0e0fbbc3d964fd82f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0816e4_a6de86e4",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-03T01:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae7a4f87_e6085445",
       "range": {
         "startLine": 143,
         "startChar": 32,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a10e8d8_3215a094",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-03T01:44:30Z",
+      "side": 1,
+      "message": "The idea is to avoid you getting the 99.5% CI when you ask for a 99% CI because some floating point imprecision turns (1-0.99/2) into 0.0049999999.\n\nThe slight undershoot does not worry me, these models have many limits and if someone asks for a 99.000001% CI and gets a 99% CI I don\u0027t think they will be upset 😊.",
+      "parentUuid": "ce200bc7_25eb8674",
+      "range": {
+        "startLine": 148,
+        "startChar": 29,
+        "endLine": 148,
+        "endChar": 30
+      },
+      "revId": "14a88dec93e8209d6645c0e0fbbc3d964fd82f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41abaf3e_f4ee8b45",
@@ -145,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3609173_0b87d3ba",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-03T01:44:30Z",
+      "side": 1,
+      "message": "I replaced this loop with a slices.BinarySearch.",
+      "parentUuid": "41abaf3e_f4ee8b45",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "14a88dec93e8209d6645c0e0fbbc3d964fd82f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79bd2166_e85bffb8",
@@ -158,6 +254,30 @@
       "writtenOn": "2024-07-02T23:33:06Z",
       "side": 1,
       "message": "just to confirm, this format is only used for storage right?\nwill it be sued in the RPC interface?",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "14a88dec93e8209d6645c0e0fbbc3d964fd82f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44afd8e_868c4e85",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-03T01:44:30Z",
+      "side": 1,
+      "message": "Yes, it is in the storage layer only. When it becomes a *PositionDistribution object it is in normal form (not deltas). Same for the RPC response.",
+      "parentUuid": "79bd2166_e85bffb8",
       "range": {
         "startLine": 90,
         "startChar": 5,
