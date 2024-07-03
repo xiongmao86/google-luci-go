@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23704e8b_7a3dcd60",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-03T01:33:45Z",
+      "side": 1,
+      "message": "nits: together with its position distribution.",
+      "fixSuggestions": [
+        {
+          "fixId": "d5dd180c_d34f5f4f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "// position distribution.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14a88dec93e8209d6645c0e0fbbc3d964fd82f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3076d635_054898d0",
         "filename": "analysis/internal/changepoints/model/distribution.go",
         "patchSetId": 7

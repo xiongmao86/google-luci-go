@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09451edb_058a632f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-03T01:33:45Z",
+      "side": 1,
+      "message": "I am not familiar with the confidence interval part either. Maybe ask Tuan to review it?",
+      "revId": "21d7fbd9d18b41c0115f931a2a100265f579b3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
