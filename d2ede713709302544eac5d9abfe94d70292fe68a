@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2c5847_a8673d6d",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-03T07:52:19Z",
+      "side": 1,
+      "message": "Probably don\u0027t want this error logged to console.",
+      "revId": "d2ede713709302544eac5d9abfe94d70292fe68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed5f041_bb473ad3",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-03T07:52:19Z",
+      "side": 1,
+      "message": "Maybe nest the alerts into a `div` and set some padding? Just looks a bit weird with the alerts touching the Submit button",
+      "revId": "d2ede713709302544eac5d9abfe94d70292fe68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
