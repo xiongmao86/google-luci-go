@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15b37d0_21d652e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-03T07:53:56Z",
+      "side": 1,
+      "message": "I will fix the import order in another CL, for chained CL ease.",
+      "revId": "1a7551ad67e4499ecccb2a38bc7ce881dce10035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
