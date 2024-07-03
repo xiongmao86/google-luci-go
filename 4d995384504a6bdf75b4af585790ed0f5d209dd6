@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086d197b_56c36921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-03T05:33:48Z",
+      "side": 1,
+      "message": "I made some further changes to the confidence interval calculation, the effect of which is to compute it over all source positions, not just those with test run data. This is the theoretically more sound approach.",
+      "revId": "4d995384504a6bdf75b4af585790ed0f5d209dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
