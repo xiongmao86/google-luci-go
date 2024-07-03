@@ -16,6 +16,29 @@
       "message": "This isn\u0027t used for `isolate archive`. It uses another implementation of CAS client (I don\u0027t remember why there are two implementations...). Change this instead or in addition to https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/client/casclient/client.go;l\u003d89?q\u003d%22cas.DefaultClientConfig%22\u0026ss\u003dchromium",
       "revId": "1a7fe096971697d70e6984510acbef754d426e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c11317_10090273",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-07-03T04:57:36Z",
+      "side": 1,
+      "message": "We want to do this on Linux per\nhttps://crbug.com/349853790#comment11",
+      "range": {
+        "startLine": 184,
+        "startChar": 32,
+        "endLine": 184,
+        "endChar": 39
+      },
+      "revId": "1a7fe096971697d70e6984510acbef754d426e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
