@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bd4e9d_f5a9101a",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-03T12:43:00Z",
+      "side": 1,
+      "message": "Am I reading it correctly that if we use this value of alpha, beta, then we expect:\n- 74.4 % tests have failure rate \u003c\u003d 0.01\n- 99.06% tests have failure rate \u003c\u003d 0.99 (i.e. ~1% have failure rate \u003e\u003d 0.99)",
+      "revId": "a7569e1e7a79d89d1ef71e18e711b7a58eeb99c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737014d5_afb39fb6",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-03T12:43:00Z",
+      "side": 1,
+      "message": "I suspect we don\u0027t need to do anything for backward compatibility with the existing segments, but just want to raise up for double check.",
+      "revId": "a7569e1e7a79d89d1ef71e18e711b7a58eeb99c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
