@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5d247a_2da9e573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-03T02:58:58Z",
+      "side": 1,
+      "message": "confidence_interval.go LGTM at the surface level.",
+      "parentUuid": "a4019cbc_de32400f",
+      "revId": "14a88dec93e8209d6645c0e0fbbc3d964fd82f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23704e8b_7a3dcd60",
