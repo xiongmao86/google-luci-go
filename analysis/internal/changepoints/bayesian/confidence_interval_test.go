@@ -26,7 +26,7 @@ import (
 func TestChangePointPositionConfidenceInterval(t *testing.T) {
 	a := ChangepointPredictor{
 		HasUnexpectedPrior: BetaDistribution{
-			Alpha: 0.3,
+			Alpha: 0.05,
 			Beta:  0.5,
 		},
 		UnexpectedAfterRetryPrior: BetaDistribution{
@@ -84,7 +84,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 		d := a.ChangePointPositionDistribution(vs)
 		min, max := d.ConfidenceInterval(0.99)
 		So(min, ShouldEqual, 3)
-		So(max, ShouldEqual, 14)
+		So(max, ShouldEqual, 9)
 	})
 
 	Convey("Flake to fail transition", t, func() {
@@ -97,7 +97,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 		d := a.ChangePointPositionDistribution(vs)
 		min, max := d.ConfidenceInterval(0.99)
 		So(min, ShouldEqual, 3)
-		So(max, ShouldEqual, 14)
+		So(max, ShouldEqual, 13)
 	})
 
 	Convey("(Fail, Pass after retry) to (Fail, Fail after retry)", t, func() {
@@ -132,7 +132,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 
 	Convey("Pass to fail transition, sparse", t, func() {
 		var (
-			positions     = []int{90, 100, 200, 210}
+			positions     = []int{90, 100, 190, 200}
 			total         = []int{5, 5, 5, 5}
 			hasUnexpected = []int{0, 0, 5, 5}
 		)
@@ -142,11 +142,11 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 		// The distribution reflects that we do not know where
 		// in the range 101...200 the changepoint is.
 		expectedDistribution := &model.PositionDistribution{
-			101, 101, 101, 101, 101, 103, 105, 108, 110, 113,
-			115, 118, 120, 123, 125, 128, 130, 133, 135, 138,
-			140, 143, 145, 148, 150, 153, 155, 158, 160, 163,
-			165, 168, 171, 173, 176, 178, 181, 183, 186, 188,
-			191, 193, 196, 198, 200, 200, 200, 200, 200,
+			101, 101, 101, 101, 101, 103, 105, 107, 109, 112,
+			114, 116, 118, 121, 123, 125, 127, 130, 132, 134,
+			136, 139, 141, 143, 145, 148, 150, 152, 154, 157,
+			159, 161, 163, 166, 168, 170, 172, 175, 177, 179,
+			181, 184, 186, 188, 190, 190, 190, 190, 190,
 		}
 		So(d, ShouldResemble, expectedDistribution)
 	})
@@ -161,12 +161,12 @@ func sum(totals []int) int {
 }
 
 // Output as of July 2024 on Intel Skylake CPU @ 2.00GHz:
-// BenchmarkChangePointPositionConfidenceInterval-96    	    1270	    945067 ns/op	   66143 B/op	       6 allocs/op
+// BenchmarkChangePointPositionConfidenceInterval-96    	    1290	    938223 ns/op	   66140 B/op	       6 allocs/op
 func BenchmarkChangePointPositionConfidenceInterval(b *testing.B) {
 	a := ChangepointPredictor{
 		ChangepointLikelihood: 0.01,
 		HasUnexpectedPrior: BetaDistribution{
-			Alpha: 0.3,
+			Alpha: 0.05,
 			Beta:  0.5,
 		},
 		UnexpectedAfterRetryPrior: BetaDistribution{
