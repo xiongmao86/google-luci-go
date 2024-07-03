@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00dedbac_8b32b9a2",
+        "filename": "milo/rpc/gitiles_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-03T04:56:17Z",
+      "side": 1,
+      "message": "Nit: validate",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "067d3635_e7bbe575",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/rpc/gitiles_log.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\t// We only validate that the request is defined.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a8f8fd3d0ef1dae90a5a58723e4026c28acb87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc684e93_c39ff198",
         "filename": "milo/rpc/query_blamelist.go",
         "patchSetId": 4
