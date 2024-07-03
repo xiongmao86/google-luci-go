@@ -14,5 +14,10 @@
 
 import { DeepNonNullable } from '@/generic_libs/types';
 import { Commit } from '@/proto/go.chromium.org/luci/common/proto/git/commit.pb';
+import { LogResponse } from '@/proto/go.chromium.org/luci/common/proto/gitiles/gitiles.pb';
 
 export type OutputCommit = DeepNonNullable<Commit>;
+
+export interface OutputLogResponse extends LogResponse {
+  readonly log: readonly OutputCommit[];
+}
