@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2024da12_5dda38b5",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-04T00:18:21Z",
+      "side": 1,
+      "message": "why start_position is removed here? Does the rule for start_position still hold?",
+      "fixSuggestions": [
+        {
+          "fixId": "912226ec_20b9cee7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/test_variant_branches.proto",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 322,
+                "endChar": 0
+              },
+              "replacement": "  // previous_segment.start_position \u003c\u003d start_position_lower_bound_99th \u003c\u003d start_position_upper_bound_99th \u003c\u003d start_position\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a800b2fcc56a79ae69812d420ed7d80ee69d6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf21304_f1408728",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-04T00:18:21Z",
+      "side": 1,
+      "message": "Maybe add something like: the probability of the real change point happens at or before source_positions[i] is at least cdfs[i]?",
+      "fixSuggestions": [
+        {
+          "fixId": "3df9f847_b3710c2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/test_variant_branches.proto",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "    // Then lookup the corresponding source positions in source_positions.\n    // The probability of the real change point happens at or before\n    // source_positions[i] is at least cdfs[i].\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a800b2fcc56a79ae69812d420ed7d80ee69d6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
