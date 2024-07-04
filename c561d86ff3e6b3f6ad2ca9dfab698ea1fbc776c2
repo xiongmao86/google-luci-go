@@ -16,6 +16,24 @@
       "message": "Should this just be `{\"A\"}` since we should only be visiting each node once? Maybe we should add a check for self reference.",
       "revId": "c561d86ff3e6b3f6ad2ca9dfab698ea1fbc776c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593cbca5_3a9a54b1",
+        "filename": "auth_service/internal/configs/validation/realms_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-04T03:10:42Z",
+      "side": 1,
+      "message": "`findCycle` returns a closed loop, most likely for convenience of the error message being clear, e.g. `A -\u003e B -\u003e C -\u003e A`. So for the single node case, it should return `{\"A\", \"A\"}`. Based off Python code: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/auth_service/realms/validation.py;l\u003d289",
+      "parentUuid": "924e6975_cb8b723f",
+      "revId": "c561d86ff3e6b3f6ad2ca9dfab698ea1fbc776c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
