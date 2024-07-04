@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15c49059_acf2f41d",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-04T01:08:55Z",
+      "side": 1,
+      "message": "one side effect of this is when we display say a P90 CI in the UI, the CI may start and end in the middle of nowhere.\nin the case where we observe all passes before position 1000, and all failures after position 1100, the P90 CI will now be 1005~1095. But there\u0027s no reason for users to focus their effort more on 1006 than on 1004, they basically have the same chance of being the changepoint.\n\nmaybe what\u0027s more interesting to the users is \"at which commit position the chance of it being the changepoint lowers significantly.\", not \"at which commit position the P90 CI start or ends\".\nThe current RPC response does not seems to have this.",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 78
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d25f8edd_a73478e1",
         "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
         "patchSetId": 13
