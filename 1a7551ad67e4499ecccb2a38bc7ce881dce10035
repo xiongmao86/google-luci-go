@@ -51,6 +51,24 @@
       "parentUuid": "793a31b4_c28c8b9d",
       "revId": "1a7551ad67e4499ecccb2a38bc7ce881dce10035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a626838a_f50fae06",
+        "filename": "auth_service/internal/configs/validation/realms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-04T03:44:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a456dd_112e68e6",
+      "revId": "1a7551ad67e4499ecccb2a38bc7ce881dce10035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
