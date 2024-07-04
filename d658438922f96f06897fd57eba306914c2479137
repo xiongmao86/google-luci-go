@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "277668fb_ff7fd394",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6878b3c0_50a1acaa",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c2dcb62_d031f4f6",
@@ -113,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e837f11_a158d7be",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "I reduced the intervals following some discussion with Weiwei about showing heatmaps in the regression range.",
+      "parentUuid": "4c2dcb62_d031f4f6",
+      "range": {
+        "startLine": 55,
+        "startChar": 60,
+        "endLine": 55,
+        "endChar": 83
+      },
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d26629a1_425031c3",
@@ -130,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9369fe_95397849",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "It is covered by the existing end-to-end tests,e .g. \"Insert and update\" in test_variant_branch_test.go",
+      "parentUuid": "d26629a1_425031c3",
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "495211f0_6e1d770e",
@@ -143,6 +209,24 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Maybe move it to distribution_test.go, as this is for testing only?",
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f6f0f7_a9e81cd2",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "I need to access it from other packages, so I can\u0027t put it in _test.go...",
+      "parentUuid": "495211f0_6e1d770e",
       "revId": "d658438922f96f06897fd57eba306914c2479137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

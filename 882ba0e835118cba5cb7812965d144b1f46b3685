@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "47848e19_d11121c9",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b293419_39343e82",
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3cc8d649_20bfdd81",
         "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
         "patchSetId": 13
@@ -72,6 +90,24 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "This is very informative and interesting to read, but I feel if we can provide the \"direction\" we are going in this function, it would make it easier to read. Are we trying to calculate PDF? CDF? I think the distribution we want to return is CDF, but perhaps we want to make it clear which direction we are going to.",
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ffd098_7e3acfb8",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63d1b48b_97f22b25",
       "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "801dc1aa_2fec1832",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee70e98_f2734e1c",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c8b0e1_396c4ddc",
@@ -223,6 +283,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1288018_5bf604bb",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97c2ce4a_5624e59a",
+      "range": {
+        "startLine": 71,
+        "startChar": 59,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9070f610_3603c17f",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "As discussed offline.\nSee go/bayesian-changepoint-estimation",
+      "parentUuid": "73c8b0e1_396c4ddc",
+      "range": {
+        "startLine": 70,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8db2364_f139cd00",
@@ -236,6 +344,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Nits: breakage/failure?",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e05f98e_310307ce",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8db2364_f139cd00",
       "range": {
         "startLine": 76,
         "startChar": 20,
@@ -287,6 +419,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf8564d_0b74be7f",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff86537_b1cfe265",
+      "range": {
+        "startLine": 77,
+        "startChar": 48,
+        "endLine": 77,
+        "endChar": 75
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f7e1eb_886d1ac6",
@@ -300,6 +456,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "This has the implicit assumption that the change point exists. Should we explicitly state that?",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce17a46f_22c7d3f2",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f7e1eb_886d1ac6",
       "range": {
         "startLine": 81,
         "startChar": 13,
@@ -333,6 +513,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c1f492_1e25197c",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "As discussed offline.\nSee go/bayesian-changepoint-estimation",
+      "parentUuid": "43b43bf1_22c1217e",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15c49059_acf2f41d",
@@ -356,6 +560,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0924641b_5ba57422",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Yes, going through this process I think we realised that for some use cases a confidence interval is not what we want, and it may be better to plot the probability per CL (i.e. PMF) directly.\n\nAs discussed offline I think we cut out the additional points we added here for the heatmap and focus only on the confidence interval use-case.",
+      "parentUuid": "15c49059_acf2f41d",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 78
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f99bc66_81d494af",
@@ -369,6 +597,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Is this P(Y | C \u003d k)?",
+      "range": {
+        "startLine": 107,
+        "startChar": 25,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fde58e3_ff6e7d42",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f99bc66_81d494af",
       "range": {
         "startLine": 107,
         "startChar": 25,
@@ -425,6 +677,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01323167_8d6144c0",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "8a1a4fa8_1d022223",
+      "range": {
+        "startLine": 113,
+        "startChar": 41,
+        "endLine": 113,
+        "endChar": 57
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee39c34_43ef4d27",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29af638_c993cb2a",
+      "range": {
+        "startLine": 113,
+        "startChar": 41,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b403bafb_88430942",
@@ -438,6 +738,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Are we missing the log function here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 65,
+        "endLine": 116,
+        "endChar": 77
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bae640a_de6ca91c",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Not there, but outside the sum. Fixed.",
+      "parentUuid": "b403bafb_88430942",
       "range": {
         "startLine": 116,
         "startChar": 65,
@@ -471,6 +795,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c7583d_d68c14d0",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "d25f8edd_a73478e1",
+      "range": {
+        "startLine": 148,
+        "startChar": 24,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f69548_1d510ecd",
@@ -484,6 +832,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Should we name it conditionalLogLikelihood, as it contains the log function",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 23
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7898d535_ed0b22bc",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f69548_1d510ecd",
       "range": {
         "startLine": 155,
         "startChar": 2,
@@ -511,6 +883,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "553c2640_9a932d9c",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c4b1e55_a56d1bb3",
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ee23dbe_5c76aba6",
@@ -524,6 +914,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Perhaps rangeLogLikelihood?",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 17
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ed0dde_75ca537d",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee23dbe_5c76aba6",
       "range": {
         "startLine": 157,
         "startChar": 2,
@@ -551,6 +965,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ddd3c5_aa607ef7",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "It is already pretty close, I thought the other loop variables were more important to keep close? Not sure what to do. Even if it is not clear why we want to calculate this now, I think it is clear what it is, and P(Y) and D are explained.",
+      "parentUuid": "f1cfc21c_7b09e64b",
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8c4db11_2cd0a777",
@@ -564,6 +996,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Just double check do we need to +1 here? We are not considering history[0].CommitPosition as a possible candidate right?",
+      "range": {
+        "startLine": 173,
+        "startChar": 10,
+        "endLine": 173,
+        "endChar": 76
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f423d5_20ee8fbe",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Yes. In other circumstances k \u003d history[0].CommitPosition would be the \"no changepoint\" case but here we do not consider that as a possibility.",
+      "parentUuid": "f8c4db11_2cd0a777",
       "range": {
         "startLine": 173,
         "startChar": 10,
@@ -615,6 +1071,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27288f22_db2677de",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d23a97_96c502d9",
+      "range": {
+        "startLine": 178,
+        "startChar": 31,
+        "endLine": 178,
+        "endChar": 44
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b44c22_913119a3",
@@ -628,6 +1108,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "startPosition[i] is exclusive?",
+      "range": {
+        "startLine": 203,
+        "startChar": 49,
+        "endLine": 203,
+        "endChar": 65
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3af2055_51ac9d60",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Both are inclusive, added this to be explicit.",
+      "parentUuid": "57b44c22_913119a3",
       "range": {
         "startLine": 203,
         "startChar": 49,
@@ -661,6 +1165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "400491a5_7b14c56b",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d9a00c_e67e3a02",
+      "range": {
+        "startLine": 216,
+        "startChar": 36,
+        "endLine": 216,
+        "endChar": 94
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3fa890f_5693550a",
@@ -674,6 +1202,30 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Position likelihood cannot be 0, since it is e^(something). Perhaps it worths mentioning it here?",
+      "range": {
+        "startLine": 244,
+        "startChar": 79,
+        "endLine": 244,
+        "endChar": 97
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a641abbc_d6032a3f",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "It can be zero or basically zero, because the something can be very very small so as to be beyond the precision of floats I think.\n\nI just read golang\u0027s behaviour for divide by zero is undefined, not guaranteed to produce NaN or Infinity, so I have decided to move the entire calculation into log arithmetic.",
+      "parentUuid": "a3fa890f_5693550a",
       "range": {
         "startLine": 244,
         "startChar": 79,
@@ -725,6 +1277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33835f53_f1c85252",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e2001e_7fbb4998",
+      "range": {
+        "startLine": 256,
+        "startChar": 31,
+        "endLine": 256,
+        "endChar": 36
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d90f8d57_1ec8511c",
@@ -762,6 +1338,30 @@
           ]
         }
       ],
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd7dbbc_e91cd1fe",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90f8d57_1ec8511c",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 21
+      },
       "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

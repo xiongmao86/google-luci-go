@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0054de59_b1407c80",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe4f1b7_19d0f78d",
+      "range": {
+        "startLine": 106,
+        "startChar": 50,
+        "endLine": 106,
+        "endChar": 63
+      },
+      "revId": "4d995384504a6bdf75b4af585790ed0f5d209dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7b9b69_60c43c96",
@@ -72,6 +96,24 @@
       "writtenOn": "2024-07-04T06:10:05Z",
       "side": 1,
       "message": "Perhaps we can mention that the elementa of this array are the commit positions?",
+      "revId": "4d995384504a6bdf75b4af585790ed0f5d209dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8aa07af_88624122",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T07:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7b9b69_60c43c96",
       "revId": "4d995384504a6bdf75b4af585790ed0f5d209dd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
