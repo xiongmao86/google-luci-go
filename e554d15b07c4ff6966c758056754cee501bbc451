@@ -22,6 +22,30 @@
       },
       "revId": "e554d15b07c4ff6966c758056754cee501bbc451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd649721_5adc2af3",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T23:24:45Z",
+      "side": 1,
+      "message": "Acknowledged. I clicked submit, so I\u0027ll fix in another CL.",
+      "parentUuid": "82c741b0_2133e295",
+      "range": {
+        "startLine": 261,
+        "startChar": 72,
+        "endLine": 261,
+        "endChar": 80
+      },
+      "revId": "e554d15b07c4ff6966c758056754cee501bbc451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
