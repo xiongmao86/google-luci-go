@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14666ac8_8c057d4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-04T06:18:48Z",
+      "side": 1,
+      "message": "Screenshot (I made my local services server return an error): https://screenshot.googleplex.com/8bPJZce4SRCNoTZ",
+      "revId": "580ea364895a5936dd04a2ff25d55291ea14d60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
