@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75aebd0_4047b44f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "Does it only depend on the BigQuery table?\n\nI personally think that dependency is acceptable. I feel a bit weird to refer to ResultDB concept in LUCI Analysis. Later if we need to do some optimization (for example, in Spanner level), it would be hard to do from LUCI Analysis.",
+      "range": {
+        "startLine": 10,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 79
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9bcffb_8385a97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "I have not fully reviewed this CL yet. Will continue tomorrow.\n\nAs this is the CL to set up the interface, I think we should involve Matthew too",
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a625cf7e_e9d3d494",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "Maybe: within each group, artifacts are sorted by recency and at most 3 will be returned?",
+      "range": {
+        "startLine": 27,
+        "startChar": 64,
+        "endLine": 27,
+        "endChar": 73
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba76f116_6c305a26",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "artifacts",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b09eda_912cb1e8",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "Claification: Are we not doing the content matching in v1? (e.g. all 3 results in each group could be similar content)",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b719cf_5fa8f89f",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "Nits: that match (delete \"ing\")",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "02bfd281_b8ca2b87",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  // Queries test result artifacts that match a search_string for given test_id, variant_hash and artifact_id.\n"
+            },
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  // Queries invocation artifacts that match a search_string for given variant_union_hash and artifact_id.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ef78ee_b63fe080",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4030f6ae_b7a35e6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  // Queries test result artifacts that match a search_string for given test_id, variant_hash and artifact_id.\n"
+            },
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  // Queries invocation artifacts that match a search_string for given variant_union_hash and artifact_id.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2508b99_96aca588",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "I think not many people are aware of variant hash. In the mock, I don\u0027t remember we have variant_hash field?",
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18bd2ef_ae381176",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "This is id, but for QueryInvocationVariantArtifactGroupsRequest, you use prefix. Is it intentional?",
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e610a19b_414c37b0",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "Do we want start_time instead? Or we want to coerce to date?",
+      "range": {
+        "startLine": 122,
+        "startChar": 28,
+        "endLine": 122,
+        "endChar": 38
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5387c35e_847d73fa",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T07:11:17Z",
+      "side": 1,
+      "message": "So we are passing the token from one service to another? Will it create some coupling between the services?\n\nIs it to make sure when we expand to load more rows for a group, the top rows still remain the same? If this is the case, probably we can do it from the UI.",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 130,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2af325eb_59141a86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  // A page token, received from a previous `QueryTestVariantArtifacts` call.\n"
+            },
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "  // A page token, received from a previous `QueryInvocationVariantArtifacts` call.\n"
+            },
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
