@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c741b0_2133e295",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-04T23:04:52Z",
+      "side": 1,
+      "message": "tiny nit: 10_000_000 for readability",
+      "range": {
+        "startLine": 261,
+        "startChar": 72,
+        "endLine": 261,
+        "endChar": 80
+      },
+      "revId": "e554d15b07c4ff6966c758056754cee501bbc451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
