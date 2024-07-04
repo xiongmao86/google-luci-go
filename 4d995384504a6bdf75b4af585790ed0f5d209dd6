@@ -16,6 +16,64 @@
       "message": "I made some further changes to the confidence interval calculation, the effect of which is to compute it over all source positions, not just those with test run data. This is the theoretically more sound approach.",
       "revId": "4d995384504a6bdf75b4af585790ed0f5d209dd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe4f1b7_19d0f78d",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T06:10:05Z",
+      "side": 1,
+      "message": "Should it be quantization?",
+      "range": {
+        "startLine": 106,
+        "startChar": 50,
+        "endLine": 106,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7bae9c7e_dd033edd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/model/distribution.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "// change point start (commit) positions. It is a quantization\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d995384504a6bdf75b4af585790ed0f5d209dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7b9b69_60c43c96",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T06:10:05Z",
+      "side": 1,
+      "message": "Perhaps we can mention that the elementa of this array are the commit positions?",
+      "revId": "4d995384504a6bdf75b4af585790ed0f5d209dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

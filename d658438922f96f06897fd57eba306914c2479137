@@ -1,0 +1,150 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6878b3c0_50a1acaa",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T06:10:05Z",
+      "side": 1,
+      "message": "Nits: Full-word Confidence Interval, it will help with readability.",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8215d3a5_0bb5e16f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/model/distribution.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t0.0005, // for 99.9% two-tailed Confidence Interval\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/model/distribution.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "\t0.95,   // for 90% two-tailed Confidence Interval\n\t0.975,  // for 95% two-tailed Confidence Interval\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/model/distribution.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t0.995,  // for 99% two-tailed Confidence Interval\n\t0.9975, // for 99.5% two-tailed Confidence Interval\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/model/distribution.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t0.9995, // for 99.9% two-tailed Confidence Interval\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2dcb62_d031f4f6",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T06:10:05Z",
+      "side": 1,
+      "message": "redundant?",
+      "range": {
+        "startLine": 55,
+        "startChar": 60,
+        "endLine": 55,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cab50074_c9a6ccf1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/model/distribution.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\t0.001,  // for 99.8% two-tailed CI and 99.9% one-tailed CI\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26629a1_425031c3",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T06:10:05Z",
+      "side": 1,
+      "message": "Should we write a unit test to test serialization/deserialization?",
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495211f0_6e1d770e",
+        "filename": "analysis/internal/changepoints/model/distribution.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-04T06:10:05Z",
+      "side": 1,
+      "message": "Maybe move it to distribution_test.go, as this is for testing only?",
+      "revId": "d658438922f96f06897fd57eba306914c2479137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
