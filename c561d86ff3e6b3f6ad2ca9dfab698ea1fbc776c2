@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924e6975_cb8b723f",
+        "filename": "auth_service/internal/configs/validation/realms_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-04T02:29:47Z",
+      "side": 1,
+      "message": "Should this just be `{\"A\"}` since we should only be visiting each node once? Maybe we should add a check for self reference.",
+      "revId": "c561d86ff3e6b3f6ad2ca9dfab698ea1fbc776c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
