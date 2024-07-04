@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc8d649_20bfdd81",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-04T00:21:19Z",
+      "side": 1,
+      "message": "thanks. this is very helpful.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c8b0e1_396c4ddc",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-04T00:21:19Z",
+      "side": 1,
+      "message": "how is the  failure rate in each sequence calculated? Is it just failure/total in the actual observed sequence?",
+      "range": {
+        "startLine": 70,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b43bf1_22c1217e",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-04T00:21:19Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand this, to calculate `P(Y | C \u003d k)`, don\u0027t we also need the theoretical failure rate before/after the changepoint?\nAre we estimating the failure rate using the observed failure frequency?",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25f8edd_a73478e1",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-04T00:21:19Z",
+      "side": 1,
+      "message": "Q: because no test results were observed in-between?",
+      "range": {
+        "startLine": 148,
+        "startChar": 24,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "882ba0e835118cba5cb7812965d144b1f46b3685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
