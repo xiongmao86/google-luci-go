@@ -33,6 +33,24 @@
       "message": "Is having no realms valid config?",
       "revId": "1a7551ad67e4499ecccb2a38bc7ce881dce10035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a456dd_112e68e6",
+        "filename": "auth_service/internal/configs/validation/realms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-04T03:17:16Z",
+      "side": 1,
+      "message": "Apparently yes, according to an existing Python validation test: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/auth_service/realms/validation_test.py;l\u003d59\n\nI could log a warning though?",
+      "parentUuid": "793a31b4_c28c8b9d",
+      "revId": "1a7551ad67e4499ecccb2a38bc7ce881dce10035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
