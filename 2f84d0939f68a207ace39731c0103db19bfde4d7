@@ -33,6 +33,29 @@
       "message": "Also add Takuto in case he is available.",
       "revId": "2f84d0939f68a207ace39731c0103db19bfde4d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c791ce_24d4caef",
+        "filename": "common/exec/cmd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-05T01:04:33Z",
+      "side": 1,
+      "message": "Is `t.Skip*` useful for this case? \nhttps://pkg.go.dev/testing#F.Skip",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "2f84d0939f68a207ace39731c0103db19bfde4d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
