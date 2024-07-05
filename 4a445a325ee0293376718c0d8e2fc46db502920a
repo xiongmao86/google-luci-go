@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ee5de960_7816f119",
+        "filename": "auth_service/services/frontend/static/js/ip_allowlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-05T04:30:05Z",
+      "side": 1,
+      "message": "Ah yeah, I only realised 2 CLs after. Fixed in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5676020",
+      "parentUuid": "87d82cf8_7b99d58f",
+      "revId": "4a445a325ee0293376718c0d8e2fc46db502920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cc631d51_900d82d1",
         "filename": "auth_service/services/frontend/templates/pages/ip_allowlists.html",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2024-07-05T04:26:19Z",
       "side": 1,
       "message": "Unrelated to this CL, but curious: \nIs this comment an action to fix the margins on the container or a statement that implies the margins are fixed on this container?",
+      "revId": "4a445a325ee0293376718c0d8e2fc46db502920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd26b5e_f878c90e",
+        "filename": "auth_service/services/frontend/templates/pages/ip_allowlists.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-05T04:30:05Z",
+      "side": 1,
+      "message": "I believe it\u0027s an action. The margins and padding across pages are inconsistent. I\u0027m planning to fix them all up in one CL across all pages to achieve consistency.",
+      "parentUuid": "cc631d51_900d82d1",
       "revId": "4a445a325ee0293376718c0d8e2fc46db502920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
