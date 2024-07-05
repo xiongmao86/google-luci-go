@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dc59a1_b0dedf38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-05T07:50:52Z",
+      "side": 1,
+      "message": "The `template` tag is widely available; see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template\n\nDemo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/change_log",
+      "revId": "f98534187e19b8ba993d452005e5cbdcb33504a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
