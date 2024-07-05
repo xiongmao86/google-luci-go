@@ -56,6 +56,30 @@
       },
       "revId": "2f84d0939f68a207ace39731c0103db19bfde4d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367d2191_b37887d2",
+        "filename": "common/exec/cmd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-07-05T01:05:22Z",
+      "side": 1,
+      "message": "Also, it would be better to file a bug with an example failure.",
+      "parentUuid": "b0c791ce_24d4caef",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "2f84d0939f68a207ace39731c0103db19bfde4d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
