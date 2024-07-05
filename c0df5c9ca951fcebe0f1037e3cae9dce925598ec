@@ -16,6 +16,23 @@
       "message": "Demo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/ip_allowlists.\n\nScreenshot for empty config because actual dev config is not empty: https://screenshot.googleplex.com/i4dKJtisCFkU3XU",
       "revId": "c0df5c9ca951fcebe0f1037e3cae9dce925598ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee07e5b_cc86fb0f",
+        "filename": "auth_service/services/frontend/templates/pages/ip_allowlists.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-05T04:32:31Z",
+      "side": 1,
+      "message": "config upon",
+      "revId": "c0df5c9ca951fcebe0f1037e3cae9dce925598ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
