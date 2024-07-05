@@ -34,6 +34,24 @@
       ],
       "revId": "02d7e1954c5226b34c70475ef9f0c321bd83c587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a58bf99_585e464c",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-05T02:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed9c097c_2daeaf55",
+      "revId": "02d7e1954c5226b34c70475ef9f0c321bd83c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
