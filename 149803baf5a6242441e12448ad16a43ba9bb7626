@@ -45,6 +45,54 @@
       },
       "revId": "149803baf5a6242441e12448ad16a43ba9bb7626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7668d2f_405d1b37",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-05T03:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa66ec4f_819644c4",
+      "range": {
+        "startLine": 52,
+        "startChar": 69,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "149803baf5a6242441e12448ad16a43ba9bb7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c37e52_a2908411",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-05T03:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eddc064_8cb10030",
+      "range": {
+        "startLine": 52,
+        "startChar": 40,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "149803baf5a6242441e12448ad16a43ba9bb7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
