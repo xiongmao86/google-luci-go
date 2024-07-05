@@ -85,16 +85,17 @@ const ChromeOSMaxArtifactSize = 5 * 1024 * 1024
 const MaxTotalArtifactSizeForInvocation = 5 * 1024 * 1024 * 1024 // 5GB
 
 type Artifact struct {
-	InvocationID    string
-	TestID          string
-	ResultID        string
-	ArtifactID      string
-	ContentType     string
-	Size            int64
-	RBECASHash      string
-	TestStatus      pb.TestStatus
-	TestVariant     *pb.Variant
-	TestVariantHash string
+	InvocationID           string
+	TestID                 string
+	ResultID               string
+	ArtifactID             string
+	ContentType            string
+	Size                   int64
+	RBECASHash             string
+	TestStatus             pb.TestStatus
+	TestVariant            *pb.Variant
+	TestVariantHash        string
+	InvocationVariantUnion *pb.Variant
 }
 
 // ExportArtifactsTask describes how to route export artifact task.
@@ -364,10 +365,13 @@ func (ae *artifactExporter) queryTextArtifacts(ctx context.Context, invID invoca
 			IFNULL(tr.Status, 0),
 			tr.Variant,
 			tr.VariantHash,
+			IF(tr.TestId is null, inv.TestResultVariantUnion, null) AS InvocationVariantUnion
 		FROM Artifacts a
 		LEFT JOIN TestResults tr
 		ON a.InvocationId = tr.InvocationId
 		AND a.ParentId = CONCAT("tr/", tr.TestId , "/" , tr.ResultId)
+		LEFT JOIN Invocations inv
+		ON a.InvocationId = inv.InvocationId
 		WHERE a.InvocationId=@invID
 		%s
 		ORDER BY tr.TestId, tr.ResultId, a.ArtifactId
@@ -384,7 +388,7 @@ func (ae *artifactExporter) queryTextArtifacts(ctx context.Context, invID invoca
 	totalSize := 0
 	err := it.Do(func(r *spanner.Row) error {
 		a := &Artifact{InvocationID: string(invID)}
-		err := b.FromSpanner(r, &a.TestID, &a.ResultID, &a.ArtifactID, &a.ContentType, &a.Size, &a.RBECASHash, &a.TestStatus, &a.TestVariant, &a.TestVariantHash)
+		err := b.FromSpanner(r, &a.TestID, &a.ResultID, &a.ArtifactID, &a.ContentType, &a.Size, &a.RBECASHash, &a.TestStatus, &a.TestVariant, &a.TestVariantHash, &a.InvocationVariantUnion)
 		if err != nil {
 			return errors.Annotate(err, "read row").Err()
 		}
@@ -562,24 +566,33 @@ func (ae *artifactExporter) batchDownloadArtifacts(ctx context.Context, batch []
 		if err != nil {
 			return errors.Annotate(err, "variant to json").Err()
 		}
-
+		invocationVariantJSON, err := pbutil.VariantToJSON(artifact.InvocationVariantUnion)
+		if err != nil {
+			return errors.Annotate(err, "invocation variant union to json").Err()
+		}
+		invocationVariantHash := ""
+		if artifact.InvocationVariantUnion != nil {
+			invocationVariantHash = pbutil.VariantHash(artifact.InvocationVariantUnion)
+		}
 		// Everything is ok, send to rowC.
 		// This is guaranteed to be small artifact, so we need only 1 shard.
 		row := &bqpb.TextArtifactRow{
-			Project:             project,
-			Realm:               realm,
-			InvocationId:        string(artifact.InvocationID),
-			TestId:              artifact.TestID,
-			ResultId:            artifact.ResultID,
-			ArtifactId:          artifact.ArtifactID,
-			ContentType:         artifact.ContentType,
-			Content:             string(r.Data),
-			ArtifactContentSize: int32(artifact.Size),
-			ShardContentSize:    int32(artifact.Size),
-			TestStatus:          testStatusToString(artifact.TestStatus),
-			PartitionTime:       timestamppb.New(inv.CreateTime.AsTime()),
-			TestVariant:         variantJSON,
-			TestVariantHash:     artifact.TestVariantHash,
+			Project:                    project,
+			Realm:                      realm,
+			InvocationId:               string(artifact.InvocationID),
+			TestId:                     artifact.TestID,
+			ResultId:                   artifact.ResultID,
+			ArtifactId:                 artifact.ArtifactID,
+			ContentType:                artifact.ContentType,
+			Content:                    string(r.Data),
+			ArtifactContentSize:        int32(artifact.Size),
+			ShardContentSize:           int32(artifact.Size),
+			TestStatus:                 testStatusToString(artifact.TestStatus),
+			PartitionTime:              timestamppb.New(inv.CreateTime.AsTime()),
+			TestVariant:                variantJSON,
+			TestVariantHash:            artifact.TestVariantHash,
+			InvocationVariantUnion:     invocationVariantJSON,
+			InvocationVariantUnionHash: invocationVariantHash,
 		}
 		rowC <- row
 	}
@@ -602,24 +615,33 @@ func (ae *artifactExporter) streamArtifactContent(ctx context.Context, a *Artifa
 	if err != nil {
 		return errors.Annotate(err, "variant to json").Err()
 	}
-
+	invocationVariantJSON, err := pbutil.VariantToJSON(a.InvocationVariantUnion)
+	if err != nil {
+		return errors.Annotate(err, "invocation variant union to json").Err()
+	}
+	invocationVariantHash := ""
+	if a.InvocationVariantUnion != nil {
+		invocationVariantHash = pbutil.VariantHash(a.InvocationVariantUnion)
+	}
 	input := func() *bqpb.TextArtifactRow {
 		return &bqpb.TextArtifactRow{
-			Project:             project,
-			Realm:               realm,
-			InvocationId:        string(a.InvocationID),
-			TestId:              a.TestID,
-			ResultId:            a.ResultID,
-			ArtifactId:          a.ArtifactID,
-			ShardId:             int32(shardID),
-			ContentType:         a.ContentType,
-			Content:             str.String(),
-			ArtifactContentSize: int32(a.Size),
-			ShardContentSize:    int32(str.Len()),
-			TestStatus:          testStatusToString(a.TestStatus),
-			TestVariant:         variantJSON,
-			TestVariantHash:     a.TestVariantHash,
-			PartitionTime:       timestamppb.New(inv.CreateTime.AsTime()),
+			Project:                    project,
+			Realm:                      realm,
+			InvocationId:               string(a.InvocationID),
+			TestId:                     a.TestID,
+			ResultId:                   a.ResultID,
+			ArtifactId:                 a.ArtifactID,
+			ShardId:                    int32(shardID),
+			ContentType:                a.ContentType,
+			Content:                    str.String(),
+			ArtifactContentSize:        int32(a.Size),
+			ShardContentSize:           int32(str.Len()),
+			TestStatus:                 testStatusToString(a.TestStatus),
+			TestVariant:                variantJSON,
+			TestVariantHash:            a.TestVariantHash,
+			InvocationVariantUnion:     invocationVariantJSON,
+			InvocationVariantUnionHash: invocationVariantHash,
+			PartitionTime:              timestamppb.New(inv.CreateTime.AsTime()),
 			// We don't populated numshards here because we don't know
 			// exactly how many shards we need until we finish scanning.
 			// Still we are not sure if this field is useful (e.g. from bigquery, we can
