@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25922de3_13e1c7fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-05T03:59:10Z",
+      "side": 1,
+      "message": "Added a bunch of comments around label/tooltips. But that\u0027s just my person opinion, feel free to reject them.\n\nAlso, the filter reset seems to be caused by this line.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx;l\u003d77\n\nThe the list of alert changes -\u003e the batches are changed -\u003e the queries will enter loading date since they have new params -\u003e page enter loading state -\u003e Alerts component is unmounted -\u003e filter state is lost.",
+      "revId": "748921fd534e943e3787e8492b874ec1749f999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c46211af_7e6725d7",
         "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
         "patchSetId": 1
