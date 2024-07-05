@@ -16,6 +16,58 @@
       "message": "https://screenshot.googleplex.com/8GYydJ9yyHhMf2c",
       "revId": "4a445a325ee0293376718c0d8e2fc46db502920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d82cf8_7b99d58f",
+        "filename": "auth_service/services/frontend/static/js/ip_allowlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-05T04:26:19Z",
+      "side": 1,
+      "message": "Fetching IP",
+      "fixSuggestions": [
+        {
+          "fixId": "a848eed4_07535bec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/services/frontend/static/js/ip_allowlists.js",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "      errorBox.showError(\"Fetching IP allowlists failed\", err.error);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a445a325ee0293376718c0d8e2fc46db502920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc631d51_900d82d1",
+        "filename": "auth_service/services/frontend/templates/pages/ip_allowlists.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-05T04:26:19Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but curious: \nIs this comment an action to fix the margins on the container or a statement that implies the margins are fixed on this container?",
+      "revId": "4a445a325ee0293376718c0d8e2fc46db502920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
