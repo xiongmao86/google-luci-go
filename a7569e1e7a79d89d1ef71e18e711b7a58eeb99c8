@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050f09eb_545ee36d",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-05T04:14:16Z",
+      "side": 1,
+      "message": "Correct",
+      "parentUuid": "e3bd4e9d_f5a9101a",
+      "revId": "a7569e1e7a79d89d1ef71e18e711b7a58eeb99c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "737014d5_afb39fb6",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-03T12:43:00Z",
       "side": 1,
       "message": "I suspect we don\u0027t need to do anything for backward compatibility with the existing segments, but just want to raise up for double check.",
+      "revId": "a7569e1e7a79d89d1ef71e18e711b7a58eeb99c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d167f09_96024fd8",
+        "filename": "analysis/internal/changepoints/analyzer/analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-05T04:14:16Z",
+      "side": 1,
+      "message": "Yes. Rollout of the parameter changes may cause some changes to changepoint locations for current test variant branches where the changepoint locations are not yet finalized. I think it will be modest and don\u0027t think we need to re-run the new analysis over historic data.",
+      "parentUuid": "737014d5_afb39fb6",
       "revId": "a7569e1e7a79d89d1ef71e18e711b7a58eeb99c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
