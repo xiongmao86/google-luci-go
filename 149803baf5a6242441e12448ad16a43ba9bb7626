@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eddc064_8cb10030",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-05T03:43:28Z",
+      "side": 1,
+      "message": "nit: `\u003d\u003d\u003d`.\nAlso maybe just put them in an array. And do `supportedProjects.includes(project)`",
+      "range": {
+        "startLine": 52,
+        "startChar": 40,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "149803baf5a6242441e12448ad16a43ba9bb7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa66ec4f_819644c4",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-05T03:43:28Z",
+      "side": 1,
+      "message": "just to confirm, the commit title only mentions chromium, but this CL only make v2 available for chrome, is this intended?",
+      "range": {
+        "startLine": 52,
+        "startChar": 69,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "149803baf5a6242441e12448ad16a43ba9bb7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
