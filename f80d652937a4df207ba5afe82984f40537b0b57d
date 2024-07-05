@@ -163,6 +163,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa38a78d_7114c010",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-05T00:24:58Z",
+      "side": 1,
+      "message": "Nits: artifacts",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14ef78ee_b63fe080",
         "filename": "analysis/proto/v1/artifacts.proto",
         "patchSetId": 4
@@ -208,6 +231,29 @@
           ]
         }
       ],
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d95ce30_d21184c2",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-05T00:24:58Z",
+      "side": 1,
+      "message": "Nits: start_time and end_time?",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 59,
+        "endChar": 38
+      },
       "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -332,6 +378,64 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b86933b_3106f7d7",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-05T00:24:58Z",
+      "side": 1,
+      "message": "Should it be pb.TestStatus?",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 8
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6872d516_2456cfed",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-05T00:24:58Z",
+      "side": 1,
+      "message": "In case of there is no line break, will we return ~5KB before and ~5KB after the matching content?",
+      "fixSuggestions": [
+        {
+          "fixId": "2b8dd1be_79b5ffb1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/artifacts.proto",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "  // Limit to 10KB to prevent exploding the response size when some artifact doesn\u0027t have line breaks. The content is truncated to 5KB before and 5KB after the matched content.\n"
             }
           ]
         }
