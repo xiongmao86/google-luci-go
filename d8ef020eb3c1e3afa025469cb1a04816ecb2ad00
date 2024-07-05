@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e19271_65812822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-05T08:45:26Z",
+      "side": 1,
+      "message": "This is confusing and turns out it\u0027s unnecessary, because arrow functions inherit `this` from their parent scope.\n\nSee https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this#:~:text\u003da%20particular%20call.-,Arrow%20functions,-differ%20in%20their\n\nDemo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/change_log",
+      "revId": "d8ef020eb3c1e3afa025469cb1a04816ecb2ad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
