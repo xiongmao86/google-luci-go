@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e430885_b9b2b9c3",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-05T00:29:44Z",
+      "side": 1,
+      "message": "I think there is more things needs to be figure out for the content matching grouping. \n* I think the content matching there means group identical (search string + one row above and below) together, not necessarily the who file need to be identical. \n* Identical content might associate with different test status, collapse them all together will lose some information, alternatively we can group by content + test status? \n* Should we only collapse for consecutive identical content? eg. 10:00 - 10:10 content 1 occurs 10 times, 10:15 - 11:00 content 2 occurs 5 times,  11:10 - 11:20 content 1 occurs 5 times. In this case, content 1 at 10:00 - 10:10 and 11:10 - 11:20 are separate group. This captures how the content changes over time. \n* Should we support expanding the matching group? I think the UI need to be thought out more, given that there are two expanding sections now (expanding identical content group, expand the test variant artifact group ). \n\nI think we will get better idea of the above, once we have the basic log search implemented. \nSo, I suggest we don\u0027t do it in v1, even though I think it is definitely useful thing. \n\nAlso, I think adding this features on top of the current RPC interface design is not too much extra work. We just need to change the `ArtifactMatchingContent` type to something like `ArtifactMatchingContentGroup`.",
+      "parentUuid": "f7b09eda_912cb1e8",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52b719cf_5fa8f89f",
         "filename": "analysis/proto/v1/artifacts.proto",
         "patchSetId": 4
@@ -277,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f13f243b_a16b5733",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-05T00:29:44Z",
+      "side": 1,
+      "message": "We don\u0027t have the varaint_hash field for the search on the UI. This RPC is used to query artifact for a single test variant artifact group, the variant hash is returned by previous `QueryTestVariantArtifactGroups` Call.",
+      "parentUuid": "a2508b99_96aca588",
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d18bd2ef_ae381176",
         "filename": "analysis/proto/v1/artifacts.proto",
         "patchSetId": 4
@@ -288,6 +330,24 @@
       "writtenOn": "2024-07-04T07:11:17Z",
       "side": 1,
       "message": "This is id, but for QueryInvocationVariantArtifactGroupsRequest, you use prefix. Is it intentional?",
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fd6a7f_a5ecde6f",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-05T00:29:44Z",
+      "side": 1,
+      "message": "Yes, it is intentional. This RPC is used to query artifact for a single test variant artifact group. This artifact_id is  is returned by previous `QueryTestVariantArtifactGroups` Call.\n\n\nTo makes it more clear, we have 4 RPCs here\n\n* QueryTestVariantArtifactGroups -\u003e query test result level artifact groups \n* QueryTestVariantArtifacts -\u003e query test result level artifact in a single (test_id, variant_hash, artifact_id) group.\n\n* QueryInvocationVariantArtifactGroups -\u003e query invocation level artifact groups \n* QueryInvocationVariantArtifacts -\u003e query invocation level artifact in a single ( variant_hash_union, artifact_id) group.",
+      "parentUuid": "d18bd2ef_ae381176",
       "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
