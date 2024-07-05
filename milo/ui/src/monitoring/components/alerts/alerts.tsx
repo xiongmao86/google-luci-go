@@ -90,6 +90,7 @@ export const Alerts = ({ tree, alerts, bugs }: AlertsProps) => {
           groupDescription="Failures that have occurred at least 2 times in a row and are not linked with a bug"
           defaultExpanded={true}
           bugs={bugs}
+          setFilter={setFilter}
         />
         <AlertGroup
           groupName={'Untriaged New Failures'}
@@ -98,6 +99,7 @@ export const Alerts = ({ tree, alerts, bugs }: AlertsProps) => {
           groupDescription="Failures that have only been seen once and are not linked with a bug"
           defaultExpanded={false}
           bugs={bugs}
+          setFilter={setFilter}
         />
 
         <Typography variant="h6" sx={{ margin: '24px 0 8px' }}>
@@ -119,6 +121,7 @@ export const Alerts = ({ tree, alerts, bugs }: AlertsProps) => {
               alerts={categories.bugAlerts[bug.number]}
               tree={tree}
               bugs={bugs}
+              setFilter={setFilter}
             />
           );
         })}
@@ -134,6 +137,7 @@ export const Alerts = ({ tree, alerts, bugs }: AlertsProps) => {
               alerts={categories.bugAlerts[bug.number]}
               tree={tree}
               bugs={bugs}
+              setFilter={setFilter}
             />
           );
         })}
@@ -194,7 +198,7 @@ const filterAlerts = (alerts: AlertJson[], filter: string): AlertJson[] => {
   if (filter === '') {
     return alerts;
   }
-  const re = new RegExp(filter);
+  const re = new RegExp(filter, 'i');
   return alerts.filter((alert) => {
     if (
       alert.extension.builders.filter(
