@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc90935f_2e380144",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-05T00:10:08Z",
+      "side": 1,
+      "message": "I cannot prove it will hold, so I have removed it.\n\nIn case of a bi/multi-modal changepoint distribution, I can\u0027t guarantee the start_position (that is, the most likely position or \u0027mode\u0027 of the distribution) will be within a 99% confidence interval of the median position.\n\nIt seems very likely that it would be but to prove it seems difficult.",
+      "parentUuid": "2024da12_5dda38b5",
+      "revId": "5a800b2fcc56a79ae69812d420ed7d80ee69d6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbf21304_f1408728",
@@ -67,6 +85,24 @@
           ]
         }
       ],
+      "revId": "5a800b2fcc56a79ae69812d420ed7d80ee69d6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2646cd_67e37b7b",
+        "filename": "analysis/proto/v1/test_variant_branches.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-05T00:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf21304_f1408728",
       "revId": "5a800b2fcc56a79ae69812d420ed7d80ee69d6db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
