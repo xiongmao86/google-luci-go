@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50050aee_329f041b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-05T00:32:33Z",
+      "side": 1,
+      "message": "(+1 though I\u0027m not owner, added Junji)",
+      "revId": "2f84d0939f68a207ace39731c0103db19bfde4d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
