@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a83bcad_baa469b9",
+        "filename": "auth_service/services/frontend/static/js/change_log.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-07T22:10:47Z",
+      "side": 1,
+      "message": "on top",
+      "fixSuggestions": [
+        {
+          "fixId": "16f21dcc_1e57c2f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/services/frontend/static/js/change_log.js",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "  // on top in the text representation (and in predefined order).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0760fbf1c5efef94c1d0fe32d46d401171c14824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
