@@ -34,6 +34,24 @@
       ],
       "revId": "0760fbf1c5efef94c1d0fe32d46d401171c14824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209a278c_616a893e",
+        "filename": "auth_service/services/frontend/static/js/change_log.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-07T23:41:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1a83bcad_baa469b9",
+      "revId": "0760fbf1c5efef94c1d0fe32d46d401171c14824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
