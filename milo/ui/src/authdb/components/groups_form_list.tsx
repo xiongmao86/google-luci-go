@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -46,6 +47,14 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [items, setItems] = useState<string[]>(initialItems);
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
+    const [displayError, setDisplayError] = useState<boolean>();
+    
+    let errorMessage = '';
+    if (name == 'Members') {
+      errorMessage = 'An email must contain an @ symbol and no / symbol.';
+    } else if (name == 'Globs') {
+      errorMessage = 'A glob must contain a * symbol.';
+    }
 
     useImperativeHandle(ref, () => ({
       getItems: () => items,
@@ -63,10 +72,26 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       }
 
     const addToItems = () => {
-        if (currentItem) {
-          setItems([...items, currentItem]);
-          setCurrentItem('');
+      // If this is members or globs, verify accordingly before adding.
+      // If it does nto meet the requirements, show error message.
+      if (name == 'Members') {
+        let isEmail = currentItem!.indexOf('@') != -1 && currentItem!.indexOf('/') == -1;
+        if (!isEmail) {
+          setDisplayError(true);
+          return;
         }
+      } else if (name == 'Globs') {
+        let isGlob = currentItem!.indexOf('*') != -1;
+        if (!isGlob) {
+          setDisplayError(true);
+          return;
+        }
+      }
+      if (currentItem) {
+        setItems([...items, currentItem]);
+        setCurrentItem('');
+        setDisplayError(false);
+      }
     }
 
     const removeFromItems = (index: number) => {
@@ -114,6 +139,9 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
             </IconButton>
           </TableCell>
         </TableRow>)
+      }
+      {displayError &&
+        <Alert severity="error">{errorMessage}</Alert>
       }
       {!addingItem &&
         <TableRow>
