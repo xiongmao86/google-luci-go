@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eae9b10_fd881b68",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-08T05:34:08Z",
+      "side": 1,
+      "message": "Potentially you could make `displayError` a `string` state instead of `boolean`, then set it accordingly. This would give you more flexibility with the error messages if you want to give more details.",
+      "revId": "7936c88fde94bb5a5d0459f692e76c9594b0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee6eb96_8a233ebe",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-08T05:34:08Z",
+      "side": 1,
+      "message": "Maybe `Each member should be an email address.` would be sufficient?",
+      "revId": "7936c88fde94bb5a5d0459f692e76c9594b0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59caa14_a62f55aa",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-08T05:34:08Z",
+      "side": 1,
+      "message": "Maybe `Each glob should use at least one wildcard (i.e. *).`",
+      "revId": "7936c88fde94bb5a5d0459f692e76c9594b0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca1ffdb_05192416",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-08T05:34:08Z",
+      "side": 1,
+      "message": "Padding/margin would be nice.",
+      "revId": "7936c88fde94bb5a5d0459f692e76c9594b0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
