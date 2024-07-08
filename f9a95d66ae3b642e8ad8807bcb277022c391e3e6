@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6499a81b_8e8da37a",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/blamelist_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-08T01:21:43Z",
+      "side": 1,
+      "message": "Just curious, how does moving lastPosition,firstPosition to the blamelist context help with catching?",
+      "revId": "f9a95d66ae3b642e8ad8807bcb277022c391e3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
