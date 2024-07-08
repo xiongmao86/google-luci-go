@@ -1,0 +1,569 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8ee6bc_0292fd5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "LGTM, with various nits and suggestions about how to make this interface better conform with AIPs.",
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd369cda_af251760",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "insert: `QueryCoverageMapping(QueryCoverageMappingRequest) returns (QueryCoverageMappingResponse) {}` ?\n\nwith a stub in this folder:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/services/experiments/echo.go\n\nyou can return \n`appstatus.Errorf(codes.Unimplemented, \"not implemented\")`\nfor now.",
+      "fixSuggestions": [
+        {
+          "fixId": "9a849e06_d356c5f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\n  // QueryCoverageMapping returns the test suites that are part of the\n  // builder and file.\n  rpc QueryCoverageMapping(QueryCoverageMappingRequest) returns\n  (QueryCoverageMappingResponse) {}\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "message QueryCoverageMappingRequest {\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "message QueryCoverageMappingResponse {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87e0fcb_7cc8d2eb",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "This message is not being used anywhere in an RPC response, am I missing something?",
+      "fixSuggestions": [
+        {
+          "fixId": "a0427030_ab506dab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\n  // Query for coverage mapping.\n  rpc CoverageMappingQuery(CoverageMappingQuery) returns (CoverageMappingResponse) {};\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa1e61e_a66a5f0c",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "maybe: \u0027file_path\u0027 or just \u0027file\u0027? (file name suggests an AIP-122 resource name: https://google.aip.dev/122. May also suggest it is just the file name, excluding path.)",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2fb6a8cb_56627e25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  string file \u003d 1;\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  string file \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b30f50_d974b9e1",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "nit: \"by proto.Size()\" or whatever other method you propose.",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 51,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "123e0b2b_39c14c96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  // Max 50 KB worth of function names as measured by proto.Size().\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbfa785_fb73bf38",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "nit: prefer functions or function_name**s** (plural, see above for discussion re: use of _name)",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73345a92_6b27185a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  repeated string function_names \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d76b42_7cfd9a65",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "Suggestions:\n- Use \u0027builder\u0027 instead of builder_name to be consistent with [1]\n- Builders are only unique within buckets (aka realms), you may wish to add this context.\n- Consider defining valid syntax (e.g. Regexp), including a limit on the field length.\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/proto/builder_common.proto;l\u003d27",
+      "fixSuggestions": [
+        {
+          "fixId": "b2aeeb5a_a1d30542",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    // Name of the builder. Must be unique within a bucket.\n    // Max 1024 characters.\n    string builder \u003d 1;\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  string builder \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e449264_4c3352de",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "This (and below), consider defining valid syntax (i.e. Regexp or at least a limit in number of bytes in UTF-8...?)",
+      "fixSuggestions": [
+        {
+          "fixId": "62418971_21653d15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    // Name of the builder. Max 1024 characters.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    // Architecture of the builder. Max 1024 characters.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    // OS of the builder. Max 1024 characters.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eacc921_75e9ccdc",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "nit: QueryCoverageMappingRequest ?\n\nSee https://google.aip.dev/136",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57a46e4f_335d0ffc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "message QueryCoverageMappingRequest {\n"
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "message QueryCoverageMappingResponse {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbd14f0_8faa3c34",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "Adjust to match whatever is decided in discussion above.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f018a0e5_a66a003b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd322366_df9c893d",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1e1ed96_fe289ff8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  string builder \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e6899d_cef998d8",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "nit: QueryCoverageMappingResponse ?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4387a4bb_28800746",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "message QueryCoverageMappingResponse {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ad831f_bd892d03",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-08T23:24:53Z",
+      "side": 1,
+      "message": "See above \"_names\" best avoided as it suggests this is a list of AIP-122 resource names.\n\nAlso best to specify some limits (e.g. max N test suites returned...)",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4e2b63e_459d00e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  // Max 500 test suites.\n  repeated string test_suites \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
