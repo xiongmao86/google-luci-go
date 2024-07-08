@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3eebdc6_421e0e32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-08T01:00:34Z",
+      "side": 1,
+      "message": "Fixes links to external groups.\n\ne.g. https://defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups/mdb/chrome-troopers -\u003e shows the correct details, but the group selector on the left didn\u0027t scroll to the selected group.\n  - properly selected at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups/mdb/chrome-troopers\n\ne.g. https://defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups/mdb%2Fchrome-troopers -\u003e selects the Administrators group by default as it\u0027s not recognized as a group.\n  - properly selected at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups/mdb%2Fchrome-troopers",
+      "revId": "ebd123bd5fee0b8dc648dcb88cec89e189718cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
