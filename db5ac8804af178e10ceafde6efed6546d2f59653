@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063447c9_8bfab71d",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-08T05:58:49Z",
+      "side": 1,
+      "message": "```suggestion\n      // If it doesn\u0027t meet the requirements, set the error message.\n```\nOtherwise LGTM",
+      "revId": "db5ac8804af178e10ceafde6efed6546d2f59653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
