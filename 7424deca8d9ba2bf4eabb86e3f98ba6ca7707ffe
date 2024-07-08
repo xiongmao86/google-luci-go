@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b4b262_298ec057",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-08T23:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2696724a_1964e21e",
+      "range": {
+        "startLine": 185,
+        "startChar": 26,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e5c8e2b_2a7bc631",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ab3747_f3c14064",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-08T23:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e5c8e2b_2a7bc631",
+      "range": {
+        "startLine": 223,
+        "startChar": 10,
+        "endLine": 223,
+        "endChar": 33
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70f0f079_4897329d",
@@ -108,6 +156,30 @@
       "writtenOn": "2024-07-02T23:51:59Z",
       "side": 1,
       "message": "Even if newCustomMetrics() fails, this state will be stored in cms.state in L225, and `currentCustomMetrics` and `cms.state` will be inconsistent.\n\nI believe L255 should be moved to L227.",
+      "range": {
+        "startLine": 253,
+        "startChar": 10,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "7424deca8d9ba2bf4eabb86e3f98ba6ca7707ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15d5e8e_8588f0d5",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-08T23:47:51Z",
+      "side": 1,
+      "message": "Moved L253 in the if block instead.",
+      "parentUuid": "70f0f079_4897329d",
       "range": {
         "startLine": 253,
         "startChar": 10,
