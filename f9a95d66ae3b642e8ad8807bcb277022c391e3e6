@@ -16,6 +16,24 @@
       "message": "Just curious, how does moving lastPosition,firstPosition to the blamelist context help with catching?",
       "revId": "f9a95d66ae3b642e8ad8807bcb277022c391e3e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d354ec14_0b3030c9",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/blamelist_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-08T03:53:40Z",
+      "side": 1,
+      "message": "Whether the lastPosition, firstPosition is in the context doesn\u0027t matter. What we want is to make all the blamelist overlay to share the same lastPosition and firstPosition. So each blamelist table will generate identical gitiles queries, therefore they will hit the cache.",
+      "parentUuid": "6499a81b_8e8da37a",
+      "revId": "f9a95d66ae3b642e8ad8807bcb277022c391e3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
