@@ -1086,10 +1086,16 @@ func TestValidateProject(t *testing.T) {
 					{
 						Name:   "chrome/infra/custom/builds/started",
 						Fields: []string{"os"},
+						Class: &pb.CustomMetric_MetricBase{
+							MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
+						},
 					},
 					{
 						Name:   "chrome/infra/custom/builds/completed",
 						Fields: []string{"os"},
+						Class: &pb.CustomMetric_MetricBase{
+							MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED,
+						},
 					},
 				},
 			}
@@ -1159,6 +1165,73 @@ func TestValidateProject(t *testing.T) {
 				So(ve.Errors[0].Error(), ShouldContainSubstring, "not registered in Buildbucket service config")
 			})
 
+			Convey("metric base unspecified", func() {
+				content := `
+					builders {
+						name: "both default"
+						swarming_host: "example.com"
+						dimensions: "os:Linux"
+						dimensions: "cpu:x86-64"
+						dimensions: "cores:8"
+						dimensions: "60:cores:64"
+						service_account: "robot@example.com"
+						caches {
+							name: "git_chromium"
+							path: "git_cache"
+						}
+						recipe {
+							name: "foo"
+							cipd_package: "infra/recipe_bundle"
+							cipd_version: "refs/heads/main"
+							properties: "a:b'"
+							properties_j: "x:true"
+						}
+						custom_build_metrics {
+							name: "chrome/infra/custom/builds/started"
+						}
+					}
+				`
+				validateProjectSwarming(vctx, toBBSwarmingCfg(content), wellKnownExperiments, "", settingsCfg)
+				ve, ok := vctx.Finalize().(*validation.Error)
+				So(ok, ShouldEqual, true)
+				So(len(ve.Errors), ShouldEqual, 1)
+				So(ve.Errors[0].Error(), ShouldContainSubstring, "not registered in Buildbucket service config")
+			})
+
+			Convey("metric base wrong", func() {
+				content := `
+					builders {
+						name: "both default"
+						swarming_host: "example.com"
+						dimensions: "os:Linux"
+						dimensions: "cpu:x86-64"
+						dimensions: "cores:8"
+						dimensions: "60:cores:64"
+						service_account: "robot@example.com"
+						caches {
+							name: "git_chromium"
+							path: "git_cache"
+						}
+						recipe {
+							name: "foo"
+							cipd_package: "infra/recipe_bundle"
+							cipd_version: "refs/heads/main"
+							properties: "a:b'"
+							properties_j: "x:true"
+						}
+						custom_build_metrics {
+							name: "chrome/infra/custom/builds/started"
+							base: CUSTOM_BUILD_METRIC_BASE_COMPLETED
+						}
+					}
+				`
+				validateProjectSwarming(vctx, toBBSwarmingCfg(content), wellKnownExperiments, "", settingsCfg)
+				ve, ok := vctx.Finalize().(*validation.Error)
+				So(ok, ShouldEqual, true)
+				So(len(ve.Errors), ShouldEqual, 1)
+				So(ve.Errors[0].Error(), ShouldContainSubstring, "not registered in Buildbucket service config")
+			})
+
 			Convey("metric predicates empty", func() {
 				content := `
 					builders {
@@ -1182,6 +1255,7 @@ func TestValidateProject(t *testing.T) {
 						}
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
@@ -1217,6 +1291,7 @@ func TestValidateProject(t *testing.T) {
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
 							predicates: "not_a_bool_expression"
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
@@ -1252,6 +1327,7 @@ func TestValidateProject(t *testing.T) {
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
 							predicates: "build.tags.get_value(\"os\")!=\"\""
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
@@ -1287,6 +1363,7 @@ func TestValidateProject(t *testing.T) {
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
 							predicates: "build.tags.get_value(\"os\")!=\"\""
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 							fields {
 								key: "os",
 								value: "build.tags.get_value(\"os\")!=\"\"",
@@ -1334,6 +1411,7 @@ func TestValidateProject(t *testing.T) {
 								key: "additional",
 								value: "build.tags.get_value(\"additional\")",
 							}
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
