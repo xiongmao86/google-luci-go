@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588d5f5f_4a6f2ffc",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-08T23:49:11Z",
+      "side": 0,
+      "message": "Moved to project_config.proto to avoid import cycle",
+      "fixSuggestions": [
+        {
+          "fixId": "633ff223_9d0b7f70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/service_config.proto",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 354,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7af46886336c655ed2ef6a94ca6844984e716491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
