@@ -563,6 +563,12 @@ message BuilderConfig {
     // * build's gerrit change number
     // * etc
     map<string, string> fields = 3;
+
+    // Metric base this custom metric depends on.
+    // Must match the metric_base of the pre-registered custom metric in
+    // buildbucket's service config.
+    // It is used by lucicfg to populate the base metric fields.
+    CustomBuildMetricBase base = 4;
   }
   // Custom metrics for the builds.
   repeated CustomBuildMetric custom_build_metrics = 40;
@@ -711,4 +717,22 @@ enum Toggle {
   UNSET = 0;
   YES = 1;
   NO = 2;
+}
+
+// A CustomBuildMetricBase tells the base metric of a given custom metric.
+//
+// Buildbucket will determine what to report to and the annotation for
+// a given CustomMetric, based on the specified metric base. Visit
+// http://shortn/_6bc0aXIouD to find all the supported metric bases.
+enum CustomBuildMetricBase {
+  CUSTOM_BUILD_METRIC_BASE_UNSET = 0;
+  CUSTOM_BUILD_METRIC_BASE_CREATED = 1;
+  CUSTOM_BUILD_METRIC_BASE_STARTED = 2;
+  CUSTOM_BUILD_METRIC_BASE_COMPLETED = 3;
+  CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS = 4;
+  CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS = 5;
+  CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS = 6;
+  CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED = 7;
+  CUSTOM_BUILD_METRIC_BASE_COUNT = 8;
+  CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT = 9;
 }

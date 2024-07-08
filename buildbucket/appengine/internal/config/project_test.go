@@ -1086,10 +1086,16 @@ func TestValidateProject(t *testing.T) {
 					{
 						Name:   "chrome/infra/custom/builds/started",
 						Fields: []string{"os"},
+						Class: &pb.CustomMetric_MetricBase{
+							MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
+						},
 					},
 					{
 						Name:   "chrome/infra/custom/builds/completed",
 						Fields: []string{"os"},
+						Class: &pb.CustomMetric_MetricBase{
+							MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED,
+						},
 					},
 				},
 			}
@@ -1182,6 +1188,7 @@ func TestValidateProject(t *testing.T) {
 						}
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
@@ -1217,6 +1224,7 @@ func TestValidateProject(t *testing.T) {
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
 							predicates: "not_a_bool_expression"
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
@@ -1252,6 +1260,7 @@ func TestValidateProject(t *testing.T) {
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
 							predicates: "build.tags.get_value(\"os\")!=\"\""
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
@@ -1287,6 +1296,7 @@ func TestValidateProject(t *testing.T) {
 						custom_build_metrics {
 							name: "chrome/infra/custom/builds/started"
 							predicates: "build.tags.get_value(\"os\")!=\"\""
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 							fields {
 								key: "os",
 								value: "build.tags.get_value(\"os\")!=\"\"",
@@ -1334,6 +1344,7 @@ func TestValidateProject(t *testing.T) {
 								key: "additional",
 								value: "build.tags.get_value(\"additional\")",
 							}
+							base: CUSTOM_BUILD_METRIC_BASE_STARTED
 						}
 					}
 				`
