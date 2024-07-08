@@ -16,6 +16,24 @@
       "message": "Should this be  `isLoading\u003d{!verdictPage || !gitilesQueries[pageIndex]?.data}` ?",
       "revId": "30b095dc99f35fdd6ee4f90aee40be286b12af6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b2da55_58d47883",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/blamelist_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-08T03:28:01Z",
+      "side": 1,
+      "message": "This flag is only to indicate whether the source verdict is loading.\nUpdated the prop name to `isSvLoading` to reduce confusion.",
+      "parentUuid": "298f34cf_3b87e23b",
+      "revId": "30b095dc99f35fdd6ee4f90aee40be286b12af6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
