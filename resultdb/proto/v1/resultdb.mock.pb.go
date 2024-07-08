@@ -330,14 +330,14 @@ func (mr *MockResultDBClientMockRecorder) QueryInstruction(ctx, in interface{}, 
 }
 
 // QueryInvocationVariantArtifactGroups mocks base method.
-func (m *MockResultDBClient) QueryInvocationVariantArtifactGroups(ctx context.Context, in *QueryInvocationVariantArtifactGroupsRequest, opts ...grpc.CallOption) (*QueryTestVariantArtifactGroupsResponse, error) {
+func (m *MockResultDBClient) QueryInvocationVariantArtifactGroups(ctx context.Context, in *QueryInvocationVariantArtifactGroupsRequest, opts ...grpc.CallOption) (*QueryInvocationVariantArtifactGroupsResponse, error) {
 	m.ctrl.T.Helper()
 	varargs := []interface{}{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "QueryInvocationVariantArtifactGroups", varargs...)
-	ret0, _ := ret[0].(*QueryTestVariantArtifactGroupsResponse)
+	ret0, _ := ret[0].(*QueryInvocationVariantArtifactGroupsResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -350,14 +350,14 @@ func (mr *MockResultDBClientMockRecorder) QueryInvocationVariantArtifactGroups(c
 }
 
 // QueryInvocationVariantArtifacts mocks base method.
-func (m *MockResultDBClient) QueryInvocationVariantArtifacts(ctx context.Context, in *QueryInvocationVariantArtifactsRequest, opts ...grpc.CallOption) (*QueryTestVariantArtifactsResponse, error) {
+func (m *MockResultDBClient) QueryInvocationVariantArtifacts(ctx context.Context, in *QueryInvocationVariantArtifactsRequest, opts ...grpc.CallOption) (*QueryInvocationVariantArtifactsResponse, error) {
 	m.ctrl.T.Helper()
 	varargs := []interface{}{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "QueryInvocationVariantArtifacts", varargs...)
-	ret0, _ := ret[0].(*QueryTestVariantArtifactsResponse)
+	ret0, _ := ret[0].(*QueryInvocationVariantArtifactsResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -768,10 +768,10 @@ func (mr *MockResultDBServerMockRecorder) QueryInstruction(arg0, arg1 interface{
 }
 
 // QueryInvocationVariantArtifactGroups mocks base method.
-func (m *MockResultDBServer) QueryInvocationVariantArtifactGroups(arg0 context.Context, arg1 *QueryInvocationVariantArtifactGroupsRequest) (*QueryTestVariantArtifactGroupsResponse, error) {
+func (m *MockResultDBServer) QueryInvocationVariantArtifactGroups(arg0 context.Context, arg1 *QueryInvocationVariantArtifactGroupsRequest) (*QueryInvocationVariantArtifactGroupsResponse, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "QueryInvocationVariantArtifactGroups", arg0, arg1)
-	ret0, _ := ret[0].(*QueryTestVariantArtifactGroupsResponse)
+	ret0, _ := ret[0].(*QueryInvocationVariantArtifactGroupsResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -783,10 +783,10 @@ func (mr *MockResultDBServerMockRecorder) QueryInvocationVariantArtifactGroups(a
 }
 
 // QueryInvocationVariantArtifacts mocks base method.
-func (m *MockResultDBServer) QueryInvocationVariantArtifacts(arg0 context.Context, arg1 *QueryInvocationVariantArtifactsRequest) (*QueryTestVariantArtifactsResponse, error) {
+func (m *MockResultDBServer) QueryInvocationVariantArtifacts(arg0 context.Context, arg1 *QueryInvocationVariantArtifactsRequest) (*QueryInvocationVariantArtifactsResponse, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "QueryInvocationVariantArtifacts", arg0, arg1)
-	ret0, _ := ret[0].(*QueryTestVariantArtifactsResponse)
+	ret0, _ := ret[0].(*QueryInvocationVariantArtifactsResponse)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }

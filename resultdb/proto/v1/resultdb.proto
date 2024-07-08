@@ -172,11 +172,11 @@ service ResultDB {
   // Within each group, artifacts are sorted by recency and at most 3 are returned.
   // To obtain more matching artifacts of a particular group, uses QueryInvocationVariantArtifacts.
   rpc QueryInvocationVariantArtifactGroups(QueryInvocationVariantArtifactGroupsRequest) returns (
-    QueryTestVariantArtifactGroupsResponse) {}
+    QueryInvocationVariantArtifactGroupsResponse) {}
 
   // Queries invocation artifacts that match a search_string for given variant_union_hash and artifact_id.
   rpc QueryInvocationVariantArtifacts(QueryInvocationVariantArtifactsRequest) returns (
-    QueryTestVariantArtifactsResponse) {}
+    QueryInvocationVariantArtifactsResponse) {}
 }
 
 // A request message for GetInvocation RPC.

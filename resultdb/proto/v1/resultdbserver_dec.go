@@ -397,7 +397,7 @@ func (s *DecoratedResultDB) QueryTestVariantArtifacts(ctx context.Context, req *
 	return
 }
 
-func (s *DecoratedResultDB) QueryInvocationVariantArtifactGroups(ctx context.Context, req *QueryInvocationVariantArtifactGroupsRequest) (rsp *QueryTestVariantArtifactGroupsResponse, err error) {
+func (s *DecoratedResultDB) QueryInvocationVariantArtifactGroups(ctx context.Context, req *QueryInvocationVariantArtifactGroupsRequest) (rsp *QueryInvocationVariantArtifactGroupsResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "QueryInvocationVariantArtifactGroups", req)
@@ -414,7 +414,7 @@ func (s *DecoratedResultDB) QueryInvocationVariantArtifactGroups(ctx context.Con
 	return
 }
 
-func (s *DecoratedResultDB) QueryInvocationVariantArtifacts(ctx context.Context, req *QueryInvocationVariantArtifactsRequest) (rsp *QueryTestVariantArtifactsResponse, err error) {
+func (s *DecoratedResultDB) QueryInvocationVariantArtifacts(ctx context.Context, req *QueryInvocationVariantArtifactsRequest) (rsp *QueryInvocationVariantArtifactsResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "QueryInvocationVariantArtifacts", req)
