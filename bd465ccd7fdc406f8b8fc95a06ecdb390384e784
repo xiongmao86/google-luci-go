@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9c88b0_59deadca",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-09T05:01:32Z",
+      "side": 1,
+      "message": "This should probably clear the error message, too. e.g. I attempt to add \"nonsense\" to the members, then click the \"Cancel\" icon -\u003e this should clear the alert.",
+      "revId": "bd465ccd7fdc406f8b8fc95a06ecdb390384e784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
