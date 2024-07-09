@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a8631a_6af78ea1",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T05:36:37Z",
+      "side": 1,
+      "message": "Updated. Store `InvocationVariantUnion` in invocation record.",
+      "parentUuid": "64be57c3_080159a8",
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f467768d_cfeffcec",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-09T00:54:07Z",
       "side": 1,
       "message": "Will it have performance implication?\n\nWe already query for the invocation in line 233. Can we get it from there?",
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33516ceb_c4034160",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T05:36:37Z",
+      "side": 1,
+      "message": "Sure. Updated. The only concern I have is that `TestResultVariantUnion` is only available through invocation RPCs which uses `resultdb.invocations.get` permission. I wonder if there is any security concern as variant is used to only accessible through test result level RPCs which uses `resultdb.testResults.get` permission. WDYT?",
+      "parentUuid": "f467768d_cfeffcec",
       "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe40301_376d69f5",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T05:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f376ea6_0b98512e",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db9ed866_88a17fb7",
@@ -107,6 +167,24 @@
           ]
         }
       ],
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7300ed_419d7627",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T05:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9ed866_88a17fb7",
       "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
