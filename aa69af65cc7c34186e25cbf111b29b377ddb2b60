@@ -1,0 +1,171 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aeb4199_8e9d2c51",
+        "filename": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T01:50:41Z",
+      "side": 1,
+      "message": "nits: minimum",
+      "fixSuggestions": [
+        {
+          "fixId": "bd19ba1e_944f74a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "   * The minimum duration a chunk needs to stay in the requested range before a\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa69af65cc7c34186e25cbf111b29b377ddb2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a471b249_ab479940",
+        "filename": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T01:50:41Z",
+      "side": 1,
+      "message": "Nits: maybe `getChunkIndexRange` ?",
+      "revId": "aa69af65cc7c34186e25cbf111b29b377ddb2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94565282_f2a18b02",
+        "filename": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T01:50:41Z",
+      "side": 1,
+      "message": "maybe add some comment here to explain what does [0,0] chunk range mean? An empty range?",
+      "fixSuggestions": [
+        {
+          "fixId": "03b2e0c9_72b6e012",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "        // An empty range.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa69af65cc7c34186e25cbf111b29b377ddb2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c04e31_3175e911",
+        "filename": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T01:50:41Z",
+      "side": 1,
+      "message": "Can you add some comments to explain the difference between rangeRef and settedRangeRef?",
+      "fixSuggestions": [
+        {
+          "fixId": "cf5a93a1_5a51eee5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "  // The range that is currently requested by the user.\n"
+            },
+            {
+              "path": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "  // The range that is currently settled.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa69af65cc7c34186e25cbf111b29b377ddb2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98557e10_edfe8c6b",
+        "filename": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T01:50:41Z",
+      "side": 1,
+      "message": "It will be nice if you can add some comment to this state to help understanding",
+      "fixSuggestions": [
+        {
+          "fixId": "25738dda_4514720d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/hooks/virtualized_query/virtualized_query.ts",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "  // This state is used to force a re-render of the component.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa69af65cc7c34186e25cbf111b29b377ddb2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
