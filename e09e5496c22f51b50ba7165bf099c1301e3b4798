@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd46406_4dbd433b",
+        "filename": "analysis/internal/clustering/rules/lang/escape.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-09T01:27:10Z",
+      "side": 1,
+      "message": "Q: why does `\\ufffd` not trigger error in `strconv.Unquote` but `U+FFFD` does?\nAren\u0027t they just different specifier of the same char?",
+      "range": {
+        "startLine": 106,
+        "startChar": 92,
+        "endLine": 106,
+        "endChar": 98
+      },
+      "revId": "e09e5496c22f51b50ba7165bf099c1301e3b4798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
