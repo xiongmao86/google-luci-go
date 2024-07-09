@@ -814,6 +814,24 @@
       "parentUuid": "6872d516_2456cfed",
       "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0ee3f1_acb73408",
+        "filename": "analysis/proto/v1/artifacts.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T01:05:18Z",
+      "side": 1,
+      "message": "SGTM, as long as we have some limit to the size returned.",
+      "parentUuid": "acc6220e_41d97cd7",
+      "revId": "f80d652937a4df207ba5afe82984f40537b0b57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

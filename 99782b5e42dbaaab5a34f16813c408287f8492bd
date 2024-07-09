@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc521aa_5c7e6298",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T01:05:18Z",
+      "side": 1,
+      "message": "Super nits: add empty line",
+      "revId": "99782b5e42dbaaab5a34f16813c408287f8492bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
