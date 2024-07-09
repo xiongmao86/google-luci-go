@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64be57c3_080159a8",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T00:54:07Z",
+      "side": 1,
+      "message": "InvocationVariantUnion is the same for all invocation-level artifact, do we need to store once per artifact? We can just do it at export time.\n\nThe reason for my concern is that there is some invocation that export nearly a million of artifacts, so the increase in memory footprint may be big in those cases.",
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f467768d_cfeffcec",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T00:54:07Z",
+      "side": 1,
+      "message": "Will it have performance implication?\n\nWe already query for the invocation in line 233. Can we get it from there?",
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f376ea6_0b98512e",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T00:54:07Z",
+      "side": 1,
+      "message": "Nits: Should be empty JSON string \"{}\" ?",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83564c85_48c9c77a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/text_artifact_row.proto",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  // It will be empty JSON string \"{}\" if the artifact is an test-result-level artifact.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9ed866_88a17fb7",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T00:54:07Z",
+      "side": 1,
+      "message": "Delete this?",
+      "fixSuggestions": [
+        {
+          "fixId": "5afd852f_e32937ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/text_artifact_row.proto",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
