@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b48278b_f0bfa0ab",
+        "filename": "milo/ui/src/generic_libs/tools/num_utils/num_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T00:16:03Z",
+      "side": 1,
+      "message": "should we check `start` is less then `end` ?",
+      "fixSuggestions": [
+        {
+          "fixId": "fe5b2978_a561bfdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/tools/num_utils/num_utils.ts",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  if (range1[0] \u003e range1[1] || range2[0] \u003e range2[1]) {\n    throw new Error(\u0027range must be a range\u0027);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0db4064bd9c7cf31d21caa0297064a93b660ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
