@@ -22,8 +22,10 @@ import (
 	"fmt"
 	"hash/fnv"
 	"io"
+	"net/url"
 	"sort"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"cloud.google.com/go/spanner"
@@ -47,6 +49,7 @@ import (
 	"go.chromium.org/luci/resultdb/bqutil"
 	"go.chromium.org/luci/resultdb/internal/artifactcontent"
 	"go.chromium.org/luci/resultdb/internal/artifacts"
+	"go.chromium.org/luci/resultdb/internal/checkpoints"
 	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
@@ -56,9 +59,19 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
+const CheckpointProcessId = "artifact-exporter"
+
+// 90 days for checkpoints should be enough to handle any production issues.
+// Another option is to set it to 510 days (equals to Artifact TTL), but
+// that may be wasteful.
+const CheckpointTTL = 90 * 24 * time.Hour
+
 // MaxShardContentSize is the maximum content size in BQ row.
 // Artifacts content bigger than this size needs to be sharded.
 // Leave 10 KB for other fields, the rest is content.
+// If you need to change this value, please be aware that it may result
+// in a different way to split an artifact. This may lead to the current
+// checkpoint being incorrect.
 const MaxShardContentSize = bqutil.RowMaxBytes - 10*1024
 
 // MaxRBECasBatchSize is the batch size limit when we read artifact content.
@@ -66,6 +79,8 @@ const MaxShardContentSize = bqutil.RowMaxBytes - 10*1024
 // batch operations.
 // For now, hardcode to be 2MB. It should be under the limit,
 // since BatchUpdateBlobs in BatchCreateArtifacts can handle up to 10MB.
+// If you need to change this value, please make sure MaxRBECasBatchSize < MaxShardContentSize,
+// as we only use 1 Bigquery shard to store these small artifacts.
 const MaxRBECasBatchSize = 2 * 1024 * 1024 // 2 MB
 
 // ArtifactRequestOverhead is the overhead (in bytes) applying to each artifact
@@ -76,7 +91,7 @@ const ArtifactRequestOverhead = 100
 // We do not export ChromeOS artifacts exceeding this size.
 // This is just a temporary solution, when we decide a reasonable limit
 // for the artifact exporter.
-const ChromeOSMaxArtifactSize = 5 * 1024 * 1024
+const ChromeOSMaxArtifactSize = 50 * 1024 * 1024
 
 // MaxTotalArtifactSizeForInvocation is the max total size of artifacts in an invocation.
 // If an invocation has total artifact size exceeding this value, we will not export it.
@@ -161,6 +176,8 @@ type artifactExporter struct {
 	casClient repb.ContentAddressableStorageClient
 	// Client to export to BigQuery.
 	bqExportClient BQExportClient
+	// Manage the states of big artifacts.
+	stateHolder *bigArtifactStateHolder
 }
 
 // InitServer initializes a artifactexporter server.
@@ -195,6 +212,7 @@ func InitServer(srv *server.Server, opts Options) error {
 		bytestreamClient: bytestream.NewByteStreamClient(conn),
 		casClient:        repb.NewContentAddressableStorageClient(conn),
 		bqExportClient:   bqClient,
+		stateHolder:      NewBigArtifactStateHolder(),
 	}
 
 	ExportArtifactsTask.AttachHandler(func(ctx context.Context, msg proto.Message) error {
@@ -236,10 +254,19 @@ func (ae *artifactExporter) exportArtifacts(ctx context.Context, invID invocatio
 	if inv.State != pb.Invocation_FINALIZED {
 		return errors.Reason("invocation not finalized").Err()
 	}
+	project, _ := realms.Split(inv.Realm)
+
+	// Query for checkpoints.
+	cps, err := checkpoints.ReadAllUniquifiers(ctx, project, string(invID), CheckpointProcessId)
+	if err != nil {
+		return errors.Annotate(err, "read all uniquifiers").Err()
+	}
+	if len(cps) > 0 {
+		logging.Infof(ctx, "Found %d checkpoints for invocation %v", len(cps), invID)
+	}
 
 	// Query for artifacts.
-	project, _ := realms.Split(inv.Realm)
-	artifacts, err := ae.queryTextArtifacts(ctx, invID, project, MaxTotalArtifactSizeForInvocation)
+	artifacts, err := ae.queryTextArtifacts(ctx, invID, project, MaxTotalArtifactSizeForInvocation, cps)
 	if err != nil {
 		return errors.Annotate(err, "query text artifacts").Err()
 	}
@@ -267,12 +294,11 @@ func (ae *artifactExporter) exportArtifacts(ctx context.Context, invID invocatio
 	// We need to "break" them in to sizeable chunks.
 	// [1] https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:data/k8s/projects/luci-resultdb/resultdb.star;l=307?q=max-artifact-content-stream-length
 	rowC := make(chan *bqpb.TextArtifactRow, 10)
-
 	err = parallel.FanOutIn(func(work chan<- func() error) {
 		// Download artifacts content and put the rows in a channel.
 		work <- func() error {
 			defer close(rowC)
-			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, MaxShardContentSize, MaxRBECasBatchSize)
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, MaxShardContentSize, MaxRBECasBatchSize, cps)
 			if err != nil {
 				return errors.Annotate(err, "download multiple artifact content").Err()
 			}
@@ -322,6 +348,8 @@ func (ae *artifactExporter) exportToBigQuery(ctx context.Context, rowC chan *bqp
 				artifactExportCounter.Add(ctx, int64(len(rows)), row.Project, "failure_bq")
 				return errors.Annotate(err, "insert artifact rows").Err()
 			}
+			// Create checkpoints for the rows.
+			ae.createCheckPoints(ctx, rows)
 			artifactExportCounter.Add(ctx, int64(len(rows)), row.Project, "success")
 			// Reset
 			rows = []*bqpb.TextArtifactRow{}
@@ -344,11 +372,58 @@ func (ae *artifactExporter) exportToBigQuery(ctx context.Context, rowC chan *bqp
 	return nil
 }
 
+// createCheckPoints create CheckPoint in spanner for rows.
+// If an artifact has been fully exported, a row with the artifactUniquifier is created.
+// If only part of it has been exported, only those shardUniquifier will be exported.
+// Note: we do not delete the shardUniquifier once an artifact is fully exported,
+// they will be deleted after TTL.
+// If an artifact has its artifactUniquifier in spanner, it means all of its shards have
+// been exported.
+func (ae *artifactExporter) createCheckPoints(ctx context.Context, rows []*bqpb.TextArtifactRow) error {
+	ms := []*spanner.Mutation{}
+
+	for _, row := range rows {
+		artifactUniquifier := artifactUniquifier(row.TestId, row.ResultId, row.ArtifactId)
+		uniquifier := artifactUniquifier
+		// For big artifact, we may use shard uniquifier instead,
+		// in case the artifact has not been fully exported.
+		if ae.stateHolder.exist(artifactUniquifier) {
+			// This means we may not add checkpoint for the last shard,
+			// but this is ok, because we already have the row for the artifact uniquifier.
+			ae.stateHolder.increaseNumShardsExported(artifactUniquifier)
+			if !ae.stateHolder.finishedExporting(artifactUniquifier) {
+				uniquifier = shardUniquifier(row.TestId, row.ResultId, row.ArtifactId, int(row.ShardId))
+			}
+		}
+
+		checkpointKey := checkpoints.Key{
+			Project:    row.Project,
+			ResourceID: fmt.Sprintf("%s", row.InvocationId),
+			ProcessID:  CheckpointProcessId,
+			Uniquifier: uniquifier,
+		}
+		ms = append(ms, checkpoints.Insert(ctx, checkpointKey, CheckpointTTL))
+	}
+	_, err := span.Apply(ctx, ms)
+	if err != nil {
+		return errors.Annotate(err, "apply mutations").Err()
+	}
+	return nil
+}
+
+func artifactUniquifier(testID, resultID, artifactID string) string {
+	return fmt.Sprintf("%s/%s/%s", url.PathEscape(testID), resultID, artifactID)
+}
+
+func shardUniquifier(testID, resultID, artifactID string, shardID int) string {
+	return fmt.Sprintf("%s/%s/%s/%d", url.PathEscape(testID), resultID, artifactID, shardID)
+}
+
 // queryTextArtifacts queries all text artifacts contained in an invocation.
 // The query also join with TestResult table for test status.
 // The content of the artifact is not populated in this function,
 // this will keep the size of the slice small enough to fit in memory.
-func (ae *artifactExporter) queryTextArtifacts(ctx context.Context, invID invocations.ID, project string, maxTotalArtifactSizeForInvocation int) ([]*Artifact, error) {
+func (ae *artifactExporter) queryTextArtifacts(ctx context.Context, invID invocations.ID, project string, maxTotalArtifactSizeForInvocation int, checkpoints map[string]bool) ([]*Artifact, error) {
 	chromeOSMaxSizeCondition := ""
 	if project == "chromeos" {
 		chromeOSMaxSizeCondition = "AND a.Size <= @chromeOSMaxSize"
@@ -388,6 +463,12 @@ func (ae *artifactExporter) queryTextArtifacts(ctx context.Context, invID invoca
 		if err != nil {
 			return errors.Annotate(err, "read row").Err()
 		}
+		// We skip all artifacts in checkpoints, because we have fully exported them.
+		uq := artifactUniquifier(a.TestID, a.ResultID, a.ArtifactID)
+		if _, ok := checkpoints[uq]; ok {
+			return nil
+		}
+
 		if a.ContentType == "" {
 			artifactContentCounter.Add(ctx, 1, project, "empty")
 		} else {
@@ -416,7 +497,7 @@ func (ae *artifactExporter) queryTextArtifacts(ctx context.Context, invID invoca
 // The rows will be pushed in rowC.
 // Artifacts with content size smaller or equal than MaxRBECasBatchSize will be downloaded in batch.
 // Artifacts with content size bigger than MaxRBECasBatchSize will be downloaded in streaming manner.
-func (ae *artifactExporter) downloadMultipleArtifactContent(ctx context.Context, artifacts []*Artifact, inv *pb.Invocation, rowC chan *bqpb.TextArtifactRow, maxShardContentSize, maxRBECasBatchSize int) error {
+func (ae *artifactExporter) downloadMultipleArtifactContent(ctx context.Context, artifacts []*Artifact, inv *pb.Invocation, rowC chan *bqpb.TextArtifactRow, maxShardContentSize, maxRBECasBatchSize int, checkpoints map[string]bool) error {
 	project, _ := realms.Split(inv.Realm)
 
 	// Sort the artifacts by size, make it easier to do batching.
@@ -471,7 +552,7 @@ func (ae *artifactExporter) downloadMultipleArtifactContent(ctx context.Context,
 			for i := bigArtifactStartIndex; i < len(artifacts); i++ {
 				artifact := artifacts[i]
 				work <- func() error {
-					err := ae.streamArtifactContent(ctx, artifact, inv, rowC, maxShardContentSize)
+					err := ae.streamArtifactContent(ctx, artifact, inv, rowC, maxShardContentSize, checkpoints)
 					if err != nil {
 						// We don't want to retry on this error. Just log a warning.
 						if errors.Is(err, ErrInvalidUTF8) {
@@ -601,7 +682,7 @@ func (ae *artifactExporter) batchDownloadArtifacts(ctx context.Context, batch []
 
 // streamArtifactContent downloads artifact content from RBE-CAS in streaming manner.
 // It generates one or more TextArtifactRows for the content and push in rowC.
-func (ae *artifactExporter) streamArtifactContent(ctx context.Context, a *Artifact, inv *pb.Invocation, rowC chan *bqpb.TextArtifactRow, maxShardContentSize int) error {
+func (ae *artifactExporter) streamArtifactContent(ctx context.Context, a *Artifact, inv *pb.Invocation, rowC chan *bqpb.TextArtifactRow, maxShardContentSize int, checkpoints map[string]bool) error {
 	ac := artifactcontent.Reader{
 		RBEInstance: ae.rbecasInstance,
 		Hash:        a.RBECASHash,
@@ -627,7 +708,13 @@ func (ae *artifactExporter) streamArtifactContent(ctx context.Context, a *Artifa
 			invocationVariantHash = pbutil.VariantHash(inv.TestResultVariantUnion)
 		}
 	}
+	auq := artifactUniquifier(a.TestID, a.ResultID, a.ArtifactID)
+
 	input := func() *bqpb.TextArtifactRow {
+		if !ae.stateHolder.exist(auq) {
+			ae.stateHolder.create(auq)
+		}
+		ae.stateHolder.increaseNumShards(auq)
 		return &bqpb.TextArtifactRow{
 			Project:                    project,
 			Realm:                      realm,
@@ -669,11 +756,15 @@ func (ae *artifactExporter) streamArtifactContent(ctx context.Context, a *Artifa
 			if r == utf8.RuneError {
 				return ErrInvalidUTF8
 			}
+			suq := shardUniquifier(a.TestID, a.ResultID, a.ArtifactID, shardID)
 			if str.Len()+len(sc.Bytes()) > maxShardContentSize {
-				select {
-				case <-ctx.Done():
-					return ctx.Err()
-				case rowC <- input():
+				// Only export shards not having a checkpoint.
+				if _, ok := checkpoints[suq]; !ok {
+					select {
+					case <-ctx.Done():
+						return ctx.Err()
+					case rowC <- input():
+					}
 				}
 				shardID++
 				str.Reset()
@@ -685,10 +776,13 @@ func (ae *artifactExporter) streamArtifactContent(ctx context.Context, a *Artifa
 		}
 
 		if str.Len() > 0 {
-			select {
-			case <-ctx.Done():
-				return ctx.Err()
-			case rowC <- input():
+			suq := shardUniquifier(a.TestID, a.ResultID, a.ArtifactID, shardID)
+			if _, ok := checkpoints[suq]; !ok {
+				select {
+				case <-ctx.Done():
+					return ctx.Err()
+				case rowC <- input():
+				}
 			}
 		}
 		return nil
@@ -696,7 +790,9 @@ func (ae *artifactExporter) streamArtifactContent(ctx context.Context, a *Artifa
 	if err != nil {
 		return errors.Annotate(err, "read artifact content").Err()
 	}
-	return err
+	// Mark this artifact has been fully downloaded.
+	ae.stateHolder.finishDownloading(ctx, auq)
+	return nil
 }
 
 // throttleArtifactsForBQ limits the artifacts being to BigQuery based on percentage.

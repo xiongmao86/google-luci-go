@@ -147,7 +147,9 @@ func (c *fakeBQClient) InsertArtifactRows(ctx context.Context, rows []*bqpb.Text
 func TestQueryTextArtifacts(t *testing.T) {
 	Convey(`Query Text Artifacts`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
-		ae := artifactExporter{}
+		ae := artifactExporter{
+			stateHolder: NewBigArtifactStateHolder(),
+		}
 		ctx, cancel := span.ReadOnlyTransaction(ctx)
 		defer cancel()
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
@@ -165,7 +167,7 @@ func TestQueryTextArtifacts(t *testing.T) {
 				insert.TestResults("inv1", "testid", &pb.Variant{Def: map[string]string{"os": "linux"}}, pb.TestStatus_PASS),
 			)...)
 
-			artifacts, err := ae.queryTextArtifacts(ctx, "inv1", "testproject", 5*1024*1024*1024)
+			artifacts, err := ae.queryTextArtifacts(ctx, "inv1", "testproject", 5*1024*1024*1024, map[string]bool{})
 			So(err, ShouldBeNil)
 			So(len(artifacts), ShouldEqual, 2)
 			So(artifacts, ShouldResemble, []*Artifact{
@@ -205,14 +207,14 @@ func TestQueryTextArtifacts(t *testing.T) {
 				insert.Artifact("inv1", "tr/testid/0", "a1", map[string]any{"ContentType": "text/html", "Size": "5000000", "RBECASHash": "deadbeef"}),
 				insert.Artifact("inv1", "tr/testid/0", "a2", map[string]any{"ContentType": "image/png", "Size": "100", "RBECASHash": "deadbeef"}),
 				insert.Artifact("inv1", "", "a3", map[string]any{"Size": "100"}),
-				insert.Artifact("inv1", "tr/testid/0", "a4", map[string]any{"ContentType": "text/html", "Size": "6000000", "RBECASHash": "deadbeef"}),
+				insert.Artifact("inv1", "tr/testid/0", "a4", map[string]any{"ContentType": "text/html", "Size": "60000000", "RBECASHash": "deadbeef"}),
 			)
 
 			testutil.MustApply(ctx, testutil.CombineMutations(
 				insert.TestResults("inv1", "testid", &pb.Variant{Def: map[string]string{"os": "linux"}}, pb.TestStatus_PASS),
 			)...)
 
-			artifacts, err := ae.queryTextArtifacts(ctx, "inv1", "chromeos", 5*1024*1024*1024)
+			artifacts, err := ae.queryTextArtifacts(ctx, "inv1", "chromeos", 5*1024*1024*1024, map[string]bool{})
 			So(err, ShouldBeNil)
 			So(len(artifacts), ShouldEqual, 2)
 			So(artifacts, ShouldResemble, []*Artifact{
@@ -258,9 +260,34 @@ func TestQueryTextArtifacts(t *testing.T) {
 				insert.TestResults("inv1", "testid", &pb.Variant{Def: map[string]string{"os": "linux"}}, pb.TestStatus_PASS),
 			)...)
 
-			artifacts, err := ae.queryTextArtifacts(ctx, "inv1", "test project", 10000000)
+			artifacts, err := ae.queryTextArtifacts(ctx, "inv1", "test project", 10_000_000, map[string]bool{})
 			So(err, ShouldBeNil)
 			So(len(artifacts), ShouldEqual, 0)
+		})
+
+		Convey("With checkpoint", func() {
+			testutil.MustApply(ctx,
+				insert.Invocation("inv1", pb.Invocation_FINALIZED, map[string]any{"Realm": "testproject:testrealm"}),
+				insert.Artifact("inv1", "", "a0", map[string]any{"ContentType": "text/plain; encoding=utf-8", "Size": "100", "RBECASHash": "deadbeef"}),
+				insert.Artifact("inv1", "", "a1", map[string]any{"ContentType": "text/html", "Size": "100", "RBECASHash": "deadbeef"}),
+			)
+
+			artifacts, err := ae.queryTextArtifacts(ctx, "inv1", "testproject", 5*1024*1024*1024, map[string]bool{"//a1": true})
+			So(err, ShouldBeNil)
+			So(len(artifacts), ShouldEqual, 1)
+			So(artifacts, ShouldResemble, []*Artifact{
+				{
+					InvocationID: "inv1",
+					TestID:       "",
+					ResultID:     "",
+					ArtifactID:   "a0",
+					ContentType:  "text/plain; encoding=utf-8",
+					Size:         100,
+					RBECASHash:   "deadbeef",
+					TestStatus:   pb.TestStatus_STATUS_UNSPECIFIED,
+				},
+			})
+			So(artifactContentCounter.Get(ctx, "testproject", "text"), ShouldEqual, 1)
 		})
 	})
 }
@@ -294,7 +321,8 @@ func TestDownloadArtifactContent(t *testing.T) {
 					resourceName("hash4", 400): {0xFF, 0xFE},
 				},
 			},
-			casClient: casClient,
+			casClient:   casClient,
+			stateHolder: NewBigArtifactStateHolder(),
 		}
 		rowC := make(chan *bqpb.TextArtifactRow, 10)
 		artifacts := []*Artifact{
@@ -381,7 +409,7 @@ func TestDownloadArtifactContent(t *testing.T) {
 			ae.casClient = &fakeCASClient{
 				Err: errors.New("batch failed"),
 			}
-			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 1000)
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 1000, map[string]bool{})
 			So(err, ShouldErrLike, "batch failed")
 		})
 
@@ -389,7 +417,7 @@ func TestDownloadArtifactContent(t *testing.T) {
 			ae.casClient = &fakeCASClient{
 				Err: grpcstatus.New(codes.InvalidArgument, "invalid argument").Err(),
 			}
-			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 300)
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 300, map[string]bool{})
 			So(err, ShouldBeNil)
 		})
 
@@ -397,7 +425,7 @@ func TestDownloadArtifactContent(t *testing.T) {
 			ae.casClient = &fakeCASClient{
 				Err: grpcstatus.New(codes.ResourceExhausted, "resource exhausted").Err(),
 			}
-			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 300)
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 300, map[string]bool{})
 			So(err, ShouldBeNil)
 		})
 
@@ -405,12 +433,12 @@ func TestDownloadArtifactContent(t *testing.T) {
 			ae.bytestreamClient = &fakeByteStreamClient{
 				Err: errors.New("stream failed"),
 			}
-			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 100)
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 100, map[string]bool{})
 			So(err, ShouldErrLike, "stream failed")
 		})
 
 		Convey("Succeed", func() {
-			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 300, 300)
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 300, 300, map[string]bool{})
 			So(err, ShouldBeNil)
 			close(rowC)
 			rows := []*bqpb.TextArtifactRow{}
@@ -504,6 +532,14 @@ func TestDownloadArtifactContent(t *testing.T) {
 				{"hash6"},
 				{"hash7"},
 			})
+			// Check big artifact states.
+			So(ae.stateHolder.States, ShouldResembleProto, map[string]*bigArtifactState{
+				"testid/0/a2": {
+					finishedDownloading: true,
+					numShards:           2,
+					numShardsExported:   0,
+				},
+			})
 			So(artifactExportCounter.Get(ctx, "chromium", "failure_input"), ShouldEqual, 4)
 		})
 
@@ -520,7 +556,7 @@ func TestDownloadArtifactContent(t *testing.T) {
 					TestStatus:   pb.TestStatus_PASS,
 				},
 			}
-			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 300)
+			err := ae.downloadMultipleArtifactContent(ctx, artifacts, inv, rowC, 100, 300, map[string]bool{})
 			So(err, ShouldErrLike, "downloading artifact")
 			close(rowC)
 		})
@@ -533,9 +569,14 @@ func TestExportArtifacts(t *testing.T) {
 		ctx = memory.Use(ctx)
 		bqClient := &fakeBQClient{}
 		ae := artifactExporter{
-			bytestreamClient: &fakeByteStreamClient{},
-			bqExportClient:   bqClient,
-			casClient:        &fakeCASClient{},
+			bytestreamClient: &fakeByteStreamClient{
+				ResponseData: map[string][]byte{
+					resourceName("hash4", 15000000): []byte(strings.Repeat("a", 15000000)),
+				},
+			},
+			bqExportClient: bqClient,
+			casClient:      &fakeCASClient{},
+			stateHolder:    NewBigArtifactStateHolder(),
 		}
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 
@@ -565,6 +606,12 @@ func TestExportArtifacts(t *testing.T) {
 			insert.Artifact("inv-1", "", "a0", map[string]any{"ContentType": "text/plain; encoding=utf-8", "Size": "4", "RBECASHash": "deadbeef"}),
 			insert.Artifact("inv-1", "tr/testid/0", "a1", map[string]any{"ContentType": "text/html", "Size": "4", "RBECASHash": "deadbeef"}),
 			insert.Artifact("inv-1", "tr/testid/0", "a2", map[string]any{"ContentType": "image/png", "Size": "100", "RBECASHash": "deadbeef"}),
+			// a3 should not be exported again since it has checkpoint.
+			insert.Artifact("inv-1", "tr/testid/0", "a3", map[string]any{"ContentType": "text/html", "Size": "4", "RBECASHash": "deadbeef"}),
+			insert.Artifact("inv-1", "tr/testid/0", "a4", map[string]any{"ContentType": "text/html", "Size": "15000000", "RBECASHash": "hash4"}),
+			insert.Checkpoint(ctx, "testproject", "inv-1", CheckpointProcessId, "testid/0/a3"),
+			// Only part of the a4 should be exported.
+			insert.Checkpoint(ctx, "testproject", "inv-1", CheckpointProcessId, "testid/0/a4/0"),
 		)
 
 		testutil.MustApply(ctx, testutil.CombineMutations(
@@ -582,7 +629,7 @@ func TestExportArtifacts(t *testing.T) {
 			}
 			err = ae.exportArtifacts(ctx, "inv-1")
 			So(err, ShouldErrLike, "bq error")
-			So(artifactExportCounter.Get(ctx, "testproject", "failure_bq"), ShouldEqual, 2)
+			So(artifactExportCounter.Get(ctx, "testproject", "failure_bq"), ShouldEqual, 3)
 		})
 
 		Convey("Succeed", func() {
@@ -635,8 +682,25 @@ func TestExportArtifacts(t *testing.T) {
 					InvocationVariantUnion:     "{}",
 					InvocationVariantUnionHash: "",
 				},
+				{
+					Project:             "testproject",
+					Realm:               "testrealm",
+					InvocationId:        "inv-1",
+					TestId:              "testid",
+					ResultId:            "0",
+					ArtifactId:          "a4",
+					ShardId:             1,
+					ContentType:         "text/html",
+					Content:             strings.Repeat("a", 5573056),
+					ArtifactContentSize: 15000000,
+					TestStatus:          "PASS",
+					ShardContentSize:    5573056,
+					PartitionTime:       timestamppb.New(commitTime),
+					TestVariant:         `{"os":"linux"}`,
+					TestVariantHash:     "f334f047f88eb721",
+				},
 			})
-			So(artifactExportCounter.Get(ctx, "testproject", "success"), ShouldEqual, 2)
+			So(artifactExportCounter.Get(ctx, "testproject", "success"), ShouldEqual, 3)
 		})
 	})
 }
@@ -650,6 +714,14 @@ func TestExportArtifactsToBigQuery(t *testing.T) {
 		ae := artifactExporter{
 			bytestreamClient: &fakeByteStreamClient{},
 			bqExportClient:   bqClient,
+			stateHolder: &bigArtifactStateHolder{
+				States: map[string]*bigArtifactState{
+					"test/result/artifact1": {
+						finishedDownloading: true,
+						numShards:           1,
+					},
+				},
+			},
 		}
 
 		rowC := make(chan *bqpb.TextArtifactRow, 10)
@@ -690,6 +762,13 @@ func TestExportArtifactsToBigQuery(t *testing.T) {
 					rows[2],
 				},
 			})
+		})
+		So(ae.stateHolder.States, ShouldResembleProto, map[string]*bigArtifactState{
+			"test/result/artifact1": {
+				finishedDownloading: true,
+				numShards:           1,
+				numShardsExported:   1,
+			},
 		})
 		So(artifactExportCounter.Get(ctx, "project", "success"), ShouldEqual, 3)
 	})
