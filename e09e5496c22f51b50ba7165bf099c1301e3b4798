@@ -22,6 +22,30 @@
       },
       "revId": "e09e5496c22f51b50ba7165bf099c1301e3b4798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f4bdda_30fe30d9",
+        "filename": "analysis/internal/clustering/rules/lang/escape.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-09T01:34:13Z",
+      "side": 1,
+      "message": "U+FFFD runes do not cause an error in strconv.Unquote, this is just a policy change to require rules to use escape sequences to represent U+FFFD instead of the rune directly.\n\nThis is because I don\u0027t want to see question marks when the rule is displayed in the UI, it makes it look like we have a Unicode bug or the rule has non-representable characters in it.",
+      "parentUuid": "afd46406_4dbd433b",
+      "range": {
+        "startLine": 106,
+        "startChar": 92,
+        "endLine": 106,
+        "endChar": 98
+      },
+      "revId": "e09e5496c22f51b50ba7165bf099c1301e3b4798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
