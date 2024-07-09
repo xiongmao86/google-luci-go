@@ -34,6 +34,24 @@
       ],
       "revId": "7082c220fc1501d8bb58a7e47cc41ba360166edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3633a74b_911086ab",
+        "filename": "milo/ui/src/generic_libs/tools/num_utils/num_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-09T00:27:37Z",
+      "side": 1,
+      "message": "We follow this description for simplicity.\n\n\u003e `range[1]` should be no less than `range[0]`. If not, `range[1]` is normalized to equal `range[0]`.\n\n\nNote that `[10, 10)` is considered a valid range. It simply means that the range is empty. This is consistent with how range is used in general. For example, in many languages, `arr[10:10]` or `arr.slice(10, 10)` will yield an empty array.",
+      "parentUuid": "e1730dd8_e94dbd0a",
+      "revId": "7082c220fc1501d8bb58a7e47cc41ba360166edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
