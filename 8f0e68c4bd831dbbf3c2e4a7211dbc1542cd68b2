@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83d61ae_f7a6af8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-09T09:13:22Z",
+      "side": 1,
+      "message": "e.g. https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/change_log?auth_db_rev\u003d1000000",
+      "revId": "8f0e68c4bd831dbbf3c2e4a7211dbc1542cd68b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
