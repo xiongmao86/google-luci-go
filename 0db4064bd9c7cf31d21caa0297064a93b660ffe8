@@ -34,6 +34,24 @@
       ],
       "revId": "0db4064bd9c7cf31d21caa0297064a93b660ffe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba06f93f_948a00c8",
+        "filename": "milo/ui/src/generic_libs/tools/num_utils/num_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-09T01:11:29Z",
+      "side": 1,
+      "message": "this is ok. invalid start and end will just lead to `null` (i.e. empty range) being returned.\n\nUsually, ranges like `[3, 2)` are treated as empty range.\nFor example `[1, 3, 2].slice(2, 0)` returns `[]`.",
+      "parentUuid": "2b48278b_f0bfa0ab",
+      "revId": "0db4064bd9c7cf31d21caa0297064a93b660ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
