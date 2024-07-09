@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cc0567_c37e7c3e",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-09T07:25:49Z",
+      "side": 1,
+      "message": "```suggestion\n        resetTextfield();\n```",
+      "revId": "ffe3ef8cc0c2dd1626fbbd46fa8012624dac66cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
