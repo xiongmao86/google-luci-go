@@ -83,6 +83,7 @@ func readMulti(ctx context.Context, ids IDSet, f func(id ID, inv *pb.Invocation)
 		 i.IsSourceSpecFinal,
 		 i.BaselineId,
 		 i.Instructions,
+		 i.TestResultVariantUnion,
 		 i.ExtendedProperties,
 		FROM Invocations i
 		WHERE i.InvocationID IN UNNEST(@invIDs)
@@ -128,6 +129,7 @@ func readMulti(ctx context.Context, ids IDSet, f func(id ID, inv *pb.Invocation)
 			&isSourceSpecFinal,
 			&baselineID,
 			&instructions,
+			&inv.TestResultVariantUnion,
 			&extendedProperties,
 		)
 		if err != nil {
@@ -440,4 +442,12 @@ func ReadFinalizedNotificationInfo(ctx context.Context, invID ID) (FinalizedNoti
 	}
 	info.IsExportRoot = isExportRoot.Valid && isExportRoot.Bool
 	return info, nil
+}
+
+func ReadTestResultVariantUnion(ctx context.Context, invID ID) (*pb.Variant, error) {
+	var testResultVariantUnion *pb.Variant
+	if err := ReadColumns(ctx, invID, map[string]any{"TestResultVariantUnion": &testResultVariantUnion}); err != nil {
+		return nil, err
+	}
+	return testResultVariantUnion, nil
 }
