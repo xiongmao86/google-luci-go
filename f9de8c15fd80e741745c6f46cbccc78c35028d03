@@ -34,6 +34,24 @@
       ],
       "revId": "f9de8c15fd80e741745c6f46cbccc78c35028d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd7a513_da6c2c25",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T06:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ee19605_864ec1e1",
+      "revId": "f9de8c15fd80e741745c6f46cbccc78c35028d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

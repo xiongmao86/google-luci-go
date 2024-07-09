@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61d0df4_abbd501e",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T06:14:26Z",
+      "side": 1,
+      "message": "I am not aware of any. So I think it\u0027s fine.",
+      "parentUuid": "af739069_345b58dd",
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f376ea6_0b98512e",
