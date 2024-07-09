@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee19605_864ec1e1",
+        "filename": "resultdb/proto/bq/text_artifact_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T06:05:01Z",
+      "side": 1,
+      "message": "It\u0027s not starting with this CL, but would you mind updating the next ID field as well?",
+      "fixSuggestions": [
+        {
+          "fixId": "493f93f2_3392a243",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/bq/text_artifact_row.proto",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "// Next ID: 20\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9de8c15fd80e741745c6f46cbccc78c35028d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

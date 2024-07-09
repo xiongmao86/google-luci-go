@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af739069_345b58dd",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-09T06:05:01Z",
+      "side": 1,
+      "message": "I think although they are different permission, but in practice, `resultdb.testResults.get` and `resultdb.invocations.get` come together\n\nhttps://source.corp.google.com/search?q\u003dresultdb.testResults.get\n\nAre you aware of any cases where we have one permission but not the other?",
+      "parentUuid": "33516ceb_c4034160",
+      "revId": "82b26e299ee19e1ff6cef59d78bad959b981932e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f376ea6_0b98512e",
         "filename": "resultdb/proto/bq/text_artifact_row.proto",
         "patchSetId": 2
