@@ -16,6 +16,7 @@
 package insert
 
 import (
+	"context"
 	"fmt"
 	"strconv"
 	"time"
@@ -26,6 +27,7 @@ import (
 	durpb "google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testmetadata"
@@ -247,4 +249,17 @@ func MakeTestResults(invID, testID string, v *pb.Variant, statuses ...pb.TestSta
 		}
 	}
 	return trs
+}
+
+// Checkpoint returns a Spanner mutation to insert an checkpoint.
+func Checkpoint(ctx context.Context, project, resourceID, processID, uniquifier string) *spanner.Mutation {
+	values := map[string]any{
+		"Project":      project,
+		"ResourceID":   resourceID,
+		"ProcessID":    processID,
+		"Uniquifier":   uniquifier,
+		"ExpiryTime":   clock.Now(ctx).Add(time.Hour),
+		"CreationTime": spanner.CommitTimestamp,
+	}
+	return spanutil.InsertMap("Checkpoints", values)
 }
