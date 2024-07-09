@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1730dd8_e94dbd0a",
+        "filename": "milo/ui/src/generic_libs/tools/num_utils/num_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-09T00:18:22Z",
+      "side": 1,
+      "message": "According to the definition of `Range`, I think we should return error when `start`\u003d\u003d `end`. As the same number can\u0027t be both inclusive and exclusive.",
+      "fixSuggestions": [
+        {
+          "fixId": "a91e7cff_5b87b3e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/tools/num_utils/num_utils.ts",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  if (start \u003e end) {\n    throw new Error(\u0027start must be no greater than end\u0027);\n  }\n  if (start \u003d\u003d\u003d end) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7082c220fc1501d8bb58a7e47cc41ba360166edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
