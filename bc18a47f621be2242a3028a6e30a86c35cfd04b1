@@ -16,6 +16,24 @@
       "message": "@chanli@chromium.org,\nplease resolve the merge conflict and let me know if you want me to review this.",
       "revId": "bc18a47f621be2242a3028a6e30a86c35cfd04b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f018870_c1397458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-10T23:33:10Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ve resolved the merge conflicts.",
+      "parentUuid": "8097b63a_263592a8",
+      "revId": "bc18a47f621be2242a3028a6e30a86c35cfd04b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
