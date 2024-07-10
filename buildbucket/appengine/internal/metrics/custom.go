@@ -112,9 +112,9 @@ func withCustomMetrics(ctx context.Context, cms *CustomMetrics) context.Context 
 	return context.WithValue(ctx, &cmKey, cms)
 }
 
-// getCustomMetrics returns the CustomMetrics intalled in the current context.
+// GetCustomMetrics returns the CustomMetrics intalled in the current context.
 // Panic if not found in the context.
-func getCustomMetrics(ctx context.Context) *CustomMetrics {
+func GetCustomMetrics(ctx context.Context) *CustomMetrics {
 	cms := ctx.Value(&cmKey)
 	if cms == nil {
 		panic("missing custom metrics from context")
@@ -384,7 +384,7 @@ func newMetric(cm *pb.CustomMetric, registry *registry.Registry) (CustomMetric, 
 // Report to custom metrics.
 // reportToCustomMetrics report b's metric with base.
 func reportToCustomMetrics(ctx context.Context, b *model.Build, base pb.CustomBuildMetricBase, value any) {
-	cms := getCustomMetrics(ctx)
+	cms := GetCustomMetrics(ctx)
 	metrics := cms.getCustomMetricsByBase(base)
 	if len(metrics) == 0 {
 		return

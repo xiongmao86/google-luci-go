@@ -19,8 +19,10 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"time"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -79,6 +81,30 @@ func handlePubSubMessage(ctx *router.Context, identity identity.Identity, handle
 	}
 }
 
+func flushCustomMetricsPeriodically(ctx context.Context) {
+	for {
+		select {
+		case <-ctx.Done():
+			logging.Infof(ctx, "flush_custom_metrics: the context is done; exiting")
+			return
+		case <-clock.After(ctx, time.Minute):
+		}
+
+		// This line will cause import cycle if move this function to
+		// appengine/internal/metrics/custom.go. So keep the function here.
+		globalCfg, err := config.GetSettingsCfg(ctx)
+		if err != nil {
+			logging.Errorf(ctx, "failed to get service config: %s", err)
+		}
+
+		cms := metrics.GetCustomMetrics(ctx)
+		err = cms.Flush(ctx, globalCfg)
+		if err != nil {
+			logging.Errorf(ctx, "failed to flush custom metrics: %s", err)
+		}
+	}
+}
+
 func main() {
 	mods := []module.Module{
 		bqlog.NewModuleFromFlags(),
@@ -95,6 +121,20 @@ func main() {
 	server.Main(nil, mods, func(srv *server.Server) error {
 		o := srv.Options
 		srv.Context = metrics.WithServiceInfo(srv.Context, o.TsMonServiceName, o.TsMonJobName, o.Hostname)
+
+		// Custom metrics
+		// Register
+		globalCfg, err := config.GetSettingsCfg(srv.Context)
+		if err != nil {
+			return errors.Annotate(err, "failed to get service config").Err()
+		}
+		srv.Context, err = metrics.WithCustomMetrics(srv.Context, globalCfg)
+		if err != nil {
+			return errors.Annotate(err, "failed to create custom metrics").Err()
+		}
+
+		// Periodically Flush custom metrics
+		srv.RunInBackground("flush_custom_metrics", flushCustomMetricsPeriodically)
 
 		// Install a global bigquery client.
 		bqClient, err := clients.NewBqClient(srv.Context, o.CloudProject)
