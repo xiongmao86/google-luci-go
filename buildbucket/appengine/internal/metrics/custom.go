@@ -28,6 +28,8 @@ import (
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/types"
 
+	"go.chromium.org/luci/buildbucket/appengine/common/buildcel"
+	"go.chromium.org/luci/buildbucket/appengine/model"
 	bbmetrics "go.chromium.org/luci/buildbucket/metrics"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
@@ -134,6 +136,12 @@ type Report struct {
 	Name     string
 	FieldMap map[string]string
 	Value    any
+}
+
+func (cms *CustomMetrics) getCustomMetricsByBase(base pb.CustomBuildMetricBase) map[string]CustomMetric {
+	cms.m.RLock()
+	defer cms.m.RUnlock()
+	return cms.metrics[base]
 }
 
 // Report tries to report a metric. If it couldn't do the report directly (e.g.
@@ -371,4 +379,77 @@ func newMetric(cm *pb.CustomMetric, registry *registry.Registry) (CustomMetric, 
 	default:
 		return nil, errors.Reason("invalid metric base %s", base).Err()
 	}
+}
+
+// Report to custom metrics.
+// reportToCustomMetrics report b's metric with base.
+func reportToCustomMetrics(ctx context.Context, b *model.Build, base pb.CustomBuildMetricBase, value any) {
+	cms := getCustomMetrics(ctx)
+	metrics := cms.getCustomMetricsByBase(base)
+	if len(metrics) == 0 {
+		return
+	}
+
+	metricFields := getBuildCustomMetrics(ctx, b, base, metrics)
+	for name, fieldMap := range metricFields {
+		cms.Report(ctx, &Report{
+			Base:     base,
+			Name:     name,
+			FieldMap: fieldMap,
+			Value:    value,
+		})
+	}
+}
+
+// getBuildCustomMetrics returns the custom metrics with base that b should report to.
+//
+// It returns a map of strings with the keys being the custom metric names, and
+// values being each metric's fields.
+func getBuildCustomMetrics(ctx context.Context, b *model.Build, base pb.CustomBuildMetricBase, possible map[string]CustomMetric) map[string]map[string]string {
+	toReport := make([]*pb.BuilderConfig_CustomBuildMetric, 0)
+	for _, cm := range b.CustomMetrics {
+		if cm.Base == base {
+			if _, ok := possible[cm.Metric.Name]; ok {
+				toReport = append(toReport, cm.Metric)
+			}
+		}
+	}
+
+	if len(toReport) == 0 {
+		return nil
+	}
+
+	// Get build details.
+	m, err := model.NewBuildMask("", nil, &pb.BuildMask{AllFields: true})
+	if err != nil {
+		logging.Errorf(ctx, "failed to create build mask for all fields: %s", err)
+		return nil
+	}
+	build, err := b.ToProto(ctx, m, func(b *pb.Build) error { return nil })
+	if err != nil {
+		logging.Errorf(ctx, "failed to get details for build %d: %s", b.ID, err)
+		return nil
+	}
+
+	res := make(map[string]map[string]string)
+	for _, cmp := range toReport {
+		// Check if b fulfills the predicates.
+		matched, err := buildcel.BoolEval(build, cmp.Predicates)
+		if err != nil {
+			logging.Errorf(ctx, "failed to evaluate build %d with predicates: %s", b.ID, err)
+			continue
+		}
+		if !matched {
+			continue
+		}
+
+		// Get metric fields.
+		fieldMap, err := buildcel.StringMapEval(build, cmp.Fields)
+		if err != nil {
+			logging.Errorf(ctx, "failed to evaluate build %d with fields: %s", b.ID, err)
+			continue
+		}
+		res[cmp.Name] = fieldMap
+	}
+	return res
 }

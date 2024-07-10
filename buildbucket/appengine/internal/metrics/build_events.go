@@ -38,8 +38,12 @@ func BuildCreated(ctx context.Context, b *model.Build) {
 	V1.BuildCountCreated.Add(ctx, 1, legacyBucketName(bpb.Project, bpb.Bucket), bpb.Builder, ua)
 
 	// V2
+	exps := b.ExperimentsString()
 	ctx = WithBuilder(ctx, bpb.Project, bpb.Bucket, bpb.Builder)
-	V2.BuildCountCreated.Add(ctx, 1, b.ExperimentsString())
+	V2.BuildCountCreated.Add(ctx, 1, exps)
+
+	// Custom Metrics
+	reportToCustomMetrics(ctx, b, pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED, int64(1))
 }
 
 // BuildStarted updates metrics for a build start event.
@@ -61,6 +65,12 @@ func BuildStarted(ctx context.Context, b *model.Build) {
 	V2.BuildCountStarted.Add(ctx, 1, exps)
 	if bp.StartTime != nil {
 		V2.BuildDurationScheduling.Add(ctx, schD, exps)
+	}
+
+	// Custom Metrics
+	reportToCustomMetrics(ctx, b, pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED, int64(1))
+	if bp.StartTime != nil {
+		reportToCustomMetrics(ctx, b, pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS, schD)
 	}
 }
 
@@ -94,6 +104,13 @@ func BuildCompleted(ctx context.Context, b *model.Build) {
 	V2.BuildDurationCycle.Add(ctx, cycleD, status, exps)
 	if b.Proto.StartTime != nil {
 		V2.BuildDurationRun.Add(ctx, runD, status, exps)
+	}
+
+	// Custom Metrics
+	reportToCustomMetrics(ctx, b, pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED, int64(1))
+	reportToCustomMetrics(ctx, b, pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS, cycleD)
+	if b.Proto.StartTime != nil {
+		reportToCustomMetrics(ctx, b, pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS, runD)
 	}
 }
 
