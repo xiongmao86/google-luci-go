@@ -42,6 +42,7 @@ func TestReportBuilderMetrics(t *testing.T) {
 			WithServiceInfo(memory.Use(context.Background()), "svc", "job", "ins"),
 			testclock.TestTimeUTC.Truncate(time.Millisecond),
 		)
+		ctx, _ = WithCustomMetrics(ctx, &pb.SettingsCfg{})
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
@@ -163,6 +164,60 @@ func TestReportBuilderMetrics(t *testing.T) {
 				Convey("v2", func() {
 					So(store.Get(target("b1"), V2.MaxAgeScheduled, time.Time{}, nil), ShouldEqual, 2*age)
 				})
+
+				Convey("custom", func() {
+					base := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED
+					name := "chrome/infra/custom/builds/max_age"
+
+					globalCfg := &pb.SettingsCfg{
+						CustomMetrics: []*pb.CustomMetric{
+							{
+								Name: name,
+								Class: &pb.CustomMetric_MetricBase{
+									MetricBase: base,
+								},
+							},
+						},
+					}
+					ctx = WithBuilder(ctx, prj, bkt, "b1")
+					ctx, _ = WithCustomMetrics(ctx, globalCfg)
+
+					Convey("builder no custom metric", func() {
+						So(ReportBuilderMetrics(ctx), ShouldBeNil)
+						res, err := GetCustomMetricsData(ctx, base, name, time.Time{}, nil)
+						So(err, ShouldBeNil)
+						So(res, ShouldBeNil)
+					})
+
+					bldr := &model.Builder{
+						Parent: model.BucketKey(ctx, prj, bkt),
+						ID:     "b1",
+						Config: &pb.BuilderConfig{
+							CustomBuildMetrics: []*pb.BuilderConfig_CustomBuildMetric{
+								{
+									Name: name,
+								},
+							},
+						},
+					}
+					So(datastore.Put(ctx, bldr), ShouldBeNil)
+					Convey("no build populates the metric", func() {
+						So(ReportBuilderMetrics(ctx), ShouldBeNil)
+						res, err := GetCustomMetricsData(ctx, base, name, time.Time{}, nil)
+						So(err, ShouldBeNil)
+						So(res, ShouldBeNil)
+					})
+
+					Convey("work", func() {
+						builds[0].CustomBuilderMetrics = []string{name}
+						So(datastore.Put(ctx, builds[0]), ShouldBeNil)
+						So(ReportBuilderMetrics(ctx), ShouldBeNil)
+
+						res, err := GetCustomMetricsData(ctx, base, name, time.Time{}, nil)
+						So(err, ShouldBeNil)
+						So(res, ShouldEqual, age)
+					})
+				})
 			})
 
 			Convey("w/ swarming config in bucket", func() {
@@ -253,6 +308,70 @@ func TestReportBuilderMetrics(t *testing.T) {
 				So(count("FAILURE"), ShouldEqual, 2)
 				So(count("INFRA_FAILURE"), ShouldEqual, 1)
 				So(count("CANCELED"), ShouldEqual, 1)
+
+				Convey("custom", func() {
+					base := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT
+					name1 := "chrome/infra/custom/builds/failures1"
+					name2 := "chrome/infra/custom/builds/failures2"
+
+					globalCfg := &pb.SettingsCfg{
+						CustomMetrics: []*pb.CustomMetric{
+							{
+								Name:   name1,
+								Fields: []string{"status"},
+								Class: &pb.CustomMetric_MetricBase{
+									MetricBase: base,
+								},
+							},
+							{
+								Name:   name2,
+								Fields: []string{"status"},
+								Class: &pb.CustomMetric_MetricBase{
+									MetricBase: base,
+								},
+							},
+						},
+					}
+					ctx = WithBuilder(ctx, prj, bkt, "b1")
+					ctx, _ = WithCustomMetrics(ctx, globalCfg)
+
+					bldr := &model.Builder{
+						Parent: model.BucketKey(ctx, prj, bkt),
+						ID:     "b1",
+						Config: &pb.BuilderConfig{
+							CustomBuildMetrics: []*pb.BuilderConfig_CustomBuildMetric{
+								{
+									Name: name1,
+								},
+								{
+									Name: name2,
+								},
+							},
+						},
+					}
+					So(datastore.Put(ctx, bldr), ShouldBeNil)
+					for _, b := range builds {
+						b.CustomBuilderMetrics = []string{name1}
+					}
+					builds[2].CustomBuilderMetrics = append(builds[2].CustomBuilderMetrics, name2)
+					So(datastore.Put(ctx, builds), ShouldBeNil)
+					So(ReportBuilderMetrics(ctx), ShouldBeNil)
+					res, err := GetCustomMetricsData(ctx, base, name1, time.Time{}, []any{"FAILURE"})
+					So(err, ShouldBeNil)
+					So(res, ShouldEqual, 2)
+					res, err = GetCustomMetricsData(ctx, base, name1, time.Time{}, []any{"INFRA_FAILURE"})
+					So(err, ShouldBeNil)
+					So(res, ShouldEqual, 1)
+					res, err = GetCustomMetricsData(ctx, base, name1, time.Time{}, []any{"CANCELED"})
+					So(err, ShouldBeNil)
+					So(res, ShouldEqual, 1)
+					res, err = GetCustomMetricsData(ctx, base, name2, time.Time{}, []any{"FAILURE"})
+					So(err, ShouldBeNil)
+					So(res, ShouldEqual, 1)
+					res, err = GetCustomMetricsData(ctx, base, name2, time.Time{}, []any{"INFRA_FAILURE"})
+					So(err, ShouldBeNil)
+					So(res, ShouldBeNil)
+				})
 			})
 			Convey("w/ a series of failures before a success", func() {
 				builds := []*model.Build{

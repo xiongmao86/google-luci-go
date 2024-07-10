@@ -201,6 +201,13 @@ type Build struct {
 	// The list of custom metrics that the build may report to.
 	// Copied from the builder config when the build is created.
 	CustomMetrics []CustomMetric `gae:"custome_metrics"`
+
+	// Names of the custom builder metrics this build could report to.
+	// We report builder metrics by querying datastore, so doing predicate checks
+	// on query results is infeasible or expensive. Instead we should do the
+	// predicate check when an event happens then saves the metric name if the
+	// check passes. So later we could run a query for that specific custom metric.
+	CustomBuilderMetrics []string `gae:"custom_builder_metrics"`
 }
 
 // Realm returns this build's auth realm, or an empty string if not opted into the
