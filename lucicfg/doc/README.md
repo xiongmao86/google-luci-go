@@ -1467,6 +1467,7 @@ luci.builder(
     triggered_by = None,
     notifies = None,
     contact_team_email = None,
+    custom_metrics = None,
 )
 ```
 
@@ -1556,6 +1557,7 @@ Buildbucket.
 * **triggered_by**: builders or pollers this builder is triggered by.
 * **notifies**: list of [luci.notifier(...)](#luci.notifier) or [luci.tree_closer(...)](#luci.tree-closer) the builder notifies when it changes its status. This relation can also be defined via `notified_by` field in [luci.notifier(...)](#luci.notifier) or [luci.tree_closer(...)](#luci.tree-closer).
 * **contact_team_email**: the owning team's contact email. This team is responsible for fixing any builder health issues (see BuilderConfig.ContactTeamEmail).
+* **custom_metrics**: names of the custom metrics defined via [luci.custom_metric(...)](#luci.custom-metric). Supports the module-scoped default.
 
 
 
@@ -2729,6 +2731,7 @@ luci.dynamic_builder_template(
     backend = None,
     backend_alt = None,
     contact_team_email = None,
+    custom_metrics = None,
 )
 ```
 
@@ -2757,6 +2760,37 @@ Defines a dynamic builder template for a dynamic bucket.
 * **backend**: the name of the task backend defined via [luci.task_backend(...)](#luci.task-backend). Supports the module-scoped default.
 * **backend_alt**: the name of the alternative task backend defined via [luci.task_backend(...)](#luci.task-backend). Supports the module-scoped default.
 * **contact_team_email**: the owning team's contact email. This team is responsible for fixing any builder health issues (see BuilderConfig.ContactTeamEmail).
+* **custom_metrics**: names of the custom metrics defined via [luci.custom_metric(...)](#luci.custom-metric). Supports the module-scoped default.
+
+
+
+
+### luci.custom_metric {#luci.custom-metric}
+
+```python
+luci.custom_metric(
+    # Optional arguments.
+    name = None,
+    base = None,
+    predicates = None,
+    fields = None,
+)
+```
+
+
+
+Defines a custom metric for builds or builders.
+
+To add a custom metric, you need to first register it in buildbucket's service
+config specifying its name, the standard build metric it bases on and metric
+fields (including the base fields from the standard build metric).
+
+#### Arguments {#luci.custom-metric-args}
+
+* **name**: custom metric name. It must be a pre-registered custom metric in buildbucket's service config.
+* **base**: the standard build metric this metric bases on. The allowed values are: ["build_created", "build_started", "build_completed",  "build_scheduling_duration", "build_scheduling_duration","build_cycle_duration",  "builder_count", "builder_max_age_scheduled", "builder_conseccutive_failure_count"]. Please see details from [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/internal/metrics/v2.go).
+* **predicates**: a list of predicate strings. Required. * If this is to report events of all builds under the builder, use the   standard build metrics instead. * If this is to report events of all builds under the builder, but with   additional metric fields, copied from a build metadata, such as tags,   then add a predicate for the metadata.   e.g., "build.tags.get_value("key")!="""  Elements in the list are concatenated with AND during evaluation, meaning the builds must satisfy all predicates to reported to this custom metrics. But you could use "||" inside an element to accept a build that satisfys a portion of that predicate.  Each element must be a boolean expression formatted in https://github.com/google/cel-spec. Current supported use cases are: * a build field have non-empty value, e.g.   * "has(build.tags)"   * "has(build.input.properties.out_key)" * a build string field matchs a value, e.g.   * "string(build.output.properties.out_key) == "out_val""   * "build.summary_markdown == "failure"" * build ends with a specific status: "build.status.to_string()=="INFRA_FAILURE"" * a specific element exists in a repeated field, e.g.   * "build.input.experiments.exists(e, e=="luci.buildbucket.exp")"   * "build.steps.exists(s, s.name=="compile")"   * "build.tags.exists(t, t.key=="os")" * a build tag has a specific value: "build.tags.get_value("os")=="Linux""
+* **fields**: a string dict describing how to generate metric field values. * Each key is a metric field. * Each element must be a string expression on how to generate that field,   formatted in https://github.com/google/cel-spec. currently supports:   * status string value: "build.status.to_string()"   * build experiments: "build.experiments.to_string()"   * value of a build string field, e.g.     * string(build.input.properties.out_key)   * a tag value: "build.tags.get_value("branch")"   * random string literal: ""m121"" All the registered fields for this metric in buildbucket's service config need to be add here. Except for the base fields from the standard build metrics, which will be added automatically. The base fields are: * build_created: ["experiments"] * build_started: ["experiments"] * build_completed: ["status", "experiments"] * build_scheduling_duration: ["experiments"] * build_run_duration: ["status", "experiments"] * build_cycle_duration: ["status", "experiments"] * builder_count: ["status"] * builder_max_age_scheduled: [] * builder_conseccutive_failure_count: ["status"] Additional metric fields that are not listed in the registration in buildbucket's service config is allowed, but they will be ignored in metric reporting until being added to buildbucket's service config.
 
 
 

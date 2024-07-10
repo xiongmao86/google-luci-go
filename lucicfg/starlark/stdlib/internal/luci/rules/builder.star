@@ -78,6 +78,9 @@ def _generate_builder(
         # Builder health indicators
         contact_team_email = None,
 
+        # Custom metrics
+        custom_metrics = None,
+
         # Dynamic builder template.
         dynamic = False):
     """Helper function for defining a generic builder.
@@ -230,6 +233,9 @@ def _generate_builder(
       contact_team_email: the owning team's contact email. This team is responsible for fixing
         any builder health issues (see BuilderConfig.ContactTeamEmail).
 
+      custom_metrics: names of the custom metrics defined via luci.custom_metric(...).
+        Supports the module-scoped default.
+
       dynamic: Flag for if to generate a dynamic_builder_template or a pre-defined builder.
     """
     if dynamic:
@@ -242,6 +248,7 @@ def _generate_builder(
     # TODO(vadimsh): Validators here and in lucicfg.rule(..., defaults = ...)
     # are duplicated. There's probably a way to avoid this by introducing a
     # Schema object.
+    custom_metrics = validate.str_list("custom_metrics", custom_metrics, required = False)
     props = {
         "name": name,
         "bucket": bucket_key.id,
@@ -278,6 +285,7 @@ def _generate_builder(
         "shadow_properties": validate.str_dict("shadow_properties", shadow_properties, required = False),
         "shadow_dimensions": swarming.validate_dimensions("shadow_dimensions", shadow_dimensions, allow_none = True),
         "contact_team_email": validate.email("contact_team_email", contact_team_email, required = False),
+        "custom_metrics": [keys.custom_metric(custom_metric) for custom_metric in custom_metrics],
     }
 
     # Merge explicitly passed properties with the module-scoped defaults.
@@ -424,7 +432,10 @@ def _builder(
         notifies = None,
 
         # Builder health indicators
-        contact_team_email = None):
+        contact_team_email = None,
+
+        # Custom metrics
+        custom_metrics = None):
     """Defines a generic builder.
 
     It runs some executable (usually a recipe) in some requested environment,
@@ -622,6 +633,9 @@ def _builder(
 
       contact_team_email: the owning team's contact email. This team is responsible for fixing
         any builder health issues (see BuilderConfig.ContactTeamEmail).
+
+      custom_metrics: names of the custom metrics defined via luci.custom_metric(...).
+        Supports the module-scoped default.
     """
 
     name = validate.string("name", name)
@@ -677,6 +691,9 @@ def _builder(
 
         # Builder health indicators
         contact_team_email = contact_team_email,
+
+        # Custom metrics
+        custom_metrics = custom_metrics,
     )
 
     # Add a node that carries the full definition of the builder.
@@ -688,6 +705,9 @@ def _builder(
         graph.add_edge(builder_key, props["backend"])
     if props["backend_alt"]:
         graph.add_edge(builder_key, props["backend_alt"])
+
+    for custom_metric in props["custom_metrics"]:
+        graph.add_edge(builder_key, custom_metric)
 
     # Allow this builder to be referenced from other nodes via its bucket-scoped
     # name and via a global (perhaps ambiguous) name. See builder_ref.add(...).

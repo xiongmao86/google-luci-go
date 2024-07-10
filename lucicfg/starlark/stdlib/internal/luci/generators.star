@@ -502,6 +502,18 @@ def _buildbucket_builder(node, def_swarming_host):
             properties = to_json(node.props.shadow_properties) if node.props.shadow_properties else None,
             dimensions = _buildbucket_dimensions(node.props.shadow_dimensions, allow_none = True),
         )
+
+    if len(node.props.custom_metrics) > 0:
+        bldr_config.custom_build_metrics = []
+        for custom_metric_key in node.props.custom_metrics:
+            custom_metric = graph.node(custom_metric_key)
+            bldr_config.custom_build_metrics.append(buildbucket_pb.BuilderConfig.CustomBuildMetric(
+                name = custom_metric.props.name,
+                base = _custom_metric_base(custom_metric.props.base),
+                predicates = custom_metric.props.predicates,
+                fields = custom_metric.props.fields,
+            ))
+
     return bldr_config, def_swarming_host
 
 def _buildbucket_builders(bucket):
@@ -650,6 +662,23 @@ def _gen_shadow_service_account_bindings(realms_cfg, shadow_bucket_constraints):
             role = "role/buildbucket.builderServiceAccount",
             principals = principals,
         ))
+
+def _custom_metric_base(base):
+    """string => buildbucket_pb.CustomBuildMetricBase."""
+    base_map = {
+        "build_created": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_CREATED,
+        "build_started": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_STARTED,
+        "build_completed": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_COMPLETED,
+        "build_scheduling_duration": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS,
+        "build_cycle_duration": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS,
+        "build_run_duration": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS,
+        "builder_count": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_COUNT,
+        "builder_max_age_scheduled": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED,
+        "builder_conseccutive_failure_count": buildbucket_pb.CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT,
+    }
+    if not base_map.get(base):
+        fail("invalid custom metric base %s" % (base))
+    return base_map[base]
 
 ################################################################################
 ## scheduler.cfg.
