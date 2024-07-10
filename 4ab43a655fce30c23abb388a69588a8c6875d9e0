@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6096c2f0_4d6a94a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-10T15:22:39Z",
+      "side": 1,
+      "message": "yes, you will need to rollout the new versions. Please create 2 CLs like following:\n* https://crrev.com/c/5653561\n* https://crrev.com/i/7426996\n\nYou can use the git revision in [infra](https://chromium.googlesource.com/infra/infra) repo once this change has been rolled to the infra repo.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 170
+      },
+      "revId": "4ab43a655fce30c23abb388a69588a8c6875d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
