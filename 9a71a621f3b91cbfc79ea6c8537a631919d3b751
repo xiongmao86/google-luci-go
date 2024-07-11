@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d605f6_1c12f1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-11T03:05:02Z",
+      "side": 1,
+      "message": "Example at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/listing?group\u003dauth-luci-services",
+      "revId": "9a71a621f3b91cbfc79ea6c8537a631919d3b751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
