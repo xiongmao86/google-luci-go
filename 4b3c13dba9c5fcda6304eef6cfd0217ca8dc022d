@@ -393,6 +393,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d44b9157_82c5e83b",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-11T00:10:42Z",
+      "side": 1,
+      "message": "Sorry, not deadlocks, but a goroutine waiting for a lock forever 😊",
+      "parentUuid": "a07a32b6_fded92fc",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bde64c80_91d49ccf",
         "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
         "patchSetId": 7
