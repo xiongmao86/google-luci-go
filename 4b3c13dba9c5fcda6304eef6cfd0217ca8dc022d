@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d34134f3_64cab1e5",
+        "filename": "resultdb/internal/checkpoints/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "Yes, I also realized we are doing a lot of code-copying across projects, and some data type conversion too (e.g. ResultDB Variant -\u003e LUCI Analysis Variant...)\n\nPerhaps luci/common is a good place for those things? https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/",
+      "parentUuid": "9cf8af94_f52db01e",
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "10b67aad_d54002e3",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 7
@@ -54,6 +72,24 @@
       "writtenOn": "2024-07-11T00:09:39Z",
       "side": 1,
       "message": "Design: Checkpointing every row seems to be the way we have to checkpoint if we do not have an ordering on the rows and want to use unsynchronised parallel download, but it seems like it could produce a fair amount of checkpoint data. Do you have an estimate of how much data this will produce?\n\n(I.E. Will it be on par with the 40TB of artifacts table?)\n\nIf it is significant, maybe we should think about cleaning up the rows faster - either by explicit deletion at end of the task^, or adjusting the TTLs to something shorter, e.g. the 7 or 14 days TTL of the tasks in the task queue.\n\n^ Technically this does not help if there are two copies of the task, which can sometimes occur, in part due to the fact the task APIs do not have a mechanism for exactly once task creation.",
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e392ef99_247751a1",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "We expect to have at least 1 checkpoint per artifacts (most artifacts will have 1 row). The checkpoint row size is comparable to the artifact row size.\n\nArtifacts table is 40TB with 510 days TTL, if we set TTL of of checkpoint to be 7 days, it will be around (7/510 * 100) ~ 1.4% of the size of the artifact table.\n\nUpdated the TTL to 7 days.",
+      "parentUuid": "60c0a820_2befefd2",
       "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +147,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "183957c3_7161fdf4",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "I think we need to keep track of:\n- Whether the whole artifact has been successfully exported (if this is true, then we should have checkpoint for the artifact uniqifier).\n- If not, then which shards of the artifacts have been exported? (We will have one checkpoint with shard uniquifier per shard).\n\nIn the download phase:\n- If the full artifact have been exported, we don\u0027t need to download them again.\n- If it has not been fully exported (i.e. not exported at all, or partially exported), then download it.\n\nIn the export phase:\n- Only export the shards which has not been checkpointed.\n- Need a way to find out if an artifact has been fully exported or not (given the shards are downloaded and exported in parallel).\n\nThat\u0027s the reason why I have both the artifact uniquifier (for marking the whole artifact exported), and shard uniquifier (for marking a shard as exported).\n\nIf we only use shard uniquifier, we will not know whether the whole artifact is exported or not.",
+      "parentUuid": "7ef7e163_68b377d4",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 54
+      },
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12cadfea_7056257f",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 7
@@ -150,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60c92d5_00612b8f",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "For small artifacts (artifacts that were downloaded in batches and thus require only 1 shard), we did not add them to stateHolder (so they do not exist). If we finish exporting one row, we are done with that artifact, and we can add checkpoint for the whole artifact (i.e. using the artifactUniquifier)\n\nI think we could add the small artifacts to stateHolder too (with numShards \u003d 1). The reason why I didn\u0027t do it at first was to reduct the memory footprint (as most artifacts should be small). But it looks like it can affect readability and reasonability.\n\nI will also add the small artifacts to the state holder (and change the bigArtifactState -\u003e artifactState). Hopefully it will help with the readability.",
+      "parentUuid": "12cadfea_7056257f",
+      "range": {
+        "startLine": 395,
+        "startChar": 5,
+        "endLine": 395,
+        "endChar": 45
+      },
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de56796b_e30977d7",
@@ -181,6 +265,24 @@
           ]
         }
       ],
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1dbb40f_507c303c",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "Thank you. Fixed.",
+      "parentUuid": "de56796b_e30977d7",
       "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -302,6 +404,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53381a19_de7574ac",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "Please see my previous comments 😊\n\nI think the missing part if we follow the proposed approach was that we won\u0027t be able to know if we have fully exported an artifact or not (we can only know that shard x1, x2, x3.. of the artifact have been exported, so in the next run we need to download the artifact again).\n\nI made the change of bigArtifactState -\u003e artifactState. Hopefully it will help with readability.",
+      "parentUuid": "26b5b459_3118eea9",
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a07a32b6_fded92fc",
         "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
         "patchSetId": 7
@@ -415,6 +535,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8513b366_163a3c98",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44b9157_82c5e83b",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde64c80_91d49ccf",
@@ -496,6 +640,24 @@
           ]
         }
       ],
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0ea5e9_f548255f",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T02:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde64c80_91d49ccf",
       "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
