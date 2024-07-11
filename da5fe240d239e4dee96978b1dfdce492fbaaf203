@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8139a3e1_ed4feccb",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-11T05:47:38Z",
+      "side": 0,
+      "message": "https://heidichan-dot-luci-milo-dev.appspot.com",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 6
+      },
+      "revId": "da5fe240d239e4dee96978b1dfdce492fbaaf203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
