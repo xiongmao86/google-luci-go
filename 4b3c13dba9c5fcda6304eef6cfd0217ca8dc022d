@@ -440,6 +440,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77ef20f4_79fdbdb8",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-11T10:38:33Z",
+      "side": 1,
+      "message": "Just put down some thoughts, so I won\u0027t forget. We can discuss more tomorrow.\n\n1. Yes, I can try abstrating the artifact and shard checkpoint.\n\n2. Actually they are not mutating the same thing. The reader is mutating the number of downloaded shards, while the exporter is mutating the number of exported shards. So I don\u0027t think it is prone to race condition. Perhaps separating the two will help the readabilty (and we won\u0027t need those mutex).\n\n3. Checkpoints are only created when we export to BigQuery. They are read in 2 places: when we read the artifact (to make sure we don\u0027t duplicate the read) and the exporter (to make sure we don\u0027t duplicate the write of shards).",
+      "parentUuid": "24b704ec_43f6753b",
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a07a32b6_fded92fc",
         "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
         "patchSetId": 7
