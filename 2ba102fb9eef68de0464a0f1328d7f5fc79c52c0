@@ -16,6 +16,24 @@
       "message": "See b/351223605 - I\u0027m inclined to agree that the \"Cancel\" button should be on the left, and the \"Proceed\"/\"Confirm\" button should be on the right.\n\nAdding vadimsh@ and mdraz@ as they reviewed the restyling CL (http://crrev/c/4177476).\n\nQuestion for vadimsh@ - is there a way to run this locally to preview the UI change?",
       "revId": "2ba102fb9eef68de0464a0f1328d7f5fc79c52c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f26d1b7_bb79ac5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-11T19:59:35Z",
+      "side": 1,
+      "message": "There\u0027s a way to run this locally, but it is non-trivial because it involves 3 components (the server, luci-auth client and Google OAuth backend):\n\n1. Run Milo locally, telling it to use a fake encryption key (Milo has loginsessions module enabled already):\n\n```\ncd go.chromium.org/luci/milo\ngo run main.go -primary-tink-aead-key devsecret-gen://tink/aead\n```\n\n2. Tell `luci-auth` to hit the local login sessions server:\n  a. Change [this](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/hardcoded/chromeinfra/chromeinfra.go;l\u003d93) to `127.0.0.1:8800`.\n  b. Tell pRPC client it is OK to use http [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/auth/internal/login_session.go;l\u003d109?q\u003dlogin_session.go\u0026ss\u003dchromium%2Finfra%2Finfra_superproject):\n  \n  ```\n  \tsessions :\u003d loginsessionspb.NewLoginSessionsClient(\u0026prpc.Client{\n\t\tC:    httpClient,\n\t\tHost: p.loginSessionsHost,\n\t\tOptions: \u0026prpc.Options{\n\t\t\tInsecure: true,\n\t\t},\n\t})\n  ```\n  \n3. Launch the login flow\n\n```\ncd go.chromium.org/luci/auth/client/cmd/luci-auth\ngo run main.go login\n```\n\n4. It will fail after the first page due to redirect_uri_mismatch because it tries to use production OAuth client. If you want to see the full flow, we\u0027ll need an OAuth client that allows \"http://127.0.0.1:8800/cli/confirm\" as the redirect URI. You can try using the one I\u0027m using for local testing (I believe you should be able to see it): [here](https://pantheon.corp.google.com/apis/credentials/oauthclient/301407509688-js8jgebadep04144u07mgaqccbphgig2.apps.googleusercontent.com?e\u003d-13802955\u0026inv\u003d1\u0026invt\u003dAbWaig\u0026mods\u003dcomponent_inspector\u0026project\u003dvadimsh-playground). In particular, copy client ID and client secret [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/hardcoded/chromeinfra/chromeinfra.go;l\u003d101):\n\n```\nfunc DefaultAuthOptions() auth.Options {\n\treturn auth.Options{\n\t\tTokenServerHost:   TokenServerHost,\n\t\tSecretsDir:        SecretsDir(),\n\t\tLoginSessionsHost: LoginSessionsHost,\n\t\tClientID:          \"301407509688-js8jgebadep04144u07mgaqccbphgig2.apps.googleusercontent.com\",\n\t\tClientSecret:      \"GOCS....\",\n\t}\n}\n```\n\nRun the login flow again, it should work end-to-end now. Don\u0027t forget to revert local changes after finishing.",
+      "parentUuid": "64b45277_c7f55274",
+      "revId": "2ba102fb9eef68de0464a0f1328d7f5fc79c52c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
