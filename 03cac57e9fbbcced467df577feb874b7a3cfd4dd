@@ -1,0 +1,178 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d546cd_3a78cc31",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-11T06:53:15Z",
+      "side": 1,
+      "message": "this should probably be escaped as it may have slashes, and could therefore end up clashing with the namespace of shard uniquifiers?\n\nreplacing %s with %q is one way to force escaping.",
+      "range": {
+        "startLine": 422,
+        "startChar": 66,
+        "endLine": 422,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f8b4fb0_cab80104",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 423,
+                "endChar": 0
+              },
+              "replacement": "\treturn fmt.Sprintf(\"%q/%s/%s\", url.PathEscape(testID), resultID, artifactID)\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "\treturn fmt.Sprintf(\"%q/%s/%s/%d\", url.PathEscape(testID), resultID, artifactID, shardID)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df343b7_48a65b64",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-11T06:53:15Z",
+      "side": 1,
+      "message": "ditto about escaping here",
+      "range": {
+        "startLine": 426,
+        "startChar": 69,
+        "endLine": 426,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0acef25_9b3f820c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "\treturn fmt.Sprintf(\"%s/%s/%s/%d\", testID, resultID, artifactID, shardID)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f88b206_27b08dff",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-11T06:53:15Z",
+      "side": 1,
+      "message": "maybe: hasFinishedExporting (makes it clear this is a query method not an action method?)",
+      "range": {
+        "startLine": 99,
+        "startChar": 31,
+        "endLine": 99,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef15b553_2e72e961",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "func (sh *artifactStateHolder) hasFinishedExporting(uniquifier string) bool {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fa8077_1133622a",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-11T06:53:15Z",
+      "side": 1,
+      "message": "It seems like there could be a race if the last row is exported to BigQuery before we reach line 810 of streamArtifactContent.\n\n(It\u0027s unlikely but nothing forces the OS to schedule the end of streamArtifactContent before the method that writes everything out to BigQuery has emptied the channel?)",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c189f09_ac311178",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn state.finishedDownloading \u0026\u0026 state.numShards \u003c\u003d state.numShardsExported\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
