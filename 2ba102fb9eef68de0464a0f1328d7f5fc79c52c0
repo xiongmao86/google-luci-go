@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b45277_c7f55274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-11T01:06:59Z",
+      "side": 1,
+      "message": "See b/351223605 - I\u0027m inclined to agree that the \"Cancel\" button should be on the left, and the \"Proceed\"/\"Confirm\" button should be on the right.\n\nAdding vadimsh@ and mdraz@ as they reviewed the restyling CL (http://crrev/c/4177476).\n\nQuestion for vadimsh@ - is there a way to run this locally to preview the UI change?",
+      "revId": "2ba102fb9eef68de0464a0f1328d7f5fc79c52c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
