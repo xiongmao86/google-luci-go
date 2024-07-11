@@ -422,6 +422,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24b704ec_43f6753b",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-11T06:45:01Z",
+      "side": 1,
+      "message": "The code is still fairly challenging to understand for me to review. I think the key points are:\n1. shard and artifact-level checkpoints, and how they interact (these seem to have a hierarchy and if I have an artifact checkpoint then I do not need a shard checkpoint)\n2. the need to communicate state between the BigQuery writer and the artifact reader side, which are all concurrently mutating a collection, and the need to verify that this interaction is correct and race-free.\n3. the fact that checkpoints are manipulated over multiple methods, making the scope of analysis the file not a method.\n\nSome suggestions:\n- In my mind, the purpose of the checkpointing was purely to prevent duplication, not as a means to make tasks succeed (we introduced limits for that reason?). It would be totally OK in my mind to drop the secondary secondary (performance) benefit and not worry about de-duping the downloads to save complexity.\n- Alternatively, perhaps you can find a clean way to encapsulate all of this logic to make it more understandable. Separating the issues of artifact and shard-level checkpointing or hiding it behind an abstraction might help. Finding a way to delete the shared mutable (race-prone) state, e.g. flagging the last row of an artifact directly by passing a property with the row might also help.",
+      "parentUuid": "53381a19_de7574ac",
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a07a32b6_fded92fc",
         "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
         "patchSetId": 7
