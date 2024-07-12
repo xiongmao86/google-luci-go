@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd688c70_570206ad",
+        "filename": "milo/ui/src/authdb/components/groups_form.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-12T01:33:42Z",
+      "side": 1,
+      "message": "`delete button opens confirm dialog`",
+      "revId": "413295a6514d9bd04b144d18f193e7072df7ba0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641c0069_d87d425c",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-12T01:33:42Z",
+      "side": 1,
+      "message": "`deleteGroupConfirm` and `deleteGroup` are a bit too similar in name. I don\u0027t think you actually need `deleteGroupConfirm` if it\u0027s only opening the dialog. You could just set the Delete button\u0027s `onClick` to `{() \u003d\u003e setOpenDeleteDialog(true)}`.",
+      "revId": "413295a6514d9bd04b144d18f193e7072df7ba0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b321c6_5623192d",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-12T01:33:42Z",
+      "side": 1,
+      "message": "I would add a `//TODO` comment here.",
+      "revId": "413295a6514d9bd04b144d18f193e7072df7ba0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec8e974_a2388c8f",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-12T01:33:42Z",
+      "side": 1,
+      "message": "I think for now, `Update group` and `Delete group` buttons would be more clear.",
+      "revId": "413295a6514d9bd04b144d18f193e7072df7ba0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faacd926_1a278fd5",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-12T01:33:42Z",
+      "side": 1,
+      "message": "I\u0027d recommend defining a `handleDeleteDialogClose` function then just referencing it here and on the `Cancel` button.",
+      "revId": "413295a6514d9bd04b144d18f193e7072df7ba0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
