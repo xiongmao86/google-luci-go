@@ -23,6 +23,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -38,6 +39,8 @@ import (
 	"go.chromium.org/luci/common/proto/gitiles"
 )
 
+var hostnameRe = regexp.MustCompile(`^[a-z0-9]([a-z0-9-]*[a-z0-9])*.googlesource.com$`)
+
 // This file implements gitiles proto service client
 // on top of Gitiles REST API.
 
@@ -52,8 +55,8 @@ import (
 // RPC methods of the returned client return an error if a grpc.CallOption is
 // passed.
 func NewRESTClient(httpClient *http.Client, host string, auth bool) (gitiles.GitilesClient, error) {
-	if strings.Contains(host, "/") {
-		return nil, errors.Reason("invalid host %q", host).Err()
+	if !hostnameRe.MatchString(host) {
+		return nil, errors.Reason("hostname %s is not a valid Gitiles host", host).Err()
 	}
 	baseURL := "https://" + host
 	if auth {
