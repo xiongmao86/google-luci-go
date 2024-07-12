@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdff2c07_0c93d19e",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "I see. I remembered wrongly. So for an artifact, the order in which the shards are exported must be strictly increasing.\n\nDiscussed offline. We changed to a simpler approach.",
+      "parentUuid": "390b2253_bea2ce7a",
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17d546cd_3a78cc31",
@@ -87,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e69f834_695a2f03",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d546cd_3a78cc31",
+      "range": {
+        "startLine": 422,
+        "startChar": 66,
+        "endLine": 422,
+        "endChar": 76
+      },
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0df343b7_48a65b64",
@@ -124,6 +166,30 @@
           ]
         }
       ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616f742d_325c0d6a",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df343b7_48a65b64",
+      "range": {
+        "startLine": 426,
+        "startChar": 69,
+        "endLine": 426,
+        "endChar": 79
+      },
       "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -293,6 +359,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6f950c_c3e5a7cd",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "Thank you for the great suggestions.",
+      "parentUuid": "bf4fd7e1_1d67a372",
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f88b206_27b08dff",
@@ -334,6 +418,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23ab18b_56071a02",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f88b206_27b08dff",
+      "range": {
+        "startLine": 99,
+        "startChar": 31,
+        "endLine": 99,
+        "endChar": 48
+      },
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75fa8077_1133622a",
@@ -371,6 +479,30 @@
           ]
         }
       ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1663b53_e3679026",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "Discussed offline. We changed to a simpler approach.",
+      "parentUuid": "75fa8077_1133622a",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 34
+      },
       "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

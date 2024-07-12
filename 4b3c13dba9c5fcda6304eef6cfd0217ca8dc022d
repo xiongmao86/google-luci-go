@@ -169,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dce2445_60e75c67",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "Discussed offline. We changed to a simpler approach.",
+      "parentUuid": "183957c3_7161fdf4",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 54
+      },
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12cadfea_7056257f",
@@ -470,6 +494,24 @@
       "side": 1,
       "message": "\u003e So I don\u0027t think it is prone to race condition.\n\nThe fact that both sets of threads are writing to different variables doesn\u0027t mean the code is race free -- they are reading each others\u0027 writes and using it to make decisions and this is where the races can come in. (I.E. isDownloadComplete \u0026\u0026 numDownloaded \u003d\u003d numExported: both processes mutate this expression.)\n\nIt should also be noted that within each set of threads there is also potential for races.",
       "parentUuid": "77ef20f4_79fdbdb8",
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba40560_da6cc0a1",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T06:16:24Z",
+      "side": 1,
+      "message": "Discussed offline. We changed to a simpler approach.",
+      "parentUuid": "b10f557e_3025973c",
       "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
