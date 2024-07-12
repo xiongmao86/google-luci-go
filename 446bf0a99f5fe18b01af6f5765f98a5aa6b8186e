@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b3e4f7_51800f5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-12T06:36:36Z",
+      "side": 1,
+      "message": "Thank you, it is much easier to follow now!",
+      "revId": "446bf0a99f5fe18b01af6f5765f98a5aa6b8186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832de7bb_6b819ffd",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-12T06:36:36Z",
+      "side": 1,
+      "message": "I guess we are changing the behaviour here to export empty artifacts too? Sounds good to me.",
+      "range": {
+        "startLine": 807,
+        "startChar": 2,
+        "endLine": 807,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be81278a_21552772",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 807,
+                "startChar": 0,
+                "endLine": 814,
+                "endChar": 0
+              },
+              "replacement": "\t\tif str.Len() \u003e 0 {\n\t\t\t// Last shard should always be added to the list of shards to be exported,\n\t\t\t// because it should not have been exported before.\n\t\t\tisLastShard \u003d true\n\t\t\tselect {\n\t\t\tcase \u003c-ctx.Done():\n\t\t\t\treturn ctx.Err()\n\t\t\tcase rowC \u003c- input():\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "446bf0a99f5fe18b01af6f5765f98a5aa6b8186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
