@@ -458,6 +458,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b10f557e_3025973c",
+        "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-12T01:14:19Z",
+      "side": 1,
+      "message": "\u003e So I don\u0027t think it is prone to race condition.\n\nThe fact that both sets of threads are writing to different variables doesn\u0027t mean the code is race free -- they are reading each others\u0027 writes and using it to make decisions and this is where the races can come in. (I.E. isDownloadComplete \u0026\u0026 numDownloaded \u003d\u003d numExported: both processes mutate this expression.)\n\nIt should also be noted that within each set of threads there is also potential for races.",
+      "parentUuid": "77ef20f4_79fdbdb8",
+      "revId": "4b3c13dba9c5fcda6304eef6cfd0217ca8dc022d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a07a32b6_fded92fc",
         "filename": "resultdb/internal/services/artifactexporter/big_artifacts.go",
         "patchSetId": 7

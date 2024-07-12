@@ -3,6 +3,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "390b2253_bea2ce7a",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-12T01:14:19Z",
+      "side": 1,
+      "message": "I thought there were multiple of these running in parallel?",
+      "fixSuggestions": [
+        {
+          "fixId": "ebabdac7_676aace9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "\trowC :\u003d make(chan *bqpb.TextArtifactRow, 100)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17d546cd_3a78cc31",
         "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
         "patchSetId": 9
