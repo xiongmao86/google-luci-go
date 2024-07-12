@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4337d75_0d7da07e",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T08:06:56Z",
+      "side": 1,
+      "message": "I wonder if we move these conditions into WHERE clause (filter first, then group), can the performance be improved?",
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5d8915_9fb513c9",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T08:06:56Z",
+      "side": 1,
+      "message": "Nits: extra `",
+      "range": {
+        "startLine": 1088,
+        "startChar": 31,
+        "endLine": 1088,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db4fd28e_c13759b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 1088,
+                "startChar": 0,
+                "endLine": 1089,
+                "endChar": 0
+              },
+              "replacement": "  // Prioritize fitting `match` first, divided the remaining bytes equally\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea7ab53_57ad7195",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T08:06:56Z",
+      "side": 1,
+      "message": "When will we want to truncate \"match\"? I don\u0027t think we want to do it unless it is \u003e 10KB?",
+      "range": {
+        "startLine": 1091,
+        "startChar": 5,
+        "endLine": 1091,
+        "endChar": 26
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55af6ea4_d1e3764a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T08:06:56Z",
+      "side": 1,
+      "message": "Nits: Additional",
+      "range": {
+        "startLine": 1095,
+        "startChar": 77,
+        "endLine": 1095,
+        "endChar": 88
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2ef10a_95aad964",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T08:06:56Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1101,
+        "startChar": 76,
+        "endLine": 1101,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e1417a7_72d7a27b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 1095,
+                "startChar": 0,
+                "endLine": 1096,
+                "endChar": 0
+              },
+              "replacement": "  // Artifact content that immediately before the match. Include at most one additional line.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 1101,
+                "startChar": 0,
+                "endLine": 1102,
+                "endChar": 0
+              },
+              "replacement": "  // Artifact content that immediately after the match. Include at most one additional line.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc1e793_5193f892",
+        "filename": "resultdb/rdbperms/rdbperms.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T08:06:56Z",
+      "side": 1,
+      "message": "Just for my information, why do we need this line?",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
