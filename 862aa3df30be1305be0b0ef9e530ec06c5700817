@@ -66,6 +66,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08c90f02_596dbc47",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T19:22:29Z",
+      "side": 1,
+      "message": "It is possible that a big artifact being split across multiple shards, as we have limit of 10MB for a BQ row:\n- The match content may split to multiple shards\n- The match content is fully in a shard, but a context being split in another shard\n- Multiple match content in different shards\n\nAs the percentage of big artifacts are low, for the first version, I think we can just put a TODO here, and add in the WHERE clause `WHERE shard_id \u003d 0` to only consider the 1st 10MB per artifact.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5afd400d_082898b6",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T19:22:29Z",
+      "side": 1,
+      "message": "How do we handle duplication? As we are using the default stream for bigquery AppendRows (because other options have lower limit), there is a possibility of duplicated rows, as default stream only support at-least-once semantic, not exactly-once.",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29abdc9e_ea3a50c3",
         "filename": "resultdb/internal/artifacts/bqclient.go",
         "patchSetId": 9
@@ -77,6 +123,30 @@
       "writtenOn": "2024-07-12T08:06:56Z",
       "side": 1,
       "message": "I can see that we are using 3 separate regex match.\n\nWould it be possible that the 3 matches are from different part of the artifacts?\n\nMaybe it is more reliable if we combine them into 1 regex to make sure that they are from the same place?",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81197f04_b9869e11",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T19:22:29Z",
+      "side": 1,
+      "message": "It may also have performance benefit as well, as it will only try to match 1 regex (instead of 3). This may make a difference in a big file.",
+      "parentUuid": "29abdc9e_ea3a50c3",
       "range": {
         "startLine": 118,
         "startChar": 5,
