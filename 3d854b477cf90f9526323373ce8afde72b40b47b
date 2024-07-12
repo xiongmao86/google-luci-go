@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f873e99d_173cf6f1",
+        "filename": "common/api/gitiles/rest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-12T18:17:55Z",
+      "side": 1,
+      "message": "nit: add a test for \"something-with-dash\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39eb4185_cfebb103",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/api/gitiles/rest_test.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\tConvey(\"accept valid gitiles host with dash\", t, func() {\n\t\tc, err :\u003d NewRESTClient(\u0026http.Client{}, \"chromium-foo.googlesource.com\", false)\n\t\tSo(c, ShouldNotBeNil)\n\t\tSo(err, ShouldBeNil)\n\t\tSo(c.host, ShouldEqual, \"chromium-foo.googlesource.com\")\n\t})\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d854b477cf90f9526323373ce8afde72b40b47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
