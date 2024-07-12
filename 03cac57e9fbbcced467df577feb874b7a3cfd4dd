@@ -95,6 +95,171 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4fd7e1_1d67a372",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_state.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-12T01:01:39Z",
+      "side": 1,
+      "message": "Something like:\n\n// Gets or creates the artifact state for ...\n(sh *artifactStateHolder) artifactState(artifactUniqifier string) *artifactState {\n \n}\n\n// Increases the number of shards downloaded and sets whether the download has finished. Attempts to call this method after the download has finished will panic.\n(s *artifactState) increaseNumShardsDownloaded(finished bool)\n\n// Increases the number of shards exported and returns whether the last shard was finished. Panics if the number of shards exported is greater than the number downloaded.\n(s *artifactState) increaseNumShardsExported() bool\n\nmay lead to more readable code for clients as the uniqifier need not be passed in constantly.\nIt would also:\n- eliminate the race that allows two writers to see hasFinishedDownloading concurrently\n- eliminate any concern about if not exist -\u003e create races where multiple clients see an artifact not existing and try to create it, at which point the creates overwrite each other\n\nTo implement, you might need more mutexes or include a ref to the parent artifact state holder mutex in artifactState.",
+      "fixSuggestions": [
+        {
+          "fixId": "61cd4250_3e3edf1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "func (sh *artifactStateHolder) finishDownloading(ctx context.Context, artifactUniquifier string) {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\tif state, ok :\u003d sh.States[artifactUniquifier]; ok {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Errorf(ctx, \"bigArtifactStateHolder has no uniquifier %s\", artifactUniquifier)\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "func (sh *artifactStateHolder) increaseNumShards(artifactUniquifier string) {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\tif state, ok :\u003d sh.States[artifactUniquifier]; ok {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "func (sh *artifactStateHolder) increaseNumShardsExported(artifactUniquifier string) {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\tif state, ok :\u003d sh.States[artifactUniquifier]; ok {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "func (sh *artifactStateHolder) create(artifactUniquifier string) {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\tsh.States[artifactUniquifier] \u003d \u0026artifactState{}\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "func (sh *artifactStateHolder) exist(artifactUniquifier string) bool {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "\t_, ok :\u003d sh.States[artifactUniquifier]\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "func (sh *artifactStateHolder) finishedExporting(artifactUniquifier string) bool {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\tif state, ok :\u003d sh.States[artifactUniquifier]; ok {\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_state.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\nfunc (sh *artifactStateHolder) artifactState(artifactUniquifier string) *artifactState {\n\tsh.mu.Lock()\n\tdefer sh.mu.Unlock()\n\tif state, ok :\u003d sh.States[artifactUniquifier]; ok {\n\t\treturn state\n\t}\n\treturn nil\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03cac57e9fbbcced467df577feb874b7a3cfd4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f88b206_27b08dff",
         "filename": "resultdb/internal/services/artifactexporter/artifact_state.go",
         "patchSetId": 9
