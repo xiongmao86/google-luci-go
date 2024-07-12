@@ -34,6 +34,24 @@
       "parentUuid": "64b45277_c7f55274",
       "revId": "2ba102fb9eef68de0464a0f1328d7f5fc79c52c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6b5a1f_de88b1e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-12T00:15:39Z",
+      "side": 1,
+      "message": "Thanks for the local run steps!\n\nStart page: https://screenshot.googleplex.com/4MU3pfKhDgViBg2\nConfirm page: https://screenshot.googleplex.com/7xibMUkGgn5whS7",
+      "parentUuid": "9f26d1b7_bb79ac5a",
+      "revId": "2ba102fb9eef68de0464a0f1328d7f5fc79c52c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
