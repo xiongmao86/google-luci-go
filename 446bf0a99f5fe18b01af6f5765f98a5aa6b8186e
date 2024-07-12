@@ -57,6 +57,30 @@
       ],
       "revId": "446bf0a99f5fe18b01af6f5765f98a5aa6b8186e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2aab647_ca55aafa",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-12T08:16:48Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t think it will make a big difference (and I don\u0027t know if we really have any empty artifact or not)",
+      "parentUuid": "832de7bb_6b819ffd",
+      "range": {
+        "startLine": 807,
+        "startChar": 2,
+        "endLine": 807,
+        "endChar": 76
+      },
+      "revId": "446bf0a99f5fe18b01af6f5765f98a5aa6b8186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
