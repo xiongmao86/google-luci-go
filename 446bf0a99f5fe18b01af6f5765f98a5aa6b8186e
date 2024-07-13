@@ -81,6 +81,30 @@
       },
       "revId": "446bf0a99f5fe18b01af6f5765f98a5aa6b8186e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7289954a_7f25a39a",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-13T06:34:01Z",
+      "side": 1,
+      "message": "Actually the behaviour here does not change, since the empty artifact should be in batchDownload, not streamDownload, so the `if str.Len() \u003e 0` before was unneccessary.",
+      "parentUuid": "a2aab647_ca55aafa",
+      "range": {
+        "startLine": 807,
+        "startChar": 2,
+        "endLine": 807,
+        "endChar": 76
+      },
+      "revId": "446bf0a99f5fe18b01af6f5765f98a5aa6b8186e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
