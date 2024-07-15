@@ -675,7 +675,10 @@ func (m *AuthMethod) callbackHandler(ctx *router.Context) {
 		} else {
 			curPath = internal.UnlimitedCookiePath
 			prevPath = internal.LimitedCookiePath
-			sameSite = 0 // use browser's default
+			// The cookie is used for authentication. Set this to `Lax` explicitly
+			// instead of relying on browser defaults (which is typically `Lax` on
+			// modern browsers) to protect against attacks like clickjacking.
+			sameSite = http.SameSiteLaxMode
 		}
 		httpCookie.Path = curPath
 		httpCookie.SameSite = sameSite
