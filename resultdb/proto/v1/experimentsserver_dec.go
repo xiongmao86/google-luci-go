@@ -39,3 +39,37 @@ func (s *DecoratedExperiments) Echo(ctx context.Context, req *EchoRequest) (rsp 
 	}
 	return
 }
+
+func (s *DecoratedExperiments) CoverageMappingRead(ctx context.Context, req *CoverageMappingReadRequest) (rsp *CoverageMappingResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "CoverageMappingRead", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.CoverageMappingRead(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "CoverageMappingRead", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedExperiments) CoverageMappingWrite(ctx context.Context, req *CoverageMappingWriteRequest) (rsp *CoverageMappingResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "CoverageMappingWrite", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.CoverageMappingWrite(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "CoverageMappingWrite", rsp, err)
+	}
+	return
+}
