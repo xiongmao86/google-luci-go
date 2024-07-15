@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0441ccfa_159ec37a",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T03:38:05Z",
+      "side": 1,
+      "message": "Why do we want to have FusedGitilesClient wraps the miloClient?",
+      "revId": "572f044c683fe956ee8ea3a0b3bc1cd9012c0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb8c3a8_e9cff226",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T03:38:05Z",
+      "side": 1,
+      "message": "I think it is a bit confusing that this method is called `PositionLog` but it also support log by committish. \n\nI suggest renaming this `PositionLog` back to `Log` and remove the `Log` method above.",
+      "revId": "572f044c683fe956ee8ea3a0b3bc1cd9012c0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
