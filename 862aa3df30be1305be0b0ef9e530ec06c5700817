@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8643fd3e_9c8f6582",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f016a100_b164370f",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c3bf765_920b3710",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-12T08:06:56Z",
       "side": 1,
       "message": "Perhaps putting a comment here. Is it the total number of MatchingArtifact (in subsequent pages)?\n\nAre we displaying this number in the UI?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ad28bf_97dc0ae0",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Yes. This is the total number of matching artifacts of all pages. \n\nI want to display this in the UI in the \"expand to see x more matching artifacts\" section.",
+      "parentUuid": "8c3bf765_920b3710",
       "range": {
         "startLine": 68,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37928984_c41a9ce3",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Added a TODO here.",
+      "parentUuid": "08c90f02_596dbc47",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5afd400d_082898b6",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-07-12T19:22:29Z",
       "side": 1,
       "message": "How do we handle duplication? As we are using the default stream for bigquery AppendRows (because other options have lower limit), there is a possibility of duplicated rows, as default stream only support at-least-once semantic, not exactly-once.",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7015909d_cfe77e07",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Thanks. I didn\u0027t realise that this table contain duplicated rows. I updated the query to deduplicate first. The performance of the new query is similar to the old one.",
+      "parentUuid": "5afd400d_082898b6",
       "range": {
         "startLine": 112,
         "startChar": 3,
@@ -159,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e70d39c_08e3f509",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Match them separately makes it easy to truncate them in BigQuery. Explained more in this comment https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5680884/comment/ee737a0a_1a5d7e3f/\n\n\u003e Would it be possible that the 3 matches are from different part of the artifacts?\n\n`regex_extract` always returns the first match. With the current regex pattern, I believe it should always match from the same part. But I do think it is error-prone if we want to update the regex as as we can\u0027t test BigQuery with unit test. One way to improve is to use the same regex pattern, and put capture group at different places, `regex_extract` will return the first capture group.  \n\nhttps://cloud.google.com/bigquery/docs/reference/standard-sql/string_functions#regexp_extract\n\n\n\u003e It may also have performance benefit as well. \n\nThe reason I return them separately, because it is easier to truncate the 3 parts. If we return them as a whole we still need to do regex match to find the match in go. I think there are very little peformance improvement we can get here.",
+      "parentUuid": "81197f04_b9869e11",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "977faf68_0059c4ae",
         "filename": "resultdb/internal/artifacts/bqclient.go",
         "patchSetId": 9
@@ -170,6 +290,30 @@
       "writtenOn": "2024-07-12T08:06:56Z",
       "side": 1,
       "message": "Can testIDPrefix be empty string? Because you also checked for test_id !\u003d \"\" on line 132",
+      "range": {
+        "startLine": 125,
+        "startChar": 28,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f49d36_ee57ba17",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "testIDPrefix can be empty. If `testIDPrefix` is empty we want match all test result level artifacts. `STARTS_WITH(test_id, \"\")` matches all rows, `test_id !\u003d \"\"` excludes invocation level artifacts, we need both of them.",
+      "parentUuid": "977faf68_0059c4ae",
       "range": {
         "startLine": 125,
         "startChar": 28,
@@ -193,6 +337,30 @@
       "writtenOn": "2024-07-12T08:06:56Z",
       "side": 1,
       "message": "We are not actually limiting the size match here, so theoretically it can match the whole artifact (10MB).\n\nPerhaps introducing the limit at this stage would be good.",
+      "range": {
+        "startLine": 192,
+        "startChar": 57,
+        "endLine": 192,
+        "endChar": 103
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837daeb6_09a27982",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "I agree. We should limit the size here. The current query returns at most 100 * 3 artifacts, which is at most 3GB. From my experience, several MB of data takes a a few seconds to download from BigQuery to our server. \n\nIt is easier to set a limit here if we return above line, below line and match separate, we can set a limit to 10KB for each of them, and truncate them further in Go. \n\nIf we return the above line, below line and match as a whole (as suggested in the comment above). Truncate the string might keeps the above line might removes the match part. Put character limit inside regex might work, but it has a upperbound of 1000 character.",
+      "parentUuid": "ee737a0a_1a5d7e3f",
       "range": {
         "startLine": 192,
         "startChar": 57,
@@ -246,6 +414,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0ef54b6_23eadf55",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "I think 1e4 is 10KB, 10 * 1024 is 10KiB? Anyway, I updated this to 10 KiB as most of the our code uses the KiB system.",
+      "parentUuid": "e4451589_3abc3360",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d69f3d8_34c21a72",
         "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
         "patchSetId": 9
@@ -257,6 +449,24 @@
       "writtenOn": "2024-07-12T08:06:56Z",
       "side": 1,
       "message": "Perhaps add a unittest that it do not truncate in the middle of a rune?",
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8134b3ef_b2d03090",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "This is implicitly tested in `truncate before and after is chinese` which is for testing `truncateMatchWithContext`. Do you think we still need unit test for `truncateString` function?",
+      "parentUuid": "7d69f3d8_34c21a72",
       "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -298,6 +508,30 @@
           ]
         }
       ],
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69fd999_d3acd049",
+        "filename": "resultdb/pbutil/artifact.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c9f2fd_882efa89",
+      "range": {
+        "startLine": 49,
+        "startChar": 55,
+        "endLine": 49,
+        "endChar": 57
+      },
       "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

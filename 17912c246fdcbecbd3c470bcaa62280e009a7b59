@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a914350_1b40540a",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "I don\u0027t think we can move them to WHERE. `MaxPartitionTime` is a product of the grouping, we can only filter it after the grouping.",
+      "parentUuid": "d4337d75_0d7da07e",
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b5d8915_9fb513c9",
@@ -59,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927f3d29_41a9652c",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5d8915_9fb513c9",
+      "range": {
+        "startLine": 1088,
+        "startChar": 31,
+        "endLine": 1088,
+        "endChar": 32
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ea7ab53_57ad7195",
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e3418d_8139679f",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Yes that\u0027s correctly. Updated the comment to make it more clear.",
+      "parentUuid": "9ea7ab53_57ad7195",
+      "range": {
+        "startLine": 1091,
+        "startChar": 5,
+        "endLine": 1091,
+        "endChar": 26
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55af6ea4_d1e3764a",
@@ -95,6 +161,30 @@
       "writtenOn": "2024-07-12T08:06:56Z",
       "side": 1,
       "message": "Nits: Additional",
+      "range": {
+        "startLine": 1095,
+        "startChar": 77,
+        "endLine": 1095,
+        "endChar": 88
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27dd3f67_70645239",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55af6ea4_d1e3764a",
       "range": {
         "startLine": 1095,
         "startChar": 77,
@@ -156,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "710a71f7_5fa65246",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf2ef10a_95aad964",
+      "range": {
+        "startLine": 1101,
+        "startChar": 76,
+        "endLine": 1101,
+        "endChar": 87
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccc1e793_5193f892",
@@ -169,6 +283,30 @@
       "writtenOn": "2024-07-12T08:06:56Z",
       "side": 1,
       "message": "Just for my information, why do we need this line?",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "17912c246fdcbecbd3c470bcaa62280e009a7b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2020c7e_ec403b1b",
+        "filename": "resultdb/rdbperms/rdbperms.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T08:05:15Z",
+      "side": 1,
+      "message": "We need this to to call `auth.QueryRealms`. This is to get a list of realms that the user has a certain permission for a LUCI project. \n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/server/auth/realms/permissions.go;l\u003d44?q\u003dUsedInQueryRealms\u0026ss\u003dchromium",
+      "parentUuid": "ccc1e793_5193f892",
       "range": {
         "startLine": 41,
         "startChar": 1,
