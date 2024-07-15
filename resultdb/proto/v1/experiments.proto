@@ -27,6 +27,15 @@ service Experiments {
   // Sample RPC to allow verification the server is up and running.
   // Replace with actual RPC.
   rpc Echo(EchoRequest) returns (EchoResponse) {};
+
+  // CoverageMapping returns the test suites that are part of the
+  // builder and file.
+  // TODO(seawardt): Change to (CoverageMappingResponse)
+  // when implemented in experiments/echo.go
+  rpc CoverageMappingRead(CoverageMappingReadRequest) returns
+      (CoverageMappingResponse) {};
+  rpc CoverageMappingWrite(CoverageMappingWriteRequest) returns
+      (CoverageMappingResponse) {};
 }
 
 // A request message for Echo RPC.
@@ -43,3 +52,57 @@ message EchoResponse {
   // The message, which was provided in the request.
   string message = 1;
 }
+
+message File {
+  // Name of the file including path.
+  // Must be unique within a bucket. Max 1024 characters.
+  string file = 1;
+  // Functions that are part of the file.
+  // Max 50 KB worth of function names as measured by proto.Size().
+  repeated string functions = 2;
+
+  // Builder contains the builder name, architecture, and OS.
+  // Includes the test suites that are part of the builder.
+  message Builder {
+    // Name of the builder. Must be unique within a bucket.
+    // Max 1024 characters.
+    string builder = 1;
+    // Architecture of the builder. Max 1024 characters.
+    string architecture = 2;
+    // OS of the builder. Max 1024 characters.
+    string os = 3;
+    // Test suites that are part of the builder
+    // as measured by proto.Size().
+    repeated string test_suites = 4;
+  }
+
+  // Builders that are part of the file as measured by proto.Size().
+  repeated Builder builder = 3;
+}
+
+message CoverageMappingReadRequest {
+  // Source file path to query against.  Max 1024 characters.
+  string file = 1;
+  // Name of the builder. Must be unique within a bucket.
+  // Max 1024 characters.
+  string builder = 2;
+}
+
+message CoverageMappingWriteRequest {
+  enum WriteType {
+    insert = 0;
+    update = 1;
+  }
+  // Source file name to query against. Max 1024 characters.
+  repeated File file = 1;
+  // Builder name to query against. Max 1024 characters.
+  string builder = 2;
+  // Type of Write request.
+  WriteType writeType = 3;
+}
+
+message CoverageMappingResponse {
+  // Matching Test Suites based on File and Builder.
+  repeated string test_suites = 1;
+}
+

@@ -40,6 +40,52 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type CoverageMappingWriteRequest_WriteType int32
+
+const (
+	CoverageMappingWriteRequest_insert CoverageMappingWriteRequest_WriteType = 0
+	CoverageMappingWriteRequest_update CoverageMappingWriteRequest_WriteType = 1
+)
+
+// Enum value maps for CoverageMappingWriteRequest_WriteType.
+var (
+	CoverageMappingWriteRequest_WriteType_name = map[int32]string{
+		0: "insert",
+		1: "update",
+	}
+	CoverageMappingWriteRequest_WriteType_value = map[string]int32{
+		"insert": 0,
+		"update": 1,
+	}
+)
+
+func (x CoverageMappingWriteRequest_WriteType) Enum() *CoverageMappingWriteRequest_WriteType {
+	p := new(CoverageMappingWriteRequest_WriteType)
+	*p = x
+	return p
+}
+
+func (x CoverageMappingWriteRequest_WriteType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CoverageMappingWriteRequest_WriteType) Descriptor() protoreflect.EnumDescriptor {
+	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_enumTypes[0].Descriptor()
+}
+
+func (CoverageMappingWriteRequest_WriteType) Type() protoreflect.EnumType {
+	return &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_enumTypes[0]
+}
+
+func (x CoverageMappingWriteRequest_WriteType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CoverageMappingWriteRequest_WriteType.Descriptor instead.
+func (CoverageMappingWriteRequest_WriteType) EnumDescriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescGZIP(), []int{4, 0}
+}
+
 // A request message for Echo RPC.
 type EchoRequest struct {
 	state         protoimpl.MessageState
@@ -141,6 +187,325 @@ func (x *EchoResponse) GetMessage() string {
 	return ""
 }
 
+type File struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Name of the file including path.
+	// Must be unique within a bucket. Max 1024 characters.
+	File string `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	// Functions that are part of the file.
+	// Max 50 KB worth of function names as measured by proto.Size().
+	Functions []string `protobuf:"bytes,2,rep,name=functions,proto3" json:"functions,omitempty"`
+	// Builders that are part of the file as measured by proto.Size().
+	Builder []*File_Builder `protobuf:"bytes,3,rep,name=builder,proto3" json:"builder,omitempty"`
+}
+
+func (x *File) Reset() {
+	*x = File{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *File) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*File) ProtoMessage() {}
+
+func (x *File) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use File.ProtoReflect.Descriptor instead.
+func (*File) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *File) GetFile() string {
+	if x != nil {
+		return x.File
+	}
+	return ""
+}
+
+func (x *File) GetFunctions() []string {
+	if x != nil {
+		return x.Functions
+	}
+	return nil
+}
+
+func (x *File) GetBuilder() []*File_Builder {
+	if x != nil {
+		return x.Builder
+	}
+	return nil
+}
+
+type CoverageMappingReadRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Source file path to query against.  Max 1024 characters.
+	File string `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	// Name of the builder. Must be unique within a bucket.
+	// Max 1024 characters.
+	Builder string `protobuf:"bytes,2,opt,name=builder,proto3" json:"builder,omitempty"`
+}
+
+func (x *CoverageMappingReadRequest) Reset() {
+	*x = CoverageMappingReadRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CoverageMappingReadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CoverageMappingReadRequest) ProtoMessage() {}
+
+func (x *CoverageMappingReadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CoverageMappingReadRequest.ProtoReflect.Descriptor instead.
+func (*CoverageMappingReadRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CoverageMappingReadRequest) GetFile() string {
+	if x != nil {
+		return x.File
+	}
+	return ""
+}
+
+func (x *CoverageMappingReadRequest) GetBuilder() string {
+	if x != nil {
+		return x.Builder
+	}
+	return ""
+}
+
+type CoverageMappingWriteRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Source file name to query against. Max 1024 characters.
+	File []*File `protobuf:"bytes,1,rep,name=file,proto3" json:"file,omitempty"`
+	// Builder name to query against. Max 1024 characters.
+	Builder string `protobuf:"bytes,2,opt,name=builder,proto3" json:"builder,omitempty"`
+	// Type of Write request.
+	WriteType CoverageMappingWriteRequest_WriteType `protobuf:"varint,3,opt,name=writeType,proto3,enum=luci.resultdb.v1.CoverageMappingWriteRequest_WriteType" json:"writeType,omitempty"`
+}
+
+func (x *CoverageMappingWriteRequest) Reset() {
+	*x = CoverageMappingWriteRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[4]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CoverageMappingWriteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CoverageMappingWriteRequest) ProtoMessage() {}
+
+func (x *CoverageMappingWriteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[4]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CoverageMappingWriteRequest.ProtoReflect.Descriptor instead.
+func (*CoverageMappingWriteRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CoverageMappingWriteRequest) GetFile() []*File {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *CoverageMappingWriteRequest) GetBuilder() string {
+	if x != nil {
+		return x.Builder
+	}
+	return ""
+}
+
+func (x *CoverageMappingWriteRequest) GetWriteType() CoverageMappingWriteRequest_WriteType {
+	if x != nil {
+		return x.WriteType
+	}
+	return CoverageMappingWriteRequest_insert
+}
+
+type CoverageMappingResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Matching Test Suites based on File and Builder.
+	TestSuites []string `protobuf:"bytes,1,rep,name=test_suites,json=testSuites,proto3" json:"test_suites,omitempty"`
+}
+
+func (x *CoverageMappingResponse) Reset() {
+	*x = CoverageMappingResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CoverageMappingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CoverageMappingResponse) ProtoMessage() {}
+
+func (x *CoverageMappingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CoverageMappingResponse.ProtoReflect.Descriptor instead.
+func (*CoverageMappingResponse) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CoverageMappingResponse) GetTestSuites() []string {
+	if x != nil {
+		return x.TestSuites
+	}
+	return nil
+}
+
+// Builder contains the builder name, architecture, and OS.
+// Includes the test suites that are part of the builder.
+type File_Builder struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Name of the builder. Must be unique within a bucket.
+	// Max 1024 characters.
+	Builder string `protobuf:"bytes,1,opt,name=builder,proto3" json:"builder,omitempty"`
+	// Architecture of the builder. Max 1024 characters.
+	Architecture string `protobuf:"bytes,2,opt,name=architecture,proto3" json:"architecture,omitempty"`
+	// OS of the builder. Max 1024 characters.
+	Os string `protobuf:"bytes,3,opt,name=os,proto3" json:"os,omitempty"`
+	// Test suites that are part of the builder
+	// as measured by proto.Size().
+	TestSuites []string `protobuf:"bytes,4,rep,name=test_suites,json=testSuites,proto3" json:"test_suites,omitempty"`
+}
+
+func (x *File_Builder) Reset() {
+	*x = File_Builder{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *File_Builder) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*File_Builder) ProtoMessage() {}
+
+func (x *File_Builder) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use File_Builder.ProtoReflect.Descriptor instead.
+func (*File_Builder) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescGZIP(), []int{2, 0}
+}
+
+func (x *File_Builder) GetBuilder() string {
+	if x != nil {
+		return x.Builder
+	}
+	return ""
+}
+
+func (x *File_Builder) GetArchitecture() string {
+	if x != nil {
+		return x.Architecture
+	}
+	return ""
+}
+
+func (x *File_Builder) GetOs() string {
+	if x != nil {
+		return x.Os
+	}
+	return ""
+}
+
+func (x *File_Builder) GetTestSuites() []string {
+	if x != nil {
+		return x.TestSuites
+	}
+	return nil
+}
+
 var File_go_chromium_org_luci_resultdb_proto_v1_experiments_proto protoreflect.FileDescriptor
 
 var file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDesc = []byte{
@@ -153,12 +518,64 @@ var file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDesc = []by
 	0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65,
 	0x73, 0x73, 0x61, 0x67, 0x65, 0x22, 0x28, 0x0a, 0x0c, 0x45, 0x63, 0x68, 0x6f, 0x52, 0x65, 0x73,
 	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65,
-	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x32,
-	0x56, 0x0a, 0x0b, 0x45, 0x78, 0x70, 0x65, 0x72, 0x69, 0x6d, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x47,
-	0x0a, 0x04, 0x45, 0x63, 0x68, 0x6f, 0x12, 0x1d, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65,
-	0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x63, 0x68, 0x6f, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1e, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65, 0x73,
-	0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x63, 0x68, 0x6f, 0x52, 0x65, 0x73,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x22,
+	0xec, 0x01, 0x0a, 0x04, 0x46, 0x69, 0x6c, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x66, 0x69, 0x6c, 0x65,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x66, 0x69, 0x6c, 0x65, 0x12, 0x1c, 0x0a, 0x09,
+	0x66, 0x75, 0x6e, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x09, 0x52,
+	0x09, 0x66, 0x75, 0x6e, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x38, 0x0a, 0x07, 0x62, 0x75,
+	0x69, 0x6c, 0x64, 0x65, 0x72, 0x18, 0x03, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x1e, 0x2e, 0x6c, 0x75,
+	0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x46,
+	0x69, 0x6c, 0x65, 0x2e, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x52, 0x07, 0x62, 0x75, 0x69,
+	0x6c, 0x64, 0x65, 0x72, 0x1a, 0x78, 0x0a, 0x07, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x12,
+	0x18, 0x0a, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x12, 0x22, 0x0a, 0x0c, 0x61, 0x72, 0x63,
+	0x68, 0x69, 0x74, 0x65, 0x63, 0x74, 0x75, 0x72, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x0c, 0x61, 0x72, 0x63, 0x68, 0x69, 0x74, 0x65, 0x63, 0x74, 0x75, 0x72, 0x65, 0x12, 0x0e, 0x0a,
+	0x02, 0x6f, 0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x6f, 0x73, 0x12, 0x1f, 0x0a,
+	0x0b, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x73, 0x75, 0x69, 0x74, 0x65, 0x73, 0x18, 0x04, 0x20, 0x03,
+	0x28, 0x09, 0x52, 0x0a, 0x74, 0x65, 0x73, 0x74, 0x53, 0x75, 0x69, 0x74, 0x65, 0x73, 0x22, 0x4a,
+	0x0a, 0x1a, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e,
+	0x67, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x12, 0x0a, 0x04,
+	0x66, 0x69, 0x6c, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x66, 0x69, 0x6c, 0x65,
+	0x12, 0x18, 0x0a, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x22, 0xdf, 0x01, 0x0a, 0x1b, 0x43,
+	0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x57, 0x72,
+	0x69, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x2a, 0x0a, 0x04, 0x66, 0x69,
+	0x6c, 0x65, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e,
+	0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x46, 0x69, 0x6c, 0x65,
+	0x52, 0x04, 0x66, 0x69, 0x6c, 0x65, 0x12, 0x18, 0x0a, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65,
+	0x72, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72,
+	0x12, 0x55, 0x0a, 0x09, 0x77, 0x72, 0x69, 0x74, 0x65, 0x54, 0x79, 0x70, 0x65, 0x18, 0x03, 0x20,
+	0x01, 0x28, 0x0e, 0x32, 0x37, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c,
+	0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d,
+	0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x57, 0x72, 0x69, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x2e, 0x57, 0x72, 0x69, 0x74, 0x65, 0x54, 0x79, 0x70, 0x65, 0x52, 0x09, 0x77, 0x72,
+	0x69, 0x74, 0x65, 0x54, 0x79, 0x70, 0x65, 0x22, 0x23, 0x0a, 0x09, 0x57, 0x72, 0x69, 0x74, 0x65,
+	0x54, 0x79, 0x70, 0x65, 0x12, 0x0a, 0x0a, 0x06, 0x69, 0x6e, 0x73, 0x65, 0x72, 0x74, 0x10, 0x00,
+	0x12, 0x0a, 0x0a, 0x06, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x10, 0x01, 0x22, 0x3a, 0x0a, 0x17,
+	0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x1f, 0x0a, 0x0b, 0x74, 0x65, 0x73, 0x74, 0x5f,
+	0x73, 0x75, 0x69, 0x74, 0x65, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x09, 0x52, 0x0a, 0x74, 0x65,
+	0x73, 0x74, 0x53, 0x75, 0x69, 0x74, 0x65, 0x73, 0x32, 0xbc, 0x02, 0x0a, 0x0b, 0x45, 0x78, 0x70,
+	0x65, 0x72, 0x69, 0x6d, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x47, 0x0a, 0x04, 0x45, 0x63, 0x68, 0x6f,
+	0x12, 0x1d, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62,
+	0x2e, 0x76, 0x31, 0x2e, 0x45, 0x63, 0x68, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x1e, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e,
+	0x76, 0x31, 0x2e, 0x45, 0x63, 0x68, 0x6f, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22,
+	0x00, 0x12, 0x70, 0x0a, 0x13, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d, 0x61, 0x70,
+	0x70, 0x69, 0x6e, 0x67, 0x52, 0x65, 0x61, 0x64, 0x12, 0x2c, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e,
+	0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6f, 0x76, 0x65,
+	0x72, 0x61, 0x67, 0x65, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x52, 0x65, 0x61, 0x64, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65,
+	0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61,
+	0x67, 0x65, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x22, 0x00, 0x12, 0x72, 0x0a, 0x14, 0x43, 0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d,
+	0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x57, 0x72, 0x69, 0x74, 0x65, 0x12, 0x2d, 0x2e, 0x6c, 0x75,
+	0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x43,
+	0x6f, 0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x57, 0x72,
+	0x69, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x6c, 0x75, 0x63,
+	0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6f,
+	0x76, 0x65, 0x72, 0x61, 0x67, 0x65, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x52, 0x65, 0x73,
 	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x42, 0x31, 0x5a, 0x2f, 0x67, 0x6f, 0x2e, 0x63, 0x68,
 	0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f,
 	0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76,
@@ -178,19 +595,33 @@ func file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescGZIP()
 	return file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_goTypes = []interface{}{
-	(*EchoRequest)(nil),  // 0: luci.resultdb.v1.EchoRequest
-	(*EchoResponse)(nil), // 1: luci.resultdb.v1.EchoResponse
+	(CoverageMappingWriteRequest_WriteType)(0), // 0: luci.resultdb.v1.CoverageMappingWriteRequest.WriteType
+	(*EchoRequest)(nil),                        // 1: luci.resultdb.v1.EchoRequest
+	(*EchoResponse)(nil),                       // 2: luci.resultdb.v1.EchoResponse
+	(*File)(nil),                               // 3: luci.resultdb.v1.File
+	(*CoverageMappingReadRequest)(nil),         // 4: luci.resultdb.v1.CoverageMappingReadRequest
+	(*CoverageMappingWriteRequest)(nil),        // 5: luci.resultdb.v1.CoverageMappingWriteRequest
+	(*CoverageMappingResponse)(nil),            // 6: luci.resultdb.v1.CoverageMappingResponse
+	(*File_Builder)(nil),                       // 7: luci.resultdb.v1.File.Builder
 }
 var file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_depIdxs = []int32{
-	0, // 0: luci.resultdb.v1.Experiments.Echo:input_type -> luci.resultdb.v1.EchoRequest
-	1, // 1: luci.resultdb.v1.Experiments.Echo:output_type -> luci.resultdb.v1.EchoResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	7, // 0: luci.resultdb.v1.File.builder:type_name -> luci.resultdb.v1.File.Builder
+	3, // 1: luci.resultdb.v1.CoverageMappingWriteRequest.file:type_name -> luci.resultdb.v1.File
+	0, // 2: luci.resultdb.v1.CoverageMappingWriteRequest.writeType:type_name -> luci.resultdb.v1.CoverageMappingWriteRequest.WriteType
+	1, // 3: luci.resultdb.v1.Experiments.Echo:input_type -> luci.resultdb.v1.EchoRequest
+	4, // 4: luci.resultdb.v1.Experiments.CoverageMappingRead:input_type -> luci.resultdb.v1.CoverageMappingReadRequest
+	5, // 5: luci.resultdb.v1.Experiments.CoverageMappingWrite:input_type -> luci.resultdb.v1.CoverageMappingWriteRequest
+	2, // 6: luci.resultdb.v1.Experiments.Echo:output_type -> luci.resultdb.v1.EchoResponse
+	6, // 7: luci.resultdb.v1.Experiments.CoverageMappingRead:output_type -> luci.resultdb.v1.CoverageMappingResponse
+	6, // 8: luci.resultdb.v1.Experiments.CoverageMappingWrite:output_type -> luci.resultdb.v1.CoverageMappingResponse
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_init() }
@@ -223,19 +654,80 @@ func file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_init() {
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*File); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CoverageMappingReadRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CoverageMappingWriteRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CoverageMappingResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*File_Builder); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_rawDesc,
-			NumEnums:      0,
-			NumMessages:   2,
+			NumEnums:      1,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_goTypes,
 		DependencyIndexes: file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_depIdxs,
+		EnumInfos:         file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_enumTypes,
 		MessageInfos:      file_go_chromium_org_luci_resultdb_proto_v1_experiments_proto_msgTypes,
 	}.Build()
 	File_go_chromium_org_luci_resultdb_proto_v1_experiments_proto = out.File
@@ -259,6 +751,12 @@ type ExperimentsClient interface {
 	// Sample RPC to allow verification the server is up and running.
 	// Replace with actual RPC.
 	Echo(ctx context.Context, in *EchoRequest, opts ...grpc.CallOption) (*EchoResponse, error)
+	// CoverageMapping returns the test suites that are part of the
+	// builder and file.
+	// TODO(seawardt): Change to (CoverageMappingResponse)
+	// when implemented in experiments/echo.go
+	CoverageMappingRead(ctx context.Context, in *CoverageMappingReadRequest, opts ...grpc.CallOption) (*CoverageMappingResponse, error)
+	CoverageMappingWrite(ctx context.Context, in *CoverageMappingWriteRequest, opts ...grpc.CallOption) (*CoverageMappingResponse, error)
 }
 type experimentsPRPCClient struct {
 	client *prpc.Client
@@ -271,6 +769,24 @@ func NewExperimentsPRPCClient(client *prpc.Client) ExperimentsClient {
 func (c *experimentsPRPCClient) Echo(ctx context.Context, in *EchoRequest, opts ...grpc.CallOption) (*EchoResponse, error) {
 	out := new(EchoResponse)
 	err := c.client.Call(ctx, "luci.resultdb.v1.Experiments", "Echo", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *experimentsPRPCClient) CoverageMappingRead(ctx context.Context, in *CoverageMappingReadRequest, opts ...grpc.CallOption) (*CoverageMappingResponse, error) {
+	out := new(CoverageMappingResponse)
+	err := c.client.Call(ctx, "luci.resultdb.v1.Experiments", "CoverageMappingRead", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *experimentsPRPCClient) CoverageMappingWrite(ctx context.Context, in *CoverageMappingWriteRequest, opts ...grpc.CallOption) (*CoverageMappingResponse, error) {
+	out := new(CoverageMappingResponse)
+	err := c.client.Call(ctx, "luci.resultdb.v1.Experiments", "CoverageMappingWrite", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -294,11 +810,35 @@ func (c *experimentsClient) Echo(ctx context.Context, in *EchoRequest, opts ...g
 	return out, nil
 }
 
+func (c *experimentsClient) CoverageMappingRead(ctx context.Context, in *CoverageMappingReadRequest, opts ...grpc.CallOption) (*CoverageMappingResponse, error) {
+	out := new(CoverageMappingResponse)
+	err := c.cc.Invoke(ctx, "/luci.resultdb.v1.Experiments/CoverageMappingRead", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *experimentsClient) CoverageMappingWrite(ctx context.Context, in *CoverageMappingWriteRequest, opts ...grpc.CallOption) (*CoverageMappingResponse, error) {
+	out := new(CoverageMappingResponse)
+	err := c.cc.Invoke(ctx, "/luci.resultdb.v1.Experiments/CoverageMappingWrite", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ExperimentsServer is the server API for Experiments service.
 type ExperimentsServer interface {
 	// Sample RPC to allow verification the server is up and running.
 	// Replace with actual RPC.
 	Echo(context.Context, *EchoRequest) (*EchoResponse, error)
+	// CoverageMapping returns the test suites that are part of the
+	// builder and file.
+	// TODO(seawardt): Change to (CoverageMappingResponse)
+	// when implemented in experiments/echo.go
+	CoverageMappingRead(context.Context, *CoverageMappingReadRequest) (*CoverageMappingResponse, error)
+	CoverageMappingWrite(context.Context, *CoverageMappingWriteRequest) (*CoverageMappingResponse, error)
 }
 
 // UnimplementedExperimentsServer can be embedded to have forward compatible implementations.
@@ -307,6 +847,12 @@ type UnimplementedExperimentsServer struct {
 
 func (*UnimplementedExperimentsServer) Echo(context.Context, *EchoRequest) (*EchoResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Echo not implemented")
+}
+func (*UnimplementedExperimentsServer) CoverageMappingRead(context.Context, *CoverageMappingReadRequest) (*CoverageMappingResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CoverageMappingRead not implemented")
+}
+func (*UnimplementedExperimentsServer) CoverageMappingWrite(context.Context, *CoverageMappingWriteRequest) (*CoverageMappingResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CoverageMappingWrite not implemented")
 }
 
 func RegisterExperimentsServer(s prpc.Registrar, srv ExperimentsServer) {
@@ -331,6 +877,42 @@ func _Experiments_Echo_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Experiments_CoverageMappingRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CoverageMappingReadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ExperimentsServer).CoverageMappingRead(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/luci.resultdb.v1.Experiments/CoverageMappingRead",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ExperimentsServer).CoverageMappingRead(ctx, req.(*CoverageMappingReadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Experiments_CoverageMappingWrite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CoverageMappingWriteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ExperimentsServer).CoverageMappingWrite(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/luci.resultdb.v1.Experiments/CoverageMappingWrite",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ExperimentsServer).CoverageMappingWrite(ctx, req.(*CoverageMappingWriteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _Experiments_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "luci.resultdb.v1.Experiments",
 	HandlerType: (*ExperimentsServer)(nil),
@@ -338,6 +920,14 @@ var _Experiments_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Echo",
 			Handler:    _Experiments_Echo_Handler,
+		},
+		{
+			MethodName: "CoverageMappingRead",
+			Handler:    _Experiments_CoverageMappingRead_Handler,
+		},
+		{
+			MethodName: "CoverageMappingWrite",
+			Handler:    _Experiments_CoverageMappingWrite_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
