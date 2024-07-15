@@ -25,6 +25,8 @@ import {
   NumberingRequest,
 } from '@/proto/infra/appengine/cr-rev/frontend/api/v1/service.pb';
 
+import { RestGitilesClientImpl } from './rest_gitiles_client';
+
 /**
  * The same as `gitiles.LogRequest` but also support querying by commit
  * position.
@@ -80,6 +82,20 @@ export const PositionLogRequest = {
   },
 };
 
+/**
+ * A list of gitiles host that are known to allow cross-origin requests from
+ * LUCI UI.
+ *
+ * `FusedGitilesClientImpl` sends requests to the gitiles host directly if
+ * LUCI UI is allowed to send cross-origin requests to them. Otherwise, the
+ * requests are sent through `MiloInternal`.
+ */
+export const CORS_ENABLED_GITILES_HOSTS = Object.freeze([
+  'chromium.googlesource.com',
+  'chrome-internal.googlesource.com',
+  'webrtc.googlesource.com',
+]);
+
 export const ExtendedGitilesServiceName = 'extended.gitiles.Gitiles';
 
 export interface FusedGitilesClientOpts {
@@ -101,7 +117,8 @@ export class FusedGitilesClientImpl {
   static readonly DEFAULT_SERVICE = ExtendedGitilesServiceName;
   readonly service: string;
 
-  private readonly miloClient: MiloInternalClientImpl;
+  private readonly gitilesClient: RestGitilesClientImpl | undefined;
+  private readonly miloClient: MiloInternalClientImpl | undefined;
   private readonly crRevClient: CrrevClientImpl;
 
   constructor(
@@ -109,13 +126,22 @@ export class FusedGitilesClientImpl {
     opts: FusedGitilesClientOpts,
   ) {
     this.service = opts.service || ExtendedGitilesServiceName;
-    this.miloClient = new MiloInternalClientImpl(
-      new PrpcClient({
-        host: '',
-        insecure: location.protocol === 'http:',
-        getAuthToken: rpc.getAuthToken,
-      }),
-    );
+    if (CORS_ENABLED_GITILES_HOSTS.includes(rpc.host)) {
+      this.gitilesClient = new RestGitilesClientImpl(
+        new PrpcClient({
+          host: rpc.host,
+          getAuthToken: rpc.getAuthToken,
+        }),
+      );
+    } else {
+      this.miloClient = new MiloInternalClientImpl(
+        new PrpcClient({
+          host: '',
+          insecure: location.protocol === 'http:',
+          getAuthToken: rpc.getAuthToken,
+        }),
+      );
+    }
     this.crRevClient = new CrrevClientImpl(
       new PrpcClient({
         host: opts.crRevHost,
@@ -129,9 +155,13 @@ export class FusedGitilesClientImpl {
 
   /**
    * Similar to `GitilesClientImpl.prototype.Log` but it proxy the request
-   * through `MiloInternal.ProxyGitilesLog`.
+   * through `MiloInternal.ProxyGitilesLog` if the gitiles host does not allow
+   * CORS requests from LUCI UI.
    */
   async Log(request: LogRequest): Promise<LogResponse> {
+    if (this.gitilesClient) {
+      return this.gitilesClient.Log(request);
+    }
     return this.miloClient!.ProxyGitilesLog({
       host: this.rpc.host,
       request,
