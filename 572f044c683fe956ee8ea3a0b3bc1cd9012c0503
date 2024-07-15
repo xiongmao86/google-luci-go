@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83e825c7_9de03db7",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-15T03:44:17Z",
+      "side": 1,
+      "message": "Sorry it\u0027s a bit confusing to have function to simply wrap another.\nThis is just setting up for a following CL.\nhttps://crrev.com/c/5706768\n\nIdeally, I should include this change in the other CL.\nI did it here because one of the follow up CL cannot be landed now, and doing it here makes it easier to keep https://crrev.com/c/5706768 on a separate chain.",
+      "parentUuid": "0441ccfa_159ec37a",
+      "revId": "572f044c683fe956ee8ea3a0b3bc1cd9012c0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb8c3a8_e9cff226",
         "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-15T03:38:05Z",
       "side": 1,
       "message": "I think it is a bit confusing that this method is called `PositionLog` but it also support log by committish. \n\nI suggest renaming this `PositionLog` back to `Log` and remove the `Log` method above.",
+      "revId": "572f044c683fe956ee8ea3a0b3bc1cd9012c0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81a9716_de205207",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-15T03:44:17Z",
+      "side": 1,
+      "message": "let\u0027s discuss this in the other thread.\nThis is just setting up for https://crrev.com/c/5706768",
+      "parentUuid": "6eb8c3a8_e9cff226",
       "revId": "572f044c683fe956ee8ea3a0b3bc1cd9012c0503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
