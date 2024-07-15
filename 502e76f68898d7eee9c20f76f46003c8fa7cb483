@@ -1,0 +1,294 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8627f67a_7ef91101",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-15T21:49:14Z",
+      "side": 1,
+      "message": "nit: 2024.\n\nIs this just a copy of bbagent/cipd.go? Did you make any change? Same for cas.go",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8278ec5_94e8b689",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/cipd.go",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2024 The LUCI Authors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70156f8_d1e737fb",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-15T21:49:14Z",
+      "side": 1,
+      "message": "So the update with build.infra.buildbucket.agent.output will happen later with the first update from luciexe?",
+      "fixSuggestions": [
+        {
+          "fixId": "99d39807_3f2681fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\t\tok, b :\u003d downloadInputs(ctx, opts.agentInputsDir, opts.CacheDir, proto.Clone(opts.BaseBuild).(*bbpb.Build))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc469e4c_eb929132",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-15T21:49:14Z",
+      "side": 1,
+      "message": "Note for the future CL on bbagent: bbagent needs to add `build.infra.buildbucket.agent.output` in the [updateMask](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/build_client.go;l\u003d242)",
+      "range": {
+        "startLine": 213,
+        "startChar": 17,
+        "endLine": 213,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2cb0fa54_7944215a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(crbug.com/1110979): bbagent needs to add\n\t\t// `build.infra.buildbucket.agent.output` in the\n\t\t// [updateMask](https://source.chromium.org/chromium/infra/infra_superproject\n\t\t// /+/main:infra/go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d101;drc\u003d1110979\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faffc86e_418dbeb8",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-15T21:49:14Z",
+      "side": 1,
+      "message": "I think we should still need to send this update to Buildbucket via bbagent.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33d5d6d6_ae012cf0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "\t\tok, b, err :\u003d downloadInputs(ctx, opts.agentInputsDir, opts.CacheDir, opts.BaseBuild)\n\t\tif err !\u003d nil {\n\t\t\treturn nil, err\n\t\t}\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "func downloadInputs(ctx context.Context, wd, cacheBase string, build *bbpb.Build) (bool, *bbpb.Build, error) {\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn false, build, nil\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn false, build, nil\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn true, build, nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea01d928_6bd8dbe6",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-15T21:49:14Z",
+      "side": 1,
+      "message": "Nit: I\u0027d break it to different lines for better readability",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e59ea487_f93afb39",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "\terr :\u003d func() error {\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "\t}()\n\tif err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609bb1f1_98a188ac",
+        "filename": "luciexe/host/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-15T21:49:14Z",
+      "side": 1,
+      "message": "nit: directories",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bbe861ed_8ae61fd3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/options.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t// override some of the cache directories by setting e.g.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
