@@ -119,11 +119,23 @@ export class FusedGitilesClientImpl {
     this.crRevClient = new CrrevClientImpl(
       new PrpcClient({
         host: opts.crRevHost,
-        getAuthToken: rpc.getAuthToken,
+        // cr-rev does not require an auth token.
       }),
     );
 
     this.Log = this.Log.bind(this);
+    this.PositionLog = this.PositionLog.bind(this);
+  }
+
+  /**
+   * Similar to `GitilesClientImpl.prototype.Log` but it proxy the request
+   * through `MiloInternal.ProxyGitilesLog`.
+   */
+  async Log(request: LogRequest): Promise<LogResponse> {
+    return this.miloClient!.ProxyGitilesLog({
+      host: this.rpc.host,
+      request,
+    });
   }
 
   /**
@@ -131,14 +143,11 @@ export class FusedGitilesClientImpl {
    * 1. support querying by commit position, and
    * 2. does not require the gitiles host to allow CORS requests from LUCI UI.
    */
-  async Log(request: PositionLogRequest): Promise<LogResponse> {
+  async PositionLog(request: PositionLogRequest): Promise<LogResponse> {
     if (request.committish) {
-      return this.miloClient.ProxyGitilesLog({
-        host: this.rpc.host,
-        // Use `LogRequest.fromPartial` to strip away additional properties in a
-        // `PositionLogRequest`.
-        request: LogRequest.fromPartial(request),
-      });
+      // Use `LogRequest.fromPartial` to strip away additional properties in a
+      // `PositionLogRequest`.
+      return this.Log(LogRequest.fromPartial(request));
     }
     const numbering = await this.crRevClient.Numbering(
       NumberingRequest.fromPartial({
@@ -148,12 +157,13 @@ export class FusedGitilesClientImpl {
         positionNumber: request.position,
       }),
     );
-    return this.miloClient.ProxyGitilesLog({
-      host: this.rpc.host,
-      request: LogRequest.fromPartial({
+    return this.Log(
+      // Use `LogRequest.fromPartial` to strip away additional properties in a
+      // `PositionLogRequest`.
+      LogRequest.fromPartial({
         ...request,
         committish: numbering.gitHash,
       }),
-    });
+    );
   }
 }

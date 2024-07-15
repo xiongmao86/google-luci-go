@@ -30,7 +30,7 @@ import {
 } from './fused_gitiles_client';
 
 describe('FusedGitilesClientImpl', () => {
-  describe('Log', () => {
+  describe('PositionLog', () => {
     let numberingSpy: jest.SpyInstance<
       Promise<NumberingResponse>,
       [request: NumberingRequest]
@@ -63,7 +63,7 @@ describe('FusedGitilesClientImpl', () => {
         new PrpcClient({ host: 'gitiles_host.googlesource.com' }),
         { crRevHost: 'cr-rev.host' },
       );
-      const res = await client.Log(
+      const res = await client.PositionLog(
         PositionLogRequest.fromPartial({
           project: 'the_project',
           committish: 'hash_for_1234',
@@ -98,7 +98,7 @@ describe('FusedGitilesClientImpl', () => {
         new PrpcClient({ host: 'gitiles_host.googlesource.com' }),
         { crRevHost: 'cr-rev.host' },
       );
-      const res = await client.Log(
+      const res = await client.PositionLog(
         PositionLogRequest.fromPartial({
           project: 'the_project',
           ref: 'a_branch',
