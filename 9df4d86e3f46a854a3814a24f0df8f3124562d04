@@ -16,6 +16,52 @@
       "message": "gentle ping",
       "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ceb5e9b_6e69c523",
+        "filename": "buildbucket/appengine/internal/buildcron/expired_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-15T20:41:19Z",
+      "side": 1,
+      "message": "ugly and somewhat unexpected :( \n\nI feel like we may need to expose a debug API that exposes evaluation of CEL expressions against BB builds, to allow users to directly experiment with this stuff without submitting configs and then fishing through Monarch streams.\n\nMaybe some kind of a \"preview\" that takes CustomBuildMetric and a build number and returns what monitoring metrics would be reported for that build and this CustomBuildMetric config.",
+      "range": {
+        "startLine": 254,
+        "startChar": 39,
+        "endLine": 254,
+        "endChar": 48
+      },
+      "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12a4435_2578f1b4",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-15T20:41:19Z",
+      "side": 1,
+      "message": "This seems to load a bunch of entities (including heavy BuildSteps) from datastore. For BuildCompleted, all these entities will be loaded 3 times in a row. I wonder if it is a big deal and we should optimize (e.g. by changing reportToCustomMetrics API to accept a pre-populated proto) or we can ignore this.\n\nAnother (less trivial) potential optimization is to examine CEL expressions and construct the mask based on what fields CEL actually reads. Then if CEL doesn\u0027t read e.g. input properties, they won\u0027t be fetched from datastore either.\n\nAlso, do we actually allow navigating through steps in CELs?",
+      "range": {
+        "startLine": 428,
+        "startChar": 17,
+        "endLine": 428,
+        "endChar": 24
+      },
+      "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
