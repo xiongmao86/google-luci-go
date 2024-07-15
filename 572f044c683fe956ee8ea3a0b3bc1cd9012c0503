@@ -105,6 +105,24 @@
       "parentUuid": "78eef072_f166208b",
       "revId": "572f044c683fe956ee8ea3a0b3bc1cd9012c0503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5ac8ef_1033dfe3",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T04:31:17Z",
+      "side": 1,
+      "message": "`ExtendedLog` sounds good to me.",
+      "parentUuid": "7b62759e_61fe9b98",
+      "revId": "572f044c683fe956ee8ea3a0b3bc1cd9012c0503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
