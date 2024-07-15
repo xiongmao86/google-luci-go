@@ -26,9 +26,12 @@ import (
 	"time"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/cipd/client/cipd/platform"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/lucictx"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/durationpb"
 )
 
 var maxLogFlushWaitTime = 30 * time.Second
@@ -64,6 +67,25 @@ func Run(ctx context.Context, options *Options, cb func(context.Context, Options
 		return nil, err
 	}
 	logging.Infof(ctx, "starting luciexe host env with: %+v", opts)
+
+	// angent inputs must be downloaded before other services because it may
+	// return build when failed. Otherwise the build will always be "overwritten"
+	// by agent when shutdown.
+	if opts.DownloadAgentInputs {
+		logging.Infof(ctx, "downloading agent inputs")
+
+		ok, b := downloadInputs(ctx, opts.agentInputsDir, opts.CacheDir, opts.BaseBuild)
+		if !ok {
+			// create a temporary channle with size 1 so it won't be blocked
+			buildCh := make(chan *bbpb.Build, 1)
+			buildCh <- b
+			close(buildCh)
+			return buildCh, nil
+		}
+
+		// Ensure base build reflect the result of downloadInputs.
+		opts.BaseBuild = b
+	}
 
 	// cleanup will accumulate all of the cleanup functions as we set up the
 	// environment. If an error occurs before we can start the user code (`cb`),
@@ -155,8 +177,8 @@ func Run(ctx context.Context, options *Options, cb func(context.Context, Options
 
 	go func() {
 		defer userCleanup.run(ctx)
-		logging.Infof(ctx, "invoking host environment callback")
 
+		logging.Infof(ctx, "invoking host environment callback")
 		cb(dctx, opts, lucictx.SoftDeadlineDone(dctx), shutdown)
 	}()
 
@@ -178,4 +200,67 @@ func calcLogFlushWaitTime(ctx context.Context) time.Duration {
 		}
 	}
 	return maxLogFlushWaitTime
+}
+
+// downloadInputs downloads CIPD and CAS inputs then updates the build.
+func downloadInputs(ctx context.Context, wd, cacheBase string, build *bbpb.Build) (bool, *bbpb.Build) {
+	build = proto.Clone(build).(*bbpb.Build)
+
+	if build.Infra.Buildbucket.Agent == nil {
+		// Most likely happens in `led get-build` process where it creates from an old build
+		// before new Agent field was there.
+		build.Infra.Buildbucket.Agent = &bbpb.BuildInfra_Buildbucket_Agent{
+			Output: &bbpb.BuildInfra_Buildbucket_Agent_Output{
+				Status:          bbpb.Status_FAILURE,
+				SummaryMarkdown: "Cannot download agent inputs; Build Agent field is not set",
+			},
+		}
+		build.Output = &bbpb.Build_Output{
+			Status:          bbpb.Status_INFRA_FAILURE,
+			SummaryMarkdown: "Failed to install user packages for this build",
+		}
+		return false, build
+	}
+
+	agent := build.Infra.Buildbucket.Agent
+	agent.Output = &bbpb.BuildInfra_Buildbucket_Agent_Output{
+		Status:        bbpb.Status_STARTED,
+		AgentPlatform: platform.CurrentPlatform(),
+	}
+
+	// Encapsulate all the installation logic with a defer to set the
+	// TotalDuration. As we add more installation logic (e.g. RBE-CAS),
+	// TotalDuration should continue to surround that logic.
+	agent = build.Infra.Buildbucket.Agent
+	if err := func() error {
+		start := clock.Now(ctx)
+		defer func() {
+			agent.Output.TotalDuration = &durationpb.Duration{
+				Seconds: int64(clock.Since(ctx, start).Round(time.Second).Seconds()),
+			}
+		}()
+		// Download CIPD.
+		if err := installCipd(ctx, build, wd, cacheBase, agent.Output.AgentPlatform); err != nil {
+			return err
+		}
+		if err := prependPath(build, wd); err != nil {
+			return err
+		}
+		if err := installCipdPackages(ctx, build, wd, cacheBase); err != nil {
+			return err
+		}
+		return downloadCasFiles(ctx, build, wd)
+	}(); err != nil {
+		logging.Errorf(ctx, "Failure in installing user packages: %s", err)
+		agent.Output.Status = bbpb.Status_FAILURE
+		agent.Output.SummaryMarkdown = err.Error()
+		build.Output = &bbpb.Build_Output{
+			Status:          bbpb.Status_INFRA_FAILURE,
+			SummaryMarkdown: "Failed to install user packages for this build",
+		}
+		return false, build
+	} else {
+		agent.Output.Status = bbpb.Status_SUCCESS
+		return true, build
+	}
 }
