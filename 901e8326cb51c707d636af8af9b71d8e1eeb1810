@@ -34,6 +34,24 @@
       "parentUuid": "8ffc8bcb_96c604b1",
       "revId": "901e8326cb51c707d636af8af9b71d8e1eeb1810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f822b1_8a51e224",
+        "filename": "milo/ui/guides/new_dependencies.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T03:55:05Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "f22e1b46_2eafc14f",
+      "revId": "901e8326cb51c707d636af8af9b71d8e1eeb1810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
