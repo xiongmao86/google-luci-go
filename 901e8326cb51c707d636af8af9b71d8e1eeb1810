@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffc8bcb_96c604b1",
+        "filename": "milo/ui/guides/new_dependencies.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-15T03:49:22Z",
+      "side": 1,
+      "message": "Are the steps here only for installing the dependency locally?",
+      "revId": "901e8326cb51c707d636af8af9b71d8e1eeb1810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
