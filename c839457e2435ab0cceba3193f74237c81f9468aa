@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77911f1b_dafa4c0c",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T22:58:43Z",
+      "side": 1,
+      "message": "I think \"%s\" should work for protobuf enums.",
+      "range": {
+        "startLine": 439,
+        "startChar": 67,
+        "endLine": 439,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "062bf051_51d337f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/custom.go",
+              "range": {
+                "startLine": 439,
+                "startChar": 0,
+                "endLine": 440,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Infof(ctx, \"Skipping reporting custom metrics with base %s for build %d, likely due to changes to registered custom metrics\", b, build.ID)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c839457e2435ab0cceba3193f74237c81f9468aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
