@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b3d8f2_cfb35f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-16T05:42:18Z",
+      "side": 1,
+      "message": "will do in follow up",
+      "parentUuid": "a4cb25f9_fd6aa559",
+      "revId": "6012cbcb3b145dc24ac25565822ed24afde5c15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45852e42_2f25320b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-16T05:36:20Z",
       "side": 1,
       "message": "Depending on your approach for new groups being created (and also unit test setup), you could make this property optional and set the default to be `{} \u003d\u003e {}` or something like that. Up to you.",
+      "revId": "6012cbcb3b145dc24ac25565822ed24afde5c15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c2337a_8c822b3c",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-16T05:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45852e42_2f25320b",
       "revId": "6012cbcb3b145dc24ac25565822ed24afde5c15f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
