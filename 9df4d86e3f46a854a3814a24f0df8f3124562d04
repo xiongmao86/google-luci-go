@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688726ed_478c594d",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-16T21:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa6581d_4d8a53f1",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12a4435_2578f1b4",
