@@ -23,6 +23,15 @@ import (
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
+func hasSomethingToReport(toReport map[pb.CustomBuildMetricBase][]*pb.BuilderConfig_CustomBuildMetric) bool {
+	for _, v := range toReport {
+		if len(v) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
 // BuildCreated updates metrics for a build creation event.
 func BuildCreated(ctx context.Context, b *model.Build) {
 	bpb := b.Proto.Builder
@@ -38,8 +47,20 @@ func BuildCreated(ctx context.Context, b *model.Build) {
 	V1.BuildCountCreated.Add(ctx, 1, legacyBucketName(bpb.Project, bpb.Bucket), bpb.Builder, ua)
 
 	// V2
+	exps := b.ExperimentsString()
 	ctx = WithBuilder(ctx, bpb.Project, bpb.Bucket, bpb.Builder)
-	V2.BuildCountCreated.Add(ctx, 1, b.ExperimentsString())
+	V2.BuildCountCreated.Add(ctx, 1, exps)
+
+	// Custom Metrics
+	base := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED
+	toReport := buildCustomMetricsToReport(b, map[pb.CustomBuildMetricBase]struct{}{base: {}})
+	if len(toReport[base]) > 0 {
+		bp := getBuildDetails(ctx, b)
+		if bp == nil {
+			return
+		}
+		reportToCustomMetrics(ctx, bp, base, toReport[base], int64(1))
+	}
 }
 
 // BuildStarted updates metrics for a build start event.
@@ -61,6 +82,25 @@ func BuildStarted(ctx context.Context, b *model.Build) {
 	V2.BuildCountStarted.Add(ctx, 1, exps)
 	if bp.StartTime != nil {
 		V2.BuildDurationScheduling.Add(ctx, schD, exps)
+	}
+
+	// Custom Metrics
+	baseCount := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED
+	baseDuration := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS
+	toReport := buildCustomMetricsToReport(b, map[pb.CustomBuildMetricBase]struct{}{baseCount: {}, baseDuration: {}})
+	if !hasSomethingToReport(toReport) {
+		return
+	}
+	bp = getBuildDetails(ctx, b)
+	if bp == nil {
+		return
+	}
+
+	if len(toReport[baseCount]) > 0 {
+		reportToCustomMetrics(ctx, bp, baseCount, toReport[baseCount], int64(1))
+	}
+	if len(toReport[baseDuration]) > 0 && bp.StartTime != nil {
+		reportToCustomMetrics(ctx, bp, baseDuration, toReport[baseDuration], schD)
 	}
 }
 
@@ -94,6 +134,29 @@ func BuildCompleted(ctx context.Context, b *model.Build) {
 	V2.BuildDurationCycle.Add(ctx, cycleD, status, exps)
 	if b.Proto.StartTime != nil {
 		V2.BuildDurationRun.Add(ctx, runD, status, exps)
+	}
+
+	// Custom Metrics
+	baseCount := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED
+	baseCycleDuration := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS
+	baseRunDuration := pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS
+	toReport := buildCustomMetricsToReport(b, map[pb.CustomBuildMetricBase]struct{}{baseCount: {}, baseCycleDuration: {}, baseRunDuration: {}})
+	if !hasSomethingToReport(toReport) {
+		return
+	}
+	bp = getBuildDetails(ctx, b)
+	if bp == nil {
+		return
+	}
+
+	if len(toReport[baseCount]) > 0 {
+		reportToCustomMetrics(ctx, bp, baseCount, toReport[baseCount], int64(1))
+	}
+	if len(toReport[baseCycleDuration]) > 0 {
+		reportToCustomMetrics(ctx, bp, baseCycleDuration, toReport[baseCycleDuration], cycleD)
+	}
+	if len(toReport[baseRunDuration]) > 0 && b.Proto.StartTime != nil {
+		reportToCustomMetrics(ctx, bp, baseRunDuration, toReport[baseRunDuration], runD)
 	}
 }
 
