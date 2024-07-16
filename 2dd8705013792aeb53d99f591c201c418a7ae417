@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dba10e0_9e5071e8",
+        "filename": "swarming/server/scan/bots_dimensions_aggregator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T20:49:38Z",
+      "side": 1,
+      "message": "Yes, there\u0027ll be in-memory (in-process) cache in the future CL. It will use BotDimensionsAggregationInfo.LastUpdate to detect if it is stale.\n\nWe still don\u0027t have Redis setup for Swarming (though in this case I\u0027m not sure it would have been useful).",
+      "parentUuid": "af6b581f_d9c94c9e",
+      "range": {
+        "startLine": 128,
+        "startChar": 32,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "2dd8705013792aeb53d99f591c201c418a7ae417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f1cab5_728cebc3",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "2dd8705013792aeb53d99f591c201c418a7ae417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b8f8af_c661e144",
+        "filename": "swarming/server/scan/bots_dimensions_aggregator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T20:49:38Z",
+      "side": 1,
+      "message": "They are skipped by GetBotDimensions.",
+      "parentUuid": "17f1cab5_728cebc3",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 31
+      },
       "revId": "2dd8705013792aeb53d99f591c201c418a7ae417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
