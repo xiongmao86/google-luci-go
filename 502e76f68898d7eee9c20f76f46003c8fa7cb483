@@ -308,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa71825c_3839b625",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T06:46:05Z",
+      "side": 1,
+      "message": "Another option is returning buildCh early and wrapping everything in a go routine. In this way we have to using buildCh for returning most of the errors from e.g. butler or spy agent during startup.",
+      "parentUuid": "6787d45f_d4c4b5de",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea01d928_6bd8dbe6",
         "filename": "luciexe/host/host.go",
         "patchSetId": 1
