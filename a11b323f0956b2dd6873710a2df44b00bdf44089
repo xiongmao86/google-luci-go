@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d7859d_fecf2c49",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "super nit: del one space",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 19
+      },
+      "revId": "a11b323f0956b2dd6873710a2df44b00bdf44089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e545ae69_ee6d2503",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 8
+      },
+      "revId": "a11b323f0956b2dd6873710a2df44b00bdf44089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49799d81_2d08e53e",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "this can be simpler, since there\u0027s no need creating empty slice (nil is an empty slice)\n\n```\n\ttoReport :\u003d make(map[pb.CustomBuildMetricBase][]*pb.BuilderConfig_CustomBuildMetric)\n\tfor _, cm :\u003d range b.CustomMetrics {\n\t\tif _, ok :\u003d bases[cm.Base]; ok {\n\t\t\ttoReport[cm.Base] \u003d append(toReport[cm.Base], cm.Metric)\n\t\t}\n\t}\n\treturn toReport\n```\n\nAnd use `len(toReport) !\u003d 0` instead of `needToReport` (because it will be empty now if there\u0027s nothing to report).",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 30
+      },
+      "revId": "a11b323f0956b2dd6873710a2df44b00bdf44089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3469c94_bbba3bfe",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "should we warn here, since we are skipping reporting metrics that were defined in the build? Is it due to config changes between the build is created and the metric is reported?",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 8
+      },
+      "revId": "a11b323f0956b2dd6873710a2df44b00bdf44089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a68568a_5517e34c",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "can warn here too (in fact, maybe `hasCMs` is unnecessary and we can just go through `range toReport` loop with empty `metrics` and let it naturally discover that there\u0027s nothing to report, to have only one early exit code path, since this situation is rare and the loop is likely very short anyway)",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 461,
+        "endChar": 8
+      },
+      "revId": "a11b323f0956b2dd6873710a2df44b00bdf44089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ab5555_cba663f0",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "This is not very good... Ideally transitive errors when reading a build from datastore should not result in missing metrics. They should result in a retry of the whole activity that emits the event. Though it is probably too hard to implement correctly at this point, so whatever.",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 2
+      },
+      "revId": "a11b323f0956b2dd6873710a2df44b00bdf44089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8054eba3_3eccbc6e",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "this does nothing, just use nil aka `var metricFields []*Report`. Also nit: name it `reports`.",
+      "range": {
+        "startLine": 470,
+        "startChar": 17,
+        "endLine": 470,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3d59c786_124b559c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/metrics/custom.go",
+              "range": {
+                "startLine": 470,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": "\tvar metricFields []*Report\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a11b323f0956b2dd6873710a2df44b00bdf44089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

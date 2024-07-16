@@ -157,6 +157,30 @@
       },
       "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd37050_2c40cb0b",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T21:47:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6cdc0322_8f60c7d1",
+      "range": {
+        "startLine": 428,
+        "startChar": 17,
+        "endLine": 428,
+        "endChar": 24
+      },
+      "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
