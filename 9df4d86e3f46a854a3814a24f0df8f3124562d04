@@ -67,6 +67,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baa6581d_4d8a53f1",
+        "filename": "buildbucket/appengine/internal/metrics/build_events.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T18:28:04Z",
+      "side": 1,
+      "message": "how about making the API be \"a batch\" API. A single call dispatches a bunch of custom metrics at once (and this batch gets filtered and propagates all the way down to `cms.Report`, which now will take a list of `[]*Report`:\n\n```\ncustom :\u003d map[...]any{\n  pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED: int64(1),\n  pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS: cycleD,\n}\nif b.Proto.StartTime !\u003d nil {\n  custom[pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS] \u003d runD\n}\nreportToCustomMetrics(ctx, b, custom)\n```\n\nI think this will make this code more modular and readable and would allow to more easy implement future optimizations (functions working on a batch see all necessary details at once). \n\nIt also slightly improves \"consistency\": all metrics due to a build event are always reported in the same flush (if we make batched cms.Report, which will always dump the entire batch under a lock). It doesn\u0027t matter much, but nice to have.",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12a4435_2578f1b4",
         "filename": "buildbucket/appengine/internal/metrics/custom.go",
         "patchSetId": 10
