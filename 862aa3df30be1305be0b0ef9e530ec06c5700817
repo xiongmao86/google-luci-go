@@ -301,6 +301,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc45ea6_5a7efe00",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-16T05:38:09Z",
+      "side": 1,
+      "message": "I tested this with 5-8MB artifact. I don\u0027t see significant performance difference between 1 regex match and 3 regex match.  \nSo I think keep it as 3 regex match is fine. \n\nhttps://docs.google.com/spreadsheets/d/181Zte9bzR5VoREe6bxVLHNTJ4mPplDf2vhQ8bgrbJjQ/edit?usp\u003dsharing",
+      "parentUuid": "2f9fdd94_1f52ec54",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "977faf68_0059c4ae",
@@ -409,6 +433,30 @@
       "side": 1,
       "message": "\u003e I agree. We should limit the size here. The current query returns at most 100 * 3 artifacts, which is at most 3GB. \n\nI think this may lead to OOO as well if we hold everything to memory.\n\n\u003e Put character limit inside regex might work, but it has a upperbound of 1000 character\nIs it the BigQuery limit?",
       "parentUuid": "837daeb6_09a27982",
+      "range": {
+        "startLine": 192,
+        "startChar": 57,
+        "endLine": 192,
+        "endChar": 103
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0a34f7_92df633d",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-16T05:38:09Z",
+      "side": 1,
+      "message": "I\u0027ve updated the query to restrict each match field to be less than 10KiB. Thus we have at most 300 * 10kib ~ 3MiB in memory. \n\nThis is the error I see when I put {1, 10,000} in regex. I think it comes from BigQuery. \nhttps://screenshot.googleplex.com/5USc96eKfCLAYog",
+      "parentUuid": "2f1b36c8_2d88f576",
       "range": {
         "startLine": 192,
         "startChar": 57,
