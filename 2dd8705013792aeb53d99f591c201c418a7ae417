@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d22189_945363bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-16T17:49:11Z",
+      "side": 1,
+      "message": "LGTM w/ a couple questions. I assume they\u0027ll get cleared with follow-up CLs.",
+      "revId": "2dd8705013792aeb53d99f591c201c418a7ae417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6b581f_d9c94c9e",
+        "filename": "swarming/server/scan/bots_dimensions_aggregator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-16T17:49:11Z",
+      "side": 1,
+      "message": "In this CL I think the map is only saved in datastore, and has not been cached in memory. I assume that will happen in a follow-up CL?",
+      "range": {
+        "startLine": 128,
+        "startChar": 32,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a239342e_1c3ab45b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/bots_dimensions_aggregator.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "\t// nothing has changed reduces cache thrashing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2dd8705013792aeb53d99f591c201c418a7ae417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f1cab5_728cebc3",
+        "filename": "swarming/server/scan/bots_dimensions_aggregator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-16T17:49:11Z",
+      "side": 1,
+      "message": "Will these dimensions be handled specially or skipped in GetBotDimensions?",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ad2ac83_3a12f2a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/bots_dimensions_aggregator.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\t// TODO(vadimsh): Consider handling these dimensions specially in\n\t\t// GetBotDimensions.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2dd8705013792aeb53d99f591c201c418a7ae417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
