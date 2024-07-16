@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "950c29bb_088e3f06",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T01:23:04Z",
+      "side": 1,
+      "message": "Added workDir here (and related other functions) to specify input directory.",
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8627f67a_7ef91101",
@@ -42,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f667c050_9f9874c5",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T01:23:04Z",
+      "side": 1,
+      "message": "Updated. Minor change in cas to allow specifying workdir.",
+      "parentUuid": "8627f67a_7ef91101",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a70156f8_d1e737fb",
@@ -73,6 +114,24 @@
           ]
         }
       ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92df3916_287ce84d",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T01:23:04Z",
+      "side": 1,
+      "message": "Yes. Otherwise it will be blocked. Or maybe we can use a channel with size but the update will still have to wait until `host.Run` returned. WDYT?",
+      "parentUuid": "a70156f8_d1e737fb",
       "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -114,6 +173,30 @@
           ]
         }
       ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a80175_60abf6de",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T01:23:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "dc469e4c_eb929132",
+      "range": {
+        "startLine": 213,
+        "startChar": 17,
+        "endLine": 213,
+        "endChar": 52
+      },
       "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6787d45f_d4c4b5de",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T01:23:04Z",
+      "side": 1,
+      "message": "hmmm right...so the problem here is spy agent will always return its version of build at the end of `host.Run`. This means direct modification for `bbpb.Build` will be overwritten by the last build from spy agent. Do you have any suggestion? Is there a way we can work with butler to send back an updated `bbpb.Build`?",
+      "parentUuid": "faffc86e_418dbeb8",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea01d928_6bd8dbe6",
         "filename": "luciexe/host/host.go",
         "patchSetId": 1
@@ -250,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef06ae5_f1f02777",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T01:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea01d928_6bd8dbe6",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609bb1f1_98a188ac",
@@ -287,6 +418,30 @@
           ]
         }
       ],
+      "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0df997_97a91b34",
+        "filename": "luciexe/host/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-16T01:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609bb1f1_98a188ac",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 41
+      },
       "revId": "502e76f68898d7eee9c20f76f46003c8fa7cb483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
