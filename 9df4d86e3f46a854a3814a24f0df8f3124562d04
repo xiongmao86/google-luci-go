@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb34269_9b488cad",
+        "filename": "buildbucket/appengine/internal/buildcron/expired_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-16T00:32:50Z",
+      "side": 1,
+      "message": "\u003e ugly and somewhat unexpected :( \n\nThis was added in https://crrev.com/c/5631983 because cel treats enums as ints.\n\n\u003e \n\u003e I feel like we may need to expose a debug API that exposes evaluation of CEL expressions against BB builds, to allow users to directly experiment with this stuff without submitting configs and then fishing through Monarch streams.\n\u003e \n\u003e Maybe some kind of a \"preview\" that takes CustomBuildMetric and a build number and returns what monitoring metrics would be reported for that build and this CustomBuildMetric config.\n\nYeah I also thought about providing a way to evaluate CEL expressions, but a preview seems to be better. I\u0027ll add it in a follow-up CL",
+      "parentUuid": "5ceb5e9b_6e69c523",
+      "range": {
+        "startLine": 254,
+        "startChar": 39,
+        "endLine": 254,
+        "endChar": 48
+      },
+      "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12a4435_2578f1b4",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-15T20:41:19Z",
       "side": 1,
       "message": "This seems to load a bunch of entities (including heavy BuildSteps) from datastore. For BuildCompleted, all these entities will be loaded 3 times in a row. I wonder if it is a big deal and we should optimize (e.g. by changing reportToCustomMetrics API to accept a pre-populated proto) or we can ignore this.\n\nAnother (less trivial) potential optimization is to examine CEL expressions and construct the mask based on what fields CEL actually reads. Then if CEL doesn\u0027t read e.g. input properties, they won\u0027t be fetched from datastore either.\n\nAlso, do we actually allow navigating through steps in CELs?",
+      "range": {
+        "startLine": 428,
+        "startChar": 17,
+        "endLine": 428,
+        "endChar": 24
+      },
+      "revId": "9df4d86e3f46a854a3814a24f0df8f3124562d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdc0322_8f60c7d1",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-16T00:32:50Z",
+      "side": 1,
+      "message": "\u003e This seems to load a bunch of entities (including heavy BuildSteps) from datastore. For BuildCompleted, all these entities will be loaded 3 times in a row. I wonder if it is a big deal and we should optimize (e.g. by changing reportToCustomMetrics API to accept a pre-populated proto) or we can ignore this.\n\nDone\n\u003e \n\u003e Another (less trivial) potential optimization is to examine CEL expressions and construct the mask based on what fields CEL actually reads. Then if CEL doesn\u0027t read e.g. input properties, they won\u0027t be fetched from datastore either.\n\nAdded a TODO for now. Will do it in a follow-up CL.\n\u003e \n\u003e Also, do we actually allow navigating through steps in CELs?\n\nYes. Users can do things like `build.steps.exists(s, s.name\u003d\u003d\"compile\")`.",
+      "parentUuid": "e12a4435_2578f1b4",
       "range": {
         "startLine": 428,
         "startChar": 17,
