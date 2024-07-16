@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f1887b_7844c9c1",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-16T00:19:54Z",
+      "side": 1,
+      "message": "Perhaps remove this one? We only search up to 7 days and by the time this goes to prod, all artifacts should have test_variant_hash.",
+      "revId": "081a36de7658cf50b06ad57df9f8b1b6c2a3e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -279,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f9fdd94_1f52ec54",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-16T00:19:54Z",
+      "side": 1,
+      "message": "\u003e  If we return them as a whole we still need to do regex match to find the match in go. I think there are very little peformance improvement we can get here.\n\nI think the performance can potentially be significant (but it depends on how BigQuery implements it).\n\nIf we have an artifact with 10MB:\n- With the current approach, we will need to do regex match 3 times for the 10MB.\n- If we combine into 1 regex, we only need to do 1 regex match for 10MB, and returns the ~10KB (maybe a more for the context?) for the match, and do another regex match for the 10KB in Go. So it is ~3 times faster?",
+      "parentUuid": "7e70d39c_08e3f509",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "977faf68_0059c4ae",
         "filename": "resultdb/internal/artifacts/bqclient.go",
         "patchSetId": 9
@@ -373,6 +397,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f1b36c8_2d88f576",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-16T00:19:54Z",
+      "side": 1,
+      "message": "\u003e I agree. We should limit the size here. The current query returns at most 100 * 3 artifacts, which is at most 3GB. \n\nI think this may lead to OOO as well if we hold everything to memory.\n\n\u003e Put character limit inside regex might work, but it has a upperbound of 1000 character\nIs it the BigQuery limit?",
+      "parentUuid": "837daeb6_09a27982",
+      "range": {
+        "startLine": 192,
+        "startChar": 57,
+        "endLine": 192,
+        "endChar": 103
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4451589_3abc3360",
         "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
         "patchSetId": 9
@@ -436,6 +484,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0500fdd2_880bafcf",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-16T00:19:54Z",
+      "side": 1,
+      "message": "Oh, I always thought 1KB \u003d 1KiB \u003d 1024 bytes since I was a student. Thank you for correcting me 😊.",
+      "parentUuid": "e0ef54b6_23eadf55",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d69f3d8_34c21a72",
@@ -467,6 +539,24 @@
       "side": 1,
       "message": "This is implicitly tested in `truncate before and after is chinese` which is for testing `truncateMatchWithContext`. Do you think we still need unit test for `truncateString` function?",
       "parentUuid": "7d69f3d8_34c21a72",
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29ad551_ce0c2c2a",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-16T00:19:54Z",
+      "side": 1,
+      "message": "I suspected that test tests the truncation, but I was not sure, because I don\u0027t know how many bytes each characters take in \"之前之前之前\".\n\nPerhaps putting some explanation in the test may help in the readability (and maybe change the test name from \"truncate before and after is chinese\" to \"truncation should not happen in the middle of a run\" to specify the purpose of the test)?",
+      "parentUuid": "8134b3ef_b2d03090",
       "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
