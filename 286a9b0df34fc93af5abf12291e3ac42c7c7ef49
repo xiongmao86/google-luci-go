@@ -22,6 +22,47 @@
       },
       "revId": "286a9b0df34fc93af5abf12291e3ac42c7c7ef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31df0309_9f086f90",
+        "filename": "swarming/server/model/aggregation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-16T17:48:08Z",
+      "side": 1,
+      "message": "Do we need to store the LastUpdate here? It\u0027s already in BotsDimensionsAggregationInfo.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "18ea75f6_48f87d9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/model/aggregation.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "286a9b0df34fc93af5abf12291e3ac42c7c7ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
