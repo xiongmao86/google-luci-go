@@ -85,16 +85,11 @@ func (cs *ConditionsSet) addCond(cond *realmsconf.Condition) error {
 	}
 
 	norm := &protocol.Condition{}
-	var attr string
-
-	if cond.GetRestrict() != nil {
-		condValues := make([]string, len(cond.GetRestrict().GetValues()))
-		copy(condValues, cond.GetRestrict().GetValues())
-		condSet := stringset.NewFromSlice(condValues...)
-		attr = cond.GetRestrict().GetAttribute()
+	if restrictCond := cond.GetRestrict(); restrictCond != nil {
+		condSet := stringset.NewFromSlice(restrictCond.GetValues()...)
 		norm.Op = &protocol.Condition_Restrict{
 			Restrict: &protocol.Condition_AttributeRestriction{
-				Attribute: attr,
+				Attribute: restrictCond.GetAttribute(),
 				Values:    condSet.ToSortedSlice(),
 			},
 		}
@@ -408,7 +403,7 @@ func parents(realm *realmsconf.Realm) []string {
 	if realm.GetName() == realms.RootRealm {
 		return nil
 	}
-	pRealms := []string{}
+	pRealms := make([]string, 0, len(realm.Extends)+1)
 	pRealms = append(pRealms, realms.RootRealm)
 	for _, name := range realm.Extends {
 		if name != realms.RootRealm {
