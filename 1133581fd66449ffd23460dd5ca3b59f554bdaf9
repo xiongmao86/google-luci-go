@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ecca85_58d09786",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-07-16T07:13:20Z",
+      "side": 1,
+      "message": "nit: https://go.dev/wiki/CodeReviewComments#variable-names\n\nThe context of this variable is clear and probably doesn\u0027t need such a long name.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6bf6a704_bab549a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/internal/realmsinternals/expansion.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\tif restrict :\u003d cond.GetRestrict(); restrict !\u003d nil {\n\t\tcondSet :\u003d stringset.NewFromSlice(restrict.GetValues()...)\n"
+            },
+            {
+              "path": "auth_service/internal/realmsinternals/expansion.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tAttribute: restrict.GetAttribute(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1133581fd66449ffd23460dd5ca3b59f554bdaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
