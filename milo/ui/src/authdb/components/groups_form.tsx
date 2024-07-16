@@ -35,7 +35,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { useState, useEffect, createRef } from 'react';
 import { GroupsFormList, FormListElement } from '@/authdb/components/groups_form_list';
 import { GroupsFormListReadonly } from '@/authdb/components/groups_form_list_readonly';
-import { AuthGroup, UpdateGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+import { AuthGroup, UpdateGroupRequest, DeleteGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 
 interface GroupsFormProps {
     name: string;
@@ -93,7 +93,8 @@ export function GroupsForm({ name } : GroupsFormProps) {
   const [showDescriptionEdit, setShowDescriptionEdit] = useState<boolean>();
   const [isExternal, setIsExternal] = useState<boolean>();
   const [successEditedGroup, setSuccessEditedGroup] = useState<boolean>();
-  const [errorEditedGroup, setErrorEditedGroup] = useState<boolean>();
+  const [errorMessage, setErrorMessage] = useState<string>();
+  const [showErrorMessage, setShowErrorMessage] = useState<boolean>();
   const [disableSubmit, setDisableSubmit] = useState<boolean>();
   const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>();
   const membersRef = createRef<FormListElement>();
@@ -112,10 +113,20 @@ export function GroupsForm({ name } : GroupsFormProps) {
       subgroupsRef.current?.changeItems(response?.nested as string[]);
     },
     onError: () => {
-      setErrorEditedGroup(true);
+      setErrorMessage('Error editing group');
+      setShowErrorMessage(true);
     },
     onSettled: () => {
       setDisableSubmit(false);
+    }
+  })
+  
+  const deleteMutation = useMutation({
+    mutationFn: (request: DeleteGroupRequest) => {
+      return client.DeleteGroup(request);
+    },
+    onError: () => {
+      setErrorMessage('Error deleting group')
     }
   })
 
@@ -148,7 +159,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
     const setReadonlyMode = () => {
       setDescriptionMode(false);
       setOwnersMode(false);
-      setErrorEditedGroup(false);
+      setShowErrorMessage(false);
       setSuccessEditedGroup(false);
     }
     const changeDescriptionMode = () => {
@@ -218,6 +229,7 @@ export function GroupsForm({ name } : GroupsFormProps) {
     const deleteGroup = () => {
       //TODO: do api call.
       setOpenDeleteDialog(false);
+      deleteMutation.mutate({'name': name, 'etag': etag || ''});
     }
     
     const handleDeleteDialogClose = () => {
@@ -317,8 +329,8 @@ export function GroupsForm({ name } : GroupsFormProps) {
               {successEditedGroup &&
               <Alert severity="success">Group updated</Alert>
               }
-              {errorEditedGroup &&
-              <Alert severity="error">Error editing group</Alert>
+              {showErrorMessage &&
+              <Alert severity="error">{errorMessage}</Alert>
               }
             </div>
             </>
