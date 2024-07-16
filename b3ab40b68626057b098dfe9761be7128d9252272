@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877cdc3a_438cc6a3",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-07-16T07:31:16Z",
+      "side": 1,
+      "message": "nit: short vars. Maybe ck ?",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65f727ef_ec06e93b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/internal/realmsinternals/expansion.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\tck :\u003d conditionKey(norm)\n"
+            },
+            {
+              "path": "auth_service/internal/realmsinternals/expansion.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\tif condTup, ok :\u003d cs.normalized[ck]; ok {\n"
+            },
+            {
+              "path": "auth_service/internal/realmsinternals/expansion.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\tcs.normalized[ck] \u003d \u0026conditionMapTuple{norm, idx}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3ab40b68626057b098dfe9761be7128d9252272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
