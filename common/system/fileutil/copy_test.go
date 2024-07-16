@@ -24,6 +24,76 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 )
 
+func TestCopy(t *testing.T) {
+	t.Parallel()
+	srcDir, destDir := t.TempDir(), t.TempDir()
+	const fileContent = "some file content\n"
+
+	srcFile, err := os.CreateTemp(srcDir, "src-*")
+	assert.That(t, err, should.ErrLike(nil))
+	_, err = srcFile.WriteString(fileContent)
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, srcFile.Chmod(0o777), should.ErrLike(nil))
+
+	t.Run("dest is file", func(t *testing.T) {
+		destFile, err := os.CreateTemp(destDir, "dest-*")
+		assert.That(t, err, should.ErrLike(nil))
+		dest := destFile.Name()
+		assert.That(t, os.Remove(dest), should.ErrLike(nil))
+
+		retDest, err := Copy(srcFile.Name(), dest, false)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, retDest, should.Equal(dest))
+		content, err := os.ReadFile(dest)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, string(content), should.Equal(fileContent))
+		info, err := os.Stat(dest)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, info.Mode().Perm(), should.Equal(fs.FileMode(0o777)))
+	})
+
+	t.Run("dest is directory", func(t *testing.T) {
+		dest, err := Copy(srcFile.Name(), destDir, false)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, dest, should.Equal(filepath.Join(destDir, filepath.Base(srcFile.Name()))))
+		content, err := os.ReadFile(dest)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, string(content), should.Equal(fileContent))
+		info, err := os.Stat(dest)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, info.Mode().Perm(), should.Equal(fs.FileMode(0o777)))
+	})
+
+	t.Run("symlink", func(t *testing.T) {
+		symlink := srcFile.Name() + "_link"
+		assert.That(t, os.Symlink(srcFile.Name(), symlink), should.ErrLike(nil))
+		t.Run("follow symlink", func(t *testing.T) {
+			dest, err := Copy(symlink, filepath.Join(destDir, "dest-follow-symlink"), true)
+			assert.That(t, err, should.ErrLike(nil))
+
+			destInfo, err := os.Lstat(dest)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, isSymlink(destInfo.Mode()), should.BeFalse)
+			content, err := os.ReadFile(dest)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, string(content), should.Equal(fileContent))
+			assert.That(t, destInfo.Mode().Perm(), should.Equal(fs.FileMode(0o777)))
+		})
+
+		t.Run("not follow symlink", func(t *testing.T) {
+			dest, err := Copy(symlink, filepath.Join(destDir, "dest-not-follow-symlink"), false)
+			assert.That(t, err, should.ErrLike(nil))
+
+			destInfo, err := os.Lstat(dest)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, isSymlink(destInfo.Mode()), should.BeTrue)
+			resolved, err := os.Readlink(dest)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, resolved, should.Equal(srcFile.Name()))
+		})
+	})
+}
+
 func TestCopyFile(t *testing.T) {
 	t.Parallel()
 	srcDir, destDir := t.TempDir(), t.TempDir()
@@ -113,5 +183,56 @@ func TestCopyFile(t *testing.T) {
 		assert.Loosely(t,
 			CopyFile(srcFile.Name(), srcFile.Name(), false),
 			should.ErrLike(ErrSameFile))
+	})
+}
+
+func TestCopyPerm(t *testing.T) {
+	t.Parallel()
+	tempDir := t.TempDir()
+
+	srcFile, err := os.CreateTemp(tempDir, "src-*")
+	assert.That(t, err, should.ErrLike(nil))
+	assert.That(t, srcFile.Chmod(0o744), should.ErrLike(nil))
+
+	t.Run("copy perm", func(t *testing.T) {
+		destFile, err := os.CreateTemp(tempDir, "dest-*")
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, destFile.Chmod(0o777), should.ErrLike(nil))
+
+		assert.That(t, CopyPerm(srcFile.Name(), destFile.Name(), true), should.ErrLike(nil))
+		info, err := destFile.Stat()
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, info.Mode().Perm(), should.Equal(fs.FileMode(0744)))
+	})
+
+	t.Run("symlink", func(t *testing.T) {
+		symlink := srcFile.Name() + "_link"
+		assert.That(t, os.Symlink(srcFile.Name(), symlink), should.ErrLike(nil))
+
+		t.Run("follow symlink", func(t *testing.T) {
+			destFile, err := os.CreateTemp(tempDir, "dest-*")
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, destFile.Chmod(0o777), should.ErrLike(nil))
+			destSymLink := destFile.Name() + "_link"
+			assert.That(t, os.Symlink(destFile.Name(), destSymLink), should.ErrLike(nil))
+
+			assert.That(t, CopyPerm(symlink, destSymLink, true), should.ErrLike(nil))
+			assert.That(t, err, should.ErrLike(nil))
+			info, err := os.Stat(destFile.Name())
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, info.Mode().Perm(), should.Equal(fs.FileMode(0o744)))
+		})
+
+		t.Run("not follow symlink", func(t *testing.T) {
+			destFile, err := os.CreateTemp(tempDir, "dest-*")
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, destFile.Chmod(0o777), should.ErrLike(nil))
+
+			assert.That(t, CopyPerm(symlink, destFile.Name(), false), should.ErrLike(nil))
+			assert.That(t, err, should.ErrLike(nil))
+			info, err := os.Stat(destFile.Name())
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, info.Mode().Perm(), should.Equal(fs.FileMode(0o777)))
+		})
 	})
 }
