@@ -63,6 +63,30 @@
       ],
       "revId": "286a9b0df34fc93af5abf12291e3ac42c7c7ef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5299f0_463a4490",
+        "filename": "swarming/server/model/aggregation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-16T18:15:27Z",
+      "side": 1,
+      "message": "Yes, that way the initial entity can be loaded with a single Get instead of two Gets. It also somewhat simplifies debugging when looking at the entity in Cloud console UI.",
+      "parentUuid": "31df0309_9f086f90",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "286a9b0df34fc93af5abf12291e3ac42c7c7ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
