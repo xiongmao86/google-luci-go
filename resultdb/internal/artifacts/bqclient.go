@@ -35,6 +35,7 @@ import (
 
 type BQClient interface {
 	ReadTestArtifactGroups(ctx context.Context, opts ReadTestArtifactGroupsOpts) (groups []*TestArtifactGroup, nextPageToken string, err error)
+	ReadTestArtifacts(ctx context.Context, opts ReadTestArtifactsOpts) (rows []*MatchingArtifact, nextPageToken string, err error)
 }
 
 // NewClient creates a new client for reading text_artifacts table.
@@ -254,6 +255,123 @@ func (c *Client) ReadTestArtifactGroups(ctx context.Context, opts ReadTestArtifa
 	if opts.Limit != 0 && len(results) == int(opts.Limit) {
 		lastGroup := results[len(results)-1]
 		nextPageToken = pagination.Token(fmt.Sprint(lastGroup.MaxPartitionTime.Unix()), lastGroup.TestID, lastGroup.VariantHash, lastGroup.ArtifactID)
+	}
+	return results, nextPageToken, nil
+}
+
+var readTestArtifactsTmpl = template.Must(template.New("").Parse(`
+	SELECT
+		invocation_id as InvocationID,
+		result_id as ResultID,
+		partition_time as PartitionTime,
+		test_status as TestStatus,
+		REGEXP_EXTRACT(content, @searchRegex) AS Match,
+		REGEXP_EXTRACT(content, @searchContextBeforeRegex) AS MatchWithContextBefore,
+		REGEXP_EXTRACT(content, @searchContextAfterRegex) AS MatchWithContextAfter
+	FROM text_artifacts
+	WHERE project = @project
+		AND test_id = @testID
+		AND artifact_id = @artifactID
+	{{if .pagination}}
+		AND (
+			UNIX_SECONDS(partition_time) < @afterPartitionTimeUnix
+			OR (UNIX_SECONDS(partition_time) < @afterPartitionTimeUnix AND invocation_id > @afterInvocationID)
+			OR (UNIX_SECONDS(partition_time) < @afterPartitionTimeUnix AND invocation_id = @afterInvocationID AND result_id > @afterResultID)
+		)
+	{{end}}
+	ORDER BY partition_time DESC, invocation_id, result_id
+	LIMIT @limit
+`))
+
+func generateReadTestArtifactsQuery(opts ReadTestArtifactsOpts) (string, error) {
+	var b bytes.Buffer
+	err := readTestArtifactsTmpl.ExecuteTemplate(&b, "", map[string]any{
+		"pagination": opts.PageToken != "",
+	})
+	if err != nil {
+		return "", errors.Annotate(err, "execute template").Err()
+	}
+	return b.String(), nil
+}
+
+func parseReadTestArtifactsPageToken(pageToken string) (afterPartitionTime int, afterInvocationID, afterResultID string, err error) {
+	tokens, err := pagination.ParseToken(pageToken)
+	if err != nil {
+		return 0, "", "", err
+	}
+
+	if len(tokens) != 3 {
+		return 0, "", "", pagination.InvalidToken(errors.Reason("expected 3 components, got %d", len(tokens)).Err())
+	}
+
+	afterPartitionTime, err = strconv.Atoi(tokens[0])
+	if err != nil {
+		return 0, "", "", pagination.InvalidToken(errors.Reason("expect the first page_token component to be an integer").Err())
+	}
+	return afterPartitionTime, tokens[1], tokens[2], nil
+}
+
+type ReadTestArtifactsOpts struct {
+	Project      string
+	SearchString *pb.ArtifactContentMatcher
+	TestID       string
+	ArtifactID   string
+	StartTime    time.Time
+	EndTime      time.Time
+	SubRealms    []string
+	Limit        int
+	PageToken    string
+}
+
+func (c *Client) ReadTestArtifacts(ctx context.Context, opts ReadTestArtifactsOpts) (rows []*MatchingArtifact, nextPageToken string, err error) {
+	var afterPartitionTimeUnix int
+	var afterInvocationID, afterResultID string
+	if opts.PageToken != "" {
+		afterPartitionTimeUnix, afterInvocationID, afterResultID, err = parseReadTestArtifactsPageToken(opts.PageToken)
+		if err != nil {
+			return nil, "", nil
+		}
+	}
+	query, err := generateReadTestArtifactsQuery(opts)
+	if err != nil {
+		return nil, "", err
+	}
+	q := c.client.Query(query)
+	q.DefaultDatasetID = "internal"
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "project", Value: opts.Project},
+		{Name: "testID", Value: opts.TestID},
+		{Name: "artifactIDPrefix", Value: opts.ArtifactID},
+		{Name: "searchRegex", Value: regexPattern(opts.SearchString)},
+		{Name: "searchContextBeforeRegex", Value: fmt.Sprintf("(?:\\r\\n|\\r|\\n)?(.*(?:\\r\\n|\\r|\\n)?.*)%s", regexPattern(opts.SearchString))},
+		{Name: "searchContextAfterRegex", Value: fmt.Sprintf("%s(.*(?:\\r\\n|\\r|\\n)?.*)(?:\\r\\n|\\r|\\n)?", regexPattern(opts.SearchString))},
+		{Name: "startTime", Value: opts.StartTime},
+		{Name: "endTime", Value: opts.EndTime},
+		{Name: "subRealms", Value: opts.SubRealms},
+		{Name: "limit", Value: opts.Limit},
+		{Name: "afterPartitionTimeUnix", Value: afterPartitionTimeUnix},
+		{Name: "afterInvocationID", Value: afterInvocationID},
+		{Name: "afterResultID", Value: afterResultID},
+	}
+	it, err := q.Read(ctx)
+	if err != nil {
+		return nil, "", errors.Annotate(err, "running query").Err()
+	}
+	results := []*MatchingArtifact{}
+	for {
+		row := &MatchingArtifact{}
+		err := it.Next(row)
+		if errors.Is(err, iterator.Done) {
+			break
+		}
+		if err != nil {
+			return nil, "", errors.Annotate(err, "obtain next test matching artifact row").Err()
+		}
+		results = append(results, row)
+	}
+	if opts.Limit != 0 && len(results) == int(opts.Limit) {
+		last := results[len(results)-1]
+		nextPageToken = pagination.Token(fmt.Sprint(last.PartitionTime.Unix()), last.InvocationID, last.ResultID)
 	}
 	return results, nextPageToken, nil
 }

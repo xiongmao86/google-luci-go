@@ -69,7 +69,7 @@ func TestQueryTestVariantArtifactGroups(t *testing.T) {
 					},
 				},
 			}, "next_page_token", nil
-		})
+		}, nil)
 		rdbSvr := pb.DecoratedResultDB{
 			Service: &resultDBServer{
 				artifactBQClient: mockBQClient,
