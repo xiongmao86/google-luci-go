@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4cb25f9_fd6aa559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-16T05:36:20Z",
+      "side": 1,
+      "message": "It\u0027d be good if the delete button was only shown to those that have the correct permissions, but that can be in another CL if you prefer.",
+      "revId": "6012cbcb3b145dc24ac25565822ed24afde5c15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45852e42_2f25320b",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-16T05:36:20Z",
+      "side": 1,
+      "message": "Depending on your approach for new groups being created (and also unit test setup), you could make this property optional and set the default to be `{} \u003d\u003e {}` or something like that. Up to you.",
+      "revId": "6012cbcb3b145dc24ac25565822ed24afde5c15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
