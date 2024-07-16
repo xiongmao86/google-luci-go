@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "170733af_3c084085",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-16T05:24:45Z",
+      "side": 1,
+      "message": "added a fn in props to set the selected group back to the first one same as v2",
+      "parentUuid": "c8ae6d25_e92d9af9",
+      "revId": "c1773a11f2ae5265aaf73de67ba60d166f61c273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6dd506d_c503060d",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-16T05:02:09Z",
       "side": 1,
       "message": "Do you need a separate boolean for this, or could you just check if `errorMessage` is truthy?\n\nThen instead of using `setShowErrorMesssage(false)`, you could use `setErrorMessage(\"\")`.",
+      "revId": "c1773a11f2ae5265aaf73de67ba60d166f61c273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088088f4_6d85100d",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-16T05:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6dd506d_c503060d",
       "revId": "c1773a11f2ae5265aaf73de67ba60d166f61c273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
