@@ -69,6 +69,24 @@
       "message": "FYI. I am working on improve the code repetition here.",
       "revId": "081a36de7658cf50b06ad57df9f8b1b6c2a3e179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0feb8557_691d4e7c",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-16T07:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b0d0b05_80f3c7f5",
+      "revId": "081a36de7658cf50b06ad57df9f8b1b6c2a3e179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

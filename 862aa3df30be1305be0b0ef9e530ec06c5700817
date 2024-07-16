@@ -633,6 +633,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbff39bd_b42b114c",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-16T07:56:09Z",
+      "side": 1,
+      "message": "Added more comments to that test.",
+      "parentUuid": "e29ad551_ce0c2c2a",
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1c9f2fd_882efa89",
