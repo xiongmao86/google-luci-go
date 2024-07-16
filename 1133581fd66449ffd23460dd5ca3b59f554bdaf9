@@ -50,6 +50,30 @@
       ],
       "revId": "1133581fd66449ffd23460dd5ca3b59f554bdaf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0009926a_de807618",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-16T07:50:09Z",
+      "side": 1,
+      "message": "Done. Will submit in the morning though.",
+      "parentUuid": "b9ecca85_58d09786",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 16
+      },
+      "revId": "1133581fd66449ffd23460dd5ca3b59f554bdaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
