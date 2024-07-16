@@ -467,6 +467,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6b1a07_c2255f94",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-16T06:11:01Z",
+      "side": 1,
+      "message": "I think Bigquery uses re2 (https://screenshot.googleplex.com/3GidJimuVozc98U) and the syntax rejects count \u003e 1000 (https://screenshot.googleplex.com/63cPeo6rB6PA6xg)",
+      "parentUuid": "6b0a34f7_92df633d",
+      "range": {
+        "startLine": 192,
+        "startChar": 57,
+        "endLine": 192,
+        "endChar": 103
+      },
+      "revId": "862aa3df30be1305be0b0ef9e530ec06c5700817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4451589_3abc3360",
