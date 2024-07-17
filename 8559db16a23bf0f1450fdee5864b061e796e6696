@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bceb7d4_e6889f39",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T18:27:53Z",
+      "side": 1,
+      "message": "I really don\u0027t like this message name but I don\u0027t have a better alternative. Suggestion welcome.",
+      "range": {
+        "startLine": 668,
+        "startChar": 8,
+        "endLine": 668,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e9ccfc44_1df476f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 500,
+                "startChar": 0,
+                "endLine": 501,
+                "endChar": 0
+              },
+              "replacement": "  repeated CustomMetric custom_metrics \u003d 40;\n"
+            },
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 648,
+                "startChar": 0,
+                "endLine": 649,
+                "endChar": 0
+              },
+              "replacement": "// A CustomMetricBase tells the base metric of a given custom metric.\n"
+            },
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 653,
+                "startChar": 0,
+                "endLine": 664,
+                "endChar": 0
+              },
+              "replacement": "enum CustomMetricBase {\n  CUSTOM_METRIC_BASE_UNSET \u003d 0;\n  CUSTOM_METRIC_BASE_CREATED \u003d 1;\n  CUSTOM_METRIC_BASE_STARTED \u003d 2;\n  CUSTOM_METRIC_BASE_COMPLETED \u003d 3;\n  CUSTOM_METRIC_BASE_CYCLE_DURATIONS \u003d 4;\n  CUSTOM_METRIC_BASE_RUN_DURATIONS \u003d 5;\n  CUSTOM_METRIC_BASE_SCHEDULING_DURATIONS \u003d 6;\n  CUSTOM_METRIC_BASE_MAX_AGE_SCHEDULED \u003d 7;\n  CUSTOM_METRIC_BASE_COUNT \u003d 8;\n  CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT \u003d 9;\n"
+            },
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 666,
+                "startChar": 0,
+                "endLine": 667,
+                "endChar": 0
+              },
+              "replacement": "// CustomMetric contains information on what and how to populate\n"
+            },
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 668,
+                "startChar": 0,
+                "endLine": 669,
+                "endChar": 0
+              },
+              "replacement": "message CustomMetric {\n"
+            },
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 740,
+                "startChar": 0,
+                "endLine": 741,
+                "endChar": 0
+              },
+              "replacement": "  CustomMetricBase base \u003d 4;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
