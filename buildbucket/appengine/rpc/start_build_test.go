@@ -156,7 +156,7 @@ func TestStartBuild(t *testing.T) {
 			CustomMetrics: []model.CustomMetric{
 				{
 					Base: base,
-					Metric: &pb.BuilderConfig_CustomBuildMetric{
+					Metric: &pb.CustomBuildMetric{
 						Name:       name,
 						Predicates: []string{`build.tags.get_value("os")!=""`},
 						Fields: map[string]string{

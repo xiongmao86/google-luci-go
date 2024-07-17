@@ -54,7 +54,7 @@ func setBuildCustomMetrics(b *model.Build, base pb.CustomBuildMetricBase, name s
 	b.CustomMetrics = []model.CustomMetric{
 		{
 			Base: base,
-			Metric: &pb.BuilderConfig_CustomBuildMetric{
+			Metric: &pb.CustomBuildMetric{
 				Name:       name,
 				Predicates: []string{`build.tags.get_value("os")!=""`},
 				Fields: map[string]string{
@@ -171,7 +171,7 @@ func TestBuildEvents(t *testing.T) {
 				b.CustomMetrics = []model.CustomMetric{
 					{
 						Base: base,
-						Metric: &pb.BuilderConfig_CustomBuildMetric{
+						Metric: &pb.CustomBuildMetric{
 							Name:       name,
 							Predicates: []string{`has(build.summary_markdown)`},
 							Fields: map[string]string{
