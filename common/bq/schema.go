@@ -200,8 +200,8 @@ func (c *SchemaConverter) description(file *descriptorpb.FileDescriptorProto, pt
 		description += truncMsg
 	}
 
-	// Append valid enum values.
-	if field, ok := ptr.(*descriptorpb.FieldDescriptorProto); ok && field.GetType() == descriptorpb.FieldDescriptorProto_TYPE_ENUM {
+	// Append valid enum values. If the description hasn't been truncated already
+	if field, ok := ptr.(*descriptorpb.FieldDescriptorProto); end == len(lines) && ok && field.GetType() == descriptorpb.FieldDescriptorProto_TYPE_ENUM {
 		_, obj, _ := descutil.Resolve(c.Desc, strings.TrimPrefix(field.GetTypeName(), "."))
 		if enum, ok := obj.(*descriptorpb.EnumDescriptorProto); ok {
 			names := make([]string, len(enum.Value))
@@ -212,8 +212,15 @@ func (c *SchemaConverter) description(file *descriptorpb.FileDescriptorProto, pt
 				description += "\n"
 			}
 			description += fmt.Sprintf("Valid values: %s.", strings.Join(names, ", "))
+
+                        if len(description) > fieldDescriptionMaxlength {
+                                // Need to truncate the description to fit
+                                description = description[:fieldDescriptionMaxlength]
+                                description += truncMsg
+                        }
 		}
 	}
+
 	return description
 }
 
