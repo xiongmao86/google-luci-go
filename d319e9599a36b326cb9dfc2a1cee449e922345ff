@@ -20,6 +20,82 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed318592_0d05d1d3",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T21:16:37Z",
+      "side": 1,
+      "message": "This docstring needs update?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "348a1f94_d82a6738",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/schema.go",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "// \"\\nValid values: \u003ccomma-separated enum member names\u003e\". If the description\n// is too long, it will be truncated and a \"...\" will be appended.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3df4d6_cf9d0a22",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T21:16:37Z",
+      "side": 1,
+      "message": "I think in this case we should just not add `Valid values: ...` at all.\n\nMaybe just use a temp variable (e.g. `valuesStr`) to keep the fmt.Sprintf(\"Valid values: %s.\", strings.Join(names, \", \") and only add it to description if `len(description) + len(valuesStr) \u003c fieldDescriptionMaxlength`",
+      "fixSuggestions": [
+        {
+          "fixId": "2667fd17_0777eaac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/schema.go",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tvaluesStr :\u003d fmt.Sprintf(\"Valid values: %s.\", strings.Join(names, \", \"))\n\t\t\tif len(description)+len(valuesStr) \u003c\u003d fieldDescriptionMaxlength {\n\t\t\t\tdescription +\u003d valuesStr\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d99ee13_14f894da",
         "filename": "common/bq/schema.go",
         "patchSetId": 1
