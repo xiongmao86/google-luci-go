@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d445f553_f422af5c",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-17T23:47:56Z",
+      "side": 1,
+      "message": "Is this something we want to do ourselves in the further? What\u0027s the benefit of doing this? Just for better performance?",
+      "revId": "68162fdc2dea8a9abaf64aabd65607e4ed048f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
