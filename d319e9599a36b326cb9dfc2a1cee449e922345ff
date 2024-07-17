@@ -16,6 +16,24 @@
       "message": "Consider logging that the message was truncated.",
       "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3145ae10_66ced4dc",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-07-17T21:13:35Z",
+      "side": 1,
+      "message": "to stdout?",
+      "parentUuid": "4d99ee13_14f894da",
+      "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
