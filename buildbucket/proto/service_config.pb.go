@@ -37,81 +37,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// A CustomBuildMetricBase tells the base metric of a given custom metric.
-//
-// Buildbucket will determine what to report to and the annotation for
-// a given CustomMetric, based on the specified metric base. Visit
-// http://shortn/_6bc0aXIouD to find all the supported metric bases.
-type CustomBuildMetricBase int32
-
-const (
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_UNSET                     CustomBuildMetricBase = 0
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED                   CustomBuildMetricBase = 1
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED                   CustomBuildMetricBase = 2
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED                 CustomBuildMetricBase = 3
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS           CustomBuildMetricBase = 4
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS             CustomBuildMetricBase = 5
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS      CustomBuildMetricBase = 6
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED         CustomBuildMetricBase = 7
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT                     CustomBuildMetricBase = 8
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT CustomBuildMetricBase = 9
-)
-
-// Enum value maps for CustomBuildMetricBase.
-var (
-	CustomBuildMetricBase_name = map[int32]string{
-		0: "CUSTOM_BUILD_METRIC_BASE_UNSET",
-		1: "CUSTOM_BUILD_METRIC_BASE_CREATED",
-		2: "CUSTOM_BUILD_METRIC_BASE_STARTED",
-		3: "CUSTOM_BUILD_METRIC_BASE_COMPLETED",
-		4: "CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS",
-		5: "CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS",
-		6: "CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS",
-		7: "CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED",
-		8: "CUSTOM_BUILD_METRIC_BASE_COUNT",
-		9: "CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT",
-	}
-	CustomBuildMetricBase_value = map[string]int32{
-		"CUSTOM_BUILD_METRIC_BASE_UNSET":                     0,
-		"CUSTOM_BUILD_METRIC_BASE_CREATED":                   1,
-		"CUSTOM_BUILD_METRIC_BASE_STARTED":                   2,
-		"CUSTOM_BUILD_METRIC_BASE_COMPLETED":                 3,
-		"CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS":           4,
-		"CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS":             5,
-		"CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS":      6,
-		"CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED":         7,
-		"CUSTOM_BUILD_METRIC_BASE_COUNT":                     8,
-		"CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT": 9,
-	}
-)
-
-func (x CustomBuildMetricBase) Enum() *CustomBuildMetricBase {
-	p := new(CustomBuildMetricBase)
-	*p = x
-	return p
-}
-
-func (x CustomBuildMetricBase) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (CustomBuildMetricBase) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_luci_buildbucket_proto_service_config_proto_enumTypes[0].Descriptor()
-}
-
-func (CustomBuildMetricBase) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_luci_buildbucket_proto_service_config_proto_enumTypes[0]
-}
-
-func (x CustomBuildMetricBase) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use CustomBuildMetricBase.Descriptor instead.
-func (CustomBuildMetricBase) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_luci_buildbucket_proto_service_config_proto_rawDescGZIP(), []int{0}
-}
-
 // Schema of settings.cfg file, a service config.
 type SettingsCfg struct {
 	state         protoimpl.MessageState
@@ -811,7 +736,7 @@ type CustomMetric struct {
 	// Metric field names.
 	//
 	// Each builder that uses this metric must specify how to populate each
-	// field's value in their configurations, see BuilderConfig.CustomBuildMetric.Fields.
+	// field's value in their configurations, see CustomBuildMetric.Fields.
 	//
 	// Must not have duplicates.
 	//
@@ -1647,39 +1572,11 @@ var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_rawDesc = [
 	0x75, 0x63, 0x6b, 0x65, 0x74, 0x2e, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x42, 0x75, 0x69, 0x6c,
 	0x64, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x42, 0x61, 0x73, 0x65, 0x48, 0x00, 0x52, 0x0a, 0x6d,
 	0x65, 0x74, 0x72, 0x69, 0x63, 0x42, 0x61, 0x73, 0x65, 0x42, 0x07, 0x0a, 0x05, 0x63, 0x6c, 0x61,
-	0x73, 0x73, 0x2a, 0xc8, 0x03, 0x0a, 0x15, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x42, 0x75, 0x69,
-	0x6c, 0x64, 0x4d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x42, 0x61, 0x73, 0x65, 0x12, 0x22, 0x0a, 0x1e,
-	0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42, 0x55, 0x49, 0x4c, 0x44, 0x5f, 0x4d, 0x45, 0x54,
-	0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45, 0x5f, 0x55, 0x4e, 0x53, 0x45, 0x54, 0x10, 0x00,
-	0x12, 0x24, 0x0a, 0x20, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42, 0x55, 0x49, 0x4c, 0x44,
-	0x5f, 0x4d, 0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45, 0x5f, 0x43, 0x52, 0x45,
-	0x41, 0x54, 0x45, 0x44, 0x10, 0x01, 0x12, 0x24, 0x0a, 0x20, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d,
-	0x5f, 0x42, 0x55, 0x49, 0x4c, 0x44, 0x5f, 0x4d, 0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41,
-	0x53, 0x45, 0x5f, 0x53, 0x54, 0x41, 0x52, 0x54, 0x45, 0x44, 0x10, 0x02, 0x12, 0x26, 0x0a, 0x22,
-	0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42, 0x55, 0x49, 0x4c, 0x44, 0x5f, 0x4d, 0x45, 0x54,
-	0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45, 0x5f, 0x43, 0x4f, 0x4d, 0x50, 0x4c, 0x45, 0x54,
-	0x45, 0x44, 0x10, 0x03, 0x12, 0x2c, 0x0a, 0x28, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42,
-	0x55, 0x49, 0x4c, 0x44, 0x5f, 0x4d, 0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45,
-	0x5f, 0x43, 0x59, 0x43, 0x4c, 0x45, 0x5f, 0x44, 0x55, 0x52, 0x41, 0x54, 0x49, 0x4f, 0x4e, 0x53,
-	0x10, 0x04, 0x12, 0x2a, 0x0a, 0x26, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42, 0x55, 0x49,
-	0x4c, 0x44, 0x5f, 0x4d, 0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45, 0x5f, 0x52,
-	0x55, 0x4e, 0x5f, 0x44, 0x55, 0x52, 0x41, 0x54, 0x49, 0x4f, 0x4e, 0x53, 0x10, 0x05, 0x12, 0x31,
-	0x0a, 0x2d, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42, 0x55, 0x49, 0x4c, 0x44, 0x5f, 0x4d,
-	0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45, 0x5f, 0x53, 0x43, 0x48, 0x45, 0x44,
-	0x55, 0x4c, 0x49, 0x4e, 0x47, 0x5f, 0x44, 0x55, 0x52, 0x41, 0x54, 0x49, 0x4f, 0x4e, 0x53, 0x10,
-	0x06, 0x12, 0x2e, 0x0a, 0x2a, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42, 0x55, 0x49, 0x4c,
-	0x44, 0x5f, 0x4d, 0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45, 0x5f, 0x4d, 0x41,
-	0x58, 0x5f, 0x41, 0x47, 0x45, 0x5f, 0x53, 0x43, 0x48, 0x45, 0x44, 0x55, 0x4c, 0x45, 0x44, 0x10,
-	0x07, 0x12, 0x22, 0x0a, 0x1e, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f, 0x42, 0x55, 0x49, 0x4c,
-	0x44, 0x5f, 0x4d, 0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53, 0x45, 0x5f, 0x43, 0x4f,
-	0x55, 0x4e, 0x54, 0x10, 0x08, 0x12, 0x36, 0x0a, 0x32, 0x43, 0x55, 0x53, 0x54, 0x4f, 0x4d, 0x5f,
-	0x42, 0x55, 0x49, 0x4c, 0x44, 0x5f, 0x4d, 0x45, 0x54, 0x52, 0x49, 0x43, 0x5f, 0x42, 0x41, 0x53,
-	0x45, 0x5f, 0x43, 0x4f, 0x4e, 0x53, 0x45, 0x43, 0x55, 0x54, 0x49, 0x56, 0x45, 0x5f, 0x46, 0x41,
-	0x49, 0x4c, 0x55, 0x52, 0x45, 0x5f, 0x43, 0x4f, 0x55, 0x4e, 0x54, 0x10, 0x09, 0x42, 0x36, 0x5a,
-	0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67,
-	0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65,
-	0x74, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x3b, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63,
-	0x6b, 0x65, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x73, 0x73, 0x42, 0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75,
+	0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64,
+	0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x3b, 0x62, 0x75, 0x69,
+	0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x33,
 }
 
 var (
@@ -1694,54 +1591,53 @@ func file_go_chromium_org_luci_buildbucket_proto_service_config_proto_rawDescGZI
 	return file_go_chromium_org_luci_buildbucket_proto_service_config_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_goTypes = []interface{}{
-	(CustomBuildMetricBase)(0),              // 0: buildbucket.CustomBuildMetricBase
-	(*SettingsCfg)(nil),                     // 1: buildbucket.SettingsCfg
-	(*BackendSetting)(nil),                  // 2: buildbucket.BackendSetting
-	(*SwarmingSettings)(nil),                // 3: buildbucket.SwarmingSettings
-	(*LogDogSettings)(nil),                  // 4: buildbucket.LogDogSettings
-	(*ExperimentSettings)(nil),              // 5: buildbucket.ExperimentSettings
-	(*BuilderPredicate)(nil),                // 6: buildbucket.BuilderPredicate
-	(*ResultDBSettings)(nil),                // 7: buildbucket.ResultDBSettings
-	(*CipdSettings)(nil),                    // 8: buildbucket.CipdSettings
-	(*CustomMetric)(nil),                    // 9: buildbucket.CustomMetric
-	nil,                                     // 10: buildbucket.SettingsCfg.SwarmingBackendsEntry
-	(*BackendSetting_BuildSyncSetting)(nil), // 11: buildbucket.BackendSetting.BuildSyncSetting
-	(*BackendSetting_FullMode)(nil),         // 12: buildbucket.BackendSetting.FullMode
-	(*BackendSetting_LiteMode)(nil),         // 13: buildbucket.BackendSetting.LiteMode
-	(*SwarmingSettings_Package)(nil),        // 14: buildbucket.SwarmingSettings.Package
-	(*ExperimentSettings_Experiment)(nil),   // 15: buildbucket.ExperimentSettings.Experiment
-	(*CipdSettings_Source)(nil),             // 16: buildbucket.CipdSettings.Source
-	(*durationpb.Duration)(nil),             // 17: google.protobuf.Duration
-	(*BuilderConfig_CacheEntry)(nil),        // 18: buildbucket.BuilderConfig.CacheEntry
+	(*SettingsCfg)(nil),                     // 0: buildbucket.SettingsCfg
+	(*BackendSetting)(nil),                  // 1: buildbucket.BackendSetting
+	(*SwarmingSettings)(nil),                // 2: buildbucket.SwarmingSettings
+	(*LogDogSettings)(nil),                  // 3: buildbucket.LogDogSettings
+	(*ExperimentSettings)(nil),              // 4: buildbucket.ExperimentSettings
+	(*BuilderPredicate)(nil),                // 5: buildbucket.BuilderPredicate
+	(*ResultDBSettings)(nil),                // 6: buildbucket.ResultDBSettings
+	(*CipdSettings)(nil),                    // 7: buildbucket.CipdSettings
+	(*CustomMetric)(nil),                    // 8: buildbucket.CustomMetric
+	nil,                                     // 9: buildbucket.SettingsCfg.SwarmingBackendsEntry
+	(*BackendSetting_BuildSyncSetting)(nil), // 10: buildbucket.BackendSetting.BuildSyncSetting
+	(*BackendSetting_FullMode)(nil),         // 11: buildbucket.BackendSetting.FullMode
+	(*BackendSetting_LiteMode)(nil),         // 12: buildbucket.BackendSetting.LiteMode
+	(*SwarmingSettings_Package)(nil),        // 13: buildbucket.SwarmingSettings.Package
+	(*ExperimentSettings_Experiment)(nil),   // 14: buildbucket.ExperimentSettings.Experiment
+	(*CipdSettings_Source)(nil),             // 15: buildbucket.CipdSettings.Source
+	(*durationpb.Duration)(nil),             // 16: google.protobuf.Duration
+	(*BuilderConfig_CacheEntry)(nil),        // 17: buildbucket.BuilderConfig.CacheEntry
+	(CustomBuildMetricBase)(0),              // 18: buildbucket.CustomBuildMetricBase
 }
 var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_depIdxs = []int32{
-	3,  // 0: buildbucket.SettingsCfg.swarming:type_name -> buildbucket.SwarmingSettings
-	4,  // 1: buildbucket.SettingsCfg.logdog:type_name -> buildbucket.LogDogSettings
-	7,  // 2: buildbucket.SettingsCfg.resultdb:type_name -> buildbucket.ResultDBSettings
-	5,  // 3: buildbucket.SettingsCfg.experiment:type_name -> buildbucket.ExperimentSettings
-	8,  // 4: buildbucket.SettingsCfg.cipd:type_name -> buildbucket.CipdSettings
-	2,  // 5: buildbucket.SettingsCfg.backends:type_name -> buildbucket.BackendSetting
-	10, // 6: buildbucket.SettingsCfg.swarming_backends:type_name -> buildbucket.SettingsCfg.SwarmingBackendsEntry
-	9,  // 7: buildbucket.SettingsCfg.custom_metrics:type_name -> buildbucket.CustomMetric
-	11, // 8: buildbucket.BackendSetting.build_sync_setting:type_name -> buildbucket.BackendSetting.BuildSyncSetting
-	12, // 9: buildbucket.BackendSetting.full_mode:type_name -> buildbucket.BackendSetting.FullMode
-	13, // 10: buildbucket.BackendSetting.lite_mode:type_name -> buildbucket.BackendSetting.LiteMode
-	17, // 11: buildbucket.BackendSetting.task_creating_timeout:type_name -> google.protobuf.Duration
-	18, // 12: buildbucket.SwarmingSettings.global_caches:type_name -> buildbucket.BuilderConfig.CacheEntry
-	14, // 13: buildbucket.SwarmingSettings.user_packages:type_name -> buildbucket.SwarmingSettings.Package
-	14, // 14: buildbucket.SwarmingSettings.bbagent_package:type_name -> buildbucket.SwarmingSettings.Package
-	14, // 15: buildbucket.SwarmingSettings.kitchen_package:type_name -> buildbucket.SwarmingSettings.Package
-	14, // 16: buildbucket.SwarmingSettings.alternative_agent_packages:type_name -> buildbucket.SwarmingSettings.Package
-	14, // 17: buildbucket.SwarmingSettings.bbagent_utility_packages:type_name -> buildbucket.SwarmingSettings.Package
-	15, // 18: buildbucket.ExperimentSettings.experiments:type_name -> buildbucket.ExperimentSettings.Experiment
-	16, // 19: buildbucket.CipdSettings.source:type_name -> buildbucket.CipdSettings.Source
-	0,  // 20: buildbucket.CustomMetric.metric_base:type_name -> buildbucket.CustomBuildMetricBase
-	11, // 21: buildbucket.BackendSetting.FullMode.build_sync_setting:type_name -> buildbucket.BackendSetting.BuildSyncSetting
-	6,  // 22: buildbucket.SwarmingSettings.Package.builders:type_name -> buildbucket.BuilderPredicate
-	6,  // 23: buildbucket.ExperimentSettings.Experiment.builders:type_name -> buildbucket.BuilderPredicate
+	2,  // 0: buildbucket.SettingsCfg.swarming:type_name -> buildbucket.SwarmingSettings
+	3,  // 1: buildbucket.SettingsCfg.logdog:type_name -> buildbucket.LogDogSettings
+	6,  // 2: buildbucket.SettingsCfg.resultdb:type_name -> buildbucket.ResultDBSettings
+	4,  // 3: buildbucket.SettingsCfg.experiment:type_name -> buildbucket.ExperimentSettings
+	7,  // 4: buildbucket.SettingsCfg.cipd:type_name -> buildbucket.CipdSettings
+	1,  // 5: buildbucket.SettingsCfg.backends:type_name -> buildbucket.BackendSetting
+	9,  // 6: buildbucket.SettingsCfg.swarming_backends:type_name -> buildbucket.SettingsCfg.SwarmingBackendsEntry
+	8,  // 7: buildbucket.SettingsCfg.custom_metrics:type_name -> buildbucket.CustomMetric
+	10, // 8: buildbucket.BackendSetting.build_sync_setting:type_name -> buildbucket.BackendSetting.BuildSyncSetting
+	11, // 9: buildbucket.BackendSetting.full_mode:type_name -> buildbucket.BackendSetting.FullMode
+	12, // 10: buildbucket.BackendSetting.lite_mode:type_name -> buildbucket.BackendSetting.LiteMode
+	16, // 11: buildbucket.BackendSetting.task_creating_timeout:type_name -> google.protobuf.Duration
+	17, // 12: buildbucket.SwarmingSettings.global_caches:type_name -> buildbucket.BuilderConfig.CacheEntry
+	13, // 13: buildbucket.SwarmingSettings.user_packages:type_name -> buildbucket.SwarmingSettings.Package
+	13, // 14: buildbucket.SwarmingSettings.bbagent_package:type_name -> buildbucket.SwarmingSettings.Package
+	13, // 15: buildbucket.SwarmingSettings.kitchen_package:type_name -> buildbucket.SwarmingSettings.Package
+	13, // 16: buildbucket.SwarmingSettings.alternative_agent_packages:type_name -> buildbucket.SwarmingSettings.Package
+	13, // 17: buildbucket.SwarmingSettings.bbagent_utility_packages:type_name -> buildbucket.SwarmingSettings.Package
+	14, // 18: buildbucket.ExperimentSettings.experiments:type_name -> buildbucket.ExperimentSettings.Experiment
+	15, // 19: buildbucket.CipdSettings.source:type_name -> buildbucket.CipdSettings.Source
+	18, // 20: buildbucket.CustomMetric.metric_base:type_name -> buildbucket.CustomBuildMetricBase
+	10, // 21: buildbucket.BackendSetting.FullMode.build_sync_setting:type_name -> buildbucket.BackendSetting.BuildSyncSetting
+	5,  // 22: buildbucket.SwarmingSettings.Package.builders:type_name -> buildbucket.BuilderPredicate
+	5,  // 23: buildbucket.ExperimentSettings.Experiment.builders:type_name -> buildbucket.BuilderPredicate
 	24, // [24:24] is the sub-list for method output_type
 	24, // [24:24] is the sub-list for method input_type
 	24, // [24:24] is the sub-list for extension type_name
@@ -1949,14 +1845,13 @@ func file_go_chromium_org_luci_buildbucket_proto_service_config_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_buildbucket_proto_service_config_proto_rawDesc,
-			NumEnums:      1,
+			NumEnums:      0,
 			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_go_chromium_org_luci_buildbucket_proto_service_config_proto_goTypes,
 		DependencyIndexes: file_go_chromium_org_luci_buildbucket_proto_service_config_proto_depIdxs,
-		EnumInfos:         file_go_chromium_org_luci_buildbucket_proto_service_config_proto_enumTypes,
 		MessageInfos:      file_go_chromium_org_luci_buildbucket_proto_service_config_proto_msgTypes,
 	}.Build()
 	File_go_chromium_org_luci_buildbucket_proto_service_config_proto = out.File

@@ -63,7 +63,7 @@ func TestBuild(t *testing.T) {
 			cms := []CustomMetric{
 				{
 					Base: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED,
-					Metric: &pb.BuilderConfig_CustomBuildMetric{
+					Metric: &pb.CustomBuildMetric{
 						Name:       "custom_metric_created",
 						Predicates: []string{`build.tags.get_value("os")!=""`},
 						Fields: map[string]string{
@@ -74,7 +74,7 @@ func TestBuild(t *testing.T) {
 				},
 				{
 					Base: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED,
-					Metric: &pb.BuilderConfig_CustomBuildMetric{
+					Metric: &pb.CustomBuildMetric{
 						Name:       "custom_metric_completed",
 						Predicates: []string{`build.tags.get_value("os")!=""`},
 						Fields: map[string]string{
@@ -112,7 +112,7 @@ func TestBuild(t *testing.T) {
 			for i, cm := range b.CustomMetrics {
 				expectedCms[i] = CustomMetric{
 					Base:   cm.Base,
-					Metric: proto.Clone(cm.Metric).(*pb.BuilderConfig_CustomBuildMetric),
+					Metric: proto.Clone(cm.Metric).(*pb.CustomBuildMetric),
 				}
 			}
 			b.CustomMetrics = nil

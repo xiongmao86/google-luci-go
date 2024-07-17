@@ -892,13 +892,22 @@ func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownE
 	}
 }
 
-func validateCustomBuildMetrics(ctx *validation.Context, cms []*pb.BuilderConfig_CustomBuildMetric, globalCfg *pb.SettingsCfg) {
+type cmKey struct {
+	base pb.CustomBuildMetricBase
+	name string
+}
+
+func validateCustomBuildMetrics(ctx *validation.Context, cms []*pb.CustomBuildMetric, globalCfg *pb.SettingsCfg) {
 	ctx.Enter("custome_build_metrics")
 	defer ctx.Exit()
 
-	registeredMetrics := make(map[string][]string, len(globalCfg.GetCustomMetrics()))
+	registeredMetrics := make(map[cmKey][]string, len(globalCfg.GetCustomMetrics()))
 	for _, gm := range globalCfg.GetCustomMetrics() {
-		registeredMetrics[gm.Name] = gm.GetFields()
+		k := cmKey{
+			base: gm.GetMetricBase(),
+			name: gm.Name,
+		}
+		registeredMetrics[k] = gm.GetFields()
 	}
 
 	for _, cm := range cms {
@@ -906,7 +915,7 @@ func validateCustomBuildMetrics(ctx *validation.Context, cms []*pb.BuilderConfig
 	}
 }
 
-func validateCustomBuildMetric(ctx *validation.Context, cm *pb.BuilderConfig_CustomBuildMetric, registeredMetrics map[string][]string) {
+func validateCustomBuildMetric(ctx *validation.Context, cm *pb.CustomBuildMetric, registeredMetrics map[cmKey][]string) {
 	ctx.Enter("custome_build_metrics %s", cm.Name)
 	defer ctx.Exit()
 	// Name
@@ -915,7 +924,11 @@ func validateCustomBuildMetric(ctx *validation.Context, cm *pb.BuilderConfig_Cus
 		return
 	}
 
-	gmFields, ok := registeredMetrics[cm.Name]
+	cmK := cmKey{
+		base: cm.Base,
+		name: cm.Name,
+	}
+	gmFields, ok := registeredMetrics[cmK]
 	if !ok {
 		ctx.Errorf("not registered in Buildbucket service config")
 		return
