@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdd7d09_14407308",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-07-17T21:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed318592_0d05d1d3",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 57
+      },
+      "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f3df4d6_cf9d0a22",
@@ -90,6 +114,24 @@
           ]
         }
       ],
+      "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88dbded_ec30fbe4",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-07-17T21:33:11Z",
+      "side": 1,
+      "message": "Moved the logic to the start. This should basically do the same thing.",
+      "parentUuid": "3f3df4d6_cf9d0a22",
       "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +185,24 @@
       "side": 1,
       "message": "Stderr would be better but yeah.",
       "parentUuid": "3145ae10_66ced4dc",
+      "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae9c7fc_9e398dbb",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-07-17T21:33:11Z",
+      "side": 1,
+      "message": "I guess it\u0027s not needed now",
+      "parentUuid": "b1528de7_f8b52914",
       "revId": "d319e9599a36b326cb9dfc2a1cee449e922345ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
