@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92bd11e7_7be9f4f9",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T23:29:34Z",
+      "side": 1,
+      "message": "nit: host",
+      "range": {
+        "startLine": 30,
+        "startChar": 56,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "93307f3a_a407d40f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/cas.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "// Find CAS Client. It should have been downloaded when host installs\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1b079b_56049749",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T23:29:34Z",
+      "side": 1,
+      "message": "not sure if it\u0027s necessary, processCmd should be able to convert it to an absolute path",
+      "range": {
+        "startLine": 44,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e792bb7_83591e4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/cas.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\tcasClient, err :\u003d processCmd(bbagentUtilityPath, \"cas\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057d0f3b_8b253be8",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T23:29:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work locally.\n\nWhat\u0027s the ACL story like for downloading cas files locally? \n\nOn the other hand, currently CAS is mainly used for keeping the generated recipe_bundle in led builds. For testing recipe locally, I don\u0027t think it\u0027s needed. (With that said, if we have any other usages on CAS, we may still need to solve this)",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dddcfb3a_a2e1509f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/cas.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tlogging.Infof(ctx, \"Failed to find \u0027system\u0027 account; maybe in non-swarming environment? Will continue to execute cas.\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39829d01_0e9cae86",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T23:29:34Z",
+      "side": 1,
+      "message": "Please remove\n\nCurrently we only keep the dirs with special purposes, e.g. `PURPOSE_BBAGENT_UTILITY` or `PURPOSE_EXE_PAYLOAD` here. E.g. `cipd_bin_packages` which contains many CIPD packages for the build is not included here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0531e43_22d25f1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/cipd.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c039021_191af741",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T23:29:34Z",
+      "side": 1,
+      "message": "Could you add a comment on what\u0027s this for?",
+      "fixSuggestions": [
+        {
+          "fixId": "60081f1b_e47c7105",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "\t// forwardComplete is used to signal that the buildmerge spy has finished\n\t// forwarding all builds to the buildCh channel.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa0a417_1f93bc0e",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T23:29:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right. Should it be a part of `startServices`?",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82105993_9febc31e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "\tfor build :\u003d range agent.MergedBuildC {\n\t\tbuildCh \u003c- build\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c68575b_30eac546",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T23:29:34Z",
+      "side": 1,
+      "message": "Send this to buildCh? And for below. I think we could just send all the build updates related to input download in this function. So the rest of host setup can keep as is.",
+      "fixSuggestions": [
+        {
+          "fixId": "f36e4ff2_8adf470e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err :\u003d downloadInputs(ctx, opts.agentInputsDir, opts.CacheDir, opts.BaseBuild, buildCh); err !\u003d nil {\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "func downloadInputs(ctx context.Context, wd, cacheBase string, build *bbpb.Build, buildCh chan\u003c- *bbpb.Build) error {\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"build Agent field is not set\")\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "\tbuildCh \u003c- build // Signal started.\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 268,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn err\n"
+            },
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "\n\tagent.Output.Status \u003d bbpb.Status_SUCCESS\n\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
