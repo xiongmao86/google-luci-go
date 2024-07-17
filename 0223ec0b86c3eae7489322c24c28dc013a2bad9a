@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "0223ec0b86c3eae7489322c24c28dc013a2bad9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f218a83d_5e62fc4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T00:49:46Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "0223ec0b86c3eae7489322c24c28dc013a2bad9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bbf452_44f1af44",
+        "filename": "swarming/server/model/aggregation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-17T00:49:46Z",
+      "side": 1,
+      "message": "I think this can be calculated in the above for loop.",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86531b4b_51b5b840",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/model/aggregation.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\tallPools :\u003d make([]string, len(perPool))\n\tfor i, pool :\u003d range perPool {\n"
+            },
+            {
+              "path": "swarming/server/model/aggregation.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0223ec0b86c3eae7489322c24c28dc013a2bad9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
