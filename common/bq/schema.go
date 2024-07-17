@@ -159,6 +159,21 @@ func (c *SchemaConverter) field(file *descriptorpb.FileDescriptorProto, field *d
 func (c *SchemaConverter) description(file *descriptorpb.FileDescriptorProto, ptr any) string {
 	description := c.SourceCodeInfo[file][ptr].GetLeadingComments()
 
+        // Append valid enum values. If the description hasn't been truncated already
+	if field, ok := ptr.(*descriptorpb.FieldDescriptorProto); ok && field.GetType() == descriptorpb.FieldDescriptorProto_TYPE_ENUM {
+		_, obj, _ := descutil.Resolve(c.Desc, strings.TrimPrefix(field.GetTypeName(), "."))
+		if enum, ok := obj.(*descriptorpb.EnumDescriptorProto); ok {
+			names := make([]string, len(enum.Value))
+			for i, v := range enum.Value {
+				names[i] = v.GetName()
+			}
+			if description != "" {
+				description += "\n"
+			}
+			description += fmt.Sprintf("Valid values: %s.", strings.Join(names, ", "))
+		}
+	}
+
 	// Trim leading whitespace.
 	lines := strings.Split(description, "\n")
 	trimSize := -1
@@ -200,20 +215,6 @@ func (c *SchemaConverter) description(file *descriptorpb.FileDescriptorProto, pt
 		description += truncMsg
 	}
 
-	// Append valid enum values.
-	if field, ok := ptr.(*descriptorpb.FieldDescriptorProto); ok && field.GetType() == descriptorpb.FieldDescriptorProto_TYPE_ENUM {
-		_, obj, _ := descutil.Resolve(c.Desc, strings.TrimPrefix(field.GetTypeName(), "."))
-		if enum, ok := obj.(*descriptorpb.EnumDescriptorProto); ok {
-			names := make([]string, len(enum.Value))
-			for i, v := range enum.Value {
-				names[i] = v.GetName()
-			}
-			if description != "" {
-				description += "\n"
-			}
-			description += fmt.Sprintf("Valid values: %s.", strings.Join(names, ", "))
-		}
-	}
 	return description
 }
 
