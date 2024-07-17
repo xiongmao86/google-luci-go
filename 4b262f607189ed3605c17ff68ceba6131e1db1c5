@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd73037_722ffd90",
+        "filename": "common/bq/schema.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2024-07-17T21:51:45Z",
+      "side": 1,
+      "message": "nit: use tab instead of space.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01d8f35d_334da061",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/schema.go",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\t// Append valid enum values.\n\tif field, ok :\u003d ptr.(*descriptorpb.FieldDescriptorProto); ok \u0026\u0026 field.GetType() \u003d\u003d descriptorpb.FieldDescriptorProto_TYPE_ENUM {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b262f607189ed3605c17ff68ceba6131e1db1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
