@@ -424,6 +424,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a81be599_5de5886d",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-17T00:29:17Z",
+      "side": 1,
+      "message": "I thought builder_name was referring to a LUCI builder name, not the name of the Builder entity?\n\nIf this is the case, then I would recommend `string builder`.\n\nIf you are really talking about naming the message Builder {}, inside the file, inside a LUCI project, then https://google.aip.dev/122 is authoritative on this, but it would get you to name the field `name` and require you to define a scheme like `projects/{project}/files/{URL_encoded_filename}/builders/{builder_id}`.\n\nIf you want to give each builder an ID that is unrelated to the LUCI builder name, and you don\u0027t wish to namespace it by the project and file, then maybe just name the field builder_id to make clear it is not an AIP-122 resource name?",
+      "parentUuid": "3d5c03aa_3f4bedd1",
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e449264_4c3352de",
         "filename": "resultdb/proto/v1/experiments.proto",
         "patchSetId": 3
@@ -497,6 +515,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8053ab5b_35bb46c2",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-17T00:29:17Z",
+      "side": 1,
+      "message": "It is good practice to define length limits on every field, and on messages overall. If you are going to drop some, then drop the field-level ones but  keep the message-level ones.\n\nFor any string field, we should generally rule out non-printable unicode characters and require Normal form C at a minimum. If you can further limit it to just [a-zA-Z0-9_-] or similar then that is ideal.",
+      "parentUuid": "8677334f_59dc9425",
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eacc921_75e9ccdc",
         "filename": "resultdb/proto/v1/experiments.proto",
         "patchSetId": 3
@@ -560,6 +596,30 @@
       "side": 1,
       "message": "I changed it a bit, let me know if what i have is better or go with verb first.",
       "parentUuid": "2eacc921_75e9ccdc",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "a9cbfb001ffb28a0fae0c2ed9669d432687a182f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e73fa6_0b9dfd31",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-17T00:29:17Z",
+      "side": 1,
+      "message": "We use AIPs as the precedent, which have the verb (one of Get, Create, Update, List, Delete, BatchGet, BatchUpdate, ...) first.\n\nSome useful references:\n\nhttps://google.aip.dev/132 (List)\nhttps://google.aip.dev/133 (Create)\nhttps://google.aip.dev/134 (Update)\nhttps://google.aip.dev/233 (BatchCreate)\nhttps://google.aip.dev/234 (BatchUpdate)\n\nFor read methods that do not conform to AIP-132 (List), we have followed the convention of using the verb \u0027Query\u0027.\n\nFor update methods that do not conform to the AIP, this is quite unusual; would recommend re-reading AIP-233 or AIP-234 to see if you cannot fit that pattern, as it looks to me like you are implementing a batch update RPC.\n\nNote that create or update semantics can be supported through Update RPCs:\nhttps://google.aip.dev/134#create-or-update",
+      "parentUuid": "3909dd4c_b4be6d75",
       "range": {
         "startLine": 71,
         "startChar": 8,

@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511cb0f3_ad96db19",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-17T00:29:17Z",
+      "side": 1,
+      "message": "no limit specified?",
+      "range": {
+        "startLine": 75,
+        "startChar": 34,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e72faf8e_62d29a45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "    // Test suites that are part of the builder.\n    // Max 50 KB worth of test suites as measured by proto.Size().\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5bd299fc7f4271d6ef45444f07e970484618a5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a7dd45_c87c7de3",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-17T00:29:17Z",
+      "side": 1,
+      "message": "Specify the limit when measured that way?",
+      "range": {
+        "startLine": 79,
+        "startChar": 41,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27f225c6_95389e7e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  // Builders that are part of the file as measured by proto.Size(). Max 50 KB.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5bd299fc7f4271d6ef45444f07e970484618a5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a401e4b_733fd948",
+        "filename": "resultdb/proto/v1/experiments.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-17T00:29:17Z",
+      "side": 1,
+      "message": "Prefer to follow \nhttps://google.aip.dev/234\n\nIt seems to me like you probably want a create or update semantic for this?\nSee https://google.aip.dev/134#create-or-update",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "003530d9_7b6cead5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "resultdb/proto/v1/experiments.proto",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5bd299fc7f4271d6ef45444f07e970484618a5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
