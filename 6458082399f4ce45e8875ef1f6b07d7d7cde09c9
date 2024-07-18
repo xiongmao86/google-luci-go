@@ -263,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8279885b_e1f64079",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T05:21:42Z",
+      "side": 1,
+      "message": "Also: `led get-build -real-build xxxx | led edit-recipe-bundle | led launch --launch` is quite appealing to me...It feels much more consistent.",
+      "parentUuid": "e374d857_0fb966c5",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa99ebc2_c6867759",
         "filename": "luciexe/host/cas.go",
         "patchSetId": 7
@@ -726,6 +750,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d22740_804c7980",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T05:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c039021_191af741",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caa0a417_1f93bc0e",
@@ -783,6 +825,30 @@
           ]
         }
       ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2ab38d_3ee2623a",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T05:21:42Z",
+      "side": 1,
+      "message": "hmmm...so, I think this is tangled with the cleanup function above. We can return the spy agent but not sure that\u0027s better.",
+      "parentUuid": "caa0a417_1f93bc0e",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 3
+      },
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
