@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7436d65_6dd35e6e",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-18T04:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c12a701_53e93f25",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "09bf7fe9fa98875370a6ec3c93b93b353cae637c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498b78c0_18941c85",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-18T03:05:14Z",
       "side": 1,
       "message": "nit: provide a bit more justification.\n\n`This is logic-less markdown. We don\u0027t want to escape value inside placeholders, leave them as-is. The HTML will be sanitized before rendering`",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 75
+      },
+      "revId": "09bf7fe9fa98875370a6ec3c93b93b353cae637c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97543b1d_98b065be",
+        "filename": "milo/ui/src/common/tools/instruction/instruction_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-18T04:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498b78c0_18941c85",
       "range": {
         "startLine": 76,
         "startChar": 4,
