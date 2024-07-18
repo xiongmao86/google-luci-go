@@ -85,6 +85,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44ab8d1e_90995813",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "note: there is version skew risk here - I would add a comment to this effect.\n\nPresumably if we had to change the CLI we would:\n  * add cas2\n  * add logic to have cas2 CLI\n  * eventually remove cas\n  \nHowever, this could also introduce some backwards incompatibility risk for builds as well.\n\nJust something to keep in mind (the \u0027kitchen-checkout\u0027 string has similar entanglement issues).\n\nIn the comment I would mention that this risk is worth it vs. linking the cas client directly into this host library because we want version releases for the cas client to be independent of bbagent/led.\n\n\nWe could also have this fallback to a built-in client? Or allow Options to directly provide a client implementation?",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "057d0f3b_8b253be8",
         "filename": "luciexe/host/cas.go",
         "patchSetId": 7
@@ -126,6 +143,156 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55c85351_445e87f3",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "Yes, this won\u0027t work locally - this could, however, be part of the Options to host? e.g. have a callback which is able to produce the correct context for downloading?",
+      "parentUuid": "057d0f3b_8b253be8",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa99ebc2_c6867759",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "note: I would love to get some solid docstrings for all these functions - it will help us later",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa857747_57a8fb8b",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "will it be clear that this is due to not finding the cas client?",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a92f8ac_926d55fb",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "luciexe",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4992d06_1cd35448",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/cas.go",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "\t// luciexe.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64339c09_6ea755d6",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "it\u0027s kind of weird that the call to this is guarded by runtime.GOOS \u003d\u003d windows at the callsite - maybe this could be split into e.g. _windows.go _unix.go to make processCmd not have the runtime condition?",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bf7974_28ceb6e1",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "nit: probably should use https://pkg.go.dev/go.chromium.org/luci/common/exec/execmock now... probably followup cl",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6aad521_d812bf73",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "need more docstring",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39829d01_0e9cae86",
         "filename": "luciexe/host/cipd.go",
         "patchSetId": 7
@@ -157,6 +324,173 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a625198f_b330be79",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "@chan I\u0027m not sure what you mean by you comment - are you saying that it\u0027s wrong to include these other directories in $PATH?\n\n(I would expect that OnPath is the only way to get something on path though - fancl did you get this snippet from some other existing place?)",
+      "parentUuid": "39829d01_0e9cae86",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93f4f61_3525d639",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "this probably needs to end with .exe on windows",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b65bdd_11f47358",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "it occurs to me that probably this whole cipd bootstrapping logic should live in go.chromium.org/luci/cipd/client/bootstrap or such. I think this is new code... would you mind landing this bootstrap there first as a separate CL?",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4ecbbd_b51d64ed",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "this probably doesn\u0027t work on windows?",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997019de_fab0453d",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "just so you know... there is an actual library for this https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20240717174907-e27d29f7c396/cipd/client/cipd/ensure#File",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4809bc10_72bd03a7",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "@chanli is this error still live? Should it be in bbagent instead of host?",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8def2e71_7c38a607",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "infamous kitchen-checkout 😊",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382177f5_7102cb99",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T00:42:55Z",
+      "side": 1,
+      "message": "agent",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4ac5bff_54515f23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/host/host.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\t\t// agent inputs must be downloaded before other services because it may\n"
             }
           ]
         }
