@@ -202,6 +202,30 @@
       },
       "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eed9d7f_446cacde",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-18T23:20:01Z",
+      "side": 1,
+      "message": "\u003e The motivation of it is that users have a full list of metric fields from the generated config.\n\nDo they really care? Maybe we can rename `fields` to `extra_fields` in the proto and document that these fields are added on top of the base fields, and document the base fields in the CustomBuildMetricBase enum.\n\nI\u0027m not a fan of this hardcoding, since releasing lucicfg is PITA and updating all project configs when adding a new base fields is even larger PITA.",
+      "parentUuid": "81540593_4a9c4e2f",
+      "range": {
+        "startLine": 739,
+        "startChar": 5,
+        "endLine": 739,
+        "endChar": 62
+      },
+      "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
