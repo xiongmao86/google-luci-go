@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ec1647_c9dff4ec",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92bd11e7_7be9f4f9",
+      "range": {
+        "startLine": 30,
+        "startChar": 56,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1b079b_56049749",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54238bdb_f04b7d56",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "processCmd will join path with cmd and call abs:\n```\n\trelPath :\u003d filepath.Join(path, cmd)\n\tabsPath, err :\u003d filepath.Abs(relPath)\n```\nbbagentUtilityPath is relative path. So filepath.Abs will use current working directory as base. I think that\u0027s not the expected behaviour here.",
+      "parentUuid": "bf1b079b_56049749",
+      "range": {
+        "startLine": 44,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 51
+      },
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +215,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e374d857_0fb966c5",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "For some reason it does work with `luci-auth login` from the modified led implementation, though I haven\u0027t looked into detail.\n\n```\n[I 2024-07-18 01:20:46] Failed to find \u0027system\u0027 account; maybe in non-swarming environment?\n[I 2024-07-18 01:20:46] Running command: /tmp/led-3953619872/i/bbagent_utility_packages/cas download -cas-instance projects/chrome-swarming/instances/default_instance -digest 5904d7fab1227f374025636aff43f39429f3819209cb401c7203e7d7016dc9f5/672 -dir /tmp/led-3953619872/i/kitchen-checkout -log-level info\n[I2024-07-18T01:20:46.869411Z 60504 0 download.go:562] Starting cas 0.2.0\nI0718 01:20:46.869728   60504 contextmd.go:83] Generated action_id 6981619a-2740-4e68-b030-bc6a2566384f for cas\nI0718 01:20:46.869770   60504 contextmd.go:88] Generated invocation_id 9e461e8a-1e38-44d2-919e-1ed87b66ba93 for cas 6981619a-2740-4e68-b030-bc6a2566384f\n[I2024-07-18T01:20:46.870012Z 60504 0 client.go:224] context metadata: contextmd.Metadata{ActionID:\"6981619a-2740-4e68-b030-bc6a2566384f\", InvocationID:\"9e461e8a-1e38-44d2-919e-1ed87b66ba93\", CorrelatedInvocationID:\"\", ToolName:\"cas\", ToolVersion:\"\"}\nI0718 01:20:46.871225   60504 client.go:708] Connecting to remote execution instance projects/chrome-swarming/instances/default_instance\nI0718 01:20:46.871244   60504 client.go:709] Connecting to remote execution service remotebuildexecution.googleapis.com:443\n[I2024-07-18T01:20:51.194439Z 60504 0 download.go:363] finished GetDirectoryTree api call: 473, took 1.472709183s\n[I2024-07-18T01:20:51.196515Z 60504 0 download.go:155] preprocess took 515.97µs\n[I2024-07-18T01:20:51.208718Z 60504 0 download.go:168] dir creation took 12.18192ms\n[I2024-07-18T01:20:51.208743Z 60504 0 download.go:425] finish createDirectories, took 14.24844ms\n[I2024-07-18T01:20:51.209331Z 60504 0 download.go:482] finished copy from cache (if any), dups: 43, to: 1455, smallFiles: 0, took 577.72µs\nI0718 01:20:51.209700   60504 cas_download.go:859] 6981619a-2740-4e68-b030-bc6a2566384f: 1455 items to download\nI0718 01:20:51.209723   60504 cas.go:80] 6981619a-2740-4e68-b030-bc6a2566384f: Batching 1455 digests\nI0718 01:20:51.209764   60504 cas.go:112] 6981619a-2740-4e68-b030-bc6a2566384f: 1 batches created\nI0718 01:20:51.209791   60504 cas_download.go:880] 6981619a-2740-4e68-b030-bc6a2566384f: 1 batches left to download\n[I2024-07-18T01:20:54.512414Z 60504 0 download.go:517] finished DownloadFiles api call, took 3.303062099s\n[I2024-07-18T01:20:54.513778Z 60504 0 download.go:537] finished files copy of 43, took 1.31011ms\n```",
+      "parentUuid": "55c85351_445e87f3",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c66401c_fdbe1aea",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "For some reason it does work with `luci-auth login`, though I haven\u0027t looked into detail.\n\n```\n[I 2024-07-18 01:20:46] Failed to find \u0027system\u0027 account; maybe in non-swarming environment?\n[I 2024-07-18 01:20:46] Running command: /tmp/led-3953619872/i/bbagent_utility_packages/cas download -cas-instance projects/chrome-swarming/instances/default_instance -digest 5904d7fab1227f374025636aff43f39429f3819209cb401c7203e7d7016dc9f5/672 -dir /tmp/led-3953619872/i/kitchen-checkout -log-level info\n[I2024-07-18T01:20:46.869411Z 60504 0 download.go:562] Starting cas 0.2.0\nI0718 01:20:46.869728   60504 contextmd.go:83] Generated action_id 6981619a-2740-4e68-b030-bc6a2566384f for cas\nI0718 01:20:46.869770   60504 contextmd.go:88] Generated invocation_id 9e461e8a-1e38-44d2-919e-1ed87b66ba93 for cas 6981619a-2740-4e68-b030-bc6a2566384f\n[I2024-07-18T01:20:46.870012Z 60504 0 client.go:224] context metadata: contextmd.Metadata{ActionID:\"6981619a-2740-4e68-b030-bc6a2566384f\", InvocationID:\"9e461e8a-1e38-44d2-919e-1ed87b66ba93\", CorrelatedInvocationID:\"\", ToolName:\"cas\", ToolVersion:\"\"}\nI0718 01:20:46.871225   60504 client.go:708] Connecting to remote execution instance projects/chrome-swarming/instances/default_instance\nI0718 01:20:46.871244   60504 client.go:709] Connecting to remote execution service remotebuildexecution.googleapis.com:443\n[I2024-07-18T01:20:51.194439Z 60504 0 download.go:363] finished GetDirectoryTree api call: 473, took 1.472709183s\n[I2024-07-18T01:20:51.196515Z 60504 0 download.go:155] preprocess took 515.97µs\n[I2024-07-18T01:20:51.208718Z 60504 0 download.go:168] dir creation took 12.18192ms\n[I2024-07-18T01:20:51.208743Z 60504 0 download.go:425] finish createDirectories, took 14.24844ms\n[I2024-07-18T01:20:51.209331Z 60504 0 download.go:482] finished copy from cache (if any), dups: 43, to: 1455, smallFiles: 0, took 577.72µs\nI0718 01:20:51.209700   60504 cas_download.go:859] 6981619a-2740-4e68-b030-bc6a2566384f: 1455 items to download\nI0718 01:20:51.209723   60504 cas.go:80] 6981619a-2740-4e68-b030-bc6a2566384f: Batching 1455 digests\nI0718 01:20:51.209764   60504 cas.go:112] 6981619a-2740-4e68-b030-bc6a2566384f: 1 batches created\nI0718 01:20:51.209791   60504 cas_download.go:880] 6981619a-2740-4e68-b030-bc6a2566384f: 1 batches left to download\n[I2024-07-18T01:20:54.512414Z 60504 0 download.go:517] finished DownloadFiles api call, took 3.303062099s\n[I2024-07-18T01:20:54.513778Z 60504 0 download.go:537] finished files copy of 43, took 1.31011ms\n```",
+      "parentUuid": "55c85351_445e87f3",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa99ebc2_c6867759",
         "filename": "luciexe/host/cas.go",
         "patchSetId": 7
@@ -236,6 +332,54 @@
           ]
         }
       ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e18b4d_e0bfd7ad",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a92f8ac_926d55fb",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f4cd94_f2617c24",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a92f8ac_926d55fb",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 15
+      },
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -346,6 +490,30 @@
       "side": 1,
       "message": "@chan I\u0027m not sure what you mean by you comment - are you saying that it\u0027s wrong to include these other directories in $PATH?\n\n(I would expect that OnPath is the only way to get something on path though - fancl did you get this snippet from some other existing place?)",
       "parentUuid": "39829d01_0e9cae86",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdd79a8_08c40028",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "I added this because kitchen-checkout isn\u0027t in `Agent.Input.Data` but can be found in Agent.Purposes. Is there other ways to prepand kitchen-checkout? or hard-code?",
+      "parentUuid": "a625198f_b330be79",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -495,6 +663,30 @@
           ]
         }
       ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402316d4_22f9224c",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382177f5_7102cb99",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 11
+      },
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -676,6 +868,24 @@
           ]
         }
       ],
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c3aba6_e468701a",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-18T01:52:48Z",
+      "side": 1,
+      "message": "We have a `defer func() { buildCh \u003c- build }()` at the begining of downloadInputs which should do the trick. Added comment to make it more obvious.",
+      "parentUuid": "8c68575b_30eac546",
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
