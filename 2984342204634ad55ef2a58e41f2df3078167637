@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834b0fe8_5149c218",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T18:26:10Z",
+      "side": 1,
+      "message": "When would this ever be applicable? I don\u0027t think we want to introduce this mode, if we can help it?",
+      "range": {
+        "startLine": 262,
+        "startChar": 50,
+        "endLine": 264,
+        "endChar": 30
+      },
+      "revId": "2984342204634ad55ef2a58e41f2df3078167637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
