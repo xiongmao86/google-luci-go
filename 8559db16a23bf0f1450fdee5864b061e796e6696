@@ -111,6 +111,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "809b2b9a_dcdcd511",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-18T21:20:13Z",
+      "side": 1,
+      "message": "1. conceptually, this isn\u0027t necessarily limited to **build** metrics. It could support **builder** metrics, **task** metrics, etc. We just need to add additional base enums.\n2. I might consider naming it with UserMetrics (or UserDefinedMetrics), if I emphasize that this is a metric controlled by the users who own and control the buildbucket metrics.\n\nSo...I would hesitate between the following choices.\n1. CustomMetric (suggested by AI)\n2. UserMetric\n3. UserDefinedMetric\n\nhttp://shortn/_4gL2RueITK",
+      "parentUuid": "5bceb7d4_e6889f39",
+      "range": {
+        "startLine": 668,
+        "startChar": 8,
+        "endLine": 668,
+        "endChar": 25
+      },
+      "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aec9439f_b80828d2",
         "filename": "buildbucket/proto/project_config.proto",
         "patchSetId": 5
