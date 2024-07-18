@@ -34,6 +34,24 @@
       "parentUuid": "d445f553_f422af5c",
       "revId": "68162fdc2dea8a9abaf64aabd65607e4ed048f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d14d0bd_f35fca75",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-18T01:02:48Z",
+      "side": 1,
+      "message": "Maybe good to note the 200ms~600ms overhead here. I thin it provides more incentive for doing this.",
+      "parentUuid": "cc94f50d_be61f3c2",
+      "revId": "68162fdc2dea8a9abaf64aabd65607e4ed048f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
