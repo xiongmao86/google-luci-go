@@ -16,6 +16,24 @@
       "message": "Is this something we want to do ourselves in the further? What\u0027s the benefit of doing this? Just for better performance?",
       "revId": "68162fdc2dea8a9abaf64aabd65607e4ed048f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc94f50d_be61f3c2",
+        "filename": "milo/ui/src/gitiles/api/fused_gitiles_client.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-18T00:15:22Z",
+      "side": 1,
+      "message": "yes. There\u0027s an argument that we should let our clients do it themselves. But as a start, we will handle this ourselves.\n\nThe overhead is surprisingly high. The proxy adds about 200ms~600ms overhead.\nEventually we want to drop `ProxyGitilesLog` to\n1. make the server part of milo as simple as possible, to enable push on green,\n2. reduce noises in server monitoring caused by unstable upstream gitiles hosts. Milo has been plagued by this for a long time.\n\nNote that, without the ability to query gitiles directly, we likely will need to add more proxy RPCs in the future (e.g. Refs and DownloadDiff).",
+      "parentUuid": "d445f553_f422af5c",
+      "revId": "68162fdc2dea8a9abaf64aabd65607e4ed048f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
