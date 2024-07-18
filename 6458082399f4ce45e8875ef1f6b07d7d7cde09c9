@@ -131,6 +131,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf6cb51_6eb00a1d",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-18T20:12:44Z",
+      "side": 1,
+      "message": "Ah I forgot it may run locally, then workDir and cwd may be different.",
+      "parentUuid": "54238bdb_f04b7d56",
+      "range": {
+        "startLine": 44,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44ab8d1e_90995813",
@@ -550,6 +574,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b46eac34_693d3c44",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-18T20:12:44Z",
+      "side": 1,
+      "message": "Ah I read the code wrong... I missed L79~81 and thought it\u0027ll only add the dirs in purposes to extraPathEnv.\n\nBut on the other hand, kitchen-checkout is in `Agent.Input.Data`, see https://screenshot.googleplex.com/7i3oFasymS7Kxi7, so this block can still be removed.",
+      "parentUuid": "ffdd79a8_08c40028",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e93f4f61_3525d639",
         "filename": "luciexe/host/cipd.go",
         "patchSetId": 7
@@ -629,6 +677,24 @@
       "writtenOn": "2024-07-18T00:42:55Z",
       "side": 1,
       "message": "@chanli is this error still live? Should it be in bbagent instead of host?",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a72739_462572e1",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-18T20:12:44Z",
+      "side": 1,
+      "message": "Yeah I think this error can be removed. And it should be in bbagent anyway",
+      "parentUuid": "4809bc10_72bd03a7",
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
