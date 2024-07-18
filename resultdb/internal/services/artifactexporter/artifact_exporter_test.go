@@ -679,7 +679,7 @@ func TestExportArtifactsToBigQuery(t *testing.T) {
 		close(rowC)
 
 		Convey("Grouping", func() {
-			err := ae.exportToBigQuery(ctx, rowC)
+			err := ae.exportToBigQuery(ctx, rowC, "inv")
 			So(err, ShouldBeNil)
 
 			So(bqClient.Rows, ShouldResembleProto, [][]*bqpb.TextArtifactRow{
