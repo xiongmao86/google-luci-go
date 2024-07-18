@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10812f10_cd5054d6",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-18T07:13:39Z",
+      "side": 1,
+      "message": "Is there a way to ask Cloud Trace to do more sampling for this service? As I couldn\u0027t find any sample.",
+      "revId": "97a17b8c717aa75f1826d6deacb9faf2b18a5dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
