@@ -135,6 +135,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aa77ff7_3c72944f",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-18T22:30:37Z",
+      "side": 1,
+      "message": "The message at service config side is already called CustomMetric, So we couldn\u0027t name it that.\n\nNow the choices inspired me... Maybe I can call it CustomMetricDefinition?",
+      "parentUuid": "809b2b9a_dcdcd511",
+      "range": {
+        "startLine": 668,
+        "startChar": 8,
+        "endLine": 668,
+        "endChar": 25
+      },
+      "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aec9439f_b80828d2",
         "filename": "buildbucket/proto/project_config.proto",
         "patchSetId": 5
@@ -146,6 +170,30 @@
       "writtenOn": "2024-07-18T20:42:57Z",
       "side": 1,
       "message": "How exactly? Maybe buildbucket should propulate them instead and lucicfg just provide extra fields or overrides?",
+      "range": {
+        "startLine": 739,
+        "startChar": 5,
+        "endLine": 739,
+        "endChar": 62
+      },
+      "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81540593_4a9c4e2f",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-18T22:30:37Z",
+      "side": 1,
+      "message": "https://crrev.com/c/5690286 is my WIP CL on lucicfg side.\n\nI added a hardcoded map from metric base to default fields in https://crrev.com/c/5690286/1/lucicfg/starlark/stdlib/internal/luci/rules/custom_metric.star.\n\nIt\u0027s ugly but I think the info is usually static so may be fine.\n\nThe motivation of it is that users have a full list of metric fields from the generated config.",
+      "parentUuid": "aec9439f_b80828d2",
       "range": {
         "startLine": 739,
         "startChar": 5,
