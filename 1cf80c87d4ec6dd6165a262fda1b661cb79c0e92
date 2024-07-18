@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37eafcd5_ed5c4c4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-18T18:32:12Z",
+      "side": 1,
+      "message": "Let\u0027s resolve previous CL first",
+      "revId": "1cf80c87d4ec6dd6165a262fda1b661cb79c0e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
