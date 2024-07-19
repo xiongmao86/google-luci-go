@@ -22,6 +22,30 @@
       },
       "revId": "3cc73349058dd97d6cf6f6a7632e5bc5db428163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3637a7d7_1ecee527",
+        "filename": "analysis/service-api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-19T05:19:05Z",
+      "side": 1,
+      "message": "Yes, for as long as RPCs are served through that hostname, it should be.",
+      "parentUuid": "5cf0bbca_25ef23d3",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "3cc73349058dd97d6cf6f6a7632e5bc5db428163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
