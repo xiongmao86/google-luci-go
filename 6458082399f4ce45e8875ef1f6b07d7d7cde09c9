@@ -622,6 +622,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b67310b_6a5c3904",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-19T17:21:04Z",
+      "side": 1,
+      "message": "Do we need to add it to PATH? \n\nkitchen-checkout is where luciexe at and bbageent would invoke. I think we change PATH here to provide what luciexe needs to run, so its own path doesn\u0027t need to be included.",
+      "parentUuid": "480405e3_4eba0e68",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e93f4f61_3525d639",
         "filename": "luciexe/host/cipd.go",
         "patchSetId": 7
