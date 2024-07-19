@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a436ebcc_5f969dfc",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-19T01:20:21Z",
+      "side": 1,
+      "message": "Nits: maybe afterPartitionTimeUnix?",
+      "range": {
+        "startLine": 304,
+        "startChar": 56,
+        "endLine": 304,
+        "endChar": 74
+      },
+      "revId": "603583caf967a6b64e7297cbb5243251ea4614ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1721d1_337cf0e1",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-19T01:20:21Z",
+      "side": 1,
+      "message": "Does this mean that in the rare case that if the number of rows is divisible by Limit, we will return an extra nextPageToken? (i.e. do we need to check if the iterator is finished)?",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 15
+      },
+      "revId": "603583caf967a6b64e7297cbb5243251ea4614ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3faca8f6_26b26a75",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-19T01:20:21Z",
+      "side": 1,
+      "message": "How about make it consistent with other validation? Like \"end_time: unspecified\"?\n\nSee https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/pbutil/common.go;l\u003d293",
+      "fixSuggestions": [
+        {
+          "fixId": "fd8ea0c3_9706d8b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.New(\"start_time: unspecified\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.New(\"end_time: unspecified\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.New(\"start_time: must not be later than end_time\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.New(\"start_time and end_time: difference must not be greater than 7 days\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "603583caf967a6b64e7297cbb5243251ea4614ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
