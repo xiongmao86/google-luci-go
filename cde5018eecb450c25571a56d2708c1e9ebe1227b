@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "964f3a78_41a942a5",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-19T22:02:30Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "ce8e4cd8_67a27c02",
+      "range": {
+        "startLine": 354,
+        "startChar": 27,
+        "endLine": 354,
+        "endChar": 39
+      },
+      "revId": "cde5018eecb450c25571a56d2708c1e9ebe1227b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "13ebdc7f_313201d2",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 9
