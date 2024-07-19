@@ -22,6 +22,30 @@
       },
       "revId": "2984342204634ad55ef2a58e41f2df3078167637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32828a20_e69f2195",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-19T23:57:01Z",
+      "side": 1,
+      "message": "So in cog, `git rev-parse --show-toplevel` would fail because the workspace is not a git repo at all. So that triggers this CL. I mean we can alternatively ask user to explicitly provide the repo root via cli flag. That could avoid all the guessing in this CL. WDYT?",
+      "parentUuid": "834b0fe8_5149c218",
+      "range": {
+        "startLine": 262,
+        "startChar": 50,
+        "endLine": 264,
+        "endChar": 30
+      },
+      "revId": "2984342204634ad55ef2a58e41f2df3078167637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
