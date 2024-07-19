@@ -250,6 +250,30 @@
       },
       "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094f2708_655187f0",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-19T00:38:30Z",
+      "side": 1,
+      "message": "I changed this CL to only move CustomBuildMetric out of BuilderConfig.",
+      "parentUuid": "b7679ed4_8d03a175",
+      "range": {
+        "startLine": 739,
+        "startChar": 5,
+        "endLine": 739,
+        "endChar": 62
+      },
+      "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
