@@ -26,6 +26,9 @@ import { TextareaAutosize } from '@mui/base/TextareaAutosize';
 import Typography from '@mui/material/Typography';
 import { FormControl } from '@mui/material';
 import { useState, useEffect } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { AuthGroup, CreateGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 
 const theme = createTheme({
   typography: {
@@ -147,6 +150,22 @@ export function GroupsFormNew () {
         return array;
     }
 
+    const client = useAuthServiceClient();
+    const createMutation = useMutation({
+      mutationFn: (request: CreateGroupRequest) => {
+        return client.CreateGroup(request);
+      },
+      onSuccess: () => {
+       console.log('created group');
+      },
+      onError: (error) => {
+        setErrorMessage('Error creating group');
+        console.log(error);
+      },
+      onSettled: () => {
+      }
+    })
+    
     const createGroup = () => {
         // Make sure all fields are not currently being edited.
         if (nameMode || descriptionMode || ownersMode || membersMode || globsMode || subgroupsMode) {
@@ -154,7 +173,42 @@ export function GroupsFormNew () {
         } else {
             setErrorMessage('');
             //TODO: do creat group api call.
+            submitForm();
         }
+    }
+
+  // Appends '<prefix>:' to a string if it doesn't have a prefix.
+  const addPrefix = (prefix: string, str: string) => {
+    return str.indexOf(':') == -1 ? prefix + ':' + str : str;
+  };
+
+  const addPrefixToItems = (prefix: string, items: string[]) => {
+    return items.map((item) => addPrefix(prefix, item));
+  };
+
+    const submitForm = () => {
+      // Name and description are required
+      if (!name) {
+        setErrorMessage('Group name is required.');
+        return;
+      }
+      if (!description) {
+        setErrorMessage('Description is required.');
+        return;
+      }
+      const members = membersArray ? addPrefixToItems('user', membersArray) : [];
+      const subgroups = subgroupsArray || [];
+      const globs = globsArray ? addPrefixToItems('user', globsArray) : [];
+      const newGroup = AuthGroup.fromPartial({
+        "name": name,
+        "description": description,
+        "owners": owners,
+        "nested": subgroups,
+        "members": members,
+        "globs": globs,
+      });
+      console.log(newGroup);
+      createMutation.mutate({'group': newGroup});
     }
 
   return (
