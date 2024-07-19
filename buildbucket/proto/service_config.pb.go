@@ -37,29 +37,49 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// A CustomBuildMetricBase tells the base metric of a given custom metric.
+// A CustomMetricDefinitionBase tells the base metric of a given custom metric.
 //
 // Buildbucket will determine what to report to and the annotation for
 // a given CustomMetric, based on the specified metric base. Visit
 // http://shortn/_6bc0aXIouD to find all the supported metric bases.
-type CustomBuildMetricBase int32
+type CustomMetricDefinitionBase int32
 
 const (
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_UNSET                     CustomBuildMetricBase = 0
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED                   CustomBuildMetricBase = 1
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED                   CustomBuildMetricBase = 2
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED                 CustomBuildMetricBase = 3
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS           CustomBuildMetricBase = 4
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS             CustomBuildMetricBase = 5
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS      CustomBuildMetricBase = 6
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED         CustomBuildMetricBase = 7
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT                     CustomBuildMetricBase = 8
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT CustomBuildMetricBase = 9
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_UNSET CustomMetricDefinitionBase = 0
+	// A counter metric for Build creation.
+	// Default metric field: experiments.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_CREATED CustomMetricDefinitionBase = 1
+	//	A counter metric for Build start..
+	//
+	// Default metric field: experiments.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_STARTED CustomMetricDefinitionBase = 2
+	// A counter metric for Build completion..
+	// Default metric field: status, experiments.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED CustomMetricDefinitionBase = 3
+	// The time elapsed from the build creation to the completion.
+	// Default metric field: status, experiments.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS CustomMetricDefinitionBase = 4
+	// The time elapsed from the build start to the completion.
+	// Default metric field: status, experiments.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS CustomMetricDefinitionBase = 5
+	// The time elapsed from the build creation to the start.
+	// Default metric field: experiments.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS CustomMetricDefinitionBase = 6
+	// The age of the oldest build that has been scheduled but not started yet
+	// (aka age of the oldest pending build).
+	// Default metric field: None.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED CustomMetricDefinitionBase = 7
+	// Number of Builds for each Build status.
+	// Default metric field: status.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_COUNT CustomMetricDefinitionBase = 8
+	// Number of consecutive failures since the last successful build.
+	// Default metric field: status.
+	CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT CustomMetricDefinitionBase = 9
 )
 
-// Enum value maps for CustomBuildMetricBase.
+// Enum value maps for CustomMetricDefinitionBase.
 var (
-	CustomBuildMetricBase_name = map[int32]string{
+	CustomMetricDefinitionBase_name = map[int32]string{
 		0: "CUSTOM_BUILD_METRIC_BASE_UNSET",
 		1: "CUSTOM_BUILD_METRIC_BASE_CREATED",
 		2: "CUSTOM_BUILD_METRIC_BASE_STARTED",
@@ -71,7 +91,7 @@ var (
 		8: "CUSTOM_BUILD_METRIC_BASE_COUNT",
 		9: "CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT",
 	}
-	CustomBuildMetricBase_value = map[string]int32{
+	CustomMetricDefinitionBase_value = map[string]int32{
 		"CUSTOM_BUILD_METRIC_BASE_UNSET":                     0,
 		"CUSTOM_BUILD_METRIC_BASE_CREATED":                   1,
 		"CUSTOM_BUILD_METRIC_BASE_STARTED":                   2,
@@ -85,30 +105,30 @@ var (
 	}
 )
 
-func (x CustomBuildMetricBase) Enum() *CustomBuildMetricBase {
-	p := new(CustomBuildMetricBase)
+func (x CustomMetricDefinitionBase) Enum() *CustomMetricDefinitionBase {
+	p := new(CustomMetricDefinitionBase)
 	*p = x
 	return p
 }
 
-func (x CustomBuildMetricBase) String() string {
+func (x CustomMetricDefinitionBase) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-func (CustomBuildMetricBase) Descriptor() protoreflect.EnumDescriptor {
+func (CustomMetricDefinitionBase) Descriptor() protoreflect.EnumDescriptor {
 	return file_go_chromium_org_luci_buildbucket_proto_service_config_proto_enumTypes[0].Descriptor()
 }
 
-func (CustomBuildMetricBase) Type() protoreflect.EnumType {
+func (CustomMetricDefinitionBase) Type() protoreflect.EnumType {
 	return &file_go_chromium_org_luci_buildbucket_proto_service_config_proto_enumTypes[0]
 }
 
-func (x CustomBuildMetricBase) Number() protoreflect.EnumNumber {
+func (x CustomMetricDefinitionBase) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Use CustomBuildMetricBase.Descriptor instead.
-func (CustomBuildMetricBase) EnumDescriptor() ([]byte, []int) {
+// Deprecated: Use CustomMetricDefinitionBase.Descriptor instead.
+func (CustomMetricDefinitionBase) EnumDescriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_buildbucket_proto_service_config_proto_rawDescGZIP(), []int{0}
 }
 
@@ -799,7 +819,7 @@ type CustomMetric struct {
 
 	// Name of the metric.
 	//
-	// Each builder that uses this metric needs to add a CustomBuildMetric entry in
+	// Each builder that uses this metric needs to add a CustomMetricDefinition entry in
 	// their config, with the same name as here.
 	//
 	// Must be unique globally across all LUCI projects.
@@ -808,15 +828,14 @@ type CustomMetric struct {
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// Description of the metric.
 	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
-	// Metric field names.
+	// Metric field names in addtion to the default ones in the base metrics.
+	//
+	// Default metric fields can be found in CustomMetricDefinitionBase comments.
 	//
 	// Each builder that uses this metric must specify how to populate each
-	// field's value in their configurations, see BuilderConfig.CustomBuildMetric.Fields.
+	// field's value in their configurations, see CustomMetricDefinition.Fields.
 	//
 	// Must not have duplicates.
-	//
-	// There are some default metric fields in standard metrics, and the
-	// custom metrics based on them should have those fields as defaults.
 	//
 	// Custom builder metric cannot have any custom fields in addition to their
 	// defaults, i.e. if it's one of
@@ -908,11 +927,11 @@ func (m *CustomMetric) GetClass() isCustomMetric_Class {
 	return nil
 }
 
-func (x *CustomMetric) GetMetricBase() CustomBuildMetricBase {
+func (x *CustomMetric) GetMetricBase() CustomMetricDefinitionBase {
 	if x, ok := x.GetClass().(*CustomMetric_MetricBase); ok {
 		return x.MetricBase
 	}
-	return CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_UNSET
+	return CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_UNSET
 }
 
 type isCustomMetric_Class interface {
@@ -920,7 +939,7 @@ type isCustomMetric_Class interface {
 }
 
 type CustomMetric_MetricBase struct {
-	MetricBase CustomBuildMetricBase `protobuf:"varint,4,opt,name=metric_base,json=metricBase,proto3,enum=buildbucket.CustomBuildMetricBase,oneof"`
+	MetricBase CustomMetricDefinitionBase `protobuf:"varint,4,opt,name=metric_base,json=metricBase,proto3,enum=buildbucket.CustomMetricDefinitionBase,oneof"`
 }
 
 func (*CustomMetric_MetricBase) isCustomMetric_Class() {}
@@ -1697,7 +1716,7 @@ func file_go_chromium_org_luci_buildbucket_proto_service_config_proto_rawDescGZI
 var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_goTypes = []interface{}{
-	(CustomBuildMetricBase)(0),              // 0: buildbucket.CustomBuildMetricBase
+	(CustomMetricDefinitionBase)(0),              // 0: buildbucket.CustomMetricDefinitionBase
 	(*SettingsCfg)(nil),                     // 1: buildbucket.SettingsCfg
 	(*BackendSetting)(nil),                  // 2: buildbucket.BackendSetting
 	(*SwarmingSettings)(nil),                // 3: buildbucket.SwarmingSettings
@@ -1738,7 +1757,7 @@ var file_go_chromium_org_luci_buildbucket_proto_service_config_proto_depIdxs = [
 	14, // 17: buildbucket.SwarmingSettings.bbagent_utility_packages:type_name -> buildbucket.SwarmingSettings.Package
 	15, // 18: buildbucket.ExperimentSettings.experiments:type_name -> buildbucket.ExperimentSettings.Experiment
 	16, // 19: buildbucket.CipdSettings.source:type_name -> buildbucket.CipdSettings.Source
-	0,  // 20: buildbucket.CustomMetric.metric_base:type_name -> buildbucket.CustomBuildMetricBase
+	0,  // 20: buildbucket.CustomMetric.metric_base:type_name -> buildbucket.CustomMetricDefinitionBase
 	11, // 21: buildbucket.BackendSetting.FullMode.build_sync_setting:type_name -> buildbucket.BackendSetting.BuildSyncSetting
 	6,  // 22: buildbucket.SwarmingSettings.Package.builders:type_name -> buildbucket.BuilderPredicate
 	6,  // 23: buildbucket.ExperimentSettings.Experiment.builders:type_name -> buildbucket.BuilderPredicate
