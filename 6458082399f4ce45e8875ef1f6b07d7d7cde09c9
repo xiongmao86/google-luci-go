@@ -598,6 +598,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "480405e3_4eba0e68",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-19T02:10:14Z",
+      "side": 1,
+      "message": "hmmmm...so for `kitchen-checkout` nothing is \"on_path\":\n```\n\"kitchen-checkout\": {\n  \"cipd\": {\n    \"server\": \"chrome-infra-packages.appspot.com\",\n    \"specs\": [\n      {\n        \"package\": \"infra/recipe_bundles/chromium.googlesource.com/infra/infra\",\n        \"version\": \"refs/heads/main\"\n      }\n    ]\n  }\n}\n```\nCompare to others like:\n```\n\"cipd_bin_packages/cpython3\": {\n  \"cipd\": {\n    \"server\": \"chrome-infra-packages.appspot.com\",\n    \"specs\": [\n      {\n        \"package\": \"infra/3pp/tools/cpython3/${platform}\",\n        \"version\": \"version:2@3.8.10.chromium.34\"\n      }\n    ]\n  },\n  \"on_path\": [\n    \"cipd_bin_packages/cpython3\",\n    \"cipd_bin_packages/cpython3/bin\"\n  ]\n},\n```\n\nIt\u0027s also unclear to me when kitchen-checkout is added to PATH in bbagent :/",
+      "parentUuid": "b46eac34_693d3c44",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e93f4f61_3525d639",
         "filename": "luciexe/host/cipd.go",
         "patchSetId": 7
@@ -695,6 +719,24 @@
       "side": 1,
       "message": "Yeah I think this error can be removed. And it should be in bbagent anyway",
       "parentUuid": "4809bc10_72bd03a7",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3d1d3e_703fefb6",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-19T02:10:14Z",
+      "side": 1,
+      "message": "So the whole switch can be removed If I\u0027m understanding correctly, right?",
+      "parentUuid": "d3a72739_462572e1",
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
