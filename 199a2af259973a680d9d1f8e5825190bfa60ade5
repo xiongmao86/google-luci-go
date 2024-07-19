@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e00bae_6dcf5779",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-19T21:28:24Z",
+      "side": 1,
+      "message": "maybe \"but I would ask repeatedly to just remove use of this facade package entirely if you did that :)\"",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3500b9ef_70322a1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/convey/facade/facade.go",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "// libraries that it wraps in the same leaf code, but I would ask repeatedly to\n// just remove use of this facade package entirely if you did that :)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "199a2af259973a680d9d1f8e5825190bfa60ade5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
