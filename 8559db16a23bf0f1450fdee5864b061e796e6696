@@ -322,6 +322,30 @@
       },
       "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1cd6e8_92e4b76d",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-19T20:41:09Z",
+      "side": 1,
+      "message": "Acked. Let me take back my claim. The gain of reducing lucicfg release pain seems bigger than the clarity gain from fully-typed metric defs in config.",
+      "parentUuid": "4fb56b3f_a8335b37",
+      "range": {
+        "startLine": 739,
+        "startChar": 5,
+        "endLine": 739,
+        "endChar": 62
+      },
+      "revId": "8559db16a23bf0f1450fdee5864b061e796e6696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

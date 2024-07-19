@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8e4cd8_67a27c02",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-19T20:41:09Z",
+      "side": 1,
+      "message": "While I agree with the usefulness of this field in the standard metrics, I feel that it wouldn\u0027t be much useful in custom metrics. I\u0027d actually like to remove this field from all the custom metrics by default.\n\n1. This field is quite heavy and slows the query performance.\n2. I also don\u0027t like that it\u0027s a joint string of all experiments.\n3. http://shortn/_OKAXch4Hzh most of the experiments are applicable to only a small number of LUCI projects. For example, only ChromeOS would be interested in `chromeos.build_cq`, but the experiment tag is joined and reported to the \n4. Nevertheless, it could be useful in the standard metrics, because this could be used to filter out specific builds out of the standard metrics.\n5. That said, it\u0027s exactly what the custom metrics are made for. For example, chromeos could setup a predicate with `has(experiments, \"chromeos.build_cq\")`. No field is necessary and query execution will be significantly faster.\n\nIn short, I believe that\n- Buildbucket should not add `FIELDS[\"metric:experiments\"]` to custom metrics by default.\n- if teams are interested in a certain experiment tags, they can use the specific tag in predicates or just add a field, like `FIELDS[\"metric:use_python3\"]`. as needed.\n- if teams really want to see all experiments, they can still add it by themselves in the config.\n\n\nWDYT, @chanli@chromium.org @vadimsh@chromium.org",
+      "range": {
+        "startLine": 354,
+        "startChar": 27,
+        "endLine": 354,
+        "endChar": 39
+      },
+      "revId": "cde5018eecb450c25571a56d2708c1e9ebe1227b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "13ebdc7f_313201d2",
