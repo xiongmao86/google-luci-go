@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf0bbca_25ef23d3",
+        "filename": "analysis/service-api/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-19T05:06:32Z",
+      "side": 1,
+      "message": "Q: will the RPC explorer still be available through the default app?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "3cc73349058dd97d6cf6f6a7632e5bc5db428163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
