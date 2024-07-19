@@ -16,6 +16,24 @@
       "message": "Is there a way to ask Cloud Trace to do more sampling for this service? As I couldn\u0027t find any sample.",
       "revId": "97a17b8c717aa75f1826d6deacb9faf2b18a5dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee863cc6_f587e532",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-19T03:07:36Z",
+      "side": 1,
+      "message": "I suspect it may be this:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/server/server.go?q\u003d%22Sample%20only%20if%20the%20context%20is%20an%20incoming%20request%20context%22\u0026type\u003dcs",
+      "parentUuid": "10812f10_cd5054d6",
+      "revId": "97a17b8c717aa75f1826d6deacb9faf2b18a5dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

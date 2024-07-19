@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe72bd3_2b3089c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-19T03:07:36Z",
+      "side": 1,
+      "message": "maybe remove from CL, this is open-source repo?",
+      "range": {
+        "startLine": 11,
+        "startChar": 138,
+        "endLine": 11,
+        "endChar": 187
+      },
+      "revId": "2e4c4f097b8c002958be92fcc6c9175054aed59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37346237_99608f10",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-19T03:07:36Z",
+      "side": 1,
+      "message": "I thought there was a way to add fields to the context, so you do not have to repeat this in each method...",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab99b5fb_bbf4c40a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 226,
+                "endChar": 0
+              },
+              "replacement": "\tloggingFields.Infof(ctx, \"Start exporting artifact task\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e4c4f097b8c002958be92fcc6c9175054aed59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
