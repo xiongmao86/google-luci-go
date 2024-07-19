@@ -81,7 +81,7 @@ type PubSubCallback struct {
 // may report to.
 type CustomMetric struct {
 	Base   pb.CustomBuildMetricBase            `gae:"base,noindex"`
-	Metric *pb.BuilderConfig_CustomBuildMetric `gae:"metric"`
+	Metric *pb.CustomBuildMetric `gae:"metric"`
 }
 
 // Build is a representation of a build in the datastore.

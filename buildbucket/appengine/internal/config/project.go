@@ -892,7 +892,7 @@ func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownE
 	}
 }
 
-func validateCustomBuildMetrics(ctx *validation.Context, cms []*pb.BuilderConfig_CustomBuildMetric, globalCfg *pb.SettingsCfg) {
+func validateCustomBuildMetrics(ctx *validation.Context, cms []*pb.CustomBuildMetric, globalCfg *pb.SettingsCfg) {
 	ctx.Enter("custome_build_metrics")
 	defer ctx.Exit()
 
@@ -906,7 +906,7 @@ func validateCustomBuildMetrics(ctx *validation.Context, cms []*pb.BuilderConfig
 	}
 }
 
-func validateCustomBuildMetric(ctx *validation.Context, cm *pb.BuilderConfig_CustomBuildMetric, registeredMetrics map[string][]string) {
+func validateCustomBuildMetric(ctx *validation.Context, cm *pb.CustomBuildMetric, registeredMetrics map[string][]string) {
 	ctx.Enter("custome_build_metrics %s", cm.Name)
 	defer ctx.Exit()
 	// Name
