@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ebdc7f_313201d2",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-19T19:10:46Z",
+      "side": 1,
+      "message": "Changed the comment here but then decided to change the field name from `fields` to `extra_fields` in a follow-up CL to keep the CL clean.",
+      "fixSuggestions": [
+        {
+          "fixId": "f50bdabc_b6428170",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/service_config.proto",
+              "range": {
+                "startLine": 411,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "  // Metric field names in addtion to the default ones in the base metric.\n"
+            },
+            {
+              "path": "buildbucket/proto/service_config.proto",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 441,
+                "endChar": 0
+              },
+              "replacement": "  repeated string extra_fields \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cde5018eecb450c25571a56d2708c1e9ebe1227b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
