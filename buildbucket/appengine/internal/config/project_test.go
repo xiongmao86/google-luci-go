@@ -1086,10 +1086,16 @@ func TestValidateProject(t *testing.T) {
 					{
 						Name:   "chrome/infra/custom/builds/started",
 						Fields: []string{"os"},
+						Class: &pb.CustomMetric_MetricBase{
+							MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED,
+						},
 					},
 					{
 						Name:   "chrome/infra/custom/builds/completed",
 						Fields: []string{"os"},
+						Class: &pb.CustomMetric_MetricBase{
+							MetricBase: pb.CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED,
+						},
 					},
 				},
 			}

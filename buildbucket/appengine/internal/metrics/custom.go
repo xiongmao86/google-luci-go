@@ -402,8 +402,8 @@ func newMetric(cm *pb.CustomMetric, registry *registry.Registry) (CustomMetric, 
 	}
 }
 
-func buildCustomMetricsToReport(b *model.Build, bases map[pb.CustomBuildMetricBase]any) map[pb.CustomBuildMetricBase][]*pb.BuilderConfig_CustomBuildMetric {
-	toReport := make(map[pb.CustomBuildMetricBase][]*pb.BuilderConfig_CustomBuildMetric)
+func buildCustomMetricsToReport(b *model.Build, bases map[pb.CustomBuildMetricBase]any) map[pb.CustomBuildMetricBase][]*pb.CustomBuildMetric {
+	toReport := make(map[pb.CustomBuildMetricBase][]*pb.CustomBuildMetric)
 	for _, cm := range b.CustomMetrics {
 		if _, ok := bases[cm.Base]; ok {
 			toReport[cm.Base] = append(toReport[cm.Base], cm.Metric)
@@ -444,7 +444,7 @@ func reportToCustomMetrics(ctx context.Context, build *model.Build, cmValues map
 
 	// Filter out the inactive custom metrics from the build.
 	hasCMsUpdated := false
-	toReportUpdated := make(map[pb.CustomBuildMetricBase][]*pb.BuilderConfig_CustomBuildMetric, len(toReport))
+	toReportUpdated := make(map[pb.CustomBuildMetricBase][]*pb.CustomBuildMetric, len(toReport))
 	for b, ms := range toReport {
 		acms := metrics[b]
 		if len(acms) == 0 {
@@ -452,7 +452,7 @@ func reportToCustomMetrics(ctx context.Context, build *model.Build, cmValues map
 			continue
 		}
 		hasCMsUpdated = true
-		toReportUpdated[b] = make([]*pb.BuilderConfig_CustomBuildMetric, 0, len(ms))
+		toReportUpdated[b] = make([]*pb.CustomBuildMetric, 0, len(ms))
 		for _, m := range ms {
 			if _, ok := acms[m.Name]; ok {
 				toReportUpdated[b] = append(toReportUpdated[b], m)
@@ -489,7 +489,7 @@ func reportToCustomMetrics(ctx context.Context, build *model.Build, cmValues map
 //
 // It returns a map of strings with the keys being the custom metric names, and
 // values being each metric's fields.
-func getBuildCustomMetrics(ctx context.Context, build *pb.Build, base pb.CustomBuildMetricBase, toReport []*pb.BuilderConfig_CustomBuildMetric) map[string]map[string]string {
+func getBuildCustomMetrics(ctx context.Context, build *pb.Build, base pb.CustomBuildMetricBase, toReport []*pb.CustomBuildMetric) map[string]map[string]string {
 	res := make(map[string]map[string]string)
 	for _, cmp := range toReport {
 		// Check if b fulfills the predicates.

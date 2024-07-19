@@ -45,15 +45,35 @@ const (
 type CustomBuildMetricBase int32
 
 const (
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_UNSET                     CustomBuildMetricBase = 0
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED                   CustomBuildMetricBase = 1
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED                   CustomBuildMetricBase = 2
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED                 CustomBuildMetricBase = 3
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS           CustomBuildMetricBase = 4
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS             CustomBuildMetricBase = 5
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS      CustomBuildMetricBase = 6
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED         CustomBuildMetricBase = 7
-	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT                     CustomBuildMetricBase = 8
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_UNSET CustomBuildMetricBase = 0
+	// A counter metric for Build creation.
+	// Default metric field: experiments.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CREATED CustomBuildMetricBase = 1
+	//	A counter metric for Build start..
+	//
+	// Default metric field: experiments.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_STARTED CustomBuildMetricBase = 2
+	// A counter metric for Build completion..
+	// Default metric field: status, experiments.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COMPLETED CustomBuildMetricBase = 3
+	// The time elapsed from the build creation to the completion.
+	// Default metric field: status, experiments.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CYCLE_DURATIONS CustomBuildMetricBase = 4
+	// The time elapsed from the build start to the completion.
+	// Default metric field: status, experiments.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_RUN_DURATIONS CustomBuildMetricBase = 5
+	// The time elapsed from the build creation to the start.
+	// Default metric field: experiments.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_SCHEDULING_DURATIONS CustomBuildMetricBase = 6
+	// The age of the oldest build that has been scheduled but not started yet
+	// (aka age of the oldest pending build).
+	// Default metric field: None.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED CustomBuildMetricBase = 7
+	// Number of Builds for each Build status.
+	// Default metric field: status.
+	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_COUNT CustomBuildMetricBase = 8
+	// Number of consecutive failures since the last successful build.
+	// Default metric field: status.
 	CustomBuildMetricBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT CustomBuildMetricBase = 9
 )
 
@@ -808,15 +828,14 @@ type CustomMetric struct {
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// Description of the metric.
 	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
-	// Metric field names.
+	// Metric field names in addtion to the default ones in the base metrics.
+	//
+	// Default metric fields can be found in CustomBuildMetricBase comments.
 	//
 	// Each builder that uses this metric must specify how to populate each
-	// field's value in their configurations, see BuilderConfig.CustomBuildMetric.Fields.
+	// field's value in their configurations, see CustomBuildMetric.Fields.
 	//
 	// Must not have duplicates.
-	//
-	// There are some default metric fields in standard metrics, and the
-	// custom metrics based on them should have those fields as defaults.
 	//
 	// Custom builder metric cannot have any custom fields in addition to their
 	// defaults, i.e. if it's one of

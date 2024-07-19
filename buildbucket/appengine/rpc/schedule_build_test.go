@@ -6555,7 +6555,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			}
 			ctx, _ = metrics.WithCustomMetrics(ctx, globalCfg)
-			cm1 := &pb.BuilderConfig_CustomBuildMetric{
+			cm1 := &pb.CustomBuildMetric{
 				Name:       "chrome/infra/custom/builds/created",
 				Predicates: []string{`build.tags.get_value("os")!=""`},
 				Fields: map[string]string{
@@ -6563,12 +6563,12 @@ func TestScheduleBuild(t *testing.T) {
 					"os": `build.tags.get_value("os")`,
 				},
 			}
-			cm2 := &pb.BuilderConfig_CustomBuildMetric{
+			cm2 := &pb.CustomBuildMetric{
 				Name:       "chrome/infra/custom/builds/completed",
 				Predicates: []string{`build.tags.get_value("os")!=""`},
 				Fields:     map[string]string{"os": `build.tags.get_value("os")`},
 			}
-			cm3 := &pb.BuilderConfig_CustomBuildMetric{
+			cm3 := &pb.CustomBuildMetric{
 				Name:       "chrome/infra/custom/builds/missing",
 				Predicates: []string{`build.tags.get_value("os")!=""`},
 				Fields:     map[string]string{"os": `build.tags.get_value("os")`},
@@ -6580,7 +6580,7 @@ func TestScheduleBuild(t *testing.T) {
 					BuildNumbers:       pb.Toggle_YES,
 					Name:               "builder",
 					SwarmingHost:       "host",
-					CustomBuildMetrics: []*pb.BuilderConfig_CustomBuildMetric{cm1, cm2, cm3},
+					CustomBuildMetrics: []*pb.CustomBuildMetric{cm1, cm2, cm3},
 				},
 			}), ShouldBeNil)
 			reqs := []*pb.ScheduleBuildRequest{

@@ -1126,7 +1126,7 @@ func TestUpdateBuild(t *testing.T) {
 				bld.CustomMetrics = []model.CustomMetric{
 					{
 						Base: base,
-						Metric: &pb.BuilderConfig_CustomBuildMetric{
+						Metric: &pb.CustomBuildMetric{
 							Name:       name,
 							Predicates: []string{`build.status.to_string()!=""`},
 							Fields: map[string]string{
