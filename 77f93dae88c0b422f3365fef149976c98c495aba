@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e58ee2_8d5dd52a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-19T21:02:34Z",
+      "side": 1,
+      "message": "lgtm w/ comments (will need to add more ShouldXXX aliases later, but that\u0027s fine).",
+      "revId": "77f93dae88c0b422f3365fef149976c98c495aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7675e4d4_3886769a",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-19T21:02:34Z",
+      "side": 1,
+      "message": "This definitely needs a docstring.\n\nDocs should clearly indicate that this is a transitional package - new code should not use it. It should also enumerate deficiencies of the facade approach (i.e. can only assert.Loosely - so cannot benefit from much type safety stuff, nor can it use check.XXX functions, this also does not take advantage of ftt.Parallel).\n\nI would also point out that facade is also 100% compatible with new non-facade uses of truth - mixing them in the same package or even the same function is not harmful, and could be useful as part of a transition strategy for a codebase.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "77f93dae88c0b422f3365fef149976c98c495aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c732d90a_4d5d81eb",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-19T21:02:34Z",
+      "side": 1,
+      "message": "technically convey exported a type `C` which could be used like:\n\n```\nConvey(\"name\", func(c C) {\n  c.So(...)\n  \n  c.Convey(...)\n})\n```\n\nHowever... I\u0027m not sure that trying to call this C would actually help anyone because almost no one used this style of convey... just was a potentially interesting observation.",
+      "revId": "77f93dae88c0b422f3365fef149976c98c495aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82813005_bd570666",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-19T21:02:34Z",
+      "side": 1,
+      "message": "takes",
+      "range": {
+        "startLine": 43,
+        "startChar": 62,
+        "endLine": 43,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c7380a9_8dca306a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/truth/convey/facade/facade.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "// So is the equivalent of GoConvey\u0027s So. Note that it always takes three arguments.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77f93dae88c0b422f3365fef149976c98c495aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4c04e7_bca46fa9",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-19T21:02:34Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.Resemble is deprecated: Use should.Match instead, which does not automatically add AllowUnexported(expected). should.Match also allows specifying your own auxilliary cmp.Options globally and locally, for more advanced interaction with cmp.Diff.\n\nI think this is actually the correct notice here - ShouldResemble in the facade can be implemented with should.Match[any] I think?",
+      "parentUuid": "8beeaa79_4dc52c99",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "77f93dae88c0b422f3365fef149976c98c495aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
