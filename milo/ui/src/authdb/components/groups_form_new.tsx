@@ -154,6 +154,7 @@ export function GroupsFormNew () {
         } else {
             setErrorMessage('');
             //TODO: do creat group api call.
+            console.log('hello');
         }
     }
 
