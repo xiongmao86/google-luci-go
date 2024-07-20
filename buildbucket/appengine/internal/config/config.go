@@ -138,8 +138,8 @@ func validateCustomMetric(ctx *validation.Context, cm *pb.CustomMetric) {
 		ctx.Errorf("%q is reserved by Buildbucket", cm.Name)
 	}
 
-	seen := stringset.New(len(cm.GetFields()))
-	for _, field := range cm.GetFields() {
+	seen := stringset.New(len(cm.GetExtraFields()))
+	for _, field := range cm.GetExtraFields() {
 		if err := registry.ValidateMetricFieldName(field); err != nil {
 			ctx.Errorf("%s", err)
 		}
@@ -151,16 +151,16 @@ func validateCustomMetric(ctx *validation.Context, cm *pb.CustomMetric) {
 	base := cm.GetMetricBase()
 	baseFields := metrics.BaseFields[base]
 	bfSet := stringset.NewFromSlice(baseFields...)
-	fSet := stringset.NewFromSlice(cm.GetFields()...)
+	fSet := stringset.NewFromSlice(cm.GetExtraFields()...)
 	if !fSet.Contains(bfSet) {
-		ctx.Errorf("missing base fields %q", baseFields)
+		ctx.Errorf("missing base extra_fields %q", baseFields)
 	}
 
-	if (base == pb.CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_COUNT ||
-		base == pb.CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT ||
-		base == pb.CustomMetricDefinitionBase_CUSTOM_BUILD_METRIC_BASE_MAX_AGE_SCHEDULED) &&
+	if (base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT ||
+		base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT ||
+		base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_MAX_AGE_SCHEDULED) &&
 		!bfSet.Contains(fSet) {
-		ctx.Errorf("custom builder metric cannot have additional fields")
+		ctx.Errorf("custom builder metric cannot have extra_fields")
 	}
 }
 
