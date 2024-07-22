@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12dcc78_f4ccc072",
+        "filename": "build/gae/milo.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-22T07:15:21Z",
+      "side": 1,
+      "message": "I think this is just for the UI code?\nWhy does service-api need to be here?",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "77ac477d2a620bcabbf605666da00af12e233d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad462ffc_fb0d6bfb",
+        "filename": "milo/service-pubsub.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-22T07:15:21Z",
+      "side": 1,
+      "message": "A: do we intend to keep everything in sync even when they are not needed?\nLike the GTM_CONTAINER_ID in the pubsub service?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "77ac477d2a620bcabbf605666da00af12e233d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
