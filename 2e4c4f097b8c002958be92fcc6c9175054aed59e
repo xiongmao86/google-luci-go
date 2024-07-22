@@ -63,6 +63,30 @@
       ],
       "revId": "2e4c4f097b8c002958be92fcc6c9175054aed59e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33f201c_6db7772c",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-22T21:48:41Z",
+      "side": 1,
+      "message": "Thanks.Done.",
+      "parentUuid": "37346237_99608f10",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 2
+      },
+      "revId": "2e4c4f097b8c002958be92fcc6c9175054aed59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

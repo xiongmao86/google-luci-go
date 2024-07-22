@@ -34,6 +34,24 @@
       "parentUuid": "10812f10_cd5054d6",
       "revId": "97a17b8c717aa75f1826d6deacb9faf2b18a5dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6806ae03_de00913b",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-22T21:48:41Z",
+      "side": 1,
+      "message": "Thank you. I couldn\u0027t seem to find a way to ask it to sample the trace for the task without changing the library itself. Hopefully logging should provide us with enough information.",
+      "parentUuid": "ee863cc6_f587e532",
+      "revId": "97a17b8c717aa75f1826d6deacb9faf2b18a5dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
