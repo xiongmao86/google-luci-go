@@ -29,12 +29,18 @@ package facade
 import (
 	"fmt"
 	"testing"
+	"time"
 
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/comparison"
+	"go.chromium.org/luci/common/testing/truth/failure"
 	"go.chromium.org/luci/common/testing/truth/should"
+	"golang.org/x/exp/constraints"
 )
+
+// ShortDuration is the maximum difference allowed by similar times.
+const ShortDuration = 3 * time.Millisecond
 
 // Convey is a replacement for legacy Convey. Subconveys need a T argument, however.
 func Convey(name string, t testing.TB, cb func(*ftt.Test)) {
@@ -58,13 +64,42 @@ func So[T any](t testing.TB, actual any, compare comparison.Func[T]) {
 	assert.Loosely(t, actual, compare)
 }
 
+// ShouldBeLessThan is a generic function that wraps should.BeLessThan.
+//
+// Most of the comparisons below can be made generic, but I'm choosing
+// to genericize them on an as-needed basis to keep the code in this
+// library as simple as possible.
+func ShouldBeLessThan[T constraints.Ordered](upper T) comparison.Func[T] {
+	return should.BeLessThan(upper)
+}
+
+// ShouldAlmostEqualTime compares two times and checks that they are similar.
+//
+// This is a compatibility function that exists only to allow bad tests
+// that don't mock the clock to pass and not block rewrite efforts.
+//
+// Do not use this function for any other purpose.
+func ShouldAlmostEqualTime(expected time.Time) comparison.Func[time.Time] {
+	return func(actual time.Time) *failure.Summary {
+		d := actual.Sub(expected)
+		return ShouldBeLessThan(ShortDuration)(d)
+	}
+}
+
 var ShouldAlmostEqual = should.AlmostEqual[float64]
-var ShouldBeNil = should.BeNil
-var ShouldNotBeNil = should.NotBeNil
-var ShouldBeTrue = should.BeTrue
-var ShouldBeFalse = should.BeFalse
-var ShouldEqual = should.Equal[any]
 var ShouldBeEmpty = should.BeEmpty
-var ShouldResemble = should.Match[any]
+var ShouldBeFalse = should.BeFalse
+var ShouldBeNil = should.BeNil
+var ShouldBeTrue = should.BeTrue
+var ShouldContain = should.Contain[any]
+var ShouldContainString = should.Contain[string]
 var ShouldContainKey = should.ContainKey[any]
+var ShouldNotContainKey = should.NotContainKey[any]
+var ShouldEqual = should.Equal[any]
+var ShouldEqualInt64 = should.Equal[int64]
 var ShouldHaveLength = should.HaveLength
+var ShouldNotBeNil = should.NotBeNil
+var ShouldResemble = should.Match[any]
+var DangerousShouldResemble = should.Resemble[any]
+var ShouldContainSubstring = should.ContainSubstring
+var ShouldBeBlank = should.BeBlank
