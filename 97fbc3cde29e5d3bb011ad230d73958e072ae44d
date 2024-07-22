@@ -110,6 +110,30 @@
       },
       "revId": "97fbc3cde29e5d3bb011ad230d73958e072ae44d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a198aff_468a0155",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-22T19:38:35Z",
+      "side": 1,
+      "message": "Slices are internally references to a chunk of memory. As I said, this bug manifsts itself only if the slice has extra capacity, which depends on how it was prepared (making dependence on this behavior fragile): https://go.dev/play/p/9t4nE_emvwx",
+      "parentUuid": "5dc9f2f4_d77778fa",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 49
+      },
+      "revId": "97fbc3cde29e5d3bb011ad230d73958e072ae44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
