@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0211a1b4_b51f67c2",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-22T01:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a436ebcc_5f969dfc",
+      "range": {
+        "startLine": 304,
+        "startChar": 56,
+        "endLine": 304,
+        "endChar": 74
+      },
+      "revId": "603583caf967a6b64e7297cbb5243251ea4614ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1721d1_337cf0e1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-19T01:20:21Z",
       "side": 1,
       "message": "Does this mean that in the rare case that if the number of rows is divisible by Limit, we will return an extra nextPageToken? (i.e. do we need to check if the iterator is finished)?",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 15
+      },
+      "revId": "603583caf967a6b64e7297cbb5243251ea4614ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62f4e99_13ceb1aa",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-22T01:58:06Z",
+      "side": 1,
+      "message": "Yes, if the rows is divisible by limit, we will return an extra nextPageToken. I think this is acceptable, as the impact of this to the user is almost negligible. \nOne solution to solve this is to query one extra row each time (like peeking into the first row of next page), this helps with determine whether the next page exists. But I think the extra complexity doesn\u0027t worth it. \n\n\n\u003e do we need to check if the iterator is finished? \n\nWhat do you mean? Can you expand more on this?",
+      "parentUuid": "df1721d1_337cf0e1",
       "range": {
         "startLine": 385,
         "startChar": 2,
@@ -108,6 +156,24 @@
           ]
         }
       ],
+      "revId": "603583caf967a6b64e7297cbb5243251ea4614ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1400ba63_8a674e79",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-22T01:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3faca8f6_26b26a75",
       "revId": "603583caf967a6b64e7297cbb5243251ea4614ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
