@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a41e935_1218324c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-22T18:50:57Z",
+      "side": 1,
+      "message": "I think this is less confusingly spelled `comparisons` due to comparison.Func",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "8927d33b22b5e2b7404600d483b06b5503bd7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c7306a_27c434fd",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-22T18:50:57Z",
+      "side": 1,
+      "message": "I would add:\n\n```suggestion\n// library as simple as possible.\n//\n// This cannot be a simple forward of should.BeLessThan because doing so would\n// require a specific instantiation (and we can\u0027t do that because it would lead to\n// one for ints, strings, int64s, etc.)\n```",
+      "revId": "8927d33b22b5e2b7404600d483b06b5503bd7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d628212_3ebfb96d",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-22T18:50:57Z",
+      "side": 1,
+      "message": "can you elaborate here so that anyone reading this can gain more context? e.g. describe how a correctly written test would work (probably mention the clock library)",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 79,
+        "endChar": 66
+      },
+      "revId": "8927d33b22b5e2b7404600d483b06b5503bd7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a4aa73_e4e779f1",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-22T18:50:57Z",
+      "side": 1,
+      "message": "nit: I recommend large blocks like this to be spelled like:\n\n```\nvar (\n  A \u003d B\n  ...\n)\n```",
+      "revId": "8927d33b22b5e2b7404600d483b06b5503bd7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0766c05_869aba49",
+        "filename": "common/testing/truth/convey/facade/facade.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-22T18:50:57Z",
+      "side": 1,
+      "message": "I would move this to a separate block and add a comment",
+      "revId": "8927d33b22b5e2b7404600d483b06b5503bd7afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
