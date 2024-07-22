@@ -25,7 +25,7 @@ import (
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 )
 
-// Main implements the common entrypoint for the api service.
+// main implements the entrypoint for the api service.
 // This is the only service accessible from analysis.api.luci.app.
 func main() {
 	server.Main(func(srv *luciserver.Server) error {
