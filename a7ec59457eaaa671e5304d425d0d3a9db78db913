@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b69dc20_c96eb3f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-22T21:38:53Z",
+      "side": 1,
+      "message": "Is this for speeding up the BigQuery? (exact match is faster than prefix match)",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "a7ec59457eaaa671e5304d425d0d3a9db78db913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
