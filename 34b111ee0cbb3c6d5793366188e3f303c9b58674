@@ -40,6 +40,30 @@
       ],
       "revId": "34b111ee0cbb3c6d5793366188e3f303c9b58674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af40e094_fc69ca32",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-22T23:42:45Z",
+      "side": 1,
+      "message": "I think all pages should use the same `maxInsertTimeUnix` right? As if, all pages are querying the table at a certain time point.",
+      "parentUuid": "4cddc2e2_e9b8bcd8",
+      "range": {
+        "startLine": 262,
+        "startChar": 93,
+        "endLine": 262,
+        "endChar": 110
+      },
+      "revId": "34b111ee0cbb3c6d5793366188e3f303c9b58674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
