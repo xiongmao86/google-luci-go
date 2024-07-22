@@ -10,6 +10,8 @@ automatic_scaling:
   max_pending_latency: automatic
   max_concurrent_requests: 3
 
+# Keep app.yaml, service-pubsub.yaml and service-api/service-api.yaml in sync.
+
 # luci_gae_vars is interpreted by gae.py, for apps deployed manually.
 # It maps the app ID being deployed to values of vars used below.
 luci_gae_vars:
@@ -25,6 +27,7 @@ luci_gae_vars:
     REDIS_ADDR: 10.82.28.60:6379
     DS_CACHE: redis
     VPC_CONNECTOR: projects/luci-milo-dev/locations/us-central1/connectors/connector
+    GTM_CONTAINER_ID: GTM-5SMGXGB
     LOGIN_SESSIONS_ROOT_URL: https://luci-milo-dev.appspot.com
 
 vpc_access_connector:
@@ -56,4 +59,5 @@ entrypoint: >
   -encrypted-cookies-redirect-url ${OAUTH_REDIRECT_URL}
   -redis-addr ${REDIS_ADDR}
   -ds-cache ${DS_CACHE}
+  -gtm-container-id ${GTM_CONTAINER_ID}
   -login-sessions-root-url ${LOGIN_SESSIONS_ROOT_URL}
