@@ -27,6 +27,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -621,6 +622,179 @@ func TestBuild(t *testing.T) {
 			parts = strings.Split(b.NextBackendSyncTime, syncTimeSep)
 			So(parts, ShouldHaveLength, 4)
 			So(parts[3], ShouldEqual, fmt.Sprint(t1.Add(b.BackendSyncInterval).Truncate(time.Minute).Unix()))
+		})
+
+		Convey("UpdateCustomBuilderMetrics", func() {
+			Convey("nothing to check", func() {
+				blds := []*Build{
+					// no custom metrics.
+					{
+						ID:    1,
+						Proto: &pb.Build{},
+					},
+					// no custom metrics of requested base.
+					{
+						ID:    2,
+						Proto: &pb.Build{},
+						CustomMetrics: []CustomMetric{
+							{
+								Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_CREATED,
+								Metric: &pb.CustomMetricDefinition{
+									Name:       "custom_metric_created",
+									Predicates: []string{`build.tags.get_value("os")!=""`},
+									ExtraFields: map[string]string{
+										"os": `build.tags.get_value("os")`,
+									},
+								},
+							},
+						},
+					},
+					// requested metric already added to the build.
+					{
+						ID:    3,
+						Proto: &pb.Build{},
+						CustomMetrics: []CustomMetric{
+							{
+								Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT,
+								Metric: &pb.CustomMetricDefinition{
+									Name:       "custom_metric_count",
+									Predicates: []string{`build.tags.get_value("os")!=""`},
+								},
+							},
+						},
+						CustomBuilderMetrics: []string{"custom_metric_count"},
+					},
+				}
+				err := UpdateCustomBuilderMetrics(ctx, blds, pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT, false)
+				So(err, ShouldBeNil)
+			})
+
+			Convey("mixed results", func() {
+				blds := []*Build{
+					// no custom metrics.
+					{
+						ID:    1,
+						Proto: &pb.Build{},
+					},
+					// matched.
+					{
+						ID: 2,
+						Proto: &pb.Build{
+							Tags: []*pb.StringPair{
+								{
+									Key:   "os",
+									Value: "mac",
+								},
+							},
+						},
+						CustomMetrics: []CustomMetric{
+							{
+								Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT,
+								Metric: &pb.CustomMetricDefinition{
+									Name:       "custom_metric_count",
+									Predicates: []string{`build.tags.get_value("os")!=""`},
+								},
+							},
+						},
+					},
+					// err when match.
+					{
+						ID: 3,
+						Proto: &pb.Build{
+							Tags: []*pb.StringPair{
+								{
+									Key:   "os",
+									Value: "mac",
+								},
+							},
+						},
+						CustomMetrics: []CustomMetric{
+							{
+								Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT,
+								Metric: &pb.CustomMetricDefinition{
+									Name: "custom_metric_count",
+								},
+							},
+						},
+					},
+					// matched with one of the metrics.
+					{
+						ID: 4,
+						Proto: &pb.Build{
+							Tags: []*pb.StringPair{
+								{
+									Key:   "os",
+									Value: "mac",
+								},
+							},
+						},
+						CustomMetrics: []CustomMetric{
+							{
+								Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT,
+								Metric: &pb.CustomMetricDefinition{
+									Name:       "custom_metric_count",
+									Predicates: []string{`build.tags.get_value("os")!=""`},
+								},
+							},
+							{
+								Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT,
+								Metric: &pb.CustomMetricDefinition{
+									Name:       "custom_metric_count_1",
+									Predicates: []string{`build.tags.get_value("os")!=""`},
+								},
+							},
+						},
+						CustomBuilderMetrics: []string{"custom_metric_count"},
+					},
+				}
+				err := UpdateCustomBuilderMetrics(ctx, blds, pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT, false)
+				So(err, ShouldNotBeNil)
+				errs := err.(errors.MultiError)
+				So(len(errs), ShouldEqual, 4)
+				So(errs[0], ShouldBeNil)
+				So(errs[1], ShouldBeNil)
+				So(errs[2], ShouldNotBeNil)
+				So(errs[3], ShouldBeNil)
+				So(blds[1].CustomBuilderMetrics, ShouldResemble, []string{"custom_metric_count"})
+				So(blds[3].CustomBuilderMetrics, ShouldResemble, []string{"custom_metric_count", "custom_metric_count_1"})
+			})
+
+			Convey("loadDetails", func() {
+				b := &Build{
+					ID: 1,
+					Proto: &pb.Build{
+						Id: 1,
+					},
+					CustomMetrics: []CustomMetric{
+						{
+							Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT,
+							Metric: &pb.CustomMetricDefinition{
+								Name:       "custom_metric_count",
+								Predicates: []string{`has(build.input.properties.input)`},
+							},
+						},
+					},
+				}
+				key := datastore.KeyForObj(ctx, b)
+				So(datastore.Put(ctx, &BuildInputProperties{
+					Build: key,
+					Proto: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"input": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "input value",
+								},
+							},
+						},
+					},
+				}), ShouldBeNil)
+				err := UpdateCustomBuilderMetrics(ctx, []*Build{b}, pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT, false)
+				So(err, ShouldBeNil)
+				So(len(b.CustomBuilderMetrics), ShouldEqual, 0)
+				err = UpdateCustomBuilderMetrics(ctx, []*Build{b}, pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT, true)
+				So(err, ShouldBeNil)
+				So(b.CustomBuilderMetrics, ShouldResemble, []string{"custom_metric_count"})
+			})
 		})
 	})
 }
