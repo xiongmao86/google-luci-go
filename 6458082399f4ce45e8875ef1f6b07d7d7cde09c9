@@ -646,6 +646,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12551af8_a5fa3eef",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-22T07:09:39Z",
+      "side": 1,
+      "message": "I noticed the command only contains \u0027luciexe\u0027 without specifying its location. Checked how bbagent find luciexe: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d519?q\u003dbbagent%2Fmain.go\u0026ss\u003dchromium\n\nIIUC it also uses `Purposes`, though without adding them to PATH. Should we implement it this way?",
+      "parentUuid": "0b67310b_6a5c3904",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e93f4f61_3525d639",
         "filename": "luciexe/host/cipd.go",
         "patchSetId": 7
@@ -779,6 +803,24 @@
       "side": 1,
       "message": "Yes I think so",
       "parentUuid": "db3d1d3e_703fefb6",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af97abf0_b56bf68c",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-22T07:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6797703d_626bacbb",
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
