@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f759561_14928478",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-22T19:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de883f38_b0c3212a",
+      "range": {
+        "startLine": 361,
+        "startChar": 19,
+        "endLine": 361,
+        "endChar": 38
+      },
+      "revId": "97fbc3cde29e5d3bb011ad230d73958e072ae44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f9381ea_ea34e1b3",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-22T18:05:17Z",
       "side": 1,
       "message": "This is subject to race conditions and weird stuff.\n\n`fieldStrs` is directly a reference to a global []string slice stored in BaseFields[...].common. Appending to this slice reuses its available capacity (if any). When multiple appends are happening concurrently, they\u0027ll all write into the same memory. This depends on if there is available capacity in the slice (which is indirectly a function of how it was constructed), making this a latent \"non-deterministic\" bug. \n\nNeed to make a copy before modifying the slice, e.g.\n\n```\nfieldStrs :\u003d make([]string, 0, len(commonFields)+len(cm.ExtraFields))\nfieldStrs \u003d append(fieldStrs, commonFields...)\nfieldStrs \u003d append(fieldStrs, cm.ExtraFields...)\n```",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 49
+      },
+      "revId": "97fbc3cde29e5d3bb011ad230d73958e072ae44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc9f2f4_d77778fa",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-22T19:31:38Z",
+      "side": 1,
+      "message": "Done\n\nAlthough it looks like it got a value instead of reference to the slice? https://go.dev/play/p/ZcsnfSf1pPJ",
+      "parentUuid": "3f9381ea_ea34e1b3",
       "range": {
         "startLine": 365,
         "startChar": 1,
