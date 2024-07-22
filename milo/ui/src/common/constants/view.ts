@@ -36,6 +36,7 @@ export enum UiPage {
   Monitoring = 'monitoring',
   RecentRegressions = 'recent-regressions',
   RegressionDetails = 'regression-details',
+  FleetUI = 'fleet-ui',
 }
 
 export enum CommonColors {

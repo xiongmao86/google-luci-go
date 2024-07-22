@@ -72,3 +72,4 @@ protoc \
   ./go.chromium.org/luci/tree_status/proto/v1/tree_status.proto \
   ./infra/appengine/cr-rev/frontend/api/v1/service.proto \
   ./infra/appengine/sheriff-o-matic/proto/v1/alerts.proto \
+  ./infra/unifiedfleet/api/v1/rpc/fleet.proto \
