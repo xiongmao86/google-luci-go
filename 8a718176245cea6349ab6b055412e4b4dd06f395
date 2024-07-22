@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "8a718176245cea6349ab6b055412e4b4dd06f395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03db0fd5_d0d7a2ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-22T17:58:28Z",
+      "side": 1,
+      "message": "(Sorry, noticed that only in the followup CL, can be changed there).",
+      "revId": "8a718176245cea6349ab6b055412e4b4dd06f395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7eceec6_3bd04b6b",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-22T17:58:28Z",
+      "side": 1,
+      "message": "nit: GetCommonBaseFields",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "8a718176245cea6349ab6b055412e4b4dd06f395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
