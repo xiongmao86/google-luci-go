@@ -17,12 +17,18 @@
     height: 100vh;
     overflow:hidden;
     overflow-y:auto;
+    overflow-x:hidden;
 }
 
 .groups-container {
     height: 100%;
     display: flex;
     flex-direction: row;
+    overflow-x: hidden;
+}
+
+.groups-form {
+    overflow-x: hidden;
 }
 
 .item-row .remove-icon {
