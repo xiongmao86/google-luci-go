@@ -26,11 +26,13 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	bb "go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common/buildcel"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
@@ -200,7 +202,14 @@ type Build struct {
 
 	// The list of custom metrics that the build may report to.
 	// Copied from the builder config when the build is created.
-	CustomMetrics []CustomMetric `gae:"custome_metrics"`
+	CustomMetrics []CustomMetric `gae:"custome_metrics",noindex`
+
+	// Names of the custom builder metrics this build could report to.
+	// We report builder metrics by querying datastore, so doing predicate checks
+	// on query results is infeasible or expensive. Instead we should do the
+	// predicate check when an event happens then saves the metric name if the
+	// check passes. So later we could run a query for that specific custom metric.
+	CustomBuilderMetrics []string `gae:"custom_builder_metrics"`
 }
 
 // Realm returns this build's auth realm, or an empty string if not opted into the
@@ -528,6 +537,72 @@ func LoadBuildDetails(ctx context.Context, m *BuildMask, redact func(*pb.Build) 
 		}
 	}
 	return nil
+}
+
+// UpdateCustomBuilderMetrics updates builds with the Custom builder metrics
+// with `base` that each of them needs to report to.
+func UpdateCustomBuilderMetrics(ctx context.Context, builds []*Build, base pb.CustomMetricBase, loadDetails bool) error {
+	var idxMapToCheck []int
+	var bldsToCheck []*Build
+	var bps []*pb.Build
+	var existingMetricsPerBuild []stringset.Set
+	for i, bld := range builds {
+		existing := stringset.NewFromSlice(bld.CustomBuilderMetrics...)
+		for _, cm := range bld.CustomMetrics {
+			if cm.Base == base && !existing.Has(cm.Metric.Name) {
+				bldsToCheck = append(bldsToCheck, bld)
+				if loadDetails {
+					// Use a copy of bld.Proto here since we need to load details to it.
+					bps = append(bps, bld.ToSimpleBuildProto(ctx))
+				} else {
+					// bld.Proto can be used as it is. In fact in the event of build
+					// creation or update, bld.Proto may contain some fresh info that has
+					// not been saved in datastore yet.
+					bps = append(bps, bld.Proto)
+				}
+				existingMetricsPerBuild = append(existingMetricsPerBuild, existing)
+				idxMapToCheck = append(idxMapToCheck, i)
+				break
+			}
+		}
+	}
+	if len(bldsToCheck) == 0 {
+		return nil
+	}
+
+	if loadDetails {
+		m, err := NewBuildMask("", nil, &pb.BuildMask{AllFields: true})
+		if err != nil {
+			return err
+		}
+		err = LoadBuildDetails(ctx, m, func(b *pb.Build) error { return nil }, bps...)
+		if err != nil {
+			return err
+		}
+	}
+
+	merr := make(errors.MultiError, len(builds))
+	for i, bld := range bldsToCheck {
+		existing := existingMetricsPerBuild[i]
+		for _, cm := range bld.CustomMetrics {
+			if cm.Base != base || existing.Has(cm.Metric.Name) {
+				continue
+			}
+			matched, err := buildcel.BoolEval(bps[i], cm.Metric.Predicates)
+			if err != nil {
+				origIdx := idxMapToCheck[i]
+				merr[origIdx] = err
+				continue
+			}
+			if matched {
+				bld.CustomBuilderMetrics = append(bld.CustomBuilderMetrics, cm.Metric.Name)
+			}
+		}
+	}
+	if merr.First() == nil {
+		return nil
+	}
+	return merr
 }
 
 // BuildStatus stores build ids and their statuses.
