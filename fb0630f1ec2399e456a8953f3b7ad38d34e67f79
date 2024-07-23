@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f89e4d_bccd1da1",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-23T20:50:25Z",
+      "side": 1,
+      "message": "This needed to be added explicitly because the automated type-crawling in should.Resemble was insufficient to see through the interface type in PropertyMap to the concrete underlying type.",
+      "revId": "fb0630f1ec2399e456a8953f3b7ad38d34e67f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6e1aca_cc56c74a",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-23T20:50:25Z",
+      "side": 1,
+      "message": "`def` is a struct - no idea why this worked with ShouldNotBeNil before",
+      "revId": "fb0630f1ec2399e456a8953f3b7ad38d34e67f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90575f25_2c196af5",
+        "filename": "gae/impl/memory/datastore_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-23T20:50:25Z",
+      "side": 1,
+      "message": "t here needed to be renamed to testImpl",
+      "revId": "fb0630f1ec2399e456a8953f3b7ad38d34e67f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
