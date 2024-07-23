@@ -653,6 +653,8 @@ func TestUpdateBuild(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
+		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
+		ctx = metrics.WithBuilder(ctx, "project", "bucket", "builder")
 		store := tsmon.Store(ctx)
 		ctx = txndefer.FilterRDS(ctx)
 		ctx, sch := tq.TestingContext(ctx, nil)
@@ -1106,15 +1108,22 @@ func TestUpdateBuild(t *testing.T) {
 
 		Convey("build-completion event", func() {
 			Convey("Status_SUCCESSS w/ status change", func() {
-				base := pb.CustomMetricBase_CUSTOM_METRIC_BASE_COMPLETED
-				name := "chrome/infra/custom/builds/completed"
+				completeBase := pb.CustomMetricBase_CUSTOM_METRIC_BASE_COMPLETED
+				completeName := "chrome/infra/custom/builds/completed"
 				globalCfg := &pb.SettingsCfg{
 					CustomMetrics: []*pb.CustomMetric{
 						{
-							Name:        name,
+							Name:        completeName,
 							ExtraFields: []string{"experiments"},
 							Class: &pb.CustomMetric_MetricBase{
-								MetricBase: base,
+								MetricBase: completeBase,
+							},
+						},
+						{
+							Name:        "chrome/infra/custom/builds/failure_count",
+							ExtraFields: []string{"experiments"},
+							Class: &pb.CustomMetric_MetricBase{
+								MetricBase: pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT,
 							},
 						},
 					},
@@ -1125,13 +1134,20 @@ func TestUpdateBuild(t *testing.T) {
 				So(datastore.Get(ctx, bld), ShouldBeNil)
 				bld.CustomMetrics = []model.CustomMetric{
 					{
-						Base: base,
+						Base: completeBase,
 						Metric: &pb.CustomMetricDefinition{
-							Name:       name,
+							Name:       completeName,
 							Predicates: []string{`build.status.to_string()!=""`},
 							ExtraFields: map[string]string{
 								"experiments": "build.input.experiments.to_string()",
 							},
+						},
+					},
+					{
+						Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT,
+						Metric: &pb.CustomMetricDefinition{
+							Name:       "chrome/infra/custom/builds/failure_count",
+							Predicates: []string{`build.tags.get_value("os")==""`},
 						},
 					},
 				}
@@ -1169,10 +1185,16 @@ func TestUpdateBuild(t *testing.T) {
 				fvs := fv(model.Success.String(), "", "", false)
 				So(store.Get(ctx, metrics.V1.BuildCountCompleted, time.Time{}, fvs), ShouldEqual, 1)
 
+				v2Fvs := []any{model.Success.String(), "None"}
+				So(store.Get(ctx, metrics.V2.BuildCountCompleted, time.Time{}, v2Fvs), ShouldEqual, 1)
+
+				So(datastore.Get(ctx, build), ShouldBeNil)
+				So(build.CustomBuilderMetrics, ShouldResemble, []string{"chrome/infra/custom/builds/failure_count"})
+
 				ctx = metrics.WithBuilder(ctx, "project", "bucket", "builder")
 				So(store.Get(ctx, metrics.V2.BuildCountCompleted, time.Time{}, []any{"SUCCESS", "None"}), ShouldEqual, 1)
 
-				val, err := metrics.GetCustomMetricsData(ctx, base, name, time.Time{}, []any{"SUCCESS", "None"})
+				val, err := metrics.GetCustomMetricsData(ctx, completeBase, completeName, time.Time{}, []any{"SUCCESS", "None"})
 				So(err, ShouldBeNil)
 				So(val, ShouldEqual, 1)
 			})

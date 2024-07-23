@@ -425,6 +425,15 @@ func TestUpdateTaskEntity(t *testing.T) {
 			Proto:      buildProto,
 			CreateTime: t0,
 			Status:     pb.Status_STARTED,
+			CustomMetrics: []model.CustomMetric{
+				{
+					Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT,
+					Metric: &pb.CustomMetricDefinition{
+						Name:       "chrome/infra/custom/builds/failure_count",
+						Predicates: []string{`build.status.to_string()!="SUCCESS"`},
+					},
+				},
+			},
 		}
 		bk := datastore.KeyForObj(ctx, buildModel)
 		infraModel := &model.BuildInfra{
@@ -540,6 +549,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 			So(sch.Tasks(), ShouldHaveLength, 3)
 			So(bs.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 			So(buildModel.Proto.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
+			So(buildModel.CustomBuilderMetrics, ShouldResemble, []string{"chrome/infra/custom/builds/failure_count"})
 			stp, err := steps.ToProto(ctx)
 			So(err, ShouldBeNil)
 			for _, s := range stp {

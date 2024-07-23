@@ -562,6 +562,24 @@ func UpdateCustomBuilderMetrics(ctx context.Context, builds []*Build, base pb.Cu
 		return nil
 	}
 
+	defer func() {
+		// Clear the loaded details.
+		if loadDetails {
+			for _, b := range builds {
+				b.Proto.Tags, b.Proto.Steps = nil, nil
+				if b.Proto.Output != nil {
+					b.Proto.Output.Properties = nil
+				}
+				if b.Proto.Input != nil {
+					b.Proto.Input.Properties = nil
+				}
+				if b.Proto.Infra != nil {
+					b.Proto.Infra = nil
+				}
+			}
+		}
+	}()
+
 	if loadDetails {
 		m, err := NewBuildMask("", nil, &pb.BuildMask{AllFields: true})
 		if err != nil {
