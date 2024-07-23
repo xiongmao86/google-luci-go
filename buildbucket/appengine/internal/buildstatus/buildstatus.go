@@ -156,6 +156,17 @@ func (u *Updater) Do(ctx context.Context) (*model.BuildStatus, error) {
 	protoutil.SetStatus(u.UpdateTime, u.Build.Proto, newBuildStatus.Status)
 	u.Build.Proto.StatusDetails = newBuildStatus.Details
 
+	// Update custom builder metrics.
+	if protoutil.IsEnded(newBuildStatus.Status) && newBuildStatus.Status != pb.Status_SUCCESS {
+		baseMap := map[pb.CustomMetricBase]struct{}{
+			pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT: {},
+		}
+		err := model.EvaluateBuildForCustomBuilderMetrics(ctx, u.Build, baseMap, true)
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	// Update BuildStatus.
 	entities, err := common.GetBuildEntities(ctx, u.Build.ID, model.BuildStatusKind)
 	if err != nil {
