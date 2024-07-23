@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a861300f_1a9a40f2",
+        "filename": "build/gae/milo.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-23T04:06:42Z",
+      "side": 1,
+      "message": "Not sure how two comments were posted.",
+      "parentUuid": "8855e11a_4797769b",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "77ac477d2a620bcabbf605666da00af12e233d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad462ffc_fb0d6bfb",
