@@ -113,6 +113,7 @@ func (u *Updater) calculateBuildStatus() *StatusWithDetails {
 // Do updates the top level build status, and performs actions
 // when build status changes:
 // * it updates the corresponding BuildStatus entity for the build;
+// * it updates the custom builder metrics for the build;
 // * it triggers PubSub notify task;
 // * if the build is ended, it triggers BQ export task.
 //
@@ -155,6 +156,14 @@ func (u *Updater) Do(ctx context.Context) (*model.BuildStatus, error) {
 
 	protoutil.SetStatus(u.UpdateTime, u.Build.Proto, newBuildStatus.Status)
 	u.Build.Proto.StatusDetails = newBuildStatus.Details
+
+	// Update custom builder metrics.
+	if protoutil.IsEnded(newBuildStatus.Status) && newBuildStatus.Status != pb.Status_SUCCESS {
+		err := model.UpdateCustomBuilderMetrics(ctx, []*model.Build{u.Build}, pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT, true)
+		if err != nil {
+			return nil, err
+		}
+	}
 
 	// Update BuildStatus.
 	entities, err := common.GetBuildEntities(ctx, u.Build.ID, model.BuildStatusKind)

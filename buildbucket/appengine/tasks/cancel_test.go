@@ -64,6 +64,17 @@ func TestCancelBuild(t *testing.T) {
 						Bucket:  "bucket",
 						Builder: "builder",
 					},
+					Input:  &pb.Build_Input{},
+					Output: &pb.Build_Output{},
+				},
+				CustomMetrics: []model.CustomMetric{
+					{
+						Base: pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT,
+						Metric: &pb.CustomMetricDefinition{
+							Name:       "chrome/infra/custom/builds/failure_count",
+							Predicates: []string{`build.status.to_string()=="CANCELED"`},
+						},
+					},
 				},
 			}
 			inf := &model.BuildInfra{
@@ -90,6 +101,8 @@ func TestCancelBuild(t *testing.T) {
 					Bucket:  "bucket",
 					Builder: "builder",
 				},
+				Input:      &pb.Build_Input{},
+				Output:     &pb.Build_Output{},
 				UpdateTime: timestamppb.New(now),
 				EndTime:    timestamppb.New(now),
 				Status:     pb.Status_CANCELED,
@@ -104,6 +117,8 @@ func TestCancelBuild(t *testing.T) {
 			}
 			So(datastore.Get(ctx, bs), ShouldBeNil)
 			So(bs.Status, ShouldEqual, pb.Status_CANCELED)
+
+			So(bld.CustomBuilderMetrics, ShouldResemble, []string{"chrome/infra/custom/builds/failure_count"})
 		})
 
 		Convey("ended", func() {
