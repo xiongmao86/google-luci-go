@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53114df1_ccaeec92",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-23T21:13:54Z",
+      "side": 1,
+      "message": "I\u0027m confused by what exactly this function does. Looks like is \"synchronizes\" bld.CustomBuilderMetrics to be a subset of bld.CustomMetrics? Then the doc for CustomBuilderMetrics should clarify that it is a subset CustomMetrics with metrics active for the particular build. I didn\u0027t understand this from the existing description.",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 52
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949d50fe_e3e0487b",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-23T21:13:54Z",
+      "side": 1,
+      "message": "Is this necessary here? Can we have only one UpdateCustomBuilderMetrics call that updates all eligible bases at once?",
+      "range": {
+        "startLine": 544,
+        "startChar": 70,
+        "endLine": 544,
+        "endChar": 74
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6742f25_bc92c46e",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-23T21:13:54Z",
+      "side": 1,
+      "message": "This function is hard to read because it is a \"batch\" function operating on a lot of entities at once. The only reason it is a batch is to allow loading build details in parallel.\n\nBut IIUC we\u0027ll be using batched call only when scheduling builds. All other places where metrics are updated will operate with a single build at a time.\n\nBut when scheduling builds, we pass `loadDetails \u003d false`, which skips loading entities, eliminating the primary reasons batching is necessary.\n\nThus I think this function should operate on one build at a time, and SchedulerBuild should just call it in a loop.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 2
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69995fd_93c5445a",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-23T21:13:54Z",
+      "side": 1,
+      "message": "I may be missing something, but do we ever **remove** entries from this list? I think like we should, if the build is not matching the predicate anymore, yet I didn\u0027t notice where it happens.",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 79
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
