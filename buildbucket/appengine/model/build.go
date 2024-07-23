@@ -555,9 +555,7 @@ func UpdateCustomBuilderMetrics(ctx context.Context, builds []*Build, base pb.Cu
 					// Use a copy of bld.Proto here since we need to load details to it.
 					bps = append(bps, bld.ToSimpleBuildProto(ctx))
 				} else {
-					// bld.Proto can be used as it is. In fact in the event of build
-					// creation or update, bld.Proto may contain some fresh info that has
-					// not been saved in datastore yet.
+					// bld.Proto can be used as it is.
 					bps = append(bps, bld.Proto)
 				}
 				existingMetricsPerBuild = append(existingMetricsPerBuild, existing)

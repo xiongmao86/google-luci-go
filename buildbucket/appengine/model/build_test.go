@@ -718,7 +718,7 @@ func TestBuild(t *testing.T) {
 							},
 						},
 					},
-					// matched with one of the metrics.
+					// has matched with one of the metrics.
 					{
 						ID: 4,
 						Proto: &pb.Build{
