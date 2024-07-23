@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae47b49d_ae6f1aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-23T01:30:34Z",
+      "side": 1,
+      "message": "There is a lot of functionality being added within the create form. Are you able to split this CL further to make it easier to review?\n\nOn that note, do you have a doc outlining the UX flow of creating a group? It would be good to have that defined clearly, instead of inferring it from the implementation. This helps with reviewing as well, in case the implementation doesn\u0027t align with the vision of how one creates a group.",
+      "revId": "9ae5ea3f93ea81ac29824f795d2afeaa989ad15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ad5e07_b13b7c63",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-23T01:30:34Z",
+      "side": 1,
+      "message": "In v1 and v2, the \"Create\" button is only shown to users that are in the Admin group.",
+      "revId": "9ae5ea3f93ea81ac29824f795d2afeaa989ad15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
