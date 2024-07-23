@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf6b5f2_93ee8600",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-23T23:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53114df1_ccaeec92",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 52
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "949d50fe_e3e0487b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-23T21:13:54Z",
       "side": 1,
       "message": "Is this necessary here? Can we have only one UpdateCustomBuilderMetrics call that updates all eligible bases at once?",
+      "range": {
+        "startLine": 544,
+        "startChar": 70,
+        "endLine": 544,
+        "endChar": 74
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46591cc7_b46b28bb",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-23T23:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949d50fe_e3e0487b",
       "range": {
         "startLine": 544,
         "startChar": 70,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "636e3c17_c7c6ff56",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-23T23:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6742f25_bc92c46e",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 2
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a69995fd_93c5445a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-23T21:13:54Z",
       "side": 1,
       "message": "I may be missing something, but do we ever **remove** entries from this list? I think like we should, if the build is not matching the predicate anymore, yet I didn\u0027t notice where it happens.",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 79
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c985a9_acab2c94",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-23T23:07:38Z",
+      "side": 1,
+      "message": "No we don\u0027t remove entries from the list. I can\u0027t think of a practical case where a build matches a predicate at first then it doesn\u0027t (theoretically it could happen to predicates that require a certain field to be empty, but it doesn\u0027t seem to be practical) since we usually add info (tags, output properties, steps etc) to a build, and don\u0027t remove anything.",
+      "parentUuid": "a69995fd_93c5445a",
       "range": {
         "startLine": 598,
         "startChar": 4,
