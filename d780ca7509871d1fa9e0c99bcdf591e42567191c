@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5e178d_d9ead9d5",
+        "filename": "luciexe/host/resolve.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:21:00Z",
+      "side": 1,
+      "message": "@chanli@chromium.org Adding an utility function for resolving luciexe cmd from host.Options. Largely from https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d495?q\u003dbbagent%2Fmain.go\u0026ss\u003dchromium",
+      "revId": "d780ca7509871d1fa9e0c99bcdf591e42567191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

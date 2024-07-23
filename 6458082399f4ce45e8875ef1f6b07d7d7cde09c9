@@ -668,6 +668,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3127c578_27ba35f2",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:21:00Z",
+      "side": 1,
+      "message": "Updated the way we resolve luciexe. See `resolve.go`",
+      "parentUuid": "12551af8_a5fa3eef",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e93f4f61_3525d639",
@@ -681,6 +705,24 @@
       "writtenOn": "2024-07-18T00:42:55Z",
       "side": 1,
       "message": "this probably needs to end with .exe on windows",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0385af48_9d20cd16",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:21:00Z",
+      "side": 1,
+      "message": "From my testing seems like ok...I think golang\u0027s Exec will try appending .exe anyway: https://cs.opensource.google/go/go/+/refs/tags/go1.22.5:src/os/exec/lp_windows.go;l\u003d129.",
+      "parentUuid": "e93f4f61_3525d639",
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
