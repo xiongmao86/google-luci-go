@@ -24,6 +24,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f621156_d273ae2d",
+        "filename": "build/gae/milo.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-23T04:03:51Z",
+      "side": 1,
+      "message": "We have these build files for all services, and before I updated the build file for LUCI Analysis to include service-api I could not deploy the new service.\n\nWhat I am unclear about is why we don\u0027t need a bundle for service-pubsub.yaml - maybe because it is in the same folder as the app.yaml?",
+      "parentUuid": "a12dcc78_f4ccc072",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "77ac477d2a620bcabbf605666da00af12e233d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8855e11a_4797769b",
+        "filename": "build/gae/milo.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-23T04:03:51Z",
+      "side": 1,
+      "message": "I think the command above is for the UI code,",
+      "parentUuid": "a12dcc78_f4ccc072",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "77ac477d2a620bcabbf605666da00af12e233d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad462ffc_fb0d6bfb",
@@ -37,6 +85,30 @@
       "writtenOn": "2024-07-22T07:15:21Z",
       "side": 1,
       "message": "A: do we intend to keep everything in sync even when they are not needed?\nLike the GTM_CONTAINER_ID in the pubsub service?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "77ac477d2a620bcabbf605666da00af12e233d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8cd365_d93e85bf",
+        "filename": "milo/service-pubsub.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-23T04:03:51Z",
+      "side": 1,
+      "message": "I am proposing to keep all these parameters in sync, only because the more different configurations we are deploying \u003d the more that can go wrong.",
+      "parentUuid": "ad462ffc_fb0d6bfb",
       "range": {
         "startLine": 30,
         "startChar": 4,
