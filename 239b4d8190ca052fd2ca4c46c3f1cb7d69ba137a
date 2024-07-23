@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa8d822_dee40797",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df699b6c_7783622a",
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecbf040b_1a8ee1d8",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-07-19T22:56:27Z",
       "side": 1,
       "message": "this is a bit weird - real build has to be true for this all to work? At the very least there should be some error checking around the flags, but I suspect that local should imply LaunchBuild.\n\nI would actually probably just factor out LaunchBuildLocally instead of embedding it in LaunchBuild?",
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cddc55_404ba6cb",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:42:58Z",
+      "side": 1,
+      "message": "I actually don\u0027t have enough context about the real build flag. Should we simply fail (regardless local or not) without realbuild?\n\n\u003e I would actually probably just factor out LaunchBuildLocally instead of embedding it in LaunchBuild?\n\nMy thought is if e.g. using --local with --dump, we will have to duplicate part of the LaunchBuild and also they share the preparation for bbpb.Build anyway.",
+      "parentUuid": "ecbf040b_1a8ee1d8",
       "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "658446e4_aacacdf6",
+        "filename": "led/ledcmd/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40ac113_2969177d",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1206b69_08cd8bae",
@@ -118,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99904fbe_247596e6",
+        "filename": "led/ledcmd/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:42:58Z",
+      "side": 1,
+      "message": "I can\u0027t find which field from bbpb.Build we can use to determine platform. Only field related to platform is AgentPlatform, which is set to platform.CurrentPlatform() when downloading inputs.",
+      "parentUuid": "f1206b69_08cd8bae",
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad096200_d431b52d",
         "filename": "led/ledcmd/launch.go",
         "patchSetId": 4
@@ -129,6 +207,30 @@
       "writtenOn": "2024-07-19T22:56:27Z",
       "side": 1,
       "message": "this comment is inaccurate\n\nTODO: run a local webserver and display the build state in a browser 😊",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 46
+      },
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc762c2e_138efbe9",
+        "filename": "led/ledcmd/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-23T06:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad096200_d431b52d",
       "range": {
         "startLine": 259,
         "startChar": 0,
