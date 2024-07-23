@@ -26,7 +26,7 @@ import (
 	"go.chromium.org/luci/lucictx"
 )
 
-// Find CAS Client. It should have been downloaded when bbagent installs
+// Find CAS Client. It should have been downloaded when host installs
 // CIPD packages.
 func findCasClient(b *bbpb.Build) (string, error) {
 	var bbagentUtilityPath string
@@ -103,6 +103,6 @@ func downloadCasFiles(ctx context.Context, b *bbpb.Build, workDir string) error 
 	}
 
 	// TODO(chanli): populate ResolvedDataRef_CAS as more things use CAS in
-	// buildbucket.
+	// luciexe.
 	return nil
 }
