@@ -187,6 +187,30 @@
       },
       "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a744c034_2016f5dc",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-23T23:13:32Z",
+      "side": 1,
+      "message": "IIUC, nothing forbids the predicate to be of the form `!hasTag(\"b\")`. Then if \"b\" is added, the metric should be ommitted. I can image someone might want to use this for real as a mechanism to dynamically \"opt out\" builds from metrics if they do something specific.",
+      "parentUuid": "a1c985a9_acab2c94",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 79
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
