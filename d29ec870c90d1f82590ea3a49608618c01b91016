@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82194c14_d1156a00",
+        "filename": "gae/impl/memory/memstore_iter_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-23T23:18:03Z",
+      "side": 1,
+      "message": "doesn\u0027iter.",
+      "fixSuggestions": [
+        {
+          "fixId": "0f7b3e38_9c4205ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gae/impl/memory/memstore_iter_test.go",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// get just the (20, *) (doesn\u0027t exist)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d29ec870c90d1f82590ea3a49608618c01b91016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
