@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ac7a80_392a7802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-24T18:09:01Z",
+      "side": 1,
+      "message": "Please make sure the schema is updated before deploying: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/cv/api/bigquery/v1",
+      "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779eed5d_264c5b98",
+        "filename": "cv/api/bigquery/v1/attempt.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-24T18:09:01Z",
+      "side": 1,
+      "message": "```suggestion\n  // The ID of the corresponding LUCI CV Run of this attempt.\n```",
+      "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2b8257_259ae2f3",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-24T18:09:01Z",
+      "side": 1,
+      "message": "Let\u0027s just do r.ID? I know it\u0027s duplicative with LuciProject but I also don\u0027t think we ever expose or plan to expose the inner bits separately.",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3858c14e_2e68af1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/run/bq/bq.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "\t\tRunId:                string(r.ID),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
