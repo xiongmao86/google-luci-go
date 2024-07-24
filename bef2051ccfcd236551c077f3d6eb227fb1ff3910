@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "245ddf07_7b270091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-24T18:13:53Z",
+      "side": 1,
+      "message": "will do. thanks for reminder",
+      "parentUuid": "64ac7a80_392a7802",
+      "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779eed5d_264c5b98",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-24T18:09:01Z",
       "side": 1,
       "message": "```suggestion\n  // The ID of the corresponding LUCI CV Run of this attempt.\n```",
+      "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09af9365_4742e2cd",
+        "filename": "cv/api/bigquery/v1/attempt.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-24T18:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "779eed5d_264c5b98",
       "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,30 @@
           ]
         }
       ],
+      "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "913ffed1_617faf62",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-07-24T18:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb2b8257_259ae2f3",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 37
+      },
       "revId": "bef2051ccfcd236551c077f3d6eb227fb1ff3910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
