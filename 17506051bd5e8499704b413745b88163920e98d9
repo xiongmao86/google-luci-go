@@ -16,6 +16,23 @@
       "message": "@fancl@google.com @vadimsh@google.com\n\nI think we now have like 3 different filesystemish things? There\u0027s an excellent one in CIPD (https://pkg.go.dev/go.chromium.org/luci/cipd/client/cipd/fs), I believe there is a bit of one in cipkg, and there is https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20240718163132-bea6dd86afc2/common/system/filesystem... and this CL is introducing another one?\n\nI think we shouldn\u0027t add more of these, but refactor the one(s) we have (maybe merging the cipd one to be in common/system/filesystem?)",
       "revId": "17506051bd5e8499704b413745b88163920e98d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e9ff4c_288a1b36",
+        "filename": "common/system/fileutil/copy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-24T04:43:43Z",
+      "side": 1,
+      "message": "Note Readlink isn\u0027t recursive (and EvalSymlinks barely works on windows).",
+      "revId": "17506051bd5e8499704b413745b88163920e98d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
