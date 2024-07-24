@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b8f05f_dc1e5929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T20:44:07Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "477af39e22ab64a088a0fb538463afbf3cbdd7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2dcd6d_2e97c182",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T20:44:07Z",
+      "side": 1,
+      "message": "Forgot to upload the last patch in the previous CL...",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc52e6c0_8a9b4b93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/model/build.go",
+              "range": {
+                "startLine": 568,
+                "startChar": 0,
+                "endLine": 569,
+                "endChar": 0
+              },
+              "replacement": "\t\tif _, ok :\u003d bases[cm.Base]; !ok {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "477af39e22ab64a088a0fb538463afbf3cbdd7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
