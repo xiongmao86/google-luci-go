@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf9c0d7a_e67dc1a8",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T17:36:44Z",
+      "side": 1,
+      "message": "https://crrev.com/c/5692549 is the CL of using CustomBuilderMetrics. Basically to run additional queries to query each builder metric name on top of the standard metric queries.\n\nAs MAX_AGE_SCHEDULED implies, this metric is to report the longest pending time for each builder, so it\u0027s fine that most builds have MAX_AGE_SCHEDULED metrics briefly, as soon as they start, the metric doesn\u0027t care about them any more.\n\nThat\u0027s also why we don\u0027t need to always reevaluate all metrics, since each of them only care builds in certain states.",
+      "parentUuid": "7253e8fc_ebd4918d",
+      "range": {
+        "startLine": 566,
+        "startChar": 10,
+        "endLine": 566,
+        "endChar": 39
+      },
+      "revId": "afcaa53383e7e297e9cd8f610f5100565ce2eb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aacb86ac_5117b4dd",
         "filename": "buildbucket/appengine/model/build.go",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-24T01:04:01Z",
       "side": 1,
       "message": "super nit:\n\n```\nif _, ok :\u003d ...; ok {\n  toEvaluate \u003d append(toEvaluate, cm.Metric)\n}\n```\n\nsaves one line!",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 44
+      },
+      "revId": "afcaa53383e7e297e9cd8f610f5100565ce2eb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9612067d_15683911",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T17:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacb86ac_5117b4dd",
       "range": {
         "startLine": 568,
         "startChar": 2,
