@@ -22,6 +22,30 @@
       },
       "revId": "6962d2b188d65f2b396d022e0b1c7a1b7d2d68b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f3a773_a87d59f8",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T21:35:02Z",
+      "side": 0,
+      "message": "It existed before to clear the fields from req.Build that are stored in other entities when merging req.Build with bld.Proto.\n\nSince I want to have the full build to avoid additional reads, I remove the call so that the merged bld.Proto has those fields to be evaluated, then explicitly clear them from bld.Proto after that.",
+      "parentUuid": "bd27587a_f4982fa2",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 42
+      },
+      "revId": "6962d2b188d65f2b396d022e0b1c7a1b7d2d68b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
