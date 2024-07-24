@@ -25,7 +25,7 @@ import (
 )
 
 // Panic checks whether a function panics.
-func Panic(fn func()) *failure.Summary {
+var Panic comparison.Func[func()] = func(fn func()) *failure.Summary {
 	thing := paniccatcher.PCall(fn)
 	if thing == nil {
 		return comparison.NewSummaryBuilder("should.Panic").Summary

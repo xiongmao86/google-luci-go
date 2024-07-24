@@ -38,7 +38,7 @@ func isNil(cmpName string, actual any) (isNil bool, ret *failure.Summary) {
 // untyped nils (e.g. `any(nil)`).
 //
 // Note that this is a stricter form than should.BeZero.
-func BeNil(actual any) *failure.Summary {
+var BeNil comparison.Func[any] = func(actual any) *failure.Summary {
 	if err, ok := actual.(error); ok {
 		return ErrLikeError(nil)(err)
 	}
@@ -59,7 +59,7 @@ func BeNil(actual any) *failure.Summary {
 // type (like a pointer, slice, channel, etc) and is not nil.
 //
 // Note that this is a slightly stricter form than should.NotBeZero.
-func NotBeNil(actual any) *failure.Summary {
+var NotBeNil comparison.Func[any] = func(actual any) *failure.Summary {
 	const cmpName = "should.NotBeNil"
 
 	if actual != nil {
@@ -74,7 +74,7 @@ func NotBeNil(actual any) *failure.Summary {
 // BeZero implements comparison.Func[any] and asserts that `actual` is
 // a zero value (by Go's definition of zero values, e.g. empty strings, structs,
 // nil pointers, etc).
-func BeZero(actual any) *failure.Summary {
+var BeZero comparison.Func[any] = func(actual any) *failure.Summary {
 	const cmpName = "should.BeZero"
 
 	if actual == nil {
@@ -91,7 +91,7 @@ func BeZero(actual any) *failure.Summary {
 // NotBeZero implements comparison.Func[any] and asserts that `actual` is
 // a non-zero value (by Go's definition of zero values, e.g. empty strings, structs,
 // nil pointers, etc).
-func NotBeZero(actual any) *failure.Summary {
+var NotBeZero comparison.Func[any] = func(actual any) *failure.Summary {
 	const cmpName = "should.NotBeZero"
 
 	if actual != nil {

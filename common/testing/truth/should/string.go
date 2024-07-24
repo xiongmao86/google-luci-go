@@ -108,7 +108,7 @@ func NotHavePrefix(prefix string) comparison.Func[string] {
 
 // BeBlank implements comparison.Func[string] and asserts that `actual` contains
 // only whitespace chars.
-func BeBlank(actual string) *failure.Summary {
+var BeBlank comparison.Func[string] = func(actual string) *failure.Summary {
 	const cmpName = "should.BeBlank"
 
 	for i, ch := range actual {
@@ -128,7 +128,7 @@ func BeBlank(actual string) *failure.Summary {
 
 // NotBeBlank implements comparison.Func[string] and asserts that `actual`
 // contains at least one non-whitespace char.
-func NotBeBlank(actual string) *failure.Summary {
+var NotBeBlank comparison.Func[string] = func(actual string) *failure.Summary {
 	const cmpName = "should.NotBeBlank"
 
 	isBlank := BeBlank(actual) == nil

@@ -26,4 +26,17 @@
 //	func TestSomething(t *testing.T) {
 //	    assert.That(t, something(), should.Equal("hello"))
 //	}
+//
+// Implementation note: Some functions such as BeBlank are written in this
+// package like:
+//
+//	var BeBlank comparison.Func[string] = func(actual string) ...
+//
+// This is done to ensure that the following works:
+//
+//	assert.That(t, something(), should.BeBlank.WithLineContext())
+//
+// Otherwise, if it was just directly set as `func BeBlank ...`, it would be
+// compatible-with comparison.Func[T], but it would not BE
+// a `comparison.Func[T]`.
 package should

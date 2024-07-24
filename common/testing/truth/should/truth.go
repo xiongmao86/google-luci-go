@@ -20,7 +20,7 @@ import (
 )
 
 // BeTrue is a comparison.Func[bool] which asserts that the actual value is `true`.
-func BeTrue(actual bool) *failure.Summary {
+var BeTrue comparison.Func[bool] = func(actual bool) *failure.Summary {
 	if actual {
 		return nil
 	}
@@ -28,7 +28,7 @@ func BeTrue(actual bool) *failure.Summary {
 }
 
 // BeFalse is a comparison.Func[bool] which asserts that the actual value is `false`.
-func BeFalse(actual bool) *failure.Summary {
+var BeFalse comparison.Func[bool] = func(actual bool) *failure.Summary {
 	if !actual {
 		return nil
 	}
