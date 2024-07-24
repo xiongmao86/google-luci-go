@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6179610_0afdcf72",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-24T09:23:43Z",
+      "side": 1,
+      "message": "Do you need a state for this? Is there a way to get the value from the element?",
+      "revId": "ead6eec920e1e8f84caf2a23e6e45ce0f03bd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
