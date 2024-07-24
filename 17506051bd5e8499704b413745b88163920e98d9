@@ -33,6 +33,24 @@
       "message": "Note Readlink isn\u0027t recursive (and EvalSymlinks barely works on windows).",
       "revId": "17506051bd5e8499704b413745b88163920e98d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d64e2ec_c080886a",
+        "filename": "common/system/fileutil/copy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-24T04:47:09Z",
+      "side": 1,
+      "message": "(Also, os.Open os os.Stat should resolves all symlinks anyway? Is there a reason we need to manually Readlink here?)",
+      "parentUuid": "83e9ff4c_288a1b36",
+      "revId": "17506051bd5e8499704b413745b88163920e98d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
