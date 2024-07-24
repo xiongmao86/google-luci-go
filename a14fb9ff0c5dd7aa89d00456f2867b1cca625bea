@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21293902_14b893ce",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-24T06:35:14Z",
+      "side": 1,
+      "message": "Textarea for the group name seems very large. Why not a `Text Field` element?\n\nOtherwise LGTM",
+      "revId": "a14fb9ff0c5dd7aa89d00456f2867b1cca625bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
