@@ -34,7 +34,10 @@ declare const SETTINGS: {
     readonly host: string;
   };
   readonly luciAnalysis: {
+    // Host to use for pRPC APIs.
     readonly host: string;
+    // Host to use for UI.
+    readonly uiHost: string;
   };
   readonly luciBisection: {
     readonly host: string;
