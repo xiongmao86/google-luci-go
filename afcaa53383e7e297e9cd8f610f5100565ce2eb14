@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7253e8fc_ebd4918d",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-24T01:04:01Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this is necessary (I guess I still don\u0027t understand how exactly CustomBuilderMetrics is going to be used).\n\nImagine a build that is SCHEDULED and then almost immediately STARTED (which is very common).\n\nWe\u0027ll very briefly have CustomBuilderMetrics populated with metrics that have COUNT and MAX_AGE_SCHEDULED bases, but then CustomBuilderMetrics will be replaced only with metrics that have COUNT base.\n\nI don\u0027t understand how it is useful to have MAX_AGE_SCHEDULED metrics so briefly in the entity. Nothing will be able to query for it (since it can be there for a fraction of a second).\n\nShould we just always reevaluate all metrics? Or maybe getBuilderMetricBasesByStatus result should be \"accumulative\"?",
+      "range": {
+        "startLine": 566,
+        "startChar": 10,
+        "endLine": 566,
+        "endChar": 39
+      },
+      "revId": "afcaa53383e7e297e9cd8f610f5100565ce2eb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacb86ac_5117b4dd",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-24T01:04:01Z",
+      "side": 1,
+      "message": "super nit:\n\n```\nif _, ok :\u003d ...; ok {\n  toEvaluate \u003d append(toEvaluate, cm.Metric)\n}\n```\n\nsaves one line!",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 571,
+        "endChar": 44
+      },
+      "revId": "afcaa53383e7e297e9cd8f610f5100565ce2eb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
