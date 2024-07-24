@@ -211,6 +211,30 @@
       },
       "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d48d27_e249eb7d",
+        "filename": "buildbucket/appengine/model/build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T00:10:57Z",
+      "side": 1,
+      "message": "But how do we prevent the build being reported when it hasn\u0027t got the tag? Hmm... it may be fine since that still captures the correct data.\n\nThis would be a special requirement to builder count metrics, since the other two are only evaluated once. Which means we could just reevaluate everytime - since we don\u0027t need to do extra datastore reads for build updates.",
+      "parentUuid": "a744c034_2016f5dc",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 79
+      },
+      "revId": "d943f497ee7dad5414805cb0fbed749f8678e09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
