@@ -36,12 +36,11 @@ import (
 	"cloud.google.com/go/compute/metadata"
 	"golang.org/x/oauth2"
 
+	"go.chromium.org/luci/auth/integration/internal/localsrv"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/runtime/paniccatcher"
-
-	"go.chromium.org/luci/auth/integration/internal/localsrv"
 )
 
 // TokenGenerator produces access and ID tokens.
