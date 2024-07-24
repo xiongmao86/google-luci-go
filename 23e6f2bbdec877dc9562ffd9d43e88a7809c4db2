@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6d33d7_322b71f3",
+        "filename": "milo/ui/src/@types/globals.d.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-24T23:56:52Z",
+      "side": 1,
+      "message": "nit: use jsdoc syntax so the comment is picked up by the IDE.\n```\n/**\n * Host to use for pRPC APIs.\n */\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "23e6f2bbdec877dc9562ffd9d43e88a7809c4db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
