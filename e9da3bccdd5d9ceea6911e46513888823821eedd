@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0b193e_d27bdb67",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-24T07:25:01Z",
+      "side": 1,
+      "message": "I need the || for compatibility, until uiHost is configured in dev + prod.\nI can\u0027t configure it until support for the schema has been rolled to prod.",
+      "range": {
+        "startLine": 113,
+        "startChar": 52,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "e9da3bccdd5d9ceea6911e46513888823821eedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
