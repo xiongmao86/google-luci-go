@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad198ed_a5830c57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T22:02:05Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "51ff9f3092cc2dfd78198e52ffad8cf3b7007116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21986c60_b0c93fb5",
+        "filename": "swarming/server/scan/bots_metrics_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-24T22:02:05Z",
+      "side": 1,
+      "message": "version",
+      "range": {
+        "startLine": 191,
+        "startChar": 22,
+        "endLine": 191,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f9bc39d_a64cf807",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/bots_metrics_test.go",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "\t\tt.Errorf(\"executors/version (-want +got):\\n%s\", diff)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51ff9f3092cc2dfd78198e52ffad8cf3b7007116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
