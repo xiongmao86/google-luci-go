@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143ba31c_7abba0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-24T09:50:43Z",
+      "side": 1,
+      "message": "v1 code: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/ui/static/js/groups.js;l\u003d657\n\nDemo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups\n\nIn follow-up CLs I will add:\n* locking/unlocking interaction during API call\n* showing the successful action feedback",
+      "revId": "ea0457b940f627bb4f71167a6f16e2a0b8aee5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
