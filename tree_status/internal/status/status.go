@@ -41,6 +41,8 @@ const (
 	TreeNameExpression = `[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?`
 	// StatusIDExpression is a partial regular expression that validates status identifiers.
 	StatusIDExpression = `[0-9a-f]{32}`
+	// BuilderNameExpression is a partial regular expression that validates builder name.
+	BuilderNameExpression = `projects/[a-z0-9\-_]{1,40}/buckets/[a-z0-9\-_.]{1,100}/builders/[a-zA-Z0-9\-_.\(\) ]{1,128}`
 )
 
 // NotExistsErr is returned when the requested object was not found in the database.
@@ -64,6 +66,9 @@ type Status struct {
 	// If filling this in from commit timestamp, make sure to call .UTC(), i.e.
 	// status.CreateTime = timestamp.UTC()
 	CreateTime time.Time
+	// The name of the LUCI builder that caused the tree to close.
+	// Format: projects/{project}/buckets/{bucket}/builders/{builder}.
+	ClosingBuilderName string
 }
 
 // Validate validates a status value.
@@ -81,6 +86,11 @@ func Validate(status *Status) error {
 	}
 	if err := validateMessage(status.Message); err != nil {
 		return errors.Annotate(err, "message").Err()
+	}
+	if status.GeneralStatus == pb.GeneralState_CLOSED {
+		if err := validateClosingBuilderName(status.ClosingBuilderName); err != nil {
+			return errors.Annotate(err, "closing_builder_name").Err()
+		}
 	}
 	return nil
 }
@@ -140,6 +150,19 @@ func validateMessage(message string) error {
 	return nil
 }
 
+var builderNameRE = regexp.MustCompile(`^` + BuilderNameExpression + `$`)
+
+func validateClosingBuilderName(name string) error {
+	// We allow closing without specifying builder name.
+	if name == "" {
+		return nil
+	}
+	if !builderNameRE.MatchString(name) {
+		return errors.Reason("expected format: %s", builderNameRE).Err()
+	}
+	return nil
+}
+
 // Create creates a status entry in the Spanner Database.
 // Must be called with an active RW transaction in the context.
 // CreateUser and CreateTime in the passed in status will be ignored
@@ -150,12 +173,13 @@ func Create(status *Status, currentUser string) (*spanner.Mutation, error) {
 	}
 
 	row := map[string]any{
-		"TreeName":      status.TreeName,
-		"StatusId":      status.StatusID,
-		"GeneralStatus": int64(status.GeneralStatus),
-		"Message":       status.Message,
-		"CreateUser":    currentUser,
-		"CreateTime":    spanner.CommitTimestamp,
+		"TreeName":           status.TreeName,
+		"StatusId":           status.StatusID,
+		"GeneralStatus":      int64(status.GeneralStatus),
+		"Message":            status.Message,
+		"CreateUser":         currentUser,
+		"CreateTime":         spanner.CommitTimestamp,
+		"ClosingBuilderName": status.ClosingBuilderName,
 	}
 	return spanner.InsertOrUpdateMap("Status", row), nil
 }

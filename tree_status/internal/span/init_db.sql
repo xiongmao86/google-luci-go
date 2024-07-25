@@ -40,5 +40,9 @@ CREATE TABLE Status (
   -- The time the status update was created.
   -- Also used to control TTL of status values.
   CreateTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+  -- The LUCI builder name that caused the tree to close.
+  -- Only applicable if the status is 'closed'.
+  -- Format: projects/{project}/buckets/{bucket}/builders/{builder}
+  ClosingBuilderName STRING(512),
 ) PRIMARY KEY (TreeName, StatusId),
 ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 140 DAY));
