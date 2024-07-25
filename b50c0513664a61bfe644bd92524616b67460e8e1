@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67945abd_bc7730be",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-25T05:34:08Z",
+      "side": 1,
+      "message": "`Invalid owners - must be a group.`?",
+      "revId": "b50c0513664a61bfe644bd92524616b67460e8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3bb967_b003e572",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-25T05:34:08Z",
+      "side": 1,
+      "message": "You could have the placeholder as `administrators` - the backend uses this as the default if `owners` is empty. Would be good if the UI indicates that.",
+      "revId": "b50c0513664a61bfe644bd92524616b67460e8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
