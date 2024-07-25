@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1833f2f_cd7eb921",
+        "filename": "common/testing/truth/check/that.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-25T19:17:27Z",
+      "side": 1,
+      "message": "This return value doesn\u0027t need to be named.",
+      "revId": "a7eb92fabc24416b14ba0b3637f192aeda6e877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db197ae3_c2369b5a",
+        "filename": "common/testing/truth/check/that.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-25T19:17:27Z",
+      "side": 1,
+      "message": "Idem.",
+      "revId": "a7eb92fabc24416b14ba0b3637f192aeda6e877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
