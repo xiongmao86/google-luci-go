@@ -90,6 +90,11 @@ message Status {
   // The time the status update was made.
   google.protobuf.Timestamp create_time = 5
       [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Optional. Only applicable when general_state == CLOSED.
+  // The name of the LUCI builder that caused the tree to close.
+  // Format: projects/{project}/buckets/{bucket}/builders/{builder}.
+  string closing_builder_name = 6;
 }
 
 message ListStatusRequest {
