@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b02222_3e200c6f",
+        "filename": "common/testing/truth/assert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-25T19:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "499bf4f4_910e2879",
+      "range": {
+        "startLine": 242,
+        "startChar": 79,
+        "endLine": 242,
+        "endChar": 85
+      },
+      "revId": "92387ba24ad3fe236a4941af4ce1b890a1f143bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2b28cc_aea54b3a",
