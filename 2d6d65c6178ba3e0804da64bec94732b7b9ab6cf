@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73617c8f_88929741",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-07-25T07:52:09Z",
+      "side": 1,
+      "message": "Should you validate that it is empty for all the other states?",
+      "fixSuggestions": [
+        {
+          "fixId": "35458da0_60ba4499",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/status/status.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n\t\tif status.ClosingBuilderName !\u003d \"\" {\n\t\t\treturn errors.Reason(\"closing_builder_name must be empty for non-closed status\").Err()\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e7fd9d_d241a4f7",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-07-25T07:52:09Z",
+      "side": 1,
+      "message": "You should verify the closing builder name here?",
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935c2e87_836ac33e",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-07-25T07:52:09Z",
+      "side": 1,
+      "message": "Is this needed?  Maybe make a separate test case if you want to test it?",
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4722cf1_2b349b7e",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-07-25T07:52:09Z",
+      "side": 1,
+      "message": "Can you add some indication of why you would want to set this field?  What will be done with the data?",
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
