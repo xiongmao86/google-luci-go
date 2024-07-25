@@ -34,6 +34,24 @@
       "parentUuid": "ac5e178d_d9ead9d5",
       "revId": "d780ca7509871d1fa9e0c99bcdf591e42567191c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "915a815d_46a895b4",
+        "filename": "luciexe/host/resolve.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-25T02:18:33Z",
+      "side": 1,
+      "message": "Moved to https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5719836",
+      "parentUuid": "f72dc76c_41a18bee",
+      "revId": "d780ca7509871d1fa9e0c99bcdf591e42567191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
