@@ -34,6 +34,24 @@
       "parentUuid": "02d2768f_0428c8b0",
       "revId": "7749d160161e7b8dff481a5cf1642ea52288abc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97936833_3b42af57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-25T04:20:46Z",
+      "side": 1,
+      "message": "Yes. Also this is searching from luci-resultdb-dev, any query won\u0027t be too slow, you can just type some random search string.\nhttps://16167-e26d16e-tainted-beining-logsearchui-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search?filter\u003d%7B%22testIDStr%22%3A%22ninja%3A%2F%2Fchrome%2Ftest%3Abrowser_tests%2FHistoryProductSpecificationsListTest.Load%22%2C%22isTestIDStrPrefix%22%3Atrue%2C%22artifactIDStr%22%3A%22%22%2C%22isArtifactIDStrPrefix%22%3Afalse%2C%22searchStr%22%3A%22false+%28Mocha+test+failures+detected+in+file%3A+history%2Fhistory_product_specifications_list_test.js%2C+triggered+by+%27mocha.run%28%29%27%29%22%2C%22isSearchStrRegex%22%3Afalse%2C%22startTime%22%3A%222024-07-22T04%3A13%3A11.948Z%22%2C%22endTime%22%3A%222024-07-25T04%3A13%3A11.948Z%22%7D",
+      "parentUuid": "c62a9c2f_62b41a79",
+      "revId": "7749d160161e7b8dff481a5cf1642ea52288abc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
