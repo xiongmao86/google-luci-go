@@ -586,7 +586,17 @@ func updateRealms(ctx context.Context, db *permissions.PermissionsDB, revs []*Re
 func deleteRealms(ctx context.Context, projectID string, dryRun bool, historicalComment string) error {
 	switch err := deleteAuthProjectRealms(ctx, projectID, dryRun, historicalComment); {
 	case errors.Is(err, datastore.ErrNoSuchEntity):
-		return errors.Annotate(err, "realms for %s do not exist or have already been deleted", projectID).Err()
+		logging.Debugf(ctx, "realms for %s do not exist or have already been deleted", projectID)
+
+		// Attempt to delete the corresponding AuthProjectRealmsMeta, as an
+		// extra clean-up step. This ensures the realms metadata mirrors the
+		// project realms that do exist, in case the deleting of realms
+		// metadata failed mid-way previously.
+		metaErr := deleteAuthProjectRealmsMeta(ctx, projectID, dryRun)
+		if metaErr != nil && !errors.Is(metaErr, datastore.ErrNoSuchEntity) {
+			return metaErr
+		}
+		return nil
 	case err != nil:
 		return err
 	default:
