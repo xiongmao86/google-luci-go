@@ -16,6 +16,24 @@
       "message": "Do you need a state for this? Is there a way to get the value from the element?",
       "revId": "ead6eec920e1e8f84caf2a23e6e45ce0f03bd83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6bf70b_fb2090e1",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-25T02:04:13Z",
+      "side": 1,
+      "message": "from what I understand react recommends to use state for controlled components https://react.dev/reference/react-dom/components/input otherwise I think you might have to use ref",
+      "parentUuid": "e6179610_0afdcf72",
+      "revId": "ead6eec920e1e8f84caf2a23e6e45ce0f03bd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
