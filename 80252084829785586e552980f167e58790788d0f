@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc74e89_a86e1e68",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-25T06:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8eed3c9_d983a732",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "80252084829785586e552980f167e58790788d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eb6841e_b4f4be74",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-25T00:28:30Z",
       "side": 1,
       "message": "nit: `toISO()`",
+      "range": {
+        "startLine": 87,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "80252084829785586e552980f167e58790788d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06583aad_7dab5dcd",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-25T06:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6841e_b4f4be74",
       "range": {
         "startLine": 87,
         "startChar": 51,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4ea6b1_2db45e90",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-25T06:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f3f890_8a2639e6",
+      "range": {
+        "startLine": 88,
+        "startChar": 45,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "80252084829785586e552980f167e58790788d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c5794d_6b3e9f9f",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-25T00:28:30Z",
       "side": 1,
       "message": "nit: some of those styles could be extracted to keep the render template cleaner.\n\ne.g.\n```\nconst Container \u003d styled(Box)`\n  ...\n`;\n```",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 10
+      },
+      "revId": "80252084829785586e552980f167e58790788d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc421a6e_e22ca9f0",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-25T06:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c5794d_6b3e9f9f",
       "range": {
         "startLine": 141,
         "startChar": 7,
