@@ -34,6 +34,24 @@
       "parentUuid": "b56dc222_948c0662",
       "revId": "9ac7c1dfd22dde962c7385aa0bc48dbba73cf19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c91e22_400144eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-25T06:57:29Z",
+      "side": 1,
+      "message": "Noted. I moved these links to comments to avoid showing them in the commit message, but perhaps it\u0027s better to not post them at all.",
+      "parentUuid": "0255d051_ca14dfd5",
+      "revId": "9ac7c1dfd22dde962c7385aa0bc48dbba73cf19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
