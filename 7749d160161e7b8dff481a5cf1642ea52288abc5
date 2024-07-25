@@ -52,6 +52,24 @@
       "parentUuid": "c62a9c2f_62b41a79",
       "revId": "7749d160161e7b8dff481a5cf1642ea52288abc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473922e1_c9d35249",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-25T04:30:31Z",
+      "side": 1,
+      "message": "It looks really good. Nice work.\n\nI have some UI nit picks. They don\u0027t necessarily need to be addressed in this CL (or at all).\n\n1. It\u0027s no obvious to me that the test ID is clickable or it links to the test history page. Maybe always show underscore instead of only on hover. But I don\u0027t have a strong opinion there.\n\n2. Likewise, I personally find it a bit surprising that the text box is a link to the full log. But maybe this will be addressed once we have line highlight and have the ability to jump to the log file with that line highlighted (similar code search)",
+      "parentUuid": "97936833_3b42af57",
+      "revId": "7749d160161e7b8dff481a5cf1642ea52288abc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
