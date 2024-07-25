@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003d9799_8add8eb7",
+        "filename": "common/testing/truth/assert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-25T16:53:00Z",
+      "side": 1,
+      "message": "Do we want to separate out the options given to `Assert` and to `Check`?",
+      "range": {
+        "startLine": 242,
+        "startChar": 79,
+        "endLine": 242,
+        "endChar": 85
+      },
+      "revId": "92387ba24ad3fe236a4941af4ce1b890a1f143bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2b28cc_aea54b3a",
+        "filename": "common/testing/truth/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-25T16:53:00Z",
+      "side": 1,
+      "message": "\u003e ST1021: comment on exported type SummaryModifierOption should be of the form \"SummaryModifierOption ...\" (with optional leading article)\n\nPlease fix.",
+      "parentUuid": "6062a9d1_2581ef5f",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "92387ba24ad3fe236a4941af4ce1b890a1f143bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
