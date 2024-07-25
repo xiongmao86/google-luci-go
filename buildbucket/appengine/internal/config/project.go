@@ -15,6 +15,7 @@
 package config
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha1"
 	"crypto/sha256"
@@ -31,7 +32,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.chromium.org/luci/buildbucket/protoutil"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
@@ -46,7 +47,9 @@ import (
 	"go.chromium.org/luci/buildbucket/appengine/common/buildcel"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	modeldefs "go.chromium.org/luci/buildbucket/appengine/model/defs"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 const CurrentBucketSchemaVersion = 14
@@ -154,6 +157,11 @@ func UpdateProjectCfg(ctx context.Context) error {
 	}
 	var projsToPut []*model.Project
 
+	bldrMetrics, err := mapBuilderMetricsToBuilders(ctx)
+	if err != nil {
+		return err
+	}
+
 	for i, meta := range cfgMetas {
 		project := meta.ConfigSet.Project()
 		if cfgs[i] == nil || cfgs[i].Content == "" {
@@ -246,6 +254,13 @@ func UpdateProjectCfg(ctx context.Context) error {
 				if err != nil {
 					return errors.Annotate(err, "while computing hash for builder:%s", cfgBldrName).Err()
 				}
+
+				for _, cm := range cfgBuilder.CustomMetricDefinitions {
+					if _, ok := bldrMetrics[cm.Name]; ok {
+						bldrMetrics[cm.Name] = append(bldrMetrics[cm.Name], cfgBldrName)
+					}
+				}
+
 				if bldr, ok := bldrMap[cfgBldrName]; ok {
 					delete(bldrMap, cfgBldrName)
 					if bldr.ConfigHash == cfgBuilderHash {
@@ -391,9 +406,21 @@ func UpdateProjectCfg(ctx context.Context) error {
 			logging.Debugf(ctx, "%s, Action:%s", change.item, change.action)
 		}
 	}
+
 	if err := datastore.Put(ctx, projsToPut); err != nil {
 		return err
 	}
+
+	bldrMetricEnt, err := prepareBuilderMetricsToPut(ctx, bldrMetrics)
+	if err != nil {
+		return err
+	}
+	if bldrMetricEnt != nil {
+		if err := datastore.Put(ctx, bldrMetricEnt); err != nil {
+			return err
+		}
+	}
+
 	return datastore.Delete(ctx, toDelete)
 }
 
@@ -1125,4 +1152,72 @@ func isLiteBackend(target string, globalCfg *pb.SettingsCfg) bool {
 		}
 	}
 	return false
+}
+
+func isBuilderMetric(base pb.CustomMetricBase) bool {
+	return base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT ||
+		base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT ||
+		base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_MAX_AGE_SCHEDULED
+}
+
+// mapBuilderMetricsToBuilders calculates a map where the key is a custom builder
+// metric names, and the value are a list of builder names (in the format of
+// "<project>.<bucket>.<builder>") that report to the metric.
+func mapBuilderMetricsToBuilders(ctx context.Context) (map[string][]string, error) {
+	globalCfg, err := GetSettingsCfg(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "error fetching service config").Err()
+	}
+	res := make(map[string][]string)
+	for _, gm := range globalCfg.GetCustomMetrics() {
+		if isBuilderMetric(gm.GetMetricBase()) {
+			res[gm.Name] = nil
+		}
+	}
+	return res, nil
+}
+
+// prepareBuilderMetricsToPut compares the new custom_builder_metric -> builders
+// mapping with the one saved in datastore, and return a new entity if the
+// mapping needs to update.
+func prepareBuilderMetricsToPut(ctx context.Context, bldrMetrics map[string][]string) (*model.CustomBuilderMetrics, error) {
+	ent := &model.CustomBuilderMetrics{Key: model.CustomBuilderMetricsKey(ctx)}
+	err := datastore.Get(ctx, ent)
+	if err != nil && err != datastore.ErrNoSuchEntity {
+		return nil, errors.Annotate(err, "fetching CustomBuilderMetrics").Err()
+	}
+	oldBytes, err := proto.MarshalOptions{Deterministic: true}.Marshal(ent.Metrics)
+	if err != nil {
+		return nil, errors.Annotate(err, "marshaling CustomBuilderMetrics").Err()
+	}
+
+	metricNames := make([]string, 0, len(bldrMetrics))
+	for m := range bldrMetrics {
+		metricNames = append(metricNames, m)
+	}
+	sort.Strings(metricNames)
+	newMetrics := &modeldefs.CustomBuilderMetrics{}
+	for _, m := range metricNames {
+		bldrs := bldrMetrics[m]
+		if len(bldrs) == 0 {
+			continue
+		}
+		sort.Strings(bldrs)
+		newMetrics.Metrics = append(newMetrics.Metrics, &modeldefs.CustomBuilderMetric{
+			Name:     m,
+			Builders: bldrs,
+		})
+	}
+	newBytes, err := proto.MarshalOptions{Deterministic: true}.Marshal(newMetrics)
+	if err != nil {
+		return nil, errors.Annotate(err, "marshaling update custom builder metrics").Err()
+	}
+
+	if bytes.Equal(oldBytes, newBytes) {
+		// Nothing to update
+		return nil, nil
+	}
+	ent.Metrics = newMetrics
+	ent.LastUpdate = clock.Now(ctx).UTC()
+	return ent, nil
 }
