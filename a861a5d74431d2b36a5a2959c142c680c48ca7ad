@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef5c67d_0565da61",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-26T07:50:31Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it would be helpful to return the members that are invalid, so the user has feedback on how to fix it.",
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
