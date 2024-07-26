@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b784a9f2_0af7f6e6",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/test_inputs/helper_function_nobuild_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-07-26T19:54:02Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in package names\n\nPlease fix.",
+      "parentUuid": "1337c8a9_0ae06e54",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "0601ce57932d10948eec8aeb83bb7bd606dc09ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
