@@ -309,6 +309,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35005f0a_b7e706a6",
+        "filename": "luciexe/host/cas.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:09:50Z",
+      "side": 1,
+      "message": "Ah, I see the error handling you have here - yeah it will just keep the current default account in that case.",
+      "parentUuid": "8279885b_e1f64079",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa99ebc2_c6867759",
@@ -462,6 +486,24 @@
       "writtenOn": "2024-07-18T00:42:55Z",
       "side": 1,
       "message": "nit: probably should use https://pkg.go.dev/go.chromium.org/luci/common/exec/execmock now... probably followup cl",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dd1cd8_037f262a",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42bf7974_28ceb6e1",
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -746,6 +788,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46e070a7_87332abe",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:09:50Z",
+      "side": 1,
+      "message": "(if it\u0027s not new code, I guess this is fine... it really should be refactored though)",
+      "parentUuid": "20b65bdd_11f47358",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf4ecbbd_b51d64ed",
         "filename": "luciexe/host/cipd.go",
         "patchSetId": 7
@@ -763,6 +823,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75774d9f_84d372af",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:09:50Z",
+      "side": 1,
+      "message": "Apparently this works on windows from your testing?",
+      "parentUuid": "bf4ecbbd_b51d64ed",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "997019de_fab0453d",
         "filename": "luciexe/host/cipd.go",
         "patchSetId": 7
@@ -774,6 +852,24 @@
       "writtenOn": "2024-07-18T00:42:55Z",
       "side": 1,
       "message": "just so you know... there is an actual library for this https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20240717174907-e27d29f7c396/cipd/client/cipd/ensure#File",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9966a5_a165f762",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:09:50Z",
+      "side": 1,
+      "message": "(I do think this one should be done though, at least as a followup)",
+      "parentUuid": "997019de_fab0453d",
       "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
