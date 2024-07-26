@@ -22,6 +22,30 @@
       },
       "revId": "31e0ce11ffc22e75f9f8f20f6389b9ca9be46899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e6412b_7c8f3b29",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-26T04:33:20Z",
+      "side": 1,
+      "message": "It does! Didn\u0027t think about that. Maybe edit it here to put \u003cyour name\u003e.staging? \nOr have the server auto-detect it is not running production code and stick the version name out the front. Need a better solution...",
+      "parentUuid": "cbaa3f94_e6e4a616",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 53
+      },
+      "revId": "31e0ce11ffc22e75f9f8f20f6389b9ca9be46899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
