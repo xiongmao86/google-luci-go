@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa93b5e_f315cef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-26T08:14:14Z",
+      "side": 1,
+      "message": "Screenshot: https://screenshot.googleplex.com/guMobgJP63GwJ53\n\nMade by making my local server add an email to the globs field in the `GetGroup` RPC.",
+      "revId": "abae4af19268e971a006a95db7240bbf5a707e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
