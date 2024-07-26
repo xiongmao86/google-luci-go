@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf30768_65449a04",
+        "filename": "tree_status/internal/status/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-26T03:13:56Z",
+      "side": 1,
+      "message": "For other states, we will just ignore the field if it is set. Added a comment in the proto file for this behavior.",
+      "parentUuid": "73617c8f_88929741",
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e7fd9d_d241a4f7",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-07-25T07:52:09Z",
       "side": 1,
       "message": "You should verify the closing builder name here?",
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927119cc_f41adb46",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-26T03:13:56Z",
+      "side": 1,
+      "message": "I think ReadLatest (line 118) will read the data from Spanner, which includes the closing builder name. So I think this is covered.",
+      "parentUuid": "23e7fd9d_d241a4f7",
       "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "388ad068_3ba7078a",
+        "filename": "tree_status/internal/status/status_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-26T03:13:56Z",
+      "side": 1,
+      "message": "Added a test case.",
+      "parentUuid": "935c2e87_836ac33e",
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4722cf1_2b349b7e",
@@ -83,6 +137,24 @@
       "writtenOn": "2024-07-25T07:52:09Z",
       "side": 1,
       "message": "Can you add some indication of why you would want to set this field?  What will be done with the data?",
+      "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be17cb6_6872bc7d",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-26T03:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4722cf1_2b349b7e",
       "revId": "2d6d65c6178ba3e0804da64bec94732b7b9ab6cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
