@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbaa3f94_e6e4a616",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-26T04:25:04Z",
+      "side": 1,
+      "message": "doesn\u0027t this also mean a demo deployment will by default query the actual staging server instead of its own?\n\nProbably doesn\u0027t matter. But can be a bit surprising. Maybe we should document it somewhere.",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 53
+      },
+      "revId": "31e0ce11ffc22e75f9f8f20f6389b9ca9be46899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
