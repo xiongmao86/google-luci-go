@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedb2e4b_f575f16b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-26T08:12:46Z",
+      "side": 1,
+      "message": "Screenshot: https://screenshot.googleplex.com/86nsdGHdmzVdsLt\n\nMade by making my local server return an error on the `GetGroup` RPC.",
+      "revId": "636571ed6062aff94b175044161a7c1b7ac7dc86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
