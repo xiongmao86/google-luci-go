@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577976f3_50f97ae9",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:17:44Z",
+      "side": 1,
+      "message": "ShouldNotResemble",
+      "fixSuggestions": [
+        {
+          "fixId": "ce096750_d52d27a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t// Simplify ShouldNotResemble(nil) -\u003e NotBeNil.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d8090c809bba6b57b60b94fc0483934969a7611d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06200d6_aeb06f3f",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:17:44Z",
+      "side": 1,
+      "message": "same",
+      "fixSuggestions": [
+        {
+          "fixId": "6624f177_f8250045",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t// Simplify some common ShouldNotResemble usages.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d8090c809bba6b57b60b94fc0483934969a7611d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075e381d_255afa9a",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:17:44Z",
+      "side": 1,
+      "message": "Actually, can you change this to NotBeBlank? This is specifically for strings. NotBeZero also works, but it has a broader type.\n\n(same for ShouldResemble helper above, too)",
+      "revId": "d8090c809bba6b57b60b94fc0483934969a7611d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
