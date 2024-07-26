@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b874bfb_7ed73e2f",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-26T06:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577976f3_50f97ae9",
+      "revId": "d8090c809bba6b57b60b94fc0483934969a7611d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06200d6_aeb06f3f",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdaea7ab_874126bd",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-26T06:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06200d6_aeb06f3f",
+      "revId": "d8090c809bba6b57b60b94fc0483934969a7611d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "075e381d_255afa9a",
@@ -84,6 +120,24 @@
       "writtenOn": "2024-07-26T06:17:44Z",
       "side": 1,
       "message": "Actually, can you change this to NotBeBlank? This is specifically for strings. NotBeZero also works, but it has a broader type.\n\n(same for ShouldResemble helper above, too)",
+      "revId": "d8090c809bba6b57b60b94fc0483934969a7611d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fab2c2_64e2bed8",
+        "filename": "common/testing/ftt/rewriter/rewriteimpl/comparisons.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-26T06:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "075e381d_255afa9a",
       "revId": "d8090c809bba6b57b60b94fc0483934969a7611d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
