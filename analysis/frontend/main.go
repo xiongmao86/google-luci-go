@@ -28,6 +28,7 @@ import (
 
 	"go.chromium.org/luci/analysis/frontend/handlers"
 	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/analysis/internal/hosts"
 	analysisserver "go.chromium.org/luci/analysis/server"
 
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
@@ -57,6 +58,7 @@ func prepareTemplates(opts *server.Options) *templates.Bundle {
 			}
 
 			return templates.Args{
+				"LuciAnalysisHostname":              hosts.APIHost(ctx),
 				"MonorailHostname":                  config.MonorailHostname,
 				"IsAnonymous":                       auth.CurrentUser(ctx).Identity.Kind() == identity.Anonymous,
 				"UserName":                          auth.CurrentUser(ctx).Name,
