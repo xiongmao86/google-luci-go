@@ -49,6 +49,7 @@ load("@stdlib//internal/validate.star", "validate")
 #   luci.builder -> [luci.triggerer]
 #   luci.builder -> luci.executable
 #   luci.builder -> luci.task_backend
+#   luci.builder -> [luci.custom_metric]
 #   luci.dynamic_builder_template -> luci.executable
 #   luci.gitiles_poller -> [luci.triggerer]
 #   luci.triggerer -> [luci.builder_ref]
@@ -174,6 +175,7 @@ kinds = struct(
     BUCKET_CONSTRAINTS = "luci.bucket_constraints",
     BUILDBUCKET_NOTIFICATION_TOPIC = "luci.buildbucket_notification_topic",
     DYNAMIC_BUILDER_TEMPLATE = "luci.dynamic_builder_template",
+    CUSTOM_METRIC = "luci.custom_metric",
 
     # Internal nodes (declared internally as dependency of other nodes).
     BUILDER_REF = "luci.builder_ref",
@@ -197,6 +199,7 @@ keys = struct(
     executable = lambda ref: _project_scoped_key(kinds.EXECUTABLE, "executable", ref),
     buildbucket_notification_topic = lambda ref: _project_scoped_key(kinds.BUILDBUCKET_NOTIFICATION_TOPIC, "buildbucket_notification_topic", ref),
     task_backend = lambda ref: _project_scoped_key(kinds.TASK_BACKEND, "task_backend", ref),
+    custom_metric = lambda ref: _project_scoped_key(kinds.CUSTOM_METRIC, "custom_metric", ref),
 
     # TODO(vadimsh): Make them accept keysets if necessary. These currently
     # require strings, not keysets. They are currently not directly used by

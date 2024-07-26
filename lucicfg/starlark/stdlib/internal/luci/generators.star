@@ -502,6 +502,17 @@ def _buildbucket_builder(node, def_swarming_host):
             properties = to_json(node.props.shadow_properties) if node.props.shadow_properties else None,
             dimensions = _buildbucket_dimensions(node.props.shadow_dimensions, allow_none = True),
         )
+
+    if len(node.props.custom_metrics) > 0:
+        bldr_config.custom_metric_definitions = []
+        for custom_metric_key in node.props.custom_metrics:
+            custom_metric = graph.node(custom_metric_key)
+            bldr_config.custom_metric_definitions.append(buildbucket_pb.CustomMetricDefinition(
+                name = custom_metric.props.name,
+                predicates = custom_metric.props.predicates,
+                extra_fields = custom_metric.props.extra_fields,
+            ))
+
     return bldr_config, def_swarming_host
 
 def _buildbucket_builders(bucket):
