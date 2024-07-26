@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a70e322a_60afe526",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:20:43Z",
+      "side": 1,
+      "message": "Hm... I suppose this could be refactored later - There\u0027s no way to refactor the dump logic to just let it be called from two places cleanly?",
+      "parentUuid": "38cddc55_404ba6cb",
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "694ec0f3_b190c364",
         "filename": "led/ledcli/launch.go",
         "patchSetId": 4
@@ -102,6 +120,30 @@
       "writtenOn": "2024-07-19T22:56:27Z",
       "side": 1,
       "message": "for local execution, this should be displayed/rendered somehow, I think?\n\nThere probably should be an option to dump this out as a JSON file somewhere at least.",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 8
+      },
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4500aff_f5c8a7e2",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:20:43Z",
+      "side": 1,
+      "message": "let\u0027s add todo w/ bug?",
+      "parentUuid": "694ec0f3_b190c364",
       "range": {
         "startLine": 148,
         "startChar": 3,
@@ -196,6 +238,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19a1e248_6ec87471",
+        "filename": "led/ledcmd/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:20:43Z",
+      "side": 1,
+      "message": "let\u0027s add a todo w/ a bug for now?",
+      "parentUuid": "99904fbe_247596e6",
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad096200_d431b52d",
         "filename": "led/ledcmd/launch.go",
         "patchSetId": 4
@@ -254,6 +314,24 @@
       "writtenOn": "2024-07-19T22:56:27Z",
       "side": 1,
       "message": "In a followup CL we should try to do some minimal CLI rendering of the build. IIRC the `bb` tool has a way to format builds for the command line, though this is not incremental. `cipd` has a way to display multiple concurrent processes correctly on the command line output (so, we could display one line per step, updating color/status as we get new builds in here).\n\nOtherwise this process will have no output at all while the build is running, which is kind of eh.",
+      "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36125c2d_5833cbb3",
+        "filename": "led/ledcmd/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-07-26T06:20:43Z",
+      "side": 1,
+      "message": "todo w/ bug",
+      "parentUuid": "e487167d_2d51f8e0",
       "revId": "239b4d8190ca052fd2ca4c46c3f1cb7d69ba137a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
