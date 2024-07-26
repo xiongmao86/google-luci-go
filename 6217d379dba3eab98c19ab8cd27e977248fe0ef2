@@ -16,6 +16,24 @@
       "message": "This would return true for \"@\" I think?",
       "revId": "6217d379dba3eab98c19ab8cd27e977248fe0ef2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa0b197_58bbf33b",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-26T06:53:20Z",
+      "side": 1,
+      "message": "added email validation using validator as suggested",
+      "parentUuid": "ef06b35a_8611823c",
+      "revId": "6217d379dba3eab98c19ab8cd27e977248fe0ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
