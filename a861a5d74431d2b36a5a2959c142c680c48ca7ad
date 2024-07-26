@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "870b84da_1b66fc39",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-26T08:01:47Z",
+      "side": 1,
+      "message": "Nit: you can simplify this.\n\n```suggestion\nconst membersRe \u003d /^((user|bot|project|service|anonymous):)?[\\w+%.@*\\[\\]-]+$/;\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 84
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edaaf5ab_6f5a23a7",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-26T08:01:47Z",
+      "side": 1,
+      "message": "Just inline this\n```suggestion\n      const membersArray \u003d members\n        // Get array of individual members based on space \u0026 newline characters.\n        .split(/[\\n ]+/)\n        // Remove empty string in case of trailing newlines etc.\n        .filter((item) \u003d\u003e item !\u003d\u003d \"\");\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 27,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c81a5f4_346b2eb7",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-26T08:01:47Z",
+      "side": 1,
+      "message": "this can be converted to an arrow function\n\n\n```suggestion\n      if (!membersArray.every((member) \u003d\u003e membersRe.test(member) \u0026\u0026 validator.isEmail(member))) {\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 102
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ef5c67d_0565da61",
         "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
         "patchSetId": 6
@@ -14,6 +83,52 @@
       "writtenOn": "2024-07-26T07:50:31Z",
       "side": 1,
       "message": "I\u0027m wondering if it would be helpful to return the members that are invalid, so the user has feedback on how to fix it.",
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd61824_ff8a9718",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-26T08:01:47Z",
+      "side": 1,
+      "message": "nit: prefer `!\u003d\u003d` over `\u003d\u003d`.\n\nIf you haven\u0027t already, you can install the eslint extension.\nYou can follow the instruction here.\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/guides/vscode_setup_recommendation.md\n\nThis will help you catch/automatically fix style issues.",
+      "range": {
+        "startLine": 89,
+        "startChar": 40,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f1f944_25e3e19c",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-26T08:01:47Z",
+      "side": 1,
+      "message": "I find it a bit odd to display error msg like this.\nHave you considered using MUI\u0027s built-in input error display?\nhttps://mui.com/material-ui/react-text-field/#validation",
+      "range": {
+        "startLine": 174,
+        "startChar": 15,
+        "endLine": 174,
+        "endChar": 34
+      },
       "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
