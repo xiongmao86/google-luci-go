@@ -91,4 +91,44 @@ describe('<GroupsFormNew />', () => {
     await screen.findByTestId('owners-error');
     expect(screen.getByText('Invalid owners name. Must be a group.')).toBeInTheDocument();
   });
+  test('error is shown on invalid members name', async () => {
+
+    render(
+      <FakeContextProvider>
+        <List>
+            <GroupsFormNew/>
+        </List>
+      </FakeContextProvider>,
+    );
+
+    await screen.findByTestId('groups-form-new');
+    const textarea = screen.getByTestId('members-textfield');
+    textarea.focus();
+    await userEvent.type(textarea!, 'Invalidname!@email.com');
+    const createButton = screen.getByTestId('create-button');
+    act(() => createButton.click());
+    await screen.findByTestId('members-error');
+    expect(screen.getByText('Invalid member name.')).toBeInTheDocument();
+  });
+
+  test('error is shown on member name that is not an email address', async () => {
+
+    render(
+      <FakeContextProvider>
+        <List>
+            <GroupsFormNew/>
+        </List>
+      </FakeContextProvider>,
+    );
+
+    await screen.findByTestId('groups-form-new');
+    const textarea = screen.getByTestId('members-textfield');
+    textarea.focus();
+    await userEvent.type(textarea!, 'member-name');
+    const createButton = screen.getByTestId('create-button');
+    act(() => createButton.click());
+    await screen.findByTestId('members-error');
+    expect(screen.getByText('Invalid member name.')).toBeInTheDocument();
+  });
+
 });

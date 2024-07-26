@@ -25,8 +25,10 @@ import { TextareaAutosize } from '@mui/base/TextareaAutosize';
 import Typography from '@mui/material/Typography';
 import { FormControl } from '@mui/material';
 import { useState } from 'react';
+import validator from 'validator';
 
 const nameRe = /^([a-z\-]+\/)?[0-9a-z_\-\.@]{1,100}$/;
+const membersRe = /^((user|bot|project|service|anonymous)\:)?[\w\-\+\%\.\@\*\[\]]+$/;
 
 const theme = createTheme({
   typography: {
@@ -52,6 +54,8 @@ export function GroupsFormNew () {
   const [descriptionErrorMessage, setDescriptionErrorMessage] = useState<string>();
   const [owners, setOwners] = useState<string>('');
   const [ownersErrorMessage, setOwnersErrorMessage] = useState<string>();
+  const [members, setMembers] = useState<string>('');
+  const [membersErrorMessage, setMembersErrorMessage] = useState<string>();
 
     const createGroup = () => {
       if (!nameRe.test(name)) {
@@ -69,7 +73,22 @@ export function GroupsFormNew () {
       } else {
         setOwnersErrorMessage('');
       }
+      const membersArray = arrayFromString(members);
+      if (!membersArray.every((member) => {return membersRe.test(member) && validator.isEmail(member)})) {
+        setMembersErrorMessage('Invalid member name.');
+      } else {
+        setMembersErrorMessage('');
+      }
     }
+
+    // Splits string from textarea into items within an array.
+    const arrayFromString = (items: string) => {
+      // Get array of individual members based on space & newline characters.
+      let array = items.split(/[\n ]+/);
+      // Remove empty string in case of trailing newlines etc.
+      array = array.filter(item => item != "");
+      return array;
+  }
 
   return (
     <Box sx={{minHeight:'500px', p:'20px', ml:'5px'}}>
@@ -135,6 +154,27 @@ export function GroupsFormNew () {
               <TableRow sx={{pt: 0}}>
                 <TableCell sx={{pt: 0}}>
                   <Alert severity="error" data-testid='owners-error'>{ownersErrorMessage}</Alert>
+                </TableCell>
+              </TableRow>
+              }
+            </TableBody>
+          </Table>
+          <Table>
+            <TableBody>
+              <TableRow>
+                <TableCell sx={{pb: 0}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
+                  <Typography variant="h6"> Members</Typography>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell align='left' style={{width: '95%'}} sx={{pt: 0, pb: '8px'}}>
+                  <TextareaAutosize value={members} style={{width: '100%', minHeight: '60px'}} onChange={(e) => setMembers(e.target.value)} id='membersTextfield' data-testid='members-textfield'></TextareaAutosize>
+                </TableCell>
+              </TableRow>
+              {membersErrorMessage &&
+              <TableRow sx={{pt: 0}}>
+                <TableCell sx={{pt: 0}}>
+                  <Alert severity="error" data-testid='members-error'>{membersErrorMessage}</Alert>
                 </TableCell>
               </TableRow>
               }
