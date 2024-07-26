@@ -839,6 +839,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4361fdce_885ea88b",
+        "filename": "luciexe/host/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-07-26T06:21:10Z",
+      "side": 1,
+      "message": "Right this works ok. The code is from bbagent. IIUC for windows this will be ignored: https://cs.opensource.google/go/go/+/refs/tags/go1.22.5:src/os/file.go;l\u003d588.",
+      "parentUuid": "75774d9f_84d372af",
+      "revId": "6458082399f4ce45e8875ef1f6b07d7d7cde09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997019de_fab0453d",
