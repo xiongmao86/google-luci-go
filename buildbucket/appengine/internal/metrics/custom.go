@@ -548,3 +548,4 @@ func getDefaultMetricFieldValues(b *pb.Build, base pb.CustomMetricBase) (map[str
 	}
 	return baseFieldValues, nil
 }
+
