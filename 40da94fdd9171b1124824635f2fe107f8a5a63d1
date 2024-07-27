@@ -16,6 +16,24 @@
       "message": "@sshrimp@google.com it may potentially reject some requests that had succeeded previously. May I confirm that it is OK to land and deploy this CL (i.e. the recipe will not fail because of this)?",
       "revId": "40da94fdd9171b1124824635f2fe107f8a5a63d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5c68b5_91a0a1c0",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-27T00:59:08Z",
+      "side": 1,
+      "message": "I will deploy this on Tuesday, since Monday is my off day.",
+      "parentUuid": "53997d03_f6a10003",
+      "revId": "40da94fdd9171b1124824635f2fe107f8a5a63d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
