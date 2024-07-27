@@ -26,6 +26,9 @@ import (
 
 	"github.com/julienschmidt/httprouter"
 
+	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -39,9 +42,6 @@ import (
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
 	"go.chromium.org/luci/auth_service/testsupport"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestIngestTarball(t *testing.T) {
@@ -70,7 +70,7 @@ func TestIngestTarball(t *testing.T) {
 		return rw.Body.Bytes(), nil
 	}
 
-	Convey("Test tarball", t, func() {
+	ftt.Run("Test tarball", t, func(t *ftt.Test) {
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity: "user:test-user@example.com",
 		})
@@ -87,21 +87,21 @@ func TestIngestTarball(t *testing.T) {
 				},
 			},
 		}
-		So(importscfg.SetConfig(ctx, testConfig), ShouldBeNil)
-		So(datastore.Put(ctx, &model.AuthDBSnapshotLatest{
+		assert.Loosely(t, importscfg.SetConfig(ctx, testConfig), should.BeNil)
+		assert.Loosely(t, datastore.Put(ctx, &model.AuthDBSnapshotLatest{
 			Kind:         "AuthDBSnapshotLatest",
 			ID:           "latest",
 			AuthDBRev:    42,
 			AuthDBSha256: "test-sha",
 			ModifiedTS:   time.Date(2021, time.August, 16, 12, 20, 0, 0, time.UTC),
-		}), ShouldBeNil)
+		}), should.BeNil)
 
-		Convey("Empty tarball", func() {
+		t.Run("Empty tarball", func(t *ftt.Test) {
 			_, err := callEndpoint(ctx, "test_groups.tar.gz", io.NopCloser(bytes.NewReader(nil)))
-			So(err, ShouldErrLike, "bad tarball: EOF")
+			assert.Loosely(t, err, should.ErrLike("bad tarball: EOF"))
 		})
 
-		Convey("Happy", func() {
+		t.Run("Happy", func(t *ftt.Test) {
 			tarfile := testsupport.BuildTargz(map[string][]byte{
 				"at_root":      []byte("a\nb"),
 				"test/group-1": []byte("a@example.com\nb@example.com"),
@@ -109,10 +109,10 @@ func TestIngestTarball(t *testing.T) {
 			})
 
 			res, err := callEndpoint(ctx, "test_groups.tar.gz", io.NopCloser(bytes.NewReader(tarfile)))
-			So(err, ShouldBeNil)
+			assert.Loosely(t, err, should.BeNil)
 
 			actual := GroupsJSON{}
-			So(json.Unmarshal(res, &actual), ShouldBeNil)
+			assert.Loosely(t, json.Unmarshal(res, &actual), should.BeNil)
 
 			expected := GroupsJSON{
 				Groups: []string{
@@ -121,8 +121,8 @@ func TestIngestTarball(t *testing.T) {
 				},
 				AuthDBRev: 1,
 			}
-			So(actual, ShouldResemble, expected)
-			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+			assert.Loosely(t, actual, should.Resemble(expected))
+			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 		})
 	})
 }

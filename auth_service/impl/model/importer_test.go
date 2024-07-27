@@ -27,6 +27,9 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -39,9 +42,6 @@ import (
 	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
 	"go.chromium.org/luci/auth_service/testsupport"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func testGroupImporterConfig() *GroupImporterConfig {
@@ -77,29 +77,29 @@ func testGroupImporterConfig() *GroupImporterConfig {
 func TestGroupImporterConfigModel(t *testing.T) {
 	t.Parallel()
 
-	Convey("testing GroupImporterConfig entity", t, func() {
+	ftt.Run("testing GroupImporterConfig entity", t, func(t *ftt.Test) {
 		ctx := memory.Use(context.Background())
 
-		Convey("testing GetGroupImporterConfig", func() {
+		t.Run("testing GetGroupImporterConfig", func(t *ftt.Test) {
 			_, err := GetGroupImporterConfig(ctx)
-			So(err, ShouldEqual, datastore.ErrNoSuchEntity)
+			assert.Loosely(t, err, should.Equal(datastore.ErrNoSuchEntity))
 
 			groupCfg := testGroupImporterConfig()
-			So(datastore.Put(ctx, groupCfg), ShouldBeNil)
+			assert.Loosely(t, datastore.Put(ctx, groupCfg), should.BeNil)
 
 			actual, err := GetGroupImporterConfig(ctx)
-			So(err, ShouldBeNil)
-			So(actual, ShouldResemble, groupCfg)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, actual, should.Resemble(groupCfg))
 		})
 
-		Convey("updateGroupImporterConfig works", func() {
+		t.Run("updateGroupImporterConfig works", func(t *ftt.Test) {
 			ctx = testsupport.SetTestContextSigner(ctx, "test-app-id", "test-app-id@example.com")
 
-			Convey("creates if it doesn't exist", func() {
+			t.Run("creates if it doesn't exist", func(t *ftt.Test) {
 				ctx = clock.Set(ctx, testclock.New(testCreatedTS))
 
 				_, err := GetGroupImporterConfig(ctx)
-				So(err, ShouldEqual, datastore.ErrNoSuchEntity)
+				assert.Loosely(t, err, should.Equal(datastore.ErrNoSuchEntity))
 
 				testConfig := &configspb.GroupImporterConfig{
 					TarballUpload: []*configspb.GroupImporterConfig_TarballUploadEntry{
@@ -117,29 +117,29 @@ func TestGroupImporterConfigModel(t *testing.T) {
 					Revision:    "10001a",
 					ViewURL:     "config-url.example.com/imports/10001a",
 				}
-				So(updateGroupImporterConfig(ctx, testConfig, testMeta, false), ShouldBeNil)
+				assert.Loosely(t, updateGroupImporterConfig(ctx, testConfig, testMeta, false), should.BeNil)
 
 				stored, err := GetGroupImporterConfig(ctx)
-				So(err, ShouldBeNil)
+				assert.Loosely(t, err, should.BeNil)
 				actual, err := stored.ToProto()
-				So(err, ShouldBeNil)
-				So(actual, ShouldResembleProto, testConfig)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, actual, should.Resemble(testConfig))
 
-				Convey("updating works", func() {
+				t.Run("updating works", func(t *ftt.Test) {
 					ctx = clock.Set(ctx, testclock.New(testModifiedTS))
 
-					Convey("no-op for same revision", func() {
-						So(updateGroupImporterConfig(ctx, testConfig, testMeta, false), ShouldBeNil)
+					t.Run("no-op for same revision", func(t *ftt.Test) {
+						assert.Loosely(t, updateGroupImporterConfig(ctx, testConfig, testMeta, false), should.BeNil)
 
 						stored, err := GetGroupImporterConfig(ctx)
-						So(err, ShouldBeNil)
-						So(stored.ModifiedTS, ShouldEqual, testCreatedTS)
+						assert.Loosely(t, err, should.BeNil)
+						assert.Loosely(t, stored.ModifiedTS, should.Equal(testCreatedTS))
 						actual, err := stored.ToProto()
-						So(err, ShouldBeNil)
-						So(actual, ShouldResembleProto, testConfig)
+						assert.Loosely(t, err, should.BeNil)
+						assert.Loosely(t, actual, should.Resemble(testConfig))
 					})
 
-					Convey("updated for different revision", func() {
+					t.Run("updated for different revision", func(t *ftt.Test) {
 						otherConfig := &configspb.GroupImporterConfig{
 							TarballUpload: []*configspb.GroupImporterConfig_TarballUploadEntry{
 								{
@@ -156,17 +156,17 @@ func TestGroupImporterConfigModel(t *testing.T) {
 							Revision:    "10001b",
 							ViewURL:     "config-url.example.com/imports/10001b",
 						}
-						So(updateGroupImporterConfig(ctx, otherConfig, otherMeta, false), ShouldBeNil)
+						assert.Loosely(t, updateGroupImporterConfig(ctx, otherConfig, otherMeta, false), should.BeNil)
 
 						stored, err := GetGroupImporterConfig(ctx)
-						So(err, ShouldBeNil)
-						So(stored.ModifiedTS, ShouldEqual, testModifiedTS)
+						assert.Loosely(t, err, should.BeNil)
+						assert.Loosely(t, stored.ModifiedTS, should.Equal(testModifiedTS))
 						actual, err := stored.ToProto()
-						So(err, ShouldBeNil)
-						So(actual, ShouldResembleProto, otherConfig)
+						assert.Loosely(t, err, should.BeNil)
+						assert.Loosely(t, actual, should.Resemble(otherConfig))
 					})
 
-					Convey("no-op when in dry run", func() {
+					t.Run("no-op when in dry run", func(t *ftt.Test) {
 						otherConfig := &configspb.GroupImporterConfig{
 							TarballUpload: []*configspb.GroupImporterConfig_TarballUploadEntry{
 								{
@@ -183,14 +183,14 @@ func TestGroupImporterConfigModel(t *testing.T) {
 							Revision:    "10001b",
 							ViewURL:     "config-url.example.com/imports/10001b",
 						}
-						So(updateGroupImporterConfig(ctx, otherConfig, otherMeta, true), ShouldBeNil)
+						assert.Loosely(t, updateGroupImporterConfig(ctx, otherConfig, otherMeta, true), should.BeNil)
 
 						stored, err := GetGroupImporterConfig(ctx)
-						So(err, ShouldBeNil)
-						So(stored.ModifiedTS, ShouldEqual, testCreatedTS)
+						assert.Loosely(t, err, should.BeNil)
+						assert.Loosely(t, stored.ModifiedTS, should.Equal(testCreatedTS))
 						actual, err := stored.ToProto()
-						So(err, ShouldBeNil)
-						So(actual, ShouldResembleProto, testConfig)
+						assert.Loosely(t, err, should.BeNil)
+						assert.Loosely(t, actual, should.Resemble(testConfig))
 					})
 				})
 			})
@@ -202,30 +202,30 @@ func TestLoadGroupFile(t *testing.T) {
 	t.Parallel()
 	testDomain := "example.com"
 
-	Convey("Testing LoadGroupFile()", t, func() {
-		Convey("OK", func() {
+	ftt.Run("Testing LoadGroupFile()", t, func(t *ftt.Test) {
+		t.Run("OK", func(t *ftt.Test) {
 			body := strings.Join([]string{"", "b", "a", "a", ""}, "\n")
 			aIdent, _ := identity.MakeIdentity(fmt.Sprintf("user:a@%s", testDomain))
 			bIdent, _ := identity.MakeIdentity(fmt.Sprintf("user:b@%s", testDomain))
 
 			actual, err := loadGroupFile(body, testDomain)
-			So(err, ShouldBeNil)
-			So(actual, ShouldResemble, []identity.Identity{
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, actual, should.Resemble([]identity.Identity{
 				aIdent,
 				bIdent,
-			})
+			}))
 		})
-		Convey("bad id", func() {
+		t.Run("bad id", func(t *ftt.Test) {
 			body := "bad id"
 			_, err := loadGroupFile(body, testDomain)
-			So(err, ShouldErrLike, `auth: bad value "bad id@example.com" for identity kind "user"`)
+			assert.Loosely(t, err, should.ErrLike(`auth: bad value "bad id@example.com" for identity kind "user"`))
 		})
 	})
 }
 
 func TestExtractTarArchive(t *testing.T) {
 	t.Parallel()
-	Convey("valid tarball with skippable files", t, func() {
+	ftt.Run("valid tarball with skippable files", t, func(t *ftt.Test) {
 		expected := map[string][]byte{
 			"at_root":             []byte("a\nb"),
 			"ldap/ bad name":      []byte("a\nb"),
@@ -237,8 +237,8 @@ func TestExtractTarArchive(t *testing.T) {
 		}
 		bundle := testsupport.BuildTargz(expected)
 		entries, err := extractTarArchive(bytes.NewReader(bundle))
-		So(err, ShouldBeNil)
-		So(entries, ShouldResemble, expected)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, entries, should.Resemble(expected))
 	})
 }
 
@@ -246,16 +246,16 @@ func TestLoadTarball(t *testing.T) {
 	t.Parallel()
 	ctx := memory.Use(context.Background())
 
-	Convey("testing loadTarball", t, func() {
-		Convey("invalid tarball bad identity", func() {
+	ftt.Run("testing loadTarball", t, func(t *ftt.Test) {
+		t.Run("invalid tarball bad identity", func(t *ftt.Test) {
 			bundle := testsupport.BuildTargz(map[string][]byte{
 				"at_root":      []byte("a\nb"),
 				"ldap/group-a": []byte("a\n!!!!!!"),
 			})
 			_, err := loadTarball(ctx, bytes.NewReader(bundle), "example.com", []string{"ldap"}, []string{"ldap/group-a", "ldap/group-b"})
-			So(err, ShouldErrLike, `auth: bad value "!!!!!!@example.com" for identity kind "user"`)
+			assert.Loosely(t, err, should.ErrLike(`auth: bad value "!!!!!!@example.com" for identity kind "user"`))
 		})
-		Convey("valid tarball with skippable files", func() {
+		t.Run("valid tarball with skippable files", func(t *ftt.Test) {
 			bundle := testsupport.BuildTargz(map[string][]byte{
 				"at_root":             []byte("a\nb"),
 				"ldap/ bad name":      []byte("a\nb"),
@@ -266,10 +266,10 @@ func TestLoadTarball(t *testing.T) {
 				"not-ldap/group-a":    []byte("a\nb"),
 			})
 			m, err := loadTarball(ctx, bytes.NewReader(bundle), "example.com", []string{"ldap"}, []string{"ldap/group-a", "ldap/group-b"})
-			So(err, ShouldBeNil)
+			assert.Loosely(t, err, should.BeNil)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
 			bIdent, _ := identity.MakeIdentity("user:b@example.com")
-			So(m, ShouldResemble, map[string]GroupBundle{
+			assert.Loosely(t, m, should.Resemble(map[string]GroupBundle{
 				"ldap": {
 					"ldap/group-a": {
 						aIdent,
@@ -280,7 +280,7 @@ func TestLoadTarball(t *testing.T) {
 						bIdent,
 					},
 				},
-			})
+			}))
 		})
 	})
 }
@@ -288,7 +288,7 @@ func TestLoadTarball(t *testing.T) {
 func TestIngestTarball(t *testing.T) {
 	t.Parallel()
 
-	Convey("testing IngestTarball", t, func() {
+	ftt.Run("testing IngestTarball", t, func(t *ftt.Test) {
 		ctx := memory.Use(context.Background())
 		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
 		ctx = info.SetImageVersion(ctx, "test-version")
@@ -319,32 +319,32 @@ func TestIngestTarball(t *testing.T) {
 			"not-tst/group-a":    []byte("a\nb"),
 		})
 
-		Convey("not configured", func() {
+		t.Run("not configured", func(t *ftt.Test) {
 			_, _, err := IngestTarball(ctx, "test_groups.tar.gz", nil)
-			So(err, ShouldErrLike, "not configured")
+			assert.Loosely(t, err, should.ErrLike("not configured"))
 		})
 
-		Convey("with importer configuration set", func() {
+		t.Run("with importer configuration set", func(t *ftt.Test) {
 			// Set up imports config for the test cases below.
-			So(importscfg.SetConfig(ctx, testConfig), ShouldBeNil)
+			assert.Loosely(t, importscfg.SetConfig(ctx, testConfig), should.BeNil)
 
-			Convey("invalid tarball name", func() {
+			t.Run("invalid tarball name", func(t *ftt.Test) {
 				_, _, err := IngestTarball(ctx, "", nil)
-				So(err, ShouldErrLike, "empty tarball name")
+				assert.Loosely(t, err, should.ErrLike("empty tarball name"))
 			})
-			Convey("unknown tarball", func() {
+			t.Run("unknown tarball", func(t *ftt.Test) {
 				_, _, err := IngestTarball(ctx, "zzz", nil)
-				So(err, ShouldErrLike, "entry not found")
+				assert.Loosely(t, err, should.ErrLike("entry not found"))
 			})
-			Convey("unauthorized", func() {
+			t.Run("unauthorized", func(t *ftt.Test) {
 				ctx = auth.WithState(ctx, &authtest.FakeState{
 					Identity: "user:someone@example.com",
 				})
 				_, _, err := IngestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
-				So(err, ShouldErrLike, `"someone@example.com" is not an authorized uploader`)
+				assert.Loosely(t, err, should.ErrLike(`"someone@example.com" is not an authorized uploader`))
 			})
 
-			Convey("actually imports groups", func() {
+			t.Run("actually imports groups", func(t *ftt.Test) {
 				ctx = auth.WithState(ctx, &authtest.FakeState{
 					Identity: "user:test-push-cron@system.example.com",
 				})
@@ -352,16 +352,16 @@ func TestIngestTarball(t *testing.T) {
 				g := makeAuthGroup(ctx, "administrators")
 				g.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
 				_, err := CreateAuthGroup(ctx, g, false, "Imported from group bundles", false)
-				So(err, ShouldBeNil)
-				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				updatedGroups, revision, err := IngestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
-				So(err, ShouldBeNil)
-				So(revision, ShouldEqual, 2)
-				So(updatedGroups, ShouldResemble, []string{
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, revision, should.Equal(2))
+				assert.Loosely(t, updatedGroups, should.Resemble([]string{
 					"tst/group-a",
 					"tst/group-b",
 					"tst/group-c",
-				})
+				}))
 			})
 		})
 	})
@@ -370,7 +370,7 @@ func TestIngestTarball(t *testing.T) {
 func TestImportBundles(t *testing.T) {
 	t.Parallel()
 
-	Convey("Testing importBundles", t, func() {
+	ftt.Run("Testing importBundles", t, func(t *ftt.Test) {
 		userIdent := identity.Identity("user:test-modifier@example.com")
 		ctx := memory.Use(context.Background())
 		tc := testclock.New(testModifiedTS)
@@ -382,7 +382,7 @@ func TestImportBundles(t *testing.T) {
 		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 
 		adminGroup := emptyAuthGroup(ctx, AdminGroup)
-		So(datastore.Put(ctx, adminGroup), ShouldBeNil)
+		assert.Loosely(t, datastore.Put(ctx, adminGroup), should.BeNil)
 
 		aIdent, _ := identity.MakeIdentity("user:a@example.com")
 
@@ -415,126 +415,126 @@ func TestImportBundles(t *testing.T) {
 		baseSlice := []string{eGroupA.ID, sGroupA.ID, sGroupB.ID, sGroupC.ID}
 		baseGroupBundles := stringset.NewFromSlice(baseSlice...).ToSortedSlice()
 
-		Convey("Creating groups", func() {
+		t.Run("Creating groups", func(t *ftt.Test) {
 			updatedGroups, revision, err := importBundles(ctx, bundles, userIdent, nil)
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, baseGroupBundles)
-			So(revision, ShouldEqual, 1)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(baseGroupBundles))
+			assert.Loosely(t, revision, should.Equal(1))
 			groupA, err := GetAuthGroup(ctx, sGroupA.ID)
-			So(err, ShouldBeNil)
-			So(groupA.Members, ShouldResemble, sGroupA.Members)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, groupA.Members, should.Resemble(sGroupA.Members))
 
 			groupB, err := GetAuthGroup(ctx, sGroupB.ID)
-			So(err, ShouldBeNil)
-			So(groupB.Members, ShouldResemble, sGroupB.Members)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, groupB.Members, should.Resemble(sGroupB.Members))
 
 			groupC, err := GetAuthGroup(ctx, sGroupC.ID)
-			So(err, ShouldBeNil)
-			So(groupC.Members, ShouldResemble, sGroupC.Members)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, groupC.Members, should.Resemble(sGroupC.Members))
 
 			groupAe, err := GetAuthGroup(ctx, eGroupA.ID)
-			So(err, ShouldBeNil)
-			So(groupAe.Members, ShouldResemble, eGroupA.Members)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, groupAe.Members, should.Resemble(eGroupA.Members))
 
-			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 		})
 
-		Convey("Updating Groups", func() {
+		t.Run("Updating Groups", func(t *ftt.Test) {
 			g := testExternalAuthGroup(ctx, "sys/group-a", []string{"user:b@example.com", "user:c@example.com"})
 			_, err := CreateAuthGroup(ctx, g, true, "Imported from group bundles", false)
-			So(err, ShouldBeNil)
+			assert.Loosely(t, err, should.BeNil)
 			group, err := GetAuthGroup(ctx, sGroupA.ID)
-			So(err, ShouldBeNil)
-			So(group.Members, ShouldResemble, g.Members)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, group.Members, should.Resemble(g.Members))
 			updatedGroups, revision, err := importBundles(ctx, bundles, userIdent, nil)
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, baseGroupBundles)
-			So(revision, ShouldEqual, 2)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(baseGroupBundles))
+			assert.Loosely(t, revision, should.Equal(2))
 			group, err = GetAuthGroup(ctx, sGroupA.ID)
-			So(err, ShouldBeNil)
-			So(group.Members, ShouldResemble, sGroupA.Members)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, group.Members, should.Resemble(sGroupA.Members))
 		})
 
-		Convey("Deleting Groups", func() {
+		t.Run("Deleting Groups", func(t *ftt.Test) {
 			g := testExternalAuthGroup(ctx, "sys/group-d", []string{"user:a@example.com"})
 			_, err := CreateAuthGroup(ctx, g, true, "Imported from group bundles", false)
-			So(err, ShouldBeNil)
+			assert.Loosely(t, err, should.BeNil)
 
 			grDS, err := GetAuthGroup(ctx, g.ID)
-			So(err, ShouldBeNil)
-			So(grDS.Members, ShouldResemble, g.Members)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, grDS.Members, should.Resemble(g.Members))
 
 			updatedGroups, revision, err := importBundles(ctx, bundles, userIdent, nil)
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, append(baseGroupBundles, "sys/group-d"))
-			So(revision, ShouldEqual, 2)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(append(baseGroupBundles, "sys/group-d")))
+			assert.Loosely(t, revision, should.Equal(2))
 
 			_, err = GetAuthGroup(ctx, g.ID)
-			So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
+			assert.Loosely(t, err, should.ErrLike(datastore.ErrNoSuchEntity))
 		})
 
-		Convey("Large groups", func() {
+		t.Run("Large groups", func(t *ftt.Test) {
 			bundle, groupsBundled := makeGroupBundle("test", 400)
 			updatedGroups, rev, err := importBundles(ctx, bundle, userIdent, nil)
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, groupsBundled)
-			So(rev, ShouldEqual, 2)
-			So(taskScheduler.Tasks(), ShouldHaveLength, 4)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(groupsBundled))
+			assert.Loosely(t, rev, should.Equal(2))
+			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 			groups, err := GetAllAuthGroups(ctx)
-			So(err, ShouldBeNil)
-			So(groups, ShouldHaveLength, 401)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, groups, should.HaveLength(401))
 		})
 
-		Convey("Revision changes in between transactions", func() {
+		t.Run("Revision changes in between transactions", func(t *ftt.Test) {
 			bundle, groupsBundled := makeGroupBundle("test", 500)
 			updatedGroups, rev, err := importBundles(ctx, bundle, userIdent, func() {
-				So(datastore.Put(ctx, testAuthReplicationState(ctx, 3)), ShouldBeNil)
+				assert.Loosely(t, datastore.Put(ctx, testAuthReplicationState(ctx, 3)), should.BeNil)
 			})
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, groupsBundled)
-			So(rev, ShouldEqual, 5)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(groupsBundled))
+			assert.Loosely(t, rev, should.Equal(5))
 		})
 
-		Convey("Large put Large delete", func() {
+		t.Run("Large put Large delete", func(t *ftt.Test) {
 			bundle, groupsBundledTest := makeGroupBundle("test", 1000)
 			updatedGroups, rev, err := importBundles(ctx, bundle, userIdent, func() {})
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, groupsBundledTest)
-			So(rev, ShouldEqual, 5)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(groupsBundledTest))
+			assert.Loosely(t, rev, should.Equal(5))
 			bundle, groupsBundled := makeGroupBundle("example", 400)
 			updatedGroups, rev, err = importBundles(ctx, bundle, userIdent, func() {})
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, groupsBundled)
-			So(rev, ShouldEqual, 7)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(groupsBundled))
+			assert.Loosely(t, rev, should.Equal(7))
 
 			bundle, groupsBundled = makeGroupBundle("tst", 500)
 			bundle["test"] = GroupBundle{}
 			groupsBundled = append(groupsBundled, groupsBundledTest...)
 			updatedGroups, rev, err = importBundles(ctx, bundle, userIdent, func() {})
-			So(err, ShouldBeNil)
+			assert.Loosely(t, err, should.BeNil)
 			sort.Strings(groupsBundled)
-			So(updatedGroups, ShouldResemble, groupsBundled)
-			So(rev, ShouldEqual, 15)
+			assert.Loosely(t, updatedGroups, should.Resemble(groupsBundled))
+			assert.Loosely(t, rev, should.Equal(15))
 		})
 
 		// The max number of create, update, or delete in one transaction
 		// is 500. For every entity we modify we attach a history entity
 		// in the code for importing we limit this to 200 so we can be
 		// under the limit by only touching 400 entities.
-		Convey("150 put 150 del", func() {
+		t.Run("150 put 150 del", func(t *ftt.Test) {
 			bundle, groupsBundledTest := makeGroupBundle("test", 150)
 			updatedGroups, rev, err := importBundles(ctx, bundle, userIdent, func() {})
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, groupsBundledTest)
-			So(rev, ShouldEqual, 1)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(groupsBundledTest))
+			assert.Loosely(t, rev, should.Equal(1))
 			bundle, groupsBundled := makeGroupBundle("tst", 150)
 			bundle["test"] = GroupBundle{}
 			groupsBundled = append(groupsBundled, groupsBundledTest...)
 			sort.Strings(groupsBundled)
 			updatedGroups, rev, err = importBundles(ctx, bundle, userIdent, func() {})
-			So(err, ShouldBeNil)
-			So(updatedGroups, ShouldResemble, groupsBundled)
-			So(rev, ShouldEqual, 3)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, updatedGroups, should.Resemble(groupsBundled))
+			assert.Loosely(t, rev, should.Equal(3))
 		})
 	})
 }
