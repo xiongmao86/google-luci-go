@@ -33,6 +33,41 @@
       "message": "Demo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups",
       "revId": "636571ed6062aff94b175044161a7c1b7ac7dc86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d880948e_4adaf477",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-28T21:39:14Z",
+      "side": 1,
+      "message": "Extra ;",
+      "fixSuggestions": [
+        {
+          "fixId": "cda13f6b_b6dfa6de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/services/frontend/static/js/groups.js",
+              "range": {
+                "startLine": 468,
+                "startChar": 0,
+                "endLine": 469,
+                "endChar": 0
+              },
+              "replacement": "        this.element.dispatchEvent(new CustomEvent(\u0027contentLoaded\u0027));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "636571ed6062aff94b175044161a7c1b7ac7dc86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
