@@ -16,6 +16,23 @@
       "message": "Demo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups",
       "revId": "1066c6eacb35121f3bd5acebd943887c716c70f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75514a50_ed3a4bbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-28T21:42:54Z",
+      "side": 1,
+      "message": "I can\u0027t see this happen on your test site, nothing happens when I submit the form except my changes disappear - no errors or anything. Not sure if it\u0027s just a feature of your test environment, not sure if I\u0027ve ever actually tried to edit groups after all the other buttons I\u0027ve clicked.",
+      "revId": "1066c6eacb35121f3bd5acebd943887c716c70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
