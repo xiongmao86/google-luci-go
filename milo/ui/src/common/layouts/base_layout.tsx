@@ -25,6 +25,10 @@ import {
 import { AppBar } from './app_bar';
 import { Sidebar } from './side_bar';
 
+import {
+  useDisableSidebar
+} from '@/common/components/page_meta/page_meta_provider';
+
 const ScrollingBase = styled(QueuedStickyScrollingBase)`
   display: grid;
   grid-template-rows: auto 1fr;
@@ -41,6 +45,8 @@ export const BaseLayout = () => {
     SIDE_BAR_OPEN_CACHE_KEY,
   );
 
+  const disableSidebar = useDisableSidebar();
+
   return (
     <ScrollingBase>
       <Sticky
@@ -49,12 +55,14 @@ export const BaseLayout = () => {
       >
         <AppBar open={sidebarOpen} handleSidebarChanged={setSidebarOpen} />
       </Sticky>
-      <Sticky
-        left
-        sx={{ gridArea: 'sidebar', zIndex: (theme) => theme.zIndex.drawer }}
-      >
-        <Sidebar open={sidebarOpen} />
-      </Sticky>
+      { disableSidebar ? '' : 
+        <Sticky
+          left
+          sx={{ gridArea: 'sidebar', zIndex: (theme) => theme.zIndex.drawer }}
+        >
+          <Sidebar open={sidebarOpen} />
+        </Sticky>
+      }
       <StickyOffset component="main" sx={{ gridArea: 'main' }}>
         {/* Do not conditionally render the <Outlet /> base on the navigation
          ** state. Otherwise the page state will be reset if a page navigates

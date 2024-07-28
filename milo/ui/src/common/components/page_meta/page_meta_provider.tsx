@@ -27,6 +27,8 @@ interface PageMetaContextData {
   setSelectedPage: Dispatch<SetStateAction<UiPage | undefined>>;
   project?: string;
   setProject: Dispatch<SetStateAction<string | undefined>>;
+  disableSidebar?: boolean;
+  setDisableSidebar: Dispatch<SetStateAction<boolean | undefined>>;
 }
 
 export const PageMetaContext = createContext<PageMetaContextData | null>(null);
@@ -51,6 +53,16 @@ export function useProject() {
   return context.project;
 }
 
+export function useDisableSidebar() {
+  const context = useContext(PageMetaContext);
+
+  if (!context) {
+    throw new Error('useDisableSidebar can only be used in a PageMetaContext');
+  }
+
+  return context.disableSidebar;
+}
+
 export function useSetSelectedPage() {
   const context = useContext(PageMetaContext);
 
@@ -71,6 +83,16 @@ export function useSetProject() {
   return context.setProject;
 }
 
+export function useSetDisableSidebar() {
+  const context = useContext(PageMetaContext);
+
+  if (!context) {
+    throw new Error('useSetDisableSidebar can only be used in a PageMetaContext');
+  }
+
+  return context.setDisableSidebar;
+}
+
 interface Props {
   children: React.ReactNode;
   initProject?: string;
@@ -86,6 +108,7 @@ export const PageMetaProvider = ({
     initPage,
   );
   const [project, setProject] = useState<string | undefined>(initProject);
+  const [disableSidebar, setDisableSidebar] = useState<boolean | undefined>(false);
   return (
     <PageMetaContext.Provider
       value={{
@@ -93,6 +116,8 @@ export const PageMetaProvider = ({
         setSelectedPage,
         project,
         setProject,
+        disableSidebar,
+        setDisableSidebar
       }}
     >
       {children}

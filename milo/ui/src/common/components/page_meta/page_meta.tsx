@@ -21,26 +21,30 @@ import {
   useProject,
   useSetProject,
   useSetSelectedPage,
+  useSetDisableSidebar,
 } from './page_meta_provider';
 
 interface Props {
   title: string;
   selectedPage?: UiPage;
   project?: string;
+  disableSidebar?: boolean;
 }
 
 /**
  * Handles setting the sidebar selected item and title of the page.
  */
-export const PageMeta = ({ title, selectedPage, project }: Props) => {
+export const PageMeta = ({ title, selectedPage, project, disableSidebar }: Props) => {
   const setProject = useSetProject();
   const setSelectedPage = useSetSelectedPage();
-  const currentProject = useProject();
+  const setDisableSidebar = useSetDisableSidebar();
+  const currentProject = useProject();  
 
   useEffect(() => {
     setSelectedPage(selectedPage);
     setProject(project || currentProject);
-  }, [setSelectedPage, selectedPage, project, setProject, currentProject]);
+    setDisableSidebar(disableSidebar || false);
+  }, [setSelectedPage, selectedPage, project, setProject, currentProject, setDisableSidebar, disableSidebar]);
 
   return (
     <Helmet titleTemplate="%s | LUCI" defaultTitle="LUCI">

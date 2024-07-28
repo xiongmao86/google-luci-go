@@ -102,7 +102,7 @@ export class PrpcClient {
   async request(
     service: string,
     method: string,
-    data: unknown,
+    data: unknown
   ): Promise<unknown> {
     const protocol = this.insecure ? 'http:' : 'https:';
     const url = `${protocol}//${this.host}/prpc/${service}/${method}`;

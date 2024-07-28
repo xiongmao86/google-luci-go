@@ -23,6 +23,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import {
   useSelectedPage,
   useProject,
+  useDisableSidebar,
 } from '@/common/components/page_meta/page_meta_provider';
 import { getProjectURLPath } from '@/common/tools/url_utils';
 
@@ -36,18 +37,21 @@ interface Props {
 export const AppDetails = ({ open, handleSidebarChanged }: Props) => {
   const selectedPage = useSelectedPage();
   const project = useProject();
+  const disableSidebar = useDisableSidebar();
   return (
     <>
-      <IconButton
-        size="large"
-        edge="start"
-        color="inherit"
-        aria-label="menu"
-        sx={{ mr: 2 }}
-        onClick={() => handleSidebarChanged(!open)}
-      >
-        <MenuIcon />
-      </IconButton>
+      {disableSidebar ? '' : 
+        <IconButton
+          size="large"
+          edge="start"
+          color="inherit"
+          aria-label="menu"
+          sx={{ mr: 2 }}
+          onClick={() => handleSidebarChanged(!open)}
+        >
+          <MenuIcon />
+        </IconButton>
+      }
       <Box
         sx={{
           display: {
