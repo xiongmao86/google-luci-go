@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d270a8_ecdc909f",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-28T22:45:17Z",
+      "side": 1,
+      "message": "nit: move this to L64 so the list is sorted.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 94
+      },
+      "revId": "00f84f25935e885119812bad44975514f81a4936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
