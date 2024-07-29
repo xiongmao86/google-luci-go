@@ -69,6 +69,24 @@
       "parentUuid": "9de7af65_b934211b",
       "revId": "1066c6eacb35121f3bd5acebd943887c716c70f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6f6e6a_ca75e57d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-07-29T00:56:59Z",
+      "side": 1,
+      "message": "That makes sense. I was expecting to see the spinner but I guess it just happens too fast to actually see it since it\u0027s in dry run. Disabling the text fields would be nice, but if you can actually see the spinner when its not dry run, then that\u0027s equally good.",
+      "parentUuid": "1a3521d0_b4672146",
+      "revId": "1066c6eacb35121f3bd5acebd943887c716c70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
