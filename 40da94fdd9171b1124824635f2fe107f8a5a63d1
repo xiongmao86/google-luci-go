@@ -34,6 +34,24 @@
       "parentUuid": "53997d03_f6a10003",
       "revId": "40da94fdd9171b1124824635f2fe107f8a5a63d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e4fb1b_0c42b29e",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2024-07-29T16:18:29Z",
+      "side": 1,
+      "message": "This should be fine, thanks for checking and adding this",
+      "parentUuid": "7b5c68b5_91a0a1c0",
+      "revId": "40da94fdd9171b1124824635f2fe107f8a5a63d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
