@@ -51,6 +51,24 @@
       "parentUuid": "75514a50_ed3a4bbf",
       "revId": "1066c6eacb35121f3bd5acebd943887c716c70f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3521d0_b4672146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-29T00:41:15Z",
+      "side": 1,
+      "message": "Also: the changes disappearing are because UI changes are in dry-run mode still, and after successful submission the group list and group are refreshed. Once UI changes are enabled, the changes will actually be made in the backend and it should reload with the most recent changes.",
+      "parentUuid": "9de7af65_b934211b",
+      "revId": "1066c6eacb35121f3bd5acebd943887c716c70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
