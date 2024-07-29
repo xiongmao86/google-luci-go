@@ -33,6 +33,213 @@
       "message": "gentle ping",
       "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5198dfdf_82ab036a",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "This function is very convoluted and would benefit from a refactoring that splits it into multiple functions (basically, instead doing N things at once in a single loop, make N independent loops).",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041cc287_6d2dc775",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "can a builder define multiple metrics with the same name, but different predicates? (i.e. should we bother to deduplicate entries in bldrMetrics values)",
+      "range": {
+        "startLine": 260,
+        "startChar": 29,
+        "endLine": 261,
+        "endChar": 6
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281aba7a_f4d551af",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "Why is this useful?",
+      "range": {
+        "startLine": 1180,
+        "startChar": 30,
+        "endLine": 1181,
+        "endChar": 42
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebe816c_a4cd0fcc",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "Note that proto marshaling is not stable, i.e. byte blobs may change with changes to code (even when using Deterministic). For that reason it is usually better to compare deserialized protos using proto.Equals. I think it will be less code too in this case.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 1,
+        "endLine": 1189,
+        "endChar": 9
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8dd49b_2225375d",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "super nit: this uses mix of tabs and spaces for indentation, please convert everything either to tabs or to spaces (gofmt doesn\u0027t touch formatting inside string literals)",
+      "range": {
+        "startLine": 1781,
+        "startChar": 0,
+        "endLine": 1782,
+        "endChar": 12
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e64442_5339266d",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "here too actually...",
+      "range": {
+        "startLine": 1915,
+        "startChar": 0,
+        "endLine": 1916,
+        "endChar": 7
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb46861_ede83df1",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "This is unnecessary when using $key and can cause confusion (already does: here it is CustomBuilderMetric, but in the key constructor it is CustomBuilderMetrics, plural).",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 62
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533accda_8e40f83a",
+        "filename": "buildbucket/appengine/model/defs/model.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "nit: `buildbucket.internal.modeldefs` (it is always better to namespace protobuf packages, since package names are \"global\" and protobuf library blows up if there is a collision in package names used by a process)",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658a282b_0c5bd00e",
+        "filename": "buildbucket/appengine/model/defs/model.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T18:29:59Z",
+      "side": 1,
+      "message": "Why not buildbucket.v2.BuilderID?",
+      "range": {
+        "startLine": 14,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
