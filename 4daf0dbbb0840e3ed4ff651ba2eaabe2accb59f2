@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3172d97c_1f18b2c1",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-29T22:08:21Z",
+      "side": 1,
+      "message": "IIRC, buildbucket doesn\u0027t have any caching, so this will not save much (one write per minute is not a big deal). But fine.",
+      "parentUuid": "1079a66f_1a33efa4",
+      "range": {
+        "startLine": 1180,
+        "startChar": 30,
+        "endLine": 1181,
+        "endChar": 42
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bebe816c_a4cd0fcc",
