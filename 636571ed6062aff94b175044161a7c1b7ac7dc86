@@ -68,6 +68,24 @@
       ],
       "revId": "636571ed6062aff94b175044161a7c1b7ac7dc86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e874cbc6_3c5fa325",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-29T01:07:35Z",
+      "side": 1,
+      "message": "Thanks! Fix applied.",
+      "parentUuid": "d880948e_4adaf477",
+      "revId": "636571ed6062aff94b175044161a7c1b7ac7dc86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
