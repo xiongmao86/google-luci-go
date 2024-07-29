@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99fd7e5_5d1eebf8",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "Added a TODO for it",
+      "parentUuid": "5198dfdf_82ab036a",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041cc287_6d2dc775",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-29T18:29:59Z",
       "side": 1,
       "message": "can a builder define multiple metrics with the same name, but different predicates? (i.e. should we bother to deduplicate entries in bldrMetrics values)",
+      "range": {
+        "startLine": 260,
+        "startChar": 29,
+        "endLine": 261,
+        "endChar": 6
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbed4d8_6d38194a",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "We don\u0027t prevent that. Updated",
+      "parentUuid": "041cc287_6d2dc775",
       "range": {
         "startLine": 260,
         "startChar": 29,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1079a66f_1a33efa4",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "I don\u0027t expect the mapping to change too frequently, so I think it\u0027s better to only write it if there\u0027s an actual change.",
+      "parentUuid": "281aba7a_f4d551af",
+      "range": {
+        "startLine": 1180,
+        "startChar": 30,
+        "endLine": 1181,
+        "endChar": 42
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bebe816c_a4cd0fcc",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 4
@@ -117,6 +189,30 @@
       "writtenOn": "2024-07-29T18:29:59Z",
       "side": 1,
       "message": "Note that proto marshaling is not stable, i.e. byte blobs may change with changes to code (even when using Deterministic). For that reason it is usually better to compare deserialized protos using proto.Equals. I think it will be less code too in this case.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 1,
+        "endLine": 1189,
+        "endChar": 9
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e31a239_62c60335",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bebe816c_a4cd0fcc",
       "range": {
         "startLine": 1189,
         "startChar": 1,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "824d13c9_0a60f79a",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8dd49b_2225375d",
+      "range": {
+        "startLine": 1781,
+        "startChar": 0,
+        "endLine": 1782,
+        "endChar": 12
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05e64442_5339266d",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-07-29T18:29:59Z",
       "side": 1,
       "message": "here too actually...",
+      "range": {
+        "startLine": 1915,
+        "startChar": 0,
+        "endLine": 1916,
+        "endChar": 7
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9353876_84fed744",
+        "filename": "buildbucket/appengine/internal/config/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e64442_5339266d",
       "range": {
         "startLine": 1915,
         "startChar": 0,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdd88b8_d69caf7c",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb46861_ede83df1",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 62
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "533accda_8e40f83a",
@@ -219,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ac310a_1c9f46af",
+        "filename": "buildbucket/appengine/model/defs/model.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "533accda_8e40f83a",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "658a282b_0c5bd00e",
@@ -232,6 +424,30 @@
       "writtenOn": "2024-07-29T18:29:59Z",
       "side": 1,
       "message": "Why not buildbucket.v2.BuilderID?",
+      "range": {
+        "startLine": 14,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "4daf0dbbb0840e3ed4ff651ba2eaabe2accb59f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d9ba68_d99a1b35",
+        "filename": "buildbucket/appengine/model/defs/model.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-29T21:58:46Z",
+      "side": 1,
+      "message": "Mainly for a slightly easier sort/comparison, I don\u0027t have strong opinion on either. Changed.",
+      "parentUuid": "658a282b_0c5bd00e",
       "range": {
         "startLine": 14,
         "startChar": 45,
