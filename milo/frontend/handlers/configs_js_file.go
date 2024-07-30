@@ -21,6 +21,7 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/milo/internal/config"
+	"go.chromium.org/luci/milo/internal/hosts"
 	configpb "go.chromium.org/luci/milo/proto/config"
 	"go.chromium.org/luci/server/router"
 )
@@ -30,6 +31,12 @@ func (s *HTTPService) configsJSHandler(c *router.Context) error {
 	tmpl, err := template.ParseFiles("../frontend/templates/configs.template.js")
 	if err != nil {
 		logging.Errorf(c.Request.Context(), "Failed to load configs.template.js: %s", err)
+		return err
+	}
+
+	miloAPIHost, err := hosts.APIHost(c.Request.Context())
+	if err != nil {
+		logging.Errorf(c.Request.Context(), "Failed to load MILO Host: %s", err)
 		return err
 	}
 
@@ -46,6 +53,12 @@ func (s *HTTPService) configsJSHandler(c *router.Context) error {
 		LuciNotify:     settings.LuciNotify,
 		AuthService:    settings.AuthService,
 		CrRev:          settings.CrRev,
+		Milo: &configpb.Settings_Milo{
+			// Fetched from command line arguments to the server binary instead of
+			// config. This facilitates testing locally developed UI with locally
+			// developed backend uploaded via gae.py.
+			Host: miloAPIHost,
+		},
 	}
 
 	header := c.Writer.Header()
