@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17a9c63_e1fdb352",
+        "filename": "source_index/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-30T05:44:59Z",
+      "side": 1,
+      "message": "gae.py upload is not going to work with one app.yaml at the top-level and one in a lower-level directory.\n\nI only realised this recently, which is why I uploaded\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5740700.\n\nI think it is best to follow a standard layout like the second one in:\nhttps://cloud.google.com/appengine/docs/standard/configuration-files#examples",
+      "revId": "b5e9da1333fcc864207b5a5a7d66f86c8672d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7c8b80_65c1bf68",
+        "filename": "source_index/backend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-30T05:44:59Z",
+      "side": 1,
+      "message": "You\u0027ll need a dispatch.yaml to send traffic for pubsub, task queue and cron endpoints to your backend service.\n\nUnless: you make backend the default service, and make default service the API service. Then you can rely on the Cloud Load Balancer for the API domain to direct the traffic to the API service for you.",
+      "fixSuggestions": [
+        {
+          "fixId": "30b1960b_5a53fcfa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/backend/main.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// main implements the entrypoint for the backend service. It registers all\n// handlers and runs the server.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5e9da1333fcc864207b5a5a7d66f86c8672d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
