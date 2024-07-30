@@ -43,6 +43,11 @@ func ReportBuilderMetrics(ctx context.Context) error {
 		return errors.Annotate(err, "fetching LUCI buckets w/ swarming config").Err()
 	}
 
+	bldrToMetrics, err := getBldrDefinedMetrics(ctx)
+	if err != nil {
+		return err
+	}
+
 	return parallel.WorkPool(256, func(taskC chan<- func() error) {
 		q := datastore.NewQuery(model.BuilderStatKind)
 		err := datastore.RunBatch(ctx, 64, q, func(k *datastore.Key) error {
@@ -56,21 +61,23 @@ func ReportBuilderMetrics(ctx context.Context) error {
 			}
 			V2.BuilderPresence.Set(tctx, true)
 
+			bldrDefinedMetrics := bldrToMetrics[fmt.Sprintf("%s/%s/%s", project, bucket, builder)]
+
 			taskC <- func() error {
 				return errors.Annotate(
-					reportMaxAge(tctx, project, bucket, legacyBucket, builder),
+					reportMaxAge(tctx, project, bucket, legacyBucket, builder, bldrDefinedMetrics),
 					"reportMaxAge",
 				).Err()
 			}
 			taskC <- func() error {
 				return errors.Annotate(
-					reportBuildCount(tctx, project, bucket, legacyBucket, builder),
+					reportBuildCount(tctx, project, bucket, legacyBucket, builder, bldrDefinedMetrics),
 					"reportBuildCount",
 				).Err()
 			}
 			taskC <- func() error {
 				return errors.Annotate(
-					reportConsecutiveFailures(tctx, project, bucket, builder),
+					reportConsecutiveFailures(tctx, project, bucket, builder, bldrDefinedMetrics),
 					"reportConsecutiveFailures",
 				).Err()
 			}
@@ -108,7 +115,7 @@ func fetchLUCIBuckets(ctx context.Context) (stringset.Set, error) {
 }
 
 // reportMaxAge computes and reports the age of the oldest builds with SCHEDULED.
-func reportMaxAge(ctx context.Context, project, bucket, legacyBucket, builder string) error {
+func reportMaxAge(ctx context.Context, project, bucket, legacyBucket, builder string, bldrDefinedMetrics []string) error {
 	var leasedCT, neverLeasedCT time.Time
 	q := datastore.NewQuery(model.BuildKind).
 		Eq("bucket_id", protoutil.FormatBucketID(project, bucket)).
@@ -138,6 +145,22 @@ func reportMaxAge(ctx context.Context, project, bucket, legacyBucket, builder st
 		}
 		return nil
 	})
+
+	base := pb.CustomMetricBase_CUSTOM_METRIC_BASE_MAX_AGE_SCHEDULED
+	cms, cmNames := getBuilderDefinedMetricsPerBase(ctx, base, bldrDefinedMetrics)
+	cmRes := make(map[string]time.Time)
+	for _, name := range cmNames {
+		eg.Go(func() (err error) {
+			var b []*model.Build
+			if err := datastore.GetAll(ctx, q.Eq("custom_builder_metrics", name), &b); err != nil {
+				return err
+			}
+			if len(b) > 0 {
+				cmRes[name] = b[0].CreateTime
+			}
+			return nil
+		})
+	}
 	if err := eg.Wait(); err != nil {
 		return err
 	}
@@ -162,11 +185,22 @@ func reportMaxAge(ctx context.Context, project, bucket, legacyBucket, builder st
 	V1.MaxAgeScheduled.Set(ctx, max, legacyBucket, builder, false /*must_be_never_leased*/)
 	V1.MaxAgeScheduled.Set(ctx, neverLeasedMax, legacyBucket, builder, true)
 	V2.MaxAgeScheduled.Set(ctx, max)
+	for _, name := range cmNames {
+		if cmRes[name].IsZero() {
+			continue
+		}
+		max = now.Sub(cmRes[name]).Seconds()
+		cms.Report(ctx, &Report{
+			Base:  base,
+			Name:  name,
+			Value: max,
+		})
+	}
 	return nil
 }
 
 // reportBuildCount computes and reports # of builds with SCHEDULED and STARTED.
-func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builder string) error {
+func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builder string, bldrDefinedMetrics []string) error {
 	var nScheduled, nStarted int64
 	q := datastore.NewQuery(model.BuildKind).
 		Eq("bucket_id", protoutil.FormatBucketID(project, bucket)).
@@ -181,6 +215,20 @@ func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builde
 		nStarted, err = datastore.Count(ctx, q.Eq("status_v2", pb.Status_STARTED))
 		return
 	})
+
+	base := pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT
+	cms, cmNames := getBuilderDefinedMetricsPerBase(ctx, base, bldrDefinedMetrics)
+	cmCounts := make(map[string]map[pb.Status]int64)
+	statuses := []pb.Status{pb.Status_SCHEDULED, pb.Status_STARTED}
+	for _, name := range cmNames {
+		cmCounts[name] = make(map[pb.Status]int64)
+		for _, status := range statuses {
+			eg.Go(func() (err error) {
+				cmCounts[name][status], err = datastore.Count(ctx, q.Eq("status_v2", status).Eq("custom_builder_metrics", name))
+				return
+			})
+		}
+	}
 	if err := eg.Wait(); err != nil {
 		return err
 	}
@@ -189,10 +237,12 @@ func reportBuildCount(ctx context.Context, project, bucket, legacyBucket, builde
 	V1.BuildCount.Set(ctx, nStarted, legacyBucket, builder, pb.Status_name[int32(pb.Status_STARTED)])
 	V2.BuildCount.Set(ctx, nScheduled, pb.Status_name[int32(pb.Status_SCHEDULED)])
 	V2.BuildCount.Set(ctx, nStarted, pb.Status_name[int32(pb.Status_STARTED)])
+
+	reportCustomBuilderCounts(ctx, cms, base, cmNames, statuses, cmCounts)
 	return nil
 }
 
-func reportConsecutiveFailures(ctx context.Context, project, bucket, builder string) error {
+func reportConsecutiveFailures(ctx context.Context, project, bucket, builder string, bldrDefinedMetrics []string) error {
 	var b []*model.Build
 	q := datastore.NewQuery(model.BuildKind).
 		Eq("bucket_id", protoutil.FormatBucketID(project, bucket)).
@@ -222,6 +272,20 @@ func reportConsecutiveFailures(ctx context.Context, project, bucket, builder str
 		nInfraFailures, err = datastore.Count(ctx, q.Eq("status_v2", pb.Status_INFRA_FAILURE))
 		return
 	})
+
+	base := pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT
+	cms, cmNames := getBuilderDefinedMetricsPerBase(ctx, base, bldrDefinedMetrics)
+	cmCounts := make(map[string]map[pb.Status]int64)
+	statuses := []pb.Status{pb.Status_CANCELED, pb.Status_FAILURE, pb.Status_INFRA_FAILURE}
+	for _, name := range cmNames {
+		cmCounts[name] = make(map[pb.Status]int64)
+		for _, status := range statuses {
+			eg.Go(func() (err error) {
+				cmCounts[name][status], err = datastore.Count(ctx, q.Eq("status_v2", status).Eq("custom_builder_metrics", name))
+				return
+			})
+		}
+	}
 	if err := eg.Wait(); err != nil {
 		return err
 	}
@@ -230,5 +294,61 @@ func reportConsecutiveFailures(ctx context.Context, project, bucket, builder str
 	V2.ConsecutiveFailureCount.Set(ctx, nCancels, pb.Status_name[int32(pb.Status_CANCELED)])
 	V2.ConsecutiveFailureCount.Set(ctx, nFailures, pb.Status_name[int32(pb.Status_FAILURE)])
 	V2.ConsecutiveFailureCount.Set(ctx, nInfraFailures, pb.Status_name[int32(pb.Status_INFRA_FAILURE)])
+
+	reportCustomBuilderCounts(ctx, cms, base, cmNames, statuses, cmCounts)
 	return nil
+}
+
+// getBldrDefinedMetrics returns a map BuilderID -> a list of metric names.
+func getBldrDefinedMetrics(ctx context.Context) (map[string][]string, error) {
+	bldrmetrics := &model.CustomBuilderMetrics{Key: model.CustomBuilderMetricsKey(ctx)}
+	err := datastore.Get(ctx, bldrmetrics)
+	if err != nil && err != datastore.ErrNoSuchEntity {
+		return nil, errors.Annotate(err, "fetching bldrDefinedMetrics").Err()
+	}
+
+	bldrToMetrics := make(map[string][]string)
+	for _, bm := range bldrmetrics.Metrics.GetMetrics() {
+		for _, bldr := range bm.Builders {
+			bldrStr := protoutil.FormatBuilderID(bldr)
+			bldrToMetrics[bldrStr] = append(bldrToMetrics[bldrStr], bm.Name)
+		}
+	}
+	return bldrToMetrics, nil
+}
+
+// getBuilderDefinedMetricsPerBase gets a list of custom metric names to query for the builder.
+func getBuilderDefinedMetricsPerBase(ctx context.Context, base pb.CustomMetricBase, bldrDefinedMetrics []string) (*CustomMetrics, []string) {
+	if len(bldrDefinedMetrics) == 0 {
+		return nil, nil
+	}
+
+	cms := getCustomMetrics(ctx)
+	metrics := cms.getCustomMetricsByBase(base)
+	if len(metrics) == 0 {
+		return nil, nil
+	}
+
+	var cmNames []string
+	for _, cm := range bldrDefinedMetrics {
+		if _, ok := metrics[cm]; ok {
+			cmNames = append(cmNames, cm)
+		}
+	}
+	return cms, cmNames
+}
+
+func reportCustomBuilderCounts(ctx context.Context, cms *CustomMetrics, base pb.CustomMetricBase, cmNames []string, statuses []pb.Status, cmCounts map[string]map[pb.Status]int64) {
+	for _, name := range cmNames {
+		for _, status := range statuses {
+			if cmCounts[name][status] != 0 {
+				cms.Report(ctx, &Report{
+					Base:     base,
+					Name:     name,
+					FieldMap: map[string]string{"status": pb.Status_name[int32(status)]},
+					Value:    cmCounts[name][status],
+				})
+			}
+		}
+	}
 }
