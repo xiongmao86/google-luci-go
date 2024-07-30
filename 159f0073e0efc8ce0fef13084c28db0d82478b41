@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804c8dbe_928b54a3",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-30T23:32:22Z",
+      "side": 1,
+      "message": "eslint did this?",
+      "revId": "159f0073e0efc8ce0fef13084c28db0d82478b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d8618b_6c62a9a5",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-30T23:32:22Z",
+      "side": 1,
+      "message": "note: this fixes the type inference to TreeJson | undefined, which makes the later error (previously  missed) show up as a compile error.",
+      "range": {
+        "startLine": 54,
+        "startChar": 30,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "159f0073e0efc8ce0fef13084c28db0d82478b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
