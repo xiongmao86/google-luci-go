@@ -40,6 +40,30 @@
       ],
       "revId": "4fdd77ad003af0480cb679d201aaf9f45946b33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a4827d_2268c39d",
+        "filename": "luci_notify/notify/tree_status_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-30T02:15:26Z",
+      "side": 1,
+      "message": "This was tested in the test \"Opened manually, closes on new failure, with old builder ID\" on line 270, where I passed builder7 as the argument.\n\nThis used an outdated buildergroup format, so the expectation was that it still close, but no information about the closing builder was recorded.",
+      "parentUuid": "95e4579a_64903c7d",
+      "range": {
+        "startLine": 99,
+        "startChar": 60,
+        "endLine": 99,
+        "endChar": 102
+      },
+      "revId": "4fdd77ad003af0480cb679d201aaf9f45946b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
