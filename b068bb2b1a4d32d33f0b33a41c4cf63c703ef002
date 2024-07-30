@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0f71e3_824f2ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-30T09:00:50Z",
+      "side": 1,
+      "message": "Demo at https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/groups\n\nBug to be fixed in a different CL: if you dismiss the error alert, then try to submit again, the error returned from the backend won\u0027t be displayed. This is because dismissing actually destroys the alert element from the page. Workaround for now while testing is to click a different group then back to the same group.",
+      "revId": "b068bb2b1a4d32d33f0b33a41c4cf63c703ef002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
