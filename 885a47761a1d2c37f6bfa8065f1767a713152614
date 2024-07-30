@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6308c19a_db1554a6",
+        "filename": "milo/frontend/ui",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-07-30T05:16:42Z",
+      "side": 1,
+      "message": "We can move the whole UI directory if you prefer, but that would make for a mega CL + very prone to merge conflicts, so would prefer to action as a follow-up if that is what we want.",
+      "revId": "885a47761a1d2c37f6bfa8065f1767a713152614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
