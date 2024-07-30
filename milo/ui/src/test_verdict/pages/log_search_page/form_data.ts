@@ -53,4 +53,24 @@ export const FormData = {
         ? { hasPrefix: form.artifactIDStr }
         : { exactEqual: form.artifactIDStr };
   },
+  // Validate the form.
+  // Form passes this validation does NOT guarantee to be a valid
+  // log search request. Backend does a more comprehensive validation.
+  validate(form: FormData): string | null {
+    // Validate date time.
+    if (!form.startTime || !form.endTime) {
+      return 'start time or end time cannot be null';
+    }
+    if (form.startTime > form.endTime) {
+      return 'start time must be before end time';
+    }
+    if (form.endTime.diff(form.startTime, ['days']).days > 7) {
+      return 'start time should not be more than 7 days older than end time';
+    }
+    // Validate search string.
+    if (form.searchStr === '') {
+      return 'search string cannot be empty';
+    }
+    return null;
+  },
 };
