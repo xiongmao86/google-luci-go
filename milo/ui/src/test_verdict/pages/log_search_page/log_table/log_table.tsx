@@ -43,11 +43,8 @@ export interface LogSearchProps {
 }
 
 // TODO (beining@):
-// * Pagination
-// * Expand test variant artifact groups.
 // * search for invocation artifact, and display on a different tab.
 // * link to log viewer.
-// * handle RPC error.
 export function LogTable({ project, form }: LogSearchProps) {
   const [searchParams, _] = useSyncedSearchParams();
   const pageSize = getPageSize(searchParams, PAGE_SIZE);
