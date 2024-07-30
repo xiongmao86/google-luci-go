@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc0ea65e_5c14e996",
+        "filename": "milo/ui/src/common/components/perm_check_provider.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T07:13:46Z",
+      "side": 1,
+      "message": "After landing this, let\u0027s check in -dev and see if not having a fallback will cause any issue.\n\nI don\u0027t think it will since we no longer cache configs.js at the HTTP level. Service worker should update everything at once.\n\nBut better to make sure the clients don\u0027t get out-of-date configs.js with new UI code somehow.",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "9be67ebee4d69bdc24bc54d9f01f980de80aa9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4763aee6_9ddcd234",
         "filename": "milo/ui/src/common/components/perm_check_provider.tsx",
         "patchSetId": 3
