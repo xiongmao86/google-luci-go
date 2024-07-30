@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e78283_bbf13618",
+        "filename": "milo/ui/src/build/tools/build_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-07-30T00:55:10Z",
+      "side": 1,
+      "message": "nit: set the return type to TimingInfo",
+      "fixSuggestions": [
+        {
+          "fixId": "c66dc77f_b6ee752f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/build/tools/build_utils.ts",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "export function getTimingInfo(build: OutputBuild, now?: DateTime): TimingInfo {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9600f6a6b080c1fe670ad4bf64cce1b1261ba3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215e3517_33362f98",
+        "filename": "milo/ui/src/build/tools/build_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-07-30T00:55:10Z",
+      "side": 1,
+      "message": "doesn\u0027t this override the param immediately?",
+      "fixSuggestions": [
+        {
+          "fixId": "b9019cec_bc48e421",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/build/tools/build_utils.ts",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  now \u003d now || DateTime.now();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9600f6a6b080c1fe670ad4bf64cce1b1261ba3c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
