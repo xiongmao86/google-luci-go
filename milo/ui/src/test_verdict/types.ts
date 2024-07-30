@@ -29,6 +29,7 @@ import {
   ArtifactMatchingContent,
   QueryTestVariantArtifactGroupsResponse_MatchGroup,
   QueryTestVariantArtifactGroupsResponse,
+  QueryTestVariantArtifactsResponse,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import {
   TestResultBundle,
@@ -87,6 +88,11 @@ export interface OutputBatchGetTestVariantResponse
 export interface OutputQueryTestVariantArtifactGroupsResponse
   extends QueryTestVariantArtifactGroupsResponse {
   readonly groups: OutputQueryTestVariantArtifactGroupsResponse_MatchGroup[];
+}
+
+export interface OutputQueryTestVariantArtifactsResponse
+  extends QueryTestVariantArtifactsResponse {
+  readonly artifacts: OutputArtifactMatchingContent[];
 }
 
 export interface OutputQueryTestVariantArtifactGroupsResponse_MatchGroup
