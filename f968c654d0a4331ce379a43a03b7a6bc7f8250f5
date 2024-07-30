@@ -16,6 +16,98 @@
       "message": "DEMO: https://16250-7b32ca1-tainted-beining-splitoverlay-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search",
       "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae306a5_dc53a989",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_group_list_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T22:53:29Z",
+      "side": 1,
+      "message": "when possible, avoid deep import like this.\nOtherwise it will be hard to tell whether a component can be used outside of its parent module or not.\n\nEither\n1. create a `log_table/index.ts` file and re-export the components useable by other modules, or\n2. make `log_snippet_row` a standalone component outside of `log_table`.\n\nI think option 2 probably works better in this case.\nYou can rename `log_snippet_row` to just `LogSnippet`.\n\nFeel free to do this in a follow up CL.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7056900b_f5f43399",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_group_list_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T22:53:29Z",
+      "side": 1,
+      "message": "nit:\n\nthe brackets (`{ }`) are not really useful.\nMaybe just join the KV pairs manually.\n\nYou can also add a bit of styling (e.g. grey key and black value).",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12acf7e5_dabf8267",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_group_list_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T22:53:29Z",
+      "side": 1,
+      "message": "nit: this component is big enough to have its own file.",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103450f0_69ea2b37",
+        "filename": "milo/ui/src/test_verdict/types.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T22:53:29Z",
+      "side": 1,
+      "message": "nit `readonly`",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 95,
+        "endChar": 22
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
