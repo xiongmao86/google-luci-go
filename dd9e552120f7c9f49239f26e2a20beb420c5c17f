@@ -16,6 +16,24 @@
       "message": "maybe: set `service: default` here explicitly? (I think we do this elsewhere)",
       "revId": "dd9e552120f7c9f49239f26e2a20beb420c5c17f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579adc44_06f2d559",
+        "filename": "source_index/api/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T07:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85bfa0d7_6ff5fb00",
+      "revId": "dd9e552120f7c9f49239f26e2a20beb420c5c17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
