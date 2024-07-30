@@ -15,7 +15,7 @@
 import { Alert, Box, Button, styled } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { DateTime } from 'luxon';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
@@ -101,6 +101,11 @@ export function LogSearch({ project }: LogSearchProps) {
     parseSearchParam(searchParams),
   );
   const [formToSearch, setFormToSearch] = useState<FormData>();
+
+  const formInvalidMsg = useMemo(
+    () => FormData.validate(pendingForm),
+    [pendingForm],
+  );
 
   return (
     <>
@@ -210,9 +215,12 @@ export function LogSearch({ project }: LogSearchProps) {
           size="small"
           variant="contained"
           onClick={() => {
-            setFormToSearch({ ...pendingForm });
-            setSearchParams(searchParamUpdater(pendingForm));
+            if (!formInvalidMsg) {
+              setFormToSearch({ ...pendingForm });
+              setSearchParams(searchParamUpdater(pendingForm));
+            }
           }}
+          disabled={!!formInvalidMsg}
         >
           Search
         </Button>
@@ -222,6 +230,7 @@ export function LogSearch({ project }: LogSearchProps) {
           Query will be slow without an test ID filter or log file filter.
         </Alert>
       )}
+      {formInvalidMsg && <Alert severity="error">{formInvalidMsg}</Alert>}
       <LogGroupListStateProvider>
         {formToSearch && (
           <>
