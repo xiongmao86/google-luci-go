@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7220cf6_6d63e32f",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T04:43:20Z",
+      "side": 1,
+      "message": "nit: `DEFAULT_PAGE_SIZE`",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a9c770_e1751f73",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T04:43:20Z",
+      "side": 1,
+      "message": "nit:\n\nYou can move the special error handling to the `if` block.\nThen you will get type narrowing for free. (i.e. no need to check `data \u0026\u0026` on L94)\n\n```suggestion\n  if (isError) {\n    const isReqError \u003d\n      error instanceof GrpcError || error instanceof ProtocolError;\n\n    if (!isReqError) {\n      throw error;\n    }\n\n    return (\n      \u003cAlert severity\u003d\"error\"\u003e\n        \u003cAlertTitle\u003eFailed to load matching logs\u003c/AlertTitle\u003e\n        {error.message}\n      \u003c/Alert\u003e\n    );\n  }\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08fba6b6_84afda00",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T04:43:20Z",
+      "side": 1,
+      "message": "Q: why separate this out? It seems simple enough to be inlined.",
+      "range": {
+        "startLine": 116,
+        "startChar": 9,
+        "endLine": 116,
+        "endChar": 24
+      },
+      "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
