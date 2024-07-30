@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5434e862_f85470c5",
+        "filename": "source_index/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T06:30:56Z",
+      "side": 1,
+      "message": "Fixed.\n\nBit annoying that there has to be a default service, and the cron.yaml and dispatch.yaml must live in the same directory of app.yaml.\n(if I read that correctly).",
+      "parentUuid": "a17a9c63_e1fdb352",
+      "revId": "b5e9da1333fcc864207b5a5a7d66f86c8672d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c7c8b80_65c1bf68",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "b5e9da1333fcc864207b5a5a7d66f86c8672d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd3782b_46f64549",
+        "filename": "source_index/backend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T06:30:56Z",
+      "side": 1,
+      "message": "yes I\u0027m aware of that.\nWill create a dispatch.yaml once those entry points are registered.",
+      "parentUuid": "2c7c8b80_65c1bf68",
       "revId": "b5e9da1333fcc864207b5a5a7d66f86c8672d3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
