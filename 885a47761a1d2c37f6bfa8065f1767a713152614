@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a6841f_5fbd11b0",
+        "filename": "milo/frontend/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T06:37:05Z",
+      "side": 1,
+      "message": "bit annoying that we need to place this in `frontend` even though this file is a setup for the entire app.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "885a47761a1d2c37f6bfa8065f1767a713152614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6308c19a_db1554a6",
@@ -14,6 +37,24 @@
       "writtenOn": "2024-07-30T05:16:42Z",
       "side": 1,
       "message": "We can move the whole UI directory if you prefer, but that would make for a mega CL + very prone to merge conflicts, so would prefer to action as a follow-up if that is what we want.",
+      "revId": "885a47761a1d2c37f6bfa8065f1767a713152614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8adc33_7a9cb56f",
+        "filename": "milo/frontend/ui",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T06:37:05Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s not worry about moving ui in this CL",
+      "parentUuid": "6308c19a_db1554a6",
       "revId": "885a47761a1d2c37f6bfa8065f1767a713152614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
