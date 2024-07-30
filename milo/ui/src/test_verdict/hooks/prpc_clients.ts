@@ -19,5 +19,6 @@ export function useResultDbClient() {
   return usePrpcServiceClient({
     host: SETTINGS.resultdb.host,
     ClientImpl: ResultDBClientImpl,
+    // insecure: location.protocol === 'http:',
   });
 }

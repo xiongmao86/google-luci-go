@@ -90,10 +90,10 @@ type MatchingArtifact struct {
 func parseReadTestArtifactGroupsPageToken(pageToken string) (afterMaxPartitionTimeUnix, maxInsertTimeUnix int, afterTestID, afterVariantHash, afterArtifactID string, err error) {
 	tokens, err := pagination.ParseToken(pageToken)
 	if err != nil {
-		return 0, 0, "", "", "", err
+		return 0, 0, "", "", "", errors.Annotate(err, "parse token").Err()
 	}
 
-	if len(tokens) != 4 {
+	if len(tokens) != 5 {
 		return 0, 0, "", "", "", pagination.InvalidToken(errors.Reason("expected 5 components, got %d", len(tokens)).Err())
 	}
 
