@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4763aee6_9ddcd234",
+        "filename": "milo/ui/src/common/components/perm_check_provider.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-30T06:44:52Z",
+      "side": 1,
+      "message": "there\u0027s no need for this (yet).\nWe don\u0027t run milo API server locally.\nIIRC there were some setup requirements that prevented us from doing this.\n\nIn the future, we will likely separate out the api service to another GAE app.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "9be67ebee4d69bdc24bc54d9f01f980de80aa9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
