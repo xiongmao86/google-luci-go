@@ -12,6 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { PageMeta } from '@/common/components/page_meta';
+import { UiPage } from '@/common/constants/view';
+import { useIssueListQuery } from '@/common/hooks/gapi_query/corp_issuetracker';
+import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
+import { Alerts } from '@/monitoring/components/alerts';
+import { configuredTrees } from '@/monitoring/util/config';
+import { AlertJson, bugFromJson } from '@/monitoring/util/server_json';
+import {
+  BatchGetAlertsRequest,
+  AlertsClientImpl as NotifyAlertsClientImpl,
+} from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
+import {
+  AlertsClientImpl,
+  ListAlertsRequest,
+} from '@/proto/infra/appengine/sheriff-o-matic/proto/v1/alerts.pb';
 import NotesIcon from '@mui/icons-material/Notes';
 import {
   Alert,
@@ -33,26 +49,9 @@ import {
   useParams,
 } from 'react-router-dom';
 
-import { RecoverableErrorBoundary } from '@/common/components/error_handling';
-import { PageMeta } from '@/common/components/page_meta';
-import { UiPage } from '@/common/constants/view';
-import { useIssueListQuery } from '@/common/hooks/gapi_query/corp_issuetracker';
-import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
-import { Alerts } from '@/monitoring/components/alerts';
-import { configuredTrees } from '@/monitoring/util/config';
-import { AlertJson, bugFromJson } from '@/monitoring/util/server_json';
-import {
-  BatchGetAlertsRequest,
-  AlertsClientImpl as NotifyAlertsClientImpl,
-} from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
-import {
-  AlertsClientImpl,
-  ListAlertsRequest,
-} from '@/proto/infra/appengine/sheriff-o-matic/proto/v1/alerts.pb';
-
 export const MonitoringPage = () => {
   const { tree: treeName } = useParams();
-  const tree = configuredTrees.filter((t) => t.name === treeName)?.[0];
+  const tree = configuredTrees.find((t) => t.name === treeName);
 
   const client = usePrpcServiceClient({
     host: SETTINGS.sheriffOMatic.host,
@@ -93,7 +92,7 @@ export const MonitoringPage = () => {
     (extendedQueryData || []).map((a) => a?.bug).filter((b) => b && b !== '0'),
   );
 
-  const hotlistPart = tree.hotlistId
+  const hotlistPart = tree?.hotlistId
     ? `(status:open AND hotlistid:${tree?.hotlistId})`
     : '';
   const linkedIssuesPart = linkedBugs.map((b) => 'id:' + b).join(' OR ');
