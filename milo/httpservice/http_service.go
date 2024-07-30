@@ -12,26 +12,29 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package handlers
+package httpservice
 
 import (
 	"context"
 	"net/http"
 	"time"
 
+	"google.golang.org/grpc/codes"
+
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
-	configpb "go.chromium.org/luci/milo/proto/config"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/middleware"
 	"go.chromium.org/luci/server/router"
-	"go.chromium.org/luci/server/templates"
-	"google.golang.org/grpc/codes"
+
+	configpb "go.chromium.org/luci/milo/proto/config"
 )
 
-// HTTPService is the Milo frontend service that serves multiple HTTP endpoints.
+// HTTPService is the Milo frontend service that serves multiple regular HTTP
+// endpoints.
 // TODO(weiweilin): move other HTTP endpoints to HTTPService.
 type HTTPService struct {
 	Server *server.Server
@@ -86,8 +89,8 @@ func ErrorHandler(c *router.Context, err error) {
 
 	status := grpcutil.CodeStatus(code)
 	c.Writer.WriteHeader(status)
-	templates.MustRender(c.Request.Context(), c.Writer, "pages/error.html", templates.Args{
-		"Code":    status,
-		"Message": err.Error(),
-	})
+	if _, err := c.Writer.Write([]byte(err.Error())); err != nil {
+		logging.Warningf(c.Request.Context(), "prpc: failed to write response body: %s", err)
+		return
+	}
 }
