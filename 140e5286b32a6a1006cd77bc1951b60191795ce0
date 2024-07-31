@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6716f41d_cd6afdf5",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/variant_line.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-31T03:58:23Z",
+      "side": 1,
+      "message": "I think you need a key here.\n```\n\u003cFragment key\u003d{k}\u003e ....\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "140e5286b32a6a1006cd77bc1951b60191795ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
