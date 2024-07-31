@@ -16,6 +16,24 @@
       "message": "Demo https://16269-0965a79-nqmtua-reproduction-add-style-f-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci.shadow/linux-rel-jammy-dev/12/test-results?sortby\u003d\u0026groupby\u003d\n\n(Somehow it got CORS problem after a while, but I don\u0027t think it\u0027s related to this CL)",
       "revId": "2123f8cb66b60381d5e117c7db0229518f6de58a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff69664a_010ff714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-07-31T07:20:59Z",
+      "side": 1,
+      "message": "(I hardcoded the instruction in the demo, it\u0027s not real data)",
+      "parentUuid": "588d5993_3b6e1c03",
+      "revId": "2123f8cb66b60381d5e117c7db0229518f6de58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
