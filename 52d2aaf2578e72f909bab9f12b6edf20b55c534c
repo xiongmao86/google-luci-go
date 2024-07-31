@@ -71,6 +71,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "367c9938_7271f68e",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-31T06:15:56Z",
+      "side": 1,
+      "message": "You don\u0027t have to declare the type explicitly.\nThe type can be inferred from the default value.\nJust use\n\n`useState(\u0027\u0027)`",
+      "parentUuid": "a65ef9f2_0828ba08",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ba422ef_e56d1aea",
         "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
         "patchSetId": 11
@@ -99,6 +117,24 @@
       "writtenOn": "2024-07-31T05:54:05Z",
       "side": 1,
       "message": "Debugging?",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3878a694_0afcf0cc",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-31T06:15:56Z",
+      "side": 1,
+      "message": "ESLint should be able to help you catch debugging statement like this.\nLet me know if you need help setting it up.",
+      "parentUuid": "b0f5cbf3_21b22108",
       "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
