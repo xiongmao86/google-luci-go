@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e055d5_6a882b5b",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-31T23:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e28ef90b_33281c29",
+      "range": {
+        "startLine": 128,
+        "startChar": 48,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a6063a5_a7ae0d59",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-31T21:19:46Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 129,
+        "startChar": 60,
+        "endLine": 129,
+        "endChar": 61
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52aa0fd3_a9f4bca4",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-31T23:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a6063a5_a7ae0d59",
       "range": {
         "startLine": 129,
         "startChar": 60,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ab1ccc_f8ee9d07",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-31T23:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008d2f22_0f107bd2",
+      "range": {
+        "startLine": 637,
+        "startChar": 19,
+        "endLine": 637,
+        "endChar": 21
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e37dd8_a3f08010",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45548f5_97aeffd2",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-31T23:14:57Z",
+      "side": 1,
+      "message": "Ah yes... Done.",
+      "parentUuid": "23e37dd8_a3f08010",
+      "range": {
+        "startLine": 645,
+        "startChar": 67,
+        "endLine": 645,
+        "endChar": 75
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "274d420f_196209be",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-07-31T21:19:46Z",
       "side": 1,
       "message": "why not StringPair?",
+      "range": {
+        "startLine": 654,
+        "startChar": 13,
+        "endLine": 654,
+        "endChar": 19
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61990e9b_8cda2844",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-07-31T23:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274d420f_196209be",
       "range": {
         "startLine": 654,
         "startChar": 13,
