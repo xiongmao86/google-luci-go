@@ -34,6 +34,24 @@
       ],
       "revId": "31e9693b049b2bb079e52cecd853e41c78a39b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5a09fb_41a335af",
+        "filename": "milo/httpservice/http_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-31T02:16:33Z",
+      "side": 1,
+      "message": "this is copied from the pRPC service.\nI think it\u0027s warning because usually that\u0027s an issue on the client side (lose connection somehow?).",
+      "parentUuid": "f4e2fe97_2cc95ee1",
+      "revId": "31e9693b049b2bb079e52cecd853e41c78a39b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
