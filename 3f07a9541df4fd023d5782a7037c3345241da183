@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e767875_b70d5a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-31T21:19:46Z",
+      "side": 1,
+      "message": "nits",
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28ef90b_33281c29",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-31T21:19:46Z",
+      "side": 1,
+      "message": "CEL",
+      "range": {
+        "startLine": 128,
+        "startChar": 48,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6063a5_a7ae0d59",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-31T21:19:46Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 129,
+        "startChar": 60,
+        "endLine": 129,
+        "endChar": 61
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008d2f22_0f107bd2",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-31T21:19:46Z",
+      "side": 1,
+      "message": "`1 [`",
+      "range": {
+        "startLine": 637,
+        "startChar": 19,
+        "endLine": 637,
+        "endChar": 21
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e37dd8_a3f08010",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-31T21:19:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this semantically makes sense in oneof fields (at least when there\u0027s more than one alternative: they can\u0027t all be REQUIRED)",
+      "range": {
+        "startLine": 645,
+        "startChar": 67,
+        "endLine": 645,
+        "endChar": 75
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274d420f_196209be",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-07-31T21:19:46Z",
+      "side": 1,
+      "message": "why not StringPair?",
+      "range": {
+        "startLine": 654,
+        "startChar": 13,
+        "endLine": 654,
+        "endChar": 19
+      },
+      "revId": "3f07a9541df4fd023d5782a7037c3345241da183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
