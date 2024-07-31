@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7297fe0_746bce0a",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_group_list_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-31T03:49:28Z",
+      "side": 1,
+      "message": "Done, moved `log_snippet_row` outside `log_table`. Kept the name unchanged as I think `log_snippet_row` still makes more sense.",
+      "parentUuid": "5ae306a5_dc53a989",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7056900b_f5f43399",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-30T22:53:29Z",
       "side": 1,
       "message": "nit:\n\nthe brackets (`{ }`) are not really useful.\nMaybe just join the KV pairs manually.\n\nYou can also add a bit of styling (e.g. grey key and black value).",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4d2b16_e5fcd46f",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_group_list_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-31T03:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7056900b_f5f43399",
       "range": {
         "startLine": 99,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7a3614_6b06dfe8",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_group_list_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-31T03:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12acf7e5_dabf8267",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "103450f0_69ea2b37",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-07-30T22:53:29Z",
       "side": 1,
       "message": "nit `readonly`",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 95,
+        "endChar": 22
+      },
+      "revId": "f968c654d0a4331ce379a43a03b7a6bc7f8250f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0404b2_d627d11e",
+        "filename": "milo/ui/src/test_verdict/types.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-31T03:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "103450f0_69ea2b37",
       "range": {
         "startLine": 95,
         "startChar": 21,
