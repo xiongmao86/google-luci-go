@@ -140,6 +140,30 @@
       },
       "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef94826_698e224a",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-31T01:54:52Z",
+      "side": 1,
+      "message": "That\u0027s not very intuitive.\n\nWe can modify that component to get rid of this requirement.\nWill work on a CL later.",
+      "parentUuid": "4513a809_827b3128",
+      "range": {
+        "startLine": 116,
+        "startChar": 9,
+        "endLine": 116,
+        "endChar": 24
+      },
+      "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

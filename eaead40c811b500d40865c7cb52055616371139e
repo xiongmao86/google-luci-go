@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a854277_27aa8ec3",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-07-31T01:54:52Z",
+      "side": 1,
+      "message": "this component is commented out?",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "eaead40c811b500d40865c7cb52055616371139e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
