@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9099170d_d242401e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-31T06:39:30Z",
+      "side": 1,
+      "message": "current build at labs/authdb: https://heidichan-dot-luci-milo-dev.appspot.com",
+      "revId": "cc2de0fda7c038c98ae195585da5f172b59ea182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
