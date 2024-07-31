@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c877d5ad_e3337ddd",
+        "filename": "common/system/fileutil/copy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-31T21:15:59Z",
+      "side": 1,
+      "message": "I realize all I need is just copyfile which is already implemented [here](https://pkg.go.dev/go.chromium.org/luci/common/system/filesystem#Copy). So abandoning this whole stack.",
+      "parentUuid": "700ba6ae_635cd7ff",
+      "revId": "17506051bd5e8499704b413745b88163920e98d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83e9ff4c_288a1b36",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "(Also, os.Open os os.Stat should resolves all symlinks anyway? Is there a reason we need to manually Readlink here?)",
       "parentUuid": "83e9ff4c_288a1b36",
+      "revId": "17506051bd5e8499704b413745b88163920e98d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00abe168_de3138a7",
+        "filename": "common/system/fileutil/copy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-07-31T21:15:59Z",
+      "side": 1,
+      "message": "\u003e Note Readlink isn\u0027t recursive (and EvalSymlinks barely works on windows).\n\nyeah those are certainly bugs. As pointing out in the [other comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5714989/comment/700ba6ae_635cd7ff/), I think all I need is CopyFile functionality and always following symlink if any. So dropping this implementation.\n\n\u003e (Also, os.Open os os.Stat should resolves all symlinks anyway? Is there a reason we need to manually Readlink here?)\n\noops. that\u0027s likely the leftover from previous refactoring where this case and following case statement are just one case statement.",
+      "parentUuid": "0d64e2ec_c080886a",
       "revId": "17506051bd5e8499704b413745b88163920e98d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
