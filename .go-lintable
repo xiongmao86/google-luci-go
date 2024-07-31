@@ -28,6 +28,7 @@ paths =
     examples
     hardcoded
     lucictx
+    recipe
     starlark
     third_party
     tools
