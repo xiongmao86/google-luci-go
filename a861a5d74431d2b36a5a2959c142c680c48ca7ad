@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf11e21_db7e3177",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-31T05:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870b84da_1b66fc39",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 84
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edaaf5ab_6f5a23a7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-26T08:01:47Z",
       "side": 1,
       "message": "Just inline this\n```suggestion\n      const membersArray \u003d members\n        // Get array of individual members based on space \u0026 newline characters.\n        .split(/[\\n ]+/)\n        // Remove empty string in case of trailing newlines etc.\n        .filter((item) \u003d\u003e item !\u003d\u003d \"\");\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 27,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380768cb_2b8eed27",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-31T05:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edaaf5ab_6f5a23a7",
       "range": {
         "startLine": 76,
         "startChar": 27,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f14933_dfffd8f2",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-31T05:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c81a5f4_346b2eb7",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 102
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ef5c67d_0565da61",
@@ -83,6 +155,24 @@
       "writtenOn": "2024-07-26T07:50:31Z",
       "side": 1,
       "message": "I\u0027m wondering if it would be helpful to return the members that are invalid, so the user has feedback on how to fix it.",
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28392aa_968b64dc",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-31T05:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef5c67d_0565da61",
       "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7cae613_3a671beb",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-31T05:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd61824_ff8a9718",
+      "range": {
+        "startLine": 89,
+        "startChar": 40,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8f1f944_25e3e19c",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-07-26T08:01:47Z",
       "side": 1,
       "message": "I find it a bit odd to display error msg like this.\nHave you considered using MUI\u0027s built-in input error display?\nhttps://mui.com/material-ui/react-text-field/#validation",
+      "range": {
+        "startLine": 174,
+        "startChar": 15,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "a861a5d74431d2b36a5a2959c142c680c48ca7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f09a185_48a3bde9",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-07-31T05:27:08Z",
+      "side": 1,
+      "message": "good suggestion, thanks!",
+      "parentUuid": "f8f1f944_25e3e19c",
       "range": {
         "startLine": 174,
         "startChar": 15,
