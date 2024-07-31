@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbf6604_ce84efc7",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-31T01:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7220cf6_6d63e32f",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5a9c770_e1751f73",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "386fac70_0484d322",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-31T01:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a9c770_e1751f73",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08fba6b6_84afda00",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-30T04:43:20Z",
       "side": 1,
       "message": "Q: why separate this out? It seems simple enough to be inlined.",
+      "range": {
+        "startLine": 116,
+        "startChar": 9,
+        "endLine": 116,
+        "endChar": 24
+      },
+      "revId": "b2af4d2e6501a8c818e668a787aa4a51ee8f35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4513a809_827b3128",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-07-31T01:45:01Z",
+      "side": 1,
+      "message": "I misunderstood the comment for the \u003cParamsPager/\u003e component. \nTurns out I don\u0027t need to separate this component, instead I need to move the `isLoading` check to not include the \u003cParamsPager/\u003e. \n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/common/components/params_pager/params_pager.tsx;l\u003d40",
+      "parentUuid": "08fba6b6_84afda00",
       "range": {
         "startLine": 116,
         "startChar": 9,
