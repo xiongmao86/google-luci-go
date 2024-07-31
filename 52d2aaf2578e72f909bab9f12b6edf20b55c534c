@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e83600_9d9b606a",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.test.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "Check for `Invalid members` error?",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2360e7_6c80ad2f",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.test.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "Unnecessary testing lib check - same for below.",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d9f49f_e4532fc9",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "Actually, `project:\u003c...\u003e` members are not supported so `project` should be removed here.",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65ef9f2_0828ba08",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "nit: would be nice for consistency to initialize all the state strings the same way - `useState\u003cstring\u003e(\u0027\u0027)` vs `useState\u003cstring\u003e()`.",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba422ef_e56d1aea",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "nit: In hindsight, `membersErrorMessage` is quite a long variable name. `membersErr` would probably be sufficient. Similar for the existing ones.",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f5cbf3_21b22108",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "Debugging?",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e9cde5_fff9d415",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "`invalidMembers.join(\u0027 \u0027)` would look a bit nicer.",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e5605f_f59b4878",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-07-31T05:54:05Z",
+      "side": 1,
+      "message": "Can you remind me again why these are different tables, instead of rows in the same table?",
+      "revId": "52d2aaf2578e72f909bab9f12b6edf20b55c534c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
