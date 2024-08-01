@@ -62,6 +62,30 @@
       },
       "revId": "58d5835d84e9228199d22de9d5bc42c743ca315a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b02c5f_2761389f",
+        "filename": "buildbucket/appengine/rpc/custom_metric_preview.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-01T23:19:27Z",
+      "side": 1,
+      "message": "It\u0027s prohibited by config validation. And I should add the same check here.",
+      "parentUuid": "319aa21b_4ca3d9e2",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "58d5835d84e9228199d22de9d5bc42c743ca315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
