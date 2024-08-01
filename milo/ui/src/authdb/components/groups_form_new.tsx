@@ -56,6 +56,8 @@ export function GroupsFormNew () {
   const [membersErrorMessage, setMembersErrorMessage] = useState<string>('');
   const [globs, setGlobs] = useState<string>('');
   const [globsErrorMessage, setGlobsErrorMessage] = useState<string>('');
+  const [subgroups, setSubgroups] = useState<string>('');
+  const [subgroupsErrorMessage, setSubgroupsErrorMessage] = useState<string>('');
 
     const createGroup = () => {
       if (!nameRe.test(name)) {
@@ -89,6 +91,14 @@ export function GroupsFormNew () {
       } else {
         setGlobsErrorMessage('');
       }
+      const subgroupsArray = subgroups.split(/[\n ]+/).filter((item) => item !== "");
+      let invalidSubgroups = subgroupsArray.filter((subgroup) => !isSubgroup(subgroup));
+      if (invalidSubgroups.length > 0) {
+        let errorMessage = 'Invalid subgroups: ' + invalidSubgroups.join(', ');
+        setSubgroupsErrorMessage(errorMessage);
+      } else {
+        setSubgroupsErrorMessage('');
+      }
     }
 
     // True if string looks like a glob pattern (and not a group member name).
@@ -96,6 +106,10 @@ export function GroupsFormNew () {
       // Glob patterns contain '*' and '[]' not allowed in member names.
       return item.search(/[\*\[\]]/) != -1;
     };
+
+    const isSubgroup = (item: String) => {
+      return item.includes('/');
+    }
 
   return (
     <Box sx={{minHeight:'500px', p:'20px', ml:'5px'}}>
@@ -153,6 +167,16 @@ export function GroupsFormNew () {
               <TableRow>
                 <TableCell align='left' style={{width: '95%'}} sx={{pt: 0, pb: '8px'}}>
                   <TextField multiline value={globs} style={{width: '100%', minHeight: '60px'}} onChange={(e) => setGlobs(e.target.value)} id='globsTextfield' data-testid='globs-textfield' error={globsErrorMessage !== ""} helperText={globsErrorMessage}></TextField>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell sx={{pb: 0}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
+                  <Typography variant="h6"> Subgroups</Typography>
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell align='left' style={{width: '95%'}} sx={{pt: 0, pb: '8px'}}>
+                  <TextField multiline value={subgroups} style={{width: '100%', minHeight: '60px'}} onChange={(e) => setSubgroups(e.target.value)} id='subgroupsTextfield' data-testid='subgroups-textfield' error={subgroupsErrorMessage !== ""} helperText={subgroupsErrorMessage}></TextField>
                 </TableCell>
               </TableRow>
             </TableBody>
