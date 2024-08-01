@@ -46,6 +46,13 @@ func GetCommonBaseFields(base pb.CustomMetricBase) ([]string, error) {
 	return bfs.common, nil
 }
 
+// IsBuilderMetric returns whether the provided base is for a builder metric.
+func IsBuilderMetric(base pb.CustomMetricBase) bool {
+	return base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT ||
+		base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT ||
+		base == pb.CustomMetricBase_CUSTOM_METRIC_BASE_MAX_AGE_SCHEDULED
+}
+
 func generateBaseFields(base pb.CustomMetricBase) []field.Field {
 	bfs, ok := BaseFields[base]
 	if !ok {
