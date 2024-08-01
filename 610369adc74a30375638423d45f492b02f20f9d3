@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85462101_f00bf3f8",
+        "filename": "common/testing/truth/should/types_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-01T22:31:35Z",
+      "side": 1,
+      "message": "Does it work? The function doesn\u0027t seem to be implemented",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "610369adc74a30375638423d45f492b02f20f9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
