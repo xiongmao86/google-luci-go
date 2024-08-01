@@ -1,0 +1,423 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26f8361_aa413cd4",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: empty line above.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becf1c3f_ce5d61fa",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "optional:\n\nmove this to `@/generic_libs/hooks/synced_search_params`.\nand\n1. Replace `timeRangeSelectorKey` with `string`.\n2. Add a param to specify a default value, only delete the key when the value matches the default value.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 76
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3da33a_237b480f",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "It could be just me but I find using `?` as an if statement to execute side effect is very odd.\n\nI would expect this to be evaluated to something then gets assigned to a variable.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 68
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09d3afb_6d80dfd7",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: `setSearchParams` so the name matches the state.",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2c955e_808f5b48",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: ALL_CAP for file level constants",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8209516d_0b782086",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: capital M",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4346669c_d1a868a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "export type MenuOption \u003d\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "export const defaultMenuOption: MenuOption \u003d \u0027Last 3 days\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "export const getSelectedOption \u003d (params: URLSearchParams): MenuOption \u003d\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80494890_d3fa0b20",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: ALL_CAP for file level constants",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f5b36a_9f52b517",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: capital T.\n\nWe always use PascalCase for types.",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f73c47a_c7d2029a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "export type TimeRangeSelectorKey \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25f64fa_ae957279",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "modifying the label in L17 will cause the URL scheme to be backward incompatible.\nAlso the search param will be unnecessarily long.\nWe should store the number of days or start/end time in the URL instead.",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cc2c59_702a8434",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: more compact to store unix timestamp in the URL.",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5319b52_fc853aa3",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: use JSDoc notation.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126060a2_84c8b5ae",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/form_data.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "why removing the space?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597ebe65_0bf5801d",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/form_data.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "nit: capital C",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9925f26_ed9520e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/pages/log_search_page/form_data.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "export interface CompleteFormToSearch extends FormData {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b104e553_3314f729",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "if you intent to use this as a long term solution, better not to use `JSON.stringify`.\n\nThis means renaming a property is now a backward incompatible change to our URL scheme, which is not intuitive and easy to miss.",
+      "range": {
+        "startLine": 53,
+        "startChar": 31,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf42316_a248873b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-01T23:09:21Z",
+      "side": 1,
+      "message": "`formToSearch` is not initialized with a value.\nWhich means user who navigated to this page with prefilled filter will need to click the `Search` button to see any content.\n\nIs this intended? If yes, please add a comment here.",
+      "range": {
+        "startLine": 90,
+        "startChar": 72,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
