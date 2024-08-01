@@ -16,6 +16,98 @@
       "message": "gentle ping.",
       "revId": "c441cae1b4c63dda0e506a88e945f3092b50c889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceef8d5c_f32a0f7b",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T18:46:07Z",
+      "side": 1,
+      "message": "can we use protoutil.FormatBuilderID(bldr) here somehow too?",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 88
+      },
+      "revId": "c441cae1b4c63dda0e506a88e945f3092b50c889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ff5d88_8fd98902",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T18:46:07Z",
+      "side": 1,
+      "message": "I think this will need a new index similar to some of https://chromium.googlesource.com/infra/infra/+/refs/heads/main/appengine/cr-buildbucket/index.yaml#38\n\nSame for all other queries using the new field.",
+      "range": {
+        "startLine": 155,
+        "startChar": 35,
+        "endLine": 155,
+        "endChar": 71
+      },
+      "revId": "c441cae1b4c63dda0e506a88e945f3092b50c889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc39913_fa255af6",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T18:46:07Z",
+      "side": 1,
+      "message": "this is a race condition, writing to a map need to be synchronized",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 33
+      },
+      "revId": "c441cae1b4c63dda0e506a88e945f3092b50c889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dcf27a_1969b8a1",
+        "filename": "buildbucket/appengine/internal/metrics/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T18:46:07Z",
+      "side": 1,
+      "message": "This also needs a mutex or a channel or whatever. Same below.",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 26
+      },
+      "revId": "c441cae1b4c63dda0e506a88e945f3092b50c889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
