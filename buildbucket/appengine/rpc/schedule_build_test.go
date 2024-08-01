@@ -6643,7 +6643,7 @@ func TestScheduleBuild(t *testing.T) {
 			So(bld.CustomMetrics[1].Metric, ShouldResembleProto, cm2)
 			So(bld.CustomMetrics[2].Base, ShouldEqual, pb.CustomMetricBase_CUSTOM_METRIC_BASE_COUNT)
 			So(bld.CustomMetrics[2].Metric, ShouldResembleProto, cm4)
-			So(bld.CustomBuilderMetrics, ShouldResemble, []string{"chrome/infra/custom/builds/count"})
+			So(bld.CustomBuilderCountMetrics, ShouldResemble, []string{"chrome/infra/custom/builds/count"})
 		})
 
 		Convey("many", func() {
