@@ -11,13 +11,16 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 import { DateTime } from 'luxon';
 
 import {
   ArtifactContentMatcher,
   IDMatcher,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+
+/**
+ * FormData represent fields directly managed by the <LogSearch />.
+ */
 export interface FormData {
   testIDStr: string;
   isTestIDStrPrefix: boolean;
@@ -25,6 +28,14 @@ export interface FormData {
   isArtifactIDStrPrefix: boolean;
   searchStr: string;
   isSearchStrRegex: boolean;
+}
+
+/**
+ * completeFormToSearch represent all fields that can be used for searching artifacts.
+ * startTime and endTime are not directly managed by <LogSearch />,
+ * but they are needed for the log search query.
+ */
+export interface completeFormToSearch extends FormData {
   startTime: DateTime | null;
   endTime: DateTime | null;
 }
