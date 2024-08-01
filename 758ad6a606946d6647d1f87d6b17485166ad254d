@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4865b1c3_16375c3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-01T08:08:04Z",
+      "side": 1,
+      "message": "DEMO:https://16277-77a4390-tainted-beining-datetimesecltor-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search?",
+      "revId": "758ad6a606946d6647d1f87d6b17485166ad254d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
