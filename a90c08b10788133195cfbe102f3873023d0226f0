@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "a90c08b10788133195cfbe102f3873023d0226f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff0511c_53e7d086",
+        "filename": "buildbucket/appengine/rpc/update_build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T23:42:23Z",
+      "side": 1,
+      "message": "It would be nice to have test coverage for all kinds of metrics, not just count.",
+      "range": {
+        "startLine": 927,
+        "startChar": 9,
+        "endLine": 927,
+        "endChar": 34
+      },
+      "revId": "a90c08b10788133195cfbe102f3873023d0226f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
