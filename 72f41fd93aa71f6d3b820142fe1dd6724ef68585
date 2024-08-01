@@ -16,6 +16,52 @@
       "message": "PTAL. Follow-up to https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5744693/comments/abd22802_bb0e895a",
       "revId": "72f41fd93aa71f6d3b820142fe1dd6724ef68585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11416389_305e2224",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T23:58:12Z",
+      "side": 1,
+      "message": "What about this check.",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "72f41fd93aa71f6d3b820142fe1dd6724ef68585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70330bc1_bfebf82c",
+        "filename": "buildbucket/appengine/internal/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T23:58:12Z",
+      "side": 1,
+      "message": "And this.",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 2
+      },
+      "revId": "72f41fd93aa71f6d3b820142fe1dd6724ef68585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
