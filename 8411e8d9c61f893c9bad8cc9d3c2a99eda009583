@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3648c4c5_3270d9e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-01T20:37:35Z",
+      "side": 1,
+      "message": "set it to WIP while I work on spliting the custom_builder_metrics field",
+      "revId": "8411e8d9c61f893c9bad8cc9d3c2a99eda009583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
