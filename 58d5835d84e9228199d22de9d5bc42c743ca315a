@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "58d5835d84e9228199d22de9d5bc42c743ca315a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253470ce_496c91fb",
+        "filename": "buildbucket/appengine/rpc/custom_metric_preview.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T22:12:10Z",
+      "side": 1,
+      "message": "would be nice to report which predicates didn\u0027t pass, but this is good enough too I guess",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 106
+      },
+      "revId": "58d5835d84e9228199d22de9d5bc42c743ca315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319aa21b_4ca3d9e2",
+        "filename": "buildbucket/appengine/rpc/custom_metric_preview.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-01T22:12:10Z",
+      "side": 1,
+      "message": "what if some ExtraField has the same key as some of the base field?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "58d5835d84e9228199d22de9d5bc42c743ca315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
