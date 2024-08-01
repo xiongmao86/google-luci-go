@@ -22,6 +22,30 @@
       },
       "revId": "610369adc74a30375638423d45f492b02f20f9d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09c6901_5d3cda39",
+        "filename": "common/testing/truth/should/types_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2024-08-01T22:42:06Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/go.chromium.org/luci/common/testing/truth/comparison#Func.CastCompare\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/testing/truth/should/helper_test.go;l\u003d29",
+      "parentUuid": "85462101_f00bf3f8",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "610369adc74a30375638423d45f492b02f20f9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
