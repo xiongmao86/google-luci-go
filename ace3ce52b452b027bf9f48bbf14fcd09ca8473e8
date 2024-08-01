@@ -45,6 +45,30 @@
       },
       "revId": "ace3ce52b452b027bf9f48bbf14fcd09ca8473e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ffc0a1_1f2eaab9",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-01T08:09:42Z",
+      "side": 1,
+      "message": "Show error in individual input box is better in terms of UX. I am going to deprecate this CL and start a new CL to implement that.",
+      "parentUuid": "61313dfd_04677ddb",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 233,
+        "endChar": 21
+      },
+      "revId": "ace3ce52b452b027bf9f48bbf14fcd09ca8473e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
