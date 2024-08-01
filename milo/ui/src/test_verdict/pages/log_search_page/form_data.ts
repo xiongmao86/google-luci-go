@@ -11,7 +11,6 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 import { DateTime } from 'luxon';
 
 import {
@@ -25,6 +24,9 @@ export interface FormData {
   isArtifactIDStrPrefix: boolean;
   searchStr: string;
   isSearchStrRegex: boolean;
+}
+
+export interface completeFormToSearch extends FormData {
   startTime: DateTime | null;
   endTime: DateTime | null;
 }
