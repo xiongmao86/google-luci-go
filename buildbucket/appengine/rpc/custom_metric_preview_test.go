@@ -104,7 +104,7 @@ func TestCustomMetricPreview(t *testing.T) {
 					},
 				}
 				rsp, err := srv.CustomMetricPreview(ctx, req)
-				So(err, ShouldErrLike, `base fields ["status"] cannot be used in extra_fields`)
+				So(err, ShouldErrLike, `cannot contain base fields ["status"] in extra_fields`)
 				So(rsp, ShouldBeNil)
 			})
 

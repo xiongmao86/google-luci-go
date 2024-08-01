@@ -548,3 +548,21 @@ func getDefaultMetricFieldValues(b *pb.Build, base pb.CustomMetricBase) (map[str
 	}
 	return baseFieldValues, nil
 }
+
+// CheckBaseFieldsFromExtraFields checks if the extraFields contains any base
+// fields, and returns an error if yes.
+func CheckBaseFieldsFromExtraFields(base pb.CustomMetricBase, extraFields []string) error {
+	baseFields, err := GetCommonBaseFields(base)
+	if err != nil {
+		return errors.Reason("base %s is invalid", base).Err()
+	}
+	if len(baseFields) == 0 || len(extraFields) == 0 {
+		return nil
+	}
+	bfSet := stringset.NewFromSlice(baseFields...)
+	fSet := stringset.NewFromSlice(extraFields...)
+	if fSet.Contains(bfSet) {
+		return errors.Reason("cannot contain base fields %q in extra_fields", baseFields).Err()
+	}
+	return nil
+}
