@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3495b58_fbadf399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-01T08:13:48Z",
+      "side": 1,
+      "message": "Saw this [1] in v1 and realized there was no such check in v2.\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/ui/rest_api.py;l\u003d770-773",
+      "revId": "f10aa6b42346e572638c035102fa2a696b31f8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
