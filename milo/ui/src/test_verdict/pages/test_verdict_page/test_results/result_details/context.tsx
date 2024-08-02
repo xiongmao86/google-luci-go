@@ -14,11 +14,13 @@
 
 import { useInfiniteQuery } from '@tanstack/react-query';
 import {
+  Dispatch,
   ReactNode,
+  SetStateAction,
   createContext,
-  useContext,
   useEffect,
   useMemo,
+  useState,
 } from 'react';
 
 import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
@@ -32,9 +34,11 @@ import { parseTestResultName } from '@/test_verdict/tools/utils';
 
 interface ResultDataContext {
   readonly result: TestResult;
-  readonly resultArtifacts: readonly Artifact[];
-  readonly invArtifacts: readonly Artifact[];
+  readonly resultArtifacts: Artifact[];
+  readonly invArtifacts: Artifact[];
   artifactsLoading: boolean;
+  topPanelExpanded: boolean;
+  setTopPanelExpanded: Dispatch<SetStateAction<boolean>>;
 }
 
 export const ResultDataCtx = createContext<ResultDataContext | null>(null);
@@ -48,6 +52,7 @@ export function ResultDataProvider({
   result,
   children,
 }: ResultDataProviderProps) {
+  const [topPanelExpanded, setTopPanelExpanded] = useState(true);
   const client = usePrpcServiceClient({
     host: SETTINGS.resultdb.host,
     ClientImpl: ResultDBClientImpl,
@@ -131,65 +136,11 @@ export function ResultDataProvider({
         resultArtifacts,
         invArtifacts,
         artifactsLoading: invArtifactsLoading || resultArtifactsLoading,
+        topPanelExpanded,
+        setTopPanelExpanded,
       }}
     >
       {children}
     </ResultDataCtx.Provider>
   );
-}
-
-export function useResultArtifacts() {
-  const ctx = useContext(ResultDataCtx);
-
-  if (!ctx) {
-    throw new Error(
-      'useResultArtifacts can only be used in ResultDataProvider',
-    );
-  }
-
-  return ctx.resultArtifacts;
-}
-
-export function useInvArtifacts() {
-  const ctx = useContext(ResultDataCtx);
-
-  if (!ctx) {
-    throw new Error('useInvArtifacts can only be used in ResultDataProvider');
-  }
-
-  return ctx.invArtifacts;
-}
-
-export function useCombinedArtifacts() {
-  const ctx = useContext(ResultDataCtx);
-
-  if (!ctx) {
-    throw new Error(
-      'useCombinedArtifacts can only be used in ResultDataProvider',
-    );
-  }
-
-  return ctx.resultArtifacts.concat(ctx.invArtifacts);
-}
-
-export function useArtifactsLoading() {
-  const ctx = useContext(ResultDataCtx);
-
-  if (!ctx) {
-    throw new Error(
-      'useArtifactsLoading can only be used in ResultDataProvider',
-    );
-  }
-
-  return ctx.artifactsLoading;
-}
-
-export function useResult() {
-  const ctx = useContext(ResultDataCtx);
-
-  if (!ctx) {
-    throw new Error('useResult can only be used in ResultDataProvider');
-  }
-
-  return ctx.result;
 }
