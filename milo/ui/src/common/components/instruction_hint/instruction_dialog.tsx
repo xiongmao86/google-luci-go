@@ -104,6 +104,8 @@ export function InstructionDialog({
   const chain = data?.dependencyChains.find(
     (chain) => chain.target === currentTarget,
   );
+  let content = 'To reproduce the instruction, please follow \n';
+  content += '```\n "Solution":{\n  "custom_deps": {}\n}  \n```';
 
   return (
     <>
@@ -160,7 +162,7 @@ export function InstructionDialog({
               <Typography component="span" css={codeBlockStyles}>
                 <SanitizedHtml
                   html={renderMustacheMarkdown(
-                    targetedInstruction?.content,
+                    targetedInstruction?.content + '\n' + content,
                     placeholderData,
                   )}
                 />
