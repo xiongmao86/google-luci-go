@@ -44,6 +44,7 @@ export function GroupsList() {
   } = useQuery({
     ...client.ListGroups.query({}),
     onSuccess: (response) => {
+      console.log(selectedGroup);
       if (selectedGroup == "") {
         setSelectedGroup(response?.groups[0].name)
       }
