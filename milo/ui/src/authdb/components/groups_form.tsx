@@ -146,6 +146,7 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   })
 
   const client = useAuthServiceClient();
+<<<<<<< HEAD
   const {
     isLoading,
     isError,
@@ -162,6 +163,31 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   const globs: string[] = (response?.globs || []) as string[];
   const etag = response?.etag;
   const callerCanModify: boolean = response?.callerCanModify || false;
+=======
+    const {
+      isLoading,
+      isError,
+      data: response,
+      error
+    } = useQuery({
+      ...client.GetGroup.query({"name": name}),
+      onSuccess: (response) => {
+          let initialOwners: string = response?.owners || "";
+          setOwners(initialOwners);
+          setReadonlyMode();
+          setIsExternal(isExternalGroupName(response?.name!));
+          const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
+          membersRef.current?.changeItems(members);
+          globsRef.current?.changeItems(response?.globs as string[]);
+          subgroupsRef.current?.changeItems(response?.nested as string[]);
+      },
+    })
+    const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
+    const subgroups: string[] = (response?.nested || []) as string[];
+    const globs: string[] = (response?.globs || []) as string[];
+    const etag = response?.etag;
+    const callerCanModify: boolean = response?.callerCanModify || false;
+>>>>>>> b20a60152 ([auth-service-ui] use textfield error for groups form)
 
   const setReadonlyMode = () => {
     setDescriptionMode(false);
