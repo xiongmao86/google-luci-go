@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e585daac_7c0b5404",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-02T00:14:52Z",
+      "side": 1,
+      "message": "Subgroups are not limited to external groups, so having `/\u0027 in the group is not necessary. I would just check if the group name is valid.",
+      "revId": "09f84884aa244c6ad35eb91d0387c2f3fff6fed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
