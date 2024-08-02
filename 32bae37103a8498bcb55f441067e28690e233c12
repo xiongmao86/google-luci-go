@@ -1,0 +1,501 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cc3dba_94a9b33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "is there a demo?",
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874cefe2_32cfb1bc",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "nit: `in a`",
+      "range": {
+        "startLine": 92,
+        "startChar": 44,
+        "endLine": 92,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a781320d_337d2e1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "      \u0027useTopPanelExpanded can only be used in a ResultDataProvider\u0027,\n"
+            },
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "      \u0027useSetTopPanelExpanded can only be used in a ResultDataProvider\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30677928_2efea22a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "nit: `in a`",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ea6dea5_b9ce87e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "      \u0027useTopPanelExpanded can only be used in a ResultDataProvider\u0027,\n"
+            },
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "      \u0027useSetTopPanelExpanded can only be used in a ResultDataProvider\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8147f0df_e240c3e5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "the URL is short lived.\nWe should use the raw-artifact URL.",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec59bad1_49994624",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t `\u003cVirtualTree /\u003e` take an array of root nodes?",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b34ee6_340c4c6c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "this is always defined.\nSeems like a typing issue in the common log viewer",
+      "range": {
+        "startLine": 180,
+        "startChar": 48,
+        "endLine": 180,
+        "endChar": 49
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1ec0fa_04994780",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "nit: extract to a constant. The same key is used in places somewhat far from each other.",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d1fe00_f5365d6a",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "nit: `selectedArtifactParam`",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b20fa1c_9f40af7e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to reset the selected artifact.\n\nWithout it, users can easily switch between different test results and compare the artifact with the same ID under different test results",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fab206f_e5909649",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "why keep this in a state?\nderiving it will be easier.\nOne less rendering cycle.\nAlso gives us single source of truth (`selectedArtifactParam`) for the selected artifact.",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07130a75_a40682cf",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "We will run into issue when there are artifacts with the same ID.\ne.g. one inv-level artifact named `log` and a result-level artifact also named `log`.\n\nWhen the user refreshes the page, or share the link to another person, they may see a different artifact.",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bf8fb9_1cc41954",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "nit: `used in a`",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f9cafe4_c1ff6f49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    throw new Error(\u0027useSelectedArtifact can only be used in a ResultLogsCtx\u0027);\n"
+            },
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "      \u0027useUpdateSelectedArtifact can only be used in a ResultLogsCtx\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8d96cd_6c8880c7",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "nit: `used in a`",
+      "range": {
+        "startLine": 34,
+        "startChar": 45,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6143a7f9_b8c19a5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    throw new Error(\u0027useSelectedArtifact can only be used in a ResultLogsCtx\u0027);\n"
+            },
+            {
+              "path": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "      \u0027useUpdateSelectedArtifact can only be used in a ResultLogsCtx\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1b075e_d83258f0",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "Q: why is this not a string?",
+      "range": {
+        "startLine": 94,
+        "startChar": 35,
+        "endLine": 94,
+        "endChar": 42
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89828f93_f2e8caf5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "Do not rely on the enum runtime representation.\n\nif you want the JSON string, use `artifactLine_SeverityToJSON`.",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cd8bff_b858f01d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "Q: is this for the merged log view?",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faea9ee9_3e423463",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/result_logs.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-02T07:59:49Z",
+      "side": 1,
+      "message": "nit: you can simply omit this.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
