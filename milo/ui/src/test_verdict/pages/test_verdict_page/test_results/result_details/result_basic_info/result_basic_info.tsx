@@ -36,7 +36,7 @@ import { parseTestResultName } from '@/test_verdict/tools/utils';
 
 import { useProject } from '../../../context';
 import { useClustersByResultId } from '../../context';
-import { useCombinedArtifacts, useResult } from '../context';
+import { useCombinedArtifacts, useResult } from '../hooks';
 
 interface LogArtifactsProps {
   testhausLogs?: Artifact;
