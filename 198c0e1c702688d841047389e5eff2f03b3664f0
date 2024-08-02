@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d941b24b_93bc1480",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-02T23:10:12Z",
+      "side": 1,
+      "message": "This is kind of subtle in the python implementation, where when the dimensions_data is saved it runs a validator to validate and sort it. I assume we\u0027ll preserve it in Go implementation.",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3744d5df_b003f872",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/model/taskrequest.go",
+              "range": {
+                "startLine": 698,
+                "startChar": 0,
+                "endLine": 698,
+                "endChar": 0
+              },
+              "replacement": "// This is done in Python code by calling SortStringPairs on the dimensions\n// before calculating the hash.\n//\n"
+            }
+          ]
+        }
+      ],
+      "revId": "198c0e1c702688d841047389e5eff2f03b3664f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
