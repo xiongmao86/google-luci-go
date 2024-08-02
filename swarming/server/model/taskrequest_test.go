@@ -513,3 +513,19 @@ func TestTaskSlice(t *testing.T) {
 		})
 	})
 }
+
+func TestTaskDimensions(t *testing.T) {
+	t.Parallel()
+	Convey("Hash", t, func() {
+		dims1 := TaskDimensions{
+			"d1": {"v1", "v2"},
+			"d2": {"v3"},
+		}
+		dims2 := TaskDimensions{
+			"d2": {"v3"},
+			"d1": {"v1", "v2"},
+		}
+		So(dims1.Hash(), ShouldEqual, dims2.Hash())
+		So(dims1.Hash(), ShouldEqual, 2036451960)
+	})
+}
