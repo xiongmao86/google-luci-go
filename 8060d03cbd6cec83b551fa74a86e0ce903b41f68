@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b5b435_b752e492",
+        "filename": "cv/internal/tryjob/requirement/location_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-02T05:46:15Z",
+      "side": 0,
+      "message": "I don\u0027t think it\u0027s helpful to test helper function. I\u0027ve incorporated those tests to the TestLocationFilterMatch",
+      "revId": "8060d03cbd6cec83b551fa74a86e0ce903b41f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
