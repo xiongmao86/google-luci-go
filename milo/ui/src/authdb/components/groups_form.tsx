@@ -141,8 +141,6 @@ export function GroupsForm({ name, onDelete = () => {} } : GroupsFormProps) {
     } = useQuery({
       ...client.GetGroup.query({"name": name}),
       onSuccess: (response) => {
-          let initialDescription: string = response?.description || "";
-          setDescription(initialDescription);
           let initialOwners: string = response?.owners || "";
           setOwners(initialOwners);
           setReadonlyMode();
