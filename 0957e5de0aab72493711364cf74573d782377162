@@ -16,6 +16,76 @@
       "message": "Demo: https://16295-ab97251-mwarton-analysis-array-dot-luci-analysis-dev.uc.r.appspot.com/p/chromium/clusters?selectedMetrics\u003dtest-runs-failed%2Cbuilds-failed-due-to-flaky-tests\u0026orderBy\u003dbuilds-failed-due-to-flaky-tests\u0026orderDir\u003ddesc\u0026interval\u003d24h\u0026q\u003dbuild_gardener_rotations%3Dchromium",
       "revId": "0957e5de0aab72493711364cf74573d782377162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c62d5e_6142abdc",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-02T05:42:43Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method Array should be of the form \"Array ...\"\n\nPlease fix.",
+      "parentUuid": "c73f877e_6c54e6c2",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58eeb245_7d540b20",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-02T05:42:43Z",
+      "side": 1,
+      "message": "Should this be removed?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d31ab6_f5bcf6b1",
+        "filename": "analysis/internal/aip/filter_generator_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-02T05:42:43Z",
+      "side": 1,
+      "message": "I think the behavior of `array!\u003dvalue` is a bit confusing (the code check if there exists an element in the array and the element is different from the value). In which scenario will we use this? I think we may consider dropping the support if it is not needed, and if it is needed, we should document the behavior.",
+      "range": {
+        "startLine": 201,
+        "startChar": 32,
+        "endLine": 201,
+        "endChar": 48
+      },
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
