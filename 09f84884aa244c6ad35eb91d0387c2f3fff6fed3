@@ -16,6 +16,24 @@
       "message": "Subgroups are not limited to external groups, so having `/\u0027 in the group is not necessary. I would just check if the group name is valid.",
       "revId": "09f84884aa244c6ad35eb91d0387c2f3fff6fed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1058b258_bc48e26e",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-08-02T03:17:25Z",
+      "side": 1,
+      "message": "done, now uses nameRe \u0026 checks it is not the same as group name.",
+      "parentUuid": "e585daac_7c0b5404",
+      "revId": "09f84884aa244c6ad35eb91d0387c2f3fff6fed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
