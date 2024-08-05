@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8dc608_a016ae7e",
+        "filename": ".go-lintable",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "can we call this \"recipes_py\" to mimic https://chromium.googlesource.com/infra/luci/recipes-py ?\n\nSpecifically - I don\u0027t want users looking at luci-go to think that .../luci-go/recipes is \u0027recipes in go\u0027",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074f0966_accc3d27",
+        "filename": ".go-lintable",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "I think recipes_py should go here instead?",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cf4082_30cc03fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "lg w/ comments\n\nShould we call this `recipe_bundle_legacy` since we\u0027re planning on replacing this more or less immediately?",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640ce61f_2c5ef9c5",
+        "filename": "recipe/bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "This was a real type in the recipes-py repo, but I don\u0027t know if it\u0027s still a meaningful type here? This docstring will need to be adjusted (or there should be an equivalent RecipeDeps type in Go)",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebd910e_211bac96",
+        "filename": "recipe/bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "I assume this is new - how slow is the non-git algorithm for git use cases?",
+      "range": {
+        "startLine": 53,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d47cac_b11fee74",
+        "filename": "recipe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "for the python recipes framework",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43062509_3d0bc240",
+        "filename": "recipe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "does this work in godoc now?",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35ccc18_077d4d2e",
+        "filename": "recipe/proto/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-05T21:01:39Z",
+      "side": 1,
+      "message": "can you add an update.py script which can keep the .proto up to date from recipes-py?",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
