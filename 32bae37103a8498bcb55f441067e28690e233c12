@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c2f444_645402a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:20:41Z",
+      "side": 1,
+      "message": "here it is https://16301-c8265b5-mdraz-add-basic-log-viewer-to-l-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/inv/build-8740482118022210097/test/ninja%3A%2F%2Fchrome%2Ftest%3Abrowser_tests%2FLensOverlayTest.OverlayCursor/variant/7ca015c3e2ff2582?resultIndex\u003d0\u0026selectedArtifact\u003dinvocations%2Ftask-chromium-swarm-dev.appspot.com-6b392d2c4670c311%2Ftests%2Fninja%3A%252F%252Fchrome%252Ftest%3Abrowser_tests%252FLensOverlayTest.OverlayCursor%2Fresults%2Fbb093e1a-02775%2Fartifacts%2Fsnippet",
+      "parentUuid": "d4cc3dba_94a9b33d",
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "874cefe2_32cfb1bc",
