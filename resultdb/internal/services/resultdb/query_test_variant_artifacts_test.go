@@ -48,7 +48,7 @@ func TestQueryTestVariantArtifacts(t *testing.T) {
 			},
 		})
 		bqClient := artifactstestutil.NewMockBQClient(nil,
-			func(ctx context.Context, opts artifacts.ReadTestArtifactsOpts) ([]*artifacts.MatchingArtifact, string, error) {
+			func(ctx context.Context, opts artifacts.ReadArtifactsOpts) ([]*artifacts.MatchingArtifact, string, error) {
 				return []*artifacts.MatchingArtifact{
 					{
 						InvocationID:           "12345678901234567890",
@@ -131,7 +131,7 @@ func TestQueryTestVariantArtifacts(t *testing.T) {
 
 		Convey("BQClient returns error", func() {
 			bqClient := artifactstestutil.NewMockBQClient(nil,
-				func(ctx context.Context, opts artifacts.ReadTestArtifactsOpts) ([]*artifacts.MatchingArtifact, string, error) {
+				func(ctx context.Context, opts artifacts.ReadArtifactsOpts) ([]*artifacts.MatchingArtifact, string, error) {
 					return nil, "", errors.New("BQClient error")
 				},
 			)
