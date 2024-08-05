@@ -280,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "335b70a7_b7a28cb5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T05:58:09Z",
+      "side": 1,
+      "message": "Ack. Maybe we should document this somewhere.",
+      "parentUuid": "6979ea65_e62b3561",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2b34ee6_340c4c6c",
@@ -470,6 +494,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30114f30_3c63e9a0",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T05:58:09Z",
+      "side": 1,
+      "message": "\u003e the UI would break if a certain artifact doesn\u0027t exist in one result but exists in the other.\n\nCan\u0027t we just derive the artifact to `null` when there\u0027s no matching artifact?",
+      "parentUuid": "342e5360_f82b2d6e",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fab206f_e5909649",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
         "patchSetId": 7
@@ -517,6 +565,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "566ea513_a3931d13",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T05:58:09Z",
+      "side": 1,
+      "message": "I don\u0027t see any filtering logic though?\nEven if we implement filtering logic, won\u0027t that just filter the artifact selection list?\nShowing an artifact specified by the URL but not matched by the selection filter seems fine.\n\n\u003e they also don\u0027t need to know that the selected artifact comes from a url param.\n\nWhat are the other places artifact can come from? Aren\u0027t the URL always the source of truth of selected artifact?\n\nIn any case, happy to discuss this in the stand up demo and we can decide whether address it or leave it as is later.\n\n\u003e Also React will be able to group those into one rendering cycle.\n\nSorry I meant calling the component function one more time. I don\u0027t know the right terminology for this.",
+      "parentUuid": "8e76782c_b69c0f80",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07130a75_a40682cf",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
         "patchSetId": 7
@@ -552,6 +624,30 @@
       "side": 1,
       "message": "I will make this the artifact name.",
       "parentUuid": "07130a75_a40682cf",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f176f3e_6f4ab906",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T05:58:09Z",
+      "side": 1,
+      "message": "I think it\u0027s better to store\n1. the artifact ID, and\n2. whether the artifact is an inv-level artifact or not.\n\nTest result artifact\u0027s name contains the invocation ID, test ID, and result ID, which can be incredibly long. And the those identifiers are already stored in the URLs to identify the test verdict/result.",
+      "parentUuid": "49c49440_5e7f9f6c",
       "range": {
         "startLine": 56,
         "startChar": 10,
@@ -749,6 +845,30 @@
       "side": 1,
       "message": "As this RPC is open to be used by any service or tool, users might want to see the byte content as it might not always be in UTF8.",
       "parentUuid": "5f1b075e_d83258f0",
+      "range": {
+        "startLine": 94,
+        "startChar": 35,
+        "endLine": 94,
+        "endChar": 42
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3909463_fe06c727",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T05:58:09Z",
+      "side": 1,
+      "message": "Ack. I suspect bytes might be a lot larger than plan strings.",
+      "parentUuid": "fdee09b5_af041c2d",
       "range": {
         "startLine": 94,
         "startChar": 35,
