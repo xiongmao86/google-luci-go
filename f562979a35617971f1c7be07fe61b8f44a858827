@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d7cb82_d9045fdd",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-08-05T21:29:52Z",
+      "side": 0,
+      "message": "was this a bug?",
+      "range": {
+        "startLine": 413,
+        "startChar": 42,
+        "endLine": 413,
+        "endChar": 45
+      },
+      "revId": "f562979a35617971f1c7be07fe61b8f44a858827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c05c31_2a7a619a",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-08-05T21:29:52Z",
+      "side": 1,
+      "message": "provides",
+      "range": {
+        "startLine": 152,
+        "startChar": 69,
+        "endLine": 152,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5267631e_ba8d3e41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/cvtesting/util.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO - go.dev/issue/48157: use per-test case timeout once Golang provides\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a981f5381b46cbe5853302c19d60c29c668a675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
