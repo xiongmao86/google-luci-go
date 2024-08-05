@@ -22,6 +22,30 @@
       },
       "revId": "f562979a35617971f1c7be07fe61b8f44a858827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851bcc68_9778683f",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T21:56:08Z",
+      "side": 0,
+      "message": "It doesn\u0027t cause any problem though because the only input genDSNamespaceName takes is time.Now() which is effectively the same even before this code change.",
+      "parentUuid": "77d7cb82_d9045fdd",
+      "range": {
+        "startLine": 413,
+        "startChar": 42,
+        "endLine": 413,
+        "endChar": 45
+      },
+      "revId": "f562979a35617971f1c7be07fe61b8f44a858827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
