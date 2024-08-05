@@ -36,6 +36,9 @@ import { useState, useEffect, createRef } from 'react';
 import { GroupsFormList, FormListElement } from '@/authdb/components/groups_form_list';
 import { GroupsFormListReadonly } from '@/authdb/components/groups_form_list_readonly';
 import { AuthGroup, UpdateGroupRequest, DeleteGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+import { useMutation } from '@tanstack/react-query';
+import { AuthGroup, CreateGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
+import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 
 interface GroupsFormProps {
   name: string;
