@@ -16,6 +16,24 @@
       "message": "LGTM. Reviewing it now though, I think you can eliminate `initialOwners` - just set directly with `setOwners(response?.owners || \"\");`.\n\nSimilarly, `initialDesc` can be eliminated.",
       "revId": "f811c68b9af4257089a610f6e3e780945d410ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617129e7_10bdb519",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-08-05T06:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f233b64_bd7d33c0",
+      "revId": "f811c68b9af4257089a610f6e3e780945d410ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
