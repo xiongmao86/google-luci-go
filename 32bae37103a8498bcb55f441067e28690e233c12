@@ -518,6 +518,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f1a9e0_c4896e09",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T07:27:12Z",
+      "side": 1,
+      "message": "ok yeah sounds good to me.",
+      "parentUuid": "30114f30_3c63e9a0",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fab206f_e5909649",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
         "patchSetId": 7
@@ -577,6 +601,30 @@
       "side": 1,
       "message": "I don\u0027t see any filtering logic though?\nEven if we implement filtering logic, won\u0027t that just filter the artifact selection list?\nShowing an artifact specified by the URL but not matched by the selection filter seems fine.\n\n\u003e they also don\u0027t need to know that the selected artifact comes from a url param.\n\nWhat are the other places artifact can come from? Aren\u0027t the URL always the source of truth of selected artifact?\n\nIn any case, happy to discuss this in the stand up demo and we can decide whether address it or leave it as is later.\n\n\u003e Also React will be able to group those into one rendering cycle.\n\nSorry I meant calling the component function one more time. I don\u0027t know the right terminology for this.",
       "parentUuid": "8e76782c_b69c0f80",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2fcac4_97df29f9",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T07:27:12Z",
+      "side": 1,
+      "message": "The selected artifact is used in 2 places, the log and the tree. They now can both just get from the context. The source of truth here is still the search param, it is just that mapping that to an artifact happens in the context.\n\n\u003e What are the other places artifact can come from? Aren\u0027t the URL always the source of truth of selected artifact?\n\nwhat I meant was that I can modify the source of truth without changing those components.",
+      "parentUuid": "566ea513_a3931d13",
       "range": {
         "startLine": 55,
         "startChar": 8,
