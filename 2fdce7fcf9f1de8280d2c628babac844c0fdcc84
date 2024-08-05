@@ -16,6 +16,70 @@
       "message": "adding the timestamp to request id.",
       "revId": "2fdce7fcf9f1de8280d2c628babac844c0fdcc84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bc4e01_74b14220",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-05T23:12:16Z",
+      "side": 1,
+      "message": "please use `2006-01-02-15` or `2006-01-02T15` fro right format.",
+      "range": {
+        "startLine": 172,
+        "startChar": 98,
+        "endLine": 172,
+        "endChar": 111
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "404b9be4_15ecbeee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gce/appengine/backend/instances.go",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\trID :\u003d uuid.NewSHA1(uuid.Nil, []byte(fmt.Sprintf(\"create-%s-%s\", vm.Hostname, time.Now().Format(\"2006-01-02T15\"))))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2fdce7fcf9f1de8280d2c628babac844c0fdcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a1052c_f7c0287a",
+        "filename": "gce/appengine/backend/queues.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2024-08-05T23:12:16Z",
+      "side": 1,
+      "message": "as we try to change toKen, let make what we have today as default option. so use it as `use_suffix:true`",
+      "range": {
+        "startLine": 204,
+        "startChar": 54,
+        "endLine": 204,
+        "endChar": 67
+      },
+      "revId": "2fdce7fcf9f1de8280d2c628babac844c0fdcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
