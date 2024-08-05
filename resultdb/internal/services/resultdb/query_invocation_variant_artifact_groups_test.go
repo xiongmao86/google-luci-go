@@ -216,7 +216,7 @@ func TestValidateQueryInvocationVariantArtifactGroupsRequest(t *testing.T) {
 			Convey(`artifact id prefix called by non-googler`, func() {
 				req.ArtifactIdMatcher = &pb.IDMatcher{
 					Matcher: &pb.IDMatcher_HasPrefix{
-						HasPrefix: "test-id-prefix",
+						HasPrefix: "artifact-prefix",
 					},
 				}
 				err := validateQueryInvocationVariantArtifactGroupsRequest(req, false)

@@ -17,16 +17,18 @@ package resultdb
 import (
 	"context"
 
+	"google.golang.org/protobuf/types/known/timestamppb"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/auth"
+
 	"go.chromium.org/luci/resultdb/internal/artifacts"
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
-	"go.chromium.org/luci/server/auth"
-	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 func (s *resultDBServer) QueryInvocationVariantArtifactGroups(ctx context.Context, req *pb.QueryInvocationVariantArtifactGroupsRequest) (rsp *pb.QueryInvocationVariantArtifactGroupsResponse, err error) {
@@ -60,11 +62,11 @@ func (s *resultDBServer) QueryInvocationVariantArtifactGroups(ctx context.Contex
 	}
 	rows, nextPageToken, err := s.artifactBQClient.ReadArtifactGroups(ctx, opts)
 	if err != nil {
-		return nil, errors.Annotate(err, "read test artifacts groups").Err()
+		return nil, errors.Annotate(err, "read invocation artifacts groups").Err()
 	}
 	pbGroups, err := toInvocationArtifactGroupsProto(rows)
 	if err != nil {
-		return nil, errors.Annotate(err, "to test artifact groups proto").Err()
+		return nil, errors.Annotate(err, "to invocation artifact groups proto").Err()
 	}
 	return &pb.QueryInvocationVariantArtifactGroupsResponse{
 		Groups:        pbGroups,
@@ -81,8 +83,8 @@ func validateQueryInvocationVariantArtifactGroupsRequest(req *pb.QueryInvocation
 	}
 
 	// Non-googler caller have to specify an exact artifact id.
-	// Because search with empty test id, or test id prefix can uses around 36 BigQuery slot hours.
-	// This is expensive and we want to avoid people outside of google from abusing it.
+	// Because search with empty artifact id, or artifact id prefix can be expensive.
+	// So we want to avoid people outside of google from abusing it.
 	if req.ArtifactIdMatcher != nil || !isGoogler {
 		allowPrefixMatcher := isGoogler
 		if err := validateArtifactIDMatcher(req.ArtifactIdMatcher, allowPrefixMatcher); err != nil {
