@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62327b66_3c0cb2f2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874cefe2_32cfb1bc",
+      "range": {
+        "startLine": 92,
+        "startChar": 44,
+        "endLine": 92,
+        "endChar": 46
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30677928_2efea22a",
@@ -120,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ae2c44_66685f69",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30677928_2efea22a",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8147f0df_e240c3e5",
@@ -133,6 +181,30 @@
       "writtenOn": "2024-08-02T07:59:49Z",
       "side": 1,
       "message": "the URL is short lived.\nWe should use the raw-artifact URL.",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c9dc5f_d0a334a2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8147f0df_e240c3e5",
       "range": {
         "startLine": 65,
         "startChar": 31,
@@ -166,6 +238,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6979ea65_e62b3561",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "yeah but it doesn\u0027t really work, I think they started working on the feature but never got to finish it.",
+      "parentUuid": "ec59bad1_49994624",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2b34ee6_340c4c6c",
@@ -179,6 +275,30 @@
       "writtenOn": "2024-08-02T07:59:49Z",
       "side": 1,
       "message": "this is always defined.\nSeems like a typing issue in the common log viewer",
+      "range": {
+        "startLine": 180,
+        "startChar": 48,
+        "endLine": 180,
+        "endChar": 49
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243164ff_fff8e314",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "yes, although this change might break Testhaus\u0027s view so I will keep it for now and look into it later.",
+      "parentUuid": "b2b34ee6_340c4c6c",
       "range": {
         "startLine": 180,
         "startChar": 48,
@@ -235,6 +355,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be564262_48fa01b1",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d1fe00_f5365d6a",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4cbdd9_873aea35",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d1ec0fa_04994780",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b20fa1c_9f40af7e",
@@ -248,6 +416,30 @@
       "writtenOn": "2024-08-02T07:59:49Z",
       "side": 1,
       "message": "I don\u0027t think we need to reset the selected artifact.\n\nWithout it, users can easily switch between different test results and compare the artifact with the same ID under different test results",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342e5360_f82b2d6e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "well different result might have different artifacts depending on the status of the result, that is why I made this change, the UI would break if a certain artifact doesn\u0027t exist in one result but exists in the other.",
+      "parentUuid": "1b20fa1c_9f40af7e",
       "range": {
         "startLine": 46,
         "startChar": 4,
@@ -283,6 +475,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e76782c_b69c0f80",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "This makes it easier to consolidate the code that filters the list and gets the artifact. Which means that components which only need the selected do not need to depend on the artifacts list and perform this filteration them selves, they also don\u0027t need to know that the selected artifact comes from a url param.\nAlso React will be able to group those into one rendering cycle.\nThis will not be the case in dev mode though as useEffects are always run twice in dev mode.",
+      "parentUuid": "3fab206f_e5909649",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07130a75_a40682cf",
         "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
         "patchSetId": 7
@@ -294,6 +510,30 @@
       "writtenOn": "2024-08-02T07:59:49Z",
       "side": 1,
       "message": "We will run into issue when there are artifacts with the same ID.\ne.g. one inv-level artifact named `log` and a result-level artifact also named `log`.\n\nWhen the user refreshes the page, or share the link to another person, they may see a different artifact.",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c49440_5e7f9f6c",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "I will make this the artifact name.",
+      "parentUuid": "07130a75_a40682cf",
       "range": {
         "startLine": 56,
         "startChar": 10,
@@ -355,6 +595,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0d26e5_889bc4d2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bf8fb9_1cc41954",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee8d96cd_6c8880c7",
@@ -406,6 +670,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22658a80_70b315a2",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/hooks.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8d96cd_6c8880c7",
+      "range": {
+        "startLine": 34,
+        "startChar": 45,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f1b075e_d83258f0",
@@ -419,6 +707,30 @@
       "writtenOn": "2024-08-02T07:59:49Z",
       "side": 1,
       "message": "Q: why is this not a string?",
+      "range": {
+        "startLine": 94,
+        "startChar": 35,
+        "endLine": 94,
+        "endChar": 42
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdee09b5_af041c2d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "As this RPC is open to be used by any service or tool, users might want to see the byte content as it might not always be in UTF8.",
+      "parentUuid": "5f1b075e_d83258f0",
       "range": {
         "startLine": 94,
         "startChar": 35,
@@ -452,6 +764,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "067d6482_a38ad1eb",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89828f93_f2e8caf5",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 52
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "463bfe6a_b39a3c32",
@@ -465,6 +801,30 @@
       "writtenOn": "2024-08-02T08:03:49Z",
       "side": 1,
       "message": "does this return the entire artifact in a single response?",
+      "range": {
+        "startLine": 110,
+        "startChar": 32,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3bc0a4_50da213d",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "yes, pagination will be added later on. Unless a limit is specified it returns up to 10mb of data. This would cover the overwhelming majority of artifacts that we can list the lines of.",
+      "parentUuid": "463bfe6a_b39a3c32",
       "range": {
         "startLine": 110,
         "startChar": 32,
@@ -498,6 +858,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b614a9a_0a9cebf3",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "no this is just for regular artifact lines, users often want to see that latest items first.",
+      "parentUuid": "55cd8bff_b858f01d",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faea9ee9_3e423463",
@@ -511,6 +895,30 @@
       "writtenOn": "2024-08-02T07:59:49Z",
       "side": 1,
       "message": "nit: you can simply omit this.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a689f65c_69fe951e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/result_logs.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-05T05:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faea9ee9_3e423463",
       "range": {
         "startLine": 29,
         "startChar": 10,
