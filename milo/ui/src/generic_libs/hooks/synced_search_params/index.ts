@@ -13,3 +13,4 @@
 // limitations under the License.
 
 export * from './synced_search_params';
+export * from './synced_search_params_utils';
