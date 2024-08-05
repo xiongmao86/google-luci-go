@@ -16,6 +16,24 @@
       "message": "Is it just to test? The CL that removed the suffix said it does so \"to keep the Swarming task history of DUTs across VMs\". From that perspective, \"remove_suffix\u003dfalse\" is the same as just reverting https://chromium.googlesource.com/infra/luci/luci-go/+/9b6032d7c50251c220ece2831ef6435c3d9af990: with remove_suffix\u003dfalse DUTs will be assigned to bots with different hostname each time (the format of this hostname is just slightly different now).",
       "revId": "366f299853a2dbcc733169b342c0a45e98efe353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1002f21a_8c1cf4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-05T20:56:10Z",
+      "side": 1,
+      "message": "It is the same as reverting except that now we can remove the suffix from vms.cfg without pushing new gce. It\u0027s a feature Otabek requested.",
+      "parentUuid": "e811a087_4e832d14",
+      "revId": "366f299853a2dbcc733169b342c0a45e98efe353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
