@@ -40,6 +40,98 @@
       ],
       "revId": "198c0e1c702688d841047389e5eff2f03b3664f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c1cd31_e3e4b119",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-05T18:13:47Z",
+      "side": 1,
+      "message": "\"as an entity ID\"\n\nndb.Key is a python thing",
+      "range": {
+        "startLine": 698,
+        "startChar": 73,
+        "endLine": 699,
+        "endChar": 23
+      },
+      "revId": "198c0e1c702688d841047389e5eff2f03b3664f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfdff08c_f345386d",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-05T18:13:47Z",
+      "side": 1,
+      "message": "it doesn\u0027t need to be a pointer (it shouldn\u0027t be a pointer in ToProto either).\n\nIt is a pointer in ToProperty/FromProperty to make *TaskDimensions to satisfy a concrete interface (and FromProperty must have a pointer reciever in other to create the map). And other method, I suppose, just copy-pasted the pointer receiver with no good reason.",
+      "range": {
+        "startLine": 700,
+        "startChar": 8,
+        "endLine": 700,
+        "endChar": 9
+      },
+      "revId": "198c0e1c702688d841047389e5eff2f03b3664f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b5e156_0eb60dec",
+        "filename": "swarming/server/model/taskrequest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-05T18:13:47Z",
+      "side": 1,
+      "message": "just Write into `hash` directly instead of staging everything in memory first",
+      "range": {
+        "startLine": 708,
+        "startChar": 1,
+        "endLine": 708,
+        "endChar": 16
+      },
+      "revId": "198c0e1c702688d841047389e5eff2f03b3664f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d7adb9_f92048d4",
+        "filename": "swarming/server/model/taskrequest_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-05T18:13:47Z",
+      "side": 1,
+      "message": "this test is mostly useless: `dims1` and `dims2` are literally the same maps per Go map rules. This test can fail only if Hash() is non-deterministic (i.e. doesn\u0027t sort map keys). But `So(dims1.Hash(), ShouldEqual, 2036451960)` would catch the same bug already.\n\nI think it might be better to cover some edgecases instead, like a hash of nil and an empty map, and a map with \"v1|v2\" values in it.",
+      "range": {
+        "startLine": 528,
+        "startChar": 2,
+        "endLine": 528,
+        "endChar": 45
+      },
+      "revId": "198c0e1c702688d841047389e5eff2f03b3664f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
