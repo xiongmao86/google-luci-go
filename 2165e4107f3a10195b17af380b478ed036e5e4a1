@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfc78ef_1e7a35ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-05T02:40:12Z",
+      "side": 1,
+      "message": "just curious, how does this change makes it impossible to accidentally manually assign\nvalue to the ref?",
+      "revId": "2165e4107f3a10195b17af380b478ed036e5e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
