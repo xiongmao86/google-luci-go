@@ -16,6 +16,24 @@
       "message": "just curious, how does this change makes it impossible to accidentally manually assign\nvalue to the ref?",
       "revId": "2165e4107f3a10195b17af380b478ed036e5e4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a1b573_01c4eb8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:26:55Z",
+      "side": 1,
+      "message": "This is enforced by typescript.\n\nWithout null, this will be initialized to\n`React.RefObject\u003cLitEnvProviderElement\u003e` instead of `React.MutableRefObject\u003cLitEnvProviderElement | null\u003e`.\n`React.RefObject\u003cLitEnvProviderElement\u003e` has an immutable `.current`.\n\nThis means at coding time, we cannot assign to `.current` without triggering TSC errors (unless we do explicit type casting).\n\nWhen converted to JS, they are the same.\nReact itself assigned the element to the immutable `.current` at runtime. Because the immutable guarantee does not exist at runtime.",
+      "parentUuid": "cbfc78ef_1e7a35ad",
+      "revId": "2165e4107f3a10195b17af380b478ed036e5e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
