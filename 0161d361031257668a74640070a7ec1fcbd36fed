@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43320082_051a4787",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-05T03:52:18Z",
+      "side": 1,
+      "message": "\u003e  I think we should support any number of days within a sensible range\n\nhow does user select these range? By changing the URL parameter directly? How is that going to be useful?",
+      "parentUuid": "69a230d0_3c83892a",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "0161d361031257668a74640070a7ec1fcbd36fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce57ee57_6f46cc7a",
         "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/synced_search_params_utils.ts",
         "patchSetId": 5
