@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a230d0_3c83892a",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:42:17Z",
+      "side": 1,
+      "message": "In the UI, it makes sense to only provide limited options for quick selection.\n\nIn the URL param, I think we should support any number of days within a sensible range. It\u0027s a bit odd that in the URL scheme, only 1d, 3d, and 7d are supported. but not say 6d.\n\nIf this is done intentionally for performance optimization, please add a comment here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "0161d361031257668a74640070a7ec1fcbd36fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce57ee57_6f46cc7a",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/synced_search_params_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:42:17Z",
+      "side": 1,
+      "message": "nit: use jsDoc syntax",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6770640e_e03f665d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/generic_libs/hooks/synced_search_params/synced_search_params_utils.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "/**\n * searchParamUpdater update the URL parameter with the specified key and value.\n * If defaultValue is specified, it will delete the key when the value matches the default value.\n * If value is null, it will also delete the key.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0161d361031257668a74640070a7ec1fcbd36fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24d4ed3_18816fb7",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/synced_search_params_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:42:17Z",
+      "side": 1,
+      "message": "nit: `defaultValue \u003d null`.\nThen you can simplify L25 to just `if (value \u003d\u003d\u003d defaultValue) {`\n\nAlso update/simplify the code comment above.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "0161d361031257668a74640070a7ec1fcbd36fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

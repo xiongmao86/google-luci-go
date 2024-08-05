@@ -16,6 +16,24 @@
       "message": "DEMO:https://16277-77a4390-tainted-beining-datetimesecltor-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search?",
       "revId": "758ad6a606946d6647d1f87d6b17485166ad254d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db90285b_36435ad6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:42:17Z",
+      "side": 1,
+      "message": "I have some reservation on the deeply nested menu items.\nLet\u0027s discuss with the team in standup.\n\nBut overall I think it looks good. Nice job.",
+      "parentUuid": "4865b1c3_16375c3b",
+      "revId": "758ad6a606946d6647d1f87d6b17485166ad254d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

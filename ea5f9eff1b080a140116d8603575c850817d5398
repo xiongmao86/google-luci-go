@@ -735,6 +735,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c44e3db7_2e043e0b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:42:17Z",
+      "side": 1,
+      "message": "\u003e Having constant search parameter key for each of these field\n\nYes. I think that\u0027s the better way.\nBut feel free to do this later.\nFor this CL, adding a simple TODO statement will do.",
+      "parentUuid": "db14b71b_e2c1bb77",
+      "range": {
+        "startLine": 53,
+        "startChar": 31,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cf42316_a248873b",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
         "patchSetId": 4
@@ -770,6 +794,30 @@
       "side": 1,
       "message": "User will be able to see prefilled content as soon as they load this page. Because `pendingForm` is initialized with search parameters. And the search bars render data from `pendingForm`.",
       "parentUuid": "5cf42316_a248873b",
+      "range": {
+        "startLine": 90,
+        "startChar": 72,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e62296_2d7808ee",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:42:17Z",
+      "side": 1,
+      "message": "Sorry I meant the actual artifacts content. i.e. The log lines below. Maybe I missed something, but I don\u0027t think the artifacts content will be searched \u0026 rendered until the `Search` button is clicked.\n\nWill user see the artifacts when they navigate to a page with prefilled filters? Or will they only see the prefilled form but not the artifacts?\n\nIf it\u0027s the later and this is intentional, please add a comment explaining this.",
+      "parentUuid": "0498eb35_51a2b4cf",
       "range": {
         "startLine": 90,
         "startChar": 72,
