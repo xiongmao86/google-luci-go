@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1991b192_826f2a02",
+        "filename": "milo/ui/src/authdb/;",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-05T06:33:59Z",
+      "side": 1,
+      "message": "Commit message file was added; otherwise LGTM.",
+      "revId": "978abff67595777e2d44a7c8b78827cecf4de484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
