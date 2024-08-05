@@ -67,6 +67,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ca24105_2e9a347e",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-05T08:32:53Z",
+      "side": 1,
+      "message": "If I have elements \"a\" and \"b\" in the collection, then using !\u003d will yield all rows?\n\nReviewing https://google.aip.dev/160 the \"\u003d\" and \"!\u003d\" operators are not defined over arrays, only the has operator (\":\") is defined. Would it be acceptable to define only the has operator over arrays to stay close to AIP-160?",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6edd2a94_9b3d4c15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/aip/filter_generator.go",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", fmt.Errorf(\"comparator operator not implemented for arrays\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90d31ab6_f5bcf6b1",
         "filename": "analysis/internal/aip/filter_generator_test.go",
         "patchSetId": 1
