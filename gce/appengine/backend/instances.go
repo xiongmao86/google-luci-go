@@ -169,7 +169,7 @@ func createInstance(ctx context.Context, payload proto.Message) error {
 	// Generate a request ID based on the hostname.
 	// Ensures duplicate operations aren't created in GCE.
 	// Request IDs are valid for 24 hours.
-	rID := uuid.NewSHA1(uuid.Nil, []byte(fmt.Sprintf("create-%s", vm.Hostname)))
+	rID := uuid.NewSHA1(uuid.Nil, []byte(fmt.Sprintf("create-%s-%s", vm.Hostname, time.Now().Format("2024-08-05T16"))))
 	srv := getCompute(ctx)
 	op, err := srv.InsertInstance(ctx, vm.Attributes.GetProject(), vm.Attributes.GetZone(), instance, rID.String())
 	if err != nil {
