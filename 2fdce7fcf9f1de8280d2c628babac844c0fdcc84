@@ -61,6 +61,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fe9a04f_10747d25",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-05T23:25:01Z",
+      "side": 1,
+      "message": "This request ID exists to make sure that if a Cloud Task handler is retried (e.g. after a transient datastore error), it will not create a second VM (or will not fail trying to recreate already existing VM that was actually created in a previous attempt).\n\nUsing the current time in it defeats the purpose of this request ID. Might just as well stop passing it completely. But then you\u0027ll start seeing \"VM already exists\" errors on retries.\n\nI outlined one possible solution in b/357069400#comment3. This request ID should be derived from a unique identifier of a concrete \"incarnation\" of a VM. This identifier should not change during lifecycle of a single VM. It should change only when the VM is killed and then started again.\n\nWhen using suffixies, the suffix itself is serving the role of such identifier (ignoring small probability of randomly regenerating the exact same suffix as the previous incarnation of the VM).",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 4
+      },
+      "revId": "2fdce7fcf9f1de8280d2c628babac844c0fdcc84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a1052c_f7c0287a",
         "filename": "gce/appengine/backend/queues.go",
         "patchSetId": 2
