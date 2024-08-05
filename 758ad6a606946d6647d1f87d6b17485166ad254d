@@ -34,6 +34,24 @@
       "parentUuid": "4865b1c3_16375c3b",
       "revId": "758ad6a606946d6647d1f87d6b17485166ad254d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "debd9f5f_1fa1d886",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-05T04:16:52Z",
+      "side": 1,
+      "message": "Sure, let\u0027s discuss in standup.",
+      "parentUuid": "db90285b_36435ad6",
+      "revId": "758ad6a606946d6647d1f87d6b17485166ad254d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

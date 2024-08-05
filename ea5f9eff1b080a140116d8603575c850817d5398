@@ -757,6 +757,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58d86ba_1f147868",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-05T04:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c44e3db7_2e043e0b",
+      "range": {
+        "startLine": 53,
+        "startChar": 31,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cf42316_a248873b",
@@ -818,6 +842,30 @@
       "side": 1,
       "message": "Sorry I meant the actual artifacts content. i.e. The log lines below. Maybe I missed something, but I don\u0027t think the artifacts content will be searched \u0026 rendered until the `Search` button is clicked.\n\nWill user see the artifacts when they navigate to a page with prefilled filters? Or will they only see the prefilled form but not the artifacts?\n\nIf it\u0027s the later and this is intentional, please add a comment explaining this.",
       "parentUuid": "0498eb35_51a2b4cf",
+      "range": {
+        "startLine": 90,
+        "startChar": 72,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "ea5f9eff1b080a140116d8603575c850817d5398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "691358b9_41d9e5ac",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-05T04:16:52Z",
+      "side": 1,
+      "message": "Added a comment here. For now, I intentionally don\u0027t want to load the artifact content unless user click the search button. But this is subjected to change, if people think loading the content automatically provides better experience.",
+      "parentUuid": "c8e62296_2d7808ee",
       "range": {
         "startLine": 90,
         "startChar": 72,

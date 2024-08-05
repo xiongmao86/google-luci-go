@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39267599_d003b6ce",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/synced_search_params_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-05T04:16:52Z",
+      "side": 1,
+      "message": "Thanks! Sorry, I am keep forgetting this 😞.",
+      "parentUuid": "ce57ee57_6f46cc7a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "0161d361031257668a74640070a7ec1fcbd36fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e24d4ed3_18816fb7",
@@ -102,6 +126,30 @@
       "writtenOn": "2024-08-05T03:42:17Z",
       "side": 1,
       "message": "nit: `defaultValue \u003d null`.\nThen you can simplify L25 to just `if (value \u003d\u003d\u003d defaultValue) {`\n\nAlso update/simplify the code comment above.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "0161d361031257668a74640070a7ec1fcbd36fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb77157_19daebc3",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/synced_search_params_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-05T04:16:52Z",
+      "side": 1,
+      "message": "I prefer keep these two scenario separate. The mental model I have for this, is that there are TWO cases where the key will get deleted from the search parameter. \n1. `null` already means deletion regardless what the default value is. \n2. `value` matches `defaultValue`\n\nIf we make `defaultValue \u003d null` and just check `if (value \u003d\u003d\u003d defaultValue)` there can be cases where `null` value not deleted, with a default value supplied accidentally.",
+      "parentUuid": "e24d4ed3_18816fb7",
       "range": {
         "startLine": 21,
         "startChar": 2,
