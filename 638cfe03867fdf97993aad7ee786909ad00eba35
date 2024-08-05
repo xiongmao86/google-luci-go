@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da9f79e_3cbaef49",
+        "filename": ".go-lintable",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "Sounds good. changed.",
+      "parentUuid": "be8dc608_a016ae7e",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074f0966_accc3d27",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-05T21:01:39Z",
       "side": 1,
       "message": "I think recipes_py should go here instead?",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdd35b8_4a201a33",
+        "filename": ".go-lintable",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074f0966_accc3d27",
       "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57f5c912_5f6a73de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "Is this referring to \"recipe bundle in this CL\" or something else. I thought the executable in this CL will be the future of recipe bundling logic.",
+      "parentUuid": "69cf4082_30cc03fc",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "640ce61f_2c5ef9c5",
         "filename": "recipe/bundle.go",
         "patchSetId": 2
@@ -65,6 +119,30 @@
       "writtenOn": "2024-08-05T21:01:39Z",
       "side": 1,
       "message": "This was a real type in the recipes-py repo, but I don\u0027t know if it\u0027s still a meaningful type here? This docstring will need to be adjusted (or there should be an equivalent RecipeDeps type in Go)",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f55f8fb_0dc40707",
+        "filename": "recipe/bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "at least the current implementation doesn\u0027t have RecipeDeps type. Adjusted the docstring.",
+      "parentUuid": "640ce61f_2c5ef9c5",
       "range": {
         "startLine": 30,
         "startChar": 18,
@@ -100,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ddf7df3_62e0f013",
+        "filename": "recipe/bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "Sadly, my cli output gets wiped out due to reboot. But from what I remember, the difference is not huge. I remember the difference for bundling a fully bootstrapped build repo is ~0.1s (0.5s vs 0.6s). I will get more accurate stat once I cleaned up my local workspace a bit.",
+      "parentUuid": "eebd910e_211bac96",
+      "range": {
+        "startLine": 53,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23d47cac_b11fee74",
         "filename": "recipe/doc.go",
         "patchSetId": 2
@@ -111,6 +213,24 @@
       "writtenOn": "2024-08-05T21:01:39Z",
       "side": 1,
       "message": "for the python recipes framework",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfb3339_876419d5",
+        "filename": "recipe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d47cac_b11fee74",
       "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "517896de_328d1aca",
+        "filename": "recipe/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "I think it does: https://tip.golang.org/doc/comment#links",
+      "parentUuid": "43062509_3d0bc240",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d35ccc18_077d4d2e",
@@ -145,6 +283,24 @@
       "writtenOn": "2024-08-05T21:01:39Z",
       "side": 1,
       "message": "can you add an update.py script which can keep the .proto up to date from recipes-py?",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2839c93_a4f556f3",
+        "filename": "recipe/proto/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-05T22:31:07Z",
+      "side": 1,
+      "message": "yep. will add that in a follow up CL.",
+      "parentUuid": "d35ccc18_077d4d2e",
       "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
