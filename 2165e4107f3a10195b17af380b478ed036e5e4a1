@@ -34,6 +34,24 @@
       "parentUuid": "cbfc78ef_1e7a35ad",
       "revId": "2165e4107f3a10195b17af380b478ed036e5e4a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf0e560_006caaaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-05T03:29:00Z",
+      "side": 1,
+      "message": "This is mostly to simplify type annotations and make it consistent across the code base.\n\nI made the change because I don\u0027t want the wrong pattern to be copied by others. The actual value of this change is quite small. It\u0027s unlikely that we will accidentally assign value to `.current` either way.",
+      "parentUuid": "a7a1b573_01c4eb8c",
+      "revId": "2165e4107f3a10195b17af380b478ed036e5e4a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
