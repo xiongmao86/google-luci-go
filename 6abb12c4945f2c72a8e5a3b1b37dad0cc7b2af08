@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03182d8b_c7cdcfce",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-06T00:30:24Z",
+      "side": 1,
+      "message": "nits: The trace name should be `go.chromium.org/luci/analysis/rpc.clusters.cluster` ?",
+      "fixSuggestions": [
+        {
+          "fixId": "5bf5c60a_5e407657",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/rpc/clusters.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "\t_, s :\u003d tracing.Start(ctx, \"go.chromium.org/luci/analysis/rpc.clusters.cluster\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6abb12c4945f2c72a8e5a3b1b37dad0cc7b2af08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
