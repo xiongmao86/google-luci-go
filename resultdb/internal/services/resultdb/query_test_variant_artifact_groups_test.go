@@ -48,8 +48,8 @@ func TestQueryTestVariantArtifactGroups(t *testing.T) {
 			},
 		})
 		// set up most bqclient
-		mockBQClient := artifactstestutil.NewMockBQClient(func(ctx context.Context, opts artifacts.ReadTestArtifactGroupsOpts) (groups []*artifacts.TestArtifactGroup, nextPageToken string, err error) {
-			return []*artifacts.TestArtifactGroup{
+		mockBQClient := artifactstestutil.NewMockBQClient(func(ctx context.Context, opts artifacts.ReadArtifactGroupsOpts) (groups []*artifacts.ArtifactGroup, nextPageToken string, err error) {
+			return []*artifacts.ArtifactGroup{
 				{
 					TestID:           "test1",
 					VariantHash:      "variant1",
