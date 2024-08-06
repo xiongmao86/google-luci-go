@@ -57,6 +57,31 @@ func (r Repo) CfgPath() string {
 	return filepath.Join(r.Path, r.CfgPathRel())
 }
 
+// RecipesRootPath returns the path to the base where all recipes are found in
+// the repo.
+//
+// This is where the "recipes" and "recipe_modules" directories live.
+func (r Repo) RecipesRootPath() string {
+	if r.Spec.GetRecipesPath() == "" {
+		return r.Path
+	}
+	return filepath.Join(r.Path, filepath.FromSlash(r.Spec.GetRecipesPath()))
+}
+
+// RecipesRootPathRel is like RecipesRootPath but returns relative path to the
+// root. Returns empty path if root path is the repo root.
+func (r Repo) RecipesRootPathRel() string {
+	if r.Spec.GetRecipesPath() == "" {
+		return ""
+	}
+	return filepath.FromSlash(r.Spec.GetRecipesPath())
+}
+
+// RecipeDepsPath returns the absolute path to the `.recipe_deps` directory.
+func (r Repo) RecipeDepsPath() string {
+	return filepath.Join(r.RecipesRootPath(), ".recipe_deps")
+}
+
 // RepoFromPath creates a recipe Repo instance from a local path.
 func RepoFromPath(path string) (*Repo, error) {
 	absPath, err := filepath.Abs(path)
