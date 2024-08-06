@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d94475_4ee0f186",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-06T04:46:35Z",
+      "side": 1,
+      "message": "Thanks. Great spot!",
+      "parentUuid": "7e9c2cf1_3b264368",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 24
+      },
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e34b934_e2f37ec9",
@@ -83,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4114c11a_db22a8f2",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-06T04:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e34b934_e2f37ec9",
+      "range": {
+        "startLine": 233,
+        "startChar": 36,
+        "endLine": 233,
+        "endChar": 44
+      },
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf72d19_2cbcc096",
@@ -96,6 +144,30 @@
       "writtenOn": "2024-08-06T01:55:41Z",
       "side": 1,
       "message": "Nits: Perhaps rename it to `IsInvocationLevel`, so it is clearly a bool",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 16
+      },
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad52731_0e2ea934",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-06T04:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf72d19_2cbcc096",
       "range": {
         "startLine": 234,
         "startChar": 1,
@@ -123,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0af318_29a939e3",
+        "filename": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-06T04:46:35Z",
+      "side": 1,
+      "message": "artifact id actually have a very significant impact on this query. For chromeos adding a artifact id decrease the query time from 4 min (\u003e1 day slot time) to 8 second ( 30 min slot time).",
+      "parentUuid": "c1d5371c_f88f740b",
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfe4762d_ac3e2ecc",
@@ -136,6 +226,24 @@
       "writtenOn": "2024-08-06T01:55:41Z",
       "side": 1,
       "message": "In this case, should we return No Permission instead of BadRequest?",
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0ab99b_dad3de32",
+        "filename": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-06T04:46:35Z",
+      "side": 1,
+      "message": "I believe you mean cases when artifact id is not supplied or is a prefix match? \nI guess both `No Permission` and `BadRequest` make some sense here. As it means the caller has no permission to call this RPC with this request.\nBut I guess `no permission` usually suggesting changing the authorization token. But here they need to modify their request payload. So I think bad request is slightly better.",
+      "parentUuid": "cfe4762d_ac3e2ecc",
       "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -187,6 +295,30 @@
           ]
         }
       ],
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b91d7c2_e7d1fd7e",
+        "filename": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-06T04:46:35Z",
+      "side": 1,
+      "message": "Noted, I will do it in a separate CL",
+      "parentUuid": "46f063c9_6ab70e08",
+      "range": {
+        "startLine": 243,
+        "startChar": 27,
+        "endLine": 243,
+        "endChar": 69
+      },
       "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
