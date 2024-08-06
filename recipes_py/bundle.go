@@ -254,7 +254,27 @@ func computeFilesToBundle(repo *Repo) ([]string, error) {
 
 // exportProtos copies the proto files of the given repo to the provided dest.
 func exportProtos(repo *Repo, dest string) error {
-	return errors.New("implement")
+	depsPath := repo.RecipeDepsPath()
+	return fs.WalkDir(os.DirFS(depsPath), filepath.Join("_pb3", "PB"), func(path string, d fs.DirEntry, err error) error {
+		switch {
+		case err != nil:
+			return err
+		case d.IsDir():
+		case filepath.Ext(path) == ".pyc":
+		default:
+			if err := os.MkdirAll(filepath.Dir(filepath.Join(dest, path)), 0755); err != nil {
+				return fmt.Errorf("failed to create dir: %w", err)
+			}
+			info, err := os.Stat(filepath.Join(depsPath, path))
+			if err != nil {
+				return err
+			}
+			if err := filesystem.Copy(filepath.Join(dest, path), filepath.Join(depsPath, path), info.Mode().Perm()); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }
 
 // prepareScripts creates entrypoint scripts for various platforms.
