@@ -17,6 +17,7 @@ package main
 
 import (
 	"context"
+	"sync"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
@@ -34,6 +35,8 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	tsmonsrv "go.chromium.org/luci/server/tsmon"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/internal/internalcontext"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 )
 
@@ -57,6 +60,15 @@ func main() {
 		state.InhibitGlobalCallbacksOnFlush()
 		ctx := tsmon.WithState(srv.Context, state)
 
+		// Register custom metrics
+		// Directly return error when fail to create custom metrics, since the
+		// sole purpose of this service is monitoring. Failing of setting up
+		// custom metrics would fail the cron jobs.
+		ctx, err := internalcontext.WithCustomMetrics(ctx)
+		if err != nil {
+			return errors.Annotate(err, "failed to create custom metrics").Err()
+		}
+
 		mon, err := tsmonsrv.NewProdXMonitor(ctx, 1024, o.TsMonAccount)
 		if err != nil {
 			srv.Fatal(errors.Annotate(err, "initiating tsmon").Err())
@@ -73,11 +85,49 @@ func main() {
 			}
 			logging.Infof(ctx, "computing builder metrics took %s", clock.Since(ctx, start))
 			start = clock.Now(ctx)
-			if err := state.ParallelFlush(ctx, mon, 8); err != nil {
-				return errors.Annotate(err, "flushing builder metrics").Err()
+
+			errC := make(chan error)
+			var wg sync.WaitGroup
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				if err := state.ParallelFlush(ctx, mon, 8); err != nil {
+					errC <- err
+				}
+			}()
+
+			// Flush custom metrics
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				globalCfg, err := config.GetSettingsCfg(ctx)
+				if err != nil {
+					errC <- errors.Annotate(err, "getting service config").Err()
+					return
+				}
+
+				cms := metrics.GetCustomMetrics(ctx)
+				err = cms.Flush(ctx, globalCfg)
+				if err != nil {
+					errC <- errors.Annotate(err, "flushing custom builder metrics").Err()
+				}
+				return
+			}()
+
+			go func() {
+				wg.Wait()
+				close(errC)
+			}()
+
+			var errs errors.MultiError
+			for err := range errC {
+				errs.MaybeAdd(err)
 			}
-			logging.Infof(ctx, "flushing builder metrics took %s", clock.Since(ctx, start))
-			return nil
+			if errs.First() == nil {
+				logging.Infof(ctx, "flushing builder metrics took %s", clock.Since(ctx, start))
+			}
+
+			return errs.AsError()
 		})
 
 		return nil
