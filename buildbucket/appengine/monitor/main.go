@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/store"
 	"go.chromium.org/luci/common/tsmon/target"
+	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/cron"
@@ -34,6 +35,7 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	tsmonsrv "go.chromium.org/luci/server/tsmon"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 )
 
@@ -57,6 +59,19 @@ func main() {
 		state.InhibitGlobalCallbacksOnFlush()
 		ctx := tsmon.WithState(srv.Context, state)
 
+		// Register custom metrics
+		// Directly return error when fail to create custom metrics, since the
+		// sole purpose of this service is monitoring. Failing of setting up
+		// custom metrics would fail the cron jobs.
+		globalCfg, err := config.GetSettingsCfg(ctx)
+		if err != nil {
+			return errors.Annotate(err, "failed to get service config").Err()
+		}
+		ctx, err = metrics.WithCustomMetrics(ctx, globalCfg)
+		if err != nil {
+			return errors.Annotate(err, "failed to create custom metrics").Err()
+		}
+
 		mon, err := tsmonsrv.NewProdXMonitor(ctx, 1024, o.TsMonAccount)
 		if err != nil {
 			srv.Fatal(errors.Annotate(err, "initiating tsmon").Err())
@@ -73,9 +88,34 @@ func main() {
 			}
 			logging.Infof(ctx, "computing builder metrics took %s", clock.Since(ctx, start))
 			start = clock.Now(ctx)
-			if err := state.ParallelFlush(ctx, mon, 8); err != nil {
-				return errors.Annotate(err, "flushing builder metrics").Err()
+
+			eg, ctx := errgroup.WithContext(ctx)
+			eg.Go(func() error {
+				if err := state.ParallelFlush(ctx, mon, 8); err != nil {
+					return errors.Annotate(err, "flushing builder metrics").Err()
+				}
+				return nil
+			})
+
+			// Flush custom metrics
+			eg.Go(func() error {
+				globalCfg, err := config.GetSettingsCfg(ctx)
+				if err != nil {
+					return errors.Annotate(err, "getting service config").Err()
+				}
+
+				cms := metrics.GetCustomMetrics(ctx)
+				err = cms.Flush(ctx, globalCfg)
+				if err != nil {
+					return errors.Annotate(err, "flushing custom builder metrics").Err()
+				}
+				return nil
+			})
+
+			if err := eg.Wait(); err != nil {
+				return err
 			}
+
 			logging.Infof(ctx, "flushing builder metrics took %s", clock.Since(ctx, start))
 			return nil
 		})

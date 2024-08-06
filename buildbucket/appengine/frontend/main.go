@@ -19,8 +19,10 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"time"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -79,6 +81,26 @@ func handlePubSubMessage(ctx *router.Context, identity identity.Identity, handle
 	}
 }
 
+func flushCustomMetricsPeriodically(ctx context.Context) {
+	for {
+		if r := <-clock.After(ctx, time.Minute); r.Err != nil {
+			return // the context is canceled
+		}
+
+		globalCfg, err := config.GetSettingsCfg(ctx)
+		if err != nil {
+			logging.Errorf(ctx, "failed to get service config: %s", err)
+			continue
+		}
+
+		cms := metrics.GetCustomMetrics(ctx)
+		err = cms.Flush(ctx, globalCfg)
+		if err != nil {
+			logging.Errorf(ctx, "failed to flush custom metrics: %s", err)
+		}
+	}
+}
+
 func main() {
 	mods := []module.Module{
 		bqlog.NewModuleFromFlags(),
@@ -95,6 +117,24 @@ func main() {
 	server.Main(nil, mods, func(srv *server.Server) error {
 		o := srv.Options
 		srv.Context = metrics.WithServiceInfo(srv.Context, o.TsMonServiceName, o.TsMonJobName, o.Hostname)
+
+		// Register custom metrics
+		// Logging errors when fail to create custom metrics.
+		// When this happens, requests for the builds with custom metrics would
+		// panic for not having custom metrics in context.
+		// But requests for normal builds would be fine.
+		globalCfg, err := config.GetSettingsCfg(srv.Context)
+		if err != nil {
+			logging.Errorf(srv.Context, "failed to get service config when register custom metrics: %s", err)
+		} else {
+			srv.Context, err = metrics.WithCustomMetrics(srv.Context, globalCfg)
+			if err != nil {
+				logging.Errorf(srv.Context, "failed to create custom metrics: %s", err)
+			}
+		}
+
+		// Periodically Flush custom metrics
+		srv.RunInBackground("flush_custom_metrics", flushCustomMetricsPeriodically)
 
 		// Install a global bigquery client.
 		bqClient, err := clients.NewBqClient(srv.Context, o.CloudProject)
