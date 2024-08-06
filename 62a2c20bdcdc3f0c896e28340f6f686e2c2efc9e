@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3d5799_9c06a8fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T05:47:18Z",
+      "side": 1,
+      "message": "Thanks for doing this! Love to see (net) lines of code being deleted 😊",
+      "revId": "62a2c20bdcdc3f0c896e28340f6f686e2c2efc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1050854_1e5dc95c",
+        "filename": "common/bq/storagewrite.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T05:47:18Z",
+      "side": 1,
+      "message": "I believe the maximum per row in this design is actually 9 MB - 16 bytes due to overhead calculation in RowSize below.\n\nIf we need to export a max per row, maybe make it a separate constant, and compute it from the original batchMaxBytes constant?\n\nThe 16 bytes may as well be made a constant so we know where it comes from...",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f3dfd5ac_c9b960d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/storagewrite.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "const RowMaxBytes \u003d 9 * 1000 * 1000 - 16 // 9 MB - 16 bytes\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62a2c20bdcdc3f0c896e28340f6f686e2c2efc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d52e6f4_c6949c1a",
+        "filename": "common/bq/storagewrite.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T05:47:18Z",
+      "side": 1,
+      "message": "nit: add a comment for exported member",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8fcfb7bc_c113abbb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/storagewrite.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "// InvalidRowTagKey is the tag key for invalid row errors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62a2c20bdcdc3f0c896e28340f6f686e2c2efc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
