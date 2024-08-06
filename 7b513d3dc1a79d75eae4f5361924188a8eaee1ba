@@ -16,6 +16,130 @@
       "message": "I also added some tracing span. Would you mind also taking a second look before I commit?",
       "revId": "7b513d3dc1a79d75eae4f5361924188a8eaee1ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b791a7e7_d7817bf9",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T07:45:37Z",
+      "side": 1,
+      "message": "\"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.exportArtifacts\" (i.e. fullyQualifiedPackage(.receiverType).methodName ) is more conventional",
+      "range": {
+        "startLine": 242,
+        "startChar": 41,
+        "endLine": 242,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6813e9c9_e543f178",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "\tctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.exportArtifacts\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 344,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "\tctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.exportToBigQuery\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 420,
+                "startChar": 0,
+                "endLine": 421,
+                "endChar": 0
+              },
+              "replacement": "\tctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.createCheckPoints\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "\tctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.queryTextArtifacts\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 561,
+                "startChar": 0,
+                "endLine": 562,
+                "endChar": 0
+              },
+              "replacement": "\tctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.downloadMultipleArtifactContent\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 655,
+                "startChar": 0,
+                "endLine": 656,
+                "endChar": 0
+              },
+              "replacement": "\tctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.batchDownloadArtifacts\")\n"
+            },
+            {
+              "path": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+              "range": {
+                "startLine": 767,
+                "startChar": 0,
+                "endLine": 768,
+                "endChar": 0
+              },
+              "replacement": "\tctx, ts :\u003d tracing.Start(ctx, \"go.chromium.org/luci/resultdb/internal/services/artifactexporter.artifactExporter.streamArtifactContent\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b513d3dc1a79d75eae4f5361924188a8eaee1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1947bf4a_bd8d87f4",
+        "filename": "resultdb/internal/services/artifactexporter/artifact_exporter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T07:45:37Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 344,
+        "startChar": 32,
+        "endLine": 344,
+        "endChar": 33
+      },
+      "revId": "7b513d3dc1a79d75eae4f5361924188a8eaee1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
