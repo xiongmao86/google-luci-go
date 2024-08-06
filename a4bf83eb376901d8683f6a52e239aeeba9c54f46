@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43624059_341be593",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-06T00:43:28Z",
+      "side": 1,
+      "message": "This is now even worse... `config.GetSettingsCfg(srv.Context)` reads from datastore and it will occasionally fail. In the previous patch set, this would have caused the process to fail to start, and GAE would have replaced it with another process (effectively retrying the failed datastore read).\n\nI was worried about non-transient persistent error in metrics.WithCustomMetrics caused by malformed config. Retrying it won\u0027t help. Are persistent error due to broken config possible?\n\nNow in the new patch set, transient errors from `config.GetSettingsCfg(srv.Context)` would result in a seemingly working process that has broken custom metrics implementation.\n\nIdeally we should just have `srv.Context \u003d metrics.WithCustomMetrics(srv.Context)` and the custom metrics implementation should take care of loading/reloading/retrying loading settings.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 3
+      },
+      "revId": "a4bf83eb376901d8683f6a52e239aeeba9c54f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47ac9c3_727a5199",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-06T00:43:28Z",
+      "side": 1,
+      "message": "don\u0027t override `ctx`\n\nwe do not want to cancel upload of custom metrics if upload of the default metrics fails and vice versa. These are totally independent processes. errgroup cancels the context on the first error.",
+      "range": {
+        "startLine": 93,
+        "startChar": 14,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "a4bf83eb376901d8683f6a52e239aeeba9c54f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
