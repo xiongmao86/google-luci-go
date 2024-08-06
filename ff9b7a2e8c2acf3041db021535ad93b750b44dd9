@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761e5c10_8206db68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-06T17:52:31Z",
+      "side": 1,
+      "message": "lgtm for initial version",
+      "revId": "ff9b7a2e8c2acf3041db021535ad93b750b44dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5e6d9e_65adcc7e",
+        "filename": "led/ledcmd/launch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-06T17:52:31Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn nil, nil, errors.New(\"local swarming task not supported. \u0027--local\u0027 must be used with a buildbucket job.\")\n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 94,
+        "endLine": 121,
+        "endChar": 107
+      },
+      "revId": "ff9b7a2e8c2acf3041db021535ad93b750b44dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
