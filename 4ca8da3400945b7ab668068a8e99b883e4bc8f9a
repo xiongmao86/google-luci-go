@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd71bf6_aedb3dc5",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-06T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac5bc52_36981ce9",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 3
+      },
+      "revId": "4ca8da3400945b7ab668068a8e99b883e4bc8f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daa2dccd_b2cbdf5f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-05T23:36:25Z",
       "side": 1,
       "message": "`continue`\n\nwe don\u0027t want to proceed with `nil` settings",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "4ca8da3400945b7ab668068a8e99b883e4bc8f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f948635c_c0e29acb",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-06T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa2dccd_b2cbdf5f",
       "range": {
         "startLine": 96,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c009122a_c06fe9a9",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-06T00:27:58Z",
+      "side": 1,
+      "message": "Changed to error logs.\n\nIt means requests for the builds with custom metrics would panic for not having customMetrics in context. But requests for normal builds would be fine.",
+      "parentUuid": "598ddcc2_6bbb72fb",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 71
+      },
+      "revId": "4ca8da3400945b7ab668068a8e99b883e4bc8f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a449b408_c6c6fe6c",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-05T23:36:25Z",
       "side": 1,
       "message": "Better to do it in parallel with the other ParallelFlush above. These flushes take a non-trivial amount of time.",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "4ca8da3400945b7ab668068a8e99b883e4bc8f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18edb059_c860f41f",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-06T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a449b408_c6c6fe6c",
       "range": {
         "startLine": 98,
         "startChar": 3,
