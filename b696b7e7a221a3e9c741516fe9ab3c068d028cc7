@@ -1,0 +1,261 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d35eab_0679ebd5",
+        "filename": "common/validate/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T11:16:51Z",
+      "side": 1,
+      "message": "tiny nit/pre-existing: these exported methods could do with comments (this and above)",
+      "fixSuggestions": [
+        {
+          "fixId": "9e19236c_92f2a1fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/validate/validate.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// Unspecified returns an error indicating that a value is unspecified.\n"
+            },
+            {
+              "path": "common/validate/validate.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "// DoesNotMatchReErr returns an error indicating that a value does not match a\n// regex.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7223deba_71643b8b",
+        "filename": "source_index/internal/config/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T11:16:51Z",
+      "side": 1,
+      "message": "this suggests we can have multiple slashes in a row, e.g. a//b. It also rules out single-character repo names, e.g. a.\n\nReading between the lines, do we rather want:\n`[a-zA-Z0-9_.-]+(?:[/][a-zA-Z0-9_.-]+)*`\n\nand separately enforce a 100 character limit? (as incorporating it into the regexp will be hard)",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c33fc54_0d045c79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/config/validate.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "\trepositoryRE \u003d regexp.MustCompile(`^[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+){0,98}$`)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602f676c_5418dc9d",
+        "filename": "source_index/internal/config/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T11:16:51Z",
+      "side": 1,
+      "message": "We have some precedents for how to setup validation context that you may like to follow:\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/config/validate.go?q\u003d%22func%20validateClustering%22",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "490939bc_b1370dc5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/config/validate.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"hosts #%d\", i+1)\n"
+            },
+            {
+              "path": "source_index/internal/config/validate.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"repositories #%d\", i+1)\n"
+            },
+            {
+              "path": "source_index/internal/config/validate.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"include_ref_regexes #%d\", i+1)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed4ed41_52af2d98",
+        "filename": "source_index/internal/config/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T11:16:51Z",
+      "side": 1,
+      "message": "Should this also check the regexp is non-empty?",
+      "fixSuggestions": [
+        {
+          "fixId": "a4b46545_0e9c4f09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/config/validate.go",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d validate.NonEmpty(regex); err !\u003d nil {\n\t\t\tctx.Error(err)\n\t\t}\n"
+            },
+            {
+              "path": "source_index/internal/config/validate.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d validate.NonEmpty(regex); err !\u003d nil {\n\t\t\tctx.Error(err)\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2981bab_90b8267e",
+        "filename": "source_index/internal/config/validate_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T11:16:51Z",
+      "side": 1,
+      "message": "readability: Suggest re-writing these test cases to avoid repetition of valid config and focus on the invalid data.\n\nE.g. start with a valid config, then each test case slightly modifies the config to break it and asserts a validation error.\n\nExample: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/config/validate_test.go;l\u003d232",
+      "fixSuggestions": [
+        {
+          "fixId": "0df27314_6e6411ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/config/validate_test.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/config/validate_test.go",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\t\tConvey(\"reject invalid repo name\", func() {\n"
+            },
+            {
+              "path": "source_index/internal/config/validate_test.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "\t\tConvey(\"reject invalid regex pattern\", func() {\n"
+            },
+            {
+              "path": "source_index/internal/config/validate_test.go",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
