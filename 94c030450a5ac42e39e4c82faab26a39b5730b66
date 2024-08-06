@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67352a99_d914c4f4",
+        "filename": "bisection/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T23:37:28Z",
+      "side": 1,
+      "message": "Is the plan to land https://chrome-internal-review.googlesource.com/c/infradata/gae/+/7558287 before this one?",
+      "revId": "94c030450a5ac42e39e4c82faab26a39b5730b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06dd100_4299ba24",
+        "filename": "bisection/hosts/hosts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T23:37:28Z",
+      "side": 1,
+      "message": "Nits: perhaps put an example?",
+      "range": {
+        "startLine": 42,
+        "startChar": 67,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fada5567_1da179af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "bisection/hosts/hosts.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"The hostname of the LUCI Bisection pRPC service builders should connect to (e.g. bisection.api.luci.app).\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94c030450a5ac42e39e4c82faab26a39b5730b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
