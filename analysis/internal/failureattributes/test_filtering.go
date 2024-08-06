@@ -22,8 +22,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/analysis/internal/config"
+	commonbq "go.chromium.org/luci/common/bq"
 )
 
 // NewFilteredRunsAttributionHandler initialises a new TestFilteringHandler instance.
@@ -225,7 +225,7 @@ func (s *Client) attributeFilteredRuns(ctx context.Context, project string) erro
 
 	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*9)
 	defer cancel()
-	js, err := bqutil.WaitForJob(waitCtx, job)
+	js, err := commonbq.WaitForJob(waitCtx, job)
 	if err != nil {
 		return errors.Annotate(err, "waiting for filtered test run attribution query to complete").Err()
 	}

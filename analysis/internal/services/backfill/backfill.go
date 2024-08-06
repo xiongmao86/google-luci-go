@@ -35,6 +35,7 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
+	commonbq "go.chromium.org/luci/common/bq"
 )
 
 const (
@@ -188,7 +189,7 @@ func backfill(ctx context.Context, client *bigquery.Client, task *taskspb.Backfi
 	if err != nil {
 		return errors.Annotate(err, "start non-merging backfill").Err()
 	}
-	status, err := bqutil.WaitForJob(ctx, job)
+	status, err := commonbq.WaitForJob(ctx, job)
 	if err != nil {
 		return errors.Annotate(err, "wait for non-merging backfill").Err()
 	}
@@ -243,7 +244,7 @@ func mergingBackfill(ctx context.Context, client *bigquery.Client, task *taskspb
 	if err != nil {
 		return errors.Annotate(err, "start merging backfill").Err()
 	}
-	status, err := bqutil.WaitForJob(ctx, job)
+	status, err := commonbq.WaitForJob(ctx, job)
 	if err != nil {
 		return errors.Annotate(err, "wait for merging backfill").Err()
 	}
