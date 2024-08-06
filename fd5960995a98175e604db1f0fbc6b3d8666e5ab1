@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad701542_7194d4b5",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-06T19:10:20Z",
+      "side": 1,
+      "message": "nit: this is unnecessarily complicated since we know there\u0027s only 2 goroutines\n\n```\nvar wg sync.WaitGroup\nwg.Add(2)\n\nvar err1 error\ngo func() {\n  defer wg.Done()\n  err1 \u003d ...\n}()\n\nvar err2 error\ngo func() {\n  defer wg.Done()\n  err2 \u003d ...\n}()\n\nwg.Wait()\n\nswitch {\n  case err1 !\u003d nil:\n    return err1\n  case err2 !\u003d nil:\n    return err2\n  default:\n    return nil\n}\n```\n\nOr even\n\n```\nerrs :\u003d make(chan error, 2)\n\ngo func() {\n  err :\u003d ...\n  errs \u003c- err\n}()\n\ngo func() {\n  err :\u003d ...\n  errs \u003c- err\n}()\n\nerr1 :\u003d \u003c-errs\nerr2 :\u003d \u003c-errs\n\nswitch {\n  case err1 !\u003d nil:\n    return err1\n  case err2 !\u003d nil:\n    return err2\n  default:\n    return nil\n}\n```\n\n(as a reminder, it is fine not to close channels in Go, they\u0027ll be garbage collected when nothing references them)",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 4
+      },
+      "revId": "fd5960995a98175e604db1f0fbc6b3d8666e5ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
