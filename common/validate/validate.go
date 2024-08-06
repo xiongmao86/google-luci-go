@@ -40,11 +40,18 @@ func DoesNotMatchReErr(r *regexp.Regexp) error {
 	return errors.Annotate(doesNotMatchRe, "does not match pattern %q", r).Err()
 }
 
+// Regexp returns a non-nil error if re is not a valid regular
+// expression.
+func Regexp(re string) error {
+	// Note: regexp.Compile uses syntax.Perl.
+	_, err := syntax.Parse(re, syntax.Perl)
+	return err
+}
+
 // RegexpFragment returns a non-nil error if re is not a valid regular
 // expression fragment that can be embedded in a regex template.
 func RegexpFragment(re string) error {
-	// Note: regexp.Compile uses syntax.Perl.
-	if _, err := syntax.Parse(re, syntax.Perl); err != nil {
+	if err := Regexp(re); err != nil {
 		return err
 	}
 
