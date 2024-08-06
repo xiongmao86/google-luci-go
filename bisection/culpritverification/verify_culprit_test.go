@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/bisection/hosts"
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gitiles"
@@ -47,6 +48,10 @@ func TestVerifySuspect(t *testing.T) {
 
 		cl := testclock.New(testclock.TestTimeUTC)
 		c = clock.Set(c, cl)
+
+		c = hosts.UseHosts(c, hosts.ModuleOptions{
+			APIHost: "test-bisection-host",
+		})
 
 		// Setup config.
 		projectCfg := config.CreatePlaceholderProjectConfig()

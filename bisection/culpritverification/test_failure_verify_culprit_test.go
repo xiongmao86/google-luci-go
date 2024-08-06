@@ -23,6 +23,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/bisection/hosts"
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gitiles"
@@ -44,6 +45,9 @@ func TestProcessTestFailureTask(t *testing.T) {
 	c := context.Background()
 	cl := testclock.New(testclock.TestTimeUTC)
 	c = clock.Set(c, cl)
+	c = hosts.UseHosts(c, hosts.ModuleOptions{
+		APIHost: "test-bisection-host",
+	})
 
 	// Setup mock for buildbucket
 	ctl := gomock.NewController(t)

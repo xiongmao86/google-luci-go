@@ -23,6 +23,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/bisection/hosts"
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gitiles"
@@ -53,6 +54,11 @@ func TestRunBisector(t *testing.T) {
 	ctx = clock.Set(ctx, cl)
 	ctx, skdr := tq.TestingContext(ctx, nil)
 	luciAnalysisClient := &fakeLUCIAnalysisClient{}
+
+	// Define hosts bots should talk to.
+	ctx = hosts.UseHosts(ctx, hosts.ModuleOptions{
+		APIHost: "test-bisection-host",
+	})
 
 	// Mock gitiles response.
 	gitilesResponse := model.ChangeLogResponse{
