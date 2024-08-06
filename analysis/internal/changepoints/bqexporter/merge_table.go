@@ -25,6 +25,7 @@ import (
 
 	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/analysis/internal/config"
+	commonbq "go.chromium.org/luci/common/bq"
 )
 
 // MergeTables is the entry point of the merge-test-variant-branches cron job.
@@ -101,7 +102,7 @@ func runDMLMerge(ctx context.Context, client *bigquery.Client) error {
 
 	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*9)
 	defer cancel()
-	js, err := bqutil.WaitForJob(waitCtx, job)
+	js, err := commonbq.WaitForJob(waitCtx, job)
 	if err != nil {
 		return errors.Annotate(err, "waiting for merging to complete").Err()
 	}

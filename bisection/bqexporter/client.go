@@ -25,6 +25,7 @@ import (
 
 	bqpb "go.chromium.org/luci/bisection/proto/bq"
 	"go.chromium.org/luci/bisection/util/bqutil"
+	commonbq "go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/info"
 )
@@ -47,7 +48,7 @@ func NewClient(ctx context.Context, projectID string) (s *Client, reterr error) 
 		}
 	}()
 
-	mwClient, err := bqutil.NewWriterClient(ctx, projectID)
+	mwClient, err := commonbq.NewWriterClient(ctx, projectID)
 	if err != nil {
 		return nil, errors.Annotate(err, "create managed writer client").Err()
 	}
@@ -94,7 +95,7 @@ func (client *Client) Insert(ctx context.Context, rows []*bqpb.TestAnalysisRow) 
 		return errors.Annotate(err, "ensure schema").Err()
 	}
 	tableName := fmt.Sprintf("projects/%s/datasets/%s/tables/%s", client.projectID, bqutil.InternalDatasetID, testFailureAnalysesTableName)
-	writer := bqutil.NewWriter(client.mwClient, tableName, tableSchemaDescriptor)
+	writer := commonbq.NewWriter(client.mwClient, tableName, tableSchemaDescriptor)
 	payload := make([]proto.Message, len(rows))
 	for i, r := range rows {
 		payload[i] = r

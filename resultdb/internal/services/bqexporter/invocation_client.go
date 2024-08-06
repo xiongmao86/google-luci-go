@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 
+	commonbq "go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/resultdb/bqutil"
 	bqpb "go.chromium.org/luci/resultdb/proto/bq"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
@@ -82,7 +83,7 @@ func generateInvocationRowSchema() (schema bigquery.Schema, err error) {
 	fd, _ := descriptor.MessageDescriptorProto(&bqpb.InvocationRow{})
 	fdsp, _ := descriptor.MessageDescriptorProto(&pb.StringPair{})
 	fdset := &desc.FileDescriptorSet{File: []*desc.FileDescriptorProto{fd, fdsp}}
-	return bqutil.GenerateSchema(fdset, invRowMessage)
+	return commonbq.GenerateSchema(fdset, invRowMessage)
 }
 
 func generateInvocationRowSchemaDescriptor() (*desc.DescriptorProto, error) {
@@ -114,7 +115,7 @@ func NewInvClient(ctx context.Context, projectID string) (s *InvClient, reterr e
 		}
 	}()
 
-	mwClient, err := bqutil.NewWriterClient(ctx, projectID)
+	mwClient, err := commonbq.NewWriterClient(ctx, projectID)
 	if err != nil {
 		return nil, errors.Annotate(err, "creating managed writer client").Err()
 	}
@@ -152,7 +153,7 @@ func (c *InvClient) InsertInvocationRow(ctx context.Context, row *bqpb.Invocatio
 		return errors.Annotate(err, "ensure schema").Err()
 	}
 	tableName := fmt.Sprintf("projects/%s/datasets/%s/tables/%s", c.projectID, bqutil.InternalDatasetID, invTableName)
-	writer := bqutil.NewWriter(c.mwClient, tableName, invTableSchemaDescriptor)
+	writer := commonbq.NewWriter(c.mwClient, tableName, invTableSchemaDescriptor)
 	payload := []proto.Message{row}
 	return writer.AppendRowsWithDefaultStream(ctx, payload)
 }

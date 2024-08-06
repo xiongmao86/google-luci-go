@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/luci/analysis/internal/bqutil"
+	commonbq "go.chromium.org/luci/common/bq"
 )
 
 // UpdateChangepointTable is the entry point of the update-changepoint-table cron job.
@@ -112,7 +113,7 @@ func runCreateOrReplace(ctx context.Context, client *bigquery.Client) error {
 
 	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*9)
 	defer cancel()
-	js, err := bqutil.WaitForJob(waitCtx, job)
+	js, err := commonbq.WaitForJob(waitCtx, job)
 	if err != nil {
 		return errors.Annotate(err, "waiting for query to complete").Err()
 	}

@@ -23,8 +23,8 @@ import (
 
 	"go.chromium.org/luci/common/bq"
 
-	"go.chromium.org/luci/analysis/internal/bqutil"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
+	commonbq "go.chromium.org/luci/common/bq"
 )
 
 // tableName is the name of the exported BigQuery table.
@@ -64,5 +64,5 @@ func init() {
 func generateRowSchema() (schema bigquery.Schema, err error) {
 	fd, _ := descriptor.MessageDescriptorProto(&bqpb.FailureAttributeRow{})
 	fdset := &desc.FileDescriptorSet{File: []*desc.FileDescriptorProto{fd}}
-	return bqutil.GenerateSchema(fdset, rowMessage)
+	return commonbq.GenerateSchema(fdset, rowMessage)
 }

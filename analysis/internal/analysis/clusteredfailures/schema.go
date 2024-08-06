@@ -25,9 +25,9 @@ import (
 
 	"go.chromium.org/luci/common/bq"
 
-	"go.chromium.org/luci/analysis/internal/bqutil"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	bqutil "go.chromium.org/luci/common/bq"
 )
 
 // tableName is the name of the exported BigQuery table.
