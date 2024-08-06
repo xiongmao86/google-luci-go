@@ -34,6 +34,24 @@
       ],
       "revId": "6abb12c4945f2c72a8e5a3b1b37dad0cc7b2af08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453ae571_1817db63",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T06:28:03Z",
+      "side": 1,
+      "message": "Updated to \"go.chromium.org/luci/analysis/rpc.cluster\"",
+      "parentUuid": "03182d8b_c7cdcfce",
+      "revId": "6abb12c4945f2c72a8e5a3b1b37dad0cc7b2af08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
