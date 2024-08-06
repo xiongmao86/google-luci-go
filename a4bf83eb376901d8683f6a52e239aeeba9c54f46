@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f94c7c_bd94fa92",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-06T18:54:39Z",
+      "side": 1,
+      "message": "`srv.Context \u003d metrics.WithCustomMetrics(srv.Context)` would cause an import loop. I re-structured the code to break the loop.\n\nAs for creating Custom metrics, currently it\u0027ll only fail if the base is invalid, which should be caught by config validation.",
+      "parentUuid": "43624059_341be593",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 3
+      },
+      "revId": "a4bf83eb376901d8683f6a52e239aeeba9c54f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47ac9c3_727a5199",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-06T00:43:28Z",
       "side": 1,
       "message": "don\u0027t override `ctx`\n\nwe do not want to cancel upload of custom metrics if upload of the default metrics fails and vice versa. These are totally independent processes. errgroup cancels the context on the first error.",
+      "range": {
+        "startLine": 93,
+        "startChar": 14,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "a4bf83eb376901d8683f6a52e239aeeba9c54f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59f280e_2bc53c28",
+        "filename": "buildbucket/appengine/monitor/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-06T18:54:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47ac9c3_727a5199",
       "range": {
         "startLine": 93,
         "startChar": 14,
