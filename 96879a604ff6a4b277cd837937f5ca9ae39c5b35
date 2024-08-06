@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77f7d99f_207f6bb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T09:50:02Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "1ef94791_2c8ced1b",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "96879a604ff6a4b277cd837937f5ca9ae39c5b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e6d232b6_b67f2e21",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf87a0e_5663d16b",
+        "filename": "bisection/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T09:50:02Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "10a8491f_30089e8f",
+      "revId": "96879a604ff6a4b277cd837937f5ca9ae39c5b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d4ac87_22aed2a5",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-08-06T00:17:41Z",
       "side": 1,
       "message": "I think the RPC only allow googler currently?\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/rpc/test_variant_branches.go;l\u003d122?q\u003dBatchGetTestVariantBranch",
+      "range": {
+        "startLine": 291,
+        "startChar": 35,
+        "endLine": 291,
+        "endChar": 43
+      },
+      "revId": "96879a604ff6a4b277cd837937f5ca9ae39c5b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463086d1_055472e0",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-06T09:50:02Z",
+      "side": 1,
+      "message": "Good point. Our technical debt is hurting us here.\nWrote up go/test-variant-branch-acl-proposal so that we can ACL this properly.",
+      "parentUuid": "22d4ac87_22aed2a5",
       "range": {
         "startLine": 291,
         "startChar": 35,
