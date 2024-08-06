@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms/rulesalgorithm"
 	"go.chromium.org/luci/analysis/internal/tracing"
 	configpb "go.chromium.org/luci/analysis/proto/config"
+	commonbq "go.chromium.org/luci/common/bq"
 )
 
 // Cluster contains detailed information about a cluster, including
@@ -211,7 +212,7 @@ func (c *Client) rebuildAnalysisForDataset(ctx context.Context, dataset *bigquer
 
 	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*5)
 	defer cancel()
-	js, err := bqutil.WaitForJob(waitCtx, job)
+	js, err := commonbq.WaitForJob(waitCtx, job)
 	if err != nil {
 		return errors.Annotate(err, "waiting for cluster summary analysis to complete").Err()
 	}
