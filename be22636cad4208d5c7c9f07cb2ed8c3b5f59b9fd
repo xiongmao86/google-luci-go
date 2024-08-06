@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9c2cf1_3b264368",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:55:41Z",
+      "side": 1,
+      "message": "Did you forget an \"!\" there? (!opts.InvocationLevel)",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7acddad9_401bf1a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/bqclient.go",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "\tif !opts.InvocationLevel {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e34b934_e2f37ec9",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:55:41Z",
+      "side": 1,
+      "message": "Nits: artifacts",
+      "range": {
+        "startLine": 233,
+        "startChar": 36,
+        "endLine": 233,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3697ee1e_651c1188",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/bqclient.go",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "\t// If true, query invocation level artifacts. Otherwise, query test result level artifacts.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf72d19_2cbcc096",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:55:41Z",
+      "side": 1,
+      "message": "Nits: Perhaps rename it to `IsInvocationLevel`, so it is clearly a bool",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 16
+      },
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d5371c_f88f740b",
+        "filename": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:55:41Z",
+      "side": 1,
+      "message": "Do we want to restrict access for the whole QueryInvocationVariantArtifactGroups?\n\nMy impression was that the call is expensive, whether we have the artifact ID or not. Is it not the case\u003e",
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe4762d_ac3e2ecc",
+        "filename": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:55:41Z",
+      "side": 1,
+      "message": "In this case, should we return No Permission instead of BadRequest?",
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f063c9_6ab70e08",
+        "filename": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:55:41Z",
+      "side": 1,
+      "message": "Maybe not in this CL, but for consistency, maybe we can use\n\n`start_time: must not be later than end_time`\n\nSimilarly, below\n\n`start_time: must be within 7 days of end_time`",
+      "range": {
+        "startLine": 243,
+        "startChar": 27,
+        "endLine": 243,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51a8243d_cb3cb61c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups_test.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tSo(err, ShouldErrLike, `start_time: must not be later than end_time`)\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_invocation_variant_artifact_groups_test.go",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tSo(err, ShouldErrLike, `start_time: must be within 7 days of end_time`)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be22636cad4208d5c7c9f07cb2ed8c3b5f59b9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
