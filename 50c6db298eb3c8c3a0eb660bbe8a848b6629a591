@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51db9fb_e52893e5",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-06T08:08:45Z",
+      "side": 1,
+      "message": "`addPrefix` and `addPrefixToItems` are also defined in `groups_form.tsx`. I suggest creating a common lib with these defined and then just importing it in both.\n\nEdit: also `isGlob` and the group name and member regular expressions would be good to have as common code.",
+      "revId": "50c6db298eb3c8c3a0eb660bbe8a848b6629a591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
