@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296ceeaf_aa19a63c",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:56:11Z",
+      "side": 1,
+      "message": "Nits: IsInvocationLevel (same as the other CL)",
+      "range": {
+        "startLine": 386,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 16
+      },
+      "revId": "87a5484a7ad429cd8de691ec4370c007b5d3380b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d224fc9f_172b3b9d",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T01:56:11Z",
+      "side": 1,
+      "message": "This may be a bit confusing, given that we only read either of them. How about\n\n```\n// ReadArtifacts reads either test result artifacts or invocation level artifacts,\n// depending on opts.IsInvocationLevel\n```",
+      "range": {
+        "startLine": 400,
+        "startChar": 23,
+        "endLine": 400,
+        "endChar": 70
+      },
+      "revId": "87a5484a7ad429cd8de691ec4370c007b5d3380b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
