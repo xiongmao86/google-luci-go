@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef94791_2c8ced1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T00:17:41Z",
+      "side": 1,
+      "message": "Am I right that BatchGet only queries Spanner?",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "96879a604ff6a4b277cd837937f5ca9ae39c5b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d232b6_b67f2e21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T00:17:41Z",
+      "side": 1,
+      "message": "Thank you for fixing this 😊",
+      "revId": "96879a604ff6a4b277cd837937f5ca9ae39c5b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a8491f_30089e8f",
+        "filename": "bisection/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T00:17:41Z",
+      "side": 1,
+      "message": "I think we also need to add in https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/bisection/app.yaml;l\u003d37?q\u003dluci-analysis-project ?",
+      "revId": "96879a604ff6a4b277cd837937f5ca9ae39c5b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d4ac87_22aed2a5",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-06T00:17:41Z",
+      "side": 1,
+      "message": "I think the RPC only allow googler currently?\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/rpc/test_variant_branches.go;l\u003d122?q\u003dBatchGetTestVariantBranch",
+      "range": {
+        "startLine": 291,
+        "startChar": 35,
+        "endLine": 291,
+        "endChar": 43
+      },
+      "revId": "96879a604ff6a4b277cd837937f5ca9ae39c5b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
