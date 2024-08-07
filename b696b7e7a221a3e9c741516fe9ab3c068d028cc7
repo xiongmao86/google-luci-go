@@ -46,6 +46,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c342d225_62252c2b",
+        "filename": "common/validate/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T00:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d35eab_0679ebd5",
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7223deba_71643b8b",
@@ -83,6 +101,30 @@
           ]
         }
       ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c221b64_66ba2fe2",
+        "filename": "source_index/internal/config/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T00:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7223deba_71643b8b",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 72
+      },
       "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -148,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ffa399_3fb8419c",
+        "filename": "source_index/internal/config/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T00:07:11Z",
+      "side": 1,
+      "message": "I just so happen to find another example doing the opposite when I wrote this.\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/appengine/internal/config/config.go#94\n\nChanged to i+1. Maybe we should make it consistent.",
+      "parentUuid": "602f676c_5418dc9d",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bed4ed41_52af2d98",
@@ -189,6 +255,24 @@
           ]
         }
       ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3a56a7_d7aa5f26",
+        "filename": "source_index/internal/config/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T00:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed4ed41_52af2d98",
       "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -254,6 +338,24 @@
           ]
         }
       ],
+      "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b738151c_e40900f5",
+        "filename": "source_index/internal/config/validate_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T00:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2981bab_90b8267e",
       "revId": "b696b7e7a221a3e9c741516fe9ab3c068d028cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
