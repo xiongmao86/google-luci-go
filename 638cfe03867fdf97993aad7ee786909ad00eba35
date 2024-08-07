@@ -200,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa09858a_4d2707bd",
+        "filename": "recipe/bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-07T02:57:53Z",
+      "side": 1,
+      "message": "From https://crrev.com/c/5768034, it is 0.43s vs 0.77s and the current recipe bundling logic take 2.3s",
+      "parentUuid": "3ddf7df3_62e0f013",
+      "range": {
+        "startLine": 53,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23d47cac_b11fee74",
