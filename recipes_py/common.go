@@ -16,9 +16,17 @@ package recipespy
 
 import (
 	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+
+	"google.golang.org/protobuf/encoding/protojson"
 
 	recipepb "go.chromium.org/luci/recipes_py/proto"
 )
+
+var cfgPathSegments = []string{"infra", "config", "recipes.cfg"}
 
 // Repo represents a recipe repo.
 //
@@ -34,7 +42,46 @@ type Repo struct {
 	Spec *recipepb.RepoSpec
 }
 
+// Name is a shorthand to get the recipe repo name.
+func (r *Repo) Name() string {
+	return r.Spec.GetRepoName()
+}
+
+// CfgPathRel returns the relative path from the repo root to recipes.cfg.
+func (r Repo) CfgPathRel() string {
+	return filepath.Join(cfgPathSegments...)
+}
+
+// CfgPath returns the absolute path to recipes.cfg
+func (r Repo) CfgPath() string {
+	return filepath.Join(r.Path, r.CfgPathRel())
+}
+
 // RepoFromPath creates a recipe Repo instance from a local path.
 func RepoFromPath(path string) (*Repo, error) {
-	return nil, errors.New("implement")
+	absPath, err := filepath.Abs(path)
+	if err != nil {
+		return nil, fmt.Errorf("failed to convert repo path %q to absolute path: %w", path, err)
+	}
+	switch info, err := os.Stat(absPath); {
+	case errors.Is(err, fs.ErrNotExist):
+		return nil, fmt.Errorf("repo does not exist at path %q", path)
+	case err != nil:
+		return nil, fmt.Errorf("failed to stat repo path %q: %w", path, err)
+	case !info.IsDir():
+		return nil, fmt.Errorf("repo path %q is not a directory", path)
+	}
+
+	repo := &Repo{
+		Path: absPath,
+		Spec: &recipepb.RepoSpec{},
+	}
+	cfgContent, err := os.ReadFile(repo.CfgPath())
+	if err != nil {
+		return nil, fmt.Errorf("failed to read recipes.cfg: %w", err)
+	}
+	if err := protojson.Unmarshal(cfgContent, repo.Spec); err != nil {
+		return nil, fmt.Errorf("failed to parse recipes.cfg: %w", err)
+	}
+	return repo, nil
 }
