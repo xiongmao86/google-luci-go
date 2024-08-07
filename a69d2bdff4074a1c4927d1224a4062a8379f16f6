@@ -1,0 +1,277 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80228493_53118e82",
+        "filename": "common/bq/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T18:37:11Z",
+      "side": 1,
+      "message": "the LUCI service itself",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "96aa5758_332c855b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/client.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "// that authenticates as the LUCI service itself.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69d2bdff4074a1c4927d1224a4062a8379f16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80550176_cfd097ca",
+        "filename": "common/bq/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T18:37:11Z",
+      "side": 1,
+      "message": "small nit: NewClient is probably a more conventional name for this type of method",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34858371_18a6ef1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/client.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "// NewClient returns a new BigQuery client for use with the given GCP project,\n"
+            },
+            {
+              "path": "common/bq/client.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "func NewClient(ctx context.Context, gcpProject string) (*bigquery.Client, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69d2bdff4074a1c4927d1224a4062a8379f16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59819104_83a74c69",
+        "filename": "tree_status/internal/bqexporter/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T18:37:11Z",
+      "side": 1,
+      "message": "How does it guarantee this (how does it prevent duplicate writes?).\n\nIIRC, the committed stream type only offers this if you have stream offsets and use appropriate checkpointing (so that you don\u0027t accidentally create a second committed stream and export the row again).\n\nhttps://cloud.google.com/bigquery/docs/write-api-streaming",
+      "range": {
+        "startLine": 108,
+        "startChar": 59,
+        "endLine": 108,
+        "endChar": 94
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bdb03c3_930ad4cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "\t// We use pending stream (instead of the default stream) to ensure the exactly-once semantic. The\n\t// pending stream is a special stream that is not committed until the client calls the\n\t// FinalizeWriteStream() method.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69d2bdff4074a1c4927d1224a4062a8379f16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1a1dab_c89dde9c",
+        "filename": "tree_status/internal/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T18:37:11Z",
+      "side": 1,
+      "message": "clar: is this from the PDD? Did we calculate this from something?",
+      "range": {
+        "startLine": 33,
+        "startChar": 53,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "a69d2bdff4074a1c4927d1224a4062a8379f16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333ca9d0_197c82f2",
+        "filename": "tree_status/internal/bqexporter/schema.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T18:37:11Z",
+      "side": 1,
+      "message": "clar: For a tiny table like this, day partitioning is not necessary for performance (would probably only make performance worse), I am guessing we are using this only to simplify implementation of auto-deletion policies?\n\nMonthly partitioning with a ~30 day reduction in the expiration time (expiry is calculated from the end time of the partition) is also an option.",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82b65f49_785e7e00",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/schema.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tType:       bigquery.HourPartitioningType,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69d2bdff4074a1c4927d1224a4062a8379f16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cbe82a_0f4b1bae",
+        "filename": "tree_status/proto/bq/status_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T18:37:11Z",
+      "side": 1,
+      "message": "add trailing \u0027.\u0027?",
+      "range": {
+        "startLine": 28,
+        "startChar": 67,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca46cf03_058057b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/bq/status_row.proto",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  // Possible values: \u0027open\u0027, \u0027closed\u0027, \u0027throttled\u0027 or \u0027maintenance\u0027.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69d2bdff4074a1c4927d1224a4062a8379f16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8c4f6a_55e1e63b",
+        "filename": "tree_status/proto/bq/status_row.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-07T18:37:11Z",
+      "side": 1,
+      "message": "From a usability perspective, I think it would be better to have the project, bucket and builder available as seperate fields in a nested struct. That would simplify joining with buildbucket data in BigQuery.\n\nIf you want, that struct can also have the name field with the current format (to offer both).",
+      "fixSuggestions": [
+        {
+          "fixId": "8848bd65_8820c81f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/bq/status_row.proto",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  // The LUCI builder that caused the tree to close.\n  // Only applicable if the status is \u0027closed\u0027. If the information is not\n  // available, this will be set to an empty string.\n  Builder closing_builder \u003d 6;\n}\n\n// Represents a LUCI builder.\nmessage Builder {\n  // The LUCI project name.\n  string project \u003d 1;\n\n  // The LUCI bucket name.\n  string bucket \u003d 2;\n\n  // The LUCI builder name.\n  string builder \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69d2bdff4074a1c4927d1224a4062a8379f16f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
