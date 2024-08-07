@@ -16,6 +16,282 @@
       "message": "PTAL",
       "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8d3f3b_573e0e2c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "no, it doesn\u0027t\n\nto support \"module-scoped default\" it needs to be defined in `lucicfg.rule(defaults\u003d{...})` below and there should be some logic that merges explicitly passed `custom_metrics` with the one from defaults.",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 43
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8152c6_8f71d98f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "just `validate.list`\n\n`keys.custom_metric(custom_metric)` will do the rest (check the value is either a string or a key already).\n\nthis is to support \"inline\" declarations like\n\n```\nluci.builder(\n  ...\n  custom_metrics \u003d [\n    luci.custom_metric(...),\n    luci.custom_metric(...),\n  ]\n)\n```",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 38
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc72b676_42a31f32",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "This probably shouldn\u0027t be here. `custom_metrics` is a relation, like e.g. `triggers`. They are handled in _builder and _dynamic_builder_template directly. It is odd to add only `custom_metrics` here but leave the rest there.\n\nThe generator can discover custom metric by traversing children of the builder node.",
+      "range": {
+        "startLine": 288,
+        "startChar": 8,
+        "endLine": 288,
+        "endChar": 24
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01849098_5230f912",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "This same thing need to be added to _dynamic_builder_template otherwise builder templates can refer to undefined metrics.\n\nA test of custom metrics with luci.dynamic_builder_template wouldn\u0027t hurt either.",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 50
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c7cd37_d83801db",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/custom_metric.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "```\n`\u0027build.tags.exists(t, t.key\u003d\u003d\"os\")\u0027`\n```\n\n(same for all other CEL snippets)\n\nWe want them to be rendered as code in Markdown and we want to avoid excessive escaping of \"",
+      "range": {
+        "startLine": 41,
+        "startChar": 51,
+        "endLine": 41,
+        "endChar": 88
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8830f3fd_22316679",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/custom_metric.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "add \"Required\". Its used by the doc generator to know if the argument is required or not.",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22ff1b7_fa7b4cab",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/custom_metric.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "This will be an issue.\n\nIIUC, we allow multiple custom metics (with different predicates) that all use the same metric name (to be applied to different builders). There can be only one node with a given key in the graph.\n\nEither we need to introduce a way to assign custom names to metric nodes:\n\n```\nluci.custom_metric(\n  name \u003d \"release-builders-age\",\n  metric \u003d \"/chrome/infra/...\",\n  predicates \u003d [...]\n)\n\nluci.builder(\n  ...\n  custom_metrics \u003d [\"release-builders-age\"],\n)\n```\n\nOr downgrade custom_metric from being a rule and a node in the graph to just being a struct (and require such structs to be passed by value to luci.builder).",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77bce68_4d99180c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/dynamic_builder_template.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "This is all wrong, luci.dynamic_builder_template doesn\u0027t have any module-scoped defaults at all (there\u0027s no `defaults` in luci.rule call below).",
+      "range": {
+        "startLine": 86,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9297bb_379a3294",
+        "filename": "lucicfg/testdata/errors/builder_use_undefined_custom_metric.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "Is that correct? I don\u0027t think Monarch metrics can end with \"/\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d12152_1cd9c64f",
+        "filename": "lucicfg/testdata/errors/custom_metric_without_predicates.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "This is not how other errors look like. Add \"predicates \u003d None\" to _custom_metrics definition, then the error will start looking like other errors.\n\n(This was originally done because IIRC Starlark didn\u0027t print argument name in the error messages, and also _custom_metrics is confusing).",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 82
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c64ac68_01fbf6fa",
+        "filename": "lucicfg/testdata/errors/duplicated_custom_metrics.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "Should it be though?\n\nWhat if I want to have two different builders report the same metric, but using different predicates?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee15ea57_83970b7d",
+        "filename": "lucicfg/testdata/misc/custom_metrics.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-07T16:40:57Z",
+      "side": 1,
+      "message": "this is not essential for this test",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "cb62b05cfe20dcc13b4d402d2def98c7efacca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
