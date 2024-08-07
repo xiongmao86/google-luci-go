@@ -57,6 +57,7 @@
 {{ $native := Symbol "@stdlib//native_doc.star" "" }}
 {{ $json := Symbol "@stdlib//json_doc.star" "json" }}
 {{ $proto := Symbol "@stdlib//proto_doc.star" "proto" }}
+{{ $custom_metric := Symbol "@stdlib//builtins.star" "custom_metric" }}
 
 {{/*
   Some symbols referenced from the non-generated portion of the doc below.
@@ -608,6 +609,9 @@ Similarly some roles can be assigned to individual users, other only to groups.
 
 ## CQ  {#cq-doc}
 {{template "gen-funcs-doc" $cq}}
+
+## Custom metric
+{{template "gen-funcs-doc" $custom_metric}}
 
 ## Built-in constants and functions
 
