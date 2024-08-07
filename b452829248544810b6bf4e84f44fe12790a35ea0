@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a46bd9_4b888716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-07T05:52:10Z",
+      "side": 1,
+      "message": "Which formatter are you using. go/chip-203 recommends ESLint with Prettier - you should be able to install that as a plugin to VSCode. Probably best to do it in a separate CL though.",
+      "revId": "b452829248544810b6bf4e84f44fe12790a35ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
