@@ -540,6 +540,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "701df027_f505d81e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-07T02:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4f1a9e0_c4896e09",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fab206f_e5909649",
@@ -635,6 +659,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "617d17ac_579f635e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-07T02:25:34Z",
+      "side": 1,
+      "message": "removed the state tracking.",
+      "parentUuid": "3c2fcac4_97df29f9",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07130a75_a40682cf",
@@ -696,6 +744,30 @@
       "side": 1,
       "message": "I think it\u0027s better to store\n1. the artifact ID, and\n2. whether the artifact is an inv-level artifact or not.\n\nTest result artifact\u0027s name contains the invocation ID, test ID, and result ID, which can be incredibly long. And the those identifiers are already stored in the URLs to identify the test verdict/result.",
       "parentUuid": "49c49440_5e7f9f6c",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "32bae37103a8498bcb55f441067e28690e233c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6928a5ea_958824b8",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-07T02:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f176f3e_6f4ab906",
       "range": {
         "startLine": 56,
         "startChar": 10,
