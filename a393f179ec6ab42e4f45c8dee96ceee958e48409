@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381f8bd7_3336adf0",
+        "filename": "source_index/proto/v1/source_index.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T06:52:36Z",
+      "side": 1,
+      "message": "This will be quite arbitrary for now.\nWe don\u0027t want to provide any guarantee and the caller should not rely on this.\n\nWe don\u0027t expect this to happen normally. We can investigate how to handle this properly in the future.",
+      "parentUuid": "7b0e637a_1b57e02e",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 29,
+        "endChar": 63
+      },
+      "revId": "a393f179ec6ab42e4f45c8dee96ceee958e48409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "399e5a47_1e1afaf1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-07T06:32:41Z",
       "side": 1,
       "message": "I think this does not fully follow https://google.aip.dev/131.\n\nMaybe we can rename this to QueryCommitHash?",
+      "range": {
+        "startLine": 30,
+        "startChar": 51,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "a393f179ec6ab42e4f45c8dee96ceee958e48409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfb2309_94d07c98",
+        "filename": "source_index/proto/v1/source_index.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T06:52:36Z",
+      "side": 1,
+      "message": "renamed.",
+      "parentUuid": "399e5a47_1e1afaf1",
       "range": {
         "startLine": 30,
         "startChar": 51,
@@ -84,6 +132,30 @@
           ]
         }
       ],
+      "revId": "a393f179ec6ab42e4f45c8dee96ceee958e48409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdd0ef5_fb3326bb",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T06:52:36Z",
+      "side": 1,
+      "message": "oops. fixed.",
+      "parentUuid": "32ebe57c_83ad9dbd",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 12
+      },
       "revId": "a393f179ec6ab42e4f45c8dee96ceee958e48409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
