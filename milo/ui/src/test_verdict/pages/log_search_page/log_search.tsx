@@ -15,13 +15,10 @@
 import { Alert, Box, Button, styled } from '@mui/material';
 import { DateTime } from 'luxon';
 import { useState, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 
-import {
-  emptyPageTokenUpdater,
-  usePagerContext,
-} from '@/common/components/params_pager';
+import { AppRoutedTab, AppRoutedTabs } from '@/common/components/routed_tabs';
 import { TimeRangeSelector } from '@/common/components/time_range_selector';
-import { getAbsoluteStartEndTime } from '@/common/components/time_range_selector';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
 import {
@@ -29,10 +26,8 @@ import {
   EXACT_MATCH_OPTION,
   REGEX_MATCH_OPTION,
 } from './constants';
-import { FormData, CompleteFormToSearch } from './form_data';
-import { LogListDialog } from './log_list_dialog';
-import { LogTable } from './log_table';
-import { LogGroupListStateProvider } from './providers';
+import { FormData, parseSearchParam } from './form_data';
+import { CurrentTimeProvider, LogGroupListStateProvider } from './providers';
 import { SelectTextField } from './select_text_field';
 const FormContainer = styled(Box)`
   margin: 10px;
@@ -58,48 +53,18 @@ function searchParamUpdater(newFormData: FormData) {
   };
 }
 
-const emptyForm: FormData = {
-  testIDStr: '',
-  isTestIDStrPrefix: false,
-  artifactIDStr: '',
-  isArtifactIDStrPrefix: false,
-  searchStr: '',
-  isSearchStrRegex: false,
-};
-
-function parseSearchParam(searchParams: URLSearchParams): FormData {
-  const urlParam: FormData = JSON.parse(searchParams.get('filter') || '{}');
-  return {
-    ...emptyForm,
-    ...urlParam,
-  };
-}
-
-export interface LogSearchProps {
-  readonly project: string;
-}
-
 // TODO(@beining) :
 // * implement some validation before sending request.
-export function LogSearch({ project }: LogSearchProps) {
-  const pagerCtx = usePagerContext({
-    pageSizeOptions: [10, 20, 50, 100],
-    defaultPageSize: 10,
-  });
+export function LogSearch() {
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [pendingForm, setPendingForm] = useState<FormData>(
     parseSearchParam(searchParams),
   );
-  // formToSearch is not initialized with filters from the URL parameters.
-  // This is because we only want to initiate a search when user click the search button.
-  // Search can be expensive, we should encourage checking the filters before searching.
-  const [formToSearch, setFormToSearch] = useState<CompleteFormToSearch>();
+
   // Persist current time between re-render, so that anchor for relative time calculation is consistent.
+  // This helps cache log search queries.
   const nowRef = useRef(DateTime.now().toUTC());
-  const { startTime, endTime } = getAbsoluteStartEndTime(
-    searchParams,
-    nowRef.current,
-  );
   return (
     <>
       <FormContainer>
@@ -182,9 +147,7 @@ export function LogSearch({ project }: LogSearchProps) {
           size="small"
           variant="contained"
           onClick={() => {
-            setFormToSearch({ ...pendingForm, startTime, endTime });
             setSearchParams(searchParamUpdater(pendingForm));
-            setSearchParams(emptyPageTokenUpdater(pagerCtx));
           }}
         >
           Search
@@ -196,16 +159,20 @@ export function LogSearch({ project }: LogSearchProps) {
         </Alert>
       )}
       <LogGroupListStateProvider>
-        {formToSearch && (
-          <>
-            <LogTable
-              project={project}
-              pagerCtx={pagerCtx}
-              form={formToSearch}
+        <CurrentTimeProvider now={nowRef.current}>
+          <AppRoutedTabs>
+            <AppRoutedTab
+              label="Test result logs"
+              value="test-logs"
+              to={`test-logs${location.search}`}
             />
-            <LogListDialog project={project} form={formToSearch} />
-          </>
-        )}
+            <AppRoutedTab
+              label="Shared logs"
+              value="shared-logs"
+              to={`shared-logs${location.search}`}
+            />
+          </AppRoutedTabs>
+        </CurrentTimeProvider>
       </LogGroupListStateProvider>
     </>
   );

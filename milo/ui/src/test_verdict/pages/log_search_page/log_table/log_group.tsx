@@ -18,11 +18,15 @@ import {
   AspectRatio,
 } from '@mui/icons-material';
 import { Box, Link, Button, styled } from '@mui/material';
+import { ReactNode } from 'react';
 
 import { getTestHistoryURLPath } from '@/common/tools/url_utils';
-import { OutputQueryTestVariantArtifactGroupsResponse_MatchGroup } from '@/test_verdict/types';
+import {
+  OutputQueryTestVariantArtifactGroupsResponse_MatchGroup,
+  OutputQueryInvocationVariantArtifactGroupsResponse_MatchGroup,
+} from '@/test_verdict/types';
 
-import { useLogGroupListDispatch } from '../contexts';
+import { useLogGroupListDispatch, Action } from '../contexts';
 import { LogSnippetRow } from '../log_snippet_row';
 import { VariantLine } from '../variant_line';
 
@@ -46,56 +50,109 @@ const ExpandableRowDiv = styled(Box)`
   gap: 5px;
 `;
 
-interface LogGroupProps {
+interface InvocationLogGroupProps {
+  readonly project: string;
+  readonly group: OutputQueryInvocationVariantArtifactGroupsResponse_MatchGroup;
+}
+
+export function InvocationLogGroup({ group }: InvocationLogGroupProps) {
+  const { variantUnion, variantUnionHash, artifactId } = group;
+  return (
+    <LogGroupBase
+      dialogAction={{
+        type: 'showInvocationLogGroupList',
+        logGroupIdentifer: {
+          variantUnion,
+          variantUnionHash,
+          artifactID: artifactId,
+        },
+      }}
+      group={group}
+      groupHeader={
+        <>
+          <Box>{variantUnion && <VariantLine variant={variantUnion} />}</Box>
+          <ArrowForwardIos sx={{ fontSize: '14px' }} />
+          {artifactId}
+        </>
+      }
+    />
+  );
+}
+
+interface TestLogGroupProps {
   readonly project: string;
   readonly group: OutputQueryTestVariantArtifactGroupsResponse_MatchGroup;
 }
 
-export function LogGroup({ project, group }: LogGroupProps) {
-  const { testId, variant, variantHash, artifactId, artifacts, matchingCount } =
-    group;
+export function TestLogGroup({ project, group }: TestLogGroupProps) {
+  const { testId, variant, variantHash, artifactId } = group;
+  return (
+    <LogGroupBase
+      dialogAction={{
+        type: 'showTestLogGroupList',
+        logGroupIdentifer: {
+          testID: testId,
+          variantHash,
+          variant,
+          artifactID: artifactId,
+        },
+      }}
+      group={group}
+      groupHeader={
+        <>
+          <Link
+            href={getTestHistoryURLPath(project, testId)}
+            color="inherit"
+            underline="hover"
+            target="_blank"
+            rel="noopenner"
+          >
+            {testId}
+          </Link>
+          <ArrowForwardIos sx={{ fontSize: '14px' }} />
+          <Box>{variant && <VariantLine variant={variant} />}</Box>
+          <ArrowForwardIos sx={{ fontSize: '14px' }} />
+          {artifactId}
+        </>
+      }
+    />
+  );
+}
+
+interface LogGroupBaseProps {
+  readonly groupHeader: ReactNode;
+  readonly group:
+    | OutputQueryTestVariantArtifactGroupsResponse_MatchGroup
+    | OutputQueryInvocationVariantArtifactGroupsResponse_MatchGroup;
+  readonly dialogAction: Action;
+}
+
+function LogGroupBase({
+  groupHeader: groupIdentifierHeader,
+  group,
+  dialogAction,
+}: LogGroupBaseProps) {
+  const { artifacts, matchingCount } = group;
   const dispatch = useLogGroupListDispatch();
 
   return (
     <>
       <LogGroupHeaderDiv>
         <InsertDriveFile color="action" sx={{ fontSize: '17px' }} />
-        <Link
-          href={getTestHistoryURLPath(project, testId)}
-          color="inherit"
-          underline="hover"
-          target="_blank"
-          rel="noopenner"
-        >
-          {testId}
-        </Link>
-        <ArrowForwardIos sx={{ fontSize: '14px' }} />
-        <Box>{variant && <VariantLine variant={variant} />}</Box>
-        <ArrowForwardIos sx={{ fontSize: '14px' }} />
-        {artifactId}
+        {groupIdentifierHeader}
       </LogGroupHeaderDiv>
       {artifacts.map((a) => (
         <LogSnippetRow artifact={a} key={a.name} />
       ))}
       {matchingCount - artifacts.length > 0 && (
         <Button
-          onClick={() =>
-            dispatch({
-              type: 'showLogGroupList',
-              logGroupIdentifer: {
-                testID: testId,
-                variantHash,
-                variant,
-                artifactID: artifactId,
-              },
-            })
-          }
+          onClick={() => dispatch(dialogAction)}
           sx={{ width: '100%', textTransform: 'none', fontSize: 'inherit' }}
         >
           <ExpandableRowDiv>
             <AspectRatio sx={{ fontSize: '15px' }} />
             Show {matchingCount - artifacts.length} more matching log for this
-            test varaint artifact
+            group
           </ExpandableRowDiv>
         </Button>
       )}

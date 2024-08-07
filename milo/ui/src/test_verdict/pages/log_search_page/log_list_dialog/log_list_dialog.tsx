@@ -14,25 +14,136 @@
 
 import { Close } from '@mui/icons-material';
 import { Box, Dialog, DialogContent, DialogTitle } from '@mui/material';
+import { DateTime } from 'luxon';
+import { ReactNode } from 'react';
 
 import { useLogGroupListDispatch, useLogGroupListState } from '../contexts';
-import { CompleteFormToSearch, FormData } from '../form_data';
+import { FormData } from '../form_data';
 import { VariantLine } from '../variant_line';
 
-import { LogList } from './log_list';
+import { TestLogList, InvocationLogList } from './log_list';
 
-export interface LogListDialogProps {
+export interface InvocationLogListDialogProps {
   readonly project: string;
-  readonly form: CompleteFormToSearch;
+  readonly form: FormData;
+  readonly startTime: DateTime;
+  readonly endTime: DateTime;
 }
 
-export function LogListDialog({ project, form }: LogListDialogProps) {
-  const dispatch = useLogGroupListDispatch();
+export function InvocationLogListDialog({
+  project,
+  form,
+  startTime,
+  endTime,
+}: InvocationLogListDialogProps) {
   const state = useLogGroupListState();
-  const { logGroupIdentifer } = state;
-  if (!logGroupIdentifer) {
+  const { invocationLogGroupIdentifier } = state;
+  if (!invocationLogGroupIdentifier) {
     return <></>;
   }
+  const { variantUnion, artifactID } = invocationLogGroupIdentifier;
+  return (
+    <LogListDialogBase
+      dialogHeader={
+        <table>
+          <tbody>
+            <tr>
+              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
+                Variant union:
+              </td>
+              <td css={{ fontWeight: 400 }}>
+                {variantUnion && <VariantLine variant={variantUnion} />}
+              </td>
+            </tr>
+            <tr>
+              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
+                Log file:
+              </td>
+              <td css={{ fontWeight: 400 }}>{artifactID}</td>
+            </tr>
+          </tbody>
+        </table>
+      }
+      logList={
+        <InvocationLogList
+          project={project}
+          logGroupIdentifer={invocationLogGroupIdentifier}
+          searchString={FormData.getSearchString(form)}
+          startTime={startTime.toString()}
+          endTime={endTime.toString()}
+        />
+      }
+    />
+  );
+}
+
+export interface TestLogListDialogProps {
+  readonly project: string;
+  readonly form: FormData;
+  readonly startTime: DateTime;
+  readonly endTime: DateTime;
+}
+
+export function TestLogListDialog({
+  project,
+  form,
+  startTime,
+  endTime,
+}: TestLogListDialogProps) {
+  const state = useLogGroupListState();
+  const { testLogGroupIdentifier } = state;
+  if (!testLogGroupIdentifier) {
+    return <></>;
+  }
+  const { testID, variant, artifactID } = testLogGroupIdentifier;
+  return (
+    <LogListDialogBase
+      dialogHeader={
+        <table>
+          <tbody>
+            <tr>
+              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
+                Test ID:
+              </td>
+              <td css={{ fontWeight: 400 }}>{testID}</td>
+            </tr>
+            <tr>
+              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
+                Variant:
+              </td>
+              <td css={{ fontWeight: 400 }}>
+                {variant && <VariantLine variant={variant} />}
+              </td>
+            </tr>
+            <tr>
+              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
+                Log file:
+              </td>
+              <td css={{ fontWeight: 400 }}>{artifactID}</td>
+            </tr>
+          </tbody>
+        </table>
+      }
+      logList={
+        <TestLogList
+          project={project}
+          logGroupIdentifer={testLogGroupIdentifier}
+          searchString={FormData.getSearchString(form)}
+          startTime={startTime.toString()}
+          endTime={endTime.toString()}
+        />
+      }
+    />
+  );
+}
+
+interface LogListDialogBaseProps {
+  readonly dialogHeader: ReactNode;
+  readonly logList: ReactNode;
+}
+
+function LogListDialogBase({ dialogHeader, logList }: LogListDialogBaseProps) {
+  const dispatch = useLogGroupListDispatch();
 
   return (
     <Dialog
@@ -65,32 +176,7 @@ export function LogListDialog({ project, form }: LogListDialogProps) {
           fontSize: '16px',
         }}
       >
-        <table>
-          <tbody>
-            <tr>
-              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
-                Test ID:
-              </td>
-              <td css={{ fontWeight: 400 }}>{logGroupIdentifer.testID}</td>
-            </tr>
-            <tr>
-              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
-                Variant:
-              </td>
-              <td css={{ fontWeight: 400 }}>
-                {logGroupIdentifer.variant && (
-                  <VariantLine variant={logGroupIdentifer.variant} />
-                )}
-              </td>
-            </tr>
-            <tr>
-              <td width="1px" style={{ whiteSpace: 'nowrap' }}>
-                Log file:
-              </td>
-              <td css={{ fontWeight: 400 }}>{logGroupIdentifer.artifactID}</td>
-            </tr>
-          </tbody>
-        </table>
+        {dialogHeader}
         <Box
           title="press esc to close the log group overlay"
           onClick={() => dispatch({ type: 'dismiss' })}
@@ -105,15 +191,7 @@ export function LogListDialog({ project, form }: LogListDialogProps) {
           />
         </Box>
       </DialogTitle>
-      <DialogContent>
-        <LogList
-          project={project}
-          logGroupIdentifer={logGroupIdentifer}
-          searchString={FormData.getSearchString(form)}
-          startTime={form.startTime ? form.startTime.toString() : ''}
-          endTime={form.endTime ? form.endTime.toString() : ''}
-        />
-      </DialogContent>
+      <DialogContent>{logList}</DialogContent>
     </Dialog>
   );
 }
