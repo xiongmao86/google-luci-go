@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399e5a47_1e1afaf1",
+        "filename": "source_index/proto/v1/source_index.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-07T06:32:41Z",
+      "side": 1,
+      "message": "I think this does not fully follow https://google.aip.dev/131.\n\nMaybe we can rename this to QueryCommitHash?",
+      "range": {
+        "startLine": 30,
+        "startChar": 51,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "a393f179ec6ab42e4f45c8dee96ceee958e48409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ebe57c_83ad9dbd",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-07T06:32:41Z",
+      "side": 1,
+      "message": "Nits: `GetCommitHash retrieves...`",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a96abd46_0f591b02",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/rpc/source_index.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "// GetCommitHash retrieves the commit hash for a given file path and revision.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a393f179ec6ab42e4f45c8dee96ceee958e48409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
