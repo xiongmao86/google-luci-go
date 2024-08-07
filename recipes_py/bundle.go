@@ -21,10 +21,18 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 
+	"github.com/bmatcuk/doublestar"
+	"github.com/go-git/go-billy/v5/osfs"
+	"github.com/go-git/go-git/v5"
+	"github.com/go-git/go-git/v5/plumbing/format/gitattributes"
+	"github.com/go-git/go-git/v5/plumbing/format/gitignore"
+
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/system/filesystem"
 )
 
@@ -92,18 +100,19 @@ func Bundle(ctx context.Context, repoPath string, dest string, overrides map[str
 	if dest, err = prepareDestDir(ctx, dest); err != nil {
 		return err
 	}
-	for _, repo := range append([]*Repo{mainRepo}, depRepos...) {
-		if err := exportRepo(ctx, repo, dest); err != nil {
-			return err
+	if err := parallel.FanOutIn(func(workC chan<- func() error) {
+		for _, repo := range append([]*Repo{mainRepo}, depRepos...) {
+			workC <- func() error {
+				return exportRepo(ctx, repo, dest)
+			}
 		}
-	}
-	if err := exportProtos(mainRepo, dest); err != nil {
-		return nil
-	}
-	if err := prepareScripts(mainRepo, depRepos, dest); err != nil {
+	}); err != nil {
 		return err
 	}
-	return nil
+	if err := exportProtos(mainRepo, dest); err != nil {
+		return err
+	}
+	return prepareScripts(mainRepo, depRepos, dest)
 }
 
 // calculateDepRepos creates the dep Repos from .recipe_deps directory or
@@ -158,7 +167,95 @@ func prepareDestDir(ctx context.Context, dest string) (string, error) {
 
 // exportRepo packages the repo to the provided dest.
 func exportRepo(ctx context.Context, repo *Repo, dest string) error {
-	return errors.New("implement")
+	bundleDest := filepath.Join(dest, repo.Name())
+	logging.Infof(ctx, "bundling repo %q to %s", repo.Name(), bundleDest)
+	files, err := computeFilesToBundle(repo)
+	if err != nil {
+		return err
+	}
+	for _, f := range files {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(bundleDest, f)), 0755); err != nil {
+			return fmt.Errorf("failed to create dir: %w", err)
+		}
+	}
+	return parallel.WorkPool(runtime.NumCPU(), func(workC chan<- func() error) {
+		for _, f := range files {
+			workC <- func() error {
+				src := filepath.Join(repo.Path, f)
+				info, err := os.Stat(src)
+				if err != nil {
+					return err
+				}
+				logging.Debugf(ctx, "bundling file %q in repo %q to %s", f, repo.Name(), bundleDest)
+				if err := filesystem.Copy(filepath.Join(bundleDest, f), src, info.Mode().Perm()); err != nil {
+					return fmt.Errorf("failed to copy the file %s: %w", f, err)
+				}
+				return nil
+			}
+		}
+	})
+}
+
+func computeFilesToBundle(repo *Repo) ([]string, error) {
+	bi, err := mkBundleInclusion(repo)
+	if err != nil {
+		return nil, err
+	}
+	var bundleFiles []string
+	switch gitRepo, err := git.PlainOpen(repo.Path); {
+	case errors.Is(err, git.ErrRepositoryNotExists):
+		// Not a git repo. Fallback to filesystem walk
+		ignorePatterns, err := gitignore.ReadPatterns(osfs.New(repo.Path), nil)
+		if err != nil {
+			return nil, err
+		}
+		gitIgnoreMatcher := gitignore.NewMatcher(ignorePatterns)
+		err = filepath.WalkDir(repo.Path, func(path string, d fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			path, err = filepath.Rel(repo.Path, path)
+			if err != nil {
+				return fmt.Errorf("failed to compute relative path of %s for base path %s: %w", path, repo.Path, err)
+			}
+
+			switch ignored := gitIgnoreMatcher.Match(strings.Split(path, string(filepath.Separator)), d.IsDir()); {
+			case ignored && d.IsDir():
+				return filepath.SkipDir // not bundling anything in this dir
+			case ignored:
+				return nil
+			case d.IsDir():
+				return nil
+			}
+
+			switch shouldInclude, err := bi.shouldInclude(path); {
+			case err != nil:
+				return err
+			case shouldInclude:
+				bundleFiles = append(bundleFiles, path)
+			}
+			return nil
+		})
+		if err != nil {
+			return nil, err
+		}
+	case err != nil:
+		return nil, fmt.Errorf("failed to open git repo at %q: %w", repo.Path, err)
+	default:
+		index, err := gitRepo.Storer.Index()
+		if err != nil {
+			return nil, fmt.Errorf("failed to access the git index: %w", err)
+		}
+		for _, ent := range index.Entries {
+			switch shouldInclude, err := bi.shouldInclude(ent.Name); {
+			case err != nil:
+				return nil, err
+			case shouldInclude:
+				bundleFiles = append(bundleFiles, ent.Name)
+			}
+		}
+	}
+	return bundleFiles, nil
 }
 
 // exportProtos copies the proto files of the given repo to the provided dest.
@@ -169,4 +266,75 @@ func exportProtos(repo *Repo, dest string) error {
 // prepareScripts creates entrypoint scripts for various platforms.
 func prepareScripts(main *Repo, deps []*Repo, dest string) error {
 	return errors.New("implement")
+}
+
+const recipesAttrName = "recipes"
+
+// bundleInclusion helps decide whether a file in recipe should be included in
+// in the final bundle.
+type bundleInclusion struct {
+	gitAttrMatcher gitattributes.Matcher
+	cfgPath        string
+	patterns       []string
+}
+
+func mkBundleInclusion(repo *Repo) (*bundleInclusion, error) {
+	fs := osfs.New(repo.Path)
+	rawMatchAttrs, err := gitattributes.ReadPatterns(fs, nil)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read git attributes: %w", err)
+	}
+
+	// Only keep the attributes for recipes
+	recipesMatchAttrs := rawMatchAttrs[:0]
+	for _, ma := range rawMatchAttrs {
+		for _, attr := range ma.Attributes {
+			if attr.Name() == recipesAttrName {
+				recipesMatchAttrs = append(recipesMatchAttrs, ma)
+			}
+		}
+	}
+	recipeRootPath := repo.RecipesRootPathRel()
+	bi := &bundleInclusion{
+		gitAttrMatcher: gitattributes.NewMatcher(recipesMatchAttrs),
+		cfgPath:        repo.CfgPathRel(),
+		patterns: []string{
+			// all the recipes stuff
+			filepath.ToSlash(filepath.Join(recipeRootPath, "recipes", "**", "*")),
+			// all the recipe_modules stuff
+			filepath.ToSlash(filepath.Join(recipeRootPath, "recipe_modules", "**", "*")),
+			// all the protos in recipe_proto
+			filepath.ToSlash(filepath.Join(recipeRootPath, "recipe_proto", "**", "*.proto")),
+		},
+	}
+	return bi, nil
+}
+
+func (bi *bundleInclusion) shouldInclude(path string) (bool, error) {
+	// exclude all the json expectations
+	if filepath.Ext(path) == ".json" && strings.HasSuffix(filepath.Dir(path), ".expected") {
+		return false, nil
+	}
+	if path == bi.cfgPath {
+		return true, nil // always keep recipes.cfg
+	}
+	match, _ := bi.gitAttrMatcher.Match(strings.Split(path, string(filepath.Separator)), []string{recipesAttrName})
+	switch attr, ok := match[recipesAttrName]; {
+	case !ok:
+	case attr.IsSet():
+		return true, nil
+	case attr.IsUnset():
+		return false, nil
+	}
+
+	slashPath := filepath.ToSlash(path)
+	for _, pat := range bi.patterns {
+		switch matched, err := doublestar.Match(pat, slashPath); {
+		case err != nil:
+			return false, err
+		case matched:
+			return true, nil
+		}
+	}
+	return false, nil
 }
