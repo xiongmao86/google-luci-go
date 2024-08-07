@@ -1467,6 +1467,7 @@ luci.builder(
     triggered_by = None,
     notifies = None,
     contact_team_email = None,
+    custom_metrics = None,
 )
 ```
 
@@ -1556,6 +1557,7 @@ Buildbucket.
 * **triggered_by**: builders or pollers this builder is triggered by.
 * **notifies**: list of [luci.notifier(...)](#luci.notifier) or [luci.tree_closer(...)](#luci.tree-closer) the builder notifies when it changes its status. This relation can also be defined via `notified_by` field in [luci.notifier(...)](#luci.notifier) or [luci.tree_closer(...)](#luci.tree-closer).
 * **contact_team_email**: the owning team's contact email. This team is responsible for fixing any builder health issues (see BuilderConfig.ContactTeamEmail).
+* **custom_metrics**: names of the custom metrics defined via luci.custom_metric(...).
 
 
 
@@ -2730,6 +2732,7 @@ luci.dynamic_builder_template(
     backend = None,
     backend_alt = None,
     contact_team_email = None,
+    custom_metrics = None,
 )
 ```
 
@@ -2758,6 +2761,7 @@ Defines a dynamic builder template for a dynamic bucket.
 * **backend**: the name of the task backend defined via [luci.task_backend(...)](#luci.task-backend). Supports the module-scoped default.
 * **backend_alt**: the name of the alternative task backend defined via [luci.task_backend(...)](#luci.task-backend). Supports the module-scoped default.
 * **contact_team_email**: the owning team's contact email. This team is responsible for fixing any builder health issues (see BuilderConfig.ContactTeamEmail).
+* **custom_metrics**: names of the custom metrics defined via luci.custom_metric(...).
 
 
 
