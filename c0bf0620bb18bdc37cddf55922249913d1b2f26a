@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e4d485_ec1d24ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-07T04:39:02Z",
+      "side": 1,
+      "message": "yes the workaround works.",
+      "parentUuid": "e95945bb_0dac0a32",
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce949842_7b7fc25e",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-07T02:45:16Z",
       "side": 1,
       "message": "optional nit: in `\u003ctext-artifact /\u003e` tag, we use inv-level to indicate whether the artifact is an invocation level artifact or result level artifact.\nMaybe we can do the same here.\nJust use an `invLevelArtifact` boolean flag in the URL.",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a13dbd2_a537e3f0",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-07T04:39:02Z",
+      "side": 1,
+      "message": "I will do this in a follow up.",
+      "parentUuid": "ce949842_7b7fc25e",
       "range": {
         "startLine": 25,
         "startChar": 12,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a7ef83_027a0c11",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-07T04:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2d6f94_5f0239d5",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e852064e_6f388456",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-08-07T02:45:16Z",
       "side": 1,
       "message": "```suggestion\n  const artifacts \u003d selectedArtifactSourceParam \u003d\u003d\u003d \u0027invocation\u0027 ? invArtifacts : resultArtifacts;\n  const artifact \u003d artifacts.find(\n    (artifact) \u003d\u003e artifact.artifactId \u003d\u003d\u003d selectedArtifactParam,\n  ) || null;\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042546f2_4380995e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-07T04:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e852064e_6f388456",
       "range": {
         "startLine": 65,
         "startChar": 2,
