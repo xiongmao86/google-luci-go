@@ -13,23 +13,20 @@
 // limitations under the License.
 
 import { MiloInternalClientImpl } from '@/proto/go.chromium.org/luci/milo/proto/v1/rpc.pb';
+import { BatchedMiloInternalClientImpl } from '@/proto_utils/batched_milo_internal_client';
 
 import { usePrpcServiceClient } from './prpc_query';
 
 export function useMiloInternalClient() {
-  // Only use HTTP with local development servers hosted
-  // on the same machine and where the page is loaded over
-  // HTTP.
-  const host = SETTINGS.milo.host;
-  const isLoopback =
-    host === 'localhost' ||
-    host.startsWith('localhost:') ||
-    host === '127.0.0.1' ||
-    host.startsWith('127.0.0.1:');
-  const useInsecure = isLoopback && document.location.protocol === 'http:';
   return usePrpcServiceClient({
-    host: host,
-    insecure: useInsecure,
+    host: SETTINGS.milo.host,
     ClientImpl: MiloInternalClientImpl,
+  });
+}
+
+export function useBatchedMiloInternalClient() {
+  return usePrpcServiceClient({
+    host: SETTINGS.milo.host,
+    ClientImpl: BatchedMiloInternalClientImpl,
   });
 }
