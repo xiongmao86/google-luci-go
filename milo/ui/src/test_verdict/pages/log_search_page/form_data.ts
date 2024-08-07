@@ -13,11 +13,14 @@
 // limitations under the License.
 
 import { DateTime } from 'luxon';
+import { useContext } from 'react';
 
 import {
   ArtifactContentMatcher,
   IDMatcher,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
+
+import { FormCtx } from './form_provider';
 
 /**
  * FormData represent fields directly managed by the <LogSearch />.
@@ -31,6 +34,23 @@ export interface FormData {
   isSearchStrRegex: boolean;
 }
 
+const emptyForm: FormData = {
+  testIDStr: '',
+  isTestIDStrPrefix: false,
+  artifactIDStr: '',
+  isArtifactIDStrPrefix: false,
+  searchStr: '',
+  isSearchStrRegex: false,
+};
+
+export function parseSearchParam(searchParams: URLSearchParams): FormData {
+  const urlParam: FormData = JSON.parse(searchParams.get('filter') || '{}');
+  return {
+    ...emptyForm,
+    ...urlParam,
+  };
+}
+
 /**
  * CompleteFormToSearch represent all fields that can be used for searching artifacts.
  * startTime and endTime are not directly managed by <LogSearch />,
@@ -39,6 +59,14 @@ export interface FormData {
 export interface CompleteFormToSearch extends FormData {
   startTime: DateTime | null;
   endTime: DateTime | null;
+}
+
+export function useForm() {
+  const ctx = useContext(FormCtx);
+  if (ctx === null) {
+    throw new Error('useForm can only be used in a FormContextProvider');
+  }
+  return ctx;
 }
 
 export const FormData = {

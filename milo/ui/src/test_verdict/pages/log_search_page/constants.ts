@@ -15,3 +15,8 @@
 export const PREFIX_MATCH_OPTION = 'Has prefix:';
 export const EXACT_MATCH_OPTION = 'Exact equal:';
 export const REGEX_MATCH_OPTION = 'Regex match:';
+
+export enum LogTabs {
+  RESULT_LOG = 'Test result logs',
+  INVOCATION_LOG = 'Shared logs',
+}
