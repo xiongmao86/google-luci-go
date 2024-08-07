@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95945bb_0dac0a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T02:45:16Z",
+      "side": 1,
+      "message": "LGTM if you have confirmed the workaround works.",
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce949842_7b7fc25e",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T02:45:16Z",
+      "side": 1,
+      "message": "optional nit: in `\u003ctext-artifact /\u003e` tag, we use inv-level to indicate whether the artifact is an invocation level artifact or result level artifact.\nMaybe we can do the same here.\nJust use an `invLevelArtifact` boolean flag in the URL.",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2d6f94_5f0239d5",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T02:45:16Z",
+      "side": 1,
+      "message": "remove the comments?",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e852064e_6f388456",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/context.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-07T02:45:16Z",
+      "side": 1,
+      "message": "```suggestion\n  const artifacts \u003d selectedArtifactSourceParam \u003d\u003d\u003d \u0027invocation\u0027 ? invArtifacts : resultArtifacts;\n  const artifact \u003d artifacts.find(\n    (artifact) \u003d\u003e artifact.artifactId \u003d\u003d\u003d selectedArtifactParam,\n  ) || null;\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "c0bf0620bb18bdc37cddf55922249913d1b2f26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
