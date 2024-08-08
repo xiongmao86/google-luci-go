@@ -12,37 +12,38 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Button, CircularProgress } from '@mui/material';
+import { LoadingButton } from '@mui/lab';
+import { CircularProgress } from '@mui/material';
 import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import {
   ArtifactContentMatcher,
-  QueryTestVariantArtifactsRequest,
+  QueryInvocationVariantArtifactsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
-import { OutputQueryTestVariantArtifactsResponse } from '@/test_verdict/types';
+import { OutputQueryInvocationVariantArtifactsResponse } from '@/test_verdict/types';
 
-import { LogGroupIdentifier } from '../contexts';
+import { InvocationLogGroupIdentifier } from '../contexts';
 import { LogSnippetRow } from '../log_snippet_row';
 
-export interface LogListProps {
+export interface InvocationLogListProps {
   readonly project: string;
-  readonly logGroupIdentifer: LogGroupIdentifier;
+  readonly logGroupIdentifer: InvocationLogGroupIdentifier;
   readonly searchString?: ArtifactContentMatcher;
   readonly startTime: string;
   readonly endTime: string;
 }
 
-export function LogList({
+export function InvocationLogList({
   project,
   searchString,
   startTime,
   endTime,
   logGroupIdentifer,
-}: LogListProps) {
+}: InvocationLogListProps) {
   const client = useResultDbClient();
-  const { testID, variantHash, artifactID } = logGroupIdentifer;
+  const { variantUnionHash, artifactID } = logGroupIdentifer;
   const {
     data,
     isLoading,
@@ -52,19 +53,18 @@ export function LogList({
     isFetchingNextPage,
     hasNextPage,
   } = useInfiniteQuery({
-    ...client.QueryTestVariantArtifacts.queryPaged(
-      QueryTestVariantArtifactsRequest.fromPartial({
+    ...client.QueryInvocationVariantArtifacts.queryPaged(
+      QueryInvocationVariantArtifactsRequest.fromPartial({
         project,
         searchString,
-        testId: testID,
-        variantHash,
+        variantUnionHash,
         artifactId: artifactID,
         startTime,
         endTime,
       }),
     ),
     select: (data) =>
-      data as InfiniteData<OutputQueryTestVariantArtifactsResponse>,
+      data as InfiniteData<OutputQueryInvocationVariantArtifactsResponse>,
   });
   const matchingLogs = useMemo(
     () => data?.pages.flatMap((p) => p.artifacts) || [],
@@ -82,9 +82,15 @@ export function LogList({
       {matchingLogs.map((a) => (
         <LogSnippetRow artifact={a} key={a.name} />
       ))}
-      {isFetchingNextPage && <CircularProgress sx={{ font: '14px' }} />}
       {hasNextPage && (
-        <Button onClick={() => fetchNextPage()}>Load more</Button>
+        <LoadingButton
+          onClick={() => fetchNextPage()}
+          loadingIndicator="Loading…"
+          variant="outlined"
+          loading={isFetchingNextPage}
+        >
+          Load more
+        </LoadingButton>
       )}
     </>
   );
