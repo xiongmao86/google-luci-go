@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7366bdb9_694786af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T01:30:48Z",
+      "side": 1,
+      "message": "DEMO: https://16335-812853f-tainted-beining-invocationui-dot-luci-milo-dev.appspot.com",
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
