@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878c2df0_5eeffd01",
+        "filename": "tree_status/internal/bqexporter/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-08T17:21:56Z",
+      "side": 1,
+      "message": "this should be made private as it is not consumed or returned by the Client.\n\noptional: can even be inlined inside the method",
+      "fixSuggestions": [
+        {
+          "fixId": "3a0d918c_a0fcc7b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "// statusRow represents one row in statuses table in BigQuery.\ntype statusRow struct {\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "\trow :\u003d \u0026statusRow{}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e699013912d8366feafebc1756157898d3a1b5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e4c423_1b4f36d0",
+        "filename": "tree_status/internal/bqexporter/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-08T17:21:56Z",
+      "side": 1,
+      "message": "time.Time{} is more conventional, see below.",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79f424f4_b2a2018d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "// If the table is empty, it will returns time.Time{}.\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, errors.Annotate(err, \"querying statuses\").Err()\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, nil\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, errors.Annotate(err, \"obtain next status row\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e699013912d8366feafebc1756157898d3a1b5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e493a78_964c34ef",
+        "filename": "tree_status/internal/bqexporter/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-08T17:21:56Z",
+      "side": 1,
+      "message": "Maybe just time.Time{}, which I think is a more common sentinel value",
+      "range": {
+        "startLine": 136,
+        "startChar": 9,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ebdec53_eb5b7d6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, errors.Annotate(err, \"querying statuses\").Err()\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, nil\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, errors.Annotate(err, \"obtain next status row\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e699013912d8366feafebc1756157898d3a1b5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954c5361_7d7b1a60",
+        "filename": "tree_status/internal/bqexporter/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-08T17:21:56Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 142,
+        "startChar": 9,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42e8d4c7_cce4fee1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, errors.Annotate(err, \"querying statuses\").Err()\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, nil\n"
+            },
+            {
+              "path": "tree_status/internal/bqexporter/client.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn time.Time{}, errors.Annotate(err, \"obtain next status row\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e699013912d8366feafebc1756157898d3a1b5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
