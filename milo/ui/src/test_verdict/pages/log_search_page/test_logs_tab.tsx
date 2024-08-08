@@ -16,19 +16,16 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
-import {
-  emptyPageTokenUpdater,
-  usePagerContext,
-} from '@/common/components/params_pager';
+import { emptyPageTokenUpdater } from '@/common/components/params_pager';
 import { getAbsoluteStartEndTime } from '@/common/components/time_range_selector';
 import { useTabId } from '@/generic_libs/components/routed_tabs';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
 import { useCurrentTime } from './contexts';
+import { useTestLogPagerCtx } from './contexts';
 import { FormData } from './form_data';
 import { TestLogDialog } from './log_list_dialog';
 import { TestLogsTable } from './log_table';
-
 // TODO (beining@):
 // * link to log viewer.
 // * only perform the search after some validation of the form.
@@ -39,20 +36,11 @@ export function TestLogsTab() {
     throw new Error('project must be set');
   }
 
-  const pagerCtx = usePagerContext({
-    pageSizeOptions: [10, 20, 50, 100],
-    defaultPageSize: 10,
-  });
   const [searchParams] = useSyncedSearchParams();
-
   const form = FormData.fromSearchParam(searchParams);
 
   const now = useCurrentTime();
   const { startTime, endTime } = getAbsoluteStartEndTime(searchParams, now);
-  // Reset the pagination information when form data changes.
-  useEffect(() => {
-    emptyPageTokenUpdater(pagerCtx);
-  }, [form, pagerCtx]);
   return (
     form &&
     startTime &&
@@ -60,7 +48,6 @@ export function TestLogsTab() {
       <>
         <TestLogsTable
           project={project}
-          pagerCtx={pagerCtx}
           form={form}
           startTime={startTime}
           endTime={endTime}

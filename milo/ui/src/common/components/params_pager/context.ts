@@ -46,8 +46,7 @@
 
 import { useRef } from 'react';
 
-const PAGE_SIZE_KEY = 'limit';
-const PAGE_TOKEN_KEY = 'cursor';
+import { NonNullableProps } from '@/generic_libs/types';
 
 export interface PagerOptions {
   /**
@@ -58,6 +57,14 @@ export interface PagerOptions {
    * The default page size.
    */
   readonly defaultPageSize: number;
+  /**
+   * URL search parameter key for page size.
+   */
+  readonly pageSizeKey?: string;
+  /**
+   * URL search parameter key for page token.
+   */
+  readonly pageTokenKey?: string;
   /**
    * Called when user navigates to the previous page *in the current browser
    * tab*.
@@ -85,7 +92,8 @@ export interface PagerOptions {
 // DO NOT EXPORT OUTSIDE OF param_pager module.
 //
 // So the state is private to the params_pager module.
-export interface PagerState extends PagerOptions {
+export interface PagerState
+  extends NonNullableProps<PagerOptions, 'pageSizeKey' | 'pageTokenKey'> {
   /**
    * Hold the previous page tokens.
    *
@@ -109,6 +117,8 @@ export function usePagerContext(options: PagerOptions): PagerContext {
   const prevTokens = useRef<string[]>([]);
   return {
     [stateSymbol]: {
+      pageSizeKey: options.pageSizeKey || 'limit',
+      pageTokenKey: options.pageTokenKey || 'cursor',
       prevTokens: prevTokens.current,
       ...options,
     },
@@ -124,7 +134,8 @@ export function getState(pagerCtx: PagerContext) {
 
 export function getPageSize(pagerCtx: PagerContext, params: URLSearchParams) {
   return (
-    Number(params.get(PAGE_SIZE_KEY)) || pagerCtx[stateSymbol].defaultPageSize
+    Number(params.get(pagerCtx[stateSymbol].pageSizeKey)) ||
+    pagerCtx[stateSymbol].defaultPageSize
   );
 }
 
@@ -132,16 +143,16 @@ export function pageSizeUpdater(pagerCtx: PagerContext, newPageSize: number) {
   return (params: URLSearchParams) => {
     const searchParams = new URLSearchParams(params);
     if (newPageSize === pagerCtx[stateSymbol].defaultPageSize) {
-      searchParams.delete(PAGE_SIZE_KEY);
+      searchParams.delete(pagerCtx[stateSymbol].pageSizeKey);
     } else {
-      searchParams.set(PAGE_SIZE_KEY, String(newPageSize));
+      searchParams.set(pagerCtx[stateSymbol].pageSizeKey, String(newPageSize));
     }
     return searchParams;
   };
 }
 
 export function getPageToken(_pagerCtx: PagerContext, params: URLSearchParams) {
-  return params.get(PAGE_TOKEN_KEY) || '';
+  return params.get(_pagerCtx[stateSymbol].pageTokenKey) || '';
 }
 
 export function pageTokenUpdater(
@@ -151,9 +162,9 @@ export function pageTokenUpdater(
   return (params: URLSearchParams) => {
     const searchParams = new URLSearchParams(params);
     if (!newPageToken) {
-      searchParams.delete(PAGE_TOKEN_KEY);
+      searchParams.delete(_pagerCtx[stateSymbol].pageTokenKey);
     } else {
-      searchParams.set(PAGE_TOKEN_KEY, newPageToken);
+      searchParams.set(_pagerCtx[stateSymbol].pageTokenKey, newPageToken);
     }
     return searchParams;
   };

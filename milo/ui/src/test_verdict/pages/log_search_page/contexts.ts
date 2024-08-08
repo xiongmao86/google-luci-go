@@ -16,7 +16,7 @@ import { useContext, createContext, Dispatch } from 'react';
 
 import { Variant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
 
-import { CurrentTimeCtx } from './providers';
+import { CurrentTimeCtx, PaginationCtx } from './providers';
 
 export interface InvocationLogGroupIdentifier {
   readonly variantUnionHash: string;
@@ -112,4 +112,24 @@ export function useCurrentTime() {
     throw new Error('useCurrentTime can only be used in a CurrentTimeProvider');
   }
   return ctx;
+}
+
+export function useTestLogPagerCtx() {
+  const ctx = useContext(PaginationCtx);
+  if (!ctx) {
+    throw new Error(
+      'useTestLogPagerCtx can only be used in a PaginationProvider',
+    );
+  }
+  return ctx.testLogPagerCtx;
+}
+
+export function useInvocationLogPagerCtx() {
+  const ctx = useContext(PaginationCtx);
+  if (!ctx) {
+    throw new Error(
+      'useInvocationLogPagerCtx can only be used in a PaginationProvider',
+    );
+  }
+  return ctx.invocationLongPagerCtx;
 }

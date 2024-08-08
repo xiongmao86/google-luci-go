@@ -18,19 +18,21 @@ import { Box, Alert, AlertTitle, Link } from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import { useQuery } from '@tanstack/react-query';
 import { DateTime } from 'luxon';
+import { useEffect } from 'react';
 
 import {
   ParamsPager,
   getPageSize,
   getPageToken,
 } from '@/common/components/params_pager';
-import { PagerContext } from '@/common/components/params_pager/context';
+import { emptyPageTokenUpdater } from '@/common/components/params_pager/context';
 import { getTestHistoryURLPath } from '@/common/tools/url_utils';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { QueryTestVariantArtifactGroupsRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
 import { OutputQueryTestVariantArtifactGroupsResponse } from '@/test_verdict/types';
 
+import { useTestLogPagerCtx } from '../contexts';
 import { FormData } from '../form_data';
 import { VariantLine } from '../variant_line';
 
@@ -38,7 +40,6 @@ import { LogGroupBase } from './log_group_base';
 
 export interface TestLogsTableProps {
   readonly project: string;
-  readonly pagerCtx: PagerContext;
   readonly form: FormData;
   readonly startTime: DateTime;
   readonly endTime: DateTime;
@@ -47,14 +48,18 @@ export interface TestLogsTableProps {
 export function TestLogsTable({
   project,
   form,
-  pagerCtx,
   startTime,
   endTime,
 }: TestLogsTableProps) {
   const [searchParams] = useSyncedSearchParams();
+  const pagerCtx = useTestLogPagerCtx();
   const pageSize = getPageSize(pagerCtx, searchParams);
   const pageToken = getPageToken(pagerCtx, searchParams);
   const client = useResultDbClient();
+  // Reset the pagination information when form data changes.
+  useEffect(() => {
+    emptyPageTokenUpdater(pagerCtx);
+  }, [form, pagerCtx]);
   const { data, isLoading, error, isError } = useQuery({
     ...client.QueryTestVariantArtifactGroups.query(
       QueryTestVariantArtifactGroupsRequest.fromPartial({

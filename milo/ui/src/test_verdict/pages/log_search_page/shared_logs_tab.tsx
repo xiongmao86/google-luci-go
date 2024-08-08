@@ -12,14 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
-import {
-  emptyPageTokenUpdater,
-  usePagerContext,
-} from '@/common/components/params_pager';
 import { getAbsoluteStartEndTime } from '@/common/components/time_range_selector';
 import { useTabId } from '@/generic_libs/components/routed_tabs';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
@@ -39,21 +34,12 @@ export function SharedLogsTab() {
     throw new Error('project must be set');
   }
 
-  const pagerCtx = usePagerContext({
-    pageSizeOptions: [10, 20, 50, 100],
-    defaultPageSize: 10,
-  });
-
   const [searchParams] = useSyncedSearchParams();
 
   const form = FormData.fromSearchParam(searchParams);
 
   const now = useCurrentTime();
   const { startTime, endTime } = getAbsoluteStartEndTime(searchParams, now);
-  // Reset the pagination information when form data changes.
-  useEffect(() => {
-    emptyPageTokenUpdater(pagerCtx);
-  }, [form, pagerCtx]);
   if (form && form.testIDStr.length > 0) {
     return <>no matching log</>;
   }
@@ -64,7 +50,6 @@ export function SharedLogsTab() {
       <>
         <InvocationLogsTable
           project={project}
-          pagerCtx={pagerCtx}
           form={form}
           startTime={startTime}
           endTime={endTime}

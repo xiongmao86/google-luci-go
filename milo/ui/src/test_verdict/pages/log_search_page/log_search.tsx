@@ -27,7 +27,11 @@ import {
   REGEX_MATCH_OPTION,
 } from './constants';
 import { EMPTY_FORM, FormData } from './form_data';
-import { CurrentTimeProvider, LogGroupListStateProvider } from './providers';
+import {
+  CurrentTimeProvider,
+  LogGroupListStateProvider,
+  PaginationProvider,
+} from './providers';
 import { SelectTextField } from './select_text_field';
 const FormContainer = styled(Box)`
   margin: 10px;
@@ -147,22 +151,24 @@ export function LogSearch() {
           Query will be slow without an test ID filter or log file filter.
         </Alert>
       )}
-      <LogGroupListStateProvider>
-        <CurrentTimeProvider now={nowRef.current}>
-          <AppRoutedTabs>
-            <AppRoutedTab
-              label="Test result logs"
-              value="test-logs"
-              to={`test-logs${location.search}`}
-            />
-            <AppRoutedTab
-              label="Shared logs"
-              value="shared-logs"
-              to={`shared-logs${location.search}`}
-            />
-          </AppRoutedTabs>
-        </CurrentTimeProvider>
-      </LogGroupListStateProvider>
+      <PaginationProvider>
+        <LogGroupListStateProvider>
+          <CurrentTimeProvider now={nowRef.current}>
+            <AppRoutedTabs>
+              <AppRoutedTab
+                label="Test result logs"
+                value="test-logs"
+                to={`test-logs${location.search}`}
+              />
+              <AppRoutedTab
+                label="Shared logs"
+                value="shared-logs"
+                to={`shared-logs${location.search}`}
+              />
+            </AppRoutedTabs>
+          </CurrentTimeProvider>
+        </LogGroupListStateProvider>
+      </PaginationProvider>
     </>
   );
 }
