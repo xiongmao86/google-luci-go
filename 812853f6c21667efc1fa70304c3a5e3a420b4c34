@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1f88b2_f03a3dd4",
+        "filename": "milo/ui/src/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 0,
+      "message": "huh, do you know why this were changed?\nI don\u0027t think gen_proto should generate `artifactID` in the first place.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 11,
+        "endLine": 1021,
+        "endChar": 21
+      },
+      "revId": "812853f6c21667efc1fa70304c3a5e3a420b4c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c302373e_51181d58",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_default_tab.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "I don\u0027t think ESLint will put it here.\n\nIs this sorted by ESLint? If yes, there might be an issue with the configuration.",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ac80a8_8c4164cd",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/invocation_log_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "nit: merge with the previous line.",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52f423e_2b11c59a",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/invocation_log_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "you can used `LoadingButton`. We didn\u0027t use this in many places because we only added that dependency last Q.",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 8
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814d873f_9f3728a5",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/log_dialog_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "nit: there\u0027s no guarantee that dialogHeader is a single element.\n\nBut you can wrap dialogHeader in a Box.",
+      "range": {
+        "startLine": 54,
+        "startChar": 32,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4859bf0a_0915eace",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/log_dialog_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "optional nit: maybe make this a `children` so the react template is more natural",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0230c5_25ebe7ac",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/test_log_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "likewise, consider using `\u003cLoadingButton /\u003e`",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938b85a1_42c0b926",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "nit: `improve the cache hit rate of`",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d5f305_7cc855e2",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_group_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "nit: maybe just `LogGroup`.\n\nthis is not a log group base, it\u0027s a log group with a customisable header.",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360cee27_64a1d72d",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_group_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "nit: don\u0027t rename this unless it\u0027s necessary.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d3d226_17727d54",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/shared_logs_tab.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "This doesn\u0027t work.\n\n1. changes to start/end time should also invalidate the page token.\n2. emptyPageTokenUpdater only returns an updater, it does not reset the page token by itself.\n3. if you put it in an useEffect hook, the page token take from the URL will be reset immediately.\n\nI think you should reset it where you updated the form.\nThis will also force you to left the pager ctx to the parent component.\nThis is by design. Once you do that, the prev page tokens will be preserved when you switch between tabs.\n\nSee https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/common/components/params_pager/context.ts#16",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc883fc_713528ef",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/test_logs_tab.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T05:50:43Z",
+      "side": 1,
+      "message": "likewise.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
