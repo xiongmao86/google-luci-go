@@ -54,6 +54,24 @@
       ],
       "revId": "ad07866c5533267452fb8300740dec89494cc8d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec01d66e_74ae655e",
+        "filename": "tree_status/proto/bq/status_row.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-08T23:37:16Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll do it in the next CL.",
+      "parentUuid": "c84077f5_df6ab4d9",
+      "revId": "ad07866c5533267452fb8300740dec89494cc8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
