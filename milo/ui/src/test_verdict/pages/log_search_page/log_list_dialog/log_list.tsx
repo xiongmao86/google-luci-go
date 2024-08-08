@@ -19,28 +19,35 @@ import { useMemo } from 'react';
 import {
   ArtifactContentMatcher,
   QueryTestVariantArtifactsRequest,
+  QueryInvocationVariantArtifactsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
-import { OutputQueryTestVariantArtifactsResponse } from '@/test_verdict/types';
+import {
+  OutputQueryTestVariantArtifactsResponse,
+  OutputQueryInvocationVariantArtifactsResponse,
+} from '@/test_verdict/types';
 
-import { LogGroupIdentifier } from '../contexts';
+import {
+  InvocationLogGroupIdentifier,
+  TestLogGroupIdentifier,
+} from '../contexts';
 import { LogSnippetRow } from '../log_snippet_row';
 
-export interface LogListProps {
+export interface TestLogListProps {
   readonly project: string;
-  readonly logGroupIdentifer: LogGroupIdentifier;
+  readonly logGroupIdentifer: TestLogGroupIdentifier;
   readonly searchString?: ArtifactContentMatcher;
   readonly startTime: string;
   readonly endTime: string;
 }
 
-export function LogList({
+export function TestLogList({
   project,
   searchString,
   startTime,
   endTime,
   logGroupIdentifer,
-}: LogListProps) {
+}: TestLogListProps) {
   const client = useResultDbClient();
   const { testID, variantHash, artifactID } = logGroupIdentifer;
   const {
@@ -65,6 +72,69 @@ export function LogList({
     ),
     select: (data) =>
       data as InfiniteData<OutputQueryTestVariantArtifactsResponse>,
+  });
+  const matchingLogs = useMemo(
+    () => data?.pages.flatMap((p) => p.artifacts) || [],
+    [data],
+  );
+
+  if (isError) {
+    throw error;
+  }
+  if (isLoading) {
+    return <CircularProgress sx={{ fontSize: '16px' }} />;
+  }
+  return (
+    <>
+      {matchingLogs.map((a) => (
+        <LogSnippetRow artifact={a} key={a.name} />
+      ))}
+      {isFetchingNextPage && <CircularProgress sx={{ font: '14px' }} />}
+      {hasNextPage && (
+        <Button onClick={() => fetchNextPage()}>Load more</Button>
+      )}
+    </>
+  );
+}
+
+export interface InvocationLogListProps {
+  readonly project: string;
+  readonly logGroupIdentifer: InvocationLogGroupIdentifier;
+  readonly searchString?: ArtifactContentMatcher;
+  readonly startTime: string;
+  readonly endTime: string;
+}
+
+export function InvocationLogList({
+  project,
+  searchString,
+  startTime,
+  endTime,
+  logGroupIdentifer,
+}: InvocationLogListProps) {
+  const client = useResultDbClient();
+  const { variantUnionHash, artifactID } = logGroupIdentifer;
+  const {
+    data,
+    isLoading,
+    error,
+    isError,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    ...client.QueryInvocationVariantArtifacts.queryPaged(
+      QueryInvocationVariantArtifactsRequest.fromPartial({
+        project,
+        searchString,
+        variantUnionHash,
+        artifactId: artifactID,
+        startTime,
+        endTime,
+      }),
+    ),
+    select: (data) =>
+      data as InfiniteData<OutputQueryInvocationVariantArtifactsResponse>,
   });
   const matchingLogs = useMemo(
     () => data?.pages.flatMap((p) => p.artifacts) || [],
