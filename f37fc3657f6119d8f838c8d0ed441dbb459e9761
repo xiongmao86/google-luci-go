@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4ef7162_b743e9f4",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/invocation_log_list.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T23:30:22Z",
+      "side": 1,
+      "message": "Q: why not just use the default loading indicator?",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "f37fc3657f6119d8f838c8d0ed441dbb459e9761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebd94d1c_13de3d95",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/test_logs_table.tsx",
         "patchSetId": 8
@@ -14,6 +37,47 @@
       "writtenOn": "2024-08-08T07:29:00Z",
       "side": 1,
       "message": "I just realised that we kick off a new search directly when user changes a time range selection (without click the search button). \n\nThis is unintended, give this CL is already large enough, I will fix this in follow up CLs.",
+      "revId": "f37fc3657f6119d8f838c8d0ed441dbb459e9761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17825fa8_6b9cf124",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/test_logs_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T23:30:22Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "ebd94d1c_13de3d95",
+      "revId": "f37fc3657f6119d8f838c8d0ed441dbb459e9761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dd655a_beda5416",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/providers.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T23:30:22Z",
+      "side": 1,
+      "message": "It\u0027s ok to use non-JSDoc syntax (e.g. `//`). If the comment is just about an implementation detail and not intended for the user of this package/module.\n\nnot suggesting you to change it. just a comment.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 3
+      },
       "revId": "f37fc3657f6119d8f838c8d0ed441dbb459e9761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
