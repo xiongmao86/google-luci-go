@@ -12,10 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { fireEvent, render, screen } from '@testing-library/react';
-
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 import { URLObserver } from '@/testing_tools/url_observer';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { LogSearch } from './log_search';
 
@@ -33,7 +32,7 @@ describe('<LogSearch />', () => {
           ],
         }}
       >
-        <LogSearch project="proj" />
+        <LogSearch />
       </FakeContextProvider>,
     );
     const searchStringSelectEle = screen.getByTestId('Search string select');
@@ -56,7 +55,7 @@ describe('<LogSearch />', () => {
     const urlCallback = jest.fn();
     render(
       <FakeContextProvider mountedPath="/">
-        <LogSearch project="proj" />
+        <LogSearch />
         <URLObserver callback={urlCallback} />
       </FakeContextProvider>,
     );

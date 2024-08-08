@@ -23,24 +23,24 @@ import {
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
 import { OutputQueryTestVariantArtifactsResponse } from '@/test_verdict/types';
 
-import { LogGroupIdentifier } from '../contexts';
+import { TestLogGroupIdentifier } from '../contexts';
 import { LogSnippetRow } from '../log_snippet_row';
 
-export interface LogListProps {
+export interface TestLogListProps {
   readonly project: string;
-  readonly logGroupIdentifer: LogGroupIdentifier;
+  readonly logGroupIdentifer: TestLogGroupIdentifier;
   readonly searchString?: ArtifactContentMatcher;
   readonly startTime: string;
   readonly endTime: string;
 }
 
-export function LogList({
+export function TestLogList({
   project,
   searchString,
   startTime,
   endTime,
   logGroupIdentifer,
-}: LogListProps) {
+}: TestLogListProps) {
   const client = useResultDbClient();
   const { testID, variantHash, artifactID } = logGroupIdentifer;
   const {
