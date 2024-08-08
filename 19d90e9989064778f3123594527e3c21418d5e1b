@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdee2ecc_982512ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T06:02:29Z",
+      "side": 1,
+      "message": "I still haven\u0027t reviewed every thing. Large CL like this can be quite hard to review. It\u0027s easy to get lost in the changes.\n\nAnd it\u0027s not good for the CL author either. If there are significant feedback to address, you will have more code to change. And the reviewer may need to review a lot of things again even when there are no significant changes. This can lead to slower review cycle. This can be very important when the reviewer is in another timezone or has a busy schedule.\n\nSee go/small-cls\n\nDon\u0027t worry about splitting this CL up. It will likely take more effort than its worth. But in the future, try splitting the CL up.\n\nTake this CL as an example, refactoring and adding invocation-level logs can easily go into two separate CLs.\nRefactoring CL should be easy to review since it\u0027s mostly just moving stuff around.\nAdding invocation-level logs should be easy to review since it\u0027s just a modified version of the test-result log.\nBut combining them can make the CL hard to review.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c302373e_51181d58",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_default_tab.tsx",
         "patchSetId": 6
