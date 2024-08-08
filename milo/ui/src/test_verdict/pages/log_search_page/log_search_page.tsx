@@ -12,11 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useParams } from 'react-router-dom';
-
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
 import { UiPage } from '@/common/constants/view';
+import { useParams } from 'react-router-dom';
 
 import { LogSearch } from './log_search';
 
@@ -33,7 +32,7 @@ export function LogSearchPage() {
         title="log search"
         project={project}
       ></PageMeta>
-      <LogSearch project={project} />
+      <LogSearch />
     </>
   );
 }

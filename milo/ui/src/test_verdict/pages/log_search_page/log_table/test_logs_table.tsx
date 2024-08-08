@@ -13,9 +13,11 @@
 // limitations under the License.
 
 import { GrpcError, ProtocolError } from '@chopsui/prpc-client';
-import { Box, Alert, AlertTitle } from '@mui/material';
+import { ArrowForwardIos } from '@mui/icons-material';
+import { Box, Alert, AlertTitle, Link } from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import { useQuery } from '@tanstack/react-query';
+import { DateTime } from 'luxon';
 
 import {
   ParamsPager,
@@ -23,46 +25,51 @@ import {
   getPageToken,
 } from '@/common/components/params_pager';
 import { PagerContext } from '@/common/components/params_pager/context';
+import { getTestHistoryURLPath } from '@/common/tools/url_utils';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { QueryTestVariantArtifactGroupsRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
 import { OutputQueryTestVariantArtifactGroupsResponse } from '@/test_verdict/types';
 
-import { FormData, CompleteFormToSearch } from '../form_data';
+import { FormData } from '../form_data';
+import { VariantLine } from '../variant_line';
 
-import { LogGroup } from './log_group';
+import { LogGroupBase } from './log_group_base';
 
-export interface LogSearchProps {
+export interface TestLogsTableProps {
   readonly project: string;
   readonly pagerCtx: PagerContext;
-  readonly form: CompleteFormToSearch;
+  readonly form: FormData;
+  readonly startTime: DateTime;
+  readonly endTime: DateTime;
 }
 
-// TODO (beining@):
-// * search for invocation artifact, and display on a different tab.
-// * link to log viewer.
-export function LogTable({ project, form, pagerCtx }: LogSearchProps) {
+export function TestLogsTable({
+  project,
+  form,
+  pagerCtx,
+  startTime,
+  endTime,
+}: TestLogsTableProps) {
   const [searchParams] = useSyncedSearchParams();
   const pageSize = getPageSize(pagerCtx, searchParams);
   const pageToken = getPageToken(pagerCtx, searchParams);
   const client = useResultDbClient();
-  const searchString = FormData.getSearchString(form);
   const { data, isLoading, error, isError } = useQuery({
     ...client.QueryTestVariantArtifactGroups.query(
       QueryTestVariantArtifactGroupsRequest.fromPartial({
         project: project,
-        searchString,
+        searchString: FormData.getSearchString(form),
         testIdMatcher: FormData.getTestIDMatcher(form),
         artifactIdMatcher: FormData.getArtifactIDMatcher(form),
-        startTime: form.startTime ? form.startTime.toISO() : '',
-        endTime: form.endTime ? form.endTime.toISO() : '',
+        startTime: startTime ? startTime.toISO() : '',
+        endTime: endTime ? endTime.toISO() : '',
         pageSize: pageSize,
         pageToken: pageToken,
       }),
     ),
     select: (data) => data as OutputQueryTestVariantArtifactGroupsResponse,
   });
-
   if (isError) {
     const isReqError =
       error instanceof GrpcError || error instanceof ProtocolError;
@@ -89,13 +96,40 @@ export function LogTable({ project, form, pagerCtx }: LogSearchProps) {
         ) : (
           <>
             {data.groups.length === 0 && (
-              <Box sx={{ padding: '0px 15px' }}>no matching artifact</Box>
+              <Box sx={{ padding: '0px 15px' }}>no matching logs</Box>
             )}
             {data.groups.map((g) => (
-              <LogGroup
-                project={project}
-                group={g}
+              <LogGroupBase
                 key={g.testId + g.variantHash + g.artifactId}
+                dialogAction={{
+                  type: 'showTestLogGroupList',
+                  logGroupIdentifer: {
+                    testID: g.testId,
+                    variantHash: g.variantHash,
+                    variant: g.variant,
+                    artifactID: g.artifactId,
+                  },
+                }}
+                group={g}
+                groupHeader={
+                  <>
+                    <Link
+                      href={getTestHistoryURLPath(project, g.testId)}
+                      color="inherit"
+                      underline="hover"
+                      target="_blank"
+                      rel="noopenner"
+                    >
+                      {g.testId}
+                    </Link>
+                    <ArrowForwardIos sx={{ fontSize: '14px' }} />
+                    <Box>
+                      {g.variant && <VariantLine variant={g.variant} />}
+                    </Box>
+                    <ArrowForwardIos sx={{ fontSize: '14px' }} />
+                    {g.artifactId}
+                  </>
+                }
               />
             ))}
           </>
