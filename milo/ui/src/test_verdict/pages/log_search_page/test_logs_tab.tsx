@@ -16,53 +16,113 @@ import { GrpcError, ProtocolError } from '@chopsui/prpc-client';
 import { Box, Alert, AlertTitle } from '@mui/material';
 import LinearProgress from '@mui/material/LinearProgress';
 import { useQuery } from '@tanstack/react-query';
+import { DateTime } from 'luxon';
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 
+import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import {
   ParamsPager,
   getPageSize,
   getPageToken,
 } from '@/common/components/params_pager';
+import {
+  emptyPageTokenUpdater,
+  usePagerContext,
+} from '@/common/components/params_pager';
 import { PagerContext } from '@/common/components/params_pager/context';
+import { getAbsoluteStartEndTime } from '@/common/components/time_range_selector';
+import { useTabId } from '@/generic_libs/components/routed_tabs';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { QueryTestVariantArtifactGroupsRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
 import { OutputQueryTestVariantArtifactGroupsResponse } from '@/test_verdict/types';
 
-import { FormData, CompleteFormToSearch } from '../form_data';
-
-import { LogGroup } from './log_group';
-
-export interface LogSearchProps {
-  readonly project: string;
-  readonly pagerCtx: PagerContext;
-  readonly form: CompleteFormToSearch;
-}
+import { useCurrentTime } from './contexts';
+import { FormData } from './form_data';
+import { TestLogGroup } from './log_group';
+import { TestLogListDialog } from './log_list_dialog';
 
 // TODO (beining@):
-// * search for invocation artifact, and display on a different tab.
 // * link to log viewer.
-export function LogTable({ project, form, pagerCtx }: LogSearchProps) {
+// * only perform the search after some validation of the form.
+// * make pagination working.
+export function TestLogsTab() {
+  const { project } = useParams();
+  if (!project) {
+    throw new Error('project must be set');
+  }
+
+  const pagerCtx = usePagerContext({
+    pageSizeOptions: [10, 20, 50, 100],
+    defaultPageSize: 10,
+  });
+  const [searchParams] = useSyncedSearchParams();
+
+  const form = FormData.fromSearchParam(searchParams);
+
+  const now = useCurrentTime();
+  const { startTime, endTime } = getAbsoluteStartEndTime(searchParams, now);
+  // Reset the pagination information when form data changes.
+  useEffect(() => {
+    emptyPageTokenUpdater(pagerCtx);
+  }, [form, pagerCtx]);
+  return (
+    form &&
+    startTime &&
+    endTime && (
+      <>
+        <TestLogsTabTable
+          project={project}
+          pagerCtx={pagerCtx}
+          form={form}
+          startTime={startTime}
+          endTime={endTime}
+        />
+        <TestLogListDialog
+          project={project}
+          form={form}
+          startTime={startTime}
+          endTime={endTime}
+        />
+      </>
+    )
+  );
+}
+
+interface TestLogsTabTableProps {
+  readonly project: string;
+  readonly pagerCtx: PagerContext;
+  readonly form: FormData;
+  readonly startTime: DateTime;
+  readonly endTime: DateTime;
+}
+function TestLogsTabTable({
+  project,
+  form,
+  pagerCtx,
+  startTime,
+  endTime,
+}: TestLogsTabTableProps) {
   const [searchParams] = useSyncedSearchParams();
   const pageSize = getPageSize(pagerCtx, searchParams);
   const pageToken = getPageToken(pagerCtx, searchParams);
   const client = useResultDbClient();
-  const searchString = FormData.getSearchString(form);
   const { data, isLoading, error, isError } = useQuery({
     ...client.QueryTestVariantArtifactGroups.query(
       QueryTestVariantArtifactGroupsRequest.fromPartial({
         project: project,
-        searchString,
+        searchString: FormData.getSearchString(form),
         testIdMatcher: FormData.getTestIDMatcher(form),
         artifactIdMatcher: FormData.getArtifactIDMatcher(form),
-        startTime: form.startTime ? form.startTime.toISO() : '',
-        endTime: form.endTime ? form.endTime.toISO() : '',
+        startTime: startTime ? startTime.toISO() : '',
+        endTime: endTime ? endTime.toISO() : '',
         pageSize: pageSize,
         pageToken: pageToken,
       }),
     ),
     select: (data) => data as OutputQueryTestVariantArtifactGroupsResponse,
   });
-
   if (isError) {
     const isReqError =
       error instanceof GrpcError || error instanceof ProtocolError;
@@ -89,10 +149,10 @@ export function LogTable({ project, form, pagerCtx }: LogSearchProps) {
         ) : (
           <>
             {data.groups.length === 0 && (
-              <Box sx={{ padding: '0px 15px' }}>no matching artifact</Box>
+              <Box sx={{ padding: '0px 15px' }}>no matching logs</Box>
             )}
             {data.groups.map((g) => (
-              <LogGroup
+              <TestLogGroup
                 project={project}
                 group={g}
                 key={g.testId + g.variantHash + g.artifactId}
@@ -106,5 +166,17 @@ export function LogTable({ project, form, pagerCtx }: LogSearchProps) {
         />
       </Box>
     </>
+  );
+}
+
+export function Component() {
+  useTabId('test-logs');
+
+  return (
+    // See the documentation for `<LoginPage />` for why we handle error this
+    // way.
+    <RecoverableErrorBoundary key="test-logs">
+      <TestLogsTab />
+    </RecoverableErrorBoundary>
   );
 }
