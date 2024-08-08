@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69919f59_6c1d95e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "You are absolutely right. I didn\u0027t expect this CL to grow this large. \nAbsolutely good lesson learnt. \n\nIn case, you find my CL to large to review in the future, don\u0027t hesitate to ask me to split it.",
+      "parentUuid": "fdee2ecc_982512ed",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c302373e_51181d58",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_default_tab.tsx",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-08T05:50:43Z",
       "side": 1,
       "message": "I don\u0027t think ESLint will put it here.\n\nIs this sorted by ESLint? If yes, there might be an issue with the configuration.",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59c4bfd_c4a8495b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_default_tab.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "I think I probably have some conflict linter set up. This import has been put that automatically. But that linter seem gone now, and eslint is in use now. I will try fix it once I can reproduce it.",
+      "parentUuid": "c302373e_51181d58",
       "range": {
         "startLine": 15,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139eb58c_9a1281e7",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/invocation_log_dialog.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99ac80a8_8c4164cd",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a52f423e_2b11c59a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-08T05:50:43Z",
       "side": 1,
       "message": "you can used `LoadingButton`. We didn\u0027t use this in many places because we only added that dependency last Q.",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 8
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab21b9f_b2684868",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/invocation_log_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done, didn\u0027t know is component exist, thx.",
+      "parentUuid": "a52f423e_2b11c59a",
       "range": {
         "startLine": 84,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba06316_d52cc756",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/log_dialog_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "nice catch!",
+      "parentUuid": "814d873f_9f3728a5",
+      "range": {
+        "startLine": 54,
+        "startChar": 32,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4859bf0a_0915eace",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-08-08T05:50:43Z",
       "side": 1,
       "message": "optional nit: maybe make this a `children` so the react template is more natural",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697b0160_8dcf5d0b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/log_dialog_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done, good idea.",
+      "parentUuid": "4859bf0a_0915eace",
       "range": {
         "startLine": 75,
         "startChar": 22,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a99f2e_96a2be1d",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/test_log_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c0230c5_25ebe7ac",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "938b85a1_42c0b926",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-08-08T05:50:43Z",
       "side": 1,
       "message": "nit: `improve the cache hit rate of`",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87a05d9_14bf1160",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938b85a1_42c0b926",
       "range": {
         "startLine": 55,
         "startChar": 16,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99107fb_e0e248cf",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_group_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d5f305_7cc855e2",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "360cee27_64a1d72d",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-08-08T05:50:43Z",
       "side": 1,
       "message": "nit: don\u0027t rename this unless it\u0027s necessary.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3e0f04_e48741ab",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/log_group_base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360cee27_64a1d72d",
       "range": {
         "startLine": 56,
         "startChar": 15,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3c2f7f_bc7f59b6",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/shared_logs_tab.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Understood, thanks for the suggestion. I will get rid of this misleading `useEffect` here and fix the pagination in the follow up CL.",
+      "parentUuid": "22d3d226_17727d54",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edc883fc_713528ef",
@@ -267,6 +531,30 @@
       "writtenOn": "2024-08-08T05:50:43Z",
       "side": 1,
       "message": "likewise.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "19d90e9989064778f3123594527e3c21418d5e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf1c5cd_f974f339",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/test_logs_tab.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc883fc_713528ef",
       "range": {
         "startLine": 53,
         "startChar": 2,

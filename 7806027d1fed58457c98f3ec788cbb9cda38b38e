@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a586e4c_a2e8c28c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06fa0ae7_4d1a75af",
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22044d3c_7c42df57",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-08-08T01:45:04Z",
       "side": 1,
       "message": "nit: use jsDoc syntax.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abcd19a_58b066ad",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/providers.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22044d3c_7c42df57",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae298520_99a7e106",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/test_logs_tab.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "I am fixing how pagination works in following up CL.",
+      "parentUuid": "2f29c4f3_d2aedf9d",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "320e6cc6_ceaea7ba",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-08-08T01:45:04Z",
       "side": 1,
       "message": "nit: add a line in the commit message similar to\n```\nNo longer requires user to click the search button when they land on a page with prefilled filter.\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdc937c_c0da7ee5",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/test_logs_tab.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320e6cc6_ceaea7ba",
       "range": {
         "startLine": 115,
         "startChar": 8,

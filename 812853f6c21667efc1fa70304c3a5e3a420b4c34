@@ -22,6 +22,30 @@
       },
       "revId": "812853f6c21667efc1fa70304c3a5e3a420b4c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b40d0bc_aa3212a6",
+        "filename": "milo/ui/src/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 0,
+      "message": "I mistakenly defined the field as \"artifactID\" in the proto file, and I fixed it in one of my previous CL.",
+      "parentUuid": "df1f88b2_f03a3dd4",
+      "range": {
+        "startLine": 1021,
+        "startChar": 11,
+        "endLine": 1021,
+        "endChar": 21
+      },
+      "revId": "812853f6c21667efc1fa70304c3a5e3a420b4c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

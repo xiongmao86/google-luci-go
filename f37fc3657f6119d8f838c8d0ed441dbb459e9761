@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd94d1c_13de3d95",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_table/test_logs_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-08T07:29:00Z",
+      "side": 1,
+      "message": "I just realised that we kick off a new search directly when user changes a time range selection (without click the search button). \n\nThis is unintended, give this CL is already large enough, I will fix this in follow up CLs.",
+      "revId": "f37fc3657f6119d8f838c8d0ed441dbb459e9761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
