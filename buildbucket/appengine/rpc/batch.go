@@ -76,7 +76,7 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 			goBatchReq = append(goBatchReq, r)
 			readReqs++
 		default:
-			return nil, appstatus.BadRequest(errors.New("request includes an unsupported type"))
+			panic(fmt.Sprintf("attempted to handle unexpected request type %T", r.Request))
 		}
 	}
 
