@@ -17,7 +17,11 @@ package model
 import (
 	"context"
 	"fmt"
+	"math"
+	"sync"
 	"time"
+
+	"golang.org/x/sync/errgroup"
 
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -148,6 +152,13 @@ func (t *TaskToRun) IsReapable() bool {
 	return t.Expiration.IsSet()
 }
 
+// Consume moves t into non-reapable state (e.g. when canceling).
+func (t *TaskToRun) Consume(claimID string) {
+	t.ClaimID = datastore.NewUnindexedOptional(claimID)
+	t.Expiration = datastore.NewIndexedOptional(time.Time{})
+	t.QueueNumber = datastore.NewIndexedOptional(int64(0))
+}
+
 // TaskToRunKey builds a TaskToRun key given the task request key, the entity
 // kind shard index and the task to run ID.
 func TaskToRunKey(ctx context.Context, taskReq *datastore.Key, shardIdx int32, ttrID int64) *datastore.Key {
@@ -157,4 +168,41 @@ func TaskToRunKey(ctx context.Context, taskReq *datastore.Key, shardIdx int32, t
 // TaskToRunKind returns the TaskToRun entity kind name given a shard index.
 func TaskToRunKind(shardIdx int32) string {
 	return fmt.Sprintf("TaskToRunShard%d", shardIdx)
+}
+
+// GetTaskToRuns returns TaskToRun entities for the task.
+func GetTaskToRuns(ctx context.Context, taskReq *TaskRequest, sliceUntil int) ([]*TaskToRun, error) {
+	shards := make(map[int32]struct{}, TaskToRunShards)
+	for sliceIndex := range int(math.Min(float64(sliceUntil+1), float64(len(taskReq.TaskSlices)))) {
+		shardIndex := sliceToToRunShardIndex(taskReq.TaskSlices[sliceIndex])
+		shards[shardIndex] = struct{}{}
+	}
+
+	eg, ctx := errgroup.WithContext(ctx)
+	var toRuns []*TaskToRun
+	var mu sync.Mutex
+	for shard := range shards {
+		shard := shard
+		eg.Go(func() error {
+			var toRunsInShard []*TaskToRun
+			q := datastore.NewQuery(TaskToRunKind(shard)).Ancestor(taskReq.Key)
+			if err := datastore.GetAll(ctx, q, &toRunsInShard); err != nil {
+				return err
+			}
+			mu.Lock()
+			toRuns = append(toRuns, toRunsInShard...)
+			mu.Unlock()
+			return nil
+		})
+	}
+	if err := eg.Wait(); err != nil {
+		return nil, err
+	}
+
+	return toRuns, nil
+}
+
+func sliceToToRunShardIndex(slice TaskSlice) int32 {
+	hash := slice.Properties.Dimensions.Hash()
+	return int32(hash % TaskToRunShards)
 }
