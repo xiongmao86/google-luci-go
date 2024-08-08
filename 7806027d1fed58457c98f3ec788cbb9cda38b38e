@@ -16,6 +16,92 @@
       "message": "DEMO: https://16335-812853f-tainted-beining-invocationui-dot-luci-milo-dev.appspot.com",
       "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fa0ae7_4d1a75af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T01:45:04Z",
+      "side": 1,
+      "message": "Haven\u0027t fully reviewed it.\nWill review again once the components are rearranged as discussed in chat.",
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22044d3c_7c42df57",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/providers.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T01:45:04Z",
+      "side": 1,
+      "message": "nit: use jsDoc syntax.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f29c4f3_d2aedf9d",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/test_logs_tab.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T01:45:04Z",
+      "side": 1,
+      "message": "note that the previous page tokens will be lost when you switch between tabs.\n\nIf you want to preserve them, you will need to move the pager context to a higher level.\nIf not, just add a comment here to make it explicit.",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320e6cc6_ceaea7ba",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/test_logs_tab.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-08T01:45:04Z",
+      "side": 1,
+      "message": "nit: add a line in the commit message similar to\n```\nNo longer requires user to click the search button when they land on a page with prefilled filter.\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "7806027d1fed58457c98f3ec788cbb9cda38b38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
