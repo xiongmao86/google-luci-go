@@ -44,7 +44,6 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -52,7 +51,6 @@ import (
 	"go.chromium.org/luci/buildbucket/cmd/bbagent/bbinput"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
-	"go.chromium.org/luci/cipd/client/cipd/platform"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -365,94 +363,6 @@ func prepareInputBuild(ctx context.Context, build, updatedBuild *bbpb.Build) {
 	populateSwarmingInfoFromEnv(build, environ.System())
 }
 
-// downloadInputs downloads CIPD and CAS inputs then updates the build.
-func downloadInputs(ctx context.Context, cwd, cacheBase string, c clientInput) int {
-	// Most likely happens in `led get-build` process where it creates from an old build
-	// before new Agent field was there. This new feature shouldn't work for those builds.
-	if c.input.Build.Infra.Buildbucket.Agent == nil {
-		checkReport(ctx, c, errors.New("Cannot enable downloading cipd pkgs feature; Build Agent field is not set"))
-	}
-
-	agent := c.input.Build.Infra.Buildbucket.Agent
-	agent.Output = &bbpb.BuildInfra_Buildbucket_Agent_Output{
-		Status: bbpb.Status_STARTED,
-	}
-	updateReq := &bbpb.UpdateBuildRequest{
-		Build: &bbpb.Build{
-			Id: c.input.Build.Id,
-			Infra: &bbpb.BuildInfra{
-				Buildbucket: &bbpb.BuildInfra_Buildbucket{
-					Agent: agent,
-				},
-			},
-		},
-		UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.infra.buildbucket.agent.output"}},
-		Mask:       readMask,
-	}
-	bldStartCipd, err := c.bbclient.UpdateBuild(ctx, updateReq)
-	if err != nil {
-		// Carry on and bear the non-fatal update failure.
-		logging.Warningf(ctx, "Failed to report build agent STARTED status: %s", err)
-	}
-	// The build has been canceled, bail out early.
-	if bldStartCipd.CancelTime != nil {
-		return cancelBuild(ctx, c.bbclient, bldStartCipd)
-	}
-
-	agent.Output.AgentPlatform = platform.CurrentPlatform()
-
-	// Encapsulate all the installation logic with a defer to set the
-	// TotalDuration. As we add more installation logic (e.g. RBE-CAS),
-	// TotalDuration should continue to surround that logic.
-	err = func() error {
-		start := clock.Now(ctx)
-		defer func() {
-			agent.Output.TotalDuration = &durationpb.Duration{
-				Seconds: int64(clock.Since(ctx, start).Round(time.Second).Seconds()),
-			}
-		}()
-		// Download CIPD.
-		if err := installCipd(ctx, c.input.Build, cwd, cacheBase, agent.Output.AgentPlatform); err != nil {
-			return err
-		}
-		if err := prependPath(c.input.Build, cwd); err != nil {
-			return err
-		}
-		if err := installCipdPackages(ctx, c.input.Build, cwd, cacheBase); err != nil {
-			return err
-		}
-		return downloadCasFiles(ctx, c.input.Build, cwd)
-	}()
-
-	if err != nil {
-		logging.Errorf(ctx, "Failure in installing user packages: %s", err)
-		agent.Output.Status = bbpb.Status_FAILURE
-		agent.Output.SummaryMarkdown = err.Error()
-		updateReq.Build.Output = &bbpb.Build_Output{
-			Status:          bbpb.Status_INFRA_FAILURE,
-			SummaryMarkdown: "Failed to install user packages for this build",
-		}
-		updateReq.UpdateMask.Paths = append(updateReq.UpdateMask.Paths, "build.output.status", "build.output.summary_markdown")
-	} else {
-		agent.Output.Status = bbpb.Status_SUCCESS
-		if c.input.Build.Exe != nil {
-			updateReq.UpdateMask.Paths = append(updateReq.UpdateMask.Paths, "build.infra.buildbucket.agent.purposes")
-		}
-	}
-
-	bldCompleteCipd, bbErr := c.bbclient.UpdateBuild(ctx, updateReq)
-	if bbErr != nil {
-		logging.Warningf(ctx, "Failed to report build agent output status: %s", bbErr)
-	} else if bldCompleteCipd.CancelTime != nil {
-		// The build has been canceled, bail out early.
-		return cancelBuild(ctx, c.bbclient, bldCompleteCipd)
-	}
-	if err != nil {
-		return -1
-	}
-	return 0
-}
-
 func resolveExe(path string) (string, error) {
 	if filepath.Ext(path) != "" {
 		return path, nil
@@ -714,12 +624,11 @@ func mainImpl() int {
 	checkReport(ctx, bbclientInput, errors.Annotate(err, "marshalling input args").Err())
 	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
 
-	// Downloading cipd packages if any.
 	resolvedCacheBase := chooseCacheDir(bbclientInput.input, *cacheBase)
+
+	// Downloading cipd packages if any.
 	if stringset.NewFromSlice(bbclientInput.input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
-		if retcode := downloadInputs(cctx, cwd, resolvedCacheBase, bbclientInput); retcode != 0 {
-			return retcode
-		}
+		opts.DownloadAgentInputs = true
 	}
 
 	if backFillTaskInfoNeeded(bbclientInput) {
