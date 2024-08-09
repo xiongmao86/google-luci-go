@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9dab0f1_146c688f",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:22:13Z",
+      "side": 1,
+      "message": "nit: I would consider\n\n    recipes_py.Bundle: repoPath is required\n  \nTo give a bit more context to the error",
+      "range": {
+        "startLine": 72,
+        "startChar": 21,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "47db449c8258fd9f8baaa572319b5ef451ba1915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c05a197_e4c96feb",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:22:13Z",
+      "side": 1,
+      "message": "hm... this API seems a bit leaky (caller of repo.RecipeDepsPath() is responsible for checking the existence of the path, rather than handling this inside of RecipeDepsPath itself)",
+      "range": {
+        "startLine": 81,
+        "startChar": 35,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "47db449c8258fd9f8baaa572319b5ef451ba1915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20307b3c_904db643",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:22:13Z",
+      "side": 1,
+      "message": "should also error out if the user supplies an override which is not consumed (e.g. `-O recipe_enjun\u003d/path/to/recipes-py`)",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "47db449c8258fd9f8baaa572319b5ef451ba1915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359fcf75_077abe69",
+        "filename": "recipes_py/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:22:13Z",
+      "side": 1,
+      "message": "RecipesRootPathRel ?",
+      "range": {
+        "startLine": 68,
+        "startChar": 30,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "47db449c8258fd9f8baaa572319b5ef451ba1915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
