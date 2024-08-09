@@ -22,6 +22,30 @@
       },
       "revId": "2c94df44059fbc0fe223fe39ec5d3cca0f4f161d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9caf6184_914b5ced",
+        "filename": "swarming/server/scan/bots_dimensions_aggregator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2024-08-09T01:49:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f791f5b_3eddc6fa",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "2c94df44059fbc0fe223fe39ec5d3cca0f4f161d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
