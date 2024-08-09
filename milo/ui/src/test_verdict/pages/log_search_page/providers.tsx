@@ -15,6 +15,8 @@
 import { DateTime } from 'luxon';
 import { ReactNode, useReducer, createContext } from 'react';
 
+import { PagerContext } from '@/common/components/params_pager';
+
 import {
   reducer,
   LogGroupListDispatcherCtx,
@@ -58,5 +60,26 @@ export function CurrentTimeProvider({
 }: CurrentTimeProviderProps) {
   return (
     <CurrentTimeCtx.Provider value={now}>{children}</CurrentTimeCtx.Provider>
+  );
+}
+
+export interface LogPaginationState {
+  testLogPagerCtx: PagerContext;
+  invocationLongPagerCtx: PagerContext;
+}
+
+export const PaginationCtx = createContext<LogPaginationState | null>(null);
+
+export interface PaginationProviderProps {
+  readonly state: LogPaginationState;
+  readonly children: ReactNode;
+}
+
+export function PaginationProvider({
+  state,
+  children,
+}: PaginationProviderProps) {
+  return (
+    <PaginationCtx.Provider value={state}>{children}</PaginationCtx.Provider>
   );
 }
