@@ -39,6 +39,58 @@
       },
       "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6257510e_dc82f37b",
+        "filename": "milo/ui/dev_utils/configs_js_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-09T01:01:44Z",
+      "side": 1,
+      "message": "q: why is this called default host?",
+      "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b93294_e96af48d",
+        "filename": "milo/ui/dev_utils/configs_js_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-09T01:01:44Z",
+      "side": 1,
+      "message": "is this comment correct? isn\u0027t this method just returning 2 objects set to self?",
+      "fixSuggestions": [
+        {
+          "fixId": "ff35d806_f753e91a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/dev_utils/configs_js_utils.ts",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "      // During development, the service worker script can be a JS module,\n      // because it runs through the same pipeline as the rest of the scripts. It\n      // can use the `importScripts`. So we inject the configs directly.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
