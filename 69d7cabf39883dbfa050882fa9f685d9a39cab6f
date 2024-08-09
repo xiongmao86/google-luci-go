@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc2f14d_01e7891e",
+        "filename": "recipes_py/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:16:45Z",
+      "side": 1,
+      "message": "*Repo? Probably makes sense to have this consistent for all recievers.",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9635faa_26300642",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "recipes_py/common.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "func (r *Repo) CfgPathRel() string {\n"
+            },
+            {
+              "path": "recipes_py/common.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "func (r *Repo) CfgPath() string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69d7cabf39883dbfa050882fa9f685d9a39cab6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c14533_51f7af15",
+        "filename": "recipes_py/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:16:45Z",
+      "side": 1,
+      "message": "wdyt about just trying to abspath \u0026\u0026 parse `\u003cpath\u003e/infra/config/recipes.cfg`? That would imply all of the checks below, and then you will know:\n  * \u003cpath\u003e is absolute\n  * \u003cpath\u003e is a directory\n  * config file is a file, exists and is formatted correctly\n  * this is actually a recipe repo",
+      "revId": "69d7cabf39883dbfa050882fa9f685d9a39cab6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4d683c_b58b22b3",
+        "filename": "recipes_py/common_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:16:45Z",
+      "side": 1,
+      "message": "❤️",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "69d7cabf39883dbfa050882fa9f685d9a39cab6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
