@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ed6ea8_3c8559a1",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:42:06Z",
+      "side": 1,
+      "message": "note that `recipes.py bundle` implicitly GENERATES these proto stubs - this command will need to do so, too, now, or at least we need to ensure that `recipes.py fetch` was called prior to running this bundle command?",
+      "revId": "f54982cd1ae2742222da0ba8d97e52c6ffb5d50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
