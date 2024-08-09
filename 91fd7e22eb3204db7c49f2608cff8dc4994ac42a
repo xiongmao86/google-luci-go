@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516d755e_6ee0ce18",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:43:00Z",
+      "side": 1,
+      "message": "it would be nice to have some very basic tests for these, to get a sample generated bach and bat file just to sanity check them",
+      "revId": "91fd7e22eb3204db7c49f2608cff8dc4994ac42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
