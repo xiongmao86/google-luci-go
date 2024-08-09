@@ -36,6 +36,7 @@ import (
 const (
 	readReqsSizeLimit  = 1000
 	writeReqsSizeLimit = 200
+	MAX_BATCH_SIZE = 1000
 )
 
 var tracer = otel.Tracer("go.chromium.org/luci/buildbucket")
@@ -76,7 +77,8 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 			goBatchReq = append(goBatchReq, r)
 			readReqs++
 		default:
-			return nil, appstatus.BadRequest(errors.New("request includes an unsupported type"))
+			// Intentionally panic to crash the server.
+			panic(fmt.Sprintf("attempted to handle unexpected request type %T", r.Request))
 		}
 	}
 
@@ -85,6 +87,10 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 	}
 	if writeReqs > writeReqsSizeLimit {
 		return nil, appstatus.BadRequest(errors.Reason("the maximum allowed write request count in Batch is %d.", writeReqsSizeLimit).Err())
+	}
+
+	if len(req.Requests) > MAX_BATCH_SIZE {
+		panic(fmt.Sprintf("The maximum allowed request count in Batch is %d.", MAX_BATCH_SIZE))
 	}
 
 	// ID used to log this Batch operation in the pRPC request log (see common.go).
@@ -156,7 +162,7 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 				}
 				logToBQ(ctx, fmt.Sprintf("%s;%d", parent, goIndices[i]), parent, method)
 				if err != nil {
-					response.Response = toBatchResponseError(ctx, err)
+					panic(err)
 				}
 				res.Responses[goIndices[i]] = response
 				return nil
@@ -177,6 +183,7 @@ func endSpan(span trace.Span, err error) {
 	if err != nil {
 		span.RecordError(err)
 		span.SetStatus(otelcodes.Error, err.Error())
+		panic(err)
 	}
 	span.End()
 }
