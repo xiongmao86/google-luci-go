@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59c0270_1c6dcd1b",
+        "filename": "lucicfg/starlark/stdlib/builtins.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T23:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae72539d_fc812d87",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "1fafb26a164b57fd54a54dab195b0102f4610740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca17265e_2666c2f4",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-09T21:13:21Z",
       "side": 1,
       "message": "needs `` escaping, see the rendered markdown https://chromium.googlesource.com/infra/luci/luci-go/+/refs/changes/86/5690286/7/lucicfg/doc/README.md#custom-metric",
+      "range": {
+        "startLine": 55,
+        "startChar": 41,
+        "endLine": 55,
+        "endChar": 84
+      },
+      "revId": "1fafb26a164b57fd54a54dab195b0102f4610740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5233563b_d7a31611",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/custom_metric.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T23:10:33Z",
+      "side": 1,
+      "message": "Ah missed it. done",
+      "parentUuid": "ca17265e_2666c2f4",
       "range": {
         "startLine": 55,
         "startChar": 41,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97119542_203604e0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/custom_metric.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T23:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38625634_ee62e9de",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 77
+      },
+      "revId": "1fafb26a164b57fd54a54dab195b0102f4610740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea7ccf09_e4e79fc2",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-08-09T21:13:21Z",
       "side": 1,
       "message": "nit: \"strings with CEL predicate expressions\"",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "1fafb26a164b57fd54a54dab195b0102f4610740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4812b3_239ebfe7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/custom_metric.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T23:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7ccf09_e4e79fc2",
       "range": {
         "startLine": 88,
         "startChar": 28,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "785dd0a7_7041e2ce",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/custom_metric.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T23:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae44137_ea7209a8",
+      "range": {
+        "startLine": 89,
+        "startChar": 34,
+        "endLine": 89,
+        "endChar": 80
+      },
+      "revId": "1fafb26a164b57fd54a54dab195b0102f4610740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a0d293_2e36eb60",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a1caee_f4749716",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T23:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a0d293_2e36eb60",
+      "range": {
+        "startLine": 238,
+        "startChar": 8,
+        "endLine": 238,
+        "endChar": 43
+      },
+      "revId": "1fafb26a164b57fd54a54dab195b0102f4610740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "806970e9_5a4af933",
@@ -169,6 +313,30 @@
       "writtenOn": "2024-08-09T21:13:21Z",
       "side": 1,
       "message": "drop (), its just a type. Or don\u0027t mention the proto type at all. The caller generally should not be messing with it. In fact it might be better to return a frozen struct instead of a mutable proto message and convert it to a message in the generator. The only supported API is arguments in custom_metrics(...).\n\nFor structs see \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/starlark/stdlib/internal/luci/lib/swarming.star#20\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/starlark/stdlib/internal/luci/lib/swarming.star#110\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/starlark/stdlib/internal/luci/lib/swarming.star#180",
+      "range": {
+        "startLine": 637,
+        "startChar": 32,
+        "endLine": 637,
+        "endChar": 71
+      },
+      "revId": "1fafb26a164b57fd54a54dab195b0102f4610740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dff501a_d2e9f820",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-09T23:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806970e9_5a4af933",
       "range": {
         "startLine": 637,
         "startChar": 32,
