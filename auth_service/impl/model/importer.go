@@ -22,10 +22,10 @@ import (
 	"fmt"
 	"io"
 	"regexp"
-	"sort"
 	"strings"
 	"time"
 
+	"golang.org/x/exp/slices"
 	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/auth/identity"
@@ -272,35 +272,31 @@ func loadTarball(ctx context.Context, content io.Reader, domain string, systems,
 }
 
 func loadGroupFile(identities string, domain string) ([]identity.Identity, error) {
-	members := make(map[identity.Identity]bool)
 	memsSplit := strings.Split(identities, "\n")
+	uniqueMembers := make(map[identity.Identity]struct{}, len(memsSplit))
 	for _, uid := range memsSplit {
 		uid = strings.TrimSpace(uid)
 		if uid == "" {
 			continue
 		}
-		var ident string
-		if domain == "" {
-			ident = fmt.Sprintf("user:%s", uid)
-		} else {
-			ident = fmt.Sprintf("user:%s@%s", uid, domain)
+		ident := fmt.Sprintf("user:%s", uid)
+		if domain != "" {
+			ident = fmt.Sprintf("%s@%s", ident, domain)
 		}
 		emailIdent, err := identity.MakeIdentity(ident)
 		if err != nil {
 			return nil, err
 		}
-		members[emailIdent] = true
+		uniqueMembers[emailIdent] = struct{}{}
 	}
 
-	membersSorted := make([]identity.Identity, 0, len(members))
-	for mem := range members {
-		membersSorted = append(membersSorted, mem)
+	members := make([]identity.Identity, 0, len(uniqueMembers))
+	for mem := range uniqueMembers {
+		members = append(members, mem)
 	}
-	sort.Slice(membersSorted, func(i, j int) bool {
-		return membersSorted[i].Value() < membersSorted[j].Value()
-	})
+	slices.Sort(members)
 
-	return membersSorted, nil
+	return members, nil
 }
 
 // importBundles imports given set of bundles all at once.
