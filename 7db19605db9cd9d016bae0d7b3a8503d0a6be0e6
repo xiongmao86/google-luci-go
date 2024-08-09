@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c82bf1_206de94d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-09T02:37:36Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m sorry it is a bit convoluted...",
+      "revId": "7db19605db9cd9d016bae0d7b3a8503d0a6be0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69a888a_28325567",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-09T02:37:36Z",
+      "side": 1,
+      "message": "We\u0027ll need to copy-paste this test into infra.git and infra-internal.git since they use a different set of go.mod pins (i.e. OTEL can blow up for them even if it isn\u0027t blowing up in luci-go). \n\nThat\u0027s one of the reasons why I decided to make this a separate package instead of just adding more stuff to server_test.go.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "7db19605db9cd9d016bae0d7b3a8503d0a6be0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
