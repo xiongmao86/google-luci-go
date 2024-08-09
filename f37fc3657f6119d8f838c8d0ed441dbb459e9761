@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d65c32a_56a4611b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_list_dialog/invocation_log_list.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-09T00:10:57Z",
+      "side": 1,
+      "message": "updated, the default is fine.",
+      "parentUuid": "f4ef7162_b743e9f4",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "f37fc3657f6119d8f838c8d0ed441dbb459e9761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebd94d1c_13de3d95",
