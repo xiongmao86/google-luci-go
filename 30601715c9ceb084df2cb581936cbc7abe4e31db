@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2266d12e_80a1a623",
+        "filename": "server/servertest/servertest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T19:57:31Z",
+      "side": 1,
+      "message": "I wish there was an (easy, cross platform) way we could intercept all outgoing traffic from the binary :/",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "30601715c9ceb084df2cb581936cbc7abe4e31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b256281b_c886d2e8",
+        "filename": "server/servertest/servertest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T19:57:31Z",
+      "side": 1,
+      "message": "nit: DisableFakeGCEMetadata might be clearer",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 6
+      },
+      "revId": "30601715c9ceb084df2cb581936cbc7abe4e31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21d0929_058b7d86",
+        "filename": "server/servertest/servertest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T19:57:31Z",
+      "side": 1,
+      "message": "bonus word",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 8
+      },
+      "revId": "30601715c9ceb084df2cb581936cbc7abe4e31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1a9212_d6fa67d4",
+        "filename": "server/servertest/servertest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T19:57:31Z",
+      "side": 1,
+      "message": "bonus",
+      "range": {
+        "startLine": 76,
+        "startChar": 14,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "30601715c9ceb084df2cb581936cbc7abe4e31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4912013_3d585b3b",
+        "filename": "server/servertest/servertest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T19:57:31Z",
+      "side": 1,
+      "message": "why is this needed? This seems like a footgun... maybe elaborate in the docstring why you would ever want to set this to true?",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "30601715c9ceb084df2cb581936cbc7abe4e31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5515037_2e032fbd",
+        "filename": "server/servertest/servertest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T19:57:31Z",
+      "side": 1,
+      "message": "fyi https://chromium.googlesource.com/infra/luci/luci-go/+/2990f895b6b2/luciexe/host/cleanup.go\n\nI should probably move this to common somewhere",
+      "revId": "30601715c9ceb084df2cb581936cbc7abe4e31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1639f997_b8f74edf",
+        "filename": "server/servertest/servertest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T19:57:31Z",
+      "side": 1,
+      "message": "will\n\nshould RunServer just employ a global mutex, with a Setting to allow bypassing the mutex?",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 6
+      },
+      "revId": "30601715c9ceb084df2cb581936cbc7abe4e31db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
