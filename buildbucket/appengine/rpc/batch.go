@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/appstatus"
+	. "go.chromium.org/luci/common/testing/assertions"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -38,7 +39,28 @@ const (
 	writeReqsSizeLimit = 200
 )
 
+const MAX_BATCH_SIZE = 1000
+
 var tracer = otel.Tracer("go.chromium.org/luci/buildbucket")
+
+// getBatchRequestType returns the type of the request. This function is used for logging purposes. It is not used for any other purposes. We do not want to use the request type as a key for the request log because it is not a good idea to use a proto message as a key.
+func getBatchRequestType(batch_request *pb.BatchRequest_Request) (string, errors.LazyMultiError) {
+	switch batch_request.Request.(type) {
+	case *pb.BatchRequest_Request_GetBuild:
+		return "GetBuild", errors.New("get build")
+	case *pb.BatchRequest_Request_SearchBuilds:
+		return "SearchBuilds", errors.New("search_builds")
+	case *pb.BatchRequest_Request_CancelBuild:
+		return "CancelBuild", errors.New("cancel build")
+	case *pb.BatchRequest_Request_GetBuildStatus:
+		return "GetBuildStatus", errors.New("get build status")
+	case *pb.BatchRequest_Request_ScheduleBuild:
+		return "ScheduleBuild", errors.New("scheduleBuild")
+	default:
+		// violates panic tip
+		panic(fmt.Errorf("Attempted to handle unexpected request type %T", batch_request.Request))
+	}
+}
 
 // Batch handles a batch request. Implements pb.BuildsServer.
 func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResponse, error) {
@@ -76,7 +98,8 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 			goBatchReq = append(goBatchReq, r)
 			readReqs++
 		default:
-			return nil, appstatus.BadRequest(errors.New("request includes an unsupported type"))
+			// Intentionally panic to crash the server.
+			panic(fmt.Sprintf("attempted to handle unexpected request type %T", r.Request))
 		}
 	}
 
@@ -85,6 +108,10 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 	}
 	if writeReqs > writeReqsSizeLimit {
 		return nil, appstatus.BadRequest(errors.Reason("the maximum allowed write request count in Batch is %d.", writeReqsSizeLimit).Err())
+	}
+
+	if len(req.Requests) > MAX_BATCH_SIZE {
+		panic(fmt.Sprintf("The maximum allowed request count in Batch is %d.", MAX_BATCH_SIZE))
 	}
 
 	// ID used to log this Batch operation in the pRPC request log (see common.go).
@@ -156,7 +183,7 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 				}
 				logToBQ(ctx, fmt.Sprintf("%s;%d", parent, goIndices[i]), parent, method)
 				if err != nil {
-					response.Response = toBatchResponseError(ctx, err)
+					panic(err)
 				}
 				res.Responses[goIndices[i]] = response
 				return nil
@@ -177,6 +204,7 @@ func endSpan(span trace.Span, err error) {
 	if err != nil {
 		span.RecordError(err)
 		span.SetStatus(otelcodes.Error, err.Error())
+		panic(err)
 	}
 	span.End()
 }
