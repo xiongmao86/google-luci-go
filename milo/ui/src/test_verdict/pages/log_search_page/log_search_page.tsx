@@ -33,7 +33,7 @@ export function LogSearchPage() {
         title="log search"
         project={project}
       ></PageMeta>
-      <LogSearch project={project} />
+      <LogSearch />
     </>
   );
 }
