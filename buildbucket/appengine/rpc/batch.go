@@ -76,7 +76,8 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 			goBatchReq = append(goBatchReq, r)
 			readReqs++
 		default:
-			return nil, appstatus.BadRequest(errors.New("request includes an unsupported type"))
+			// Intentionally panic to crash the server.
+			panic(fmt.Sprintf("attempted to handle unexpected request type %T", r.Request))
 		}
 	}
 
@@ -156,7 +157,7 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 				}
 				logToBQ(ctx, fmt.Sprintf("%s;%d", parent, goIndices[i]), parent, method)
 				if err != nil {
-					response.Response = toBatchResponseError(ctx, err)
+					panic(err)
 				}
 				res.Responses[goIndices[i]] = response
 				return nil
@@ -177,6 +178,7 @@ func endSpan(span trace.Span, err error) {
 	if err != nil {
 		span.RecordError(err)
 		span.SetStatus(otelcodes.Error, err.Error())
+		panic(err)
 	}
 	span.End()
 }
