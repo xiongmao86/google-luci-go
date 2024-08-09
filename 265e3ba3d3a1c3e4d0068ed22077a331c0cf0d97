@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3455c6a_c36e6477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-09T23:59:47Z",
+      "side": 1,
+      "message": "PTAL, this one was kind of stressful 😞",
+      "revId": "265e3ba3d3a1c3e4d0068ed22077a331c0cf0d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bea7096_db3a04a0",
+        "filename": "go.mod",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-09T23:59:47Z",
+      "side": 1,
+      "message": "I didn\u0027t want to touch this, but I had to to pick up https://github.com/bazelbuild/remote-apis-sdks/commit/108231926e9cfc51732b364b5e93f3253d2f8191 since the same problem started to happen in our test that use CAS.\n\nI have no idea what dep update triggered this and it bothers me. I checked golang.org/x/sync diff and didn\u0027t see anything significant (there were some changes to use new fancy cancel-with-cause errors, but they should have no effect on overall semantics of errgroup.Wait). \n\nI\u0027m still puzzled.\n\nAlso I\u0027m 80% sure we have the same footgun happening in our code base somewhere here https://source.chromium.org/search?q\u003d%22ctx%20:%3D%20errgroup.WithContext(ctx)%22\u0026sq\u003d\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 74
+      },
+      "revId": "265e3ba3d3a1c3e4d0068ed22077a331c0cf0d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e3192b_e2f0829b",
+        "filename": "resultdb/internal/services/bqexporter/bqexporter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-09T23:59:47Z",
+      "side": 1,
+      "message": "This change was necessitated by https://cs.opensource.google/go/x/sync/+/14be23e5b48bec28285f8a694875175ecacfddb3. Otherwise this function returned ErrCanceled instead of a more concrete error (breaking some test).",
+      "range": {
+        "startLine": 248,
+        "startChar": 3,
+        "endLine": 248,
+        "endChar": 19
+      },
+      "revId": "265e3ba3d3a1c3e4d0068ed22077a331c0cf0d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6b75ad_c6b753d0",
+        "filename": "resultdb/internal/services/recorder/mark_invocation_submitted.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-09T23:59:47Z",
+      "side": 1,
+      "message": "This one is super subtle :( I believe https://github.com/googleapis/google-cloud-go/commit/5cb0c26013eeb3bbe51174bee628a20c2ec775e0 changed the inner error nested deep inside spanner error guts from a grpc-style error to just some regular go error with unknown status.\n\ngrpcutil.Code(err) relied on unwrapping layers of all this crap to get NotFound.\n\ninvocations.ReadRealm has a logic to correctly detect \"row not found\" errors using documented API and attach NotFound code via appstatus: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/resultdb/internal/invocations/read.go;l\u003d50?q\u003dinvocations%2Fread\u0026ss\u003dchromium\n\nThis appstatus NotFound code was actually totally ignored here since grpcutil.Code looks at wrapper errors, not at additional tags (where appstatus stores its code).\n\nI don\u0027t like nor understand `appstatus`. It claims it is \"designed to prevent accidental exposure of internal statuses to RPC clients, for example Spanner\u0027s statuses\", yet this code relied on seeing the internal gRPC status, so it was not doing its job? Or is this how it is supposed to be used?\n\nI opted for a safer solution of just reading the explicitly attached code back from appstatus. Another, perhaps more correct, solution would have to make appstatus error to implement GRPCStatus() interface, allowing gRPC to \"sniff\" an attached code from it. But then it would break whoever depends on getting the original code via the same sniffing technique.",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "265e3ba3d3a1c3e4d0068ed22077a331c0cf0d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
