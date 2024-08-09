@@ -60,7 +60,7 @@ func validateQueryNewTestVariantsRequest(ctx context.Context, req *pb.QueryNewTe
 	if err != nil {
 		// If the invocation does not exist, we mask the error with permission
 		// denied to avoid leaking resource existence.
-		if grpcutil.Code(err) == codes.NotFound {
+		if appstatus.Code(err) == codes.NotFound {
 			return appstatus.Errorf(codes.PermissionDenied, noPermissionsError)
 		} else {
 			return err
