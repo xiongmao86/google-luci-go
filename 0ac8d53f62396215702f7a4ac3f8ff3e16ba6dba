@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b86cd6_b90979b2",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:40:59Z",
+      "side": 1,
+      "message": "I would consider using a single queue (maybe dispatcher.Channel?) to munch through the copy operations in a coordinated way.\n\nI would consider:\n  * one queue (of limited size) to manage all file copy operations\n  * one r/w locked \u0027directory maker\u0027 which allows all walkers to coordinate as lightly as possible around creation of target directories. I think you can use https://chromium.googlesource.com/infra/luci/luci-go/+/a9d058158fea/common/sync/promise/map.go for this (so map key is target abspath, promise contains (ok bool, err error)). At the very least you can just use the Promise object. There is a bit of custom coordination, because if you need /a/b/c, this implicitly depends on /a/b, etc.\n  * parallely walk all repos and push into copier queue, given as arguments the promise for the creation of the parent directory, plus the source + target file paths.\n\nI think this would end up loading all cores quite nicely without spinning up too many goroutines fighting over IO?",
+      "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe6c79d_64885fd5",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:40:59Z",
+      "side": 1,
+      "message": "ideally we would be able to start enqueuing work items while we walk the tree, too, rather than buffering the entire set of files, and only then starting to work through them.",
+      "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77331f6b_3f7febc4",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-09T22:40:59Z",
+      "side": 1,
+      "message": "very cool function 😎, though it occurs to me that we are actually walking the file tree many times currently:\n\n  * mkBundleInclusion has to walk the tree to find all .gitattributes files\n  * computeFilesToBundle has to walk the tree again to collect all files\n  * (sort of) we end up doing a substantial amount of additional IO in the same directories/files for the actual copy\n  \nI think, ideally, we should be able to do a single walk, accumulating a stack of gitattribute matcher(s), filtering and dispatching mkdir \u0026\u0026 copy operations?",
+      "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
