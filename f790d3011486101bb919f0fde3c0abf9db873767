@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09bd6a92_6d718cc6",
+        "filename": "milo/ui/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-09T01:11:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27adb6ad_58505ff9",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6257510e_dc82f37b",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-08-09T01:01:44Z",
       "side": 1,
       "message": "q: why is this called default host?",
+      "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75cb809_4752df1c",
+        "filename": "milo/ui/dev_utils/configs_js_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-09T01:11:13Z",
+      "side": 1,
+      "message": "the swarming host can also be explicitly specified in the URL (must be configured in an allow list).\nThis is the host we use when it\u0027s not explicitly specified.",
+      "parentUuid": "6257510e_dc82f37b",
       "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +131,24 @@
           ]
         }
       ],
+      "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ed4ebe_7cd82391",
+        "filename": "milo/ui/dev_utils/configs_js_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-09T01:11:13Z",
+      "side": 1,
+      "message": "this is correct.\n\n\u003e isn\u0027t this method just returning 2 objects set to self?\n\nyes. But it\u0027s still compiled to a JS module by Vite, which does not allow the use of `importScripts`",
+      "parentUuid": "e4b93294_e96af48d",
       "revId": "f790d3011486101bb919f0fde3c0abf9db873767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
