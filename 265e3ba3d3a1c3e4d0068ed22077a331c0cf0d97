@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e7487f4d_2e21836a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-10T00:06:18Z",
+      "side": 1,
+      "message": "Oh, also this will require giant \"go generate\" to regenerate all protobuf and grpc stubs, there were some real changes.",
+      "revId": "265e3ba3d3a1c3e4d0068ed22077a331c0cf0d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6bea7096_db3a04a0",
         "filename": "go.mod",
         "patchSetId": 6
