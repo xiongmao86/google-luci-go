@@ -119,10 +119,10 @@ export function InstructionDialog({
         <DialogTitle>{title}</DialogTitle>
         <DialogContent>
           {targetedInstructions.size > 0 && (
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider'}}>
               <Tabs value={currentTarget} onChange={handleTabChange}>
                 {[...targetedInstructions.keys()].map((target, index) => (
-                  <Tab
+                  <Tab sx={{ color: 'black'}}
                     key={index}
                     label={INSTRUCTION_TARGET_DISPLAY_MAP[target]}
                     value={target}
