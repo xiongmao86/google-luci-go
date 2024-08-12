@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41a6ff8_5eec23dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-12T04:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25922de3_13e1c7fb",
+      "revId": "748921fd534e943e3787e8492b874ec1749f999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46211af_7e6725d7",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-05T03:56:06Z",
       "side": 1,
       "message": "how about `Link to other existing/new bugs...`?\nor just `Link to other bugs...`.",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 25
+      },
+      "revId": "748921fd534e943e3787e8492b874ec1749f999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0339fd75_39a94b7f",
+        "filename": "milo/ui/src/monitoring/components/alert_table/bug_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-12T04:02:47Z",
+      "side": 1,
+      "message": "I think Other/Create is fine as it is assumed that this is linking a bug already.",
+      "parentUuid": "c46211af_7e6725d7",
       "range": {
         "startLine": 111,
         "startChar": 10,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9389c78a_4e1bc11e",
+        "filename": "milo/ui/src/monitoring/components/alert_table/prefill_filter_icon.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-12T04:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195907a6_284aae55",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "748921fd534e943e3787e8492b874ec1749f999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1fb358b_f8f24318",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37f74f1_d6f23451",
+        "filename": "milo/ui/src/monitoring/components/alert_table/prefill_filter_icon.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-12T04:02:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1fb358b_f8f24318",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "revId": "748921fd534e943e3787e8492b874ec1749f999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc0bde7_5d8d55f9",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-07-05T03:56:06Z",
       "side": 1,
       "message": "optional: not a big fan of property drilling.\n\nHow about\n1. pass this down as a context, or\n2. just store the filter in search param, and make a shared hood to read/set the filter in the search param.\n\noption 2 also prevents the filter from being discarded.",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 33
+      },
+      "revId": "748921fd534e943e3787e8492b874ec1749f999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36e8b8c_05cc79c9",
+        "filename": "milo/ui/src/monitoring/components/alerts/alert_group.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-12T04:02:47Z",
+      "side": 1,
+      "message": "I will fix that in a follow up CL",
+      "parentUuid": "6bc0bde7_5d8d55f9",
       "range": {
         "startLine": 78,
         "startChar": 12,
