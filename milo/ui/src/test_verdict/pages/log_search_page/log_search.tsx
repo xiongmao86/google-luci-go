@@ -14,7 +14,7 @@
 
 import { Alert, Box, Button, styled } from '@mui/material';
 import { DateTime } from 'luxon';
-import { useState, useRef } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import {
@@ -54,6 +54,16 @@ const FormRowDiv = styled(Box)`
   margin: 10px;
 `;
 
+const validateTimeRange = (startTime: DateTime, endTime: DateTime) => {
+  if (startTime >= endTime) {
+    return 'start time must be before end time';
+  }
+  if (endTime.diff(startTime, ['days']).days > 7) {
+    return 'start time should not be more than 7 days older than end time';
+  }
+  return null;
+};
+
 // TODO(@beining) :
 // * implement some validation before sending request.
 export function LogSearch() {
@@ -62,13 +72,37 @@ export function LogSearch() {
   const [pendingForm, setPendingForm] = useState<FormData>(
     FormData.fromSearchParam(searchParams) || EMPTY_FORM,
   );
-  const [searchFilter, setSearchFilter] = useState<SearchFilter | null>(null);
   // Persist current time between re-render, so that anchor for relative time calculation is consistent.
   // This improve the cache hit rate of log search queries.
   const nowRef = useRef(DateTime.now().toUTC());
   const { startTime, endTime } = getAbsoluteStartEndTime(
     searchParams,
     nowRef.current,
+  );
+
+  // Basic Validation of the filters.
+  // Filters passes this validation does NOT guarantee to be a valid
+  // log search request. Backend does a more comprehensive validation.
+  const isSubmittable = useMemo(() => {
+    if (!startTime || !endTime) {
+      return false;
+    }
+    if (validateTimeRange(startTime, endTime)) {
+      return false;
+    }
+    if (pendingForm.searchStr === '') {
+      return false;
+    }
+    return true;
+  }, [startTime, endTime, pendingForm]);
+
+  // Prefill the search filter when data derived from URL parameter is submittable.
+  // The page will start to query search results once user land this page (without click the search buttom).
+  const initFilter: SearchFilter | null = isSubmittable
+    ? { form: { ...pendingForm }, startTime: startTime!, endTime: endTime! }
+    : null;
+  const [searchFilter, setSearchFilter] = useState<SearchFilter | null>(
+    initFilter,
   );
   const pagerContexts = {
     testLogPagerCtx: usePagerContext({
@@ -87,12 +121,14 @@ export function LogSearch() {
       pageSizeKey: 'limit',
     }),
   };
+
   return (
     <>
       <FormContainer>
         <FormRowDiv>
-          <TimeRangeSelector />
+          <TimeRangeSelector validateCustomizeTimeRange={validateTimeRange} />
           <SelectTextField
+            required
             sx={{ flex: 3 }}
             label="Search string"
             selectValue={
@@ -168,21 +204,22 @@ export function LogSearch() {
           sx={{ margin: '0px 10px' }}
           size="small"
           variant="contained"
+          disabled={!isSubmittable}
           onClick={() => {
-            startTime &&
-              endTime &&
+            if (isSubmittable) {
               setSearchFilter({
                 form: { ...pendingForm },
-                startTime,
-                endTime,
+                startTime: startTime!,
+                endTime: endTime!,
               });
-            setSearchParams(FormData.toSearchParamUpdater(pendingForm));
-            setSearchParams(
-              emptyPageTokenUpdater(pagerContexts.invocationLogPagerCtx),
-            );
-            setSearchParams(
-              emptyPageTokenUpdater(pagerContexts.testLogPagerCtx),
-            );
+              setSearchParams(FormData.toSearchParamUpdater(pendingForm));
+              setSearchParams(
+                emptyPageTokenUpdater(pagerContexts.invocationLogPagerCtx),
+              );
+              setSearchParams(
+                emptyPageTokenUpdater(pagerContexts.testLogPagerCtx),
+              );
+            }
           }}
         >
           Search
