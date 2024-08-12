@@ -102,6 +102,8 @@ func (o *Options) apply(callOptions []grpc.CallOption) {
 			o.resTrailerMetadata = val.TrailerAddr
 		case *CallOption:
 			val.apply(o)
+		case grpc.StaticMethodCallOption:
+			// Noop.
 		default:
 			panic(fmt.Sprintf("unsupported call option %T is used with pRPC client", co))
 		}
