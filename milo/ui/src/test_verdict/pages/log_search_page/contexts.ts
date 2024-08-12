@@ -18,6 +18,8 @@ import { useContext, createContext, Dispatch } from 'react';
 import { PagerContext } from '@/common/components/params_pager';
 import { Variant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
 
+import { FormData } from './form_data';
+
 export interface InvocationLogGroupIdentifier {
   readonly variantUnionHash: string;
   readonly variantUnion?: Variant;
@@ -106,19 +108,6 @@ export function useLogGroupListState() {
   return ctx;
 }
 
-/**
- * Provide a stable current time for children.
- */
-export const CurrentTimeCtx = createContext<DateTime | null>(null);
-
-export function useCurrentTime() {
-  const ctx = useContext(CurrentTimeCtx);
-  if (!ctx) {
-    throw new Error('useCurrentTime can only be used in a CurrentTimeProvider');
-  }
-  return ctx;
-}
-
 export interface LogPaginationState {
   testLogPagerCtx: PagerContext;
   invocationLogPagerCtx: PagerContext;
@@ -144,4 +133,23 @@ export function useInvocationLogPagerCtx() {
     );
   }
   return ctx.invocationLogPagerCtx;
+}
+
+export interface SearchFilters {
+  readonly form: FormData;
+  readonly startTime: DateTime;
+  readonly endTime: DateTime;
+}
+export const SearchFilterCtx = createContext<SearchFilters | null | undefined>(
+  undefined,
+);
+
+export function useSearchFilter() {
+  const ctx = useContext(SearchFilterCtx);
+  if (ctx === undefined) {
+    throw new Error(
+      'useSearchFilter can only be used in a SearchFilterProvider',
+    );
+  }
+  return ctx;
 }
