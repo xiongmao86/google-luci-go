@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b431c2_8eed1fae",
+        "filename": "recipes_py/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-12T22:21:49Z",
+      "side": 1,
+      "message": "oops. forgot to change these.",
+      "parentUuid": "2dc2f14d_01e7891e",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "69d7cabf39883dbfa050882fa9f685d9a39cab6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69c14533_51f7af15",
@@ -65,6 +89,24 @@
       "writtenOn": "2024-08-09T22:16:45Z",
       "side": 1,
       "message": "wdyt about just trying to abspath \u0026\u0026 parse `\u003cpath\u003e/infra/config/recipes.cfg`? That would imply all of the checks below, and then you will know:\n  * \u003cpath\u003e is absolute\n  * \u003cpath\u003e is a directory\n  * config file is a file, exists and is formatted correctly\n  * this is actually a recipe repo",
+      "revId": "69d7cabf39883dbfa050882fa9f685d9a39cab6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91982a2c_d5b42515",
+        "filename": "recipes_py/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-12T22:21:49Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "69c14533_51f7af15",
       "revId": "69d7cabf39883dbfa050882fa9f685d9a39cab6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
