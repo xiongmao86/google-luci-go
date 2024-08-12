@@ -15,7 +15,8 @@
 import { AccessTime } from '@mui/icons-material';
 import { Box, Button, Menu, MenuItem, Popover } from '@mui/material';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import React, { useState } from 'react';
+import { DateTime } from 'luxon';
+import React, { useState, useMemo } from 'react';
 
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
@@ -32,12 +33,25 @@ import {
   OPTION_KEY,
 } from './time_range_selector_utils';
 
+export interface TimeRangeSelectorProps {
+  /**
+   * A function that returns error message when the given startTime and endTime is an invalid
+   * time range. Return null or empty string means no error.
+   */
+  customizeTimeRangeErrMsg?: (
+    startTime: DateTime,
+    endTime: DateTime,
+  ) => string | null;
+}
+
 /**
  * TimeRangeSelector implement a component that supports absolute and relative time range selection.
  * It saves the selected time range option to search params. It also read the search params to set existing selection.
  * Parent can use getAbsoluteStartEndTime function to obtain the selected start and end time.
  */
-export function TimeRangeSelector() {
+export function TimeRangeSelector({
+  customizeTimeRangeErrMsg: validateCustomizeTimeRange,
+}: TimeRangeSelectorProps) {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
   const [pickerAnchorEl, setPickerAnchorElPicker] =
@@ -72,6 +86,29 @@ export function TimeRangeSelector() {
     setMenuAnchorEl(null);
   };
 
+  const startTimeErr = useMemo(() => {
+    if (selectedOption !== 'customize') {
+      return null;
+    }
+    if (!startTime) {
+      return 'unspecified';
+    }
+    // Show the time range error only under start time to avoid displaying duplicated error messages.
+    return endTime && validateCustomizeTimeRange
+      ? validateCustomizeTimeRange(startTime, endTime)
+      : null;
+  }, [selectedOption, startTime, endTime, validateCustomizeTimeRange]);
+
+  const endTimeErr = useMemo(() => {
+    if (selectedOption !== 'customize') {
+      return null;
+    }
+    if (!endTime) {
+      return 'unspecified';
+    }
+    return null;
+  }, [selectedOption, endTime]);
+
   return (
     <div>
       <Button
@@ -79,12 +116,13 @@ export function TimeRangeSelector() {
         onClick={handleClick}
         sx={{ display: 'flex', gap: '7px' }}
         data-testid="time-button"
+        color={!startTimeErr && !endTimeErr ? 'primary' : 'error'}
       >
         <AccessTime />
         {selectedOption === CUSTOMIZE_OPTION ? (
           <>
-            {startTime && startTime.toFormat('yyyy-MM-dd HH:mm')} -{' '}
-            {endTime && endTime.toFormat('yyyy-MM-dd HH:mm')}
+            {startTime ? startTime.toFormat('yyyy-MM-dd HH:mm') : 'undefined'} -{' '}
+            {endTime ? endTime.toFormat('yyyy-MM-dd HH:mm') : 'undefined'}
           </>
         ) : (
           RELATIVE_TIME_OPTIONS[selectedOption].displayText
@@ -127,6 +165,7 @@ export function TimeRangeSelector() {
         <Box
           sx={{
             padding: '5px',
+            maxWidth: '350px',
           }}
         >
           <Box sx={{ margin: '12px' }}>
@@ -134,6 +173,12 @@ export function TimeRangeSelector() {
               label="From (UTC)"
               timezone="UTC"
               value={startTime}
+              slotProps={{
+                textField: {
+                  error: !!startTimeErr,
+                  helperText: startTimeErr,
+                },
+              }}
               onChange={(newValue) =>
                 newValue &&
                 setSearchParams(
@@ -159,6 +204,12 @@ export function TimeRangeSelector() {
                   ),
                 )
               }
+              slotProps={{
+                textField: {
+                  error: !!endTimeErr,
+                  helperText: endTimeErr,
+                },
+              }}
             />
           </Box>
         </Box>
