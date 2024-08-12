@@ -40,6 +40,14 @@ export const EMPTY_FORM: FormData = {
   isSearchStrRegex: false,
 };
 
+export function useForm() {
+  const ctx = useContext(FormCtx);
+  if (ctx === null) {
+    throw new Error('useForm can only be used in a FormContextProvider');
+  }
+  return ctx;
+}
+
 export const FormData = {
   fromSearchParam(searchParams: URLSearchParams): FormData | null {
     const form = searchParams.get(FILTER_KEY);

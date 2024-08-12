@@ -19,10 +19,10 @@ import { useMemo } from 'react';
 
 import {
   ArtifactContentMatcher,
-  QueryTestVariantArtifactsRequest,
+  QueryInvocationVariantArtifactsRequest,
 } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
-import { OutputQueryTestVariantArtifactsResponse } from '@/test_verdict/types';
+import { OutputQueryInvocationVariantArtifactsResponse } from '@/test_verdict/types';
 
 import { TestLogGroupIdentifier } from '../contexts';
 import { LogSnippetRow } from '../log_snippet_row';
@@ -86,6 +86,76 @@ export function TestLogList({
       {hasNextPage && (
         <LoadingButton
           onClick={() => fetchNextPage()}
+          variant="outlined"
+          loading={isFetchingNextPage}
+        >
+          Load more
+        </LoadingButton>
+      )}
+    </>
+  );
+}
+
+export interface InvocationLogListProps {
+  readonly project: string;
+  readonly logGroupIdentifer: InvocationLogGroupIdentifier;
+  readonly searchString?: ArtifactContentMatcher;
+  readonly startTime: string;
+  readonly endTime: string;
+}
+
+export function InvocationLogList({
+  project,
+  searchString,
+  startTime,
+  endTime,
+  logGroupIdentifer,
+}: InvocationLogListProps) {
+  const client = useResultDbClient();
+  const { variantUnionHash, artifactID } = logGroupIdentifer;
+  const {
+    data,
+    isLoading,
+    error,
+    isError,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    ...client.QueryInvocationVariantArtifacts.queryPaged(
+      QueryInvocationVariantArtifactsRequest.fromPartial({
+        project,
+        searchString,
+        variantUnionHash,
+        artifactId: artifactID,
+        startTime,
+        endTime,
+      }),
+    ),
+    select: (data) =>
+      data as InfiniteData<OutputQueryInvocationVariantArtifactsResponse>,
+  });
+  const matchingLogs = useMemo(
+    () => data?.pages.flatMap((p) => p.artifacts) || [],
+    [data],
+  );
+
+  if (isError) {
+    throw error;
+  }
+  if (isLoading) {
+    return <CircularProgress sx={{ fontSize: '16px' }} />;
+  }
+  return (
+    <>
+      {matchingLogs.map((a) => (
+        <LogSnippetRow artifact={a} key={a.name} />
+      ))}
+      {isFetchingNextPage && <CircularProgress sx={{ font: '14px' }} />}
+      {hasNextPage && (
+        <LoadingButton
+          onClick={() => fetchNextPage()}
+          loadingIndicator="Loading…"
           variant="outlined"
           loading={isFetchingNextPage}
         >
