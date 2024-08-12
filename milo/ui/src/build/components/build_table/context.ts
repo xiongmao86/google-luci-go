@@ -12,9 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Dispatch, SetStateAction, createContext, useContext } from 'react';
-
 import { OutputBuild } from '@/build/types';
+import { Dispatch, SetStateAction, createContext, useContext } from 'react';
 
 const DefaultExpandedContext = createContext<boolean | null>(null);
 
