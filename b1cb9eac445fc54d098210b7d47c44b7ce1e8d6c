@@ -52,6 +52,24 @@
       "parentUuid": "a0d91929_2c0d055f",
       "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce870be_810a1bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-13T17:25:29Z",
+      "side": 1,
+      "message": "Could you test more cases? E.g.\n- Test downloading the recipe_bundle from CAS instead of CIPD\n- Test the builds using other luciexe, e.g. like https://ci.chromium.org/ui/p/chromium/builders/try.shadow/linux-rel/4070/infra\n- Test Win and Mac builds\n- etc",
+      "parentUuid": "65865c50_076113f3",
+      "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
