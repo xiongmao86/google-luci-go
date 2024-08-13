@@ -218,6 +218,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d74041f9_51f96d1d",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T04:29:03Z",
+      "side": 1,
+      "message": "optional: you can use `hideWhenInactive` to hide the shared logs tab when users are searching the test logs.",
+      "range": {
+        "startLine": 240,
+        "startChar": 15,
+        "endLine": 240,
+        "endChar": 27
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2becd6a8_3ff23479",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/select_text_field.tsx",
         "patchSetId": 4
