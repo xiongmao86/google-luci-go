@@ -103,6 +103,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f26ea3f3_d96e883f",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T04:23:43Z",
+      "side": 1,
+      "message": "is it possible to show the error message on the button?\nmaybe change this to a text field?\n\nI haven\u0027t tried this myself. Ignore this if it\u0027s impossible or too difficult.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2790f283_da3d4f9a",
         "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
         "patchSetId": 4
