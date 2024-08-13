@@ -34,6 +34,24 @@
       "parentUuid": "b09be3db_ec467ba1",
       "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65865c50_076113f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-13T06:00:02Z",
+      "side": 1,
+      "message": "Tested: https://chrome-swarming.appspot.com/task?id\u003d6b6310e84120cb10 looks fine to me.",
+      "parentUuid": "a0d91929_2c0d055f",
+      "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
