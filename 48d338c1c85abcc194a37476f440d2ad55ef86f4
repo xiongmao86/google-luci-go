@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6936d4_150198c3",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T01:06:38Z",
+      "side": 1,
+      "message": "are we going back to requiring users to click the search button to perform the search?\n\nWhat\u0027s the motivation?\nI thought we discussed in the stand up and decided to execute search by default if users land on a page with prefilled filter?",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 78
+      },
+      "revId": "48d338c1c85abcc194a37476f440d2ad55ef86f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c072b5_f582fe3e",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/shared_logs_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T01:06:38Z",
+      "side": 1,
+      "message": "nit: maybe put this in the UI directly? Something like `\u003c\u003eshared logs does not exist when search logs by test ID\u003c/\u003e`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 82
+      },
+      "revId": "48d338c1c85abcc194a37476f440d2ad55ef86f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0d55fe_409dc614",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/shared_logs_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T01:06:38Z",
+      "side": 1,
+      "message": "nit: `filter?.form.testIDStr !\u003d\u003d \u0027\u0027`",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "48d338c1c85abcc194a37476f440d2ad55ef86f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
