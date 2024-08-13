@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab2b0dd1_ed6b6ce1",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T05:23:05Z",
+      "side": 1,
+      "message": "I will update it to return `Result\u003c\u0027\u0027, string\u003e or Result\u003c\u0027\u0027, Error\u003e`",
+      "parentUuid": "1708c061_94aae6e1",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5ace94b_4a931a66",
         "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
         "patchSetId": 4
