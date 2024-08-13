@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "717affe2_4bb4be3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T05:11:56Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "69418f29_d9f71055",
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1708c061_94aae6e1",
@@ -219,6 +237,30 @@
       "writtenOn": "2024-08-13T04:21:27Z",
       "side": 1,
       "message": "optional: we can make it so that when user selected a start/end date, we then restrict the end/start time selection range using `minDate/maxDate` prop on `\u003cDateTimePicker /\u003e`\n\nThis way, it will be impossible for user to input an invalid date range (unless they modify query param manually).",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b6e10d_7182b7d1",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T05:11:56Z",
+      "side": 1,
+      "message": "It\u0027s hard to tell which is better. With `minDate/maxDate` user can still enter date out of the range by typing into the text box of the selector directly. \nAlso, if user select a wrong start date and realized that when try to select a end date, with `minDate/maxDate` implemented they can\u0027t select the end date unless they change the start date (that\u0027s one extra step than without it)\n\nI think either way the difference is negligible. I am going to stick with current approach.",
+      "parentUuid": "7cd446e3_50f243f7",
       "range": {
         "startLine": 57,
         "startChar": 6,
