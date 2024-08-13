@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98336f46_01adbcb3",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T00:06:29Z",
+      "side": 1,
+      "message": "nit: you can convert the error to message using `${bugsError}` to avoid explicit type casting. Also prevent the page from breaking in case a non-error is thrown",
+      "range": {
+        "startLine": 130,
+        "startChar": 35,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "501812463a3d0cfaa002bd69492af84385aee3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5bc1ad_ad6c1613",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T00:06:29Z",
+      "side": 1,
+      "message": "nit: this assumes `bugs \u003d\u003d\u003d undefined` means `bugs` is loading, which is true but not documented.\n\nWe should\n1. document that and use a react-query-like type narrowing style, and\n2. always use `bugsLoading` to tell whether the data is missing due to unloaded bugs or no bugs.",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "501812463a3d0cfaa002bd69492af84385aee3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9326b310_24058733",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T00:06:29Z",
+      "side": 1,
+      "message": "nit: add `readonly` to prevent accidental mutation.",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "501812463a3d0cfaa002bd69492af84385aee3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac05da71_90b37641",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T00:06:29Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "501812463a3d0cfaa002bd69492af84385aee3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6573053_79cd4c5b",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T00:06:29Z",
+      "side": 1,
+      "message": "nit: empty line above.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "501812463a3d0cfaa002bd69492af84385aee3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
