@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21f555b3_53dfbd3a",
+        "filename": "swarming/server/model/tasktorun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-13T00:35:43Z",
+      "side": 1,
+      "message": "One caveat to \"write equivalent code\" is that some shitty Swarming code breaks data model invariants and hacks will be needed deal with that in Go code (or we\u0027ll need to fix Python code first, which will require figuring out if invariants are broken accidentally or it was someone\u0027s intentional hack). I\u0027m aware of this in qscheduler integration: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/server/task_scheduler.py#114\n\nSince we still assume qscheduler will be gone, we can assume corresponding hacks are gone too.",
+      "parentUuid": "800d6ffb_abecd368",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 4
+      },
+      "revId": "315f15d428b325548056d4e3d2ba369e6e27c925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9feae23_2ed55639",
         "filename": "swarming/server/model/tasktorun_test.go",
         "patchSetId": 4
