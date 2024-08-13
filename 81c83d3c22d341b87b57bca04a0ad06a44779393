@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "81c83d3c22d341b87b57bca04a0ad06a44779393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf072913_1c942b4a",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-08-13T21:55:38Z",
+      "side": 1,
+      "message": "maybe, it\u0027s safer to use the below code block.\n(buildbucket/appengine/monitor/main.go should have done that, too 😄)\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/server/cmd/monitor/main.go;l\u003d39-49;bpv\u003d0",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 3
+      },
+      "revId": "81c83d3c22d341b87b57bca04a0ad06a44779393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7964e0_f582a20b",
+        "filename": "buildbucket/appengine/internal/metrics/custom.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-08-13T21:55:38Z",
+      "side": 1,
+      "message": "This is effectively state.ParallelFlush() with one worker.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/tsmon/state.go;l\u003d183\n\nWDYT about using state.ParallelFlush() with 4 workers now?",
+      "range": {
+        "startLine": 230,
+        "startChar": 15,
+        "endLine": 230,
+        "endChar": 20
+      },
+      "revId": "81c83d3c22d341b87b57bca04a0ad06a44779393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
