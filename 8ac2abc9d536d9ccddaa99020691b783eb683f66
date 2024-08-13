@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4108207c_d95af13a",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/contexts.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T01:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c75125f4_375443ca",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "8ac2abc9d536d9ccddaa99020691b783eb683f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b85c68_d0f071ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-12T23:13:44Z",
       "side": 1,
       "message": "nit: extract the common params to constants. e.g. `PAGE_SIZE_OPTIONS \u003d [10, 20, 50, 100]`",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "8ac2abc9d536d9ccddaa99020691b783eb683f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ac57ad_30475695",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T01:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b85c68_d0f071ae",
       "range": {
         "startLine": 66,
         "startChar": 6,
