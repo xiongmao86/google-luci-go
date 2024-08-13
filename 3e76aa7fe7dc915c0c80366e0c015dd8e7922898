@@ -319,6 +319,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c2c357_c0b62410",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T06:18:34Z",
+      "side": 1,
+      "message": "SGTM. Let\u0027s keep it as is.",
+      "parentUuid": "47dc9e6b_a28ef0ae",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8fdae9c_1cd03562",
@@ -449,6 +473,30 @@
       "side": 1,
       "message": "I tried to use the MUI error display. But when the helper text shown, the `select` and `textfield` box becomes misaligned like this https://screenshot.googleplex.com/9f9TCfKGfcYH7Gc. Do you know how to align them? Maybe use `getBoundingClientRect()` to get the box position, and set another box accordingly ? But I feel that is too overkill for this case.",
       "parentUuid": "2becd6a8_3ff23479",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e313d368_f0fcad85",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/select_text_field.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T06:18:34Z",
+      "side": 1,
+      "message": "I\u0027ll need to look into the generated output to figure out how to fix the alignment issue.\nI don\u0027t think `getBoundingClientRect()` will be needed. But let\u0027s leave it as is for now. We can revisit later if needed.",
+      "parentUuid": "5205e6c5_76335a7a",
       "range": {
         "startLine": 107,
         "startChar": 7,
