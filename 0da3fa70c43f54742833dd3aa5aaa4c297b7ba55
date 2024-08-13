@@ -63,6 +63,30 @@
       },
       "revId": "0da3fa70c43f54742833dd3aa5aaa4c297b7ba55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2fe1fb6_4a5c292a",
+        "filename": "auth_service/impl/servers/imports/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-13T04:12:13Z",
+      "side": 1,
+      "message": "Hmm maybe chained CL shenanigans? Next-linked CL had auto-submit and so did this one. I\u0027ve made http://crrev/c/5785136 with this suggestion.",
+      "parentUuid": "449c3046_0252c9f5",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "0da3fa70c43f54742833dd3aa5aaa4c297b7ba55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
