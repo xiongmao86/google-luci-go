@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb052ea_1c0e5312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T01:16:12Z",
+      "side": 1,
+      "message": "Could you deploy a demo? And post a link with prefilled filters?",
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ace94b_4a931a66",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T01:16:12Z",
+      "side": 1,
+      "message": "this rename is confusing.\ncreating error message is not the same as validating.",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
