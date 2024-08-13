@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92ec7c5_aee2eba3",
+        "filename": "swarming/server/model/tasktorun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-13T23:55:36Z",
+      "side": 1,
+      "message": "I decide to keep this CL simple and remove the GetTaskToRuns function, since in Go implementation we\u0027ll directly get TaskToRun with task request and slice index.\n\nFor the caveat you mentioned, we\u0027ll handle that in the future.",
+      "parentUuid": "21f555b3_53dfbd3a",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 4
+      },
+      "revId": "315f15d428b325548056d4e3d2ba369e6e27c925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9feae23_2ed55639",
@@ -102,6 +126,30 @@
       "writtenOn": "2024-08-13T00:31:38Z",
       "side": 1,
       "message": "please use go.chromium.org/luci/common/testing/ftt now, Swarming has been converted to use it. See other tests in this package and go/noconvey-migration.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "315f15d428b325548056d4e3d2ba369e6e27c925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9ff87a_827035fa",
+        "filename": "swarming/server/model/tasktorun_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-13T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9feae23_2ed55639",
       "range": {
         "startLine": 31,
         "startChar": 1,
