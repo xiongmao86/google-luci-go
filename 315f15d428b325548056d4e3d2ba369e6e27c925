@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "315f15d428b325548056d4e3d2ba369e6e27c925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800d6ffb_abecd368",
+        "filename": "swarming/server/model/tasktorun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-13T00:31:38Z",
+      "side": 1,
+      "message": "This was laziness in the Python implementation. There\u0027s always at most one pending TaskToRun per task (representing the current active slice). This query is scanning the rest of them \"just in case\".\n\nOne of the goals of the Go rewrite is to fix as much technical debt accumulated in the python code as possible (to leave some space for new debt to be added). This is one example of it. We should not copy this code as is. Instead we should write an equivalent clean code.\n\nIn this particular case, at some point CancelTask implementation will need to transactionally update TaskResultSummary and TaskToRun. TaskResultSummary has `CurrentTaskSlice` field, which can be passed to TaskRequestToToRunKey to get **exactly** what TaskToRun needs to be canceled. There\u0027s no need to scan all of them.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 4
+      },
+      "revId": "315f15d428b325548056d4e3d2ba369e6e27c925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9feae23_2ed55639",
+        "filename": "swarming/server/model/tasktorun_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-13T00:31:38Z",
+      "side": 1,
+      "message": "please use go.chromium.org/luci/common/testing/ftt now, Swarming has been converted to use it. See other tests in this package and go/noconvey-migration.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "315f15d428b325548056d4e3d2ba369e6e27c925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
