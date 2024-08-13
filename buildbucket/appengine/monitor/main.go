@@ -106,7 +106,7 @@ func main() {
 				}
 
 				cms := metrics.GetCustomMetrics(ctx)
-				err2 = cms.Flush(ctx, globalCfg)
+				err2 = cms.Flush(ctx, globalCfg, mon)
 			}()
 
 			wg.Wait()
