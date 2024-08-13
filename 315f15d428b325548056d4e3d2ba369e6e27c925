@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "645c377b_664b90bd",
+        "filename": "swarming/server/model/tasktorun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-13T00:35:16Z",
+      "side": 1,
+      "message": "Got it. I\u0027ll fix this in a new patchset.",
+      "parentUuid": "800d6ffb_abecd368",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 4
+      },
+      "revId": "315f15d428b325548056d4e3d2ba369e6e27c925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9feae23_2ed55639",
         "filename": "swarming/server/model/tasktorun_test.go",
         "patchSetId": 4
