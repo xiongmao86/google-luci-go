@@ -128,10 +128,9 @@ func installCipd(ctx context.Context, build *bbpb.Build, workDir, cacheBase, pla
 	needtoDownload := true
 	if cipdClientCache != nil {
 		// Use cipd client cache.
-		cipdCacheDirRel := filepath.Join(cacheBase, cipdClientCache.Path) // cache/cipd_client
-		cipdCacheDir := filepath.Join(workDir, cipdCacheDirRel)           // b/s/w/ir/cache/cipd_client
-		cipdCachePath := filepath.Join(cipdCacheDir, "cipd")              // b/s/w/ir/cache/cipd_client/cipd
-		cipdCacheOnPath := []string{cipdCacheDirRel, filepath.Join(cipdCacheDirRel, "bin")}
+		cipdCacheDir := filepath.Join(cacheBase, cipdClientCache.Path) // b/s/w/ir/x/hc/cipd_client
+		cipdCachePath := filepath.Join(cipdCacheDir, "cipd")           // b/s/w/ir/x/hc/cipd_client/cipd
+		cipdCacheOnPath := []string{cipdClientCache.Path, filepath.Join(cipdClientCache.Path, "bin")}
 
 		_, err := os.Stat(cipdCachePath)
 		switch {
@@ -157,7 +156,7 @@ func installCipd(ctx context.Context, build *bbpb.Build, workDir, cacheBase, pla
 	}
 
 	// Append cipd path to $PATH.
-	return setPathEnv(workDir, onPath)
+	return setPathEnv(cacheBase, onPath)
 }
 
 func downloadCipd(ctx context.Context, cipdServer, platform, cipdVersion, cipdDir, cipdFile string) error {
