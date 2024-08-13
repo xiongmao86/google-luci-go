@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b93cef1d_fb706d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T02:01:28Z",
+      "side": 1,
+      "message": "invalid time range:\nhttps://16377-7045e5a-tainted-beining-validaterequest-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search/test-logs?filter\u003d%7B%22testIDStr%22%3A%22%22%2C%22isTestIDStrPrefix%22%3Afalse%2C%22artifactIDStr%22%3A%22%22%2C%22isArtifactIDStrPrefix%22%3Afalse%2C%22searchStr%22%3A%22chromeos%22%2C%22isSearchStrRegex%22%3Afalse%7D\u0026time_option\u003dcustomize\u0026start_time\u003d1723766400\u0026end_time\u003d1722902400\n\nno search string: \nhttps://16377-7045e5a-tainted-beining-validaterequest-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search/test-logs?filter\u003d%7B%22testIDStr%22%3A%22%22%2C%22isTestIDStrPrefix%22%3Afalse%2C%22artifactIDStr%22%3A%22%22%2C%22isArtifactIDStrPrefix%22%3Afalse%2C%22searchStr%22%3A%22%22%2C%22isSearchStrRegex%22%3Afalse%7D\n\nValid search: \n(make sure your log in first, otherwise you will see test id unspecified error, because we don\u0027t non-googler from making expensive query)\nhttps://16377-7045e5a-tainted-beining-validaterequest-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search/test-logs?filter\u003d%7B%22testIDStr%22%3A%22%22%2C%22isTestIDStrPrefix%22%3Afalse%2C%22artifactIDStr%22%3A%22%22%2C%22isArtifactIDStrPrefix%22%3Afalse%2C%22searchStr%22%3A%22chromeos%22%2C%22isSearchStrRegex%22%3Afalse%7D",
+      "parentUuid": "fdb052ea_1c0e5312",
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5ace94b_4a931a66",
         "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-13T01:16:12Z",
       "side": 1,
       "message": "this rename is confusing.\ncreating error message is not the same as validating.",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a824e0b7_d4d74c52",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T02:01:28Z",
+      "side": 1,
+      "message": "fixed. sigh. This always happen when I use the vscode renaming feature to rename all reference of a symbol.",
+      "parentUuid": "f5ace94b_4a931a66",
       "range": {
         "startLine": 53,
         "startChar": 28,
