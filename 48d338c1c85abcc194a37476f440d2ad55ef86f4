@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bafe8ae6_557fd038",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-13T01:10:09Z",
+      "side": 1,
+      "message": "This CL is going back to requiring the button click, but the follow up CL will change it to search by default once the form data has been validated. \n\nSorry for the confusion.",
+      "parentUuid": "1b6936d4_150198c3",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 78
+      },
+      "revId": "48d338c1c85abcc194a37476f440d2ad55ef86f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59c072b5_f582fe3e",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/shared_logs_tab.tsx",
         "patchSetId": 3
