@@ -74,6 +74,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69418f29_d9f71055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T04:50:58Z",
+      "side": 1,
+      "message": "you can use `useAuthState` hook to get the identity or email address.\n\nThinking about this again, returning the error message (or a more informative HTTP status) from the backend might be better so we don\u0027t need to keep the logic in sync.\n\nIf the RPC returns 401 instead of 400, we might be able to use our existing error handling code to display a login link.",
+      "parentUuid": "21422bb7_946014bd",
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1708c061_94aae6e1",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-13T04:50:58Z",
+      "side": 1,
+      "message": "I think it\u0027s better to make the component take a range of start/end date and a maximum duration, and restrict the user input accordingly. This is optional. See my other comment.\n\nIf we decide to proceed with the current approach, `validate(Customize)TimeRange` might be a better name. This function not only customizes the error message, it also decide whether the time range is valid.\n\nOptional: you can make it return a `Result\u003c\u0027\u0027, string\u003e` or `Result\u003c\u0027\u0027, Error\u003e` from `\u0027@/generic_libs/types\u0027` instead of a `string | null` to make it clear that there are two outcomes for this function. But this is just my personal preference. Feel free to keep it as is.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "3e76aa7fe7dc915c0c80366e0c015dd8e7922898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5ace94b_4a931a66",
         "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
         "patchSetId": 4
