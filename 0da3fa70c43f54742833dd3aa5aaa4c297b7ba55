@@ -16,6 +16,29 @@
       "message": "v1 `ingest_tarball` function: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/auth_service/importer.py;l\u003d243",
       "revId": "0da3fa70c43f54742833dd3aa5aaa4c297b7ba55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af29d81b_96c4b76f",
+        "filename": "auth_service/impl/servers/imports/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-08-13T01:23:47Z",
+      "side": 1,
+      "message": "you should just redeclare the err here with the err you want eg err \u003d ErrUnauthorizedUploader",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "0da3fa70c43f54742833dd3aa5aaa4c297b7ba55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
