@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652a38c5_7dff578b",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-08-14T00:40:52Z",
+      "side": 1,
+      "message": "marshalling",
+      "range": {
+        "startLine": 299,
+        "startChar": 37,
+        "endLine": 299,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1ba4fa8b_c2d7e84c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/servers/groups/server.go",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"error marshalling JSON\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4422750e390f95a465c7463725dc27b5ee01d2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
