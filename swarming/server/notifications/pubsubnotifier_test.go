@@ -257,3 +257,58 @@ func TestHandleBBNotifyTask(t *testing.T) {
 		})
 	})
 }
+
+func TestEnqueueNotificationTasks(t *testing.T) {
+	t.Parallel()
+
+	ctx := memory.Use(context.Background())
+	ctx, sch := tq.TestingContext(ctx, nil)
+	psServer, psClient, err := setupTestPubsub(ctx, "bb")
+	assert.Loosely(t, err, should.BeNil)
+	defer func() {
+		_ = psClient.Close()
+		_ = psServer.Close()
+	}()
+	notifier := &PubSubNotifier{
+		client: psClient,
+	}
+	notifier.RegisterTQTasks(&tq.Default)
+
+	ftt.Run("NotifyPubSub failures", t, func(t *ftt.Test) {
+		t.Run("empty task", func(t *ftt.Test) {
+			err := NotifyPubSub(ctx, nil)
+			assert.Loosely(t, err, should.ErrLike(`topic "" does not match "^projects/(.*)/topics/(.*)$"`))
+			assert.Loosely(t, sch.Tasks(), should.BeEmpty)
+		})
+
+		t.Run("invalid topic", func(t *ftt.Test) {
+			err := NotifyPubSub(ctx, &taskspb.PubSubNotifyTask{Topic: "any"})
+			assert.Loosely(t, err, should.ErrLike(`topic "any" does not match "^projects/(.*)/topics/(.*)$"`))
+			assert.Loosely(t, sch.Tasks(), should.BeEmpty)
+		})
+
+		t.Run("no task_id", func(t *ftt.Test) {
+			err := NotifyPubSub(ctx, &taskspb.PubSubNotifyTask{Topic: "projects/foo/topics/swarming-updates"})
+			assert.Loosely(t, err, should.ErrLike(`task_id is required`))
+			assert.Loosely(t, sch.Tasks(), should.BeEmpty)
+		})
+	})
+
+	ftt.Run("NotifyBuildbucket failures", t, func(t *ftt.Test) {
+		t.Run("empty task", func(t *ftt.Test) {
+			err := NotifyBuildbucket(ctx, nil)
+			assert.Loosely(t, err, should.ErrLike(`task_id is required`))
+			assert.Loosely(t, sch.Tasks(), should.BeEmpty)
+		})
+	})
+
+	ftt.Run("ok", t, func(t *ftt.Test) {
+		err := NotifyPubSub(ctx, &taskspb.PubSubNotifyTask{Topic: "projects/foo/topics/swarming-updates", TaskId: "task_id_0"})
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, sch.Tasks(), should.HaveLength(1))
+
+		err = NotifyBuildbucket(ctx, &taskspb.BuildbucketNotifyTask{TaskId: "task_id_0"})
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, sch.Tasks(), should.HaveLength(2))
+	})
+}

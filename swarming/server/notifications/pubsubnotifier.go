@@ -108,8 +108,9 @@ func (ps *PubSubNotifier) Stop() {
 // Tasks are actually submitted from the Python side.
 func (ps *PubSubNotifier) RegisterTQTasks(disp *tq.Dispatcher) {
 	disp.RegisterTaskClass(tq.TaskClass{
-		ID:        "pubsub-go",
-		Kind:      tq.NonTransactional,
+		ID: "pubsub-go",
+		// TODO(b/355013349): change the task Kind to Transactional.
+		Kind:      tq.FollowsContext,
 		Prototype: (*taskspb.PubSubNotifyTask)(nil),
 		Queue:     "pubsub-go", // to replace "pubsub" taskqueue in Py.
 		Handler: func(ctx context.Context, payload proto.Message) error {
@@ -117,8 +118,9 @@ func (ps *PubSubNotifier) RegisterTQTasks(disp *tq.Dispatcher) {
 		},
 	})
 	disp.RegisterTaskClass(tq.TaskClass{
-		ID:        "buildbucket-notify-go",
-		Kind:      tq.NonTransactional,
+		ID: "buildbucket-notify-go",
+		// TODO(b/355013349): change the task Kind to Transactional.
+		Kind:      tq.FollowsContext,
 		Prototype: (*taskspb.BuildbucketNotifyTask)(nil),
 		Queue:     "buildbucket-notify-go", // to replace "buildbucket-notify" taskqueue in Py.
 		Handler: func(ctx context.Context, payload proto.Message) error {
@@ -284,4 +286,29 @@ func (ps *PubSubNotifier) getTopic(cloudProj, topicID string) (*pubsub.Topic, er
 	ps.topics[topicName] = ps.client.TopicInProject(topicID, cloudProj)
 
 	return ps.topics[topicName], nil
+}
+
+// NotifyPubSub enqueues a tq task to send a PubSub message about a task.
+func NotifyPubSub(ctx context.Context, task *taskspb.PubSubNotifyTask) error {
+	_, _, err := parsePubSubTopicName(task.GetTopic())
+	if err != nil {
+		return err
+	}
+	if task.TaskId == "" {
+		return errors.Reason("task_id is required").Err()
+	}
+	return tq.AddTask(ctx, &tq.Task{
+		Payload: task,
+	})
+}
+
+// NotifyBuildbucket enqueues a tq task to send a PubSub message to Buildbucket
+// about a build task.
+func NotifyBuildbucket(ctx context.Context, task *taskspb.BuildbucketNotifyTask) error {
+	if task.GetTaskId() == "" {
+		return errors.Reason("task_id is required").Err()
+	}
+	return tq.AddTask(ctx, &tq.Task{
+		Payload: task,
+	})
 }
