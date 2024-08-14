@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ecf02c_43d4a4f4",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-14T23:16:34Z",
+      "side": 1,
+      "message": "This will cause the `memo` to be ineffective (unless the values are `null`).\n`memo` check dependency update by comparing references. non-null start/endTime instances are reconstructed every rendering cycle.",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "a118738b9ed3cf7fa0c94d1875c52e691b16831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1bbfa9_470dc70e",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-14T23:16:34Z",
+      "side": 1,
+      "message": "likewsie",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "a118738b9ed3cf7fa0c94d1875c52e691b16831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b71c134_9341b6fc",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-14T23:16:34Z",
+      "side": 1,
+      "message": "given that this is a common component, we should consider passing this option through the props.",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "a118738b9ed3cf7fa0c94d1875c52e691b16831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ac6dcb_ee4ede6b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-14T23:16:34Z",
+      "side": 1,
+      "message": "Neat. I wish JS/TS has the Rust \"everything is a value expression\" style.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "a118738b9ed3cf7fa0c94d1875c52e691b16831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
