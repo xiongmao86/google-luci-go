@@ -35,6 +35,9 @@ service ResultDB {
   // Retrieves an invocation.
   rpc GetInvocation(GetInvocationRequest) returns (Invocation) {};
 
+  // Retrieve the name of a root invocation for a given invocation.
+  rpc GetRootInvocation(GetRootInvocationRequest) returns (GetRootInvocationResponse) {};
+
   // == Test results ===========================================================
 
   // Retrieves a test result.
@@ -184,6 +187,21 @@ message GetInvocationRequest {
   // The name of the invocation to request, see Invocation.name.
   string name = 1 [ (google.api.field_behavior) = REQUIRED ];
 }
+
+// A request message for GetRootInvocation RPC.
+message GetRootInvocationRequest {
+  // The name of the invocation to request, see Invocation.name.
+  string name = 1 [ (google.api.field_behavior) = REQUIRED ];
+}
+
+// A response message for GetRootInvocation RPC.
+message GetRootInvocationResponse {
+  // The name of the root invocation.
+  // If the invocation to request is already a top level invocation,
+  // the same invocation will be returned.
+  string root_invocation = 1;
+}
+
 
 // A request message for GetTestResult RPC.
 message GetTestResultRequest {
