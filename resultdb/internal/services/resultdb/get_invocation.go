@@ -49,6 +49,9 @@ func (s *resultDBServer) GetInvocation(ctx context.Context, in *pb.GetInvocation
 	ctx, cancel := span.ReadOnlyTransaction(ctx)
 	defer cancel()
 
+	// Root invocation name can be seen as a property of its descendants.
+	// Therefore, the caller only need to have permission for the invocation in the request
+	// to obtain the root invocation name.
 	if err := permissions.VerifyInvocationByName(ctx, in.Name, rdbperms.PermGetInvocation); err != nil {
 		return nil, err
 	}
