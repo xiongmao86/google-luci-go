@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b69f997_6a5d2362",
+        "filename": "resultdb/internal/invocations/graph/traverse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-14T07:19:18Z",
+      "side": 1,
+      "message": "There are two definitions of \"root\" now, one is no parent, the other is having the is_root field set.  I think we probably want to stop on either of these conditions.",
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e0db40_e3cc3325",
+        "filename": "resultdb/internal/services/resultdb/get_invocation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-14T07:19:18Z",
+      "side": 1,
+      "message": "Is this the right place for this comment?",
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599e3aae_84ebce88",
+        "filename": "resultdb/internal/services/resultdb/get_root_invocation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-14T07:19:18Z",
+      "side": 1,
+      "message": "You are not making updates, so this part of the comment doesn\u0027t apply.\n\nYou can still use a read transaction, just remove this part of the comment.",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ab60dd_eeb0c677",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-14T07:19:18Z",
+      "side": 1,
+      "message": "GetRootInvocationName",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63335fa1_623d723a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-14T07:19:18Z",
+      "side": 1,
+      "message": "root_invocation_name",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
