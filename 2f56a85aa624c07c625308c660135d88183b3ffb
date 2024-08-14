@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76cd929_7504dae4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-14T06:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb947848_ec220fe9",
+      "revId": "2f56a85aa624c07c625308c660135d88183b3ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6ed9734_9cb79d3c",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b265f0_b290ba38",
+        "filename": "analysis/rpc/changepoints_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-14T06:56:44Z",
+      "side": 1,
+      "message": "All services require the caller to be in luci-analysis-access. This allows us to cut off access to the service quickly in the case of an incident.\n\nI noticed there was no test case validating the membership of this group was occuring, so I added one.",
+      "parentUuid": "b6ed9734_9cb79d3c",
+      "revId": "2f56a85aa624c07c625308c660135d88183b3ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e813ff72_210be3e5",
@@ -66,6 +102,24 @@
       "writtenOn": "2024-08-14T06:01:02Z",
       "side": 1,
       "message": "Should we move this ACL check before request validation (L135)?",
+      "revId": "2f56a85aa624c07c625308c660135d88183b3ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b73197_c207592f",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-14T06:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e813ff72_210be3e5",
       "revId": "2f56a85aa624c07c625308c660135d88183b3ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
