@@ -22,6 +22,30 @@
       },
       "revId": "3ecf455fb922a628ed3492d70c4f207cab415e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa0c210_2dc97be5",
+        "filename": "swarming/server/model/tasktorun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-14T18:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ceba6c_ba712ba3",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 55
+      },
+      "revId": "3ecf455fb922a628ed3492d70c4f207cab415e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
