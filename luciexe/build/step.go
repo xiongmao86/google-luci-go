@@ -430,3 +430,14 @@ func (s *Step) mutate(cb func() bool) {
 		return modified
 	})
 }
+
+// SetStatus allows the user to override the steps current status value.
+//
+// If used to set this step to a terminal state, no other mutations of the step
+// can occur otherwise a panic will be thrown.
+func (s *Step) SetStatus(status bbpb.Status) {
+	s.mutate(func() bool {
+		s.stepPb.Status = status
+		return true
+	})
+}
