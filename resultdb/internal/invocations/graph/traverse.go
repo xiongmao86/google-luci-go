@@ -23,6 +23,7 @@ import (
 	"golang.org/x/sync/errgroup"
 	"golang.org/x/sync/semaphore"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/invocations"
@@ -89,4 +90,59 @@ func FindInheritSourcesDescendants(ctx context.Context, invID invocations.ID) (i
 		return nil, err
 	}
 	return seen, nil
+}
+
+// FindRoot returns the root invocation for a given invocation.
+// If there are multiple roots, then the root is selected arbitrarily.
+// If there is a cycle in the selected path, it will return error (even when a valid root exists in other path.)
+func FindRoot(ctx context.Context, invID invocations.ID) (invocations.ID, error) {
+	current := invocations.ID(invID)
+	// Store all visited invocations to detect cycle.
+	visited := invocations.NewIDSet()
+
+	for {
+		visited.Add(current)
+		parent, err := queryParentInvocation(ctx, current)
+		if err != nil {
+			return "", err
+		}
+		if parent == "" {
+			// Found root.
+			break
+		}
+		if _, ok := visited[parent]; ok {
+			return "", errors.New("parent path contains cycle, can't find root")
+		}
+		current = parent
+	}
+	return current, nil
+}
+
+// queryParentInvocation returns a parent of the given invocation.
+// If there are multiple parents, then the parent is selected arbitrarily.
+func queryParentInvocation(ctx context.Context, invID invocations.ID) (invocations.ID, error) {
+	st := spanner.NewStatement(`
+	SELECT
+		InvocationID,
+	FROM IncludedInvocations
+	WHERE IncludedInvocationID = @invocationID
+	ORDER BY InvocationID
+	LIMIT 1`)
+	st.Params = spanutil.ToSpannerMap(spanutil.ToSpannerMap(map[string]any{
+		"invocationID": invID,
+	}))
+
+	var parent invocations.ID
+	b := &spanutil.Buffer{}
+	if err := span.Query(ctx, st).Do(func(r *spanner.Row) error {
+		var invocationID invocations.ID
+		if err := b.FromSpanner(r, &invocationID); err != nil {
+			return err
+		}
+		parent = invocationID
+		return nil
+	}); err != nil {
+		return "", err
+	}
+	return parent, nil
 }
