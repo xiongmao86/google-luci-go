@@ -18,6 +18,8 @@ package graph
 import (
 	"testing"
 
+	"go.chromium.org/luci/server/span"
+
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
@@ -26,6 +28,7 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestFindInheritSourcesDescendants(t *testing.T) {
@@ -81,6 +84,60 @@ func TestFindInheritSourcesDescendants(t *testing.T) {
 			invs, err := FindInheritSourcesDescendants(ctx, "a")
 			So(err, ShouldBeNil)
 			So(invs, ShouldResemble, invocations.NewIDSet("a", "b", "c"))
+		})
+	})
+}
+
+func TestFindRoot(t *testing.T) {
+
+	Convey(`TestFindRoot`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+		ctx, cancel := span.ReadOnlyTransaction(ctx)
+		defer cancel()
+		Convey(`invocation is a root`, func() {
+			testutil.MustApply(ctx, testutil.CombineMutations(
+				insert.InvocationWithInclusions("a", pb.Invocation_ACTIVE, nil, "b"),
+			)...)
+
+			inv, err := FindRoot(ctx, "a")
+			So(err, ShouldBeNil)
+			So(inv, ShouldResemble, invocations.ID("a"))
+		})
+
+		Convey(`a->b->c->d`, func() {
+			testutil.MustApply(ctx, testutil.CombineMutations(
+				insert.InvocationWithInclusions("a", pb.Invocation_ACTIVE, nil, "b"),
+				insert.InvocationWithInclusions("b", pb.Invocation_ACTIVE, nil, "c"),
+				insert.InvocationWithInclusions("c", pb.Invocation_ACTIVE, nil, "d"),
+			)...)
+
+			inv, err := FindRoot(ctx, "d")
+			So(err, ShouldBeNil)
+			So(inv, ShouldResemble, invocations.ID("a"))
+		})
+
+		Convey(`cycle a->b<->c`, func() {
+			testutil.MustApply(ctx, testutil.CombineMutations(
+				insert.InvocationWithInclusions("a", pb.Invocation_ACTIVE, nil, "b"),
+				insert.InvocationWithInclusions("b", pb.Invocation_ACTIVE, nil, "c"),
+				insert.InvocationWithInclusions("c", pb.Invocation_ACTIVE, nil, "b"),
+			)...)
+
+			_, err := FindRoot(ctx, "b")
+			So(err, ShouldErrLike, "parent path contains cycle, can't find root")
+		})
+
+		Convey(`multiple parent [x->a,y->b]-> c`, func() {
+			testutil.MustApply(ctx, testutil.CombineMutations(
+				insert.InvocationWithInclusions("x", pb.Invocation_ACTIVE, nil, "a"),
+				insert.InvocationWithInclusions("y", pb.Invocation_ACTIVE, nil, "b"),
+				insert.InvocationWithInclusions("a", pb.Invocation_ACTIVE, nil, "c"),
+				insert.InvocationWithInclusions("b", pb.Invocation_ACTIVE, nil, "c"),
+			)...)
+
+			inv, err := FindRoot(ctx, "c")
+			So(err, ShouldBeNil)
+			So(inv, ShouldResemble, invocations.ID("y"))
 		})
 	})
 }
