@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ceba6c_ba712ba3",
+        "filename": "swarming/server/model/tasktorun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-14T02:14:31Z",
+      "side": 1,
+      "message": "this is not the same as assigning None in python. Assigning None unsets the property (which is different from setting it to its default value). To do the same in Go:\n\n```\nt.Expiration \u003d datastore.Optional[time.Time, datastore.Indexed]{}\nt.QueueNumber \u003d datastore.Optional[int64, datastore.Indexed]{} \n```\n\n(or something like that... we need a zero value of datastore.Optional, see https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/gae/service/datastore/optional.go;l\u003d73?q\u003dNewIndexedOptional\u0026ss\u003dchromium)\n\nThis is important since otherwise will be unnecessary indexing a whole lot of zeros.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 55
+      },
+      "revId": "3ecf455fb922a628ed3492d70c4f207cab415e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
