@@ -2163,13 +2163,13 @@ func TestProtoConversion(t *testing.T) {
 			Parent: RootKey(ctx),
 		}
 
-		So(AuthGroupFromProto(ctx, empty.ToProto(true)), ShouldResemble, empty)
+		So(AuthGroupFromProto(ctx, empty.ToProto(true, ctx)), ShouldResemble, empty)
 
 		g := testAuthGroup(ctx, "foo-group")
 		// Ignore the versioned entity mixin since this doesn't survive the proto conversion round trip.
 		g.AuthVersionedEntityMixin = AuthVersionedEntityMixin{}
 
-		So(AuthGroupFromProto(ctx, g.ToProto(true)), ShouldResemble, g)
+		So(AuthGroupFromProto(ctx, g.ToProto(true, ctx)), ShouldResemble, g)
 	})
 }
 
