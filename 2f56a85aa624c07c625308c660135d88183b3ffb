@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb947848_ec220fe9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-14T06:01:02Z",
+      "side": 1,
+      "message": "LGTM. I will +1 once this comment is resolve. https://chrome-internal-review.googlesource.com/c/infradata/config/+/7574722/comment/3ddfc720_99533264/",
+      "revId": "2f56a85aa624c07c625308c660135d88183b3ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ed9734_9cb79d3c",
+        "filename": "analysis/rpc/changepoints_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-14T06:01:02Z",
+      "side": 1,
+      "message": "this `IdentityGroups` set up can be removed?",
+      "fixSuggestions": [
+        {
+          "fixId": "cecf69f3_771ddceb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/rpc/changepoints_test.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tIdentity: \"user:someone@example.com\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f56a85aa624c07c625308c660135d88183b3ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e813ff72_210be3e5",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-14T06:01:02Z",
+      "side": 1,
+      "message": "Should we move this ACL check before request validation (L135)?",
+      "revId": "2f56a85aa624c07c625308c660135d88183b3ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
