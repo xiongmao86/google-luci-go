@@ -22,6 +22,30 @@
       },
       "revId": "44ed3616edc28b8f9e38c20c971ec61c5637008f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3753ded3_cec01f61",
+        "filename": "source_index/internal/gitiles/pubsub_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-15T21:50:11Z",
+      "side": 1,
+      "message": "Move to another thread",
+      "parentUuid": "6008fba9_aa02e286",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "44ed3616edc28b8f9e38c20c971ec61c5637008f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

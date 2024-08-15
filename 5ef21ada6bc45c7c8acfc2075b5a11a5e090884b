@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee54aaf_d02ccbd1",
+        "filename": "source_index/internal/commitingester/pubsub_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-15T21:50:11Z",
+      "side": 1,
+      "message": "Ideally I want to remove this loop so it\u0027s clear on which \"iteration\" the error occurred.\nBut I can\u0027t think of a way other than manually expanding the steps (or implementing something like a ShouldContainProtos).\nAny tips?",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "5ef21ada6bc45c7c8acfc2075b5a11a5e090884b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
