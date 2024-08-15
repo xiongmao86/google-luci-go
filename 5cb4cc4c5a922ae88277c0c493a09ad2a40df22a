@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9f872f_e7e28c27",
+        "filename": "source_index/internal/spanutil/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-15T22:08:05Z",
+      "side": 1,
+      "message": "Renamed it here because having the same prefix appears to be more standard when storing multiple fields of the same attribute in DB.\n\nSpanner doesn\u0027t support renaming columns but the table is not yet used. We can easily replace the entire table.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "5cb4cc4c5a922ae88277c0c493a09ad2a40df22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
