@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b75c05d_3975a601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-15T06:04:59Z",
+      "side": 1,
+      "message": "Will skip luci-go-try-linux, which is failing for the integration tests because chromium-swarm-dev is down.",
+      "revId": "2e7da21dc39adf6655796ded9ceae5c842c5f46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
