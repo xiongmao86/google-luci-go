@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7aa02f_d48cd6df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2024-08-15T05:32:15Z",
+      "side": 1,
+      "message": "The tree is closed because Swarming integration tests are failing because `chroimum-swarm-dev.appspot.com` is down for the bad auth db state.",
+      "revId": "40cfd532d0f5f25b45e657660de433a487e23cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
