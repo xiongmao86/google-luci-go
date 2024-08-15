@@ -42,9 +42,12 @@ var tracer = otel.Tracer("go.chromium.org/luci/buildbucket")
 
 // Batch handles a batch request. Implements pb.BuildsServer.
 func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResponse, error) {
+	logToBQ(ctx, "Batch", "", "Batch")
 	globalCfg, err := config.GetSettingsCfg(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching service config").Err()
+	} if globalCfg == nil {
+		return nil, errors.New("service config is not found")
 	}
 
 	res := &pb.BatchResponse{}
