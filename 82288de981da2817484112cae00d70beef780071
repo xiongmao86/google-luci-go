@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6e3b24_68bce76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-15T03:54:23Z",
+      "side": 1,
+      "message": "@mdraz just landed a CL to update the dependencies.\nYou probably need to rebase this CL.\n\nI don\u0027t know why that would cause a CQ failure however.",
+      "revId": "82288de981da2817484112cae00d70beef780071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
