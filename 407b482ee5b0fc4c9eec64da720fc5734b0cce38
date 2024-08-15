@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17eecbd0_c1d0e709",
+        "filename": "source_index/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-15T06:05:31Z",
+      "side": 1,
+      "message": "Hash is a keyword. This was already fixed in spanner when we applied the DDL.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "407b482ee5b0fc4c9eec64da720fc5734b0cce38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
