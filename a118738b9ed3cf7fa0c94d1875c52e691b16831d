@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bb9969_16e8ce31",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-15T03:44:31Z",
+      "side": 1,
+      "message": "I see. I guess this calculation is fast enough without useMemo.",
+      "parentUuid": "88ecf02c_43d4a4f4",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "a118738b9ed3cf7fa0c94d1875c52e691b16831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1bbfa9_470dc70e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a6e1d3_ccec309b",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-15T03:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1bbfa9_470dc70e",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "a118738b9ed3cf7fa0c94d1875c52e691b16831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b71c134_9341b6fc",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-14T23:16:34Z",
       "side": 1,
       "message": "given that this is a common component, we should consider passing this option through the props.",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "a118738b9ed3cf7fa0c94d1875c52e691b16831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37eb7d5d_fac5d50f",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-15T03:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b71c134_9341b6fc",
       "range": {
         "startLine": 174,
         "startChar": 14,
