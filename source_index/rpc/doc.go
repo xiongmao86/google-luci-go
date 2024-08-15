@@ -14,5 +14,5 @@
 
 // Package rpc contains implementations for remote procedure calls
 // exposed by LUCI Source Index. Explore RPCs at
-// https://luci-source-index.appspot.com/rpcexplorer/.
+// https://sourceindex.api.luci.app.
 package rpc
