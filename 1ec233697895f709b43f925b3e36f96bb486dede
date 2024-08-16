@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce764e1f_bb34d0ef",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-16T13:07:44Z",
+      "side": 1,
+      "message": "I am not sure if this will work, because LUCI Bisection dev also have the chrome project configured.\n\nhttps://screenshot.googleplex.com/3pyS6FMVkHf434Q\n\nThe config for chrome project was added because we wanted to support Chrome project in LUCI Bisection, but that effort was put on hold. But I think if luci-bisection-dev wants to bisect chrome project, it should query from luci-analysis, not luci-analysis-dev, where there is no data for chrome project.\n\nI think for this CL, perhaps we can just return empty result when LUCI Analysis returns permission denied? (On a side note, should LUCI Analysis Dev BatchGet return NOT_FOUND instead, as the project does not exist?)",
+      "range": {
+        "startLine": 285,
+        "startChar": 10,
+        "endLine": 285,
+        "endChar": 24
+      },
+      "revId": "1ec233697895f709b43f925b3e36f96bb486dede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
