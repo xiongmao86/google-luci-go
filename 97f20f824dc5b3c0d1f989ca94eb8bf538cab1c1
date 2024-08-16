@@ -1,0 +1,329 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d74dd31_e63cf4d7",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:40:23Z",
+      "side": 1,
+      "message": "These public members should probably have a comment (here and below)",
+      "fixSuggestions": [
+        {
+          "fixId": "bb9594f5_a6fc39c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\t// Key is the primary key of the Commits table.\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\t// Position is the position of the commit.\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "\t// Ref is the name of the ref that points to the commit.\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\t// Number is the number of the commit.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1267396_237d53ae",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:40:23Z",
+      "side": 1,
+      "message": "insert: along a ref?",
+      "range": {
+        "startLine": 27,
+        "startChar": 47,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d88da8c3_dac51de4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "// Position represents the position of a commit along a ref.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83780305_f6f9815d",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:40:23Z",
+      "side": 1,
+      "message": "The lack of validation does not seem strictly necessary for performance here...\n\nSuggestion: validate Host, Repository, CommitHash, PositionRef, PositionNumber are structurally valid values (i.e. check presence, length, regexp) and return an error or panic.\n\nThis acts as a documentation of data model invariants and prevents data corruption, which if it occurs, is usually much more painful to deal with than not letting the bad data get in in the first place.\nAnd having such checks in the data access layer tends to ensure better coverage than implementing it at higher levels (as other users of SaveUnverified may forget...).",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8636bb13_eaaf7999",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\t\"errors\"\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "// Save creates a mutation to save the commit into the Commits table table.\nfunc (c *Commit) Save() (*spanner.Mutation, error) {\n\tif err :\u003d c.validate(); err !\u003d nil {\n\t\treturn nil, err\n\t}\n\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\treturn spanner.InsertOrUpdate(\"Commits\", CommitSaveCols, vals), nil\n}\n\nfunc (c *Commit) validate() error {\n\tif c.Host \u003d\u003d \"\" {\n\t\treturn errors.New(\"Host is empty\")\n\t}\n\tif c.Repository \u003d\u003d \"\" {\n\t\treturn errors.New(\"Repository is empty\")\n\t}\n\tif c.CommitHash \u003d\u003d \"\" {\n\t\treturn errors.New(\"CommitHash is empty\")\n\t}\n\tif c.Position !\u003d nil {\n\t\tif c.Position.Ref \u003d\u003d \"\" {\n\t\t\treturn errors.New(\"PositionRef is empty\")\n\t\t}\n\t\tif c.Position.Number \u003d\u003d 0 {\n\t\t\treturn errors.New(\"PositionNumber is zero\")\n\t\t}\n\t}\n\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b9ddc5_16131011",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:40:23Z",
+      "side": 1,
+      "message": "Do we want data to be overwritten silently or should we make this Insert only and make overwriting detected as it could indicate a service bug?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b50a69a_a0681b44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\treturn spanner.Insert(\"Commits\", CommitSaveCols, vals)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e5959f_6a1e0038",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:40:23Z",
+      "side": 1,
+      "message": "nit: These public members should have a comment. Maybe re-use those you have in init_db.sql ...",
+      "fixSuggestions": [
+        {
+          "fixId": "db6f7d88_b6780abc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\tHost       string // The host of the repository.\n\tRepository string // The name of the repository.\n\tCommitHash string // The commit hash.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199efbce_3cc72e58",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:40:23Z",
+      "side": 1,
+      "message": "optional: make this a parameter to the method instead of a receiver.\n\nThis leads to more consistent API if you ever need to define e.g. a batch get method or a read all method.\n\nE.g. API would be: commit.Read(ctx, k) and commit.BatchRead(ctx, ks) instead of k.ReadCommit(ctx) and commit.BatchRead(ctx, ks).\n\nSpanner API is the same in that it defines span.ReadRow instead of k.ReadRow(...)",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c02a3fa3_9c7b158b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "func ReadCommit(ctx context.Context, k Key) (commits *Commit, err error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13523f24_8e799dc9",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:40:23Z",
+      "side": 1,
+      "message": "optional: should this be implemented using ReadCommit, checking the error returned?\nOr is the performance critical?",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a29dc99_b2cd88c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t_, err :\u003d k.ReadCommit(ctx)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
