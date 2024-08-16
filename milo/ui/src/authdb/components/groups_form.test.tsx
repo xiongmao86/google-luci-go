@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 
 import { createMockGroupIndividual, mockFetchGetGroup, mockErrorFetchingGetGroup } from '@/authdb/testing_tools/mocks/group_individual_mock';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
@@ -205,4 +205,29 @@ describe('<GroupsForm />', () => {
     expect(submitButton).toBeNull();
     expect(screen.getByText('You do not have sufficient permissions to modify this group.')).toBeInTheDocument();
   });
+
+  test('if unsaved changes are indicated', async () => {
+    const mockGroup = createMockGroupIndividual('123', false);
+    mockFetchGetGroup(mockGroup);
+
+    render(
+        <FakeContextProvider>
+            <GroupsForm name='123'/>
+        </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form');
+    const row = screen.getByTestId('description-table');
+    fireEvent.mouseEnter(row);
+
+    await (screen.getByTestId('edit-description-icon'));
+    expect(screen.getByTestId('edit-description-icon')).not.toBeNull();
+    const editButton = screen.getByTestId('edit-description-icon');
+    act(() => editButton!.click());
+    // Type in textfield.
+    const descriptionTextfield = screen.getByTestId('description-textfield').querySelector('input');
+    fireEvent.change(descriptionTextfield!, {target: { value: 'chahange description'}});
+    
+    expect(screen.getByText('You have unsaved changes!')).toBeInTheDocument();
+  });
+
 });

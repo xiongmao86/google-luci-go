@@ -280,13 +280,13 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
           <Typography variant="h5" sx={{ pl: 1.5 }}> {name} </Typography>
           {!isExternal &&
             <TableContainer sx={{ p: 0, width: '100%' }} >
-              <Table onMouseEnter={() => setShowDescriptionEdit(true)} onMouseLeave={() => setShowDescriptionEdit(false)}>
+              <Table onMouseEnter={() => setShowDescriptionEdit(true)} onMouseLeave={() => setShowDescriptionEdit(false)} data-testid="description-table">
                 <TableBody>
                   <TableRow>
                     <TableCell sx={{ pb: 0 }} style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', minHeight: '45px' }}>
                       <Typography variant="h6"> Description</Typography>
                       {(showDescriptionEdit || descriptionMode) && callerCanModify &&
-                        <IconButton color='primary' onClick={changeDescriptionMode} sx={{ p: 0, ml: 1.5 }}>
+                        <IconButton color='primary' onClick={changeDescriptionMode} sx={{ p: 0, ml: 1.5 }} data-testid="edit-description-button">
                           {descriptionMode
                             ? <DoneIcon />
                             : <EditIcon />
@@ -298,7 +298,7 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
                   <TableRow>
                     <TableCell align='left' style={{ width: '95%' }} sx={{ pt: 0 }}>
                       {descriptionMode
-                        ? <TextareaAutosize value={description} style={{ width: '100%', whiteSpace: 'pre-wrap' }} onChange={(e) => setDescription(e.target.value)} id='descriptionTextfield'></TextareaAutosize>
+                        ? <TextareaAutosize value={description} style={{ width: '100%', whiteSpace: 'pre-wrap' }} onChange={(e) => setDescription(e.target.value)} id='descriptionTextfield' data-testid='description-textfield'></TextareaAutosize>
                         : <Typography variant="body2" style={{ width: '100%' }}> {description} </Typography>
                       }
                     </TableCell>
