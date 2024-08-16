@@ -38,6 +38,7 @@ import (
 
 	"go.chromium.org/luci/bisection/compilefailureanalysis/heuristic"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/nthsection"
+	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto/v1"
@@ -269,6 +270,7 @@ func (server *AnalysesServer) BatchGetTestAnalyses(ctx context.Context, req *pb.
 	if err := validateBatchGetTestAnalysesRequest(req); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
 	}
+
 	// By default, returning all fields.
 	fieldMask := req.Fields
 	if fieldMask == nil {
@@ -278,6 +280,21 @@ func (server *AnalysesServer) BatchGetTestAnalyses(ctx context.Context, req *pb.
 	if err != nil {
 		return nil, errors.Annotate(err, "from field mask").Err()
 	}
+
+	// Check the project exists. This avoids querying LUCI Analysis for
+	// projects that don't exist, leading to spurious permission denied errors.
+	_, err = config.Project(ctx, req.Project)
+	if err != nil {
+		if errors.Is(err, config.ErrNotFoundProjectConfig) {
+			logging.Infof(ctx, "Project not configured. Returning empty results for BatchGetTestAnalyses.")
+			// Project not configured. Return an empty set of results.
+			return &pb.BatchGetTestAnalysesResponse{
+				TestAnalyses: make([]*pb.TestAnalysis, len(req.TestFailures)),
+			}, nil
+		}
+		return nil, err
+	}
+
 	// Query Changepoint analysis.
 	keys := []lucianalysis.TestVerdictKey{}
 	for _, tf := range req.TestFailures {
@@ -289,7 +306,8 @@ func (server *AnalysesServer) BatchGetTestAnalyses(ctx context.Context, req *pb.
 	}
 	changePointResults, err := server.AnalysisClient.ChangepointAnalysisForTestVariant(ctx, req.Project, keys)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "read changepoint analysis %s", err)
+		// Internal error.
+		return nil, errors.Annotate(err, "read changepoint analysis").Err()
 	}
 
 	result := make([]*pb.TestAnalysis, len(req.TestFailures))
