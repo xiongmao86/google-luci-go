@@ -16,6 +16,7 @@ package server
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"testing"
 	"time"
@@ -31,8 +32,10 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/secrets"
 
+	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/lucianalysis"
 	"go.chromium.org/luci/bisection/model"
+	configpb "go.chromium.org/luci/bisection/proto/config"
 	pb "go.chromium.org/luci/bisection/proto/v1"
 	"go.chromium.org/luci/bisection/util/testutil"
 
@@ -791,190 +794,220 @@ func TestGetTestAnalyses(t *testing.T) {
 
 func TestBatchGetTestAnalyses(t *testing.T) {
 	t.Parallel()
-	analysisClient := &fakeLUCIAnalysisClient{}
-	server := &AnalysesServer{AnalysisClient: analysisClient}
-	Convey("invalid request", t, func() {
-		ctx := memory.Use(context.Background())
-		testutil.UpdateIndices(ctx)
-		Convey("missing project", func() {
-			req := &pb.BatchGetTestAnalysesRequest{
-				TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{},
-			}
-			_, err := server.BatchGetTestAnalyses(ctx, req)
-			So(err, ShouldNotBeNil)
-			So(status.Code(err), ShouldEqual, codes.InvalidArgument)
-			So(err.Error(), ShouldContainSubstring, "project: unspecified")
-		})
+	Convey("With server", t, func() {
+		analysisClient := &fakeLUCIAnalysisClient{}
+		server := &AnalysesServer{AnalysisClient: analysisClient}
 
-		Convey("missing test failures", func() {
-			req := &pb.BatchGetTestAnalysesRequest{
-				Project:      "chromium",
-				TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{},
-			}
-			_, err := server.BatchGetTestAnalyses(ctx, req)
-			So(err, ShouldNotBeNil)
-			So(status.Code(err), ShouldEqual, codes.InvalidArgument)
-			So(err.Error(), ShouldContainSubstring, "test_failures: unspecified")
-		})
-
-		Convey("missing test id", func() {
-			req := &pb.BatchGetTestAnalysesRequest{
-				Project:      "chromium",
-				TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{{}},
-			}
-			_, err := server.BatchGetTestAnalyses(ctx, req)
-			So(err, ShouldNotBeNil)
-			So(status.Code(err), ShouldEqual, codes.InvalidArgument)
-			So(err.Error(), ShouldContainSubstring, "test_variants[0]: test_id: unspecified")
-		})
-
-		Convey("invalid variant hash", func() {
-			req := &pb.BatchGetTestAnalysesRequest{
-				Project: "chromium",
-				TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{{
-					TestId:      "testid",
-					VariantHash: "randomstring",
-					RefHash:     "randomstring",
-				}},
-			}
-			_, err := server.BatchGetTestAnalyses(ctx, req)
-			So(err, ShouldNotBeNil)
-			So(status.Code(err), ShouldEqual, codes.InvalidArgument)
-			So(err.Error(), ShouldContainSubstring, "test_variants[0].variant_hash")
-		})
-	})
-
-	Convey("valid request", t, func() {
 		ctx := memory.Use(context.Background())
 		testutil.UpdateIndices(ctx)
 
-		testFailureInRequest := []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{}
-		testVerdictKeys := []lucianalysis.TestVerdictKey{}
-		for i := 1; i < 6; i++ {
-			tfa := testutil.CreateTestFailureAnalysis(ctx, &testutil.TestFailureAnalysisCreationOption{
-				ID:             int64(100 + i),
-				CreateTime:     time.Unix(int64(100), 0).UTC(),
-				TestFailureKey: datastore.MakeKey(ctx, "TestFailure", 100+i),
-			})
-			// Create the most recent test failure.
-			testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
-				ID:            int64(100 + i),
-				Analysis:      tfa,
-				TestID:        "testid" + fmt.Sprint(i),
-				VariantHash:   "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
-				RefHash:       "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
-				StartPosition: 101,
-				EndPosition:   110,
-				IsPrimary:     true,
-				StartHour:     time.Unix(int64(99), 0).UTC(),
-				IsDiverged:    i == 5, // TestFailure 105 is diverged.
-			})
-			// Create another less recent test failure.
-			testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
-				ID:            int64(1000 + i),
-				TestID:        "testid" + fmt.Sprint(i),
-				VariantHash:   "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
-				RefHash:       "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
-				StartPosition: 90,
-				EndPosition:   99,
-				IsPrimary:     true,
-			})
-			testFailureInRequest = append(testFailureInRequest, &pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{
-				TestId:      "testid" + fmt.Sprint(i),
-				VariantHash: "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
-				RefHash:     "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
-			})
-			testVerdictKeys = append(testVerdictKeys, lucianalysis.TestVerdictKey{
-				TestID:      "testid" + fmt.Sprint(i),
-				VariantHash: "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
-				RefHash:     "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
-			})
-		}
+		// Setup config.
+		projectCfg := config.CreatePlaceholderProjectConfig()
+		cfg := map[string]*configpb.ProjectConfig{"chromium": projectCfg}
+		So(config.SetTestProjectConfig(ctx, cfg), ShouldBeNil)
 
-		Convey("request with multiple test failures", func() {
+		Convey("invalid request", func() {
+			Convey("missing project", func() {
+				req := &pb.BatchGetTestAnalysesRequest{
+					TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{},
+				}
+				_, err := server.BatchGetTestAnalyses(ctx, req)
+				So(err, ShouldNotBeNil)
+				So(status.Code(err), ShouldEqual, codes.InvalidArgument)
+				So(err.Error(), ShouldContainSubstring, "project: unspecified")
+			})
+			Convey("missing test failures", func() {
+				req := &pb.BatchGetTestAnalysesRequest{
+					Project:      "chromium",
+					TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{},
+				}
+				_, err := server.BatchGetTestAnalyses(ctx, req)
+				So(err, ShouldNotBeNil)
+				So(status.Code(err), ShouldEqual, codes.InvalidArgument)
+				So(err.Error(), ShouldContainSubstring, "test_failures: unspecified")
+			})
+
+			Convey("missing test id", func() {
+				req := &pb.BatchGetTestAnalysesRequest{
+					Project:      "chromium",
+					TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{{}},
+				}
+				_, err := server.BatchGetTestAnalyses(ctx, req)
+				So(err, ShouldNotBeNil)
+				So(status.Code(err), ShouldEqual, codes.InvalidArgument)
+				So(err.Error(), ShouldContainSubstring, "test_variants[0]: test_id: unspecified")
+			})
+
+			Convey("invalid variant hash", func() {
+				req := &pb.BatchGetTestAnalysesRequest{
+					Project: "chromium",
+					TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{{
+						TestId:      "testid",
+						VariantHash: "randomstring",
+						RefHash:     "randomstring",
+					}},
+				}
+				_, err := server.BatchGetTestAnalyses(ctx, req)
+				So(err, ShouldNotBeNil)
+				So(status.Code(err), ShouldEqual, codes.InvalidArgument)
+				So(err.Error(), ShouldContainSubstring, "test_variants[0].variant_hash")
+			})
+		})
+
+		Convey("valid request, project not configured", func() {
+			// When a project does not exist in LUCI, LUCI Analysis returns a permission denied error.
+			analysisClient.ChangepointAnalysisForTestVariantErr = errors.New("permission denied")
+
 			req := &pb.BatchGetTestAnalysesRequest{
-				Project:      "chromium",
-				TestFailures: testFailureInRequest,
-			}
-			segments := [][]*lucianalysis.Segment{
-				nil, // No changepoint data -> return nil.
-				{{
-					StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
-					EndPosition:            bigquery.NullInt64{Int64: 100, Valid: true},
-					CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
-					CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
-				}}, // One segment -> return nil.
-				{{
-					StartPosition:          bigquery.NullInt64{Int64: 111, Valid: true},
-					EndPosition:            bigquery.NullInt64{Int64: 200, Valid: true},
-					CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
-					CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
-				},
+				Project: "other",
+				TestFailures: []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{
 					{
-						StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
-						EndPosition:            bigquery.NullInt64{Int64: 105, Valid: true},
-						CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
-						CountUnexpectedResults: bigquery.NullInt64{Int64: 0, Valid: true},
-					}}, // Two segment, failure not ongoing, regression range (105,111]-> return nil.
-				{{
-					StartPosition:          bigquery.NullInt64{Int64: 109, Valid: true},
-					EndPosition:            bigquery.NullInt64{Int64: 200, Valid: true},
-					CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
-					CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
-				},
-					{
-						StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
-						EndPosition:            bigquery.NullInt64{Int64: 101, Valid: true},
-						CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
-						CountUnexpectedResults: bigquery.NullInt64{Int64: 0, Valid: true},
-					}}, // Two segment, failure is ongoing, regression range (101,109] -> return test analysis 104.
-				{{
-					StartPosition:          bigquery.NullInt64{Int64: 109, Valid: true},
-					EndPosition:            bigquery.NullInt64{Int64: 200, Valid: true},
-					CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
-					CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
-				},
-					{
-						StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
-						EndPosition:            bigquery.NullInt64{Int64: 101, Valid: true},
-						CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
-						CountUnexpectedResults: bigquery.NullInt64{Int64: 0, Valid: true},
-					}}, // Two segment, failure is ongoing, regression range (101,109] -> not return test analysis because test failure is diverged.
-			}
-			analysisClient.ChangepointAnalysisForTestVariantResponse = makeChangepointAnalysisForTestVariantResponse(testVerdictKeys, segments)
-
-			resp, err := server.BatchGetTestAnalyses(ctx, req)
-			So(err, ShouldBeNil)
-			So(resp, ShouldResembleProto, &pb.BatchGetTestAnalysesResponse{
-				TestAnalyses: []*pb.TestAnalysis{nil, nil, nil, {
-					AnalysisId:  104,
-					Builder:     &buildbucketpb.BuilderID{Project: "chromium", Bucket: "bucket", Builder: "builder"},
-					CreatedTime: timestamppb.New(time.Unix(int64(100), 0).UTC()),
-					EndCommit:   &buildbucketpb.GitilesCommit{Position: 110},
-					SampleBbid:  8000,
-					StartCommit: &buildbucketpb.GitilesCommit{Position: 101},
-					TestFailures: []*pb.TestFailure{
-						{
-							TestId:      "testid4",
-							VariantHash: "aaaaaaaaaaaaaaa4",
-							RefHash:     "bbbbbbbbbbbbbbb4",
-							Variant:     &pb.Variant{},
-							IsDiverged:  false,
-							IsPrimary:   true,
-							StartHour:   timestamppb.New(time.Unix(int64(99), 0).UTC()),
-						},
+						TestId:      "aaaa",
+						VariantHash: "1234567890abcdef",
+						RefHash:     "1234567890abcdef",
 					},
-				}, nil},
+				},
+			}
+
+			// Expect a response with an empty item for each requested test failure in this case.
+			rsp, err := server.BatchGetTestAnalyses(ctx, req)
+			So(err, ShouldBeNil)
+			So(rsp.TestAnalyses, ShouldResembleProto, []*pb.TestAnalysis{nil})
+		})
+		Convey("valid request, project configured", func() {
+			testFailureInRequest := []*pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{}
+			testVerdictKeys := []lucianalysis.TestVerdictKey{}
+			for i := 1; i < 6; i++ {
+				tfa := testutil.CreateTestFailureAnalysis(ctx, &testutil.TestFailureAnalysisCreationOption{
+					ID:             int64(100 + i),
+					CreateTime:     time.Unix(int64(100), 0).UTC(),
+					TestFailureKey: datastore.MakeKey(ctx, "TestFailure", 100+i),
+				})
+				// Create the most recent test failure.
+				testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
+					ID:            int64(100 + i),
+					Analysis:      tfa,
+					TestID:        "testid" + fmt.Sprint(i),
+					VariantHash:   "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
+					RefHash:       "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
+					StartPosition: 101,
+					EndPosition:   110,
+					IsPrimary:     true,
+					StartHour:     time.Unix(int64(99), 0).UTC(),
+					IsDiverged:    i == 5, // TestFailure 105 is diverged.
+				})
+				// Create another less recent test failure.
+				testutil.CreateTestFailure(ctx, &testutil.TestFailureCreationOption{
+					ID:            int64(1000 + i),
+					TestID:        "testid" + fmt.Sprint(i),
+					VariantHash:   "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
+					RefHash:       "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
+					StartPosition: 90,
+					EndPosition:   99,
+					IsPrimary:     true,
+				})
+				testFailureInRequest = append(testFailureInRequest, &pb.BatchGetTestAnalysesRequest_TestFailureIdentifier{
+					TestId:      "testid" + fmt.Sprint(i),
+					VariantHash: "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
+					RefHash:     "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
+				})
+				testVerdictKeys = append(testVerdictKeys, lucianalysis.TestVerdictKey{
+					TestID:      "testid" + fmt.Sprint(i),
+					VariantHash: "aaaaaaaaaaaaaaa" + fmt.Sprint(i),
+					RefHash:     "bbbbbbbbbbbbbbb" + fmt.Sprint(i),
+				})
+			}
+
+			Convey("request with multiple test failures", func() {
+				req := &pb.BatchGetTestAnalysesRequest{
+					Project:      "chromium",
+					TestFailures: testFailureInRequest,
+				}
+				segments := [][]*lucianalysis.Segment{
+					nil, // No changepoint data -> return nil.
+					{{
+						StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
+						EndPosition:            bigquery.NullInt64{Int64: 100, Valid: true},
+						CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
+						CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
+					}}, // One segment -> return nil.
+					{{
+						StartPosition:          bigquery.NullInt64{Int64: 111, Valid: true},
+						EndPosition:            bigquery.NullInt64{Int64: 200, Valid: true},
+						CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
+						CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
+					},
+						{
+							StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
+							EndPosition:            bigquery.NullInt64{Int64: 105, Valid: true},
+							CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
+							CountUnexpectedResults: bigquery.NullInt64{Int64: 0, Valid: true},
+						}}, // Two segment, failure not ongoing, regression range (105,111]-> return nil.
+					{{
+						StartPosition:          bigquery.NullInt64{Int64: 109, Valid: true},
+						EndPosition:            bigquery.NullInt64{Int64: 200, Valid: true},
+						CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
+						CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
+					},
+						{
+							StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
+							EndPosition:            bigquery.NullInt64{Int64: 101, Valid: true},
+							CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
+							CountUnexpectedResults: bigquery.NullInt64{Int64: 0, Valid: true},
+						}}, // Two segment, failure is ongoing, regression range (101,109] -> return test analysis 104.
+					{{
+						StartPosition:          bigquery.NullInt64{Int64: 109, Valid: true},
+						EndPosition:            bigquery.NullInt64{Int64: 200, Valid: true},
+						CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
+						CountUnexpectedResults: bigquery.NullInt64{Int64: 1, Valid: true},
+					},
+						{
+							StartPosition:          bigquery.NullInt64{Int64: 1, Valid: true},
+							EndPosition:            bigquery.NullInt64{Int64: 101, Valid: true},
+							CountTotalResults:      bigquery.NullInt64{Int64: 1, Valid: true},
+							CountUnexpectedResults: bigquery.NullInt64{Int64: 0, Valid: true},
+						}}, // Two segment, failure is ongoing, regression range (101,109] -> not return test analysis because test failure is diverged.
+				}
+				analysisClient.ChangepointAnalysisForTestVariantResponse = makeChangepointAnalysisForTestVariantResponse(testVerdictKeys, segments)
+
+				resp, err := server.BatchGetTestAnalyses(ctx, req)
+				So(err, ShouldBeNil)
+				So(resp, ShouldResembleProto, &pb.BatchGetTestAnalysesResponse{
+					TestAnalyses: []*pb.TestAnalysis{nil, nil, nil, {
+						AnalysisId:  104,
+						Builder:     &buildbucketpb.BuilderID{Project: "chromium", Bucket: "bucket", Builder: "builder"},
+						CreatedTime: timestamppb.New(time.Unix(int64(100), 0).UTC()),
+						EndCommit:   &buildbucketpb.GitilesCommit{Position: 110},
+						SampleBbid:  8000,
+						StartCommit: &buildbucketpb.GitilesCommit{Position: 101},
+						TestFailures: []*pb.TestFailure{
+							{
+								TestId:      "testid4",
+								VariantHash: "aaaaaaaaaaaaaaa4",
+								RefHash:     "bbbbbbbbbbbbbbb4",
+								Variant:     &pb.Variant{},
+								IsDiverged:  false,
+								IsPrimary:   true,
+								StartHour:   timestamppb.New(time.Unix(int64(99), 0).UTC()),
+							},
+						},
+					}, nil},
+				})
 			})
 		})
+
 	})
 }
 
 type fakeLUCIAnalysisClient struct {
 	ChangepointAnalysisForTestVariantResponse map[lucianalysis.TestVerdictKey]*lucianalysis.ChangepointResult
+	ChangepointAnalysisForTestVariantErr      error
 }
 
 func (cl *fakeLUCIAnalysisClient) ChangepointAnalysisForTestVariant(ctx context.Context, project string, keys []lucianalysis.TestVerdictKey) (map[lucianalysis.TestVerdictKey]*lucianalysis.ChangepointResult, error) {
+	if cl.ChangepointAnalysisForTestVariantErr != nil {
+		return nil, cl.ChangepointAnalysisForTestVariantErr
+	}
 	return cl.ChangepointAnalysisForTestVariantResponse, nil
 }
 
