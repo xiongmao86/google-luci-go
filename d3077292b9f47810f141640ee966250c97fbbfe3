@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d05117b_4e45962d",
+        "filename": "source_index/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T06:38:51Z",
+      "side": 1,
+      "message": "fixed in a follow up Cl.",
+      "parentUuid": "f03de73b_af40f860",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4106a4a0_b1519e34",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8fe90c_bb757848",
+        "filename": "source_index/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T06:38:51Z",
+      "side": 1,
+      "message": "fixed in a follow up Cl.",
+      "parentUuid": "4106a4a0_b1519e34",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 12
+      },
       "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
