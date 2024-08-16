@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ae249c_e3e90de7",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-16T18:20:36Z",
+      "side": 1,
+      "message": "Not sure why the tasks were set to NonTransactional before.\n\nAnd checking the code, I think setting them to Transactional should not affect the py version to enqueue the tasks?",
+      "fixSuggestions": [
+        {
+          "fixId": "20cf9117_a5799ec9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/notifications/pubsubnotifier.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\t\tKind:      tq.NonTransactional,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "45138e83a5a3e4124be711ec03f8f9b78c4e4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
