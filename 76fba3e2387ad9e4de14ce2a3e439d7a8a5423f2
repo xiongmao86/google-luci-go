@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d6a1e4_3b17f7db",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-16T13:18:44Z",
+      "side": 1,
+      "message": "Q: should this be isGoogler, or it is set to true intentionally?",
+      "range": {
+        "startLine": 105,
+        "startChar": 60,
+        "endLine": 105,
+        "endChar": 64
+      },
+      "revId": "76fba3e2387ad9e4de14ce2a3e439d7a8a5423f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbe4aff_41cca6d4",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-16T13:18:44Z",
+      "side": 1,
+      "message": "Nits: How about changing this to allowNonExactMatch to make it consistent?",
+      "range": {
+        "startLine": 118,
+        "startChar": 44,
+        "endLine": 118,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a47e50b6_2e76cad4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d validateTestIDMatcher(req.TestIdMatcher, !isGoogler); err !\u003d nil {\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "func validateTestIDMatcher(m *pb.IDMatcher, allowNonExactMatch bool) error {\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !allowNonExactMatch {\n"
+            },
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !allowNonExactMatch {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "76fba3e2387ad9e4de14ce2a3e439d7a8a5423f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
