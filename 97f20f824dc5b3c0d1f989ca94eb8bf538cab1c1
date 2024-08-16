@@ -66,6 +66,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4bed4d_8659bb97",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d74dd31_e63cf4d7",
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1267396_237d53ae",
@@ -103,6 +121,30 @@
           ]
         }
       ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4a1f05_bfd25f0a",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1267396_237d53ae",
+      "range": {
+        "startLine": 27,
+        "startChar": 47,
+        "endLine": 27,
+        "endChar": 48
+      },
       "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345d3db4_16f189e2",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:35:33Z",
+      "side": 1,
+      "message": "My initial plan is to make concentrate construction of `Commit` in this package. And the validation will happen when the struct is constructed.\n\nThis way, we not only enforce the data are valid at the storage layer, but also when they are used in the across the app.\nI\u0027m not quite sure if doing this in go will lead to weird interfaces however.\n\nLet me explore this option and address this in a later CL.",
+      "parentUuid": "83780305_f6f9815d",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32b9ddc5_16131011",
@@ -209,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aaabfc4_741eeb91",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:35:33Z",
+      "side": 1,
+      "message": "This is intentional.\nI think overwriting is fine.\nWhen ingesting a page of commits, we only check whether the first commit is already stored.\nAll others will be blindly written as long as the first commit is not already stored.\nAdded a comment to the method.\nWill document this in the ingestion pipeline implementation.",
+      "parentUuid": "32b9ddc5_16131011",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e5959f_6a1e0038",
@@ -240,6 +330,24 @@
           ]
         }
       ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19419220_7306ba94",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e5959f_6a1e0038",
       "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -285,6 +393,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31cc6ed1_87f5ea19",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199efbce_3cc72e58",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13523f24_8e799dc9",
@@ -322,6 +454,30 @@
           ]
         }
       ],
+      "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04740fe1_bf8c47aa",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:35:33Z",
+      "side": 1,
+      "message": "It\u0027s not performance critical. That said, since this is already implemented, and keeping a separate implementation for this isn\u0027t a lot of overhead. I will keep this as is (except moving the key to be a param).",
+      "parentUuid": "13523f24_8e799dc9",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
       "revId": "97f20f824dc5b3c0d1f989ca94eb8bf538cab1c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
