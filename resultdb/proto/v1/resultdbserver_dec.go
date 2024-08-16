@@ -40,6 +40,23 @@ func (s *DecoratedResultDB) GetInvocation(ctx context.Context, req *GetInvocatio
 	return
 }
 
+func (s *DecoratedResultDB) GetRootInvocationNames(ctx context.Context, req *GetRootInvocationNamesRequest) (rsp *GetRootInvocationNamesResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetRootInvocationNames", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetRootInvocationNames(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetRootInvocationNames", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedResultDB) GetTestResult(ctx context.Context, req *GetTestResultRequest) (rsp *TestResult, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
