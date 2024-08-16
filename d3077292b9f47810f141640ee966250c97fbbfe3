@@ -90,6 +90,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "581d5839_0979e2ed",
+        "filename": "source_index/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-16T06:51:12Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.",
+      "parentUuid": "33ab450b_ee9fa189",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4106a4a0_b1519e34",
