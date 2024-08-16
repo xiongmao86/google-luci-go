@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d08fc1_21b72e66",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T00:05:19Z",
+      "side": 1,
+      "message": "Didn\u0027t know that option. Added.",
+      "parentUuid": "ad5085d2_2b54d23e",
+      "revId": "9cdc5ca10183db6698260f21cd422132d751100a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37f12751_57b3bdf2",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-15T23:54:13Z",
       "side": 1,
       "message": "Nits: This commit and all of its ancestors will be ingested.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "9cdc5ca10183db6698260f21cd422132d751100a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4127b3_cbabc1ba",
+        "filename": "source_index/internal/commitingester/taskspb/tasks.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T00:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f12751_57b3bdf2",
       "range": {
         "startLine": 31,
         "startChar": 5,
@@ -78,6 +120,30 @@
           ]
         }
       ],
+      "revId": "9cdc5ca10183db6698260f21cd422132d751100a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d88c16_c5a382ce",
+        "filename": "source_index/internal/commitingester/taskspb/tasks.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T00:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3280a399_50abae91",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 36
+      },
       "revId": "9cdc5ca10183db6698260f21cd422132d751100a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
