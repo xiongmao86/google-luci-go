@@ -492,21 +492,22 @@ func (b *matchWithContextRegexBuilder) withCaptureContextAfter(captureContextAft
 func (b *matchWithContextRegexBuilder) build() string {
 	optionalLineBreakRegex := "(?:\\r\\n|\\r|\\n)?"
 	searchRegex := regexPattern(b.matcher)
-	matchWithOptionalLineBreak := fmt.Sprintf("[^\\r\\n]*%s[^\\r\\n]*", optionalLineBreakRegex)
+	matchWithOptionalLineBreakGreedy := fmt.Sprintf("[^\\r\\n]*%s[^\\r\\n]*", optionalLineBreakRegex)
+	matchWithOptionalLineBreakLazy := fmt.Sprintf("[^\\r\\n]*?%s[^\\r\\n]*?", optionalLineBreakRegex)
 
-	matchBefore := matchWithOptionalLineBreak
-	matchAfter := matchWithOptionalLineBreak
+	matchBefore := matchWithOptionalLineBreakLazy
+	matchAfter := matchWithOptionalLineBreakGreedy
 	if b.captureContextbefore {
-		matchBefore = fmt.Sprintf("(%s)", matchWithOptionalLineBreak)
+		matchBefore = fmt.Sprintf("(%s)", matchWithOptionalLineBreakLazy)
 	}
 	if b.captureContextAfter {
-		matchAfter = fmt.Sprintf("(%s)", matchWithOptionalLineBreak)
+		matchAfter = fmt.Sprintf("(%s)", matchWithOptionalLineBreakGreedy)
 	}
 	if b.captureMatch {
 		searchRegex = fmt.Sprintf("(%s)", searchRegex)
 	}
-
-	return optionalLineBreakRegex + matchBefore + searchRegex + matchAfter + optionalLineBreakRegex
+	caseInsensitiveFlag := "(?i)"
+	return caseInsensitiveFlag + optionalLineBreakRegex + matchBefore + searchRegex + matchAfter + optionalLineBreakRegex
 }
 
 func regexPattern(matcher *pb.ArtifactContentMatcher) string {
