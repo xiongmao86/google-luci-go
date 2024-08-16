@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "369756ff_6b211b17",
+        "filename": "resultdb/internal/services/resultdb/get_root_invocation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-16T00:31:22Z",
+      "side": 1,
+      "message": "sorry, my bad in misinterpreting the U.\n\nThanks.",
+      "parentUuid": "ea69acff_64d1a436",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ab60dd_eeb0c677",

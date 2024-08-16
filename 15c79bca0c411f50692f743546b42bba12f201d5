@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a1f1ac_bf78abd1",
+        "filename": "resultdb/internal/invocations/graph/traverse.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-16T00:31:22Z",
+      "side": 1,
+      "message": "nit: very unlikely, but if you have a very deep graph you could run out of stack space here.  You could rewrite it iteratively instead, but not really a priority for the use case of this code.",
+      "revId": "15c79bca0c411f50692f743546b42bba12f201d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
