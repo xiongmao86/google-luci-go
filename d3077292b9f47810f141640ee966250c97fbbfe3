@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03de73b_af40f860",
+        "filename": "source_index/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-16T06:31:47Z",
+      "side": 1,
+      "message": "Nits: This is missing a closing bracket \")\".\n\nReading the comment, I am not sure I understand the example. Do you want to refer to the case when an ingestion task is retried, a commit data may be inserted to the table a second time?",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac3738ae_865f3276",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/spanutil/init_db.sql",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  -- are already ingested).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
