@@ -1,0 +1,313 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a939ff92_a991c8da",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:13:48Z",
+      "side": 1,
+      "message": "optional (monitoring): Add a tsmon metric for number of messages succeeded/ignored/fatal.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/app/buildbucket.go;l\u003d36?q\u003dpubSubHandler%20analysis",
+      "fixSuggestions": [
+        {
+          "fixId": "3b4e8139_9d30215b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/server/tsmon\"\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\t\ttsmon.Inc(ctx, pubsubutil.PubSubMessageCount, pubsubutil.PubSubMessageDecodeError)\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t\ttsmon.Inc(ctx, pubsubutil.PubSubMessageCount, pubsubutil.PubSubMessageProcessError)\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\n\ttsmon.Inc(ctx, pubsubutil.PubSubMessageCount, pubsubutil.PubSubMessageSuccess)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f3db7b_28eafef5",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:13:48Z",
+      "side": 1,
+      "message": "Parse?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c31b06a_881b7fa9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\t// Parse event.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e016e427_908e6646",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:13:48Z",
+      "side": 1,
+      "message": "optional (error handling): generally not a fan of prefixing error annotations with \"failed to\" as it is generally clear that it is an error when it is logged, and it leads to overly repetitive stuff like:\n\n`Pub/sub handler failed: failed to process event for host: failed to get the config: failed to read from datastore: some error`\n\ninstead of\n`Pub/sub handler failed: process event: get config: read datastore: some error`",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6dbff2ff_ad8119bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\terrors.Log(ctx, errors.Annotate(err, \"process event for host: %q\", gitilesHost).Err())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8a6066_a2823af5",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:13:48Z",
+      "side": 1,
+      "message": "Do you need to write Status OK in this case?",
+      "fixSuggestions": [
+        {
+          "fixId": "857e4cdc_06c45623",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\n\tc.Writer.WriteHeader(http.StatusOK)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe96d52_503b9942",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:13:48Z",
+      "side": 1,
+      "message": "see above (\"failed to\")",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b3de9b3_66a46960",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"get the config\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e31c9e_068cdee7",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:13:48Z",
+      "side": 1,
+      "message": "where is this defined?",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04875c64_dd5ce13d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/source_index/internal/commitingester/tasks\"\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/pubsub.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttasks.ScheduleCommitIngestion(ctx, \u0026tasks.IngestCommits{\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef1958a_7cf0f548",
+        "filename": "source_index/internal/span/init_db.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T03:13:48Z",
+      "side": 1,
+      "message": "optional: For debugging/traceability, consider adding a creation timestamp on this (set by commit timestamp).\n\nUseful for seeing what was added recently, or rolling back recent insertions if the service goes haywire...",
+      "fixSuggestions": [
+        {
+          "fixId": "1a396ea3_c0e5751e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/span/init_db.sql",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ") PRIMARY KEY(Host, Repository, CommitHash),\n  -- The timestamp when the commit was added to the database.\n  CreationTime TIMESTAMP NOT NULL SET OPTIONS (commit_timestamp \u003d true);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
