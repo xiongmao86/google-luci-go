@@ -31,7 +31,6 @@ it('displays message when no test results', async () => {
           step: 'test step',
           tests: [],
         }}
-        setFilter={(_) => {}}
       />
     </FakeContextProvider>,
   );
@@ -46,7 +45,6 @@ it('displays test info', async () => {
       <ReasonSection
         failureBuildUrl="https://ci.chromium.org/p/chromium/b/1234"
         tree={configuredTrees[0]}
-        setFilter={(_) => {}}
         reason={{
           num_failing_tests: 0,
           step: 'test step',
@@ -83,7 +81,7 @@ it('displays test info', async () => {
 });
 
 it('sets filter when filter icon clicked', async () => {
-  let filter = '';
+  const filter = '';
   render(
     <FakeContextProvider>
       <ReasonSection
@@ -114,9 +112,6 @@ it('sets filter when filter icon clicked', async () => {
               ref_hash: '5678',
             },
           ],
-        }}
-        setFilter={(arg) => {
-          filter = arg;
         }}
       />
     </FakeContextProvider>,
