@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3936ad66_4d46ab73",
+        "filename": "resultdb/internal/invocations/graph/traverse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-16T00:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b69f997_6a5d2362",
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e0db40_e3cc3325",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "813099c9_4b6145bf",
+        "filename": "resultdb/internal/services/resultdb/get_invocation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-16T00:03:26Z",
+      "side": 1,
+      "message": "definitely no. my bad.",
+      "parentUuid": "64e0db40_e3cc3325",
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599e3aae_84ebce88",
@@ -48,6 +84,30 @@
       "writtenOn": "2024-08-14T07:19:18Z",
       "side": 1,
       "message": "You are not making updates, so this part of the comment doesn\u0027t apply.\n\nYou can still use a read transaction, just remove this part of the comment.",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea69acff_64d1a436",
+        "filename": "resultdb/internal/services/resultdb/get_root_invocation.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-16T00:03:26Z",
+      "side": 1,
+      "message": "Which part of this comment doesn\u0027t apply? \nI think this Time-of-Check (TOC) means the time we make the `permissions.VerifyInvocationByName` call, and Time-of-Use(TOC) is the time we read the invocation graph. We want to make sure both operations use the same snapshot of the system state.",
+      "parentUuid": "599e3aae_84ebce88",
       "range": {
         "startLine": 49,
         "startChar": 28,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60da0991_df334d00",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-16T00:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ab60dd_eeb0c677",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63335fa1_623d723a",
@@ -94,6 +178,30 @@
       "writtenOn": "2024-08-14T07:19:18Z",
       "side": 1,
       "message": "root_invocation_name",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "56d3c1054f2324b08b7a7e74471d899a703bfc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0293e362_21db6457",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-16T00:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63335fa1_623d723a",
       "range": {
         "startLine": 202,
         "startChar": 9,
