@@ -66,6 +66,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488140fa_e4d66e3a",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:07:04Z",
+      "side": 1,
+      "message": "Acknowledged. Let me add this as a follow up CL.",
+      "parentUuid": "a939ff92_a991c8da",
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f3db7b_28eafef5",
@@ -103,6 +121,30 @@
           ]
         }
       ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4662f8_79946595",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f3db7b_28eafef5",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 9
+      },
       "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -148,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10dd7f2c_dbc6dd04",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e016e427_908e6646",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8a6066_a2823af5",
@@ -179,6 +245,24 @@
           ]
         }
       ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a248d7_2afc12c1",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8a6066_a2823af5",
       "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +304,30 @@
           ]
         }
       ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb1ec19_90cefb89",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe96d52_503b9942",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 41
+      },
       "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +383,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc83829_086ae994",
+        "filename": "source_index/internal/commitingester/pubsub.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:07:04Z",
+      "side": 1,
+      "message": "It\u0027s defined in `task_queue.go` in the same module.",
+      "parentUuid": "d4e31c9e_068cdee7",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 26
+      },
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef1958a_7cf0f548",
@@ -306,6 +438,24 @@
           ]
         }
       ],
+      "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e1283d_9d03a59d",
+        "filename": "source_index/internal/span/init_db.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T05:07:04Z",
+      "side": 1,
+      "message": "Acknowledged. Let me add this in a follow up CL.",
+      "parentUuid": "2ef1958a_7cf0f548",
       "revId": "f213ba68ba885504624c23e6a8ad8d98fe30cec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
