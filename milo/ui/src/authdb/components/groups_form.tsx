@@ -177,6 +177,10 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
     setOwnersMode(!ownersMode);
   }
 
+  const itemsChanged = () => {
+    setChangedState(true);
+  }
+
   useEffect(() => {
   }, [description]);
 
@@ -214,6 +218,9 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   const resetFormValues = () => {
     setDescription(initialDescription);
     setOwners(initialOwners);
+    membersRef.current?.changeItems(members);
+    globsRef.current?.changeItems(response?.globs as string[]);
+    subgroupsRef.current?.changeItems(response?.nested as string[]);
     resetForm();
   }
 
@@ -345,9 +352,9 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
             <>
               {callerCanModify ?
                 <>
-                  <GroupsFormList name='Members' initialItems={members} ref={membersRef} />
-                  <GroupsFormList name='Globs' initialItems={globs} ref={globsRef} />
-                  <GroupsFormList name='Subgroups' initialItems={subgroups} ref={subgroupsRef} />
+                  <GroupsFormList name='Members' initialItems={members} ref={membersRef} itemsChanged={itemsChanged}/>
+                  <GroupsFormList name='Globs' initialItems={globs} ref={globsRef} itemsChanged={itemsChanged}/>
+                  <GroupsFormList name='Subgroups' initialItems={subgroups} ref={subgroupsRef} itemsChanged={itemsChanged}/>
                   {changedState &&
                     <>
                       <Typography variant="subtitle1" sx={{pl: 1.5}}> You have unsaved changes! </Typography>
