@@ -66,6 +66,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ab450b_ee9fa189",
+        "filename": "source_index/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-16T06:44:44Z",
+      "side": 1,
+      "message": "\u003e Do you want to refer to the case when an ingestion task is retried, a commit data may be inserted to the table a second time?\n\nNo. We stop the ingestion when we encounters a commit that is already ingested.\nBut because we query 1000 commits at a time, it\u0027s inefficient to check the existence of every commits in the database. So instead, we will only check whether the first commit exists in the database.\n\nSo if commit 3000~2901 is in not the DB, but commit 2900~2001 are already in the DB, we will write commit 3000~2001 to the DB in one batch, causing all the commits to be updated.\n\nIn the next task, we will query commit 2000~1001 and check whether commit 2000 is already in the database. Because commit 2000 should already exist. We will stop ingestion.\n\nAs a result, commit 2900~2001 will be written twice.",
+      "parentUuid": "3d05117b_4e45962d",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4106a4a0_b1519e34",
