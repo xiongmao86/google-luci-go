@@ -40,6 +40,47 @@
       ],
       "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4106a4a0_b1519e34",
+        "filename": "source_index/internal/spanutil/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-16T06:32:45Z",
+      "side": 1,
+      "message": "suggest naming LastUpdatedTime or LastUpdated (to be consistent with similar fields in other products)",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6bec0d47_09bd3ef1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/spanutil/init_db.sql",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  LastUpdatedTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp\u003dtrue)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3077292b9f47810f141640ee966250c97fbbfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
