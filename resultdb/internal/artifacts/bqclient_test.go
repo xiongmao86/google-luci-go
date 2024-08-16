@@ -49,7 +49,7 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 
 		Convey(`capture match`, func() {
 			resp := builder.withCaptureMatch(true).build()
-			So(resp, ShouldEqual, "(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(exact\\.contain\\(\\))[^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(?:\\r\\n|\\r|\\n)?")
+			So(resp, ShouldEqual, "(?i)(?:\\r\\n|\\r|\\n)?[^\\r\\n]*?(?:\\r\\n|\\r|\\n)?[^\\r\\n]*?(exact\\.contain\\(\\))[^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(?:\\r\\n|\\r|\\n)?")
 			verifyRegex(text1, resp, "exact.contain()")
 			verifyRegex(text2, resp, "exact.contain()")
 			verifyRegex(text3, resp, "exact.contain()")
@@ -57,7 +57,7 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 
 		Convey(`capture before`, func() {
 			resp := builder.withCaptureContextBefore(true).build()
-			So(resp, ShouldEqual, "(?:\\r\\n|\\r|\\n)?([^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*)exact\\.contain\\(\\)[^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(?:\\r\\n|\\r|\\n)?")
+			So(resp, ShouldEqual, "(?i)(?:\\r\\n|\\r|\\n)?([^\\r\\n]*?(?:\\r\\n|\\r|\\n)?[^\\r\\n]*?)exact\\.contain\\(\\)[^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(?:\\r\\n|\\r|\\n)?")
 			verifyRegex(text1, resp, "line2\r\nline3")
 			verifyRegex(text2, resp, "line1")
 			verifyRegex(text3, resp, "line3\r\nline4")
@@ -65,10 +65,41 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 
 		Convey(`capture after`, func() {
 			resp := builder.withCaptureContextAfter(true).build()
-			So(resp, ShouldEqual, "(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*exact\\.contain\\(\\)([^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*)(?:\\r\\n|\\r|\\n)?")
+			So(resp, ShouldEqual, "(?i)(?:\\r\\n|\\r|\\n)?[^\\r\\n]*?(?:\\r\\n|\\r|\\n)?[^\\r\\n]*?exact\\.contain\\(\\)([^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*)(?:\\r\\n|\\r|\\n)?")
 			verifyRegex(text1, resp, "line3after\r\nline4")
 			verifyRegex(text2, resp, "\r\nline2")
 			verifyRegex(text3, resp, "")
+		})
+
+		Convey(`should be case insensitive`, func() {
+			builder := newMatchWithContextRegexBuilder(&resultpb.ArtifactContentMatcher{
+				Matcher: &resultpb.ArtifactContentMatcher_ExactContain{
+					ExactContain: "EXACT.contain()",
+				},
+			})
+
+			resp := builder.withCaptureMatch(true).build()
+			So(resp, ShouldEqual, "(?i)(?:\\r\\n|\\r|\\n)?[^\\r\\n]*?(?:\\r\\n|\\r|\\n)?[^\\r\\n]*?(EXACT\\.contain\\(\\))[^\\r\\n]*(?:\\r\\n|\\r|\\n)?[^\\r\\n]*(?:\\r\\n|\\r|\\n)?")
+			verifyRegex(text1, resp, "exact.contain()")
+			verifyRegex(text2, resp, "exact.contain()")
+			verifyRegex(text3, resp, "exact.contain()")
+		})
+
+		Convey(`should match first occurrence`, func() {
+			builder := newMatchWithContextRegexBuilder(&resultpb.ArtifactContentMatcher{
+				Matcher: &resultpb.ArtifactContentMatcher_ExactContain{
+					ExactContain: "l",
+				},
+			})
+
+			resp := builder.withCaptureMatch(true).withCaptureContextBefore(true).withCaptureContextAfter(true).build()
+			r, err := regexp.Compile(resp)
+			So(err, ShouldBeNil)
+			matches := r.FindStringSubmatch(text1)
+			So(matches, ShouldHaveLength, 4)
+			So(matches[1], ShouldEqual, "")
+			So(matches[2], ShouldEqual, "l")
+			So(matches[3], ShouldEqual, "ine1\r\nline2")
 		})
 	})
 }
