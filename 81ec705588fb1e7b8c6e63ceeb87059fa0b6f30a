@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbec6cf_6eda0548",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-18T23:23:19Z",
+      "side": 1,
+      "message": "nit: use `testing_tools` so it get treated as test utility by ESLint and npm.",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "81ec705588fb1e7b8c6e63ceeb87059fa0b6f30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f777988a_31e31470",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-18T23:23:19Z",
+      "side": 1,
+      "message": "We already have a `@/common/components/search_input` to take care of the debounce logic.",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "81ec705588fb1e7b8c6e63ceeb87059fa0b6f30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cb4bb7_7905e95f",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-18T23:23:19Z",
+      "side": 1,
+      "message": "nit: better to assign the default value in `useFilterQuery` so the callers do not need to know what should be the default value.",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 39
+      },
+      "revId": "81ec705588fb1e7b8c6e63ceeb87059fa0b6f30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43839525_6836f50d",
+        "filename": "milo/ui/src/monitoring/components/alerts/hooks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-18T23:23:19Z",
+      "side": 1,
+      "message": "why return an array here?\n\nIf you want to use the `[value, setter] \u003d useSomeState` pattern, you can combine this hook with the one above.",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "81ec705588fb1e7b8c6e63ceeb87059fa0b6f30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c78975f_df6fe838",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-18T23:23:19Z",
+      "side": 1,
+      "message": "Will this pass?",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 38
+      },
+      "revId": "81ec705588fb1e7b8c6e63ceeb87059fa0b6f30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
