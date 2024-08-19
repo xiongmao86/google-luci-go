@@ -22,6 +22,30 @@
       },
       "revId": "b08573a658390abcc5185119ab14e337e8403029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7110a14a_f0e875e0",
+        "filename": "server/tq/distributed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-19T16:33:04Z",
+      "side": 1,
+      "message": "This is not creation of a task queue, this is creation of a single task. This will happen often and this will result in log spam.\n\nConsider just annotating the error:\n\n```\nerr :\u003d disp.AddTask(...)\nif err !\u003d nil {\n  return errors.Annotate(err, \"adding task to sweeper queue %q\", opts.TaskQueue).Errr()\n}\nreturn nil\n```\n\nI believe it will be logged correctly.",
+      "parentUuid": "d18f00f4_4f329495",
+      "range": {
+        "startLine": 209,
+        "startChar": 68,
+        "endLine": 209,
+        "endChar": 77
+      },
+      "revId": "b08573a658390abcc5185119ab14e337e8403029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
