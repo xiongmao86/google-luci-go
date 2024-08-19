@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d453eeb9_412acf76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-19T23:18:33Z",
+      "side": 1,
+      "message": "This will affect a lot of stuff (and will require everyone to relogin). Please add a bug reference for posterity.",
+      "revId": "091e14091c0a14a3fb2dd8fbda1228006792b034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
