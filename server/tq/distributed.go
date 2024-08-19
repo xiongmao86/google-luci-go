@@ -22,6 +22,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
 
@@ -205,6 +206,7 @@ func sweepTaskRouting(disp *Dispatcher, opts DistributedSweeperOptions, exec swe
 		},
 	})
 	return func(ctx context.Context, task *tqpb.SweepTask) error {
+		logging.Infof(ctx, "creating a sweeping task task queue %q", opts.TaskQueue)
 		return disp.AddTask(ctx, &Task{
 			Payload: task,
 			Title:   fmt.Sprintf("l%d_%d_%d", task.Level, task.ShardIndex, task.ShardCount),
