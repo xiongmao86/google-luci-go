@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bcb7e23_d2dad93d",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-19T06:24:30Z",
+      "side": 1,
+      "message": "@meiring, is something like this idiomatic go?\n\nBasically, I want to make `commit the struct` private.\nAnd only expose `ValidCommit the interface`.\n\nThen we define some functions to construct commit objects with validation.\nSo instead of only validating when writing to the DB, we can guarantee that the commits we constructed are always validated.",
+      "range": {
+        "startLine": 87,
+        "startChar": 66,
+        "endLine": 87,
+        "endChar": 77
+      },
+      "revId": "a37d37d45be999b6678a7eb1992c3b3e7e40c2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
