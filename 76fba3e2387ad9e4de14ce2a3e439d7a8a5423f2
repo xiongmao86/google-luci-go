@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7469bc86_001eb812",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-19T01:12:33Z",
+      "side": 1,
+      "message": "yes, this is true intentionally, because query with test_id for result level artifact is already inexpensive, so we don\u0027t need non-googler to specify artifact id.\n\nAdded a comment to make it clear.",
+      "parentUuid": "a2d6a1e4_3b17f7db",
+      "range": {
+        "startLine": 105,
+        "startChar": 60,
+        "endLine": 105,
+        "endChar": 64
+      },
+      "revId": "76fba3e2387ad9e4de14ce2a3e439d7a8a5423f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fbe4aff_41cca6d4",
@@ -91,6 +115,30 @@
           ]
         }
       ],
+      "revId": "76fba3e2387ad9e4de14ce2a3e439d7a8a5423f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ef4a37_da84e6c8",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-19T01:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fbe4aff_41cca6d4",
+      "range": {
+        "startLine": 118,
+        "startChar": 44,
+        "endLine": 118,
+        "endChar": 53
+      },
       "revId": "76fba3e2387ad9e4de14ce2a3e439d7a8a5423f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
