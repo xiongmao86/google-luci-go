@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8247938e_6df7a63f",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-19T05:38:57Z",
+      "side": 1,
+      "message": "nit: I\u0027m guilty of this as well.\nBut `\u003cstrong\u003e` appears to the recommended tag.\nhttps://developer.mozilla.org/en-US/docs/Web/HTML/Element/b\nOr just a span with a different font-weight.",
+      "range": {
+        "startLine": 241,
+        "startChar": 39,
+        "endLine": 241,
+        "endChar": 42
+      },
+      "revId": "a5eedbaf2e7951b8ca628ba2788cf90cd62a4350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
