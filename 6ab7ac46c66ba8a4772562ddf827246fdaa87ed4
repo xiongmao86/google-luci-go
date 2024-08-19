@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d616c661_f8dae583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2024-08-19T22:49:08Z",
+      "side": 1,
+      "message": "defer to auth-service\u0027s owner to review this",
+      "revId": "6ab7ac46c66ba8a4772562ddf827246fdaa87ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
