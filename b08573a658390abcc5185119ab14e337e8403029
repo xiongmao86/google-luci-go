@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18f00f4_4f329495",
+        "filename": "server/tq/distributed.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-19T05:09:33Z",
+      "side": 1,
+      "message": "some of our services defines the queue in terraform rather than in queue.yaml.\n\nBecause of that, I thought only one of cron.yaml or queue.yaml was needed.\nWhen debugging the issue, the error msg did not mention the task queue name.\nSo I thought somehow it wasn\u0027t table the point the client created task to the defined task queue (e.g. commit-ingestion).\nDid not realize the tq package itself requires a task queue.\n\nThe task queue name (tq-sweep) was logged but only during server start up. Very far away from the actual error.\nLogging the task queue name here should help others investigating the same issue.",
+      "range": {
+        "startLine": 209,
+        "startChar": 68,
+        "endLine": 209,
+        "endChar": 77
+      },
+      "revId": "b08573a658390abcc5185119ab14e337e8403029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
