@@ -22,6 +22,30 @@
       },
       "revId": "1ec233697895f709b43f925b3e36f96bb486dede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd71acbc_8c4deb98",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-19T00:27:39Z",
+      "side": 1,
+      "message": "Good to know.\n\n\u003e I think for this CL, perhaps we can just return empty result when LUCI Analysis returns permission denied?\n\nI have done this. I\u0027m not too happy with it as it hides legitimate issues, but I\u0027m not sure what else to do without getting very involved.\n\nI looked at the NOT_FOUND option before, but it seems too difficult to ascertain whether a project exists or not (in the sense of having a realms.cfg) using the AuthDB APIs.",
+      "parentUuid": "ce764e1f_bb34d0ef",
+      "range": {
+        "startLine": 285,
+        "startChar": 10,
+        "endLine": 285,
+        "endChar": 24
+      },
+      "revId": "1ec233697895f709b43f925b3e36f96bb486dede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
