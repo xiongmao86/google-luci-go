@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65599cee_4f754a84",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-19T23:14:34Z",
+      "side": 1,
+      "message": "Just nits: `ExactContain` may be a bit misleading now. I think we may replace it with \"CaseInsensitiveContain\" or just \"Contain\".",
+      "range": {
+        "startLine": 524,
+        "startChar": 33,
+        "endLine": 524,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73b781a3_e3d6e8a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/bqclient.go",
+              "range": {
+                "startLine": 524,
+                "startChar": 0,
+                "endLine": 526,
+                "endChar": 0
+              },
+              "replacement": "\tcase *pb.ArtifactContentMatcher_CaseInsensitiveContain:\n\t\treturn caseInsensitiveFlag + regexp.QuoteMeta(m.CaseInsensitiveContain)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11a713104a64e62568943b267c2af8e9a45c9c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
