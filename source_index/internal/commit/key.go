@@ -49,7 +49,7 @@ var CommitReadCols = []string{
 }
 
 // ReadCommit retrieves a commit from the database given the commit key.
-func ReadCommit(ctx context.Context, k Key) (commits *Commit, err error) {
+func ReadCommit(ctx context.Context, k Key) (commits *commit, err error) {
 	row, err := span.ReadRow(ctx, "Commits", k.spannerKey(), CommitReadCols)
 	if err != nil {
 		if spanner.ErrCode(err) == codes.NotFound {
@@ -58,7 +58,7 @@ func ReadCommit(ctx context.Context, k Key) (commits *Commit, err error) {
 		return nil, errors.Annotate(err, "reading Commits table row").Err()
 	}
 
-	commit := &Commit{Key: k}
+	commit := &commit{Key: k}
 
 	var positionRef spanner.NullString
 	if err := row.Column(0, &positionRef); err != nil {
