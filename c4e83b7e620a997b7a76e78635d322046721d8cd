@@ -45,6 +45,30 @@
       },
       "revId": "c4e83b7e620a997b7a76e78635d322046721d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82b7445_1c89302a",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-19T05:55:01Z",
+      "side": 1,
+      "message": "IMO, the benefit of using `updateSeletorInSearchParameter` instead of `searchParamUpdater` directly here is that `updateSeletorInSearchParameter` only accept `TimeRangeSelectorKey` as keys. By only updating search parameter through ``updateSeletorInSearchParameter` in this component reduce the chance of accidentally update some random key that this component shouldn\u0027t access. \n\n\nWe can split this `updateSeletorInSearchParameter` into two functions `optionParamUpdator` and `timeRangeParamUpdater` which updates OPTION_KEY and (START_TIME_KEY, END_TIME_KEY) respectively. \n\nWDYT?",
+      "parentUuid": "87c38b00_495a14fe",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "c4e83b7e620a997b7a76e78635d322046721d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
