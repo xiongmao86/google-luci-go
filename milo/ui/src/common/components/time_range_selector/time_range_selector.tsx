@@ -70,11 +70,31 @@ export function TimeRangeSelector({
     option: MenuOption,
     event: React.MouseEvent<HTMLLIElement>,
   ) => {
+    const prevOption = getSelectedOption(searchParams);
     // Update search params
     setSearchParams(
       updateSeletorInSearchParameter(OPTION_KEY, option.toString()),
     );
     if (option === CUSTOMIZE_OPTION) {
+      if (prevOption !== CUSTOMIZE_OPTION) {
+        // Prefill time range with previouly selected relative range.
+        const endTime = DateTime.now();
+        const startTime = endTime.minus(
+          RELATIVE_TIME_OPTIONS[prevOption].duration,
+        );
+        setSearchParams(
+          updateSeletorInSearchParameter(
+            START_TIME_KEY,
+            startTime.toUnixInteger().toString(),
+          ),
+        );
+        setSearchParams(
+          updateSeletorInSearchParameter(
+            END_TIME_KEY,
+            endTime.toUnixInteger().toString(),
+          ),
+        );
+      }
       setPickerAnchorElPicker(event.currentTarget);
       return;
     }
