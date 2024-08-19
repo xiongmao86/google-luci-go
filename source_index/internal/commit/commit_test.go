@@ -35,7 +35,7 @@ func TestCommit(t *testing.T) {
 		ctx, _ = testclock.UseTime(ctx, now)
 
 		Convey("SaveUnverified", func() {
-			commitToSave := Commit{
+			commitToSave := commit{
 				Key: Key{
 					Host:       "chromium.googlesource.com",
 					Repository: "chromium/src",
@@ -49,7 +49,7 @@ func TestCommit(t *testing.T) {
 
 			saveCommit := func() error {
 				_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
-					span.BufferWrite(ctx, commitToSave.SaveUnverified())
+					span.BufferWrite(ctx, commitToSave.Save())
 					return nil
 				})
 				return err

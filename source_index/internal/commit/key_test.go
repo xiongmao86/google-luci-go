@@ -38,7 +38,7 @@ func TestKey(t *testing.T) {
 			Repository: "chromium/src",
 			CommitHash: "50791c81152633c73485745d8311fafde0e4935a",
 		}
-		commitToStore := Commit{
+		commitToStore := commit{
 			Key: key,
 			Position: &Position{
 				Ref:    "refs/heads/main",
@@ -48,7 +48,7 @@ func TestKey(t *testing.T) {
 
 		Convey("ReadCommit", func() {
 			Convey("with position", func() {
-				So(SetForTesting(ctx, commitToStore), ShouldBeNil)
+				So(SetForTesting(ctx, &commitToStore), ShouldBeNil)
 
 				readCommit, err := ReadCommit(span.Single(ctx), key)
 
@@ -58,7 +58,7 @@ func TestKey(t *testing.T) {
 
 			Convey("without position", func() {
 				commitToStore.Position = nil
-				So(SetForTesting(ctx, commitToStore), ShouldBeNil)
+				So(SetForTesting(ctx, &commitToStore), ShouldBeNil)
 
 				readCommit, err := ReadCommit(span.Single(ctx), key)
 
@@ -69,7 +69,7 @@ func TestKey(t *testing.T) {
 
 		Convey("Exits", func() {
 			Convey("existing commit", func() {
-				So(SetForTesting(ctx, commitToStore), ShouldBeNil)
+				So(SetForTesting(ctx, &commitToStore), ShouldBeNil)
 
 				exists, err := Exists(span.Single(ctx), key)
 
@@ -79,7 +79,7 @@ func TestKey(t *testing.T) {
 
 			Convey("non-existing commit", func() {
 				commitToStore.CommitHash = "94f4b5c7c0bacc03caf215987a068db54b88af20"
-				So(SetForTesting(ctx, commitToStore), ShouldBeNil)
+				So(SetForTesting(ctx, &commitToStore), ShouldBeNil)
 
 				exists, err := Exists(span.Single(ctx), key)
 

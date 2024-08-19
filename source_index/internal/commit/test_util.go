@@ -36,14 +36,14 @@ var readAllSQL = `
 //
 // Must be called in a spanner transactional context.
 // Do not use in production, will not scale.
-func ReadAllForTesting(ctx context.Context) ([]Commit, error) {
+func ReadAllForTesting(ctx context.Context) ([]ValidCommit, error) {
 	stmt := spanner.NewStatement(readAllSQL)
 
-	var results []Commit
+	var results []ValidCommit
 	it := span.Query(ctx, stmt)
 
 	f := func(row *spanner.Row) error {
-		commit := Commit{}
+		commit := commit{}
 		var positionRef spanner.NullString
 		var positionNum spanner.NullInt64
 		err := row.Columns(
@@ -67,7 +67,7 @@ func ReadAllForTesting(ctx context.Context) ([]Commit, error) {
 			}
 		}
 
-		results = append(results, commit)
+		results = append(results, &commit)
 		return nil
 	}
 	err := it.Do(f)
@@ -78,13 +78,13 @@ func ReadAllForTesting(ctx context.Context) ([]Commit, error) {
 }
 
 // SetForTesting replaces the set of stored commits to match the given set.
-func SetForTesting(ctx context.Context, cs ...Commit) error {
+func SetForTesting(ctx context.Context, cs ...ValidCommit) error {
 	testutil.MustApply(ctx,
 		spanner.Delete("Commits", spanner.AllKeys()))
 	// Insert some commits.
 	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 		for _, c := range cs {
-			span.BufferWrite(ctx, c.SaveUnverified())
+			span.BufferWrite(ctx, c.Save())
 		}
 		return nil
 	})

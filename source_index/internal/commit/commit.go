@@ -15,15 +15,37 @@
 package commit
 
 import (
+	"errors"
+
 	"cloud.google.com/go/spanner"
+
+	"go.chromium.org/luci/common/proto/git"
 )
 
-// Commit represents a row in the Commits table.
-type Commit struct {
+// commit represents a row in the Commits table.
+type commit struct {
 	// Key is the primary key of the commit in Commits table.
 	Key
 	// Position is the position of the commit along a ref.
 	Position *Position
+}
+
+type ValidCommit interface {
+	GetKey() Key
+	GetPosition() *Position
+	// Save creates a mutation to save/overwrite the commit into the Commits table.
+	Save() *spanner.Mutation
+	private()
+}
+
+func (c *commit) private() {}
+
+func (c *commit) GetKey() Key {
+	return c.Key
+}
+
+func (c *commit) GetPosition() *Position {
+	return &*c.Position
 }
 
 // Position represents the position of a commit along a ref.
@@ -40,9 +62,8 @@ var CommitSaveCols = []string{
 	"Host", "Repository", "CommitHash", "PositionRef", "PositionNumber", "LastUpdatedTime",
 }
 
-// SaveUnverified creates a mutation to save/overwrite the commit into the
-// Commits table. The commit is not verified.
-func (c *Commit) SaveUnverified() *spanner.Mutation {
+// Save implements ValidCommit.
+func (c *commit) Save() *spanner.Mutation {
 	var positionRef spanner.NullString
 	var position spanner.NullInt64
 	if c.Position != nil {
@@ -62,4 +83,10 @@ func (c *Commit) SaveUnverified() *spanner.Mutation {
 	}
 
 	return spanner.InsertOrUpdate("Commits", CommitSaveCols, vals)
+}
+
+// FromGitCommit converts a Git commit to a valid Source Index commit
+// representation.
+func FromGitCommit(host string, repo string, commit *git.Commit) (ValidCommit, error) {
+	return nil, errors.New("unimplemented")
 }
