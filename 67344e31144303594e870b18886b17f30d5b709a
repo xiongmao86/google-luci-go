@@ -16,6 +16,47 @@
       "message": "Can you please +1 again?",
       "revId": "67344e31144303594e870b18886b17f30d5b709a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef10834d_e5b142a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-19T06:27:22Z",
+      "side": 1,
+      "message": "LGTMed",
+      "parentUuid": "31fdb0f3_227a4657",
+      "revId": "67344e31144303594e870b18886b17f30d5b709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4e8eb7_82715b1e",
+        "filename": "milo/ui/src/common/components/time_range_selector/time_range_selector_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-19T06:27:22Z",
+      "side": 1,
+      "message": "nit: given that the searilization logic is now here. it probably makes sense to put the parsing logic next to it.",
+      "range": {
+        "startLine": 72,
+        "startChar": 40,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "67344e31144303594e870b18886b17f30d5b709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
