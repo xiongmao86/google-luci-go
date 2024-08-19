@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b2c850_02428815",
+        "filename": "milo/ui/src/monitoring/components/alerts/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-19T06:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577e2f74_06d6a2f8",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 43
+      },
+      "revId": "dd431b91a433fbc5b30264f82544fe828cecf230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0991e95_f7334059",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-19T05:33:17Z",
       "side": 1,
       "message": "nit: would `as const` work here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "dd431b91a433fbc5b30264f82544fe828cecf230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715195ee_7815cf5c",
+        "filename": "milo/ui/src/monitoring/components/alerts/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-19T06:34:50Z",
+      "side": 1,
+      "message": "Tried it, but it doesn\u0027t.",
+      "parentUuid": "e0991e95_f7334059",
       "range": {
         "startLine": 29,
         "startChar": 4,
