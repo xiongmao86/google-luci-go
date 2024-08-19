@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ed16e1_bcae37d5",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/constants.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-19T05:40:34Z",
+      "side": 1,
+      "message": "is this a contain?\nCan user specify `^my_full_string$`?",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "82390733a874a98748a3df8ba6edd838914b38f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
