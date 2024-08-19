@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dcba87b_2d10d597",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-19T01:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf11011b_f438df7e",
+      "range": {
+        "startLine": 496,
+        "startChar": 1,
+        "endLine": 496,
+        "endChar": 31
+      },
+      "revId": "bb2c1c75f5f318d547e5e4bb551bf9dc2c3fdc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "932052ca_92e57855",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-17T07:23:35Z",
       "side": 1,
       "message": "Not in this CL but nits: captureContextBefore",
+      "range": {
+        "startLine": 500,
+        "startChar": 6,
+        "endLine": 500,
+        "endChar": 26
+      },
+      "revId": "bb2c1c75f5f318d547e5e4bb551bf9dc2c3fdc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c0e2b6_83de192d",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-19T01:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932052ca_92e57855",
       "range": {
         "startLine": 500,
         "startChar": 6,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a0eae5_b24dda42",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-19T01:44:51Z",
+      "side": 1,
+      "message": "Make sense. Only add this flag in `CONTAINS` mode.",
+      "parentUuid": "7793fa44_347cdf53",
+      "revId": "bb2c1c75f5f318d547e5e4bb551bf9dc2c3fdc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee717db_f9dd0db4",
@@ -77,6 +143,24 @@
       "writtenOn": "2024-08-17T07:23:35Z",
       "side": 1,
       "message": "As the regex has become more complicated, should we add more test cases to make sure things are still working as expected?",
+      "revId": "bb2c1c75f5f318d547e5e4bb551bf9dc2c3fdc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39792841_b3e6d7df",
+        "filename": "resultdb/internal/artifacts/bqclient_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-19T01:44:51Z",
+      "side": 1,
+      "message": "Done. Added another set of test for `regex contain mode`",
+      "parentUuid": "eee717db_f9dd0db4",
       "revId": "bb2c1c75f5f318d547e5e4bb551bf9dc2c3fdc62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
