@@ -238,7 +238,8 @@ export function LogSearch() {
       </FormContainer>
       {pendingForm.artifactIDStr === '' && pendingForm.testIDStr === '' && (
         <Alert severity="warning">
-          Query will be slow without an test ID filter or log file filter.
+          Query might be slow without a<b> test ID filter</b> or{' '}
+          <b>log file filter</b>.
         </Alert>
       )}
       <SearchFilterProvider searchFilter={searchFilter}>
