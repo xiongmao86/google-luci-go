@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20349356_2f250bf1",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T05:57:43Z",
+      "side": 1,
+      "message": "Optional:\nif we subclass Error and store all the properties there, we can still get an error without losing any details.\nAlso feel free to keep it as is.",
+      "parentUuid": "54f8cc30_186fb441",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 166,
+        "endChar": 60
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05361b68_5eab8bf3",
         "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
         "patchSetId": 1
