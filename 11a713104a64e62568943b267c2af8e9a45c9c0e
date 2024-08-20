@@ -40,6 +40,30 @@
       ],
       "revId": "11a713104a64e62568943b267c2af8e9a45c9c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de14035_29d35d48",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-20T04:06:24Z",
+      "side": 1,
+      "message": "make sense to me. I will do the renaming in my next CL to avoid resolving merge conflicts.",
+      "parentUuid": "65599cee_4f754a84",
+      "range": {
+        "startLine": 524,
+        "startChar": 33,
+        "endLine": 524,
+        "endChar": 38
+      },
+      "revId": "11a713104a64e62568943b267c2af8e9a45c9c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
