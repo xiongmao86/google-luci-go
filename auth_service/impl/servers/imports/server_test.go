@@ -125,7 +125,7 @@ func TestIngestTarball(t *testing.T) {
 
 			Convey("aborts if admin group doesn't exist", func() {
 				_, err := callEndpoint(ctx, "test_groups.tar.gz", io.NopCloser(bytes.NewReader(tarfile)))
-				So(err, ShouldHaveGRPCStatus, codes.Internal)
+				So(err, ShouldHaveGRPCStatus, codes.PermissionDenied)
 			})
 
 			Convey("groups actually imported", func() {

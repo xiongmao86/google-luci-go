@@ -338,11 +338,11 @@ func TestIngestTarball(t *testing.T) {
 
 			Convey("invalid tarball name", func() {
 				_, _, err := IngestTarball(ctx, "", nil)
-				So(err, ShouldErrLike, ErrInvalidTarballName, "empty")
+				So(err, ShouldErrLike, ErrUnauthorizedUploader)
 			})
 			Convey("unknown tarball", func() {
 				_, _, err := IngestTarball(ctx, "zzz", nil)
-				So(err, ShouldErrLike, ErrInvalidTarballName, "not supported")
+				So(err, ShouldErrLike, ErrUnauthorizedUploader)
 			})
 			Convey("unauthorized", func() {
 				ctx = auth.WithState(ctx, &authtest.FakeState{

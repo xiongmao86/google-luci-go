@@ -29,7 +29,6 @@ import (
 
 func TestConfigContext(t *testing.T) {
 	t.Parallel()
-	ctx := memory.Use(context.Background())
 	importsCfg := &configspb.GroupImporterConfig{
 		Tarball: []*configspb.GroupImporterConfig_TarballEntry{
 			{
@@ -75,6 +74,7 @@ func TestConfigContext(t *testing.T) {
 	}
 
 	Convey("Getting without setting fails", t, func() {
+		ctx := memory.Use(context.Background())
 		_, err := Get(ctx)
 		So(err, ShouldNotBeNil)
 
@@ -83,6 +83,7 @@ func TestConfigContext(t *testing.T) {
 	})
 
 	Convey("Testing basic config operations", t, func() {
+		ctx := memory.Use(context.Background())
 		So(SetConfig(ctx, importsCfg), ShouldBeNil)
 		cfgFromGet, err := Get(ctx)
 		So(err, ShouldBeNil)
@@ -90,6 +91,7 @@ func TestConfigContext(t *testing.T) {
 	})
 
 	Convey("Testing config operations with metadata", t, func() {
+		ctx := memory.Use(context.Background())
 		metadata := &config.Meta{
 			Path:     "permissions.cfg",
 			Revision: "123abc",
@@ -99,5 +101,48 @@ func TestConfigContext(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(cfgFromGet, ShouldResembleProto, importsCfg)
 		So(metadataFromGet, ShouldResembleProto, metadata)
+	})
+
+	Convey("IsAuthorizedUploader works", t, func() {
+		ctx := memory.Use(context.Background())
+
+		Convey("fails without setting", func() {
+			authorized, err := IsAuthorizedUploader(
+				ctx, "test-service-account@example.com", "example-tarball.tz")
+			So(err, ShouldNotBeNil)
+			So(authorized, ShouldBeFalse)
+		})
+
+		Convey("with config set", func() {
+			So(SetConfig(ctx, importsCfg), ShouldBeNil)
+
+			Convey("empty tarball name", func() {
+				authorized, err := IsAuthorizedUploader(
+					ctx, "test-service-account@example.com", "")
+				So(err, ShouldBeNil)
+				So(authorized, ShouldBeFalse)
+			})
+
+			Convey("unknown tarball", func() {
+				authorized, err := IsAuthorizedUploader(
+					ctx, "test-service-account@example.com", "test-tarball.tz")
+				So(err, ShouldBeNil)
+				So(authorized, ShouldBeFalse)
+			})
+
+			Convey("unauthorized uploader", func() {
+				authorized, err := IsAuthorizedUploader(
+					ctx, "somebody@example.com", "example-tarball.tz")
+				So(err, ShouldBeNil)
+				So(authorized, ShouldBeFalse)
+			})
+
+			Convey("authorized uploader", func() {
+				authorized, err := IsAuthorizedUploader(
+					ctx, "test-service-account@example.com", "example-tarball.tz")
+				So(err, ShouldBeNil)
+				So(authorized, ShouldBeTrue)
+			})
+		})
 	})
 }
