@@ -22,6 +22,30 @@
       },
       "revId": "a37d37d45be999b6678a7eb1992c3b3e7e40c2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8936fa_a96eea04",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T05:40:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3bcb7e23_d2dad93d",
+      "range": {
+        "startLine": 87,
+        "startChar": 66,
+        "endLine": 87,
+        "endChar": 77
+      },
+      "revId": "a37d37d45be999b6678a7eb1992c3b3e7e40c2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "@meiring what do you think about changing this to take a struct rather than pointer?\n\nI think this is a case where a struct should be used we discussed in chat. Yet most other similar functions takes a pointer instead. So I\u0027m not sure what I am missing here.",
       "revId": "4ecb9dbc5e0d6f6f9d1afc657c785dea18ee294b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fc70ad_f7d3bb51",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T05:40:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a9151f6b_23f0026d",
+      "revId": "4ecb9dbc5e0d6f6f9d1afc657c785dea18ee294b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
