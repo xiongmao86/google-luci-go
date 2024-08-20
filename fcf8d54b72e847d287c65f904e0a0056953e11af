@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4233f8e7_7b3b4f12",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-20T05:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d337564a_28d06bf0",
+      "range": {
+        "startLine": 74,
+        "startChar": 17,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6af73e29_28c91661",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f8cc30_186fb441",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-20T05:48:53Z",
+      "side": 1,
+      "message": "I didn\u0027t want to do it there as someone might want to further debug the issue or they want to handle errors in a different manner.",
+      "parentUuid": "6af73e29_28c91661",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 166,
+        "endChar": 60
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05361b68_5eab8bf3",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-20T04:17:04Z",
       "side": 1,
       "message": "maybe just `null`.",
+      "range": {
+        "startLine": 167,
+        "startChar": 14,
+        "endLine": 167,
+        "endChar": 29
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d39d72_3ab66b07",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-20T05:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05361b68_5eab8bf3",
       "range": {
         "startLine": 167,
         "startChar": 14,
