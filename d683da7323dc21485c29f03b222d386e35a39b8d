@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b29378d_c6becfca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-20T00:49:37Z",
+      "side": 1,
+      "message": "This is actually needed for the Python side which is unable to read \n\n```\nBundle *internalcfgpb.ConfigBundle `gae:\",zstd\"`\n```\n\n(because zstd).\n\nSo I\u0027m going to add more fields to ConfigBundleRev entity (which Python side can read).\n\nOverall my plan is to make the Go side prepare swarming_bot.zip bundles, and let the Python side fetch them (for now).",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "d683da7323dc21485c29f03b222d386e35a39b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
