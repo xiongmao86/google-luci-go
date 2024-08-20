@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be612af_971f0354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-20T18:00:07Z",
+      "side": 1,
+      "message": "oh. one more thing, I took out the implementation using git index because I feel like it will gives use more maintenance burden for having 2 separate implementations. Also, the performance of the current implementation is quite nice. bundling a fully bootstrapped build recipe repo only takes 450ms.",
+      "revId": "da5232fa21f948827b3c261c9a7daba49e0755b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
