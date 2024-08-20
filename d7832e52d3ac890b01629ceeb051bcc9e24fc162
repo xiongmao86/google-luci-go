@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff74b136_d1b954cc",
+        "filename": "cipd/common/hash.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-20T20:05:01Z",
+      "side": 1,
+      "message": "duh",
+      "parentUuid": "6afda555_9b57550a",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "d7832e52d3ac890b01629ceeb051bcc9e24fc162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f129249d_54f01d5b",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-08-20T20:00:08Z",
       "side": 1,
       "message": "the one part I worry about is if 40-hex-hashes could be considered refs on clients with sha1 support disabled?",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "d7832e52d3ac890b01629ceeb051bcc9e24fc162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932c05ec_71cc7a9d",
+        "filename": "cipd/common/iid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-20T20:05:01Z",
+      "side": 1,
+      "message": "`ValidatePackageRef` calls `ValidateInstanceID(..., AnyHash)` so there\u0027s no changes there.",
+      "parentUuid": "f129249d_54f01d5b",
       "range": {
         "startLine": 61,
         "startChar": 5,
