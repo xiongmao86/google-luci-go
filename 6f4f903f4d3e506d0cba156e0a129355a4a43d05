@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6acbb0_c9daf3f7",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-20T06:24:01Z",
+      "side": 1,
+      "message": "Just curious how big the performance improvement is when we rearrange the filter.",
+      "revId": "6f4f903f4d3e506d0cba156e0a129355a4a43d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
