@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262ea73d_efe1f308",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-20T05:58:40Z",
+      "side": 1,
+      "message": "go/go-style/decisions#getters",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c136388a_dbaf2c5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "// Key returns the primary key of the commit in the Commits table.\nfunc (c Commit) Key() Key {\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "// Position returns the position of the commit along a ref.\nfunc (c Commit) Position() *Position {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0467c9ff958ca1da74543a6cba351f9b9e17c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9cb7bd_644f4214",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-20T05:58:40Z",
+      "side": 1,
+      "message": "go/go-style/decisions#getters",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21d46b4c_80d3a067",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "// Key returns the primary key of the commit in the Commits table.\nfunc (c Commit) Key() Key {\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "// Position returns the position of the commit along a ref.\nfunc (c Commit) Position() *Position {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0467c9ff958ca1da74543a6cba351f9b9e17c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107518de_5dd561d2",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-20T05:58:40Z",
+      "side": 1,
+      "message": "note: If this is being proposed as a design pattern to replicate going forwards, I wonder if it is going over the top to validate all Key objects instead of validating the key at the time the key is used/commit is constructed?\nE.g. via a Validate() method on the Key itself.\n\nTwo reasons for this:\n- In some contexts, use of otherwise invalid keys may make sense, e.g. when specifying key ranges where one wants to start with Key{Host:\"\",Repo:\"\",CommitHash:\"\"}. Maybe that does not matter here...\n- With the constructor NewKey(\"\", \"\", \"\") it is easier to confuse the argument order than with Key{Host: \"\", Repository: \"\", CommitHash: \"\"}",
+      "fixSuggestions": [
+        {
+          "fixId": "518744f5_d1adc7a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "// NewKey creates a new Commit key. This function validates the key.\nfunc NewKey(host string, repository string, commitHash string) Key {\n"
+            },
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\t\tpanic(errors.Annotate(err, \"invalid host\").Err())\n"
+            },
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\tpanic(errors.Annotate(err, \"invalid repository\").Err())\n"
+            },
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\t\tpanic(errors.Annotate(err, \"invalid commit hash\").Err())\n"
+            },
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0467c9ff958ca1da74543a6cba351f9b9e17c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be06776_0aeecc25",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-20T05:58:40Z",
+      "side": 1,
+      "message": "optional: `host, repository, commitHash string`",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03bdf685_3c6752fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/key.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "func NewKey(host, repository, commitHash string) (Key, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0467c9ff958ca1da74543a6cba351f9b9e17c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
