@@ -262,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d4fe2b_d91060c2",
+        "filename": "source_index/internal/commit/key.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-20T06:24:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f2faddfb_8a9de26b",
+      "revId": "0467c9ff958ca1da74543a6cba351f9b9e17c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be06776_0aeecc25",
