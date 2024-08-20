@@ -200,7 +200,7 @@ func TestValidateQueryTestVariantArtifactGroupsRequest(t *testing.T) {
 		})
 
 		Convey(`no search string`, func() {
-			req.SearchString = &pb.ArtifactContentMatcher{}
+			req.SearchString = nil
 			err := validateQueryTestVariantArtifactGroupsRequest(req, true)
 			So(err, ShouldErrLike, `search_string: unspecified`)
 		})
@@ -273,6 +273,35 @@ func TestValidateQueryTestVariantArtifactGroupsRequest(t *testing.T) {
 			req.EndTime = timestamppb.New(time.Unix(7*24*60*60+1, 0))
 			err := validateQueryTestVariantArtifactGroupsRequest(req, true)
 			So(err, ShouldErrLike, `difference between start_time and end_time must not be greater than 7 days`)
+		})
+	})
+}
+
+func TestValidateSearchString(t *testing.T) {
+	Convey("validateSearchString", t, func() {
+		Convey("unspecified", func() {
+			err := validateSearchString(nil)
+			So(err, ShouldErrLike, `unspecified`)
+		})
+		Convey("exceed 2048 bytes", func() {
+			m := &pb.ArtifactContentMatcher{
+				Matcher: &pb.ArtifactContentMatcher_ExactContain{
+					ExactContain: strings.Repeat("a", 2049),
+				},
+			}
+
+			err := validateSearchString(m)
+			So(err, ShouldErrLike, `longer than 2048 bytes`)
+		})
+		Convey("invalid regex", func() {
+			m := &pb.ArtifactContentMatcher{
+				Matcher: &pb.ArtifactContentMatcher_RegexContain{
+					RegexContain: "(.*",
+				},
+			}
+
+			err := validateSearchString(m)
+			So(err, ShouldErrLike, `error parsing regexp`)
 		})
 	})
 }
