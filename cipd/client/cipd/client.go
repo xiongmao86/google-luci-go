@@ -1885,7 +1885,11 @@ func (c *clientImpl) remoteFetchInstance(ctx context.Context, pin common.Pin, ou
 		return c.rpcErr(err, nil)
 	}
 
-	hash := common.MustNewHash(objRef.HashAlgo)
+	hash, err := common.NewHash(objRef.HashAlgo)
+	if err != nil {
+		return
+	}
+
 	if err = c.storage.download(ctx, resp.SignedUrl, output, hash); err != nil {
 		return
 	}
