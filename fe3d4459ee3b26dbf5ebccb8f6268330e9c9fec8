@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec88bfa7_7c789948",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T04:22:04Z",
+      "side": 1,
+      "message": "do not export the context outside.",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "fe3d4459ee3b26dbf5ebccb8f6268330e9c9fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c2ce4b_04c01bd0",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T04:22:04Z",
+      "side": 1,
+      "message": "so far I have been using `context(s)` to host the hooks and the context, and `provider(s)` to host the providers.\n\nWe should consolidate on a single pattern.\nI don\u0027t have a strong preference either way, feel free to chose the one you prefer.",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "fe3d4459ee3b26dbf5ebccb8f6268330e9c9fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
