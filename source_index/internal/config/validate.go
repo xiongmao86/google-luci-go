@@ -15,25 +15,15 @@
 package config
 
 import (
-	"regexp"
-
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/validate"
-	"go.chromium.org/luci/config/validation"
+	cfgvalidation "go.chromium.org/luci/config/validation"
 
+	"go.chromium.org/luci/source_index/internal/validation"
 	configpb "go.chromium.org/luci/source_index/proto/config"
 )
 
-var (
-	// The GoB repository naming restriction doesn't appear to be well documented.
-	// The following is derived from
-	//  * GitHub repository naming restriction, and
-	//  * observation of existing repositories on various gitiles hosts.
-	repositoryRE     = regexp.MustCompile(`^[a-zA-Z0-9_.-]+(/[a-zA-Z0-9_.-]+)*$`)
-	repositoryMaxLen = 100
-)
-
-func validateConfig(ctx *validation.Context, cfg *configpb.Config) {
+func validateConfig(ctx *cfgvalidation.Context, cfg *configpb.Config) {
 	ctx.Enter("hosts")
 	if len(cfg.Hosts) == 0 {
 		ctx.Error(validate.Unspecified())
@@ -47,7 +37,7 @@ func validateConfig(ctx *validation.Context, cfg *configpb.Config) {
 	}
 }
 
-func validateHost(ctx *validation.Context, host *configpb.Config_Host) {
+func validateHost(ctx *cfgvalidation.Context, host *configpb.Config_Host) {
 	ctx.Enter("host")
 	if err := gitiles.ValidateRepoHost(host.Host); err != nil {
 		ctx.Error(err)
@@ -67,9 +57,9 @@ func validateHost(ctx *validation.Context, host *configpb.Config_Host) {
 	}
 }
 
-func validateRepositories(ctx *validation.Context, repository *configpb.Config_Host_Repository) {
+func validateRepositories(ctx *cfgvalidation.Context, repository *configpb.Config_Host_Repository) {
 	ctx.Enter("name")
-	if err := validate.MatchReWithLength(repositoryRE, 1, repositoryMaxLen, repository.Name); err != nil {
+	if err := validation.ValidateRepoName(repository.Name); err != nil {
 		ctx.Error(err)
 	}
 	ctx.Exit()

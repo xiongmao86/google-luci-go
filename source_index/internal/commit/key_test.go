@@ -34,13 +34,13 @@ func TestKey(t *testing.T) {
 		ctx, _ = testclock.UseTime(ctx, now)
 
 		key := Key{
-			Host:       "chromium.googlesource.com",
-			Repository: "chromium/src",
-			CommitHash: "50791c81152633c73485745d8311fafde0e4935a",
+			host:       "chromium.googlesource.com",
+			repository: "chromium/src",
+			commitHash: "50791c81152633c73485745d8311fafde0e4935a",
 		}
 		commitToStore := Commit{
-			Key: key,
-			Position: &Position{
+			key: key,
+			position: &Position{
 				Ref:    "refs/heads/main",
 				Number: 10,
 			},
@@ -53,17 +53,17 @@ func TestKey(t *testing.T) {
 				readCommit, err := ReadCommit(span.Single(ctx), key)
 
 				So(err, ShouldBeNil)
-				So(readCommit, ShouldResemble, &commitToStore)
+				So(readCommit, ShouldResemble, commitToStore)
 			})
 
 			Convey("without position", func() {
-				commitToStore.Position = nil
+				commitToStore.position = nil
 				So(SetForTesting(ctx, commitToStore), ShouldBeNil)
 
 				readCommit, err := ReadCommit(span.Single(ctx), key)
 
 				So(err, ShouldBeNil)
-				So(readCommit, ShouldResemble, &commitToStore)
+				So(readCommit, ShouldResemble, commitToStore)
 			})
 		})
 
@@ -78,7 +78,7 @@ func TestKey(t *testing.T) {
 			})
 
 			Convey("non-existing commit", func() {
-				commitToStore.CommitHash = "94f4b5c7c0bacc03caf215987a068db54b88af20"
+				commitToStore.key.commitHash = "94f4b5c7c0bacc03caf215987a068db54b88af20"
 				So(SetForTesting(ctx, commitToStore), ShouldBeNil)
 
 				exists, err := Exists(span.Single(ctx), key)
