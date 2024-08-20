@@ -76,7 +76,10 @@ func ValidateHashAlgo(h api.HashAlgo) error {
 	case h == api.HashAlgo_HASH_ALGO_UNSPECIFIED:
 		return validationErr("the hash algorithm is not specified or unrecognized")
 	case int(h) >= len(supportedAlgos) || supportedAlgos[h].hash == nil:
-		return validationErr("unsupported hash algorithm %d", h)
+		if int(h) < len(api.HashAlgo_value) {
+			return validationErr("unsupported hash algorithm %s (the support was explicitly disabled)", h)
+		}
+		return validationErr("unsupported hash algorithm #%d", h)
 	}
 	return nil
 }
