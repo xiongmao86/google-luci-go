@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "504b0281_8a9f5147",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-20T06:05:30Z",
+      "side": 1,
+      "message": "to keep the scope of this CL limited to fixing the issue I will leave it as it is, but we can circle back to it in the future.",
+      "parentUuid": "20349356_2f250bf1",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 166,
+        "endChar": 60
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05361b68_5eab8bf3",
