@@ -28,8 +28,8 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 
 	Convey(`MatchWithContextRegexBuilder`, t, func() {
 		builder := newMatchWithContextRegexBuilder(&resultpb.ArtifactContentMatcher{
-			Matcher: &resultpb.ArtifactContentMatcher_ExactContain{
-				ExactContain: "exact.contain()",
+			Matcher: &resultpb.ArtifactContentMatcher_Contain{
+				Contain: "exact.contain()",
 			},
 		})
 
