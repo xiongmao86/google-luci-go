@@ -16,6 +16,24 @@
       "message": "Just curious how big the performance improvement is when we rearrange the filter.",
       "revId": "6f4f903f4d3e506d0cba156e0a129355a4a43d05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafd7ea1_47210b4f",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-20T07:01:42Z",
+      "side": 1,
+      "message": "Pretty significant when test id is provided. Query without test id still takes pretty long. \n\nThis takes a few minutes. \n\n```\nSELECT count(*)\nFROM internal.text_artifacts\nWHERE  REGEXP_CONTAINS(content, \"a\")\nand partition_time \u003e TIMESTAMP(\"2024-08-17 03:40:00 UTC\")\n-- End time is inclusive.\nAND partition_time \u003c\u003d TIMESTAMP(\"2024-08-20 03:40:00 UTC\") \nAND project \u003d \u0027chrome\u0027\nand  test_id \u003d \u0027ninja://chrome/test:browser_tests/PDFExtensionJSTest.AnnotationsToolbar/All.0\u0027\n```\nThis takes 1 second\n\n```\nSELECT count(*)\nFROM internal.text_artifacts\nWHERE partition_time \u003e TIMESTAMP(\"2024-08-17 03:40:00 UTC\")\n-- End time is inclusive.\nAND partition_time \u003c\u003d TIMESTAMP(\"2024-08-20 03:40:00 UTC\") \nAND project \u003d \u0027chrome\u0027\nand  test_id \u003d \u0027ninja://chrome/test:browser_tests/PDFExtensionJSTest.AnnotationsToolbar/All.0\u0027\nand REGEXP_CONTAINS(content, \"a\")\n```",
+      "parentUuid": "9d6acbb0_c9daf3f7",
+      "revId": "6f4f903f4d3e506d0cba156e0a129355a4a43d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
