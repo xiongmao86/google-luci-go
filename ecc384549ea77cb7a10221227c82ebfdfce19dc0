@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f6aa65_3543f61f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-20T19:12:28Z",
+      "side": 1,
+      "message": "This doesn\u0027t fix the root cause, just one of its consequences. There may be others. See my replies in the chat thread. I\u0027ll make the fix.",
+      "revId": "ecc384549ea77cb7a10221227c82ebfdfce19dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
