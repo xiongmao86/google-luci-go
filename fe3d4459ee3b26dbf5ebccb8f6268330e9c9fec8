@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4de01e7f_cedb53fa",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T06:01:17Z",
+      "side": 1,
+      "message": "Context is defined in synced_search_params.tsx and it\u0027s still exported outside.",
+      "parentUuid": "6a5c70da_4fc531ef",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "fe3d4459ee3b26dbf5ebccb8f6268330e9c9fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2c2ce4b_04c01bd0",
         "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/index.ts",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I prefer to keep the context and the provider together and hooks in a separate file, as context hooks are generally syntactic sugar similar to how we would wrap useQuery hooks to reduce boilerplate.",
       "parentUuid": "f2c2ce4b_04c01bd0",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "fe3d4459ee3b26dbf5ebccb8f6268330e9c9fec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76f40a2_689cb6e8",
+        "filename": "milo/ui/src/generic_libs/hooks/synced_search_params/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T06:01:17Z",
+      "side": 1,
+      "message": "SGTM. Do you want to create a follow up CL to enforce the pattern? Or I can create one.",
+      "parentUuid": "ccc9ea57_8ade82f2",
       "range": {
         "startLine": 17,
         "startChar": 17,
