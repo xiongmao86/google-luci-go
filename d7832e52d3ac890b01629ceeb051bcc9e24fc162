@@ -120,6 +120,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a451b28c_a50d3244",
+        "filename": "cipd/common/iid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-20T20:05:21Z",
+      "side": 1,
+      "message": "nvm, this is fine - ValidatePackageRef(\"40 char sha\") with sha1 disabled will still see the 40 hex sha as an instance ID and then fail.",
+      "parentUuid": "f129249d_54f01d5b",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "d7832e52d3ac890b01629ceeb051bcc9e24fc162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b0892ffd_9ff93ac1",
         "filename": "cipd/common/iid.go",
         "patchSetId": 1
