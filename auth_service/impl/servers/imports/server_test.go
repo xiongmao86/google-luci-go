@@ -27,6 +27,9 @@ import (
 	"github.com/julienschmidt/httprouter"
 	"google.golang.org/grpc/codes"
 
+	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -40,9 +43,6 @@ import (
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
 	"go.chromium.org/luci/auth_service/testsupport"
-
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestIngestTarball(t *testing.T) {
@@ -71,7 +71,7 @@ func TestIngestTarball(t *testing.T) {
 		return rw.Body.Bytes(), nil
 	}
 
-	Convey("Test tarball", t, func() {
+	ftt.Run("Test tarball", t, func(t *ftt.Test) {
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity: "user:test-user@example.com",
 		})
@@ -88,14 +88,20 @@ func TestIngestTarball(t *testing.T) {
 				},
 			},
 		}
+<<<<<<< HEAD
 		So(datastore.Put(ctx, &model.AuthDBSnapshotLatest{
+=======
+		assert.Loosely(t, importscfg.SetConfig(ctx, testConfig), should.BeNil)
+		assert.Loosely(t, datastore.Put(ctx, &model.AuthDBSnapshotLatest{
+>>>>>>> 40d510251 ([auth_service] Rewrite most tests to ftt/truth.)
 			Kind:         "AuthDBSnapshotLatest",
 			ID:           "latest",
 			AuthDBRev:    42,
 			AuthDBSha256: "test-sha",
 			ModifiedTS:   time.Date(2021, time.August, 16, 12, 20, 0, 0, time.UTC),
-		}), ShouldBeNil)
+		}), should.BeNil)
 
+<<<<<<< HEAD
 		tarfile := testsupport.BuildTargz(map[string][]byte{
 			"at_root":      []byte("a\nb"),
 			"test/group-1": []byte("a@example.com\nb@example.com"),
@@ -152,6 +158,35 @@ func TestIngestTarball(t *testing.T) {
 				So(actual, ShouldResemble, expected)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 			})
+=======
+		t.Run("Empty tarball", func(t *ftt.Test) {
+			_, err := callEndpoint(ctx, "test_groups.tar.gz", io.NopCloser(bytes.NewReader(nil)))
+			assert.Loosely(t, err, should.ErrLike("bad tarball: EOF"))
+		})
+
+		t.Run("Happy", func(t *ftt.Test) {
+			tarfile := testsupport.BuildTargz(map[string][]byte{
+				"at_root":      []byte("a\nb"),
+				"test/group-1": []byte("a@example.com\nb@example.com"),
+				"test/group-2": []byte("a@example.com\nb@example.com"),
+			})
+
+			res, err := callEndpoint(ctx, "test_groups.tar.gz", io.NopCloser(bytes.NewReader(tarfile)))
+			assert.Loosely(t, err, should.BeNil)
+
+			actual := GroupsJSON{}
+			assert.Loosely(t, json.Unmarshal(res, &actual), should.BeNil)
+
+			expected := GroupsJSON{
+				Groups: []string{
+					"test/group-1",
+					"test/group-2",
+				},
+				AuthDBRev: 1,
+			}
+			assert.Loosely(t, actual, should.Resemble(expected))
+			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
+>>>>>>> 40d510251 ([auth_service] Rewrite most tests to ftt/truth.)
 		})
 	})
 }
