@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7cceac9_2faa4fe9",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-20T17:53:52Z",
+      "side": 1,
+      "message": "That is a good suggestions. I was initially reluctant to do that because I feel like the code won\u0027t be super readable even though it is more efficient. I rewrote the implementation similar to what you\u0027ve suggested and it feels okay with me.\n\nThe key difference between my implementation and your proposed implementation.\n1. use errgroup to coordinate all senders goroutine and copy operation go routines. This allows the code to fail quickly if anything went wrong. I\u0027d assume it\u0027s more lightwight than dispatcher.Channel.\n2. I didn\u0027t coordinate the creation of target directories. Instead, I simply make the target ready right before I push the file to the queue to copy. Since filesystem walking is serial, so it should be impossible for any race condition. The code is much simpler this way.",
+      "parentUuid": "66b86cd6_b90979b2",
+      "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffe6c79d_64885fd5",
         "filename": "recipes_py/bundle.go",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-09T22:40:59Z",
       "side": 1,
       "message": "ideally we would be able to start enqueuing work items while we walk the tree, too, rather than buffering the entire set of files, and only then starting to work through them.",
+      "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfbce79_ea1c9741",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-20T17:53:52Z",
+      "side": 1,
+      "message": "I think this is addressed in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5766738/comment/66b86cd6_b90979b2/",
+      "parentUuid": "ffe6c79d_64885fd5",
       "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2024-08-09T22:40:59Z",
       "side": 1,
       "message": "very cool function 😎, though it occurs to me that we are actually walking the file tree many times currently:\n\n  * mkBundleInclusion has to walk the tree to find all .gitattributes files\n  * computeFilesToBundle has to walk the tree again to collect all files\n  * (sort of) we end up doing a substantial amount of additional IO in the same directories/files for the actual copy\n  \nI think, ideally, we should be able to do a single walk, accumulating a stack of gitattribute matcher(s), filtering and dispatching mkdir \u0026\u0026 copy operations?",
+      "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e275034_b40c171e",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-20T17:53:52Z",
+      "side": 1,
+      "message": "similarly, addressed in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5766738/comment/66b86cd6_b90979b2/. PTAL.",
+      "parentUuid": "77331f6b_3f7febc4",
       "revId": "0ac8d53f62396215702f7a4ac3f8ff3e16ba6dba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
