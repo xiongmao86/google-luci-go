@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd082bd_f99767bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T02:53:51Z",
+      "side": 1,
+      "message": "Demo: https://16435-002fb58-weiwei-fix-privacy-footer-margi-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/linux-rel-jammy-dev/11100/timeline",
+      "revId": "2d186e629eaec1e93fbbc09ca07134b36e68bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
