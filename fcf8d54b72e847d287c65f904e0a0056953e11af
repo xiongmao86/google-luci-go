@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d337564a_28d06bf0",
+        "filename": "milo/ui/src/monitoring/components/alerts/alerts.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T04:17:04Z",
+      "side": 1,
+      "message": "why not `bugsError instanceof Error`?",
+      "range": {
+        "startLine": 74,
+        "startChar": 17,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af73e29_28c91661",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T04:17:04Z",
+      "side": 1,
+      "message": "I\u0027m surprised that `gapi.client.request` doesn\u0027t return an actual error.\n\nI think it\u0027s better to do this conversion as early as possible. (e.g. in the `useGapiQuery` hook)",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 166,
+        "endChar": 60
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05361b68_5eab8bf3",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-20T04:17:04Z",
+      "side": 1,
+      "message": "maybe just `null`.",
+      "range": {
+        "startLine": 167,
+        "startChar": 14,
+        "endLine": 167,
+        "endChar": 29
+      },
+      "revId": "fcf8d54b72e847d287c65f904e0a0056953e11af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
