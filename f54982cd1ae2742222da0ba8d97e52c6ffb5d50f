@@ -16,6 +16,24 @@
       "message": "note that `recipes.py bundle` implicitly GENERATES these proto stubs - this command will need to do so, too, now, or at least we need to ensure that `recipes.py fetch` was called prior to running this bundle command?",
       "revId": "f54982cd1ae2742222da0ba8d97e52c6ffb5d50f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c99d59_ab907b34",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-08-20T17:56:26Z",
+      "side": 1,
+      "message": "yep. it should be guaranteed [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/recipes_py/common.go;l\u003d87-107;drc\u003d98f4a29e7541b70188fcbd162cdd3e3517eaca93) unless some one fakes a `.recipe_deps` dir.",
+      "parentUuid": "c5ed6ea8_3c8559a1",
+      "revId": "f54982cd1ae2742222da0ba8d97e52c6ffb5d50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
