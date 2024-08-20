@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6470f50a_41b31144",
+        "filename": "server/internal/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-20T08:06:24Z",
+      "side": 1,
+      "message": "N.B. Pub/Sub does not have such a header, so this would not be set.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c2be72a7_ee80792e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "server/internal/auth.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "// on `X-AppEngine-*` headers. Pub/Sub does not have such a header, so this\n// would not be set.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3a4e9ef0fa5c09bb58b9b179079375c0dd8d1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
