@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a8685a_c6a21d9a",
+        "filename": "source_index/internal/commit/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T03:16:36Z",
+      "side": 1,
+      "message": "i?\n\nOr use match[1], match[2] and forget about the loop?",
+      "range": {
+        "startLine": 123,
+        "startChar": 49,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff6bcc85_e8db0dee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tpositionNumber, err :\u003d strconv.ParseInt(match[i], 10, 64)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8871f77831ee86d51bd3497dc5efdb96c4fcf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
