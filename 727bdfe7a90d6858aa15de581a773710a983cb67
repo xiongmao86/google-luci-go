@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6330e188_9c6f179d",
+        "filename": "source_index/internal/commit/test_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T03:49:40Z",
+      "side": 1,
+      "message": "So you know, changes to how we write our tests are coming down the pipe, so may be worth starting to re-learn and move to the new framework?\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5800284",
+      "fixSuggestions": [
+        {
+          "fixId": "f6897d43_1b5a0e7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/test_util.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/commit/test_util.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/commit/test_util.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "727bdfe7a90d6858aa15de581a773710a983cb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
