@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c337cb_4273eade",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-21T02:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c62d5e_6142abdc",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58eeb245_7d540b20",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-08-02T05:42:43Z",
       "side": 1,
       "message": "Should this be removed?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038b896b_e238041f",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-21T02:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58eeb245_7d540b20",
       "range": {
         "startLine": 58,
         "startChar": 2,
@@ -106,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5e798c_5df5f506",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-21T02:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca24105_2e9a347e",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 44
+      },
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90d31ab6_f5bcf6b1",
@@ -119,6 +191,30 @@
       "writtenOn": "2024-08-02T05:42:43Z",
       "side": 1,
       "message": "I think the behavior of `array!\u003dvalue` is a bit confusing (the code check if there exists an element in the array and the element is different from the value). In which scenario will we use this? I think we may consider dropping the support if it is not needed, and if it is needed, we should document the behavior.",
+      "range": {
+        "startLine": 201,
+        "startChar": 32,
+        "endLine": 201,
+        "endChar": 48
+      },
+      "revId": "0957e5de0aab72493711364cf74573d782377162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d5a8e3_ff85360f",
+        "filename": "analysis/internal/aip/filter_generator_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-21T02:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90d31ab6_f5bcf6b1",
       "range": {
         "startLine": 201,
         "startChar": 32,
