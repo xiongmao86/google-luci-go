@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef992d86_ff2ff899",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-21T07:21:48Z",
+      "side": 1,
+      "message": "Does this take into account that rune can have more than 1 byte?\n\nI think it\u0027s ok to return the byte index, but we do we need to handle it from the frontend side? (I am not sure how we are dealing with runes in TS). It may be OK, but I just want the confirm this is your intention.\n\nAn alternative is to return the character index instead of byte index, so we don\u0027t need to deal with runes from TS side.\n\nAnother alternative is to just return the snippet, and let the frontend do the matching.",
+      "range": {
+        "startLine": 1119,
+        "startChar": 19,
+        "endLine": 1119,
+        "endChar": 32
+      },
+      "revId": "73230194ba99597f63acb929ee48db541d251555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
