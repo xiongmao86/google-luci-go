@@ -40,6 +40,30 @@
       ],
       "revId": "57e0da217b4d17e6a5177cd994304fa9c8cc219c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098edb08_661a2b61",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-21T05:01:39Z",
+      "side": 1,
+      "message": "Yes, this is a new limit. The length of  the regex doesn\u0027t really affect anything, I don\u0027t think it slows down BigQuery, and this is just a arbitrary limit on user input",
+      "parentUuid": "a1951606_605743e8",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "57e0da217b4d17e6a5177cd994304fa9c8cc219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
