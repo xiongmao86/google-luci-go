@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e48251_8975d0e3",
+        "filename": "common/proto/gitiles/gitiles_fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T03:46:15Z",
+      "side": 1,
+      "message": "May be better to make it deterministic like we do for most of our fake data generation?\nE.g. by creating your own rng in here with a fixed seed, or accepting the seed.\n\n(I know rng can be seeded deterministically but this is inviting non-determinism, which in turn invites test flakiness?)",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29d270e9_78628ed8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/proto/gitiles/gitiles_fake.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "common/proto/gitiles/gitiles_fake.go",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "func MakeFakeCommits(n int, parents []string) (ret []*git.Commit) {\n"
+            },
+            {
+              "path": "common/proto/gitiles/gitiles_fake.go",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "\t\tsha1[0] \u003d byte(i)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b4f68db3c0b0cd4c673ca616d99c966ce16556d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
