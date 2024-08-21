@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56c58cf_bb81e832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-21T22:09:57Z",
+      "side": 1,
+      "message": "PTAL, I hope this will simplify https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5798892 a little bit.\n\nI also plan to switching Swarming to use this module as well. It needs wirepb-encoded messages.",
+      "revId": "aa0aed54672a438fc8de1d0f1f6eebf139571eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa9a539_1ab29ecb",
+        "filename": "server/pubsub/default.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-21T22:09:57Z",
+      "side": 1,
+      "message": "this contraption is needed when we want to instantiate new proto valued variables\n\nIt roughly says \"TP argument of `h` is a pointer to something called T, and it also implements proto.Message interface\". That allows to use T name when instantiating variables. Simpler definition like `Handler[T proto.Message](t T)` doesn\u0027t work, because Go doesn\u0027t really understand how to instantiate values of such `T` (I forgot the exact error message, it is a bit cryptic).\n\nLuckily Go usually inferes all these generic arguments when the function is actually called, so the user-facing API is as simple as\n\n```\npubsub.RegisterJSONPBHandler(\"something\", \n  func(_ context.Context, _ pubsub.Message, pb *protos.MyMessage) error {\n    ...\n  }\n)\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "aa0aed54672a438fc8de1d0f1f6eebf139571eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
