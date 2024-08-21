@@ -84,6 +84,30 @@
       },
       "revId": "1b4f68db3c0b0cd4c673ca616d99c966ce16556d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445c298f_3b4061fc",
+        "filename": "common/proto/gitiles/gitiles_fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-21T04:11:13Z",
+      "side": 1,
+      "message": "the caller can call MakeFakeCommits multiple times **without creating multiple Rand instances**",
+      "parentUuid": "9cee0bff_b048ba67",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "1b4f68db3c0b0cd4c673ca616d99c966ce16556d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
