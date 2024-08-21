@@ -3,6 +3,178 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c289cba4_504eec1e",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T03:19:26Z",
+      "side": 1,
+      "message": "ignoring errors like this should usually deserve a comment. Given the usage, Position method may be better to return (position, ok bool).",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fefaf054_58f46d45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "\t\tposition: gitCommit.Position(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8871f77831ee86d51bd3497dc5efdb96c4fcf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c0b9f7_07c1c3d3",
+        "filename": "source_index/internal/commit/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T03:19:26Z",
+      "side": 1,
+      "message": "optional/clar: Why store this on the GitCommit at all? Unless performance is an issue, caches/lazy initialisation adds complexity...\n\nAlternatively, you could populate it in the constructor and not worry about lazy-computing it.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72c73f20_92f8832f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t}, extractPosition(commit.Message)\n"
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "func (c GitCommit) Position() *Position {\n\treturn c.position\n"
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "func extractPosition(commitMessage string) *Position {\n"
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "\t\tif pos, err :\u003d extractPositionWithRe(footers[0], crCommitPositionFormat); err \u003d\u003d nil {\n\t\t\treturn pos\n"
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\tif pos, err :\u003d extractPositionWithRe(footers[0], svnCommitPositionFormat); err \u003d\u003d nil {\n\t\t\treturn pos\n"
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/commit/git_commit.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8871f77831ee86d51bd3497dc5efdb96c4fcf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78a8685a_c6a21d9a",
         "filename": "source_index/internal/commit/git_commit.go",
         "patchSetId": 2
