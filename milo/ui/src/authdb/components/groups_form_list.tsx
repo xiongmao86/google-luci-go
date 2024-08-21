@@ -49,6 +49,8 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
     const [errorMessage, setErrorMessage] = useState<string>('');
+    const [removedItems, setRemovedItems] = useState<string[]>();
+    const [removedMessage, setRemovedMessage] = useState<string>('');
 
     useImperativeHandle(ref, () => ({
       getItems: () => items,
@@ -58,6 +60,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       },
       changeItems: (items: string[]) => {
         setItems(items);
+        setRemovedItems([]);
       }
     }));
 
@@ -93,8 +96,24 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       }
     }
 
+    const isNewItem = (item: string) => {
+      if (initialItems.includes(item)) {
+        return false;
+      }
+      console.log('returning true');
+      return true;
+    }
+
     const removeFromItems = (index: number) => {
         itemsChanged();
+        let newRemovedItems = removedItems || [];
+        newRemovedItems.push(items[index]);
+        // We only consider if initial items are removed, not if user adds then removes an item.
+        if (!isNewItem(items[index])) {
+          let newRemovedMessage = 'Removed: ' + newRemovedItems.join(', ');
+          setRemovedMessage(newRemovedMessage);
+          setRemovedItems(newRemovedItems);
+        }
         setItems(items.filter((_, i) => i != index));
     }
 
@@ -119,7 +138,10 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
               <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
                 <CancelIcon/>
               </IconButton>
-            <Typography variant="body2">{item}</Typography>
+            {isNewItem(item)
+            ? <Typography variant="body2" color="green">{item}</Typography>
+            : <Typography variant="body2">{item}</Typography>
+            }
           </TableCell>
         </TableRow>
       )}
@@ -148,6 +170,13 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
           </Button>
           </TableCell>
       </TableRow>
+      }
+      {(removedItems && removedItems.length > 0) &&
+        <TableRow>
+          <TableCell sx={{pt: 0, pb: 0}}>
+            <Typography variant="subtitle1" sx={{p: 0}}>{removedMessage}</Typography>
+          </TableCell>
+        </TableRow>
       }
       </TableBody>
     </Table>
