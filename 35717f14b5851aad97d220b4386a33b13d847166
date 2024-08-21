@@ -74,6 +74,29 @@
       ],
       "revId": "35717f14b5851aad97d220b4386a33b13d847166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824fdbbd_0f220d5e",
+        "filename": "tree_status/internal/views/ensure_views.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-21T03:13:40Z",
+      "side": 1,
+      "message": "Won\u0027t this create the wrong view query when the tree name has a dash character because the dataset will have an _ character?",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "35717f14b5851aad97d220b4386a33b13d847166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
