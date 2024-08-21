@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c2e016_639ec2e5",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-21T03:34:52Z",
+      "side": 1,
+      "message": "\u003e ignoring errors like this should usually deserve a comment.\n\nThis is already documented above at L79.\n\n\u003e Given the usage, Position method may be better to return (position, ok bool).\n\nWe don\u0027t need the actual error here. But we need to log the actual error in another place.",
+      "parentUuid": "c289cba4_504eec1e",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "b8871f77831ee86d51bd3497dc5efdb96c4fcf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c0b9f7_07c1c3d3",
@@ -173,6 +197,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e255623_db4faa23",
+        "filename": "source_index/internal/commit/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-21T03:34:52Z",
+      "side": 1,
+      "message": "\u003e Why store this on the GitCommit at all? Unless performance is an issue, caches/lazy initialisation adds complexity...\n\nBecause it was going to be used twice in a row. But yeah, removed it for now. We can add it back if there\u0027s an actual performance problem.\n\n\u003e Alternatively, you could populate it in the constructor and not worry about lazy-computing it.\n\nI don\u0027t want the invalid footer to fail the construction of GitCommit.",
+      "parentUuid": "f3c0b9f7_07c1c3d3",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 13
+      },
+      "revId": "b8871f77831ee86d51bd3497dc5efdb96c4fcf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78a8685a_c6a21d9a",
@@ -210,6 +258,30 @@
           ]
         }
       ],
+      "revId": "b8871f77831ee86d51bd3497dc5efdb96c4fcf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a859edbf_e650d171",
+        "filename": "source_index/internal/commit/git_commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-21T03:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a8685a_c6a21d9a",
+      "range": {
+        "startLine": 123,
+        "startChar": 49,
+        "endLine": 123,
+        "endChar": 50
+      },
       "revId": "b8871f77831ee86d51bd3497dc5efdb96c4fcf2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
