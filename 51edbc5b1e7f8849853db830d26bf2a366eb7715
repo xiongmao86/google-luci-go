@@ -16,6 +16,24 @@
       "message": "@vadimsh@chromium.org FYI in case you have thoughts here - this is an actual code change.",
       "revId": "51edbc5b1e7f8849853db830d26bf2a366eb7715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09edb252_730a8f9b",
+        "filename": "cipd/client/cipd/internal/instancecache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-21T22:51:43Z",
+      "side": 1,
+      "message": "Should probably be fine. The caller calls Launch only once right after construction and calls Close() in defer also only once.\n\nWhy did tests attempt to call Launch multiple times?",
+      "parentUuid": "7ab34ce4_5dce6ce4",
+      "revId": "51edbc5b1e7f8849853db830d26bf2a366eb7715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
