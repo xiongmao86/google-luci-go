@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37abe03_5197a167",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T07:36:30Z",
+      "side": 1,
+      "message": "See comment on design doc, having this be configured seems odd to me.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94916ce7_2a1a44ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "  repeated string projects \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb0ef32_324f5fc5",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T07:36:30Z",
+      "side": 1,
+      "message": "When going to a tree in LUCI UI (e.g. from gerrit), what project will display at the top left?\n\nDoes the other matter here, i.e. the first is the primary project?",
+      "fixSuggestions": [
+        {
+          "fixId": "4c929ffc_ecc2685b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "  // For example, \"v8\" tree can be applied to both \"v8\" and \"v8-internal\"\n  // projects.\n"
+            },
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  // Note: The first project in the list will be used as the default project\n  // when navigating to the tree status page.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
