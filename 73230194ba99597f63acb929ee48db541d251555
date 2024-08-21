@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3f10784_bc02918b",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-21T20:55:27Z",
+      "side": 1,
+      "message": "Maybe also explain that by because of our query, match should be the first exact occurence of the search string (i.e. no match can be found in before, or in the boundary between match and after - that allows us to search the after portion separately).",
+      "revId": "73230194ba99597f63acb929ee48db541d251555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef992d86_ff2ff899",
         "filename": "resultdb/proto/v1/resultdb.proto",
         "patchSetId": 4
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "\u003e Put this in TS or go side. \n\nI prefer put in on go side so that the two places we do regex match (BigQuery, and here) are closer. Several benefits: \n* TS side doesn\u0027t need to know how match is performed (case insensitive or sensitive)\n* As the match becomes more complicated, we don\u0027t need to duplicate the logic on both side\n* Front end doesn\u0027t know if ellipsis is append or prepend\n\n\u003e Return byte index vs. rune index \n\nTS side need special handling regardless we return byte index or rune index as TS/JS uses UTF-16 encoding for string. I return byte index here just because `re.FindAllStringIndex` returns byte index, so I don\u0027t need to convert it into rune index.\n\n\u003e Does this take into account that rune can have more than 1 byte\n\nI think it depends on `re.FindAllStringIndex`, and I am not aware of anyway to make `re.FindAllStringIndex` to return index that cut through Unicode boundaries.  Correct me if I am wrong.",
       "parentUuid": "ef992d86_ff2ff899",
+      "range": {
+        "startLine": 1119,
+        "startChar": 19,
+        "endLine": 1119,
+        "endChar": 32
+      },
+      "revId": "73230194ba99597f63acb929ee48db541d251555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87c650c_b90592b5",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-21T20:55:27Z",
+      "side": 1,
+      "message": "I don\u0027t think that `re.FindAllStringIndex` will return a byte index that is in the middle of a rune, assuming that the search string are unicode (should we also validate that?). So I don\u0027t think we need to worry about that part.\n\nYour plan SGTM. The end to end testing (of multi-byte runes) does not seem trivial to me, as it involves both the Go and TS side. So either we need to find such artifacts or we upload the artifact ourselves to test that.",
+      "parentUuid": "bb59806b_332f5628",
       "range": {
         "startLine": 1119,
         "startChar": 19,
