@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9c13d5_b615b778",
+        "filename": "cipkg/base/actions/cipd_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-21T21:29:07Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix cipkg/base/actions` to fix this.\n\nI would consider fixing (or followup).",
+      "parentUuid": "dcfffb70_b1ba739a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "0468b0837965f38ed81d88e730d0afd3111249e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5a8c19_4be3ffa1",
+        "filename": "cipkg/base/actions/reexec_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-21T21:29:07Z",
+      "side": 1,
+      "message": "nit: I would use the type `testing.TB` instead - no need to couple this to ftt (`*ftt.Test` is-a `testing.TB` though so you can still pass it in)",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "0468b0837965f38ed81d88e730d0afd3111249e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
