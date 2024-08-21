@@ -32,6 +32,7 @@ import './groups_list.css';
 interface GroupsFormListProps {
     initialItems: string[];
     name: string;
+    itemsChanged: () => void;
 }
 
 export interface FormListElement {
@@ -42,7 +43,7 @@ export interface FormListElement {
 
 export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
   (
-  {initialItems, name}, ref
+  {initialItems, name, itemsChanged}, ref
   ) => {
     const [items, setItems] = useState<string[]>(initialItems);
     const [addingItem, setAddingItem] = useState<boolean>();
@@ -87,11 +88,13 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       }
       if (currentItem) {
         setItems([...items, currentItem]);
+        itemsChanged();
         resetTextfield()
       }
     }
 
     const removeFromItems = (index: number) => {
+        itemsChanged();
         setItems(items.filter((_, i) => i != index));
     }
 
