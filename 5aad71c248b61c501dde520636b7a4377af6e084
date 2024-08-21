@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb06fe7_f9039f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-21T01:12:02Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "5aad71c248b61c501dde520636b7a4377af6e084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f98927b_16c5eba6",
+        "filename": "swarming/server/cfg/botarchive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-21T01:12:02Z",
+      "side": 1,
+      "message": "This is new. Will be reported by the bot somehow (in place of server_version).",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "5aad71c248b61c501dde520636b7a4377af6e084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c14d11_fc789aa8",
+        "filename": "swarming/server/cfg/botarchive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-21T01:12:02Z",
+      "side": 1,
+      "message": "This makes no sense anymore, since we are decoupling bot and server deployments. Some changes will be needed to stop using it though.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "5aad71c248b61c501dde520636b7a4377af6e084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
