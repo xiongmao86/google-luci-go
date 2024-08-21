@@ -60,6 +60,30 @@
       ],
       "revId": "1b4f68db3c0b0cd4c673ca616d99c966ce16556d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cee0bff_b048ba67",
+        "filename": "common/proto/gitiles/gitiles_fake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-21T04:10:08Z",
+      "side": 1,
+      "message": "This is intentional. Added the rationale above.\n\n`MakeFakeCommits` is not able to create a complex commit tree.\nBy taking a `*Rand`, the caller can call `MakeFakeCommits` multiple times and combine the commit chains into a more complex tree should they need it.",
+      "parentUuid": "19e48251_8975d0e3",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "1b4f68db3c0b0cd4c673ca616d99c966ce16556d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
