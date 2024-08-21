@@ -139,6 +139,30 @@
       },
       "revId": "35717f14b5851aad97d220b4386a33b13d847166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4543b340_f0874af1",
+        "filename": "tree_status/internal/views/ensure_views.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-21T03:54:38Z",
+      "side": 1,
+      "message": "I understand that - here you will have an underscore as it is coming from a dataset enumeration, but it seems you pass it directly into the SQL query without converting it back to a dash, meaning that the LIKE where clause will match no data for any tree with a dash character.\n\nI\u0027m not sure if I missed a conversion somewhere though.",
+      "parentUuid": "8a0aef75_e0b11ece",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "35717f14b5851aad97d220b4386a33b13d847166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
