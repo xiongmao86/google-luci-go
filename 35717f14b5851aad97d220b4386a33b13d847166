@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b755660a_e5310b31",
+        "filename": "tree_status/internal/views/ensure_views.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T03:11:21Z",
+      "side": 1,
+      "message": "Are we still planning to nest/map trees under projects?\nIf so, arranging these BigQuery datasets by project may be more logical / consistent with the rest of LUCI.",
+      "fixSuggestions": [
+        {
+          "fixId": "c213c257_f9e326fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/views/ensure_views.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tree_status/internal/views/ensure_views.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/tree_status/common\"\n"
+            },
+            {
+              "path": "tree_status/internal/views/ensure_views.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\tdatasetIDs, err :\u003d common.TreeNameDatasets(ctx, bqClient)\n"
+            },
+            {
+              "path": "tree_status/internal/views/ensure_views.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\ttreeName, err :\u003d common.TreeNameForDataset(datasetID)\n"
+            },
+            {
+              "path": "tree_status/internal/views/ensure_views.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "35717f14b5851aad97d220b4386a33b13d847166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
