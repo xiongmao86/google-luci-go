@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943728da_b3d60685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-21T20:19:10Z",
+      "side": 1,
+      "message": "\u003e \"Sperate\" is a possible misspelling of \"Separate\".\n\nPlease fix.",
+      "parentUuid": "64ed07d5_37cefb2b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "6be8acfb26d4702bf48d69128f8d44ee3fbd558d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0acb65_ab745303",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-21T20:19:10Z",
+      "side": 1,
+      "message": "\u003e \"lauch\" is a possible misspelling of \"launch\".\n\nPlease fix.",
+      "parentUuid": "a420974f_68759848",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "6be8acfb26d4702bf48d69128f8d44ee3fbd558d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
