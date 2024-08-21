@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0198e8_89c37fbf",
+        "filename": "tree_status/internal/views/ensure_views.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-21T03:44:15Z",
+      "side": 1,
+      "message": "I think the tree-project relationship is currently quite blurred. We don\u0027t have an actual mapping between tree names and project. In fact, a tree may be used for different projects. For example, fuchsia-stem tree may be used for both fuchsia projects.\n\nWhile I like the idea of keeping the views-per-project like other LUCI services, I think it is simpler and makes more sense (at least for now) to create views based tree_name rather than projects.",
+      "parentUuid": "b755660a_e5310b31",
+      "revId": "35717f14b5851aad97d220b4386a33b13d847166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "824fdbbd_0f220d5e",
@@ -89,6 +107,30 @@
       "writtenOn": "2024-08-21T03:13:40Z",
       "side": 1,
       "message": "Won\u0027t this create the wrong view query when the tree name has a dash character because the dataset will have an _ character?",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "35717f14b5851aad97d220b4386a33b13d847166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0aef75_e0b11ece",
+        "filename": "tree_status/internal/views/ensure_views.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-21T03:44:15Z",
+      "side": 1,
+      "message": "I think hyphen is not allowed in dataset ID (see cl/665583635).\n\nSo fuchsia-stem (tree name) will be converted to fuchsia_stem when querying dataset.",
+      "parentUuid": "824fdbbd_0f220d5e",
       "range": {
         "startLine": 105,
         "startChar": 32,
