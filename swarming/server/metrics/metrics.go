@@ -17,11 +17,14 @@ package metrics
 
 import (
 	"math"
+	"time"
 
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 )
+
+const nBuckets = 100
 
 var (
 	TaskStatusChangePubsubLatency = metric.NewCumulativeDistribution(
@@ -33,9 +36,21 @@ var (
 		// Roughly speaking measurements range between 150ms and 300ms. However timeout
 		// for pubsub notification is 10s.
 		distribution.GeometricBucketer(math.Pow(10, 0.01), 300),
-		field.String("pool"),          // e.g. 'skia'.
-		field.String("status"),        // e.g. 'User canceled'
+		field.String("pool"),          // e.g. "skia".
+		field.String("status"),        // e.g. "User canceled"
 		field.Int("http_status_code")) // e.g. 404
+
+	TaskStatusChangeSchedulerLatency = metric.NewCumulativeDistribution(
+		"swarming/tasks/state_change_scheduling_latencies",
+		"Latency (in ms) of task scheduling request",
+		nil,
+		// Custom bucketer in the range of 100ms...100000s. Used for task scheduling
+		// latency measurements.
+		distribution.GeometricBucketer(math.Pow(float64(100000*time.Second/100*time.Millisecond), 1.0/nBuckets), nBuckets),
+		field.String("pool"),        // e.g. "skia".
+		field.String("spec_name"),   // e.g. "linux_chromium_tsan_rel_ng"
+		field.String("status"),      // e.g. "No resource available"
+		field.String("device_type")) // e.g. "walleye"
 
 	JobsActives = metric.NewInt(
 		"jobs/active",
