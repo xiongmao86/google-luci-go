@@ -27,7 +27,7 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 	t.Parallel()
 
 	Convey(`MatchWithContextRegexBuilder`, t, func() {
-		// Matching part in the middle of a line.
+		//  Matching part in the middle of a line.
 		text1 := "line1\r\nline2\r\nline3exact.contain()line3after\r\nline4"
 		// Matching part at the end of a line.
 		text2 := "line1exact.contain()\r\nline2\r\nline3\r\nline4"
@@ -42,8 +42,8 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 		}
 		Convey(`exact contain mode`, func() {
 			builder := newMatchWithContextRegexBuilder(&resultpb.ArtifactContentMatcher{
-				Matcher: &resultpb.ArtifactContentMatcher_ExactContain{
-					ExactContain: "exact.contain()",
+				Matcher: &resultpb.ArtifactContentMatcher_Contain{
+					Contain: "exact.contain()",
 				},
 			})
 
@@ -73,8 +73,8 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 
 			Convey(`should be case insensitive`, func() {
 				builder := newMatchWithContextRegexBuilder(&resultpb.ArtifactContentMatcher{
-					Matcher: &resultpb.ArtifactContentMatcher_ExactContain{
-						ExactContain: "EXACT.contain()",
+					Matcher: &resultpb.ArtifactContentMatcher_Contain{
+						Contain: "EXACT.contain()",
 					},
 				})
 
@@ -120,8 +120,8 @@ func TestMatchWithContextRegexBuilder(t *testing.T) {
 
 		Convey(`should match first occurrence`, func() {
 			builder := newMatchWithContextRegexBuilder(&resultpb.ArtifactContentMatcher{
-				Matcher: &resultpb.ArtifactContentMatcher_ExactContain{
-					ExactContain: "l",
+				Matcher: &resultpb.ArtifactContentMatcher_Contain{
+					Contain: "l",
 				},
 			})
 
