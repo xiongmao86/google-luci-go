@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afc6880d_d5a860da",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T07:39:09Z",
+      "side": 1,
+      "message": "nit: maybe just \u0027trees\u0027? This seems to be a config per tree.",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6026197d_784faad9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  repeated TreeNameConfig trees \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334cf5ae_06f2aa0f",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-21T07:39:09Z",
+      "side": 1,
+      "message": "nit: maybe just TreeConfig or Tree?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c57b04d_7cb7dd4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  repeated TreeConfig tree_configs \u003d 1;\n"
+            },
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "message TreeConfig {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f37abe03_5197a167",
         "filename": "tree_status/proto/config/config.proto",
         "patchSetId": 2
