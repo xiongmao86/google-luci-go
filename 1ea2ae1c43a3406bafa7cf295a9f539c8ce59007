@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0587aa04_26e89b54",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-08-21T05:59:06Z",
+      "side": 1,
+      "message": "some validation done in new groups form that isn\u0027t done here. will move to a common file to do it on both in a follow up CL as discussed offline",
+      "parentUuid": "22f74420_a039f68c",
+      "revId": "1ea2ae1c43a3406bafa7cf295a9f539c8ce59007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaca8b24_2349a968",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-21T05:49:50Z",
       "side": 1,
       "message": "Won\u0027t this mean if I change the description, then change it back to the original, the form will still think I have unsaved changes?",
+      "revId": "1ea2ae1c43a3406bafa7cf295a9f539c8ce59007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2413b1_01a2d2a7",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-08-21T05:59:06Z",
+      "side": 1,
+      "message": "Yep woops I forgot to set it back to false. Done now",
+      "parentUuid": "eaca8b24_2349a968",
       "revId": "1ea2ae1c43a3406bafa7cf295a9f539c8ce59007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
