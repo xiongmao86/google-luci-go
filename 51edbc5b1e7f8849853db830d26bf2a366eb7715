@@ -34,6 +34,24 @@
       "parentUuid": "7ab34ce4_5dce6ce4",
       "revId": "51edbc5b1e7f8849853db830d26bf2a366eb7715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632ce1b0_3a6d172b",
+        "filename": "cipd/client/cipd/internal/instancecache.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-21T22:55:46Z",
+      "side": 1,
+      "message": "they didn\u0027t, I just thought it was a related sharp edge that we could tape over at the same time",
+      "parentUuid": "09edb252_730a8f9b",
+      "revId": "51edbc5b1e7f8849853db830d26bf2a366eb7715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
