@@ -22,6 +22,30 @@
       },
       "revId": "73230194ba99597f63acb929ee48db541d251555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb59806b_332f5628",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-21T08:00:08Z",
+      "side": 1,
+      "message": "\u003e Put this in TS or go side. \n\nI prefer put in on go side so that the two places we do regex match (BigQuery, and here) are closer. Several benefits: \n* TS side doesn\u0027t need to know how match is performed (case insensitive or sensitive)\n* As the match becomes more complicated, we don\u0027t need to duplicate the logic on both side\n* Front end doesn\u0027t know if ellipsis is append or prepend\n\n\u003e Return byte index vs. rune index \n\nTS side need special handling regardless we return byte index or rune index as TS/JS uses UTF-16 encoding for string. I return byte index here just because `re.FindAllStringIndex` returns byte index, so I don\u0027t need to convert it into rune index.\n\n\u003e Does this take into account that rune can have more than 1 byte\n\nI think it depends on `re.FindAllStringIndex`, and I am not aware of anyway to make `re.FindAllStringIndex` to return index that cut through Unicode boundaries.  Correct me if I am wrong.",
+      "parentUuid": "ef992d86_ff2ff899",
+      "range": {
+        "startLine": 1119,
+        "startChar": 19,
+        "endLine": 1119,
+        "endChar": 32
+      },
+      "revId": "73230194ba99597f63acb929ee48db541d251555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
