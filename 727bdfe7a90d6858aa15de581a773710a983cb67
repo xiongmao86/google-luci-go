@@ -54,6 +54,24 @@
       ],
       "revId": "727bdfe7a90d6858aa15de581a773710a983cb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f13134e_dbc8f01f",
+        "filename": "source_index/internal/commit/test_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-21T04:12:14Z",
+      "side": 1,
+      "message": "There are already a bunch of goconvey tests.\nLet\u0027s land the current batch of CLs as is.\nI will create a follow up CL to migrate the tests over.",
+      "parentUuid": "6330e188_9c6f179d",
+      "revId": "727bdfe7a90d6858aa15de581a773710a983cb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
