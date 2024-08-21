@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1951606_605743e8",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-21T00:39:22Z",
+      "side": 1,
+      "message": "Is this a new limit we introduce in this CL? SGTM.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e3359de1_19514942",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\tif len(matchString) \u003e maxMatchWithContextLength {\n\t\treturn errors.Reason(\"longer than %d bytes\", maxMatchWithContextLength).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57e0da217b4d17e6a5177cd994304fa9c8cc219c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
