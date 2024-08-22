@@ -12,4 +12,5 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export * from './builder_table';
+export { BuilderTable } from './builder_table';
+export type { BuilderTableProps } from './builder_table';
