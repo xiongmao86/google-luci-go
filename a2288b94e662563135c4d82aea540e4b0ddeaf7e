@@ -70,6 +70,24 @@
       "parentUuid": "0661d8b5_4582fb05",
       "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b8bf37_a4689556",
+        "filename": "milo/ui/src/generic_libs/components/queued_sticky/common_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T05:46:59Z",
+      "side": 1,
+      "message": "SG.\nBut I think it\u0027s probably better to make the special treatment\n`extract providers to providers.tsx if they use any of the hooks`\nRather than\n`extract shared contexts to common_context.ts if a provider in the context file use any of the hooks`?",
+      "parentUuid": "0661d8b5_4582fb05",
+      "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
