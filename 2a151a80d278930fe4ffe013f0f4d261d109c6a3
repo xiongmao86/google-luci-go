@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7b954f_e69f314c",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T03:49:59Z",
+      "side": 1,
+      "message": "readability: This is in another file, should we define these inline as any change to them will also necessitate changing the column extraction logic below?",
+      "range": {
+        "startLine": 103,
+        "startChar": 58,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98f15a7a_05829902",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "\trow, err :\u003d span.ReadRow(ctx, \"Commits\", k.spannerKey(), []string{\"PositionRef\", \"PositionNumber\"})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d015b6_dd67fbdc",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T03:49:59Z",
+      "side": 1,
+      "message": "optional: validate that position is set and provide a more useful error or panic than a nil dereference",
+      "range": {
+        "startLine": 157,
+        "startChar": 20,
+        "endLine": 157,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bf1b86c_230546ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "\tif opts.Position.Ref \u003d\u003d \"\" {\n\t\treturn Commit{}, errors.New(\"position ref must be set\")\n\t}\n\tif opts.Position.Number \u003d\u003d 0 {\n\t\treturn Commit{}, errors.New(\"position number must be set\")\n\t}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8623e62_fc5664b2",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T03:49:59Z",
+      "side": 1,
+      "message": "readability: I think it would be clearer if this were defined in ReadByPosition as the statement is tightly coupled to the column extraction logic?",
+      "range": {
+        "startLine": 184,
+        "startChar": 26,
+        "endLine": 194,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5950f2b_07e421a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "\tstmt :\u003d spanner.NewStatement(`\n\tSELECT\n\t\tCommitHash\n\tFROM Commits\n\tWHERE\n\t\tHost \u003d @host\n\t\t\tAND Repository \u003d @repository\n\t\t\tAND PositionRef \u003d @positionRef\n\t\t\tAND PositionNumber \u003d @positionNumber\n\tLIMIT 1\n`)\n"
+            },
+            {
+              "path": "source_index/internal/commit/commit.go",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
