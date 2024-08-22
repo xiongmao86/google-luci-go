@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef94d12_cbf62cdd",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T06:50:46Z",
+      "side": 1,
+      "message": "maybe explain why we do this (e.g. `separating hooks and providers keep the file react-refresh compatible`).\n\nAlso, if we ends up doing the providers.tsx thing when there are circular dependencies, please also document it here.",
+      "range": {
+        "startLine": 202,
+        "startChar": 3,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "cb09f892f78cd96ce45bda710ec033489d061176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
