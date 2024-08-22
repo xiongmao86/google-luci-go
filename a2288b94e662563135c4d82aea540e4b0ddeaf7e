@@ -52,6 +52,24 @@
       "parentUuid": "4aa80141_03d063cc",
       "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e883ee5c_570c7081",
+        "filename": "milo/ui/src/generic_libs/components/queued_sticky/common_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-22T05:45:22Z",
+      "side": 1,
+      "message": "the main issue I have with the other direction is that context declaration and the provider are not closer to each other. To reason about a context you need to see how it was declared and how it gets populated.\nIn fact, in the past contexts did not really have hooks as a conventions and we just did: `const value \u003d useContext(Ctx).value` in our components, and it is functionally identical to using hooks.",
+      "parentUuid": "0661d8b5_4582fb05",
+      "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
