@@ -343,6 +343,16 @@ func TestGroupsServer(t *testing.T) {
 			assert.Loosely(t, err, convey.Adapt(ShouldHaveGRPCStatus)(codes.InvalidArgument))
 		})
 
+		t.Run("Invalid description", func(t *ftt.Test) {
+			request := &rpcpb.CreateGroupRequest{
+				Group: &rpcpb.AuthGroup{
+					Name: "test-group",
+				},
+			}
+			_, err := srv.CreateGroup(ctx, request)
+			assert.Loosely(t, err, convey.Adapt(ShouldHaveGRPCStatus)(codes.InvalidArgument))
+		})
+
 		t.Run("Invalid members", func(t *ftt.Test) {
 			request := &rpcpb.CreateGroupRequest{
 				Group: &rpcpb.AuthGroup{
