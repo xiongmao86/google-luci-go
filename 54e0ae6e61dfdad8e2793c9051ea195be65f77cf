@@ -3,6 +3,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93adab03_14319719",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T02:01:56Z",
+      "side": 1,
+      "message": "Just double check if we need to close the client after finishing?",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f240fc85_0b0b03f0",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T02:01:56Z",
+      "side": 1,
+      "message": "Is not returning the error intentional? Perhaps we should put a comment if this is intentional.",
+      "fixSuggestions": [
+        {
+          "fixId": "e7652201_d5e1736b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// We don\u0027t return the error here because we still want to save the commit\n\t\t\t// to the database.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adab54a4_d7e4621b",
         "filename": "source_index/internal/commitingester/task_queue.go",
         "patchSetId": 4
