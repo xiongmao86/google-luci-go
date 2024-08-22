@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e405913_e2cb975f",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T02:48:40Z",
+      "side": 1,
+      "message": "I don\u0027t think http client needs to be closed?",
+      "parentUuid": "93adab03_14319719",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f240fc85_0b0b03f0",
@@ -55,6 +79,24 @@
           ]
         }
       ],
+      "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f8e798_38be7af4",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T02:48:40Z",
+      "side": 1,
+      "message": "Yes. This is intentional. Added a comment.",
+      "parentUuid": "f240fc85_0b0b03f0",
       "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +188,30 @@
           ]
         }
       ],
+      "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682156ad_8fde3da0",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T02:48:40Z",
+      "side": 1,
+      "message": "And if the stars are aligned we could have multiple ingestion tasks processing an entire commit path and matches their progress every step of the way...\n\nThat said,\n1. keeping the Exists checks in a separate transaction means this transaction can be a blind write.\n2. the failure scenario you mentioned is unlikely and only really matters on the initial import, which should only happen once.\n3. even when it happens, the impact is low. Overwriting the several commits is not really a bit deal.\n\nDocumented this in the code.",
+      "parentUuid": "adab54a4_d7e4621b",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 74
+      },
       "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
