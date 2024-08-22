@@ -190,9 +190,11 @@ func validateStartEndTime(startTime, endTime *timestamppb.Timestamp) error {
 	if startTime == nil {
 		return errors.New("start_time: unspecified")
 	}
-	// TODO(beining@): Validate start_time against a cut-off time so that start_time can't be less than the cut-off time.
 	// The cut-off time is when all necessary columns for log search are populated in the text_artifacts table.
-	// Add this vaidation when all necessary columns are been added and rolled to prod, and cut-off time is known.
+	cutoff := time.Date(2024, 7, 20, 0, 0, 0, 0, time.UTC)
+	if startTime.AsTime().Before(cutoff) {
+		return fmt.Errorf("start_time: must be after %s", cutoff)
+	}
 	if endTime == nil {
 		return errors.New("end_time: unspecified")
 	}
