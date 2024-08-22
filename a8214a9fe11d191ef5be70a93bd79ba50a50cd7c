@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451ae329_c9963a35",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T01:41:52Z",
+      "side": 1,
+      "message": "Could we invert the logic, e.g. `use_legacy_acls` or similar?\n\nThat way the system defaults are safe (i.e. defaults to no access) if you specify nothing and the project specifies no ACLs.",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e4afcd6_b76c82a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  // Whether the ACL for this tree should check for permission in legacy way.\n  // If this flag is unset, the ACLs will be checked against the \"\u003cprimary_project\u003e:@project\" realm.\n  // If this flag is set, it will fall back to the default permission check:\n"
+            },
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  // Please see the \"projects\" field for more information about the primary project.\n  bool use_legacy_acls \u003d 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8214a9fe11d191ef5be70a93bd79ba50a50cd7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

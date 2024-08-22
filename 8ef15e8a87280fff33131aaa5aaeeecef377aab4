@@ -216,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0abf8d_9d7b1198",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T01:41:52Z",
+      "side": 1,
+      "message": "SGTM, see suggestion below about inverting the logic so that access is denied by default but we can enable legacy ACLs.",
+      "parentUuid": "8866f187_a91f1124",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb0ef32_324f5fc5",
