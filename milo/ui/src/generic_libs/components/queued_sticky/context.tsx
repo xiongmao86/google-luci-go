@@ -19,8 +19,8 @@ import {
   Direction,
   OffsetsCtx,
   SizeRecorderCtx,
-  useDepth,
-} from './hooks';
+} from './common_context';
+import { useDepth } from './hooks';
 
 export interface QueuedStickyContextProviderProps {
   readonly children: ReactNode;
