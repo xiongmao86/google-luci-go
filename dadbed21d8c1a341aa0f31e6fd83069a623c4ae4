@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d250bb6_bebc38c6",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-22T06:42:02Z",
+      "side": 1,
+      "message": "Maybe `caller_can_view_members`? Current name implies they shouldn\u0027t be able to see the group at all.",
+      "revId": "dadbed21d8c1a341aa0f31e6fd83069a623c4ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea1c78b_5423dd4e",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-22T06:42:02Z",
+      "side": 1,
+      "message": "I would make this more strict.\n```\nreturn strings.HasPrefix(name, \"google/\") \u0026\u0026 IsExternalAuthGroupName(name)\n```\n\nCurrently it would return true for `\"bananagoogle/test-group\"`.",
+      "revId": "dadbed21d8c1a341aa0f31e6fd83069a623c4ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38bdc28_ac2e13d6",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-22T06:42:02Z",
+      "side": 1,
+      "message": "`updatedGroup`? It\u0027s not new",
+      "revId": "dadbed21d8c1a341aa0f31e6fd83069a623c4ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
