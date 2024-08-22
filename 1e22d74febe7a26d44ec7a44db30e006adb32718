@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82447a10_16a3eb7f",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-22T08:26:19Z",
+      "side": 1,
+      "message": "SG, updated.",
+      "parentUuid": "7e516442_2724629f",
+      "range": {
+        "startLine": 42,
+        "startChar": 31,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb9e6c8_556670b9",
@@ -132,6 +156,30 @@
       "writtenOn": "2024-08-22T06:48:53Z",
       "side": 1,
       "message": "nit: consider using `\u003cmark /\u003e`",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e01818_6720938b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-22T08:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01fe6602_617b193b",
       "range": {
         "startLine": 62,
         "startChar": 9,
