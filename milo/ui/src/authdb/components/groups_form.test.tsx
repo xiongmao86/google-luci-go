@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
 import { createMockGroupIndividual, mockFetchGetGroup, mockErrorFetchingGetGroup } from '@/authdb/testing_tools/mocks/group_individual_mock';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
@@ -203,6 +203,34 @@ describe('<GroupsForm />', () => {
     expect(deleteButton).toBeNull();
     const submitButton = screen.queryByTestId('submit-button')
     expect(submitButton).toBeNull();
+    expect(screen.getByText('You do not have sufficient permissions to modify this group.')).toBeInTheDocument();
+  }); 
+
+  test('reset button resets form values', async () => {
+    const mockGroup = createMockGroupIndividual('123', false);
+    mockFetchGetGroup(mockGroup);
+
+    render(
+        <FakeContextProvider>
+            <GroupsForm name='123'/>
+        </FakeContextProvider>,
+    );
+    await screen.findByTestId('groups-form');
+
+    const table = screen.getByTestId('description-table');
+    fireEvent.mouseEnter(table);
+
+    await waitFor(() => screen.getByTestId('edit-description-icon'))
+    const editButton = screen.getByTestId('edit-description-icon');
+    expect(editButton).not.toBeNull();
+    act(() => editButton!.click());
+
+    const descriptionTextfield = screen.getByTestId('description-textfield').querySelector('input');
+    fireEvent.change(descriptionTextfield!, {target: { value: 'new description'}});
+    expect(descriptionTextfield!.value).toBe('new description');
+    const resetButton = screen.queryByTestId('reset-button');
+    act(() => resetButton!.click());
+    expect(descriptionTextfield!.value).toBe('testDescription');
     expect(screen.getByText('You do not have sufficient permissions to modify this group.')).toBeInTheDocument();
   });
 });
