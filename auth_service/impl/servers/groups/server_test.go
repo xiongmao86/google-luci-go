@@ -123,12 +123,36 @@ func TestGroupsServer(t *testing.T) {
 				CreatedTS:                createdTime,
 				CreatedBy:                "user:test-user-1@example.com",
 				AuthVersionedEntityMixin: versionedEntity,
-			}), should.BeNil)
+			},
+			&model.AuthGroup{
+				ID:     "google/test-google-group",
+				Parent: model.RootKey(ctx),
+				Members: []string{
+					"user:test-user-1",
+					"user:test-user-2",
+				},
+				Description:              "This is a test google group.",
+				Owners:                   "test-group",
+				CreatedTS:                createdTime,
+				CreatedBy:                "user:test-user-2@example.com",
+				AuthVersionedEntityMixin: versionedEntity,
+			},
+		), should.BeNil)
 		assert.Loosely(t, putRev(ctx, 123), should.BeNil)
 
 		// What expected response should be, built with pb.
 		expectedResp := &rpcpb.ListGroupsResponse{
 			Groups: []*rpcpb.AuthGroup{
+				{
+					Name:            "google/test-google-group",
+					Description:     "This is a test google group.",
+					Owners:          "test-group",
+					CreatedTs:       timestamppb.New(createdTime),
+					CreatedBy:       "user:test-user-2@example.com",
+					CallerCanModify: false,
+					CallerCanView:   false,
+					Etag:            etag,
+				},
 				{
 					Name:            "test-group-2",
 					Description:     "This is another test group.",
@@ -136,6 +160,7 @@ func TestGroupsServer(t *testing.T) {
 					CreatedTs:       timestamppb.New(createdTime),
 					CreatedBy:       "user:test-user-2@example.com",
 					CallerCanModify: false,
+					CallerCanView:   true,
 					Etag:            etag,
 				},
 				{
@@ -145,6 +170,7 @@ func TestGroupsServer(t *testing.T) {
 					CreatedTs:       timestamppb.New(createdTime),
 					CreatedBy:       "user:test-user-1@example.com",
 					CallerCanModify: true,
+					CallerCanView:   true,
 					Etag:            etag,
 				},
 				{
@@ -154,6 +180,7 @@ func TestGroupsServer(t *testing.T) {
 					CreatedTs:       timestamppb.New(createdTime),
 					CreatedBy:       "user:test-user-1@example.com",
 					CallerCanModify: true,
+					CallerCanView:   true,
 					Etag:            etag,
 				},
 			},
@@ -172,7 +199,6 @@ func TestGroupsServer(t *testing.T) {
 			Identity:       "user:someone@example.com",
 			IdentityGroups: []string{"testers"},
 		})
-
 		request := &rpcpb.GetGroupRequest{
 			Name: "test-group",
 		}
@@ -221,12 +247,96 @@ func TestGroupsServer(t *testing.T) {
 			CreatedTs:       timestamppb.New(createdTime),
 			CreatedBy:       "user:test-user-1@example.com",
 			CallerCanModify: true,
+			CallerCanView:   true,
 			Etag:            etag,
 		}
 
 		actualGroupResponse, err := srv.GetGroup(ctx, request)
 		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, actualGroupResponse, should.Resemble(expectedResponse))
+		t.Run("AdminGroup can view external group", func(t *ftt.Test) {
+			ctx := auth.WithState(ctx, &authtest.FakeState{
+				Identity:       "user:someone@example.com",
+				IdentityGroups: []string{model.AdminGroup},
+			})
+			request := &rpcpb.GetGroupRequest{
+				Name: "google/test-group",
+			}
+			_, err := srv.GetGroup(ctx, request)
+			assert.Loosely(t, err, convey.Adapt(ShouldHaveGRPCStatus)(codes.NotFound))
+			assert.Loosely(t, datastore.Put(ctx,
+				&model.AuthGroup{
+					ID:     "google/test-group",
+					Parent: model.RootKey(ctx),
+					Members: []string{
+						"user:test-user-1",
+						"user:test-user-2",
+					},
+					Description:              "This is a test google group.",
+					Owners:                   "testers",
+					CreatedTS:                createdTime,
+					CreatedBy:                "user:test-user-1@example.com",
+					AuthVersionedEntityMixin: versionedEntity,
+				}), should.BeNil)
+
+			expectedResponse := &rpcpb.AuthGroup{
+				Name: "google/test-group",
+				Members: []string{
+					"user:test-user-1",
+					"user:test-user-2",
+				},
+				Description:     "This is a test google group.",
+				Owners:          "testers",
+				CreatedTs:       timestamppb.New(createdTime),
+				CreatedBy:       "user:test-user-1@example.com",
+				CallerCanModify: false,
+				CallerCanView:   true,
+				Etag:            etag,
+			}
+			actualGroupResponse, err := srv.GetGroup(ctx, request)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, actualGroupResponse, should.Resemble(expectedResponse))
+		})
+		t.Run("Non admin group redacts external group", func(t *ftt.Test) {
+			ctx := auth.WithState(ctx, &authtest.FakeState{
+				Identity:       "user:someone@example.com",
+				IdentityGroups: []string{"testers"},
+			})
+			request := &rpcpb.GetGroupRequest{
+				Name: "google/test-group",
+			}
+			_, err := srv.GetGroup(ctx, request)
+			assert.Loosely(t, err, convey.Adapt(ShouldHaveGRPCStatus)(codes.NotFound))
+			assert.Loosely(t, datastore.Put(ctx,
+				&model.AuthGroup{
+					ID:     "google/test-group",
+					Parent: model.RootKey(ctx),
+					Members: []string{
+						"user:test-user-1",
+						"user:test-user-2",
+					},
+					Description:              "This is a test google group.",
+					Owners:                   "testers",
+					CreatedTS:                createdTime,
+					CreatedBy:                "user:test-user-1@example.com",
+					AuthVersionedEntityMixin: versionedEntity,
+				}), should.BeNil)
+
+			expectedResponse := &rpcpb.AuthGroup{
+				Name:            "google/test-group",
+				Description:     "This is a test google group.",
+				Owners:          "testers",
+				CreatedTs:       timestamppb.New(createdTime),
+				CreatedBy:       "user:test-user-1@example.com",
+				CallerCanModify: false,
+				CallerCanView:   false,
+				NumRedacted:     2,
+				Etag:            etag,
+			}
+			actualGroupResponse, err := srv.GetGroup(ctx, request)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, actualGroupResponse, should.Resemble(expectedResponse))
+		})
 
 	})
 
