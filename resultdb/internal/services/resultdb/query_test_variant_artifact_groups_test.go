@@ -317,6 +317,65 @@ func TestConstructSnippetAndMatches(t *testing.T) {
 					Contain: str,
 				},
 			}
+
+			matches := findAllMatches(atf, search)
+			So(matches, ShouldResembleProto, []*pb.ArtifactMatchingContent_Match{{
+				StartIndex: 0, EndIndex: maxMatchWithContextLength - 3,
+			}})
+		})
+
+		Convey("match is not trucnated", func() {
+			atf := &artifacts.MatchingArtifact{
+				Match:                  "a",
+				MatchWithContextBefore: "before",
+				MatchWithContextAfter:  "aaa",
+			}
+			search := &pb.ArtifactContentMatcher{
+				Matcher: &pb.ArtifactContentMatcher_RegexContain{
+					RegexContain: "a",
+				},
+			}
+
+			matches := findAllMatches(atf, search)
+			So(matches, ShouldResembleProto, []*pb.ArtifactMatchingContent_Match{
+				{StartIndex: 6, EndIndex: 7},
+				{StartIndex: 7, EndIndex: 8},
+				{StartIndex: 8, EndIndex: 9},
+				{StartIndex: 9, EndIndex: 10},
+			})
+		})
+
+		Convey("match is not trucnated", func() {
+			atf := &artifacts.MatchingArtifact{
+				Match:                  "a",
+				MatchWithContextBefore: "before",
+				MatchWithContextAfter:  "aaa",
+			}
+			search := &pb.ArtifactContentMatcher{
+				Matcher: &pb.ArtifactContentMatcher_RegexContain{
+					RegexContain: "a",
+				},
+			}
+
+			matches := findAllMatches(atf, search)
+			So(matches, ShouldResembleProto, []*pb.ArtifactMatchingContent_Match{
+				{StartIndex: 6, EndIndex: 7},
+				{StartIndex: 7, EndIndex: 8},
+				{StartIndex: 8, EndIndex: 9},
+				{StartIndex: 9, EndIndex: 10},
+			})
+		})
+	})
+}
+
+func TestConstructSnippetAndMatches(t *testing.T) {
+	Convey("constructSnippetAndMatches", t, func() {
+		containSearchMatcher := func(str string) *pb.ArtifactContentMatcher {
+			return &pb.ArtifactContentMatcher{
+				Matcher: &pb.ArtifactContentMatcher_Contain{
+					Contain: str,
+				},
+			}
 		}
 		Convey("no truncate", func() {
 			atf := &artifacts.MatchingArtifact{

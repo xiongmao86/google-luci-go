@@ -14,6 +14,7 @@
 
 import { Box, Link, styled } from '@mui/material';
 import { DateTime } from 'luxon';
+import { useMemo } from 'react';
 
 import { Timestamp } from '@/common/components/timestamp';
 import { getRawArtifactURLPath } from '@/common/tools/url_utils';
@@ -36,8 +37,48 @@ export interface LogSnippetRowProps {
 }
 
 export function LogSnippetRow({ artifact }: LogSnippetRowProps) {
-  const { name, partitionTime, testStatus, beforeMatch, match, afterMatch } =
-    artifact;
+  const { name, partitionTime, testStatus, snippet, matches } = artifact;
+
+  const parts: JSX.Element[] = useMemo(() => {
+    // matches uses the byte indexing, javascript uses UTF-16 encoding for strings.
+    // To apply the index from match to snippet correct, we need to convert the snippet into UTF-8 first.
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    const utf8Bytes = encoder.encode(snippet);
+
+    const parts: JSX.Element[] = [];
+    let currentIndex = 0;
+    for (const [i, { startIndex, endIndex }] of matches.entries()) {
+      // Add part before a match.
+      if (currentIndex < startIndex) {
+        parts.push(
+          <span key={`${i}-normal`}>
+            {decoder.decode(utf8Bytes.slice(currentIndex, startIndex))}
+          </span>,
+        );
+      }
+      // Add a match part.
+      parts.push(
+        <span
+          key={`${i}-bold`}
+          css={{ backgroundColor: '#ceead6', fontWeight: '700' }}
+        >
+          {decoder.decode(utf8Bytes.slice(startIndex, endIndex))}
+        </span>,
+      );
+      currentIndex = endIndex;
+    }
+    // Add the remaining part after the last match.
+    if (currentIndex < utf8Bytes.length) {
+      parts.push(
+        <span key="last-normal">
+          {decoder.decode(utf8Bytes.slice(currentIndex))}
+        </span>,
+      );
+    }
+    return parts;
+  }, [snippet, matches]);
+
   return (
     <Container>
       <Box sx={{ flex: 'none', width: '100px' }}>
@@ -67,11 +108,7 @@ export function LogSnippetRow({ artifact }: LogSnippetRowProps) {
             whiteSpace: 'pre-line',
           }}
         >
-          {beforeMatch}
-          <span css={{ backgroundColor: '#ceead6', fontWeight: '700' }}>
-            {match}
-          </span>
-          {afterMatch}
+          {parts}
         </Box>
       </Link>
     </Container>
