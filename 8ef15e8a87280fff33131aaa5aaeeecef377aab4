@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4230258_faf539c2",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T00:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afc6880d_d5a860da",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "334cf5ae_06f2aa0f",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29af4a32_3095b4d5",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T00:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "334cf5ae_06f2aa0f",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37abe03_5197a167",
@@ -140,6 +188,30 @@
           ]
         }
       ],
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8866f187_a91f1124",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T00:38:46Z",
+      "side": 1,
+      "message": "The main reason for this was that I don\u0027t expect all projects to configure their realms to add the binding for tree status. In fact, I would expect (at least at the beginning) most of them to fallback to the default permission policy. Having an extra field will allow us to slowly roll out the ACL.\n\nAnother reason was that I want to keep the ACL check decoupled from what trees we want to display in Milo.\n\nHow about instead of specifying the realm, we just need a boolean flag to indicate whether we want to do realm check or fall back to default. If the flag is turned on, we will do realm check for \"projects[0]:@project\" realm.\n\nI\u0027ve updated the CL. PTAL.",
+      "parentUuid": "f37abe03_5197a167",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 19
+      },
       "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +275,24 @@
       "side": 1,
       "message": "I presume chromium milestone projects (chromium-mXXX) will not have trees configured?",
       "parentUuid": "4eb0ef32_324f5fc5",
+      "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1899d7c_110ec5de",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T00:38:46Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t think the main chromium tree status is relevant for the milestone projects.\n\nAnd yes, we can make the first as the default project, where the project context is not available.",
+      "parentUuid": "08f3a91f_8b3f1b0c",
       "revId": "8ef15e8a87280fff33131aaa5aaeeecef377aab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
