@@ -36,11 +36,13 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/server/pubsub"
 	"go.chromium.org/luci/server/tq"
 )
 
 func TestBuildBucketPubsub(t *testing.T) {
 	t.Parallel()
+	compilefailuredetection.RegisterTaskClass()
 
 	Convey("Buildbucket Pubsub Handler", t, func() {
 		c := memory.Use(context.Background())
@@ -49,9 +51,119 @@ func TestBuildBucketPubsub(t *testing.T) {
 		cfg := map[string]*configpb.ProjectConfig{"chromium": projectCfg}
 		So(config.SetTestProjectConfig(c, cfg), ShouldBeNil)
 
+		message := pubsub.Message{
+			Attributes: map[string]string{
+				"version": "v2",
+			},
+		}
+
 		Convey("Should create new task", func() {
 			c, scheduler := tq.TestingContext(c, nil)
-			compilefailuredetection.RegisterTaskClass()
+			largeField, err := largeField("bg")
+			So(err, ShouldBeNil)
+
+			buildPubsub := &buildbucketpb.BuildsV2PubSub{
+				Build: &buildbucketpb.Build{
+					Id: 8000,
+					Builder: &buildbucketpb.BuilderID{
+						Project: "chromium",
+						Bucket:  "ci",
+					},
+					Status: buildbucketpb.Status_FAILURE,
+				},
+				BuildLargeFields: largeField,
+			}
+			err = BuildbucketPubSubHandler(c, message, buildPubsub)
+			So(err, ShouldBeNil)
+			// Check that a task was created.
+			task := &taskpb.FailedBuildIngestionTask{
+				Bbid: 8000,
+			}
+			expected := proto.Clone(task).(*taskpb.FailedBuildIngestionTask)
+			So(scheduler.Tasks().Payloads()[0], ShouldResembleProto, expected)
+		})
+
+		Convey("Unsupported project", func() {
+			c, _ := tsmon.WithDummyInMemory(c)
+			buildPubsub := &buildbucketpb.BuildsV2PubSub{
+				Build: &buildbucketpb.Build{
+					Builder: &buildbucketpb.BuilderID{
+						Project: "chrome",
+						Bucket:  "ci",
+					},
+					Status: buildbucketpb.Status_FAILURE,
+				},
+			}
+			err := BuildbucketPubSubHandler(c, message, buildPubsub)
+			So(err, ShouldBeNil)
+			So(bbCounter.Get(c, "chrome", "unsupported"), ShouldEqual, 1)
+		})
+
+		Convey("Excluded builder group", func() {
+			c, _ := tsmon.WithDummyInMemory(c)
+			largeField, err := largeField("chromium.clang")
+			So(err, ShouldBeNil)
+			buildPubsub := &buildbucketpb.BuildsV2PubSub{
+				Build: &buildbucketpb.Build{
+					Builder: &buildbucketpb.BuilderID{
+						Project: "chromium",
+						Bucket:  "ci",
+					},
+					Status: buildbucketpb.Status_FAILURE,
+				},
+				BuildLargeFields: largeField,
+			}
+			err = BuildbucketPubSubHandler(c, message, buildPubsub)
+			So(err, ShouldBeNil)
+			So(bbCounter.Get(c, "chromium", "unsupported"), ShouldEqual, 1)
+		})
+
+		Convey("Rerun metrics captured", func() {
+			c, _ := tsmon.WithDummyInMemory(c)
+
+			// Receiving a pubsub message for a terminal status should increase counter.
+			buildPubsub := &buildbucketpb.BuildsV2PubSub{
+				Build: &buildbucketpb.Build{
+					Id: 8000,
+					Builder: &buildbucketpb.BuilderID{
+						Project: "chromium",
+						Bucket:  "findit",
+						Builder: "gofindit-culprit-verification",
+					},
+					Status: buildbucketpb.Status_INFRA_FAILURE,
+				},
+			}
+			err := BuildbucketPubSubHandler(c, message, buildPubsub)
+			So(err, ShouldBeNil)
+			So(rerunCounter.Get(c, "chromium", "INFRA_FAILURE", "compile"), ShouldEqual, 1)
+
+			// Receiving a pubsub message for a terminal status should not increase counter.
+			buildPubsub = &buildbucketpb.BuildsV2PubSub{
+				Build: &buildbucketpb.Build{
+					Id: 8001,
+					Builder: &buildbucketpb.BuilderID{
+						Project: "chromium",
+						Bucket:  "findit",
+						Builder: "gofindit-culprit-verification",
+					},
+					Status: buildbucketpb.Status_SCHEDULED,
+				},
+			}
+			err = BuildbucketPubSubHandler(c, message, buildPubsub)
+			So(err, ShouldBeNil)
+			So(rerunCounter.Get(c, "chromium", "SCHEDULED", "compile"), ShouldEqual, 0)
+		})
+	})
+
+	Convey("Buildbucket Pubsub Handler (Legacy)", t, func() {
+		c := memory.Use(context.Background())
+		// Setup config.
+		projectCfg := config.CreatePlaceholderProjectConfig()
+		cfg := map[string]*configpb.ProjectConfig{"chromium": projectCfg}
+		So(config.SetTestProjectConfig(c, cfg), ShouldBeNil)
+
+		Convey("Should create new task", func() {
+			c, scheduler := tq.TestingContext(c, nil)
 			largeField, err := largeField("bg")
 			So(err, ShouldBeNil)
 
