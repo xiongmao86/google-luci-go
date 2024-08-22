@@ -12,13 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { ReactNode, createContext, useContext } from 'react';
-
-import { OutputChangepointGroupSummary } from '@/analysis/types';
+import { ReactNode, createContext } from 'react';
 
 import { GetDetailsUrlPath } from './types';
 
-const Ctx = createContext<GetDetailsUrlPath | null>(null);
+export const RegressionTableCtx = createContext<GetDetailsUrlPath | null>(null);
 
 export interface RegressionTableContextProviderProps {
   readonly getDetailsUrlPath: GetDetailsUrlPath;
@@ -29,15 +27,9 @@ export function RegressionTableContextProvider({
   getDetailsUrlPath,
   children,
 }: RegressionTableContextProviderProps) {
-  return <Ctx.Provider value={getDetailsUrlPath}>{children}</Ctx.Provider>;
-}
-
-export function useDetailsUrlPath(regression: OutputChangepointGroupSummary) {
-  const ctx = useContext(Ctx);
-  if (ctx === null) {
-    throw new Error(
-      'useDetailsUrlPath can only be used in a RegressionTable',
-    );
-  }
-  return ctx(regression);
+  return (
+    <RegressionTableCtx.Provider value={getDetailsUrlPath}>
+      {children}
+    </RegressionTableCtx.Provider>
+  );
 }
