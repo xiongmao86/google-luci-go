@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec935202_e12e2f1a",
+        "filename": "milo/ui/src/generic_libs/components/queued_sticky/common_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-22T05:22:07Z",
+      "side": 1,
+      "message": "This file was created to break a circular dependency between the hooks and the provider as the provider uses the `useDepth` hook and the hooks use the contexts in the folder.",
+      "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
