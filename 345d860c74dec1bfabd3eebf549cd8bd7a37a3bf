@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba1fa79_33d68750",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/form_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-22T03:31:07Z",
+      "side": 1,
+      "message": "Backend update of this: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5796349/9/resultdb/proto/v1/resultdb.proto",
+      "fixSuggestions": [
+        {
+          "fixId": "0c5ada87_fe177f9c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/pages/log_search_page/form_data.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "        ? { regex: form.searchStr }\n        : { contains: form.searchStr };\n"
+            }
+          ]
+        }
+      ],
+      "revId": "345d860c74dec1bfabd3eebf549cd8bd7a37a3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
