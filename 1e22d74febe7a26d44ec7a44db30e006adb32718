@@ -46,6 +46,30 @@
       },
       "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c6bdda_405bb354",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-22T05:54:14Z",
+      "side": 1,
+      "message": "Do you see any problem with the encoding here? we can also return unicode code point index, but I guess the effort to do here would be similar, but it\u0027s one extra step on the go side.",
+      "parentUuid": "955954f2_4051e164",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 83
+      },
+      "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
