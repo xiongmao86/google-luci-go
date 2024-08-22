@@ -106,6 +106,7 @@ export function LogSnippetRow({ artifact }: LogSnippetRowProps) {
         <Box
           sx={{
             whiteSpace: 'pre-line',
+            wordBreak: 'break-all',
           }}
         >
           {parts}
