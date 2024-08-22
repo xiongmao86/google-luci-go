@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e516442_2724629f",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T06:48:53Z",
+      "side": 1,
+      "message": "optional: consider extract the splitting logic into a function so it\u0027s easier to test and we don\u0027t have complicated logic in the render function.\n\nSomething like.\ne.g.\n```\n\ninterface ByteIndexRange {\n  readonly start: number;\n  readonly end: number;\n}\n\ninterface Tokens {\n  readonly type: \"matching\" | \"non-matching\"\n  readonly content: string;\n}\n\nfunction splitByByteRanges(value: string, ranges: readonly ByteIndexRange[]) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 31,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfb9e6c8_556670b9",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.tsx",
         "patchSetId": 5
@@ -67,6 +90,53 @@
         "startChar": 7,
         "endLine": 43,
         "endChar": 83
+      },
+      "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144cb26b_e5c2a259",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T06:48:53Z",
+      "side": 1,
+      "message": "SGTM. Let\u0027s use utf-8. JS doesn\u0027t have great support for unicode index anyway. Converting to utf-16 on the go side seems quite arbitrary.",
+      "parentUuid": "37c6bdda_405bb354",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 83
+      },
+      "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fe6602_617b193b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T06:48:53Z",
+      "side": 1,
+      "message": "nit: consider using `\u003cmark /\u003e`",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 13
       },
       "revId": "1e22d74febe7a26d44ec7a44db30e006adb32718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
