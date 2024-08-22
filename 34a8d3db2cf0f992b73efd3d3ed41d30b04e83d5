@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacd1863_7539b705",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T02:03:01Z",
+      "side": 0,
+      "message": "This chunk verbatim is copied verbatim to line 144... (modulo indentation)",
+      "fixSuggestions": [
+        {
+          "fixId": "de266489_11788ae6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "bisection/pubsub/buildbucket.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "\t\tbbmsg, err :\u003d parseBBV2Message(psMsg)\n"
+            },
+            {
+              "path": "bisection/pubsub/buildbucket.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "func parseBBV2Message(pbMsg pubsubMessage) (*buildbucketpb.BuildsV2PubSub, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34a8d3db2cf0f992b73efd3d3ed41d30b04e83d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
