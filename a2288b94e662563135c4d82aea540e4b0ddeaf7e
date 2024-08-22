@@ -34,6 +34,24 @@
       "parentUuid": "ec935202_e12e2f1a",
       "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0661d8b5_4582fb05",
+        "filename": "milo/ui/src/generic_libs/components/queued_sticky/common_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-22T05:42:17Z",
+      "side": 1,
+      "message": "I think this is rather unique case where you have a provider using a hook that also depends on that provider, so it can get special treatment.",
+      "parentUuid": "4aa80141_03d063cc",
+      "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
