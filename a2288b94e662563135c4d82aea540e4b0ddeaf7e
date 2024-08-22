@@ -88,6 +88,24 @@
       "parentUuid": "0661d8b5_4582fb05",
       "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c213c79b_341fb077",
+        "filename": "milo/ui/src/generic_libs/components/queued_sticky/common_context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T06:05:42Z",
+      "side": 1,
+      "message": "I think the former makes more sense.\n\nAll the contexts in context.ts will be imported to hooks.ts\nWhich means if a provider can make use a hook in hooks.ts, then all the contexts in context.ts must be extracted to a separate file `common_context.ts`.\nWhich means in the original `context.ts`, the only thing left will be the providers (and maybe some type definition for the data hosted in the contexts).\n\nSo we may as well just extract providers out to `providers.tsx` instead.",
+      "parentUuid": "24b8bf37_a4689556",
+      "revId": "a2288b94e662563135c4d82aea540e4b0ddeaf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
