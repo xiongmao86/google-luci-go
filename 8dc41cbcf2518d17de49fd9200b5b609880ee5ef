@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b795532c_8eb7385e",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-22T01:26:41Z",
+      "side": 0,
+      "message": "This now affects the overall digest only via inclusion into the bot archive zip. I felt this is cleaner, since once bot archives are built, the server itself will never ever read bot_config.py (but it reads other scripts/... references here, in /handshake handler).",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 2
+      },
+      "revId": "8dc41cbcf2518d17de49fd9200b5b609880ee5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

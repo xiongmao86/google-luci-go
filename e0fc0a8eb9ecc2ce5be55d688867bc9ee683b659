@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7f1cdb_598a8362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-22T01:26:41Z",
+      "side": 1,
+      "message": "PTAL, I hope it makes sense... I\u0027ll add more tests once `ensureBotArchiveBuilt` is actually implemented.",
+      "revId": "e0fc0a8eb9ecc2ce5be55d688867bc9ee683b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
