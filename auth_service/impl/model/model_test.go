@@ -2144,14 +2144,32 @@ func TestProtoConversion(t *testing.T) {
 			Kind:   "AuthGroup",
 			Parent: RootKey(ctx),
 		}
-
-		assert.Loosely(t, AuthGroupFromProto(ctx, empty.ToProto(true)), should.Resemble(empty))
+		emptyGroup, err := empty.ToProto(ctx, true)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, AuthGroupFromProto(ctx, emptyGroup), should.Resemble(empty))
 
 		g := testAuthGroup(ctx, "foo-group")
 		// Ignore the versioned entity mixin since this doesn't survive the proto conversion round trip.
 		g.AuthVersionedEntityMixin = AuthVersionedEntityMixin{}
 
-		assert.Loosely(t, AuthGroupFromProto(ctx, g.ToProto(true)), should.Resemble(g))
+		group, err := g.ToProto(ctx, true)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, AuthGroupFromProto(ctx, group), should.Resemble(g))
+	})
+
+	ftt.Run("AuthGroup ToProto redacts emails", t, func(t *ftt.Test) {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity:       "user:someone@example.com",
+			IdentityGroups: []string{"owners-foo"},
+		})
+		g := testAuthGroup(ctx, "google/testGroup")
+		// Ignore the versioned entity mixin since this doesn't survive the proto conversion round trip.
+		g.AuthVersionedEntityMixin = AuthVersionedEntityMixin{}
+
+		group, err := g.ToProto(ctx, true)
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, group.CallerCanView, should.Equal(false))
+		assert.Loosely(t, group.NumRedacted, should.Equal(2))
 	})
 }
 
