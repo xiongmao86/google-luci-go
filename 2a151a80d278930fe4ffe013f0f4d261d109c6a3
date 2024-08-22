@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "175a6fd7_467e68c9",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T04:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a7b954f_e69f314c",
+      "range": {
+        "startLine": 103,
+        "startChar": 58,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32d015b6_dd67fbdc",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0153bb80_c8510f0f",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T04:31:04Z",
+      "side": 1,
+      "message": "`opts.Position` is a struct not a pointer.\nWhen they are not provided this will just result in a query with no match.\nWhich I think is a correct behavior.\n\nOn the RPC side we will check the input and give the caller a more detailed error message.\nHere returning a no match err is fine IMO.",
+      "parentUuid": "32d015b6_dd67fbdc",
+      "range": {
+        "startLine": 157,
+        "startChar": 20,
+        "endLine": 157,
+        "endChar": 33
+      },
       "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +178,30 @@
           ]
         }
       ],
+      "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101a1c87_53bffa66",
+        "filename": "source_index/internal/commit/commit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T04:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8623e62_fc5664b2",
+      "range": {
+        "startLine": 184,
+        "startChar": 26,
+        "endLine": 194,
+        "endChar": 1
+      },
       "revId": "2a151a80d278930fe4ffe013f0f4d261d109c6a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
