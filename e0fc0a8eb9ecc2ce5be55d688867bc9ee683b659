@@ -51,6 +51,24 @@
       ],
       "revId": "e0fc0a8eb9ecc2ce5be55d688867bc9ee683b659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ce42d4_73ea0365",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-22T23:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13fce6b1_2ba49f97",
+      "revId": "e0fc0a8eb9ecc2ce5be55d688867bc9ee683b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
