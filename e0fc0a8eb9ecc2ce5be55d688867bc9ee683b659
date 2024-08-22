@@ -16,6 +16,41 @@
       "message": "PTAL, I hope it makes sense... I\u0027ll add more tests once `ensureBotArchiveBuilt` is actually implemented.",
       "revId": "e0fc0a8eb9ecc2ce5be55d688867bc9ee683b659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13fce6b1_2ba49f97",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-22T21:47:21Z",
+      "side": 1,
+      "message": "comment nit: and also EmbeddedBotSettings?",
+      "fixSuggestions": [
+        {
+          "fixId": "ceca0ae5_af519157",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/cfg/config.go",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"stable\":  fresh.StableBot.Digest, // the stable bot package content + bot_config.py + EmbeddedBotSettings\n\t\t\"canary\":  fresh.CanaryBot.Digest, // the canary bot package content + bot_config.py + EmbeddedBotSettings\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e0fc0a8eb9ecc2ce5be55d688867bc9ee683b659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
