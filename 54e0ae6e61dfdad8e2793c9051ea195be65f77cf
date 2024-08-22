@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adab54a4_d7e4621b",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T02:00:47Z",
+      "side": 1,
+      "message": "I wonder if we should extend the transaction up to line 107, so that the  commit.Exists check is in the same transaction as the commit.\n\nThis avoids a scenario where two similar tasks race, and then kick off two continuation tasks (i.e. creates a little bit more predictability and order to the system).\n\nI am expecting the processing in the transaction to be fairly short so I am not too concerned about impact on transaction duration. WDYT?",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c797bb6_9648f6e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\t_, err \u003d span.ReadWriteTransaction(ctx, func(ctx context.Context) error {\n\t\t// If the first commit has already been ingested, all of its ancestor commits\n\t\t// should\u0027ve been (or scheduled to be) ingested. Stop ingesting.\n\t\t//\n\t\t// N.B. we cannot use `task.Commitish` to check the existence of the commit.\n\t\t// `task.Commitish` may not be a hash. And the first commit may not be the\n\t\t// commitish due to page token.\n\t\tif len(res.Log) \u003e 0 {\n\t\t\tkey, err :\u003d commit.NewKey(task.Host, task.Repository, res.Log[0].Id)\n\t\t\tif err !\u003d nil {\n\t\t\t\treturn errors.Annotate(err, \"construct commit key for the first commit in the page\").Err()\n\t\t\t}\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "\t\t\texists, err :\u003d commit.Exists(span.Single(ctx), key)\n\t\t\tif err !\u003d nil {\n\t\t\t\treturn errors.Annotate(err, \"check whether the commit was already ingested\").Err()\n\t\t\t}\n\t\t\tif exists {\n\t\t\t\tlogging.Infof(ctx, \"commit %q is already ingested; stop ingesting\", res.Log[0].Id)\n\t\t\t\treturn nil\n\t\t\t}\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "\n\t\t// Prepare commits to write to the database.\n\t\tvar commitsToSave \u003d make([]*spanner.Mutation, 0, len(res.Log))\n\t\tfor _, log :\u003d range res.Log {\n\t\t\tgitCommit, err :\u003d commit.NewGitCommit(task.Host, task.Repository, log)\n\t\t\tif err !\u003d nil {\n\t\t\t\treturn errors.Annotate(err, \"converting git commit to source-index\u0027s representation\").Err()\n\t\t\t}\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t_, err \u003d gitCommit.Position()\n\t\t\tif err !\u003d nil {\n\t\t\t\tlogging.WithError(err).Warningf(ctx, \"unable to extract position from commit %s\", gitCommit.Key().URL())\n\t\t\t}\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tcommitsToSave \u003d append(commitsToSave, commit.NewFromGitCommit(gitCommit).Save())\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "54e0ae6e61dfdad8e2793c9051ea195be65f77cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
