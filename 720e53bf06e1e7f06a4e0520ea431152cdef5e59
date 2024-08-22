@@ -46,6 +46,30 @@
       },
       "revId": "720e53bf06e1e7f06a4e0520ea431152cdef5e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0142a41_ca490866",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-22T02:10:30Z",
+      "side": 1,
+      "message": "Oh. Did not realize it\u0027s part of the new handler registration interface.",
+      "parentUuid": "b2489188_057d9ee3",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "720e53bf06e1e7f06a4e0520ea431152cdef5e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
