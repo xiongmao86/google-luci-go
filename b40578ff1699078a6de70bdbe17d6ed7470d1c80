@@ -1,0 +1,121 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef225a32_04bc6490",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T11:12:53Z",
+      "side": 1,
+      "message": "Nits: Perhaps move this to constant?",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 7
+      },
+      "revId": "b40578ff1699078a6de70bdbe17d6ed7470d1c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f911300f_42cd48a4",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T11:12:53Z",
+      "side": 1,
+      "message": "Q: Why not assert.That, but assert.Loosely?",
+      "range": {
+        "startLine": 298,
+        "startChar": 10,
+        "endLine": 298,
+        "endChar": 17
+      },
+      "revId": "b40578ff1699078a6de70bdbe17d6ed7470d1c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f00a14_02a6011a",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-22T11:12:53Z",
+      "side": 1,
+      "message": "Super nits: extra .",
+      "range": {
+        "startLine": 880,
+        "startChar": 52,
+        "endLine": 880,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1504289_27fe0f4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 880,
+                "startChar": 0,
+                "endLine": 881,
+                "endChar": 0
+              },
+              "replacement": "  // start_time must not be before 20 July 2024 UTC.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 955,
+                "startChar": 0,
+                "endLine": 956,
+                "endChar": 0
+              },
+              "replacement": "  // start_time must not be before 20 July 2024 UTC.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 999,
+                "startChar": 0,
+                "endLine": 1000,
+                "endChar": 0
+              },
+              "replacement": "  // start_time must not be before 20 July 2024 UTC.\n"
+            },
+            {
+              "path": "resultdb/proto/v1/resultdb.proto",
+              "range": {
+                "startLine": 1067,
+                "startChar": 0,
+                "endLine": 1068,
+                "endChar": 0
+              },
+              "replacement": "  // start_time must not be before 20 July 2024 UTC.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b40578ff1699078a6de70bdbe17d6ed7470d1c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
