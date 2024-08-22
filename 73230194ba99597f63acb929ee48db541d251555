@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2ff8a9_e3d88a9f",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-22T03:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f10784_bc02918b",
+      "revId": "73230194ba99597f63acb929ee48db541d251555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef992d86_ff2ff899",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "I don\u0027t think that `re.FindAllStringIndex` will return a byte index that is in the middle of a rune, assuming that the search string are unicode (should we also validate that?). So I don\u0027t think we need to worry about that part.\n\nYour plan SGTM. The end to end testing (of multi-byte runes) does not seem trivial to me, as it involves both the Go and TS side. So either we need to find such artifacts or we upload the artifact ourselves to test that.",
       "parentUuid": "bb59806b_332f5628",
+      "range": {
+        "startLine": 1119,
+        "startChar": 19,
+        "endLine": 1119,
+        "endChar": 32
+      },
+      "revId": "73230194ba99597f63acb929ee48db541d251555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6f3fec_fee4ed60",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-22T03:05:27Z",
+      "side": 1,
+      "message": "\u003e assuming that the search string are unicode\n\ni think `regexp.Compile` checks whether the regex expression is a valid utf8 string.",
+      "parentUuid": "b87c650c_b90592b5",
       "range": {
         "startLine": 1119,
         "startChar": 19,
