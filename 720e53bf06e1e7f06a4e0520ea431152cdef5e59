@@ -22,6 +22,30 @@
       },
       "revId": "720e53bf06e1e7f06a4e0520ea431152cdef5e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2492c445_8125e1d1",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-22T02:10:06Z",
+      "side": 1,
+      "message": "BuildbucketPubSubHandler is the new pub/sub handler.\n\nThis is all legacy code path that will be deleted once migration is complete. This is only creating a message as a compatibility mechanism.\n\nv1 is rejected by not entering this if-statement on line 121.",
+      "parentUuid": "b2489188_057d9ee3",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "720e53bf06e1e7f06a4e0520ea431152cdef5e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
