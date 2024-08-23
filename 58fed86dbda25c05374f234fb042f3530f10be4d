@@ -16,6 +16,24 @@
       "message": "I\u0027ll leave to your disgression, but I wonder if a g3doc (Google Internal) is not a better place for some of this?\n\nSimilar to go/luci-analysis",
       "revId": "58fed86dbda25c05374f234fb042f3530f10be4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af15e799_ef3617d9",
+        "filename": "source_index/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-23T01:47:03Z",
+      "side": 1,
+      "message": "Moved to g3doc.\nPTAL (can\u0027t paste CL link here).",
+      "parentUuid": "abd7ed2c_ccf8fb78",
+      "revId": "58fed86dbda25c05374f234fb042f3530f10be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
