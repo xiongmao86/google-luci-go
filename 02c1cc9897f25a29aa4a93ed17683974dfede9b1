@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96994608_28774f16",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-23T01:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9900afb7_e869e130",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "02c1cc9897f25a29aa4a93ed17683974dfede9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b1e61e7_7ec62bcd",
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "876f6d69_2c8d0892",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-23T01:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b1e61e7_7ec62bcd",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "revId": "02c1cc9897f25a29aa4a93ed17683974dfede9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb23e7f_4a7f4afc",
@@ -130,6 +178,30 @@
           ]
         }
       ],
+      "revId": "02c1cc9897f25a29aa4a93ed17683974dfede9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c504c396_5e5ec087",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-23T01:52:46Z",
+      "side": 1,
+      "message": "I did this mainly to support the slow roll out (i.e. we can try attaching a tree to a project and see if it is working).",
+      "parentUuid": "ccb23e7f_4a7f4afc",
+      "range": {
+        "startLine": 74,
+        "startChar": 27,
+        "endLine": 74,
+        "endChar": 53
+      },
       "revId": "02c1cc9897f25a29aa4a93ed17683974dfede9b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
