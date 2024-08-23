@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9780fd7d_97254047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-23T20:20:13Z",
+      "side": 1,
+      "message": "PTAL\n\nI considered using Cloud Datastore TTL for cleanup, but it felt like an overkill since we\u0027ll have ~6 entities tops. And the code complexity would be about the same, since we would still to maintain \"last touched\" timestamps.",
+      "revId": "57c138705b005abeb852265504d5c861d0b1e124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
