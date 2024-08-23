@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9900afb7_e869e130",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-23T00:31:15Z",
+      "side": 1,
+      "message": "I think elsewhere we followed the convention: `trees[%d]` or `trees` `[%d]` (if doing two lots of Enter.)",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "09c7f8ba_cce6547c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/config/validate.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"trees[%d]\", i)\n"
+            },
+            {
+              "path": "tree_status/internal/config/validate.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"projects[%d]\", i)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c1cc9897f25a29aa4a93ed17683974dfede9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1e61e7_7ec62bcd",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-23T00:31:15Z",
+      "side": 1,
+      "message": "see above",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "108ce73d_d661420f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/config/validate.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"project #%d\", i)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c1cc9897f25a29aa4a93ed17683974dfede9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb23e7f_4a7f4afc",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-23T00:31:15Z",
+      "side": 1,
+      "message": "clar: why not always require a project?",
+      "range": {
+        "startLine": 74,
+        "startChar": 27,
+        "endLine": 74,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e1890d1_d85f87c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/config/validate.go",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\tif len(tree.Projects) \u003d\u003d 0 {\n\t\tctx.Errorf(\"projects must not be empty\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c1cc9897f25a29aa4a93ed17683974dfede9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
