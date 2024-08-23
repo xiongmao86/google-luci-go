@@ -70,6 +70,24 @@
       "parentUuid": "65865c50_076113f3",
       "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8bf7d2_9dd81f4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-23T02:37:26Z",
+      "side": 1,
+      "message": "Build Recipes Tester: https://ci.chromium.org/ui/p/infra/builders/try.shadow/Build%20Recipes%20Tester/b8739646363522137489/\nWindows + CAS (using edit-recipe-bundle): https://ci.chromium.org/ui/p/infra/builders/try.shadow/luci-go-try-win/b8739554760051891793/\nMac: https://ci.chromium.org/ui/p/infra/builders/try.shadow/luci-go-try-mac/b8738851229810980401/",
+      "parentUuid": "8ce870be_810a1bd9",
+      "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
