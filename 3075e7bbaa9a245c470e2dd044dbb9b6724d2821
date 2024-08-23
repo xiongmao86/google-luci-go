@@ -33,6 +33,52 @@
       "message": "gentle ping",
       "revId": "3075e7bbaa9a245c470e2dd044dbb9b6724d2821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb40946_13deaa23",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-23T21:12:12Z",
+      "side": 1,
+      "message": "Need to setup sweeper cron job and task queue, see https://pkg.go.dev/go.chromium.org/luci/server/tq#hdr-Transactional_tasks",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "3075e7bbaa9a245c470e2dd044dbb9b6724d2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1c4708_4bdc75b1",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-23T21:12:12Z",
+      "side": 1,
+      "message": "what is `tID`? Is it different from `model.RequestKeyToTaskID(tr.Key, model.AsRequest)`? If not, then the function should not take it as a separate argument and instead just use `tr`",
+      "range": {
+        "startLine": 322,
+        "startChar": 43,
+        "endLine": 322,
+        "endChar": 46
+      },
+      "revId": "3075e7bbaa9a245c470e2dd044dbb9b6724d2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

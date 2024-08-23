@@ -34,6 +34,24 @@
       ],
       "revId": "45138e83a5a3e4124be711ec03f8f9b78c4e4f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17b119b_b5e5593b",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-23T21:12:12Z",
+      "side": 1,
+      "message": "This field is checked when the task is enqueued. Nothing was enqueuing them from the Go side before, so the value of that field didn\u0027t matter.\n\nNote that Python and Go transaction tasks are implemented in different way and Go settings should not affect Python stuff. In Python we use GAE native transaction tasks, which are not available when using Cloud Tasks API (as is the case with Go code). So we implement our own mechanism.",
+      "parentUuid": "56ae249c_e3e90de7",
+      "revId": "45138e83a5a3e4124be711ec03f8f9b78c4e4f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
