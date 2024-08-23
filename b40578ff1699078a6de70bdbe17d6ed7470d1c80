@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadfb3ee_a5862ffd",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-23T04:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef225a32_04bc6490",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 7
+      },
+      "revId": "b40578ff1699078a6de70bdbe17d6ed7470d1c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f911300f_42cd48a4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-22T11:12:53Z",
       "side": 1,
       "message": "Q: Why not assert.That, but assert.Loosely?",
+      "range": {
+        "startLine": 298,
+        "startChar": 10,
+        "endLine": 298,
+        "endChar": 17
+      },
+      "revId": "b40578ff1699078a6de70bdbe17d6ed7470d1c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c9c38c_4daa5e5d",
+        "filename": "resultdb/internal/services/resultdb/query_test_variant_artifact_groups_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-23T04:36:09Z",
+      "side": 1,
+      "message": "good point, read more about the migration plan. Looks like `assert.That` is better here which require both expect and actual have the same type.",
+      "parentUuid": "f911300f_42cd48a4",
       "range": {
         "startLine": 298,
         "startChar": 10,
@@ -114,6 +162,30 @@
           ]
         }
       ],
+      "revId": "b40578ff1699078a6de70bdbe17d6ed7470d1c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91393a8d_682f847b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-23T04:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f00a14_02a6011a",
+      "range": {
+        "startLine": 880,
+        "startChar": 52,
+        "endLine": 880,
+        "endChar": 53
+      },
       "revId": "b40578ff1699078a6de70bdbe17d6ed7470d1c80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
