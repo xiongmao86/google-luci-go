@@ -114,9 +114,9 @@ func processCommitIngestionTask(ctx context.Context, client gitiles.GitilesClien
 		// 1. the transaction to write commits are blind writes; and
 		// 2. checking the existence of a commit only requires a read transaction.
 		//    After the initial ingestion, we expect half of the tasks to be
-		//	  ignored. Only the first ingestion task kicked of by a pubsub event
-		//    result in an update. All the subsequent tasks will likely be ignored;
-		//    and
+		//	  ignored. Only the first ingestion task kicked off by a pubsub event
+		//    will likely load to an update. All the subsequent tasks will likely be
+		//		ignored; and
 		// 3. the Commits table only contain derived data (other than update
 		//    timestamp). It's OK to overwrite the rows.
 		exists, err := commit.Exists(span.Single(ctx), key)
