@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014fa45f_4f2970cd",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-23T22:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb40946_13deaa23",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "3075e7bbaa9a245c470e2dd044dbb9b6724d2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a1c4708_4bdc75b1",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-08-23T21:12:12Z",
       "side": 1,
       "message": "what is `tID`? Is it different from `model.RequestKeyToTaskID(tr.Key, model.AsRequest)`? If not, then the function should not take it as a separate argument and instead just use `tr`",
+      "range": {
+        "startLine": 322,
+        "startChar": 43,
+        "endLine": 322,
+        "endChar": 46
+      },
+      "revId": "3075e7bbaa9a245c470e2dd044dbb9b6724d2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73050ea5_e57caeca",
+        "filename": "swarming/server/notifications/pubsubnotifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-23T22:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1c4708_4bdc75b1",
       "range": {
         "startLine": 322,
         "startChar": 43,
