@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c142ac67_17059fbc",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-23T04:18:35Z",
+      "side": 1,
+      "message": "oops, I didn\u0027t see the enter \"trees\" above, this really should be just [%d] as we are repeating context now. Maybe you can sneak in a fix in another CL? 😊",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "475c4f4f_8222ad6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/config/validate.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"[%d]\", i)\n"
+            },
+            {
+              "path": "tree_status/internal/config/validate.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Enter(\"[%d]\", i)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e602a2b47fcc9354d01a0ceb0a09cab708c28df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
