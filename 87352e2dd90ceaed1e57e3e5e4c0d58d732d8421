@@ -16,6 +16,24 @@
       "message": "I would remove `for external Google groups` - the field is appropriately set for all groups. Otherwise LGTM.",
       "revId": "87352e2dd90ceaed1e57e3e5e4c0d58d732d8421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e24d3ef_b835a6f3",
+        "filename": "auth_service/api/rpcpb/groups.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-08-23T00:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6555e846_686d3349",
+      "revId": "87352e2dd90ceaed1e57e3e5e4c0d58d732d8421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
