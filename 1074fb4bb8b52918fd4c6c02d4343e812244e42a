@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e288a78_f4b719fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-23T03:12:43Z",
+      "side": 1,
+      "message": "DEMO:https://16498-b3bc620-tainted-beining-tooltips-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/log-search/test-logs?filter\u003d%7B%22testIDStr%22%3A%22%22%2C%22isTestIDStrPrefix%22%3Atrue%2C%22artifactIDStr%22%3A%22%22%2C%22isArtifactIDStrPrefix%22%3Afalse%2C%22searchStr%22%3A%22a%22%2C%22isSearchStrRegex%22%3Afalse%7D\u0026testLogCursor\u003dCgoxNzI0MzcyMjIyCgoxNzI0MzcyNzE0CkNuaW5qYTovL2NvbnRlbnQvdGVzdDpjb250ZW50X3VuaXR0ZXN0cy9BWEltYWdlU3RvcHdvcmRzVGVzdC5TcGFuaXNoChAxNzE0OWVjODk3NTEyYjNhCgdzbmlwcGV0",
+      "revId": "1074fb4bb8b52918fd4c6c02d4343e812244e42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
