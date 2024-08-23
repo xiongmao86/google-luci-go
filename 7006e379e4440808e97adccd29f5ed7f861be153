@@ -52,6 +52,24 @@
       "parentUuid": "d1b9efe7_7dbf386c",
       "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626990e8_3e936b0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-23T18:34:47Z",
+      "side": 1,
+      "message": "We could add an experiment e.g. `luci.buildbucket.agent.cipd_installation_in_host` or something, similar to [luci.buildbucket.agent.cipd_installation](https://chrome-internal.googlesource.com/infradata/config/+/c16ed8b8176ed8a4b5c2f40e292ca954a51c13d6/configs/cr-buildbucket/settings.cfg#144), then check the experiment in bbagent to decide who to download packages.",
+      "parentUuid": "ecfef944_66d21078",
+      "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

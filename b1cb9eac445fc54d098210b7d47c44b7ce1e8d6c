@@ -88,6 +88,24 @@
       "parentUuid": "8ce870be_810a1bd9",
       "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ca65e4_952e7ba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-23T18:34:47Z",
+      "side": 1,
+      "message": "\u003e Build Recipes Tester: https://ci.chromium.org/ui/p/infra/builders/try.shadow/Build%20Recipes%20Tester/b8739646363522137489/\nThe child builds don\u0027t use the changed bbagent? It looks like it\u0027s bbagnt instead of luciexe host that downloads the packages.\n\n\u003e Mac: https://ci.chromium.org/ui/p/infra/builders/try.shadow/luci-go-try-mac/b8738851229810980401/\nSame for this one",
+      "parentUuid": "1e8bf7d2_9dd81f4a",
+      "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
