@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a475bacc_0ecc9ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-24T00:11:46Z",
+      "side": 1,
+      "message": "PTAL\n\nIt\u0027s needed in https://crrev.com/c/5805251",
+      "revId": "a520fc0fd4383495b6294f647b196d699f133e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
