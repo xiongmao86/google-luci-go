@@ -64,7 +64,8 @@ func SerializeCells(cells []types.Cell, now time.Time) []*pb.MetricsCollection {
 			collection.MetricsDataSet = append(collection.MetricsDataSet, dataSet)
 		}
 
-		// Add the data to the data set.
+		// Add the data to the data set.new-branch 0823-add-scale-to-geobucketer
+
 		dataSet.Data = append(dataSet.Data, SerializeValue(c, now))
 	}
 
@@ -176,7 +177,7 @@ func serializeDistribution(d *distribution.Distribution) *pb.MetricsData_Distrib
 			&pb.MetricsData_Distribution_ExponentialOptions{
 				NumFiniteBuckets: proto.Int32(int32(d.Bucketer().NumFiniteBuckets())),
 				GrowthFactor:     proto.Float64(d.Bucketer().GrowthFactor()),
-				Scale:            proto.Float64(1.0),
+				Scale:            proto.Float64(d.Bucketer().Scale()),
 			},
 		}
 	} else {
