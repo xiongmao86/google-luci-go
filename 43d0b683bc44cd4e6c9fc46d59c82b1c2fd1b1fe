@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e86bdd_338fd1dc",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-24T00:14:07Z",
+      "side": 1,
+      "message": "This bucketer is actually different from the [python one](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/ts_mon_metrics.py;l\u003d53). But I think it makes more sense.",
+      "revId": "43d0b683bc44cd4e6c9fc46d59c82b1c2fd1b1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
