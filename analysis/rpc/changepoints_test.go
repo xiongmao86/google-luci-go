@@ -326,6 +326,11 @@ func TestValidateRequest(t *testing.T) {
 			err := validateQueryChangepointGroupSummariesRequest(req)
 			So(err, ShouldErrLike, "test_id_prefix: not a valid utf8 string")
 		})
+		Convey("invalid begin_of_week", func() {
+			req.BeginOfWeek = timestamppb.New(time.Date(2023, 8, 25, 0, 0, 0, 0, time.UTC))
+			err := validateQueryChangepointGroupSummariesRequest(req)
+			So(err, ShouldErrLike, "begin_of_week: must be Sunday midnight")
+		})
 	})
 
 	Convey("validateQueryChangepointsInGroupRequest", t, func() {
