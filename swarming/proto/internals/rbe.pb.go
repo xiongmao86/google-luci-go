@@ -603,8 +603,8 @@ func (x *EnqueueRBETask) GetExecutionTimeout() *durationpb.Duration {
 
 // CancelRBETask describes payload of `rbe-cancel` TQ tasks.
 //
-// It is submitted into `rbe-cancel` Cloud Tasks queue by the Python side and
-// processed by the Go side (resulting in cancellation of an RBE reservation).
+// It is submitted into `rbe-cancel` Cloud Tasks queue  (resulting in
+// cancellation of an RBE reservation).
 type CancelRBETask struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
