@@ -19,7 +19,7 @@ import { Build } from '@/proto/go.chromium.org/luci/buildbucket/proto/build.pb';
 import { Status } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { BuildContextProvider } from '../context';
+import { BuildContextProvider } from '../context/context';
 
 import { BuildIdBar } from './build_id_bar';
 

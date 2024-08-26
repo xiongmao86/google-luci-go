@@ -24,6 +24,8 @@ import { OutputTestVerdict } from '@/test_verdict/types';
 
 import { TestVerdictProvider } from '../context';
 
+// This is a text file.
+// eslint-disable-next-line react-refresh/only-export-components
 export const placeholderVerdict = TestVariant.fromPartial({
   testId: 'tast.inputs.VirtualKeyboardAutocorrect.fr_fr_a11y',
   variant: {
