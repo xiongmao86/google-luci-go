@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9c52cb_3c0a5137",
+        "filename": "milo/ui/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:08:04Z",
+      "side": 1,
+      "message": "maybe just `hooks.ts`?\nIt\u0027s very unlikely that a hook would need to deal with JSX once the providers are moved to another file",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 20
+      },
+      "revId": "968bee410650eb074d53f83eb0820fae16803552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
