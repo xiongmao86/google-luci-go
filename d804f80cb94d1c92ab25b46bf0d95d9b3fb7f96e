@@ -22,6 +22,30 @@
       },
       "revId": "d804f80cb94d1c92ab25b46bf0d95d9b3fb7f96e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55823bb8_4aade9e0",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T21:53:04Z",
+      "side": 1,
+      "message": "Thanks Vadim!",
+      "parentUuid": "264384c9_76bc13be",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "d804f80cb94d1c92ab25b46bf0d95d9b3fb7f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
