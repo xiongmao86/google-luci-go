@@ -22,7 +22,7 @@ import {
   getProjectURLPath,
 } from '@/common/tools/url_utils';
 
-import { useBuild } from '../context';
+import { useBuild } from '../context/context';
 
 export function BuildIdentifierHeadCell() {
   return <TableCell width="1px">Build</TableCell>;

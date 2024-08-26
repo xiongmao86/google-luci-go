@@ -17,7 +17,7 @@ import { DateTime } from 'luxon';
 
 import { CompactTimestamp } from '@/build/components/build_table/compact_timestamp';
 
-import { useBuild } from './context';
+import { useBuild } from './context/context';
 
 export function CreateTimeHeadCell() {
   return <TableCell width="1px">Create Time</TableCell>;

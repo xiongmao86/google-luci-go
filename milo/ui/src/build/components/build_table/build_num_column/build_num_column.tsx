@@ -17,7 +17,7 @@ import { Link as RouterLink } from 'react-router-dom';
 
 import { getBuildURLPathFromBuildId } from '@/common/tools/url_utils';
 
-import { useBuild } from '../context';
+import { useBuild } from '../context/context';
 
 export function BuildNumHeadCell() {
   return <TableCell width="1px">Build #</TableCell>;

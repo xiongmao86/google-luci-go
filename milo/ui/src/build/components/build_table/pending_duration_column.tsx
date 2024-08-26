@@ -17,7 +17,7 @@ import { DateTime } from 'luxon';
 
 import { DurationBadge } from '@/common/components/duration_badge';
 
-import { useBuild } from './context';
+import { useBuild } from './context/context';
 
 export function PendingDurationHeadCell() {
   return (

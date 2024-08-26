@@ -22,7 +22,7 @@ import {
   RowExpandedProvider,
   SetRowExpandedProvider,
   useDefaultExpanded,
-} from './context';
+} from './context/context';
 
 export interface BuildTableRowProps {
   readonly build: OutputBuild;

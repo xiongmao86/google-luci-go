@@ -16,7 +16,7 @@ import { TableCell } from '@mui/material';
 
 import { BuildStatusIcon } from '@/build/components/build_status_icon';
 
-import { useBuild } from './context';
+import { useBuild } from './context/context';
 
 export function StatusHeadCell() {
   return (
