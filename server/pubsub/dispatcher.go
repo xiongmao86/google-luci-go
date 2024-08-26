@@ -27,6 +27,9 @@ import (
 	"sync"
 	"time"
 
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
@@ -45,7 +48,7 @@ var (
 		"Count of handled pubsub message pushes",
 		nil,
 		field.String("id"),     // pubsub handler ID
-		field.String("result"), // OK | transient | fatal | panic | no_handler | auth
+		field.String("result"), // OK | ignore | transient | fatal | panic | no_handler | auth
 	)
 
 	callsDurationMS = metric.NewCumulativeDistribution(
@@ -54,8 +57,21 @@ var (
 		&types.MetricMetadata{Units: types.Milliseconds},
 		distribution.DefaultBucketer,
 		field.String("id"),     // pubsub handler ID
-		field.String("result"), // OK | transient | fatal | panic
+		field.String("result"), // OK | ignore | transient | fatal | panic
 	)
+)
+
+var (
+	// Ignore is an error tag used to indicate that the handler wants the
+	// pub/sub message to be dropped as it is not useful (e.g. represents
+	// an event that the service does not ingest, such a build state changing
+	// to running when the service is only interested in build completions,
+	// or a replay of a previous accepted message).
+	//
+	// This results in the pub/sub push handler returning status 204
+	// (No Content) as opposed to status 200. This is particularly
+	// useful for allowing SLOs to be defined over useful messages only.
+	Ignore = errors.BoolTag{Key: errors.NewTagKey("the message should be dropped as not useful")}
 )
 
 type Message struct {
@@ -83,6 +99,37 @@ type Message struct {
 // Returning a non-transient error results in a error-level logging message
 // and HTTP 202 reply, which does not trigger a retry.
 type Handler func(ctx context.Context, message Message) error
+
+// JSONPB wraps a handler by deserializing messages as JSONPB protobufs
+// before passing them to the handler.
+func JSONPB[T any, TP interface {
+	*T
+	proto.Message
+}](handler func(context.Context, Message, TP) error) Handler {
+	return func(ctx context.Context, message Message) error {
+		var msg TP = new(T)
+		opts := protojson.UnmarshalOptions{DiscardUnknown: true}
+		if err := opts.Unmarshal(message.Data, msg); err != nil {
+			return errors.Annotate(err, "parsing PubSub message as jsonpb proto").Err()
+		}
+		return handler(ctx, message, msg)
+	}
+}
+
+// WirePB wraps a handler by deserializing messages as protobufs in wire
+// encoding before passing them to the handler.
+func WirePB[T any, TP interface {
+	*T
+	proto.Message
+}](handler func(context.Context, Message, TP) error) Handler {
+	return func(ctx context.Context, message Message) error {
+		var msg TP = new(T)
+		if err := proto.Unmarshal(message.Data, msg); err != nil {
+			return errors.Annotate(err, "parsing PubSub message as wirepb proto").Err()
+		}
+		return handler(ctx, message, msg)
+	}
+}
 
 // Dispatcher routes requests from Cloud Pub/Sub to registered handlers.
 type Dispatcher struct {
@@ -155,16 +202,17 @@ func (d *Dispatcher) InstallPubSubRoutes(r *router.Router, prefix string) {
 		id := handlerID(c)
 
 		if err := d.executeHandlerByID(c.Request.Context(), id, c); err != nil {
-			var status int
 			if transient.Tag.In(err) {
 				err = errors.Annotate(err, "transient error in pubsub handler %q", id).Err()
-				status = 500
+				errors.Log(c.Request.Context(), err)
+				http.Error(c.Writer, err.Error(), http.StatusInternalServerError /* 500 */)
+			} else if Ignore.In(err) {
+				http.Error(c.Writer, "", http.StatusNoContent /* 204 */)
 			} else {
 				err = errors.Annotate(err, "fatal error in pubsub handler %q", id).Err()
-				status = 202
+				errors.Log(c.Request.Context(), err)
+				http.Error(c.Writer, err.Error(), http.StatusAccepted /* 202 */)
 			}
-			errors.Log(c.Request.Context(), err)
-			http.Error(c.Writer, err.Error(), status)
 		} else {
 			c.Writer.Write([]byte("OK"))
 		}
@@ -260,6 +308,8 @@ func (d *Dispatcher) executeHandlerByID(ctx context.Context, id string, c *route
 		result = "OK"
 	case transient.Tag.In(err):
 		result = "transient"
+	case Ignore.In(err):
+		result = "ignore"
 	default:
 		result = "fatal"
 	}

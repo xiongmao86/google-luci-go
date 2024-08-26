@@ -24,10 +24,10 @@ import (
 	"encoding/hex"
 	stderrors "errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
-	"golang.org/x/exp/slices"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -847,16 +847,13 @@ func findGroupDependencyCycle(ctx context.Context, group *AuthGroup) ([]string, 
 // CreateAuthGroup creates a new AuthGroup and writes it to the datastore.
 // Only the following fields will be read from the input:
 // ID, Description, Owners, Members, Globs, Nested.
-func CreateAuthGroup(ctx context.Context, group *AuthGroup, external bool, historicalComment string, dryRun bool) (*AuthGroup, error) {
-	if external {
-		if !IsExternalAuthGroupName(group.ID) {
-			return nil, ErrInvalidName
-		}
-	} else {
-		// Check the supplied group name is valid, and not an external group.
-		if !auth.IsValidGroupName(group.ID) || IsExternalAuthGroupName(group.ID) {
-			return nil, ErrInvalidName
-		}
+//
+// Note: creating external groups using this function is forbidden, as they are
+// handled by the importer. See importer.go in this package.
+func CreateAuthGroup(ctx context.Context, group *AuthGroup, historicalComment string, dryRun bool) (*AuthGroup, error) {
+	// Check the supplied group name is valid, and not an external group.
+	if !auth.IsValidGroupName(group.ID) || IsExternalAuthGroupName(group.ID) {
+		return nil, ErrInvalidName
 	}
 
 	// Check that the supplied members and globs are well-formed.
@@ -888,11 +885,15 @@ func CreateAuthGroup(ctx context.Context, group *AuthGroup, external bool, histo
 		newGroup.Globs = group.Globs
 		newGroup.Nested = group.Nested
 
-		// Check that all referenced groups (owning group, nested groups) exist.
-		// It is ok for a new group to have itself as owner.
+		// Set the Owners to AdminGroup if not set.
 		if newGroup.Owners == "" {
 			newGroup.Owners = AdminGroup
 		}
+
+		// Check that all referenced groups (owning group, nested groups) exist.
+		// It is ok for a new group to have itself as owner.
+		// Note: we can skip checking for cycles because all existing groups
+		// should be valid and thus won't have any cycles.
 		toCheck := newGroup.Nested
 		if newGroup.Owners != newGroup.ID {
 			toCheck = append(toCheck, newGroup.Owners)
@@ -927,13 +928,13 @@ func CreateAuthGroup(ctx context.Context, group *AuthGroup, external bool, histo
 // given field has at least one value equal to val.
 func findGroupsWithFieldEq(ctx context.Context, field string, val string) ([]string, error) {
 	q := datastore.NewQuery("AuthGroup").Ancestor(RootKey(ctx)).Eq(field, val)
-	var groups []*AuthGroup
-	if err := datastore.GetAll(ctx, q, &groups); err != nil {
+	var keys []*datastore.Key
+	if err := datastore.GetAll(ctx, q, &keys); err != nil {
 		return nil, err
 	}
-	names := make([]string, len(groups))
-	for i, group := range groups {
-		names[i] = group.ID
+	names := make([]string, len(keys))
+	for i, key := range keys {
+		names[i] = key.StringID()
 	}
 	return names, nil
 }
@@ -966,7 +967,7 @@ func findReferencingGroups(ctx context.Context, groupName string) (stringset.Set
 	return names, nil
 }
 
-// UpdateAuthGroup updates the given auth group.
+// UpdateAuthGroup updates the given AuthGroup.
 // The ID of the AuthGroup is used to determine which group to update.
 // The field mask determines which fields of the AuthGroup will be updated.
 // If the field mask is nil, all fields will be updated.
@@ -979,7 +980,7 @@ func findReferencingGroups(ctx context.Context, groupName string) (stringset.Set
 //	ErrPermissionDenied if the caller is not allowed to update the group.
 //	ErrConcurrentModification if the provided etag is not up-to-date.
 //	Annotated error for other errors.
-func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fieldmaskpb.FieldMask, etag string, fromExternal bool, historicalComment string, dryRun bool) (*AuthGroup, error) {
+func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fieldmaskpb.FieldMask, etag, historicalComment string, dryRun bool) (*AuthGroup, error) {
 	// A nil updateMask means we should update all fields.
 	// If updateable fields are added to AuthGroup in future, they need to be
 	// added to the below list.
@@ -996,7 +997,7 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 	}
 
 	// External groups cannot be manually updated.
-	if IsExternalAuthGroupName(groupUpdate.ID) && !fromExternal {
+	if IsExternalAuthGroupName(groupUpdate.ID) {
 		return nil, errors.Annotate(ErrPermissionDenied, "cannot update external group").Err()
 	}
 
@@ -1032,12 +1033,7 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 		if err != nil {
 			return err
 		}
-		if fromExternal {
-			// Permissions check happens at ingestTarball.
-			ok = true
-		} else {
-			ok, err = auth.IsMember(ctx, AdminGroup, authGroup.Owners)
-		}
+		ok, err = auth.IsMember(ctx, AdminGroup, authGroup.Owners)
 		if err != nil {
 			return errors.Annotate(err, "permission check failed").Err()
 		}
@@ -1052,13 +1048,24 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 		}
 
 		// Update fields according to the mask.
+		updated := false
 		for _, field := range updateMask.GetPaths() {
 			switch field {
 			case "members":
-				authGroup.Members = groupUpdate.Members
+				if !slices.Equal(authGroup.Members, groupUpdate.Members) {
+					authGroup.Members = groupUpdate.Members
+					updated = true
+				}
 			case "globs":
-				authGroup.Globs = groupUpdate.Globs
+				if !slices.Equal(authGroup.Globs, groupUpdate.Globs) {
+					authGroup.Globs = groupUpdate.Globs
+					updated = true
+				}
 			case "nested":
+				if slices.Equal(authGroup.Nested, groupUpdate.Nested) {
+					continue
+				}
+
 				// Check that any new groups being added exist.
 				addingNestedGroups := stringset.NewFromSlice(groupUpdate.Nested...)
 				addingNestedGroups.DelAll(authGroup.Nested)
@@ -1066,6 +1073,7 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 					return err
 				}
 				authGroup.Nested = groupUpdate.Nested
+				updated = true
 
 				// Check for group dependency cycles given the new nested groups.
 				if cycle, err := findGroupDependencyCycle(ctx, authGroup); err != nil {
@@ -1075,12 +1083,16 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 					return fmt.Errorf("%w: %s", ErrCyclicDependency, cycleStr)
 				}
 			case "description":
-				authGroup.Description = groupUpdate.Description
+				if authGroup.Description != groupUpdate.Description {
+					authGroup.Description = groupUpdate.Description
+					updated = true
+				}
 			case "owners":
 				newOwners := groupUpdate.Owners
 				if newOwners == authGroup.Owners {
 					continue
 				}
+
 				if newOwners == "" {
 					newOwners = AdminGroup
 				}
@@ -1092,9 +1104,16 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 					}
 				}
 				authGroup.Owners = newOwners
+				updated = true
 			default:
 				return errors.Annotate(ErrInvalidArgument, "unknown field: %s", field).Err()
 			}
+		}
+
+		if !updated {
+			// No changes were made; nothing to do.
+			logging.Infof(ctx, "skipping update of AuthGroup %q; already up to date", authGroup.ID)
+			return nil
 		}
 
 		if dryRun {
@@ -1111,7 +1130,7 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 	return authGroup, nil
 }
 
-// DeleteAuthGroup deletes the specified auth group.
+// DeleteAuthGroup deletes the specified AuthGroup.
 //
 // Possible errors:
 //
@@ -1120,14 +1139,14 @@ func UpdateAuthGroup(ctx context.Context, groupUpdate *AuthGroup, updateMask *fi
 //	ErrConcurrentModification if the provided etag is not up-to-date.
 //	ErrReferencedEntity if the group is referenced by another group.
 //	Annotated error for other errors.
-func DeleteAuthGroup(ctx context.Context, groupName string, etag string, external bool, historicalComment string, dryRun bool) error {
+func DeleteAuthGroup(ctx context.Context, groupName string, etag string, historicalComment string, dryRun bool) error {
 	// Disallow deletion of the admin group.
 	if groupName == AdminGroup {
 		return ErrPermissionDenied
 	}
 
 	// External groups cannot be manually deleted.
-	if IsExternalAuthGroupName(groupName) && !external {
+	if IsExternalAuthGroupName(groupName) {
 		return errors.Annotate(ErrPermissionDenied, "cannot delete external group").Err()
 	}
 
@@ -1137,12 +1156,7 @@ func DeleteAuthGroup(ctx context.Context, groupName string, etag string, externa
 		if err != nil {
 			return err
 		}
-		var ok bool
-		if external {
-			ok = true
-		} else {
-			ok, err = auth.IsMember(ctx, AdminGroup, authGroup.Owners)
-		}
+		ok, err := auth.IsMember(ctx, AdminGroup, authGroup.Owners)
 		if err != nil {
 			return errors.Annotate(err, "permission check failed").Err()
 		}

@@ -1,4 +1,4 @@
-// Copyright 2019 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,23 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package utils
+// Package configpb contains protos for service-wide configuration data
+// for LUCI Bisection
+package configpb
 
-import (
-	"encoding/base64"
-)
-
-type PubSubMessage struct {
-	Attributes map[string]any `json:"attributes"`
-	Data       string         `json:"data"`
-	MessageID  string         `json:"message_id"`
-}
-
-type PubSubSubscription struct {
-	Message PubSubMessage `json:"message"`
-}
-
-// GetData returns the expanded form of Data (decoded from base64).
-func (m *PubSubSubscription) GetData() ([]byte, error) {
-	return base64.StdEncoding.DecodeString(m.Message.Data)
-}
+//go:generate cproto
