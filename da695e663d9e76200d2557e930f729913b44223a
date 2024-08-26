@@ -16,6 +16,24 @@
       "message": "If I understand this (go/gob-ctl#acls) correctly, GOB doesn\u0027t have ACL on position_ref level. i.e. if the user can access to the repository, they can access all refs?",
       "revId": "da695e663d9e76200d2557e930f729913b44223a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227ccf4f_e6d02d49",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T03:26:31Z",
+      "side": 1,
+      "message": "The documentation for GoB is all over the places.\n\nBut it does appear to support per ref ACL.\nSee https://chromium.googlesource.com/infra/luci/luci-go/+/main/common/proto/gitiles/gitiles.proto#121\n\nAnd https://gerrit-review.googlesource.com/Documentation/access-control.html#_project_access_control_lists",
+      "parentUuid": "fcc72cd5_e2f2c4fe",
+      "revId": "da695e663d9e76200d2557e930f729913b44223a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

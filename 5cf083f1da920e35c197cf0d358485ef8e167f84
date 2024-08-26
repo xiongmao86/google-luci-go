@@ -139,6 +139,24 @@
       ],
       "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba943fd_5929e34c",
+        "filename": "source_index/rpc/source_index_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T03:26:31Z",
+      "side": 1,
+      "message": "good catch. Fixed.",
+      "parentUuid": "22aad3d8_1be051c6",
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
