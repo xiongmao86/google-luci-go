@@ -16,6 +16,24 @@
       "message": "Thinking more about this - should we retry with a plan text summary in this case?  Or can we just detect that the summary is too long when we convert it to HTML and use plain text instead?  This would be a much better user experience than omitting it entirely and putting a warning in a hard to find location.",
       "revId": "1fcf9739e37aedeb20361f5c544fefb19227dc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43e7abe_b0d9b18e",
+        "filename": "milo/ui/src/testing_tools/resultdb_reporter/resultdb_reporter.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T23:43:29Z",
+      "side": 1,
+      "message": "SGTM. Let me do this in a follow up Cl.\nIt seems like ansi-tag support on gerrit will take a while given the hesitancy around adding dependencies. Uploading plain text is a good enough intermediate solution.",
+      "parentUuid": "f9672c10_7f18dd2e",
+      "revId": "1fcf9739e37aedeb20361f5c544fefb19227dc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
