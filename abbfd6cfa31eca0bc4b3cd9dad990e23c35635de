@@ -496,6 +496,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "138038dc_824b923d",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:48:52Z",
+      "side": 1,
+      "message": "I often find it very annoying when I want to re-declare a type defined by a library. This happens for various configs, or when I want to declare something out-of-place for mocking purpose.\n\nAny publicly accessible type should be exported. If they are publicly accessible, they should be treated/exported as such.\n\nThat said, given that this is our own code base and we can always make the changes directly, feel free to leave it as is.",
+      "parentUuid": "a3ddb3e1_ea12ee52",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea6bc6a1_90ab45b3",
         "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/hooks.tsx",
         "patchSetId": 2
