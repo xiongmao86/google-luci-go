@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb3957e_4b552a81",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-26T01:29:34Z",
+      "side": 1,
+      "message": "nits: move this comment to the place where INVALID_ARGUMENT is returned (above L105). This makes it more readable.",
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c52a03_97e785aa",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-26T01:29:34Z",
+      "side": 1,
+      "message": "Q: why check `ShouldIndexRepo` instead of `ShouldIndexRef` here?",
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f312e4_bcaecd98",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-26T01:29:34Z",
+      "side": 1,
+      "message": "Q: In what circumstance this NOT_FOUND error would happen? \nDo we backfill the `commits` table for commits before the source index project has been set up?",
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
