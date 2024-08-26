@@ -1,0 +1,556 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bee1c3_92c6b9a1",
+        "filename": "milo/ui/src/analysis/hooks/bached_clusters_client/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "`@analysis/hooks/bached_clusters_client`\nonly export a single context/hook. It\u0027s not helpful to wrap everything in `@analysis/hooks/bached_clusters_client/context`\n\nAlso I just noticed there\u0027s a typo in the package name. Please rename it to `@analysis/hooks/batched_clusters_client`",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3275f11a_ced1d0ca",
+        "filename": "milo/ui/src/build/components/build_table/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "Likewise, `@/build/components/build_table/context` only has a single file.\nI don\u0027t think it\u0027s very useful to wrap in behind a `@/build/components/build_table/context/context`",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7850cf9_54bc694f",
+        "filename": "milo/ui/src/build/components/builder_table/builder_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "import from `\u0027./context\u0027` instead?",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead3916e_d8c8dc44",
+        "filename": "milo/ui/src/build/components/builder_table/recent_builds.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise, import from \u0027./context\u0027 instead?",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 65
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b235799d_e074eed8",
+        "filename": "milo/ui/src/build/legacy/build_page/blamelist_tab/blamelist_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92020027_e53aabc7",
+        "filename": "milo/ui/src/build/legacy/build_page/build_id_bar/build_id_bar.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 22,
+        "startChar": 37,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5395918_e4608782",
+        "filename": "milo/ui/src/build/legacy/build_page/build_id_bar/build_id_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 43
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887a78ba_81dd648b",
+        "filename": "milo/ui/src/common/components/timeline/context/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "nit: export this given that it\u0027s now used by another file.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836401a9_d476f21d",
+        "filename": "milo/ui/src/common/components/timeline/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "optional:\n\nexport the type of the value being provided (e.g. TimelineConfig)\n\nAll other similar comments are all optional. We can do it later when they are used.",
+      "range": {
+        "startLine": 16,
+        "startChar": 43,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f6d8de_d76cd05f",
+        "filename": "milo/ui/src/generic_libs/components/queued_sticky/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "nit: OffsetsCtx and SizeRecorderCtx does not need to be exported.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b014c68_32bc5f61",
+        "filename": "milo/ui/src/generic_libs/components/routed_tabs/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "the type of the value being provided should also be exported, given that their are used by files outside of this module (though typescript type inference).",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6243b13_4ec1b1e1",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "maybe rename this export to indicate that it\u0027s for testing purpose only?\n\nAlso we need to export the type of the context value.",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857795c1_8ca134f7",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "like wise, export the value type.",
+      "range": {
+        "startLine": 16,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13963426_c3c03089",
+        "filename": "milo/ui/src/test_verdict/components/changepoint_table/body.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127ab41f_5aea2d75",
+        "filename": "milo/ui/src/test_verdict/components/changepoint_table/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise, export the value types",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56c8c94_cdf63b67",
+        "filename": "milo/ui/src/test_verdict/components/changepoint_table/row/segment_span.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 29,
+        "startChar": 48,
+        "endLine": 29,
+        "endChar": 66
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f5b267_e1954fe8",
+        "filename": "milo/ui/src/test_verdict/components/changepoint_table/row/start_point_span.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 27,
+        "startChar": 48,
+        "endLine": 27,
+        "endChar": 66
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aecf0e86_8471ab90",
+        "filename": "milo/ui/src/test_verdict/components/changepoint_table/side_panel.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455e5f71_1f30683c",
+        "filename": "milo/ui/src/test_verdict/components/changepoint_table/top_axis.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4899e763_d817a3d4",
+        "filename": "milo/ui/src/test_verdict/components/changepoint_table/top_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949fb029_6bd4107f",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise, export context value type",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ebf462_3f1a26bd",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/context/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f515a9db_bc8a4701",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/testing_tools/fake_context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "test",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c6b45d_14d4b7bf",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/testing_tools/fake_context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T06:03:48Z",
+      "side": 1,
+      "message": "disable the rule in `.eslintrc.js` for all test files",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "revId": "abbfd6cfa31eca0bc4b3cd9dad990e23c35635de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
