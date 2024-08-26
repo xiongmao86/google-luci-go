@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7317164b_574a1b46",
+        "filename": "common/tsmon/distribution/bucketer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-26T17:31:01Z",
+      "side": 1,
+      "message": "Done\n\nNumber of buckets can be 0 though, it would mean 2 buckets",
+      "parentUuid": "ebfca0d3_e257bc3f",
+      "range": {
+        "startLine": 74,
+        "startChar": 36,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "e9db0afdd20ee4cd2b051d98c9cd756e59b2db18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2307af40_630981da",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-26T17:10:55Z",
       "side": 1,
       "message": "delete?",
+      "range": {
+        "startLine": 67,
+        "startChar": 33,
+        "endLine": 67,
+        "endChar": 74
+      },
+      "revId": "e9db0afdd20ee4cd2b051d98c9cd756e59b2db18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eeed775_87fa58eb",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-26T17:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2307af40_630981da",
       "range": {
         "startLine": 67,
         "startChar": 33,
