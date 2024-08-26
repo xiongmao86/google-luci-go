@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9672c10_7f18dd2e",
+        "filename": "milo/ui/src/testing_tools/resultdb_reporter/resultdb_reporter.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-26T23:39:00Z",
+      "side": 1,
+      "message": "Thinking more about this - should we retry with a plan text summary in this case?  Or can we just detect that the summary is too long when we convert it to HTML and use plain text instead?  This would be a much better user experience than omitting it entirely and putting a warning in a hard to find location.",
+      "revId": "1fcf9739e37aedeb20361f5c544fefb19227dc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
