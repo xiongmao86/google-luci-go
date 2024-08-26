@@ -104,6 +104,41 @@
       "parentUuid": "56f312e4_bcaecd98",
       "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22aad3d8_1be051c6",
+        "filename": "source_index/rpc/source_index_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-26T03:09:56Z",
+      "side": 1,
+      "message": "Is this assertion comparing the same local variable?",
+      "fixSuggestions": [
+        {
+          "fixId": "6ea25a5a_925a516c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/rpc/source_index_test.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tassert.That(t, host, should.Equal(publicRepository))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
