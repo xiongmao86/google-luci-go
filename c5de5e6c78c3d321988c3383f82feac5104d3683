@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb80fe0_a22d134a",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T02:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1551d50b_251f4455",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "c5de5e6c78c3d321988c3383f82feac5104d3683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a04443d2_730449df",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-26T02:20:57Z",
       "side": 1,
       "message": "path",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "c5de5e6c78c3d321988c3383f82feac5104d3683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f7caf5_80a381a9",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T02:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04443d2_730449df",
       "range": {
         "startLine": 19,
         "startChar": 26,
