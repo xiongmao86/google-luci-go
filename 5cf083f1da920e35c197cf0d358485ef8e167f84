@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e2ec63_6317e896",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T02:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb3957e_4b552a81",
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14c52a03_97e785aa",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "413afe07_7461015d",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T02:13:20Z",
+      "side": 1,
+      "message": "This is because position_ref is just an arbitrary string.\nIt does not necessarily match the ref where the commit is ingested from.\nAdded this to the comment above.",
+      "parentUuid": "14c52a03_97e785aa",
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f312e4_bcaecd98",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-08-26T01:29:34Z",
       "side": 1,
       "message": "Q: In what circumstance this NOT_FOUND error would happen? \nDo we backfill the `commits` table for commits before the source index project has been set up?",
+      "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953d3fb8_daf4b182",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-26T02:13:20Z",
+      "side": 1,
+      "message": "It happens when the caller specifies a commit position that is larger than the current largest position (e.g. 9999999999 when there are only 1000 commits in a position ref).\nOr when the caller specifies a position_ref that don\u0027t exist.",
+      "parentUuid": "56f312e4_bcaecd98",
       "revId": "5cf083f1da920e35c197cf0d358485ef8e167f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
