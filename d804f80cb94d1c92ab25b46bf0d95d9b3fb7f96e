@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264384c9_76bc13be",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-26T16:13:01Z",
+      "side": 1,
+      "message": "need to pass `auth.WithScopes(gitiles.OAuthScope)`: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/scheduler/appengine/task/gitiles/gitiles.go;l\u003d363?q\u003d%22auth.WithScopes%22\u0026ss\u003dchromium\n\nThe default scope is userinfo.email which is insufficient for gitiles.",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "d804f80cb94d1c92ab25b46bf0d95d9b3fb7f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
