@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfca0d3_e257bc3f",
+        "filename": "common/tsmon/distribution/bucketer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-08-26T17:10:55Z",
+      "side": 1,
+      "message": "nit; I\u0027d remove \"strictly\" for the repeated pattern.\n- growthFactor must be \u003e 1\n- \\# of buckets must be \u003e 1\n- scale must be \u003e 0.",
+      "range": {
+        "startLine": 74,
+        "startChar": 36,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "e9db0afdd20ee4cd2b051d98c9cd756e59b2db18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2307af40_630981da",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-08-26T17:10:55Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 67,
+        "startChar": 33,
+        "endLine": 67,
+        "endChar": 74
+      },
+      "revId": "e9db0afdd20ee4cd2b051d98c9cd756e59b2db18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
