@@ -23,7 +23,7 @@ import {
   useDefaultExpanded,
   useSetDefaultExpanded,
   useSetRowExpanded,
-} from '../context/context';
+} from '../context';
 
 export function GerritChangesHeadCell() {
   const defaultExpanded = useDefaultExpanded();

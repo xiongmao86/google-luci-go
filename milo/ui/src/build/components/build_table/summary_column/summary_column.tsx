@@ -25,7 +25,7 @@ import {
   useDefaultExpanded,
   useSetDefaultExpanded,
   useSetRowExpanded,
-} from '../context/context';
+} from '../context';
 
 export function SummaryHeadCell() {
   const defaultExpanded = useDefaultExpanded();

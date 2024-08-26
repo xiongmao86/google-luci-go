@@ -16,7 +16,7 @@ import { Table } from '@mui/material';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { useLatest } from 'react-use';
 
-import { DefaultExpandedProvider, SetDefaultExpandedProvider } from './context/context';
+import { DefaultExpandedProvider, SetDefaultExpandedProvider } from './context';
 
 export interface BuildTableProps {
   readonly initDefaultExpanded?: boolean;

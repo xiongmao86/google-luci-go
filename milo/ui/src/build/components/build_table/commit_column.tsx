@@ -17,7 +17,7 @@ import { TableCell } from '@mui/material';
 import { getAssociatedGitilesCommit } from '@/build/tools/build_utils';
 import { CommitLink } from '@/gitiles/components/commit_link';
 
-import { useBuild } from './context/context';
+import { useBuild } from './context';
 
 export function CommitHeadCell() {
   return <TableCell width="1px">Commit</TableCell>;

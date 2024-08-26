@@ -23,12 +23,12 @@ import { BuildTable } from '../build_table';
 import { BuildTableBody } from '../build_table_body';
 import { BuildTableHead } from '../build_table_head';
 import { BuildTableRow } from '../build_table_row';
-import { useBuild } from '../context/context';
+import { useBuild } from '../context';
 
 import { SummaryContentCell, SummaryHeadCell } from './summary_column';
 
 jest.mock('../context', () =>
-  self.createSelectiveSpiesFromModule<typeof import('../context/context')>(
+  self.createSelectiveSpiesFromModule<typeof import('../context')>(
     '../context',
     ['useBuild'],
   ),
