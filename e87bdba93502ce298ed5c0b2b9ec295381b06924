@@ -60,6 +60,30 @@
       ],
       "revId": "e87bdba93502ce298ed5c0b2b9ec295381b06924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f869fa_0677deb2",
+        "filename": "source_index/internal/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-27T23:50:42Z",
+      "side": 1,
+      "message": "That\u0027s my naive attempt at restricting the return type from the config to be readonly. Turns out go\u0027s philosophy around unwanted mutations seems to be \"just don\u0027t do it\".\n\nLet me land it as is and address this in a follow up CL.",
+      "parentUuid": "22c2528b_fb3ede9b",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "e87bdba93502ce298ed5c0b2b9ec295381b06924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

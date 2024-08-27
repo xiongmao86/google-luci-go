@@ -22,6 +22,30 @@
       },
       "revId": "82ab2576f25c7ae82646e8edbdf1ce1685265d06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a28357a_b38c8579",
+        "filename": "source_index/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-27T23:50:42Z",
+      "side": 0,
+      "message": "Reversed this comment change and wrapped regexes in ^ and $",
+      "parentUuid": "928b353e_4858ffd2",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "82ab2576f25c7ae82646e8edbdf1ce1685265d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
