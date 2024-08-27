@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f414385f_2df248ef",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-27T02:03:47Z",
+      "side": 1,
+      "message": "errors.Reason(\"unsupported file type: %s, artifactID).Err() is more canoncial",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cdd4b364_b0a2d708",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/artifact_line.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.Reason(\"unsupported file type: %s\", artifactID).Err()\n"
+            },
+            {
+              "path": "resultdb/internal/artifacts/artifact_line.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.Reason(\"first file line content exceeds maximum size limit: %d bytes\", maxBytes).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e7335841bf54d702b85bd8851de918b3b028d761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
