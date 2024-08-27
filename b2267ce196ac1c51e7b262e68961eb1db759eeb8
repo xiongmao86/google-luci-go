@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b3fef7_31a327a7",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-27T06:06:37Z",
+      "side": 1,
+      "message": "optional/naming: has_lines / is_text ?",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a9d4b398_d7a42f47",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/proto/v1/artifact.proto",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  bool is_text \u003d 11;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b2267ce196ac1c51e7b262e68961eb1db759eeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
