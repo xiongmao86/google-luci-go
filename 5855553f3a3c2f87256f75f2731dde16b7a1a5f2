@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure it is necessary. It was necessary in Python to cross from Python to Go. But if the cancelation happens in Go, we can just directly call RBE and skip the task queue. Depends on how the cancelation is implemented.",
       "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05f0375_0663c10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-27T00:22:18Z",
+      "side": 1,
+      "message": "I think using a cloud task is still good because if cancelling RBE reservation ever fails we could just retry it instead of retrying the whole cancellation.",
+      "parentUuid": "3cf356c7_367a8e14",
+      "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
