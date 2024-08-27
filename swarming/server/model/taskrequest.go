@@ -777,3 +777,11 @@ func (p EnvPrefixes) ToProto() []*apipb.StringListPair {
 func NewTaskRequestID(ctx context.Context) int64 {
 	panic("not implemented")
 }
+
+func getChildTaskRequestKeys(ctx context.Context, parentTaskID string) ([]*datastore.Key, error) {
+	parentRunID := ConvertTaskID(parentTaskID, AsRunResult)
+	q := datastore.NewQuery("TaskRequest").Eq("parent_task_id", parentRunID).KeysOnly(true)
+	var children []*datastore.Key
+	err := datastore.GetAll(ctx, q, &children)
+	return children, err
+}

@@ -113,6 +113,23 @@ func TaskIDToRequestKey(ctx context.Context, taskID string) (*datastore.Key, err
 	return datastore.NewKey(ctx, "TaskRequest", "", num^taskRequestIDMask, nil), nil
 }
 
+// ConvertTaskID converts a task id to its variant.
+//
+// Supports converting a task request id to a task run id and vice versa.
+//
+// It doesn't validate the task id. To validate, use `TaskIDToRequestKey` then
+// `RequestKeyToTaskID`.
+func ConvertTaskID(taskID string, variant TaskIDVariant) string {
+	switch variant {
+	case AsRequest:
+		return fmt.Sprintf("%s0", taskID[:len(taskID)-1])
+	case AsRunResult:
+		return fmt.Sprintf("%s1", taskID[:len(taskID)-1])
+	default:
+		panic(fmt.Sprintf("invalid variant %d", variant))
+	}
+}
+
 // TimestampToRequestKey converts a timestamp to a request key.
 //
 // Note that this function does NOT accept a task id. This functions is
