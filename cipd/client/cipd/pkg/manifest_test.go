@@ -33,17 +33,31 @@ func TestReadManifest(t *testing.T) {
 
 	ftt.Run("ReadManifest can read valid manifest", t, func(t *ftt.Test) {
 		manifest, err := ReadManifest(strings.NewReader(goodManifest))
+		assert.Loosely(t, err, should.BeNil)
 		assert.Loosely(t, manifest, should.Resemble(Manifest{
 			FormatVersion: "1",
 			PackageName:   "package/name",
 		}))
-		assert.Loosely(t, err, should.BeNil)
 	})
 
 	ftt.Run("ReadManifest rejects invalid manifest", t, func(t *ftt.Test) {
 		manifest, err := ReadManifest(strings.NewReader("I'm not a manifest"))
-		assert.Loosely(t, manifest, should.Resemble(Manifest{}))
 		assert.Loosely(t, err, should.NotBeNil)
+		assert.Loosely(t, manifest, should.Resemble(Manifest{}))
+	})
+
+	ftt.Run("ReadManifest rejects too-new manifest", t, func(t *ftt.Test) {
+		_, err := ReadManifest(strings.NewReader(`{
+			"format_version": "2"
+		}`))
+		assert.Loosely(t, err, should.ErrLike("newer version"))
+	})
+
+	ftt.Run("ReadManifest allows same-version manifest", t, func(t *ftt.Test) {
+		_, err := ReadManifest(strings.NewReader(`{
+			"format_version": "2"
+		}`))
+		assert.Loosely(t, err, should.ErrLike("newer version"))
 	})
 
 	ftt.Run("WriteManifest works", t, func(t *ftt.Test) {
