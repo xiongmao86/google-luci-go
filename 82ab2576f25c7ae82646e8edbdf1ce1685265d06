@@ -60,6 +60,30 @@
       ],
       "revId": "82ab2576f25c7ae82646e8edbdf1ce1685265d06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5283272d_0f7fcfa1",
+        "filename": "source_index/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-27T23:33:35Z",
+      "side": 1,
+      "message": "Oops. Fixed.\nI do agree with the style choice. Just didn\u0027t think about this when I copied the error lines around",
+      "parentUuid": "fae0acfd_f801c86b",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "82ab2576f25c7ae82646e8edbdf1ce1685265d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
