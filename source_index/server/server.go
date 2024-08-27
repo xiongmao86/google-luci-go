@@ -64,9 +64,11 @@ func RegisterPRPCHandlers(srv *luciserver.Server) error {
 	return nil
 }
 
-// RegisterCrons registers cron handlers.
-func RegisterCrons(srv *luciserver.Server) error {
-	cron.RegisterHandler("update-config", config.Update)
+// RegisterCronHandlers registers cron handlers.
+func RegisterCronHandlers(srv *luciserver.Server) error {
+	if err := config.RegisterCronHandlers(srv); err != nil {
+		return errors.Annotate(err, "failed to register config cron handlers").Err()
+	}
 	return nil
 }
 
