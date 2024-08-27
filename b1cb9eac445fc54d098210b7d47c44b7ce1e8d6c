@@ -106,6 +106,24 @@
       "parentUuid": "1e8bf7d2_9dd81f4a",
       "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9e0c33_95ef896f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-27T02:36:13Z",
+      "side": 1,
+      "message": "Build Recipes Tester is using luciexe host e.g. `Setting $CIPD_CACHE_DIR to \"/b/s/w/ir/x/hc/cipd_cache\"` is different from `Setting $CIPD_CACHE_DIR to \"/b/s/w/ir/cache/cipd_cache\"` though it may not be obvious enough (hmm...also why CIPD_CACHE_DIR changed...).\n\nMac is indeed using the old implementation. Not sure what\u0027s happening here but sorry for the confusion.\n\nI will add a log to indicate exactly which one we are using so we don\u0027t have to rely on implementation detail for differentiation. The log from them are fairly similar.",
+      "parentUuid": "69ca65e4_952e7ba1",
+      "revId": "b1cb9eac445fc54d098210b7d47c44b7ce1e8d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
