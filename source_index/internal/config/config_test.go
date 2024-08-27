@@ -43,6 +43,9 @@ func TestConfig(t *testing.T) {
 			// Match regex.
 			assert.That(t, cfg.ShouldIndexRef("chromium.googlesource.com", "chromium/src", "refs/branch-heads/release-101"), should.BeTrue)
 
+			// Match regex but not an indexable ref.
+			assert.That(t, cfg.ShouldIndexRef("chromium.googlesource.com", "chromium/src", "refs/arbitrary/release-101"), should.BeFalse)
+
 			// Match another regex.
 			assert.That(t, cfg.ShouldIndexRef("chromium.googlesource.com", "chromium/src", "refs/heads/main"), should.BeTrue)
 
