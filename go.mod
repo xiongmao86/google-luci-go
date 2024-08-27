@@ -156,6 +156,6 @@ require (
 	go.einride.tech/aip v0.67.1 // indirect
 	go.opencensus.io v0.24.0 // indirect
 	go.opentelemetry.io/otel/sdk/metric v1.28.0 // indirect
-	golang.org/x/mod v0.20.0 // indirect
+	golang.org/x/mod v0.20.0
 	golang.org/x/xerrors v0.0.0-20231012003039-104605ab7028 // indirect
 )

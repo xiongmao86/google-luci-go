@@ -15,6 +15,7 @@
 package pkg
 
 import (
+	"bufio"
 	"encoding/json"
 	"io"
 
@@ -31,8 +32,14 @@ const (
 	ManifestName = ServiceDir + "/manifest.json"
 
 	// ManifestFormatVersion is a version to write to the manifest file.
-	ManifestFormatVersion = "1.1"
+	ManifestFormatVersion  = "1.1"
+	ManifestFormatVersionV = "v" + ManifestFormatVersion
 )
+
+var parsers = map[string]func(r io.Reader) (*Manifest, error){
+	"1":   parseManifestV1,
+	"1.1": parseManifestV1,
+}
 
 // Manifest defines structure of manifest.json file.
 type Manifest struct {
@@ -103,15 +110,22 @@ type VersionFile struct {
 
 // ReadManifest reads and decodes manifest JSON from io.Reader.
 func ReadManifest(r io.Reader) (Manifest, error) {
-	blob, err := io.ReadAll(r)
+	buf := bufio.NewReader(r)
+	vers, err := detectFormat(buf)
 	if err != nil {
-		return Manifest{}, errors.Annotate(err, "reading manifest file").Tag(cipderr.IO).Err()
+		return Manifest{}, err
 	}
-	var manifest Manifest
-	if err := json.Unmarshal(blob, &manifest); err != nil {
-		return Manifest{}, errors.Annotate(err, "parsing manifest").Tag(cipderr.BadArgument).Err()
+	parser, ok := parsers[vers]
+	if !ok {
+		return Manifest{}, errors.Reason(
+			"cannot parse manifest version %q - update `cipd` to a newer version.", vers).Err()
 	}
-	return manifest, nil
+
+	manifest, err := parser(buf)
+	if err != nil {
+		return Manifest{}, errors.Annotate(err, "parsing manifest version %q", vers).Err()
+	}
+	return *manifest, nil
 }
 
 // WriteManifest encodes and writes manifest JSON to io.Writer.
