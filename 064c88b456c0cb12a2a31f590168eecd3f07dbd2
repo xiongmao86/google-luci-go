@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895f4777_4d40684d",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-27T18:34:08Z",
+      "side": 1,
+      "message": "del, they soon will be submitted from the Go side as well",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "064c88b456c0cb12a2a31f590168eecd3f07dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
