@@ -91,6 +91,54 @@
       ],
       "revId": "e7335841bf54d702b85bd8851de918b3b028d761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c23edef_dc32857d",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-27T02:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f414385f_2df248ef",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "e7335841bf54d702b85bd8851de918b3b028d761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8554c9e1_e42205b5",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-27T02:19:03Z",
+      "side": 1,
+      "message": "content type is not always set, so using artifact id might gives a better indication. I might just add both.",
+      "parentUuid": "ee09baab_7393e760",
+      "range": {
+        "startLine": 48,
+        "startChar": 66,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "e7335841bf54d702b85bd8851de918b3b028d761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
