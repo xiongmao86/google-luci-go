@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2d4788_8f20d2a6",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-27T19:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba79f9e6_2e83a1c1",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "0de6d4c1be7cec0e7feceb206c1e3de5349c19ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af9990f1_2d176e9a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-27T18:52:37Z",
       "side": 1,
       "message": "This math is somewhat confusing because 100 has 3 different meanings per comments (100ms as lower end of the range though it is not actually relevant, 100s as upper end of the range, and also 100 as a scale factor).\n\nHow about\n\n```\nconst (\n  buckets \u003d 100\n  scaleFactor \u003d 100.0\n)\n\ndistribution.GeometricBucketerWithScale(\n  math.Pow(float64((100*time.Second).Milliseconds()/scaleFactor), 1.0/buckets), \n  buckets, \n  scaleFactor,\n)\n```\n\n?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 129
+      },
+      "revId": "0de6d4c1be7cec0e7feceb206c1e3de5349c19ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d09f623_03cdad25",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-27T19:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9990f1_2d176e9a",
       "range": {
         "startLine": 38,
         "startChar": 2,
