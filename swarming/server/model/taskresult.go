@@ -1143,3 +1143,28 @@ func FilterTasksByState(q *datastore.Query, state apipb.StateQuery, splitMode Sp
 	}
 	return []*datastore.Query{q}, splitMode
 }
+
+// GetChildTaskResultSummaries gets the child TaskResultSummary entities of a task.
+func GetChildTaskResultSummaries(ctx context.Context, parentTaskID string) ([]*TaskResultSummary, error) {
+	childReqKeys, err := getChildTaskRequestKeys(ctx, parentTaskID)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get child request keys for parent %s", parentTaskID).Err()
+	}
+
+	toGet := make([]any, len(childReqKeys))
+	for i, key := range childReqKeys {
+		toGet[i] = &TaskResultSummary{
+			Key: key,
+		}
+	}
+
+	if err := datastore.Get(ctx, toGet); err != nil {
+		return nil, errors.Annotate(err, "failed to get child result summary for parent %s", parentTaskID).Err()
+	}
+
+	childRes := make([]*TaskResultSummary, len(toGet))
+	for i, ent := range toGet {
+		childRes[i] = ent.(*TaskResultSummary)
+	}
+	return childRes, nil
+}

@@ -18,6 +18,8 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"fmt"
+	"sort"
 	"testing"
 	"time"
 
@@ -1010,4 +1012,40 @@ func TestTaskResultSummaryQueries(t *testing.T) {
 				"ORDER BY `__key__`",
 		))
 	})
+}
+
+func TestGetChildTaskResultSummaries(t *testing.T) {
+	t.Parallel()
+	ctx := memory.Use(context.Background())
+	datastore.GetTestable(ctx).AutoIndex(true)
+	datastore.GetTestable(ctx).Consistent(true)
+
+	parentTaskID := "65aba3a3e6b99310"
+	parentReqKey, _ := TaskIDToRequestKey(ctx, parentTaskID)
+	parentRunID := RequestKeyToTaskID(parentReqKey, AsRunResult)
+
+	childReqKeys := make([]*datastore.Key, 5)
+	var toPut []any
+	for i := range 5 {
+		key, _ := TaskIDToRequestKey(ctx, fmt.Sprintf("65aba3a3e6b0%d00", i))
+		childReqKeys[i] = key
+		toPut = append(toPut, &TaskRequest{
+			Key:          key,
+			ParentTaskID: datastore.NewIndexedNullable(parentRunID),
+		})
+
+		toPut = append(toPut, &TaskResultSummary{
+			Key: TaskResultSummaryKey(ctx, key),
+		})
+	}
+	assert.Loosely(t, datastore.Put(ctx, toPut), should.BeNil)
+
+	children, err := GetChildTaskResultSummaries(ctx, parentTaskID)
+	assert.Loosely(t, err, should.BeNil)
+	actualReqKeys := make([]*datastore.Key, 5)
+	for i, child := range children {
+		actualReqKeys[i] = child.Key
+	}
+	sort.Slice(actualReqKeys, func(i, j int) bool { return actualReqKeys[i].IntID() > actualReqKeys[j].IntID() })
+	assert.Loosely(t, actualReqKeys, should.Match(childReqKeys))
 }

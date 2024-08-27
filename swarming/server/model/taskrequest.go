@@ -25,6 +25,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
@@ -776,4 +777,16 @@ func (p EnvPrefixes) ToProto() []*apipb.StringListPair {
 // NewTaskRequestID generates an ID for a new task.
 func NewTaskRequestID(ctx context.Context) int64 {
 	panic("not implemented")
+}
+
+func getChildTaskRequestKeys(ctx context.Context, parentTaskID string) ([]*datastore.Key, error) {
+	trKey, err := TaskIDToRequestKey(ctx, parentTaskID)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get request key for task id %s", parentTaskID).Err()
+	}
+	parentRunID := RequestKeyToTaskID(trKey, AsRunResult)
+	q := datastore.NewQuery("TaskRequest").Eq("parent_task_id", parentRunID).KeysOnly(true)
+	var children []*datastore.Key
+	err = datastore.GetAll(ctx, q, &children)
+	return children, err
 }
