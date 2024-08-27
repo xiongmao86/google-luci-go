@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a879bf_a66be196",
+        "filename": "swarming/proto/internals/rbe.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-27T00:55:49Z",
+      "side": 1,
+      "message": "Ah I kept forgetting about this... https://crrev.com/c/5814912",
+      "parentUuid": "4f1e3f64_b21b817d",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 39
+      },
+      "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9f08d7b_956e6632",
@@ -90,6 +114,30 @@
       "writtenOn": "2024-08-27T00:25:59Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 53
+      },
+      "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152ab072_7942ae5f",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-27T00:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f08d7b_956e6632",
       "range": {
         "startLine": 65,
         "startChar": 0,
