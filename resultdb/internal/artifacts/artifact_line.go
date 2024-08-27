@@ -45,7 +45,7 @@ func ToLogLines(artifactID string, contentType string, content []byte, year, max
 	isSupported := isLogSupportedArtifact(artifactID, contentType)
 
 	if !isSupported {
-		return nil, errors.New("unsupported file type")
+		return nil, errors.New(fmt.Sprintf("unsupported file type: %s", artifactID))
 	}
 
 	linesContent := bytes.Split(content, []byte("\n"))
