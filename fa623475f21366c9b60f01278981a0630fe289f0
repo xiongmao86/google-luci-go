@@ -34,6 +34,24 @@
       "parentUuid": "0a766169_9e3f592e",
       "revId": "fa623475f21366c9b60f01278981a0630fe289f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d839b6d_9f272b9b",
+        "filename": "tree_status/internal/perms/perm_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-27T04:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0ed30c_a4857fea",
+      "revId": "fa623475f21366c9b60f01278981a0630fe289f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
