@@ -20,9 +20,10 @@ details on the presubmit API built into depot_tools.
 
 import os
 import re
-import sys
 
 USE_PYTHON3 = True
+
+PRESUBMIT_VERSION = '2.0.0'
 
 # Note that the URL http://www.apache.org/licenses/LICENSE-2.0
 # is not indented.
@@ -134,33 +135,71 @@ def CheckGoogleapisInSync(input_api, output_api):
   ])
 
 
-def CommonChecks(input_api, output_api):
+
+def CheckProtoDirectory(input_api, output_api):
+  """CheckProtoDirectory tries to ensure that directories which contain proto
+  files in this repo adhere to best practices:
+
+    * Proto directories only contain .proto and generated .pb.go files (and
+      gen.go to implement `go:generate`).
+    * Proto directories do not contain svcdec generated files (b/358119230).
+
+  Failure to adhere to these makes these directories much more difficult to
+  import into Google's internal source repo.
+
+  If your directory is not a new one, you can add it to
+  CHECK_PROTO_DIR_ALLOWLIST to transform the error into a warning.
+  """
+  # Slash-delimited paths which are relative to this directory.
+  #
+  # Paths here will result in a CheckProtoDirectory presubmit warning rather than
+  # a presubmit error.
+  CHECK_PROTO_DIR_ALLOWLIST = set([
+    "buildbucket/proto",
+  ])
+
+  dirs = set(
+      input_api.os_path.dirname(af.LocalPath())
+      for af in input_api.AffectedFiles()
+      if af.LocalPath().endswith('.proto')
+  )
   results = []
-  results.extend(
-    input_api.canned_checks.CheckChangeHasNoStrayWhitespace(
-      input_api, output_api,
-      source_file_filter=source_file_filter(input_api)))
-  results.extend(
-    input_api.canned_checks.CheckLicense(
-      input_api, output_api, header(input_api),
-      source_file_filter=source_file_filter(input_api)))
-  if os.environ.get('GO111MODULE') != 'off':
-    results.extend(CheckGoModTidy(input_api, output_api))
-  results.extend(CheckGoLinterConfigs(input_api, output_api))
-  results.extend(CheckGoogleapisInSync(input_api, output_api))
+  for dpath in dirs:
+    extra_files = [
+      fname for fname in input_api.os_listdir(dpath)
+      if fname != 'gen.go' and not fname.endswith('.pb.go')
+    ]
+    if extra_files:
+      cls = output_api.PresubmitError
+      if dpath.replace('\\', '/') in CHECK_PROTO_DIR_ALLOWLIST:
+        cls = output_api.PresubmitPromptWarning
+
+      results.append(
+          cls(
+              f'directory with protos {dpath!r} contains non-pb.go files.'
+              ' See PRESUBMIT.py:CheckProtoDirectory for details.'
+          ))
+
+      if any(name.endswith('_dec.go') for name in extra_files):
+        results.append(
+            cls(
+                f'directory {dpath!r} contains `svcdec` generated files.'
+                ' See b/358119230 for details.'
+            ))
+
   return results
 
 
-def CheckChangeOnUpload(input_api, output_api):
-  return CommonChecks(input_api, output_api)
+def CheckChangeHasDescription(input_api, output_api):
+  return input_api.canned_checks.CheckChangeHasDescription(
+      input_api, output_api)
 
 
-def CheckChangeOnCommit(input_api, output_api):
-  results = CommonChecks(input_api, output_api)
-  results.extend(input_api.canned_checks.CheckChangeHasDescription(
-      input_api, output_api))
-  results.extend(input_api.canned_checks.CheckDoNotSubmitInDescription(
-      input_api, output_api))
-  results.extend(input_api.canned_checks.CheckDoNotSubmitInFiles(
-      input_api, output_api))
-  return results
+def CheckDoNotSubmitInDescription(input_api, output_api):
+  return input_api.canned_checks.CheckDoNotSubmitInDescription(
+      input_api, output_api)
+
+
+def CheckDoNotSubmitInFiles(input_api, output_api):
+  return input_api.canned_checks.CheckDoNotSubmitInFiles(
+      input_api, output_api)
