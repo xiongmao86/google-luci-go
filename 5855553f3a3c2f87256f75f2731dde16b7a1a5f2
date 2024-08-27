@@ -34,6 +34,70 @@
       "parentUuid": "3cf356c7_367a8e14",
       "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67365894_7ebfe0f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-27T00:25:59Z",
+      "side": 1,
+      "message": "Eh, looks like it will be needed either way to transactionally do the cancelation and datastore update.",
+      "parentUuid": "3cf356c7_367a8e14",
+      "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1e3f64_b21b817d",
+        "filename": "swarming/proto/internals/rbe.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-27T00:25:59Z",
+      "side": 1,
+      "message": "This will be overwritten. This file is a copy of https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/swarming/proto/internals/rbe.proto",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 39
+      },
+      "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f08d7b_956e6632",
+        "filename": "swarming/server/rbe/reservation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-27T00:25:59Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 53
+      },
+      "revId": "5855553f3a3c2f87256f75f2731dde16b7a1a5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
