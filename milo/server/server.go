@@ -140,24 +140,6 @@ func RegisterCrons(srv *server.Server, service *rpc.MiloInternalService) {
 func RegisterFrontend(srv *server.Server) {
 	handlers.Run(srv, "../frontend/templates")
 
-	// TODO(b/349254870): Delete legacy pub/sub handler once migration complete.
-	pubsubMW := router.NewMiddlewareChain(
-		auth.Authenticate(&openid.GoogleIDTokenAuthMethod{
-			AudienceCheck: openid.AudienceMatchesHost,
-		}),
-	)
-	pusherID := identity.Identity(fmt.Sprintf("user:buildbucket-pubsub@%s.iam.gserviceaccount.com", srv.Options.CloudProject))
-
-	// PubSub subscription endpoints.
-	srv.Routes.POST("/push-handlers/buildbucket_v2", pubsubMW, func(ctx *router.Context) {
-		if got := auth.CurrentIdentity(ctx.Request.Context()); got != pusherID {
-			logging.Errorf(ctx.Request.Context(), "Expecting ID token of %q, got %q", pusherID, got)
-			ctx.Writer.WriteHeader(403)
-		} else {
-			buildbucket.PubSubHandlerLegacy(ctx)
-		}
-	})
-
 	httpService := httpservice.HTTPService{
 		Server: srv,
 		GetSettings: func(c context.Context) (*configpb.Settings, error) {
