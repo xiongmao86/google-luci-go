@@ -50,6 +50,47 @@
       ],
       "revId": "e7335841bf54d702b85bd8851de918b3b028d761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee09baab_7393e760",
+        "filename": "resultdb/internal/artifacts/artifact_line.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-27T02:04:23Z",
+      "side": 1,
+      "message": "should this be contentType?",
+      "range": {
+        "startLine": 48,
+        "startChar": 66,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79be81c9_d34e35c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/artifact_line.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.New(fmt.Sprintf(\"unsupported file type: %s\", contentType))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e7335841bf54d702b85bd8851de918b3b028d761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
