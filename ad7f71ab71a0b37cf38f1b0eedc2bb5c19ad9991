@@ -22,6 +22,30 @@
       },
       "revId": "ad7f71ab71a0b37cf38f1b0eedc2bb5c19ad9991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c357ae3e_cd3886ee",
+        "filename": "analysis/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-27T02:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20603e3f_445ed73f",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "ad7f71ab71a0b37cf38f1b0eedc2bb5c19ad9991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
