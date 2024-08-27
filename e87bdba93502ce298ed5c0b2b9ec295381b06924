@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c2528b_fb3ede9b",
+        "filename": "source_index/internal/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-27T23:23:50Z",
+      "side": 1,
+      "message": "1. Generally interfaces to be defined by consumer of a type, not the implementation (see go/go-style/decisions#interfaces) \n2. I thought this interface was to simplify tests faking the config, but now we are returning a concrete type from the interface I am not clear what the benefit is over returning the actual config object?\n\nNote that in other apps, we faked config at a deeper level -- by installing a config proto in the cache. That is another option and may provide slightly greater coverage.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c424b007_595f472b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/config/config.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/config/config.go",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "// shouldIndexRef implements Config.\nfunc (c config) shouldIndexRef(ref string) bool {\n"
+            },
+            {
+              "path": "source_index/internal/config/config.go",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "\treturn slices.ContainsFunc(c.IncludeRefRegexes, func(regexStr string) bool {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e87bdba93502ce298ed5c0b2b9ec295381b06924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

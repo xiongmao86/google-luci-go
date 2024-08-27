@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928b353e_4858ffd2",
+        "filename": "source_index/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-27T23:23:50Z",
+      "side": 0,
+      "message": "Does this need to be flipped, i.e. \"Must be wrapped in ^ and $.\" with the implementation validating this?\nOr should the code now conditionally wrap them if they are not already wrapped?\n\nAllowing regexps that do only match partially may be more error prone...",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "82ab2576f25c7ae82646e8edbdf1ce1685265d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
