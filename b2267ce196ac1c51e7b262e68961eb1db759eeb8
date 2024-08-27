@@ -64,6 +64,30 @@
       },
       "revId": "b2267ce196ac1c51e7b262e68961eb1db759eeb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123c172c_48ffffa1",
+        "filename": "resultdb/proto/v1/artifact.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-27T06:49:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275efeb5_e8098a66",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "b2267ce196ac1c51e7b262e68961eb1db759eeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
