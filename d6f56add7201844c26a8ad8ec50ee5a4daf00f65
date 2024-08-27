@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1800a3a5_4ae75fc1",
+        "filename": "milo/ui/src/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-27T07:09:37Z",
+      "side": 1,
+      "message": "LGTM Code wise.\n\nDesign-wise, tightly coupling a boolean field with an RPC doesn\u0027t seem like a good idea.\n\nWhat do you plan to do if we add more artifact type support?\nLike text-diff, regular image, image-diff, audio, video etc?\n\nDo we only add a flag when there\u0027s a server side processing logic?\nWhat happens if we move the server side process to the client side or the other way around?",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "d6f56add7201844c26a8ad8ec50ee5a4daf00f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
