@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae0acfd_f801c86b",
+        "filename": "source_index/server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-27T23:25:55Z",
+      "side": 1,
+      "message": "optional/style: I\u0027m not a big fan of the \"failed to\" in error annotations due to repetition of \"failed to\" that it generally leads to...",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ced82e09_bf3a74c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/server/server.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"register config cron handlers\").Err()\n"
+            },
+            {
+              "path": "source_index/server/server.go",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"register commit ingester PubSub handlers\").Err()\n"
+            },
+            {
+              "path": "source_index/server/server.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn errors.Annotate(err, \"register commit ingester task queue handlers\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82ab2576f25c7ae82646e8edbdf1ce1685265d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
