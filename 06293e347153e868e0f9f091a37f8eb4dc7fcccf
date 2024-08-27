@@ -34,6 +34,24 @@
       ],
       "revId": "06293e347153e868e0f9f091a37f8eb4dc7fcccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3990d6ff_10c82079",
+        "filename": "milo/ui/src/gitiles/hooks/prpc_client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-27T05:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8ced1d_279bb5fe",
+      "revId": "06293e347153e868e0f9f091a37f8eb4dc7fcccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
