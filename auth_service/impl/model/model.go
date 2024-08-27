@@ -435,6 +435,10 @@ var (
 	ErrInvalidReference = stderrors.New("some referenced groups don't exist")
 	// ErrInvalidIdentity is returned when a referenced identity or glob is invalid.
 	ErrInvalidIdentity = stderrors.New("invalid identity")
+	// ErrProjectIdentityInGroup is returned when a grou has a Project member.
+	ErrProjectIdentityInGroup = stderrors.New(`"project:..." identities aren't allowed in groups`)
+	// ErrProjectGlobInGroup is returned when a group has a Project glob.
+	ErrProjectGlobInGroup = stderrors.New(`"project:..." globs aren't allowed in groups`)
 	// ErrConcurrentModification is returned when an entity is modified by two concurrent operations.
 	ErrConcurrentModification = stderrors.New("concurrent modification")
 	// ErrReferencedEntity is returned when an entity cannot be deleted because it is referenced elsewhere.
@@ -706,7 +710,7 @@ func validateIdentities(ids []string) error {
 			// AuthDB understand them. Many services do an overzealous validation of
 			// AuthDB pushes and totally reject them if AuthDB contains some unrecognized
 			// identity kinds.
-			return errors.New(`"project:..." identities aren't allowed in groups`)
+			return fmt.Errorf("bad identity %q - %w", id, ErrProjectIdentityInGroup)
 		}
 	}
 	return nil
@@ -723,7 +727,7 @@ func validateGlobs(globs []string) error {
 			// AuthDB understand them. Many services do an overzealous validation of
 			// AuthDB pushes and totally reject them if AuthDB contains some unrecognized
 			// identity kinds.
-			return errors.New(`"project:..." globs aren't allowed in groups`)
+			return fmt.Errorf("bad glob %q - %w", glob, ErrProjectGlobInGroup)
 		}
 	}
 	return nil
