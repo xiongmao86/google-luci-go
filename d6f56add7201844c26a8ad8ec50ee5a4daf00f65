@@ -22,6 +22,30 @@
       },
       "revId": "d6f56add7201844c26a8ad8ec50ee5a4daf00f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f079b6_792fe5e7",
+        "filename": "milo/ui/src/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-27T23:59:25Z",
+      "side": 1,
+      "message": "this only reflects that you can call ListArtifactLines with it. I think this is fine as you can determine whether or not a backend can process something based on a flag or a condition.\nTo the consumer, hasLines basically means that it can be split to lines on the backend.",
+      "parentUuid": "1800a3a5_4ae75fc1",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "d6f56add7201844c26a8ad8ec50ee5a4daf00f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
