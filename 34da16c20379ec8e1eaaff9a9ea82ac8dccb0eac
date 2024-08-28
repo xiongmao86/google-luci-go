@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb77fe4_7af7731e",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T22:56:48Z",
+      "side": 1,
+      "message": "is this guaranteed to contain a build ID?\nIf so, we should document it here and on where the URL is constructed on the server side. So we don\u0027t accidentally break it.\n\nOr better, add a latest_failure_build_id field (add a TODO here so we remember it when rationalising the SOM backend),",
+      "range": {
+        "startLine": 61,
+        "startChar": 36,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "34da16c20379ec8e1eaaff9a9ea82ac8dccb0eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493d150f_0ea2cc5a",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T22:56:48Z",
+      "side": 1,
+      "message": "it is possible to silence multiple builds with build ID.\nBuild IDs are monotonically decreasing. See https://chromium.googlesource.com/infra/luci/luci-go/+/main/buildbucket/proto/build.proto#137",
+      "range": {
+        "startLine": 96,
+        "startChar": 38,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "34da16c20379ec8e1eaaff9a9ea82ac8dccb0eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cab2ca6_db06632b",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T22:56:48Z",
+      "side": 1,
+      "message": "instead of having this in two places, probably better to extract this to a shared utility function",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "34da16c20379ec8e1eaaff9a9ea82ac8dccb0eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
