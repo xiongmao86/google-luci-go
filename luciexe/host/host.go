@@ -210,7 +210,7 @@ func calcLogFlushWaitTime(ctx context.Context) time.Duration {
 func downloadInputs(ctx context.Context, wd, cacheBase string, build *bbpb.Build, buildCh chan<- *bbpb.Build) bool {
 	defer func() { buildCh <- build }() // Always send back the result build.
 
-	logging.Infof(ctx, "downloading agent inputs")
+	logging.Infof(ctx, "luxiexe host downloading agent inputs")
 
 	if build.Infra.Buildbucket.Agent == nil {
 		// Most likely happens in `led get-build` process where it creates from an old build
