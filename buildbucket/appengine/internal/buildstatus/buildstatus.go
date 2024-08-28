@@ -176,7 +176,7 @@ func (u *Updater) Do(ctx context.Context) (*model.BuildStatus, error) {
 
 	// post process after build status change.
 	if err := u.PostProcess(ctx, u.Build, u.Infra); err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "post process failed").Err()
 	}
 
 	return bs, nil
