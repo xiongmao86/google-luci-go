@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba6f48a_813628fe",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T21:42:16Z",
+      "side": 1,
+      "message": "Maybe explain what do we mean `running` here?\n\nI.e. `Maximum number of concurrent builds Buildbucket sends to Task backend`?",
+      "range": {
+        "startLine": 502,
+        "startChar": 41,
+        "endLine": 502,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00166ec7_6a1fb9c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/proto/project_config.proto",
+              "range": {
+                "startLine": 502,
+                "startChar": 0,
+                "endLine": 503,
+                "endChar": 0
+              },
+              "replacement": "  // Maximum number of concurrent builds Buildbucket sends to backend for this\n  // builder.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f7a10622eb2a818e3f062a2e6097fd20a1f9edd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
