@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df772346_04ffb3bb",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-28T22:47:20Z",
+      "side": 1,
+      "message": "Is this still needed? The bug is marked as fixed but I want to make sure I\u0027m not breaking anything by removing this.",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b4ee0e_893c3e81",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-08-28T22:47:20Z",
+      "side": 1,
+      "message": "This reproduces the current behavior in `updateBuildStatuses`. I feel like this might be obsolete? We are probably ok with returning the error here wdyt?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
