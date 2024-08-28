@@ -146,6 +146,23 @@ func (UploadStatus) EnumDescriptor() ([]byte, []int) {
 }
 
 // A reference to an object in the content-addressable storage.
+//
+// The canonical encoding of an ObjectRef `ref` to a string is as follows:
+//
+//	Base64.URLEncoding.EncodeWithoutPadding(
+//	  Concatenate(
+//	    HexDecode(ref.hex_digest),
+//	    byte(ref.hash_algo)
+//	  )
+//	)
+//
+// Note That the hash algorithm is appendend, and is always a single byte. This
+// is to ensure that the prefix of the encoded ObjectRef is always the hash
+// data, to avoid prefix-based hotspotting if the encoded ObjectRef is used as
+// a database key or indexed value.
+//
+// See `go.chromium.org/luci/cipd/common` for implementations of functions which
+// allow manipulating ObjectRefs and InstanceIDs (encoded ObjectRefs).
 type ObjectRef struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
