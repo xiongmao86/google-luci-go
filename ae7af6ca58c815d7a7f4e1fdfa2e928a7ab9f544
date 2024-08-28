@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2546b8_31dd18df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T20:59:16Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t realize you\u0027re making the lucicfg change now...\n\nWe should do this after implementing the feature. Otherwise people would start using it and find it doing nothing.",
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
