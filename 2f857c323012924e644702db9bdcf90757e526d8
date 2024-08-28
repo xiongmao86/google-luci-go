@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0c62a2_4cda5c44",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T06:32:34Z",
+      "side": 1,
+      "message": "updated the proto doc",
+      "parentUuid": "1d301b82_3f27ae4a",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58d6b67e_ffd48d64",
