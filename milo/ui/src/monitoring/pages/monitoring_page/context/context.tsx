@@ -106,6 +106,7 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
         }),
       ),
       refetchInterval: 60000,
+      keepPreviousData: true,
       enabled: !!(treeName && tree && alertsQuery.data),
     })),
   });
