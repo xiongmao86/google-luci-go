@@ -18,6 +18,7 @@ luci_gae_vars:
     PUBSUB_AUTHORIZED_CALLER: cloud-pubsub-pusher@luci-bisection-dev.iam.gserviceaccount.com
     TINK_AEAD_KEY: sm://tink-aead-primary
     TS_MON_ACCOUNT: app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com
+    TQ_TARGET_HOST: staging.bisection.api.luci.app
     UI_REDIRECT_URL: luci-milo-dev.appspot.com/ui/bisection
 
 handlers:
@@ -41,5 +42,6 @@ entrypoint: >
   -primary-tink-aead-key ${TINK_AEAD_KEY}
   -pubsub-authorized-caller ${PUBSUB_AUTHORIZED_CALLER}
   -ts-mon-account ${TS_MON_ACCOUNT}
+  -tq-default-target-host ${TQ_TARGET_HOST}
   -tq-sweep-initiation-launcher ${CRON_AUTHORIZED_CALLER}
   -ui-redirect-url ${UI_REDIRECT_URL}
