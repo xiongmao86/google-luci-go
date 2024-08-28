@@ -48,7 +48,7 @@ var commitIngestion = tq.RegisterTaskClass(tq.TaskClass{
 	ID:        commitIngestionTaskClass,
 	Prototype: &taskspb.IngestCommits{},
 	Queue:     commitIngestionQueue,
-	Kind:      tq.Transactional,
+	Kind:      tq.FollowsContext,
 })
 
 // RegisterTaskQueueHandlers registers the task queue handlers for Source
