@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0a6f4f3_a2279633",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:31:43Z",
+      "side": 1,
+      "message": "Thanks. Will switch to pass the value via context instead",
+      "parentUuid": "592d85bb_3dc8bd86",
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63403cb5_0648a8d5",
         "filename": "source_index/internal/commitingester/cron.go",
         "patchSetId": 2
@@ -228,6 +246,24 @@
       "side": 1,
       "message": "You probably know now, but MustAddTask is AddTask with a panic on error.\n\nYou might want to use the version that can error and either:\n- retry it a few times if needed (with a deduplication key)... [1], OR\n- ignore/accumulate the error and continue (the next cron job will deal with it)\n\nNoting that task creation RPC is not perfect, it has 99.9x% availability.\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/services/reclustering/reclustering.go;l\u003d89\n\nI guess this is where your Spanner task queue might have helped you in that it offers guaranteed eventual dispatch through the sweeper job. But my guess the cron job running periodically is sufficient as an eventual execution strategy.",
       "parentUuid": "004ff24c_bf2d463a",
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43439dc6_a93b671f",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:31:43Z",
+      "side": 1,
+      "message": "In that case, I would preferring rolling back to the previous design. Yes it\u0027s slightly more complicated. But the complexity is local and I love the peace of mind when I know I don\u0027t need to deal with failures from individual task scheduling call.\n\nThis allow us to switch the task type to be always transactional so there\u0027s very little risk of accidentally not handling the task scheduling error (unless we have no test coverage for it).",
+      "parentUuid": "c35244e6_38f843a4",
       "revId": "2f857c323012924e644702db9bdcf90757e526d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
