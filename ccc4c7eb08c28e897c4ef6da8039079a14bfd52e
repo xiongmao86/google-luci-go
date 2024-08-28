@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e12086f_c7daab81",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "nit: I don\u0027t know a better name for it but I don\u0027t think this is a sparkline?",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10e51ae_5f2f6927",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "Why do we need this?\nIf the builderID changes, we will be showing history from the previous builder. This can be quite confusing.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8274bc70_f94475eb",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "do we to apply a bit of style here? Maybe add a colored icon?\n\nAlso, could you deploy a demo?",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec732e90_8949e1d8",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "Given that this is a new view, we don\u0027t have the carry the baggage of the old design (unlike the builder list page). Might be better to display status icons instead of colored cells so it works better for people with colour deficiency?",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839adf72_048b28d8",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "nit: swap the condition so we have less indentation\n\n```\nif (!summaryHtml) {\n  return \u003c\u003e\u003c/\u003e;\n}\n\nreturn (\n  ...\n)\n```\n\nNot for this CL: maybe we should extract this to a common component so we have a consistent style for a markdown box across LUCI UI.",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a86764_4c76c920",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "I haven\u0027t looked into how this fit into the whole page but we can try to infuse this with the regression UI.\n\nWhat\u0027s your initial thought on this?",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1ff0dd_d8d87be6",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd20255_c07d66a1",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c469e2_8cf91cd3",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "likewise, an icon might be better",
+      "range": {
+        "startLine": 117,
+        "startChar": 13,
+        "endLine": 117,
+        "endChar": 16
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae2cbfc_7a0ffaf5",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "having `:` is fine in query param but probably better to encode this for consistency",
+      "range": {
+        "startLine": 125,
+        "startChar": 65,
+        "endLine": 125,
+        "endChar": 87
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195893c6_cfa02430",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "nit: maybe `.slice(\u0027build-\u0027.length)` so we have one less magical number",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 53
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8b1679_ccf35043",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "Don\u0027t we need to encode this?",
+      "range": {
+        "startLine": 152,
+        "startChar": 57,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a76fe4_85b8e797",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T23:21:55Z",
+      "side": 1,
+      "message": "I don\u0027t know how this looks but I suspect a circular progress is better unless is rendered as a divider of two sections.",
+      "range": {
+        "startLine": 180,
+        "startChar": 12,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
