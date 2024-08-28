@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f565a55_e211dc45",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-28T05:07:58Z",
+      "side": 1,
+      "message": "This is fine, though just wanted to make sure you were aware there are other ways of doing this too, e.g. installing the test client in the context, which may involve carrying around less baggage (explicitly, anyway).\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/analysis/internal/buildbucket/buildbucket.go",
+      "fixSuggestions": [
+        {
+          "fixId": "3a5f5c52_65b17115",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/cron.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\t// TODO(crbug.com/1423211): Consider using a test client in the context\n\t// instead of passing a function.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63403cb5_0648a8d5",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-28T05:07:58Z",
+      "side": 1,
+      "message": "maybe update the proto to make clear this can either be a: commit hash OR a ref? \n\nNever really grasped what a commit-ish was.",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a022cc62_1c7957ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/cron.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\tRef:        ref,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d6b67e_ffd48d64",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-28T05:07:58Z",
+      "side": 1,
+      "message": "I believe this can be simplified. Would be acceptable to:\n- Change the task type to \u0027inherits context\u0027 and kick off the task outside a transaction inside your scanHostForTasks method.\n- Remove this method, and the channel that leads to it.\n\nNote that tasks get dispatched to Cloud Tasks individually anyway, the batching here is only for the spanner transaction and I don\u0027t think you need to involve Spanner at all at this part of the process. No other Spanner state needs to be modified transitionally with the initial task dispatch?",
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
