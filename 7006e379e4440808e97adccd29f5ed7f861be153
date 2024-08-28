@@ -88,6 +88,24 @@
       "parentUuid": "626990e8_3e936b0f",
       "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d4cb71_e9efcb5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-28T07:55:52Z",
+      "side": 1,
+      "message": "Actually, I think this is not enough:\n```\n[W 2024-08-28 06:57:49] RPC failed permanently: rpc error: code \u003d InvalidArgument desc \u003d bad request: build: input: experiment \"luci.buildbucket.agent.cipd_installation_in_host\": unknown experiment has reserved prefix \"luci.\" {\"host\":\"cr-buildbucket.appspot.com\", \"method\":\"CreateBuild\", \"service\":\"buildbucket.v2.Builds\"}\n[E 2024-08-28 06:57:49] rpc error: code \u003d InvalidArgument desc \u003d bad request: build: input: experiment \"luci.buildbucket.agent.cipd_installation_in_host\": unknown experiment has reserved prefix \"luci.\"\n```\n\nProbably I need to add the experiment in some place but not sure the which proto contains Builder.experiments mentioned in the comments.",
+      "parentUuid": "478a7e54_2dc0618d",
+      "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
