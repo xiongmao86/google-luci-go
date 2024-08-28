@@ -172,6 +172,10 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
     setOwnersMode(!ownersMode);
   }
 
+  const itemsChanged = () => {
+    setChangedState(true);
+  }
+
   useEffect(() => {
   }, [description]);
 
@@ -200,9 +204,19 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   const resetForm = () => {
     setDescriptionMode(false);
     setOwnersMode(false);
+    setChangedState(false);
     membersRef.current?.setReadonly();
     globsRef.current?.setReadonly();
     subgroupsRef.current?.setReadonly();
+  }
+
+  const resetFormValues = () => {
+    setDescription(initialDescription);
+    setOwners(initialOwners);
+    membersRef.current?.changeItems(members);
+    globsRef.current?.changeItems(response?.globs as string[]);
+    subgroupsRef.current?.changeItems(response?.nested as string[]);
+    resetForm();
   }
 
   const submitForm = () => {
@@ -232,7 +246,7 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   const handleDeleteDialogClose = () => {
     setOpenDeleteDialog(false);
   }
-
+  
   if (isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">
@@ -260,6 +274,8 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   if (owners == null) {
     setOwners(initialOwners || '');
   }
+
+
   const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
   const subgroups: string[] = (response?.nested || []) as string[];
   const globs: string[] = (response?.globs || []) as string[];
@@ -331,11 +347,16 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
             <>
               {callerCanModify ?
                 <>
-                  <GroupsFormList name='Members' initialItems={members} ref={membersRef} />
-                  <GroupsFormList name='Globs' initialItems={globs} ref={globsRef} />
-                  <GroupsFormList name='Subgroups' initialItems={subgroups} ref={subgroupsRef} />
+                  <GroupsFormList name='Members' initialItems={members} ref={membersRef} itemsChanged={itemsChanged}/>
+                  <GroupsFormList name='Globs' initialItems={globs} ref={globsRef} itemsChanged={itemsChanged}/>
+                  <GroupsFormList name='Subgroups' initialItems={subgroups} ref={subgroupsRef} itemsChanged={itemsChanged}/>
                   {changedState &&
-                    <Typography variant="subtitle1" sx={{pl: 1.5}}> You have unsaved changes! </Typography>
+                    <>
+                      <Typography variant="subtitle1" sx={{pl: 1.5}}> You have unsaved changes! </Typography>
+                      <Button variant="contained" color="error" disableElevation style={{ width: '15%' }} sx={{ mt: 1.5, ml: 1.5 }} onClick={resetFormValues} data-testid='reset-button'>
+                      Reset Form
+                      </Button>
+                    </>
                   }
                   <div style={{ display: 'flex', flexDirection: 'row' }}>
                     <Button variant="contained" disableElevation style={{ width: '15%' }} sx={{ mt: 1.5, ml: 1.5 }} onClick={submitForm} data-testid='submit-button' disabled={disableSubmit}>
