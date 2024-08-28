@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "592d85bb_3dc8bd86",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-28T07:00:17Z",
+      "side": 1,
+      "message": "Regarding tracing contexts:\n\n- In the example I linked above, the context is only set during tests to override the default client.\n- In the test itself, we need only see (1) the context was passed to the code under test and (2) that we injected the correct test client into it.\n\nI agree that conceptually the above facts are not sufficient to establish the test context arrived at the NewXYZClient method that consumes it, for that we need to know that contexts are only passed and not manufactured. But this is a property of code style: go/go-style/decisions#contexts. (\"It is very rare for code in the middle of a callchain to require creating a base context of its own using context.Background(). Always prefer taking a context from your caller, unless it\u0027s the wrong context.\")\n\nI suspect the context mechanism is used a lot because it is quite extensible and allows passing context through code that does not need to be aware of its existence (thus facilitating some degree of abstraction). For example, the span server module works this way, by putting Spanner client in the context, and extracting it when the user uses the span library. The request handler consuming the span module need not be aware of this detail.\n\nOn the other hand, as you point out, this might make it unclear when the context is installed - though some programming styles (e.g. server modules which install the context early on in the server\u0027s root context) can be useful to guarantee this.",
+      "parentUuid": "dc76d698_c2df9358",
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63403cb5_0648a8d5",
         "filename": "source_index/internal/commitingester/cron.go",
         "patchSetId": 2
