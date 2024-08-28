@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc76d698_c2df9358",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T06:32:11Z",
+      "side": 1,
+      "message": "I\u0027m aware of this pattern. But I don\u0027t quite understand why it\u0027s the preferred option.\n\nIn React we also have this context that can pass value implicitly. But in React the component structure is a lot easier to track. Usually, for anything with business logic, the component structure matches quite closely with the directory structure. For generic contexts, usually we don\u0027t care where and how the contexts are provided (and typically they are provided at the root anyway).\n\nBut the call stack in golang appears to be harder to trace. I find myself having a hard time to tell where the context is from when working in the Milo codebase. Hence why I switched to this style.\n\nMaybe I\u0027m doing something wrong. Could you elaborate why passing values through contexts are preferred?",
+      "parentUuid": "3f565a55_e211dc45",
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63403cb5_0648a8d5",
         "filename": "source_index/internal/commitingester/cron.go",
         "patchSetId": 2
