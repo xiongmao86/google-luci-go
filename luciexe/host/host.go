@@ -223,7 +223,7 @@ func downloadInputs(ctx context.Context, wd, cacheBase string, build *bbpb.Build
 	// send clone - we are still mutating `build` in this goroutine.
 	defer func() { buildCh <- proto.Clone(build).(*bbpb.Build) }() // Always send back the result build.
 
-	logging.Infof(ctx, "downloading agent inputs")
+	logging.Infof(ctx, "luxiexe host downloading agent inputs")
 
 	if build.Infra.Buildbucket.Agent == nil {
 		// Most likely happens in `led get-build` process where it creates from an old build
