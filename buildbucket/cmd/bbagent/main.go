@@ -714,11 +714,16 @@ func mainImpl() int {
 	checkReport(ctx, bbclientInput, errors.Annotate(err, "marshalling input args").Err())
 	logging.Infof(ctx, "Input args:\n%s", initialJSONPB)
 
-	// Downloading cipd packages if any.
 	resolvedCacheBase := chooseCacheDir(bbclientInput.input, *cacheBase)
+
+	// Downloading cipd packages if any.
 	if stringset.NewFromSlice(bbclientInput.input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
-		if retcode := downloadInputs(cctx, cwd, resolvedCacheBase, bbclientInput); retcode != 0 {
-			return retcode
+		if stringset.NewFromSlice(bbclientInput.input.Build.Input.Experiments...).Has(buildbucket.ExperimentBBAgentDownloadCipdInHost) {
+			opts.DownloadAgentInputs = true
+		} else {
+			if retcode := downloadInputs(cctx, cwd, resolvedCacheBase, bbclientInput); retcode != 0 {
+				return retcode
+			}
 		}
 	}
 
@@ -786,6 +791,14 @@ func mainImpl() int {
 			}
 		}()
 		defer close(invokeErr)
+
+		if hostOpts.DownloadAgentInputs {
+			exeArgs, err = host.ResolveExeCmd(&hostOpts, "")
+			if err != nil {
+				invokeErr <- err
+				return
+			}
+		}
 
 		subp, err := invoke.Start(ctx, exeArgs, bbclientInput.input.Build, invokeOpts)
 		if err != nil {

@@ -50,16 +50,17 @@ const MinUpdateBuildInterval = 30 * time.Second
 //
 // See the Builder.experiments field documentation.
 const (
-	ExperimentBackendAlt          = "luci.buildbucket.backend_alt"
-	ExperimentBackendGo           = "luci.buildbucket.backend_go"
-	ExperimentBBAgent             = "luci.buildbucket.use_bbagent"
-	ExperimentBBAgentDownloadCipd = "luci.buildbucket.agent.cipd_installation"
-	ExperimentBBAgentGetBuild     = "luci.buildbucket.bbagent_getbuild"
-	ExperimentBBCanarySoftware    = "luci.buildbucket.canary_software"
-	ExperimentBqExporterGo        = "luci.buildbucket.bq_exporter_go"
-	ExperimentNonProduction       = "luci.non_production"
-	ExperimentParentTracking      = "luci.buildbucket.parent_tracking"
-	ExperimentWaitForCapacity     = "luci.buildbucket.wait_for_capacity_in_slices"
+	ExperimentBackendAlt                = "luci.buildbucket.backend_alt"
+	ExperimentBackendGo                 = "luci.buildbucket.backend_go"
+	ExperimentBBAgent                   = "luci.buildbucket.use_bbagent"
+	ExperimentBBAgentDownloadCipd       = "luci.buildbucket.agent.cipd_installation"
+	ExperimentBBAgentDownloadCipdInHost = "luci.buildbucket.agent.cipd_installation_in_host"
+	ExperimentBBAgentGetBuild           = "luci.buildbucket.bbagent_getbuild"
+	ExperimentBBCanarySoftware          = "luci.buildbucket.canary_software"
+	ExperimentBqExporterGo              = "luci.buildbucket.bq_exporter_go"
+	ExperimentNonProduction             = "luci.non_production"
+	ExperimentParentTracking            = "luci.buildbucket.parent_tracking"
+	ExperimentWaitForCapacity           = "luci.buildbucket.wait_for_capacity_in_slices"
 )
 
 var (
