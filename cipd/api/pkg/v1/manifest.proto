@@ -1,0 +1,113 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package luci.cipd.pkg.v1;
+
+option go_package = "go.chromium.org/luci/cipd/api/pkg/v1;pkg";
+
+
+// Manifest is a proto definition which allows reading of manifest.json files
+// inside of historical CIPD packages.
+//
+// This message is NOT SUITABLE for serialization of new manifest.json files
+// because JSONPB encodes numbers as strings.
+message Manifest {
+	// FormatVersion is only ever "1" or "1.1", and only affected the content of
+	// the Files field which is not reflected in this proto.
+	string format_version = 1;
+
+	// PackageName is the name of the
+	string package_name = 2;
+
+	// VersionFile is the relative path to the cipd root where the cipd client
+	// should place a "VersionFile" as JSON.
+	string version_file = 3;
+
+	// InstallMode may be "copy" or "symlink" only and reflected the packager's
+	// requested installation mode.
+	//
+	// On Windows this is ignored and the installation mode is always 'copy'.
+	// It is possible to override this at install time (see actual_install_mode).
+	string install_mode = 4;
+
+	// The following fields are present only in _installed_ manifests.
+
+	// ActualInstallMode may be "copy" or "symlink" only, and reflects how this
+	// package was actually installed.
+	string actual_install_mode = 5;
+
+	// Files contains information about each file which was installed.
+	repeated FileInfo files = 6;
+}
+
+// VersionFile is the contents of the file that CIPD clients would deploy to
+// allow binaries to understand their own package_name/instance_id.
+message VersionFile {
+	string package_name = 1;
+	string instance_id = 2;
+}
+
+
+// FileInfo describes a file that was extracted from a CIPD package.
+//
+// It is derived (based on zip info headers and actual contents of the files) by
+// ExtractFiles when it unpacks the CIPD package. FileInfo structs are *not*
+// stored in an explicit form in manifest.json inside the package. They are
+// present only in manifest.json files on disk, representing already unpacked
+// packages.
+message FileInfo  {
+	// Name is slash separated file path relative to a package root.
+	string name = 1;
+
+	// Size is a size of the file. 0 for symlinks.
+	uint64 size = 2;
+
+	// Executable is true if the file is executable.
+	//
+	// Only used for Linux\Mac archives. False for symlinks.
+	bool executable = 3;
+
+	// Writable is true if the file is user-writable.
+	bool writable = 4;
+
+	// ModTime is Unix timestamp with modification time of the file as it is set
+	// inside CIPD package.
+	//
+	// May be 0 if the package was built without preserving the modification
+	// times.
+	int64 mod_time = 5;
+
+	// WinAttrs is a string representation of zero or more windows file attributes.
+	//
+	// Only known attributes are:
+	//   * "S" - System attribute.
+	//   * "H" - Hidden attribute.
+	//
+	// Only used for Win archives.
+	string win_attrs = 6;
+
+	// Symlink is a path the symlink points to or "" if the file is not a symlink.
+	string symlink = 7;
+
+	// Hash of the file body in the same format as used for instance IDs (i.e. a
+	// base64 string that encodes both the algorithm and the digest).
+	//
+	// See common.ObjectRefToInstanceID for more info. Uses the best algorithm
+	// available at the time of the package unpacking.
+	//
+	// Empty for symlink files. May also be empty in older manifests.
+	string hash = 8;
+}
