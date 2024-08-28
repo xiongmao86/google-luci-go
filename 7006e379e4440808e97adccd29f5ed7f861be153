@@ -70,6 +70,24 @@
       "parentUuid": "ecfef944_66d21078",
       "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478a7e54_2dc0618d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-28T06:50:16Z",
+      "side": 1,
+      "message": "Added luci.buildbucket.agent.cipd_installation_in_host",
+      "parentUuid": "626990e8_3e936b0f",
+      "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
