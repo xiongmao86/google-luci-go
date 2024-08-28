@@ -365,7 +365,7 @@ func TestInstallCipd(t *testing.T) {
 			},
 		}
 		tempDir := t.TempDir()
-		cacheBase := "cache"
+		cacheBase := filepath.Join(tempDir, "cache")
 		cipdURL := "https://chrome-infra-packages.appspot.com/client?platform=linux-amd64&version=latest"
 		Convey("without cache", func() {
 			err := installCipd(ctx, build, tempDir, cacheBase, "linux-amd64")
@@ -389,7 +389,7 @@ func TestInstallCipd(t *testing.T) {
 				Name: "cipd_client_hash",
 				Path: "cipd_client",
 			}
-			cipdCacheDir := filepath.Join(tempDir, cacheBase, "cipd_client")
+			cipdCacheDir := filepath.Join(cacheBase, "cipd_client")
 			err := os.MkdirAll(cipdCacheDir, 0750)
 			So(err, ShouldBeNil)
 
