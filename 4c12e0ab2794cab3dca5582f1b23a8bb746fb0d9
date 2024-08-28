@@ -24,6 +24,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30b6648_506f2780",
+        "filename": "cipd/client/cipd/pkg/format_detector.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T00:47:48Z",
+      "side": 1,
+      "message": "True, I just wanted to make sure that it\u0027s sufficient for all future format versions. Note that we do handle EOF below for short manifests (so if we peek 64 and get less back, it\u0027s not a problem). This is just saying that bufio.Reader needs to be able to buffer 64b or more (default is 4kB anyway)...\n\nHowever going to switch to []byte.",
+      "parentUuid": "0cdab7be_8895c224",
+      "range": {
+        "startLine": 32,
+        "startChar": 59,
+        "endLine": 32,
+        "endChar": 75
+      },
+      "revId": "4c12e0ab2794cab3dca5582f1b23a8bb746fb0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7352f6a6_a43bfcc9",
+        "filename": "cipd/client/cipd/pkg/manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T00:47:48Z",
+      "side": 1,
+      "message": "this is not needed now",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "4c12e0ab2794cab3dca5582f1b23a8bb746fb0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f905b2fd_f617dd84",
@@ -37,6 +84,30 @@
       "writtenOn": "2024-08-27T22:33:51Z",
       "side": 1,
       "message": "we\u0027ll need full blob anyway for proto decoding, IMO this is unnecessary complication\n\nSimpler just to read all of []byte and work with it.",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "4c12e0ab2794cab3dca5582f1b23a8bb746fb0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481b00ae_ca696bd6",
+        "filename": "cipd/client/cipd/pkg/manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T00:47:48Z",
+      "side": 1,
+      "message": "Yeah ok, will do. Was trying to keep it open to allow for parsers later to stream, but your point about errors is correct.",
+      "parentUuid": "f905b2fd_f617dd84",
       "range": {
         "startLine": 113,
         "startChar": 1,
@@ -70,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5781c145_96cc00f4",
+        "filename": "cipd/client/cipd/pkg/manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T00:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467e5311_41bf40f8",
+      "range": {
+        "startLine": 116,
+        "startChar": 21,
+        "endLine": 116,
+        "endChar": 24
+      },
+      "revId": "4c12e0ab2794cab3dca5582f1b23a8bb746fb0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b348c96_8ab23486",
@@ -93,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fdc060_b5aff800",
+        "filename": "cipd/client/cipd/pkg/manifest_v1.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T00:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b348c96_8ab23486",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "4c12e0ab2794cab3dca5582f1b23a8bb746fb0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f57fc68_d4494338",
@@ -106,6 +225,30 @@
       "writtenOn": "2024-08-27T22:33:51Z",
       "side": 1,
       "message": "this can be shared across all manifest readers",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "4c12e0ab2794cab3dca5582f1b23a8bb746fb0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2066192f_c27482d3",
+        "filename": "cipd/client/cipd/pkg/manifest_v1.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-28T00:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f57fc68_d4494338",
       "range": {
         "startLine": 31,
         "startChar": 0,
