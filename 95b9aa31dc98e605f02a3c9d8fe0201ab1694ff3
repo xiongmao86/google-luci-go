@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3c20cd_3154c5b1",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T22:39:34Z",
+      "side": 1,
+      "message": "Do you know what happens when the number of batches change?\nI suspect it will still flicker in that case.\n\nIt might be better to also update how we display the loading spinner.\nWe should display the loading spinner next to the data when the query is in a loading state but still have some data.",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "95b9aa31dc98e605f02a3c9d8fe0201ab1694ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
