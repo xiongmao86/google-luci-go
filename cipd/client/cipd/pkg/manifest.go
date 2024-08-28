@@ -34,6 +34,11 @@ const (
 	ManifestFormatVersion = "1.1"
 )
 
+var parsers = map[string]func(blob []byte) (*Manifest, error){
+	"1":   parseManifestV1,
+	"1.1": parseManifestV1,
+}
+
 // Manifest defines structure of manifest.json file.
 type Manifest struct {
 	FormatVersion string      `json:"format_version"`
@@ -107,11 +112,23 @@ func ReadManifest(r io.Reader) (Manifest, error) {
 	if err != nil {
 		return Manifest{}, errors.Annotate(err, "reading manifest file").Tag(cipderr.IO).Err()
 	}
-	var manifest Manifest
-	if err := json.Unmarshal(blob, &manifest); err != nil {
-		return Manifest{}, errors.Annotate(err, "parsing manifest").Tag(cipderr.BadArgument).Err()
+
+	vers, err := detectFormat(blob)
+	if err != nil {
+		return Manifest{}, errors.Annotate(err, "detecting manifest format").Err()
 	}
-	return manifest, nil
+	parser, ok := parsers[vers]
+	if !ok {
+		return Manifest{}, errors.Reason(
+			"cannot parse manifest version %q - update `cipd` to a newer version.", vers).
+			Tag(cipderr.BadArgument).Err()
+	}
+
+	manifest, err := parser(blob)
+	if err != nil {
+		return Manifest{}, errors.Annotate(err, "parsing manifest version %q", vers).Err()
+	}
+	return *manifest, nil
 }
 
 // WriteManifest encodes and writes manifest JSON to io.Writer.
