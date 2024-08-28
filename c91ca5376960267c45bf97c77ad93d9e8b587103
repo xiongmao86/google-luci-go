@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92673f8d_6ed2b4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-28T05:58:27Z",
+      "side": 1,
+      "message": "Unfortunately a demo won\u0027t work due to the staging monitoring view displaying prod data.  I will demo live in standup. Other than that, screenshots will have to do.\n\nScreenshot of build sparkline + tooltip: https://screenshot.googleplex.com/C9WV29V3LGtWFAy\n\nScreenshot of test sparkline + tooltip: https://screenshot.googleplex.com/5t9CqVruSgWu5mb",
+      "revId": "c91ca5376960267c45bf97c77ad93d9e8b587103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
