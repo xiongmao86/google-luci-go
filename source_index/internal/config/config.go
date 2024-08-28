@@ -37,31 +37,20 @@ var IndexableRefPrefixes = []string{
 	"refs/heads/",
 }
 
-// Config provides some methods for interacting with the config.
-type Config interface {
-	// HasHost returns whether the host is configured.
-	HasHost(host string) bool
-	// ShouldIndexRepo returns whether the specified repository should be indexed.
-	ShouldIndexRepo(host, repo string) bool
-	// ShouldIndexRef returns whether the specified ref should be indexed.
-	ShouldIndexRef(host, repo, ref string) bool
-	// HostConfigs returns a list of host configs.
-	HostConfigs() []HostConfig
-}
-
-// config is a wrapper around `*configpb.Config` that implements `Config`.
+// config is a wrapper around `*configpb.Config` that  provides some methods for
+// interacting with the config.
 type config struct {
 	*configpb.Config
 }
 
-// HasHost implements Config.
+// HasHost returns whether the host is configured.
 func (c *config) HasHost(host string) bool {
 	return slices.ContainsFunc(c.Hosts, func(hostConfig *configpb.Config_Host) bool {
 		return hostConfig.Host == host
 	})
 }
 
-// ShouldIndexRepo implements Config.
+// ShouldIndexRepo returns whether the specified repository should be indexed.
 func (c config) ShouldIndexRepo(host, repo string) bool {
 	hostIndex := slices.IndexFunc(c.Hosts, func(hostConfig *configpb.Config_Host) bool {
 		return hostConfig.Host == host
@@ -76,7 +65,7 @@ func (c config) ShouldIndexRepo(host, repo string) bool {
 	})
 }
 
-// ShouldIndexRef implements Config.
+// ShouldIndexRef returns whether the specified ref should be indexed.
 func (c config) ShouldIndexRef(host, repo, ref string) bool {
 	hostIndex := slices.IndexFunc(c.Hosts, func(hostConfig *configpb.Config_Host) bool {
 		return hostConfig.Host == host
@@ -97,64 +86,47 @@ func (c config) ShouldIndexRef(host, repo, ref string) bool {
 	return repositoryConfig{repoConfig}.ShouldIndexRef(ref)
 }
 
-// HostConfigs implements Config.
-func (c config) HostConfigs() []HostConfig {
-	hostConfigs := make([]HostConfig, 0, len(c.Hosts))
+// HostConfigs returns a list of host configs.
+func (c config) HostConfigs() []hostConfig {
+	hostConfigs := make([]hostConfig, 0, len(c.Hosts))
 	for _, host := range c.Hosts {
 		hostConfigs = append(hostConfigs, hostConfig{host})
 	}
 	return hostConfigs
 }
 
-// HostConfig provides some methods for interacting with the host config.
-type HostConfig interface {
-	// Host returns the host name.
-	Host() string
-	// RepoConfigs returns a list of repository configs.
-	RepoConfigs() []RepositoryConfig
-}
-
-// hostConfig is a wrapper around `*configpb.Config_Host` that implements
-// `HostConfig`.
+// hostConfig is a wrapper around `*configpb.Config_Host` that provides some
+// methods for interacting with the host config.
 type hostConfig struct {
 	*configpb.Config_Host
 }
 
-// Host implements HostConfig.
+// Host returns the host name.
 func (hc hostConfig) Host() string {
 	return hc.GetHost()
 }
 
-// RepoConfigs implements HostConfig.
-func (hc hostConfig) RepoConfigs() []RepositoryConfig {
-	repoConfigs := make([]RepositoryConfig, 0, len(hc.Repositories))
+// RepoConfigs returns a list of repository configs.
+func (hc hostConfig) RepoConfigs() []repositoryConfig {
+	repoConfigs := make([]repositoryConfig, 0, len(hc.Repositories))
 	for _, repo := range hc.Repositories {
 		repoConfigs = append(repoConfigs, repositoryConfig{repo})
 	}
 	return repoConfigs
 }
 
-// RepositoryConfig provides some methods for interacting with the repository
-// config.
-type RepositoryConfig interface {
-	// Name returns the name of the repository.
-	Name() string
-	// ShouldIndexRef returns whether the specified ref should be indexed.
-	ShouldIndexRef(ref string) bool
-}
-
-// hostConfig is a wrapper around `*configpb.Config_Host_Repository` that
-// implements `RepositoryConfig`.
+// repositoryConfig is a wrapper around `*configpb.Config_Host_Repository` that
+// provides some methods for interacting with the repository config.
 type repositoryConfig struct {
 	*configpb.Config_Host_Repository
 }
 
-// Name implements Config.
+// Name returns the name of the repository.
 func (rc repositoryConfig) Name() string {
 	return rc.GetName()
 }
 
-// ShouldIndexRef implements Config.
+// ShouldIndexRef returns whether the specified ref should be indexed.
 func (rc repositoryConfig) ShouldIndexRef(ref string) bool {
 	matchAnyPrefix := slices.ContainsFunc(IndexableRefPrefixes, func(prefix string) bool {
 		return strings.HasPrefix(ref, prefix)
