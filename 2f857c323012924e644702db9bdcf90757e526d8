@@ -116,6 +116,24 @@
       "message": "I believe this can be simplified. Would be acceptable to:\n- Change the task type to \u0027inherits context\u0027 and kick off the task outside a transaction inside your scanHostForTasks method.\n- Remove this method, and the channel that leads to it.\n\nNote that tasks get dispatched to Cloud Tasks individually anyway, the batching here is only for the spanner transaction and I don\u0027t think you need to involve Spanner at all at this part of the process. No other Spanner state needs to be modified transitionally with the initial task dispatch?",
       "revId": "2f857c323012924e644702db9bdcf90757e526d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004ff24c_bf2d463a",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T05:20:51Z",
+      "side": 1,
+      "message": "Oh. I thought `tq.MustAddTask` requires a transactional context. Turns out this is not the case. Will simplify this.",
+      "parentUuid": "58d6b67e_ffd48d64",
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
