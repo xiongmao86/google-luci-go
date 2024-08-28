@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c251b6a_e9363a4d",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-28T06:47:54Z",
+      "side": 1,
+      "message": "\u003e But the call stack in golang appears to be harder to trace\n\nHarder to trace statically.",
+      "parentUuid": "dc76d698_c2df9358",
+      "revId": "2f857c323012924e644702db9bdcf90757e526d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63403cb5_0648a8d5",
         "filename": "source_index/internal/commitingester/cron.go",
         "patchSetId": 2
