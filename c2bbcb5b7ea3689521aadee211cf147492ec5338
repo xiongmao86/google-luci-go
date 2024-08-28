@@ -22,6 +22,30 @@
       },
       "revId": "c2bbcb5b7ea3689521aadee211cf147492ec5338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6226c795_e9c997a3",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-28T02:00:27Z",
+      "side": 0,
+      "message": "Thanks. Created b/362609565.\n\nI\u0027ve removed these changes from this CL, and removed the check for `project:\u003c..\u003e` identities and globs in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5820215.",
+      "parentUuid": "1e4dc507_b510960d",
+      "range": {
+        "startLine": 720,
+        "startChar": 9,
+        "endLine": 727,
+        "endChar": 3
+      },
+      "revId": "c2bbcb5b7ea3689521aadee211cf147492ec5338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
