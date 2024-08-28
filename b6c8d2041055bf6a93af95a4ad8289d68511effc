@@ -26,6 +26,110 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dd85f72_89e58903",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T23:53:53Z",
+      "side": 1,
+      "message": "Should be safe to remove.",
+      "parentUuid": "df772346_04ffb3bb",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d546fd4_46c7672c",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T23:53:53Z",
+      "side": 1,
+      "message": "Nit: we don\u0027t need to keep the order of BuildStatus entities?",
+      "fixSuggestions": [
+        {
+          "fixId": "11d71d0c_7626fb93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/buildcron/expired.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\t\tbss :\u003d make([]*model.BuildStatus, 0, len(buildsToUpdate))\n"
+            },
+            {
+              "path": "buildbucket/appengine/internal/buildcron/expired.go",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tbss \u003d append(bss, bs)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5473a92d_50327a69",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T23:53:53Z",
+      "side": 1,
+      "message": "mention build id in the annotation?",
+      "fixSuggestions": [
+        {
+          "fixId": "51737de4_ed629657",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/buildcron/expired.go",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\treturn errors.Annotate(err, \"updating build status for build %d\", b.ID).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71b4ee0e_893c3e81",
         "filename": "buildbucket/appengine/internal/buildcron/expired.go",
         "patchSetId": 2
@@ -43,6 +147,112 @@
         "endLine": 92,
         "endChar": 3
       },
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701a3838_0ad8bbc3",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T23:53:53Z",
+      "side": 1,
+      "message": "The err here would not necessarily be the error of missing BuildStatus.\n\nBut you\u0027re right on we should return the error here. By now all builds should have their corresponding build status entities.",
+      "parentUuid": "71b4ee0e_893c3e81",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e16ebf7_d081737c",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T23:53:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this. BuildStatus is returned by statusUpdater.Do(), and I don\u0027t expect it to be nil by now (since the err has been returned)?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ef4407c_62529fcb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/buildcron/expired.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn datastore.Put(ctx, buildsToUpdate, bss)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82539de9_08635eb2",
+        "filename": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-28T23:53:53Z",
+      "side": 1,
+      "message": "Not sure how much information this annotation added.\n\nHow about `errors.Annotate(err, \"failed to run post process when updating build %d to %s\", u.Build.ID, newBuildStatus.Status).Err()`?",
+      "range": {
+        "startLine": 179,
+        "startChar": 36,
+        "endLine": 179,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "233a4a9e_54dd9f0f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/buildstatus/buildstatus.go",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, errors.Annotate(err, \"failed to run post process when updating build %d to %s\", u.Build.ID, newBuildStatus.Status).Err()\n"
+            }
+          ]
+        }
+      ],
       "revId": "b6c8d2041055bf6a93af95a4ad8289d68511effc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
