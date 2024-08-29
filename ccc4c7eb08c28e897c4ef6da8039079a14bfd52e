@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b42749e_7689c1bf",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T00:43:46Z",
+      "side": 1,
+      "message": "`keepPreviousData` keep the data for the previous key.\nSee https://tanstack.com/query/v4/docs/framework/react/guides/paginated-queries",
+      "parentUuid": "fdcf8034_6a1b7ac1",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8274bc70_f94475eb",
         "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
         "patchSetId": 3
