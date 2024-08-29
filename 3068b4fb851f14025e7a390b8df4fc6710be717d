@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd69f20_c390573a",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-29T05:55:22Z",
+      "side": 1,
+      "message": "Could delete lines 140 and 141 then use `setRemovedItems([...removedItems, items[index])` and initialize `removedItems` to `[]`?",
+      "revId": "3068b4fb851f14025e7a390b8df4fc6710be717d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
