@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07d91252_eff5064f",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T01:07:45Z",
+      "side": 1,
+      "message": "Well. Keeping the previous data is intentional to reduce flickering. I do think displaying stale data is ok.\n\nThe extended alerts query, conceptually, should be combined with the alerts query above. i.e. it should return stale data when the alerts are stale, it should return new data when the alerts are new.\n\nBecause they are from two different RPCs and managed by two ReactQuery calls, when alerts query\u0027s data are refreshed we will temporarily lose the extended alerts data. And there is no way of getting them immediately because RPC takes time.\n\nBut accepting stale data also leads to problem when we infuse those data together (see below).\n\nI think a better approach to reduce flickering might be combining those two RPCs together and have them managed under a single react-query call. One approach to achieve this on the client side is to make a fused client like `@/gitiles/api/fused_gitiles_client`.",
+      "parentUuid": "800d11a7_5d67ec3f",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "95b9aa31dc98e605f02a3c9d8fe0201ab1694ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee53dee9_5bc62cc2",
         "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
         "patchSetId": 1
