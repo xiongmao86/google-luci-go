@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "800d11a7_5d67ec3f",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:48:02Z",
+      "side": 1,
+      "message": "yeah we don\u0027t need to keep previous data we just need to inform the users that we are refetching and then rerender when the query finishes.",
+      "parentUuid": "6d3c20cd_3154c5b1",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "95b9aa31dc98e605f02a3c9d8fe0201ab1694ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee53dee9_5bc62cc2",
         "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
         "patchSetId": 1
