@@ -40,6 +40,30 @@
       ],
       "revId": "4309899d65fbe9c239ee39b50006ec3321bab4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c2a05e_80681b4b",
+        "filename": "source_index/internal/commitingester/taskspb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T03:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263a85eb_eb495c67",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "4309899d65fbe9c239ee39b50006ec3321bab4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
