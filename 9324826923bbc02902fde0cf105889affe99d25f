@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b0bf7b_67916911",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/blamelist_table.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-29T04:01:21Z",
+      "side": 1,
+      "message": "Q: what does this do? Why use negative index?",
+      "revId": "9324826923bbc02902fde0cf105889affe99d25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
