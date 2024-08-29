@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c180a66_2ae168c5",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-29T05:36:17Z",
+      "side": 1,
+      "message": "Update the comment",
+      "parentUuid": "ab9d26a0_1a039f98",
+      "revId": "b9cded8be4d5c2597db99252770ec2abc315ae19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8821f36_2e333d3d",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "b9cded8be4d5c2597db99252770ec2abc315ae19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb63f3f8_2a10144f",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-08-29T05:36:17Z",
+      "side": 1,
+      "message": "I think this timeout refers to query exceeds BigQuery\u0027s query timeout limit (which is 6 hours).  https://screenshot.googleplex.com/633ibK8h5vEVQ4g\n\nI think both  \"timeout\" and  \"resourcesExceeded\" are unlikely given we have the 3 minutes request time out.\n\nAnd if it does happen, it should suggest some issue within the code, not a bad request.",
+      "parentUuid": "d8821f36_2e333d3d",
       "revId": "b9cded8be4d5c2597db99252770ec2abc315ae19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
