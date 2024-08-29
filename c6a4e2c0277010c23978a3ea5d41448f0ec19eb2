@@ -34,6 +34,29 @@
       "parentUuid": "8fe226ae_8e52afe6",
       "revId": "c6a4e2c0277010c23978a3ea5d41448f0ec19eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefe98ae_2fb4be46",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T04:24:29Z",
+      "side": 1,
+      "message": "has the RPC change been rolled to prod?",
+      "range": {
+        "startLine": 64,
+        "startChar": 35,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "c6a4e2c0277010c23978a3ea5d41448f0ec19eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
