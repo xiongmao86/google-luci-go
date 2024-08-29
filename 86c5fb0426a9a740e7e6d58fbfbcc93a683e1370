@@ -16,6 +16,24 @@
       "message": "optional nit: It might be better to define the context as an object where the {value} is null, that would make it easier to distinguish.",
       "revId": "86c5fb0426a9a740e7e6d58fbfbcc93a683e1370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2eac9c_402daafb",
+        "filename": "milo/ui/src/common/components/timeline/context/context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T04:19:41Z",
+      "side": 1,
+      "message": "Let\u0027s keep this as is.\nHaving a wrapper is less error-prone. But it also means that the instance will stop being referentially stable (unless explicitly memoed), which may trigger unnecessary refreshes.",
+      "parentUuid": "2db6dc42_23acc292",
+      "revId": "86c5fb0426a9a740e7e6d58fbfbcc93a683e1370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
