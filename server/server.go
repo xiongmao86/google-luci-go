@@ -882,9 +882,10 @@ type Server struct {
 	errRptClient *errorreporting.Client                    // for reporting to the cloud Error Reporting
 	logRequestCB func(context.Context, *sdlogger.LogEntry) // if non-nil, need to emit request log entries via it
 
-	mainPort *Port        // pre-registered main HTTP port, see initMainPort
-	grpcPort *grpcPort    // non-nil when exposing a gRPC port
-	prpc     *prpc.Server // pRPC server implementation exposed on the main port
+	mainPort  *Port        // pre-registered main HTTP port, see bindMainPort
+	adminPort *Port        // pre-registered admin HTTP port, if any, see bindAdminPort
+	grpcPort  *grpcPort    // non-nil when exposing a gRPC port
+	prpc      *prpc.Server // pRPC server implementation exposed on the main port
 
 	mu      sync.Mutex    // protects fields below
 	ports   []servingPort // all non-dummy ports (each one bound to a TCP socket)
@@ -1090,6 +1091,21 @@ func New(ctx context.Context, opts Options, mods []module.Module) (srv *Server, 
 	}
 	srv.Context = experiments.Enable(srv.Context, exps...)
 
+	// Bind listening sockets ASAP to allow startup probes to queue up on them.
+	// That way the startup probe will succeed as soon as the server run loop
+	// starts. Without this, the probe will quickly discover there's no listening
+	// socket yet and will retry after some (usually pretty large) constant
+	// timeout.
+	if err := srv.bindMainPort(); err != nil {
+		return srv, errors.Annotate(err, "failed to bind the main port").Err()
+	}
+	if err := srv.bindAdminPort(); err != nil {
+		return srv, errors.Annotate(err, "failed to bind the admin port").Err()
+	}
+	if err := srv.bindGrpcPort(); err != nil {
+		return srv, errors.Annotate(err, "failed to bind the gRPC port").Err()
+	}
+
 	// Configure base server subsystems by injecting them into the root context
 	// inherited later by all requests.
 	srv.Context = caching.WithProcessCacheData(srv.Context, caching.NewProcessCacheData())
@@ -1111,14 +1127,11 @@ func New(ctx context.Context, opts Options, mods []module.Module) (srv *Server, 
 	if err := srv.initProfiling(); err != nil {
 		return srv, errors.Annotate(err, "failed to initialize profiling").Err()
 	}
-	if err := srv.initMainPort(); err != nil {
-		return srv, errors.Annotate(err, "failed to initialize the main port").Err()
+	if err := srv.initMainRouter(); err != nil {
+		return srv, errors.Annotate(err, "failed to initialize the main router").Err()
 	}
-	if err := srv.initGrpcPort(); err != nil {
-		return srv, errors.Annotate(err, "failed to initialize the gRPC port").Err()
-	}
-	if err := srv.initAdminPort(); err != nil {
-		return srv, errors.Annotate(err, "failed to initialize the admin port").Err()
+	if err := srv.initAdminRouter(); err != nil {
+		return srv, errors.Annotate(err, "failed to initialize the admin router").Err()
 	}
 	if err := srv.initWarmup(); err != nil {
 		return srv, errors.Annotate(err, "failed to initialize warmup callbacks").Err()
@@ -2860,16 +2873,46 @@ func (s *Server) getServiceID() string {
 	return serviceID
 }
 
-// initMainPort initializes the server on options.HTTPAddr port.
-func (s *Server) initMainPort() error {
+// bindMainPort binds the port listening on options.HTTPAddr.
+func (s *Server) bindMainPort() error {
 	var err error
 	s.mainPort, err = s.AddPort(PortOptions{
 		Name:       "main",
 		ListenAddr: s.Options.HTTPAddr,
 	})
-	if err != nil {
-		return err
+	return err
+}
+
+// bindAdminPort binds the port listening on options.AdminAddr.
+func (s *Server) bindAdminPort() error {
+	if s.Options.AdminAddr == "-" {
+		return nil // the admin port is disabled
 	}
+	var err error
+	s.adminPort, err = s.AddPort(PortOptions{
+		Name:           "admin",
+		ListenAddr:     s.Options.AdminAddr,
+		DisableMetrics: true, // do not pollute HTTP metrics with admin-only routes
+	})
+	return err
+}
+
+// bindGrpcPort binds the port listening on Options.GRPCAddr.
+func (s *Server) bindGrpcPort() error {
+	if s.Options.GRPCAddr == "" || s.Options.GRPCAddr == "-" {
+		return nil // the gRPC port is disabled
+	}
+	listener, err := s.createListener(s.Options.GRPCAddr)
+	if err != nil {
+		return errors.Annotate(err, `failed to bind the listening port for "grpc" at %q`, s.Options.GRPCAddr).Err()
+	}
+	s.grpcPort = &grpcPort{listener: listener}
+	s.ports = append(s.ports, s.grpcPort)
+	return nil
+}
+
+// initMainRouter initializes main port HTTP routes.
+func (s *Server) initMainRouter() error {
 	s.Routes = s.mainPort.Routes
 
 	// Install auth info handlers (under "/auth/api/v1/server/").
@@ -2889,25 +2932,13 @@ func (s *Server) initMainPort() error {
 	return nil
 }
 
-// initGrpcPort initializes the listening gRPC port.
-func (s *Server) initGrpcPort() error {
-	if s.Options.GRPCAddr == "" || s.Options.GRPCAddr == "-" {
-		return nil // the gRPC port is disabled
-	}
-	listener, err := s.createListener(s.Options.GRPCAddr)
-	if err != nil {
-		return errors.Annotate(err, `failed to bind the listening port for "grpc" at %q`, s.Options.GRPCAddr).Err()
-	}
-	s.grpcPort = &grpcPort{listener: listener}
-	s.ports = append(s.ports, s.grpcPort)
-	return nil
-}
-
-// initAdminPort initializes the server on options.AdminAddr port.
-func (s *Server) initAdminPort() error {
+// initAdminRouter initializes the admin port HTTP routes.
+func (s *Server) initAdminRouter() error {
 	if s.Options.AdminAddr == "-" {
 		return nil // the admin port is disabled
 	}
+
+	routes := s.adminPort.Routes
 
 	// Admin portal uses XSRF tokens that require a secret key. We generate this
 	// key randomly during process startup (i.e. now). It means XSRF tokens in
@@ -2923,17 +2954,6 @@ func (s *Server) initAdminPort() error {
 		c.Request = c.Request.WithContext(secrets.Use(c.Request.Context(), store))
 		next(c)
 	})
-
-	// Install endpoints accessible through the admin port only.
-	adminPort, err := s.AddPort(PortOptions{
-		Name:           "admin",
-		ListenAddr:     s.Options.AdminAddr,
-		DisableMetrics: true, // do not pollute HTTP metrics with admin-only routes
-	})
-	if err != nil {
-		return err
-	}
-	routes := adminPort.Routes
 
 	routes.GET("/", nil, func(c *router.Context) {
 		http.Redirect(c.Writer, c.Request, "/admin/portal", http.StatusFound)
