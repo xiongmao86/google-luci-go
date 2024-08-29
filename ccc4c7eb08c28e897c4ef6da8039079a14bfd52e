@@ -416,6 +416,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42b2625f_bc535405",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T22:19:32Z",
+      "side": 1,
+      "message": "Love it! May not be super intuitive at first but I can see that\n1. it\u0027s obvious that tiles with different patterns are different. that should prompt users to hover on the tile for the tooltip if they are unsure about what each pattern mean.\n2. if we apply this pattern universally, users will get use to the patterns and memorize them given time.",
+      "parentUuid": "08c7dcf2_430c3da9",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4c7af6f_5d2915b9",
         "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
         "patchSetId": 3
@@ -720,6 +744,30 @@
       "writtenOn": "2024-08-28T23:21:55Z",
       "side": 1,
       "message": "likewise, an icon might be better",
+      "range": {
+        "startLine": 117,
+        "startChar": 13,
+        "endLine": 117,
+        "endChar": 16
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f806e5_9cd39b6d",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T22:19:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75c469e2_8cf91cd3",
       "range": {
         "startLine": 117,
         "startChar": 13,
