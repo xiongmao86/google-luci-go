@@ -39,6 +39,30 @@
       },
       "revId": "f75c40b9e900ebb746a67ec7a23ad8dd52df49af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab34810_0714b149",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T02:56:26Z",
+      "side": 1,
+      "message": "Yes, it is definitely not ideal, but I don\u0027t want to debug whatever else will break in the SOM UI from making a sweeping change to the JSON representation.",
+      "parentUuid": "8aad8693_51bd8aeb",
+      "range": {
+        "startLine": 65,
+        "startChar": 75,
+        "endLine": 65,
+        "endChar": 80
+      },
+      "revId": "f75c40b9e900ebb746a67ec7a23ad8dd52df49af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
