@@ -66,6 +66,9 @@ func (s *resultDBServer) QueryInvocationVariantArtifactGroups(ctx context.Contex
 	}
 	rows, nextPageToken, err := s.artifactBQClient.ReadArtifactGroups(ctx, opts)
 	if err != nil {
+		if err == artifacts.BQQueryTimeOutErr {
+			return nil, appstatus.BadRequest(err)
+		}
 		return nil, errors.Annotate(err, "read invocation artifacts groups").Err()
 	}
 	pbGroups, err := toInvocationArtifactGroupsProto(rows, req.SearchString)
