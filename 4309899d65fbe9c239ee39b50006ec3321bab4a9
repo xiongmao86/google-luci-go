@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263a85eb_eb495c67",
+        "filename": "source_index/internal/commitingester/taskspb/tasks.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-29T03:19:23Z",
+      "side": 1,
+      "message": "nit: use spaces instead of tabs?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ecc4238f_64f1d03d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/taskspb/tasks.proto",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  // See documentation on proto message `gitiles.Gitiles.LogRequest.commitish`\n  // for the list of acceptable values.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4309899d65fbe9c239ee39b50006ec3321bab4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
