@@ -16,6 +16,24 @@
       "message": "Q: what does this do? Why use negative index?",
       "revId": "9324826923bbc02902fde0cf105889affe99d25f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ccfaa6_9bbdf256",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/blamelist_table.tsx",
+        "patchSetId": 21
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T04:41:58Z",
+      "side": 1,
+      "message": "`useVirtualizedQuery` expects `genQuery` to be a function that can generate a react-query option object that queries items in range `[start, end)`.\n\nBecause `genQuery` expects the return item to be an array, we turn the response into an array.\nBecause we want commits to be sorted in descending order, we use a negative index.\n\nAdded a line above to explain why negative index is used.",
+      "parentUuid": "c3b0bf7b_67916911",
+      "revId": "9324826923bbc02902fde0cf105889affe99d25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
