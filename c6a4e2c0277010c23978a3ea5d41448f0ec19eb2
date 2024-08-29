@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe226ae_8e52afe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T04:23:03Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t seem right. Did you leave some changes on your local branch?",
+      "revId": "c6a4e2c0277010c23978a3ea5d41448f0ec19eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
