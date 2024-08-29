@@ -172,8 +172,10 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
     setOwnersMode(!ownersMode);
   }
 
+  // Each time a list (members, subgroups, globs) is changed, we need to check if they are all same as initial items.
   const itemsChanged = () => {
-    setChangedState(true);
+    setChangedState(description != initialDescription || owners != initialOwners ||
+      membersRef.current?.isChanged() || subgroupsRef.current?.isChanged() || globsRef.current?.isChanged());
   }
 
   useEffect(() => {
