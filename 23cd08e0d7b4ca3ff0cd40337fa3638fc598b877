@@ -108,6 +108,30 @@
       },
       "revId": "23cd08e0d7b4ca3ff0cd40337fa3638fc598b877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5902650f_2f07503e",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T00:38:13Z",
+      "side": 1,
+      "message": "Good catch. Updated to remove parallelism here and also stopped using closure to update outer variable so we are less likely to run into the same issue.\nAnd added a unit test to cover this.",
+      "parentUuid": "6ee7fe1b_9f85d1dd",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "23cd08e0d7b4ca3ff0cd40337fa3638fc598b877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
