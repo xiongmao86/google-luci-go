@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3517e1cd_f842a009",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T02:49:02Z",
+      "side": 1,
+      "message": "It is guaranteed, and I will add a comment in a separate CL.  The SOM UI relies extensively on this as well, so it is not likely to change.\n\nThe new backend will not be trying to conform to the SOM backend data format, so I\u0027m not worried about adding a TODO here.",
+      "parentUuid": "8cb77fe4_7af7731e",
+      "range": {
+        "startLine": 61,
+        "startChar": 36,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "34da16c20379ec8e1eaaff9a9ea82ac8dccb0eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "493d150f_0ea2cc5a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1f04ad_8fda356e",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T02:49:02Z",
+      "side": 1,
+      "message": "That is true, but you don\u0027t know what the next build ID will be until the build is created.  So you can\u0027t do, for example, silence the next 3 builds.",
+      "parentUuid": "493d150f_0ea2cc5a",
+      "range": {
+        "startLine": 96,
+        "startChar": 38,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "34da16c20379ec8e1eaaff9a9ea82ac8dccb0eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cab2ca6_db06632b",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-28T22:56:48Z",
       "side": 1,
       "message": "instead of having this in two places, probably better to extract this to a shared utility function",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "34da16c20379ec8e1eaaff9a9ea82ac8dccb0eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f780fab0_7a4475db",
+        "filename": "milo/ui/src/monitoring/components/alert_table/summary_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T02:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cab2ca6_db06632b",
       "range": {
         "startLine": 51,
         "startChar": 6,
