@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdcf8034_6a1b7ac1",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "but the key would be different right? I think this just reduces flickering between states of loading.",
+      "parentUuid": "c10e51ae_5f2f6927",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8274bc70_f94475eb",
         "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
         "patchSetId": 3
@@ -72,6 +96,81 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c67e0a2_7e0e4954",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "do we not want to log the error message or something?",
+      "parentUuid": "8274bc70_f94475eb",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f914818_409f4b34",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "tiny nit: just use `\u003c\u003e\u003c/\u003e` to be more consistent with the rest of the code base. Fragment is only needed if you need to give it a key in a loop.",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef775f0_7962ed50",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "nit: do not use HTML to apply styling, use `\u003cTypography/\u003e` components or divs and apply the bold style with CSS `font-weight`.",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a83e11_e5ced915",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "does this display a json? should we use a \u003cpre\u003e or a code block?",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec732e90_8949e1d8",
         "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
         "patchSetId": 3
@@ -89,6 +188,47 @@
         "endLine": 108,
         "endChar": 19
       },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b130b94_311b280d",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ec732e90_8949e1d8",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c7af6f_5d2915b9",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "q: is this needed?",
       "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +281,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bf2ee74_6e6370dd",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "This component shares enough similarities with the other sparkline that I believe a common component can be extracted. At least for the UI parts.",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad1ff0dd_d8d87be6",
         "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
         "patchSetId": 3
@@ -181,6 +338,23 @@
         "endLine": 77,
         "endChar": 27
       },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607c9d85_b739ce51",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T00:32:00Z",
+      "side": 1,
+      "message": "nit: use CSS prop, ditto below and in the other file.",
       "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
