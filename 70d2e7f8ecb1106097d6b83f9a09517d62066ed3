@@ -34,6 +34,23 @@
       "parentUuid": "e9a4d9f4_edcf955b",
       "revId": "70d2e7f8ecb1106097d6b83f9a09517d62066ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d4ae85_ecdbe7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2024-08-29T15:29:51Z",
+      "side": 1,
+      "message": "Sweet. I had a hunch that svcdec was no longer in use. Glad I came across this",
+      "revId": "70d2e7f8ecb1106097d6b83f9a09517d62066ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
