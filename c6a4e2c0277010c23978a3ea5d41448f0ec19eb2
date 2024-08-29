@@ -16,6 +16,24 @@
       "message": "This CL doesn\u0027t seem right. Did you leave some changes on your local branch?",
       "revId": "c6a4e2c0277010c23978a3ea5d41448f0ec19eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04ca4bb_da59b454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T04:23:37Z",
+      "side": 1,
+      "message": "NVM. I thought it\u0027s deletion only",
+      "parentUuid": "8fe226ae_8e52afe6",
+      "revId": "c6a4e2c0277010c23978a3ea5d41448f0ec19eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
