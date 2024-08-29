@@ -172,8 +172,8 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
     setOwnersMode(!ownersMode);
   }
 
-  const itemsChanged = () => {
-    setChangedState(true);
+  const itemsChanged = (isChanged: boolean) => {
+    setChangedState(isChanged);
   }
 
   useEffect(() => {
@@ -246,7 +246,7 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   const handleDeleteDialogClose = () => {
     setOpenDeleteDialog(false);
   }
-
+  
   if (isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">

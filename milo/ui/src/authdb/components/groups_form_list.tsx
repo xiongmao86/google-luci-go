@@ -24,7 +24,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import {useState, forwardRef, useImperativeHandle} from 'react';
+import {useState, forwardRef, useImperativeHandle, useEffect} from 'react';
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
 
 import './groups_list.css';
@@ -34,8 +34,10 @@ interface GroupsFormListProps {
     initialItems: string[];
     // This will be either members, subgroups or globs. Used for header in form and to check validity of added items.
     name: string;
-    // groups_form function called when items are added or removed in this array. Allows groups_form component to know of edited state.
-    itemsChanged: () => void;
+    // groups_form function called when items are added or removed in this array.
+    // Also called when items are 'reset' (same as initial).
+    // This allows groups_form component to know of edited state.
+    itemsChanged: (isChanged: boolean) => void;
 }
 
 export interface FormListElement {
@@ -52,6 +54,8 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
     const [errorMessage, setErrorMessage] = useState<string>('');
+    const [removedItems, setRemovedItems] = useState<string[]>();
+    const [removedMessage, setRemovedMessage] = useState<string>('');
 
     useImperativeHandle(ref, () => ({
       getItems: () => items,
@@ -61,6 +65,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       },
       changeItems: (items: string[]) => {
         setItems(items);
+        setRemovedItems([]);
       }
     }));
 
@@ -90,14 +95,69 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         }
       }
       if (currentItem) {
+        // If we re-add a previously removed member, delete it from removed items array.
+        if (removedItems) {
+          let newRemovedItems = removedItems.filter(item => item !== currentItem);
+          setRemovedItems(newRemovedItems);
+        }
         setItems([...items, currentItem]);
-        itemsChanged();
+        itemsChanged(true);
         resetTextfield()
+      }
+    }
+    
+    useEffect(() => {
+      // Every time removed items array is updated, also update message shown.
+      updateRemovedMessage();
+    }, [removedItems])
+    
+    useEffect(() => {
+      // Check if current item array is same as initial array.
+      // If so, function in groups form is called to un-set edited state.
+      if (equalArrays(items, initialItems)) {
+        itemsChanged(false);
+      }
+    }, [items])
+
+    const equalArrays = (arr1: string[], arr2: string[]) => {
+      if (arr1.length !== arr2.length) {
+        return false;
+      }
+      const set1 = new Set(arr1);
+      const set2 = new Set(arr2);
+      for (const element of set1) {
+        if (!set2.has(element)) {
+          return false;
+        }
+      }
+      return true;
+    }
+    
+    const isNewItem = (item: string) => {
+      if (initialItems.includes(item)) {
+        return false;
+      }
+      return true;
+    }
+
+    const updateRemovedMessage = () => {
+      if (removedItems && removedItems.length > 0) {
+        let newRemovedMessage = 'Removed: ' + removedItems.join(', ');
+        setRemovedMessage(newRemovedMessage);
+      } else {
+        setRemovedMessage('');
       }
     }
 
     const removeFromItems = (index: number) => {
-        itemsChanged();
+        itemsChanged(true);
+        // We only consider if initial items are removed.
+        if (!isNewItem(items[index])) {
+          let newRemovedItems = removedItems || [];
+          newRemovedItems.push(items[index]);  
+          setRemovedItems(newRemovedItems);
+          updateRemovedMessage();
+        }
         setItems(items.filter((_, i) => i != index));
     }
 
@@ -122,7 +182,10 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
               <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
                 <CancelIcon/>
               </IconButton>
-            <Typography variant="body2">{item}</Typography>
+            {isNewItem(item)
+            ? <Typography variant="body2" color="green">{item}</Typography>
+            : <Typography variant="body2">{item}</Typography>
+            }
           </TableCell>
         </TableRow>
       )}
@@ -151,6 +214,13 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
           </Button>
           </TableCell>
       </TableRow>
+      }
+      {(removedItems && removedItems.length > 0) &&
+        <TableRow>
+          <TableCell sx={{pt: 0, pb: 0}}>
+            <Typography variant="subtitle1" sx={{p: 0}}>{removedMessage}</Typography>
+          </TableCell>
+        </TableRow>
       }
       </TableBody>
     </Table>
