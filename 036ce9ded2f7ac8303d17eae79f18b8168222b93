@@ -22,6 +22,30 @@
       },
       "revId": "036ce9ded2f7ac8303d17eae79f18b8168222b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ad9373_e85899a1",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-08-29T20:37:47Z",
+      "side": 1,
+      "message": "Doing it with init() will be too flaky, since NewServer is not really guaranteed to be called right after the process starts generally (in particular in tests). I can add it to Main though.",
+      "parentUuid": "83702f54_ec0307c6",
+      "range": {
+        "startLine": 1094,
+        "startChar": 27,
+        "endLine": 1094,
+        "endChar": 31
+      },
+      "revId": "036ce9ded2f7ac8303d17eae79f18b8168222b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
