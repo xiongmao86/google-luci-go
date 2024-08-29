@@ -16,6 +16,29 @@
       "message": "This lost the code review +1, please take another look",
       "revId": "f75c40b9e900ebb746a67ec7a23ad8dd52df49af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aad8693_51bd8aeb",
+        "filename": "milo/ui/src/monitoring/components/alert_table/alert_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T02:52:33Z",
+      "side": 1,
+      "message": "typically we use a string to represent int64 in JS.\nThe same is used by our generated RPC/proto bindings.",
+      "range": {
+        "startLine": 65,
+        "startChar": 75,
+        "endLine": 65,
+        "endChar": 80
+      },
+      "revId": "f75c40b9e900ebb746a67ec7a23ad8dd52df49af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
