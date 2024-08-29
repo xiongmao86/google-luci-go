@@ -57,6 +57,30 @@
       },
       "revId": "c6a4e2c0277010c23978a3ea5d41448f0ec19eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc21603f_60e0f1fb",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-08-29T05:33:11Z",
+      "side": 1,
+      "message": "yes it has.",
+      "parentUuid": "fefe98ae_2fb4be46",
+      "range": {
+        "startLine": 64,
+        "startChar": 35,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "c6a4e2c0277010c23978a3ea5d41448f0ec19eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
