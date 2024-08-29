@@ -520,6 +520,30 @@
       },
       "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b0dee4_44691699",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-08-29T01:15:26Z",
+      "side": 1,
+      "message": "NVM. LinearProgress does look better.",
+      "parentUuid": "10a76fe4_85b8e797",
+      "range": {
+        "startLine": 180,
+        "startChar": 12,
+        "endLine": 180,
+        "endChar": 26
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
