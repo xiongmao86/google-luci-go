@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebce3f68_61670ee6",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-08-29T20:31:09Z",
+      "side": 1,
+      "message": "It\u0027s not related to this change. But could you remove this in a follow-up CL? We don\u0027t need it anymore.",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72b0d507_877ce6e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/buildcron/expired.go",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 256,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6e23fe2cc596378cbb0df509e7b495647d0980dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
