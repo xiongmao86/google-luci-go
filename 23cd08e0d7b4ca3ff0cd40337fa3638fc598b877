@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e190bb_d041493c",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-08-29T00:07:46Z",
+      "side": 1,
+      "message": "Does this really do what we think it does?\n\nI don\u0027t see batch getting reset after scheduling. And what\u0027s to say the current value of batch is what is used when we schedule it? The batch variable is outside the closure of this loop iteration...",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d071ed1e_09d1671c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/cron.go",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/internal/commitingester/cron.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tfor _, task :\u003d range batch {\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/cron.go",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tbatch \u003d make([]*taskspb.IngestCommits, 0, taskBatchSize)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "23cd08e0d7b4ca3ff0cd40337fa3638fc598b877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
