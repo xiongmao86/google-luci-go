@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83702f54_ec0307c6",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-08-29T20:19:59Z",
+      "side": 1,
+      "message": "I wish there was a good way to add a test for this to ensure that the code between New and here didn\u0027t get too long.\n\nCan we add a log message if it takes a long time (like \u003e1s?) to get from `main()` to here? e.g. have an init() function which gets a \u0027start time\u0027, and then calculate the duration here and warn?",
+      "range": {
+        "startLine": 1094,
+        "startChar": 27,
+        "endLine": 1094,
+        "endChar": 31
+      },
+      "revId": "036ce9ded2f7ac8303d17eae79f18b8168222b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
