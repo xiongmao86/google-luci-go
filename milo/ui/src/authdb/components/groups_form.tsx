@@ -172,8 +172,8 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
     setOwnersMode(!ownersMode);
   }
 
-  const itemsChanged = () => {
-    setChangedState(true);
+  const itemsChanged = (isChanged: boolean) => {
+    setChangedState(isChanged);
   }
 
   useEffect(() => {
