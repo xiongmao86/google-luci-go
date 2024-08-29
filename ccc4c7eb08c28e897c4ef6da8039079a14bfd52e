@@ -392,6 +392,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08c7dcf2_430c3da9",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T09:16:44Z",
+      "side": 1,
+      "message": "I tried adding the first letter of the status to each block, but it was both unintuitive and ugly.\n\nI next tried adding different patterns to the different statuses, PTAL and let me know what you think (code not uploaded yet):\n\nhttps://screenshot.googleplex.com/5Xo3E6zBCjSrTeA\nhttps://screenshot.googleplex.com/3KbRXbxqYwpsjMz",
+      "parentUuid": "8b130b94_311b280d",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4c7af6f_5d2915b9",
         "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
         "patchSetId": 3
