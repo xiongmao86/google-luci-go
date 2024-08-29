@@ -22,6 +22,30 @@
       },
       "revId": "73593f93fcd2e7387c89e8d4ee743295031e5b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3315c81f_728dffda",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T02:52:54Z",
+      "side": 1,
+      "message": "Thanks - completely forgot about Object.fromEntries",
+      "parentUuid": "9914ee7f_5f372085",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 4
+      },
+      "revId": "73593f93fcd2e7387c89e8d4ee743295031e5b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
