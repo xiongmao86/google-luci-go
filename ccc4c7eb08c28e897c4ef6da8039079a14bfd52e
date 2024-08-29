@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7c344b_86f1bfc8",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "I know it isn\u0027t a line chart, but it is a small chart placed inline with the content, so it is kind of the same thing.  Happy to change the name if you can think of something better.",
+      "parentUuid": "7e12086f_c7daab81",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c10e51ae_5f2f6927",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93503d2a_b26a3768",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "It was just copy-pasted from the build page.  Removed.",
+      "parentUuid": "2df8d511_a134c4a4",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8274bc70_f94475eb",
@@ -166,6 +214,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177ed468_a2b16e87",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c67e0a2_7e0e4954",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f914818_409f4b34",
@@ -179,6 +251,24 @@
       "writtenOn": "2024-08-29T00:32:00Z",
       "side": 1,
       "message": "tiny nit: just use `\u003c\u003e\u003c/\u003e` to be more consistent with the rest of the code base. Fragment is only needed if you need to give it a key in a loop.",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc628590_53b6214b",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f914818_409f4b34",
       "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +290,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b1078a_9482b446",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef775f0_7962ed50",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08a83e11_e5ced915",
@@ -213,6 +321,24 @@
       "writtenOn": "2024-08-29T00:32:00Z",
       "side": 1,
       "message": "does this display a json? should we use a \u003cpre\u003e or a code block?",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edfcac2_4afc96d7",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "no, it just changes an enum number into a string.  The name is set by the proto generator code, so I can\u0027t change it.",
+      "parentUuid": "08a83e11_e5ced915",
       "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -281,6 +407,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bb1cd0_92116971",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "It stops the event from propagating and expanding/collapsing the row.",
+      "parentUuid": "c4c7af6f_5d2915b9",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "839adf72_048b28d8",
@@ -294,6 +438,30 @@
       "writtenOn": "2024-08-28T23:21:55Z",
       "side": 1,
       "message": "nit: swap the condition so we have less indentation\n\n```\nif (!summaryHtml) {\n  return \u003c\u003e\u003c/\u003e;\n}\n\nreturn (\n  ...\n)\n```\n\nNot for this CL: maybe we should extract this to a common component so we have a consistent style for a markdown box across LUCI UI.",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5c0c90_c28d577c",
+        "filename": "milo/ui/src/monitoring/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Condition swapped.\n\nI thought about extracting the style, but it is subtly different due to not needing padding or a grey box here.",
+      "parentUuid": "839adf72_048b28d8",
       "range": {
         "startLine": 147,
         "startChar": 2,
@@ -327,6 +495,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb669e84_40fb0c28",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "I see them as complementary.  This shows only a short time window.  Regression UI shows a more compressed view over a longer time period, but it takes longer to update because it needs to achieve a statistical confidence level.  I think we should show both.",
+      "parentUuid": "80a86764_4c76c920",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bf2ee74_6e6370dd",
@@ -344,6 +536,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3229f99b_1daa623d",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "I thought about it, but there are a lot more differences than you would expect due to the different data formats and tooltips.  It seems to me that any attempt at reuse here will be more complicated than it is worth.\n\nFeel free to have a go at refactoring it yourself if you want.",
+      "parentUuid": "1bf2ee74_6e6370dd",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad1ff0dd_d8d87be6",
@@ -357,6 +567,30 @@
       "writtenOn": "2024-08-28T23:21:55Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1473fb_ec9e03d0",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1ff0dd_d8d87be6",
       "range": {
         "startLine": 74,
         "startChar": 4,
@@ -390,6 +624,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95503d8f_ea4af7d4",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bd20255_c07d66a1",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607c9d85_b739ce51",
@@ -403,6 +661,24 @@
       "writtenOn": "2024-08-29T00:32:00Z",
       "side": 1,
       "message": "nit: use CSS prop, ditto below and in the other file.",
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed5ed03_5b93f1e7",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607c9d85_b739ce51",
       "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -453,6 +729,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792b9cd1_b37ba83c",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae2cbfc_7a0ffaf5",
+      "range": {
+        "startLine": 125,
+        "startChar": 65,
+        "endLine": 125,
+        "endChar": 87
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "195893c6_cfa02430",
@@ -476,6 +776,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fb808f_c61cb2ae",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195893c6_cfa02430",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 53
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8b1679_ccf35043",
@@ -489,6 +813,30 @@
       "writtenOn": "2024-08-28T23:21:55Z",
       "side": 1,
       "message": "Don\u0027t we need to encode this?",
+      "range": {
+        "startLine": 152,
+        "startChar": 57,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "ccc4c7eb08c28e897c4ef6da8039079a14bfd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e900fa7_4b9e7637",
+        "filename": "milo/ui/src/monitoring/components/test_history_sparkline/test_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-08-29T08:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8b1679_ccf35043",
       "range": {
         "startLine": 152,
         "startChar": 57,
