@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9d26a0_1a039f98",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-29T05:00:17Z",
+      "side": 1,
+      "message": "JFYI, I think it is not guaranteed that the job will be cancelled, as it will be best-effort.\n\nhttps://pkg.go.dev/go.chromium.org/luci/common/bq#WaitForJob",
+      "revId": "b9cded8be4d5c2597db99252770ec2abc315ae19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8821f36_2e333d3d",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-29T05:00:17Z",
+      "side": 1,
+      "message": "Will js.Err() return timeout?\n\nhttps://cloud.google.com/bigquery/docs/error-messages#errortable\n\nAt the end of the table there is \"timeout\" error. Should we check for that?\n\nSide note: Perhaps \"resourcesExceeded\" error should not be retried too...",
+      "fixSuggestions": [
+        {
+          "fixId": "eed40386_37610acf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/artifacts/bqclient.go",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, \"\", js.Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9cded8be4d5c2597db99252770ec2abc315ae19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
