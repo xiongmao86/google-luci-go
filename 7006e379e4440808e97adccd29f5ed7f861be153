@@ -124,6 +124,24 @@
       "parentUuid": "f5d4cb71_e9efcb5c",
       "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c2002e_179287aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-08-30T05:23:29Z",
+      "side": 1,
+      "message": "As Robbie suggested this only happens to reserved prefix (aka luci.), I have tested it without the prefix and it\u0027s working as expected: https://ci.chromium.org/ui/p/infra/builders/try.shadow/luci-go-try-mac/b8738206104444935281/\n\nI will add the test to cr-buildbucket/settings.cfg in a separate CL.",
+      "parentUuid": "e469b0f3_490e7139",
+      "revId": "7006e379e4440808e97adccd29f5ed7f861be153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
