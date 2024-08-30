@@ -788,7 +788,13 @@ class EditGroupForm extends GroupForm {
 
     // Modify group name and members.
     heading.textContent = group.name;
-    membersAndGlobs.textContent = group.membersAndGlobs
+    // Check for privacy filter.
+    if (!group.callerCanViewMembers) {
+      let numRedacted = group.numRedacted || 0
+      membersAndGlobs.textContent = numRedacted + ' members redacted';
+    } else {
+      membersAndGlobs.textContent = group.membersAndGlobs
+    }
 
     // Modify the links for group-specific information.
     changeLogLink.setAttribute('href',
