@@ -87,6 +87,24 @@
       "parentUuid": "d8821f36_2e333d3d",
       "revId": "b9cded8be4d5c2597db99252770ec2abc315ae19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622e18a7_97793edc",
+        "filename": "resultdb/internal/artifacts/bqclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-08-30T00:41:05Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "cb63f3f8_2a10144f",
+      "revId": "b9cded8be4d5c2597db99252770ec2abc315ae19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
