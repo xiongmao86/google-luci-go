@@ -788,7 +788,6 @@ class EditGroupForm extends GroupForm {
 
     // Modify group name and members.
     heading.textContent = group.name;
-    membersAndGlobs.textContent = group.membersAndGlobs
 
     // Modify the links for group-specific information.
     changeLogLink.setAttribute('href',
