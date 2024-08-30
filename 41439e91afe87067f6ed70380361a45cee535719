@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272fa481_7ecfac08",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-30T04:37:24Z",
+      "side": 1,
+      "message": "Hmm I think the check for `isExternalGoogleGroup` is unnecessary - that factors into `callerCanViewMembers`.\n\nIf at a later date, we decide to expand the privacy filter to other groups, this will mean both backend and frontend changes will be required, instead of just updating the backend logic for \"Can the caller view these members?\".",
+      "revId": "41439e91afe87067f6ed70380361a45cee535719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24577c2_5c821550",
+        "filename": "milo/ui/src/authdb/testing_tools/mocks/group_individual_mock.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-30T04:37:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be empty if `callerCanViewMembers` is false?",
+      "revId": "41439e91afe87067f6ed70380361a45cee535719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
