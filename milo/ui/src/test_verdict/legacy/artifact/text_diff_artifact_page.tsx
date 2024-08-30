@@ -12,16 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import '@/common/components/status_bar';
+import '@/common/components/sanitized_html';
+import '@/generic_libs/components/dot_spinner';
+
 import { MobxLitElement } from '@adobe/lit-mobx';
 import * as Diff2Html from 'diff2html';
 import { css, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { computed, makeObservable, observable } from 'mobx';
 import { fromPromise } from 'mobx-utils';
 
-import '@/generic_libs/components/dot_spinner';
-import '@/common/components/status_bar';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { ARTIFACT_LENGTH_LIMIT } from '@/common/constants/test';
 import {
@@ -111,12 +112,13 @@ export class TextDiffArtifactPageElement extends MobxLitElement {
           type="text/css"
           href="https://cdn.jsdelivr.net/npm/diff2html/bundles/css/diff2html.min.css"
         />
-        ${unsafeHTML(
-          Diff2Html.html(this.content || '', {
+        <milo-sanitized-html
+          html=${Diff2Html.html(this.content || '', {
             drawFileList: false,
             outputFormat: 'side-by-side',
-          }),
-        )}
+          })}
+        >
+        </milo-sanitized-html>
       </div>
     `;
   });
