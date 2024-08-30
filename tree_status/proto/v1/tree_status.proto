@@ -31,6 +31,12 @@ service TreeStatus {
 
   // Create a new status update for the tree.
   rpc CreateStatus(CreateStatusRequest) returns (Status) {};
+
+  // Query tree name for a LUCI project.
+  // If no tree was found, return empty tree_name, instead of NOT_FOUND.
+  // This is because not all projects have a tree attached to it,
+  // and returning NOT_FOUND can spam the log with unimportant error.
+  rpc QueryTreeName(QueryTreeNameRequest) returns (QueryTreeNameResponse) {};
 }
 
 message GetStatusRequest {
@@ -140,4 +146,14 @@ message CreateStatusRequest {
   // Only the general state and message fields can be provided, the current date
   // will be used for the date and the RPC caller will be used for the username.
   Status status = 2;
+}
+
+message QueryTreeNameRequest {
+  // The LUCI project to query tree status name.
+  string project = 1;
+}
+
+message QueryTreeNameResponse {
+  // The LUCI Tree Status tree name.
+  string tree_name = 1;
 }

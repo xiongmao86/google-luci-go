@@ -70,6 +70,13 @@ func HasCreateStatusPermission(ctx context.Context, treeName string) (allowed bo
 	return hasAccess(ctx, treeName, treeStatusWriteAccessGroup, PermCreateStatus)
 }
 
+// HasQueryTreeNamePermission returns if the user can query the name of a tree.
+// If the user has no permission, an error message will also be returned.
+// err will be returned if there is some error during the ACL check.
+func HasQueryTreeNamePermission(ctx context.Context, treeName string) (allowed bool, message string, err error) {
+	return hasAccess(ctx, treeName, treeStatusAccessGroup, PermQueryTreeName)
+}
+
 // hasAccess checks if the user has access to a tree.
 // If the tree uses default ACLs, the access will be checked against the go/cria group.
 // Otherwise, the permission will be check against the @project realm of the primary project.

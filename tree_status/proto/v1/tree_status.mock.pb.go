@@ -94,6 +94,26 @@ func (mr *MockTreeStatusClientMockRecorder) ListStatus(ctx, in interface{}, opts
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListStatus", reflect.TypeOf((*MockTreeStatusClient)(nil).ListStatus), varargs...)
 }
 
+// QueryTreeName mocks base method.
+func (m *MockTreeStatusClient) QueryTreeName(ctx context.Context, in *QueryTreeNameRequest, opts ...grpc.CallOption) (*QueryTreeNameResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QueryTreeName", varargs...)
+	ret0, _ := ret[0].(*QueryTreeNameResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryTreeName indicates an expected call of QueryTreeName.
+func (mr *MockTreeStatusClientMockRecorder) QueryTreeName(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTreeName", reflect.TypeOf((*MockTreeStatusClient)(nil).QueryTreeName), varargs...)
+}
+
 // MockTreeStatusServer is a mock of TreeStatusServer interface.
 type MockTreeStatusServer struct {
 	ctrl     *gomock.Controller
@@ -160,4 +180,19 @@ func (m *MockTreeStatusServer) ListStatus(arg0 context.Context, arg1 *ListStatus
 func (mr *MockTreeStatusServerMockRecorder) ListStatus(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListStatus", reflect.TypeOf((*MockTreeStatusServer)(nil).ListStatus), arg0, arg1)
+}
+
+// QueryTreeName mocks base method.
+func (m *MockTreeStatusServer) QueryTreeName(arg0 context.Context, arg1 *QueryTreeNameRequest) (*QueryTreeNameResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QueryTreeName", arg0, arg1)
+	ret0, _ := ret[0].(*QueryTreeNameResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryTreeName indicates an expected call of QueryTreeName.
+func (mr *MockTreeStatusServerMockRecorder) QueryTreeName(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTreeName", reflect.TypeOf((*MockTreeStatusServer)(nil).QueryTreeName), arg0, arg1)
 }

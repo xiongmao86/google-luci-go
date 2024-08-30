@@ -652,6 +652,10 @@ func (c *fakePRPCTreeStatusClient) ListStatus(ctx context.Context, in *tspb.List
 	return nil, errors.Reason("Not implemented").Err()
 }
 
+func (c *fakePRPCTreeStatusClient) QueryTreeName(ctx context.Context, in *tspb.QueryTreeNameRequest, opts ...grpc.CallOption) (*tspb.QueryTreeNameResponse, error) {
+	return nil, errors.Reason("Not implemented").Err()
+}
+
 func (c *fakePRPCTreeStatusClient) GetStatus(ctx context.Context, in *tspb.GetStatusRequest, opts ...grpc.CallOption) (*tspb.Status, error) {
 	if c.latestStatus != nil {
 		return c.latestStatus, nil

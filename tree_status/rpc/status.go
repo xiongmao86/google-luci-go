@@ -31,9 +31,11 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
 
+	"go.chromium.org/luci/tree_status/internal/config"
 	"go.chromium.org/luci/tree_status/internal/perms"
 	"go.chromium.org/luci/tree_status/internal/status"
 	"go.chromium.org/luci/tree_status/pbutil"
+	configpb "go.chromium.org/luci/tree_status/proto/config"
 	pb "go.chromium.org/luci/tree_status/proto/v1"
 	"go.chromium.org/luci/tree_status/rpc/paginator"
 )
@@ -221,6 +223,39 @@ func (*treeStatusServer) CreateStatus(ctx context.Context, request *pb.CreateSta
 		CreateTime:         timestamppb.New(ts),
 		ClosingBuilderName: closingBuilderName,
 	}, nil
+}
+
+// ListStatus lists all status values for a tree in reverse chronological order.
+func (*treeStatusServer) QueryTreeName(ctx context.Context, request *pb.QueryTreeNameRequest) (*pb.QueryTreeNameResponse, error) {
+	config, err := config.Get(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "get config").Err()
+	}
+	treeName := treeNameForProject(config, request.Project)
+	if treeName != "" {
+		hasAccess, msg, err := perms.HasQueryTreeNamePermission(ctx, treeName)
+		if err != nil {
+			return nil, errors.Annotate(err, "checking query tree name permission").Err()
+		}
+		if !hasAccess {
+			return nil, appstatus.Errorf(codes.PermissionDenied, msg)
+		}
+		return &pb.QueryTreeNameResponse{
+			TreeName: treeName,
+		}, nil
+	}
+	return &pb.QueryTreeNameResponse{}, nil
+}
+
+func treeNameForProject(config *configpb.Config, project string) string {
+	for _, tree := range config.Trees {
+		for _, p := range tree.Projects {
+			if p == project {
+				return tree.Name
+			}
+		}
+	}
+	return ""
 }
 
 var statusParentRE = regexp.MustCompile(`^trees/(` + pbutil.TreeNameExpression + `)/status$`)
