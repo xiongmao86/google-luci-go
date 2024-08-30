@@ -12,8 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { render } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import '@/common/components/sanitized_html';
+
+import { html, render } from 'lit';
 import { DateTime, Duration } from 'luxon';
 import { action, computed, makeObservable, untracked } from 'mobx';
 import { Instance, SnapshotIn, SnapshotOut, types } from 'mobx-state-tree';
@@ -101,7 +102,9 @@ export class StepExt {
   @computed get summary() {
     const bodyContainer = document.createElement('div');
     render(
-      unsafeHTML(renderMarkdown(this.summaryMarkdown || '')),
+      html`<milo-sanitized-html
+        html=${renderMarkdown(this.summaryMarkdown || '')}
+      ></milo-sanitized-html>`,
       bodyContainer,
     );
     // The body has no content.
