@@ -12,8 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import '@/common/components/sanitized_html';
+
 import { fixture, html } from '@open-wc/testing-helpers';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import markdownIt from 'markdown-it';
 
 import { defaultTarget } from './default_target';
@@ -42,7 +43,11 @@ const md = markdownIt('zero', { linkify: true, html: true })
 describe('default_target', () => {
   let anchors: NodeListOf<HTMLAnchorElement>;
   beforeAll(async () => {
-    const ele = await fixture(html`<div>${unsafeHTML(md.render(links))}</div>`);
+    const ele = await fixture(
+      html`<milo-sanitized-html
+        html=${md.render(links)}
+      ></milo-sanitized-html>`,
+    );
     anchors = ele.querySelectorAll('a');
   });
 

@@ -12,8 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { render } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import '@/common/components/sanitized_html';
+
+import { html, render } from 'lit';
 import { action, computed, makeAutoObservable } from 'mobx';
 import { destroy } from 'mobx-state-tree';
 
@@ -127,7 +128,12 @@ describe('StepExt', () => {
   describe('summary should be rendered properly', () => {
     function getExpectedHTML(markdownBody: string): string {
       const container = document.createElement('div');
-      render(unsafeHTML(renderMarkdown(markdownBody)), container);
+      render(
+        html`<milo-sanitized-html
+          html=${renderMarkdown(markdownBody)}
+        ></milo-sanitized-html>`,
+        container,
+      );
       return container.innerHTML;
     }
 
