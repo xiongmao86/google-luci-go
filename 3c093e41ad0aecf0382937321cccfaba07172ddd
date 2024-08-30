@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbabfc82_ce57cb49",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-30T07:03:09Z",
+      "side": 1,
+      "message": "Also check here.",
+      "revId": "3c093e41ad0aecf0382937321cccfaba07172ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15429a3_795bc7e0",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-08-30T07:03:09Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "3c093e41ad0aecf0382937321cccfaba07172ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
