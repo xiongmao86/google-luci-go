@@ -16,7 +16,7 @@ import fetchMock from 'fetch-mock-jest';
 
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 
-export function createMockGroupIndividual(name: string, callerCanModify: boolean) {
+export function createMockGroupIndividual(name: string, callerCanModify: boolean, callerCanViewMembers: boolean) {
   return AuthGroup.fromPartial({
     name: name,
     description: 'testDescription',
@@ -26,6 +26,8 @@ export function createMockGroupIndividual(name: string, callerCanModify: boolean
     createdTs: '2014-06-19T03:17:22.823080Z',
     createdBy: 'user:test@example.com',
     callerCanModify: callerCanModify,
+    callerCanViewMembers: callerCanViewMembers,
+    numRedacted: (callerCanViewMembers ? 0 : 2),
     etag: 'W/"MjAyNC0wNC0wMVQyMzoyNjozOS45MDI1MzNa"',
   });
 }
