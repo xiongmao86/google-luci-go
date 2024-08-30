@@ -39,4 +39,7 @@ var (
 
 	// PermCreateStatus allows users to create status.
 	PermCreateStatus = realms.RegisterPermission("treestatus.status.create")
+
+	// PermQueryTreeName allows users to query the name of the tree.
+	PermQueryTreeName = realms.RegisterPermission("treestatus.treename.query")
 )

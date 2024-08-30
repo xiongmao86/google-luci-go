@@ -73,3 +73,20 @@ func (s *DecoratedTreeStatus) CreateStatus(ctx context.Context, req *CreateStatu
 	}
 	return
 }
+
+func (s *DecoratedTreeStatus) QueryTreeName(ctx context.Context, req *QueryTreeNameRequest) (rsp *QueryTreeNameResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryTreeName", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryTreeName(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryTreeName", rsp, err)
+	}
+	return
+}
