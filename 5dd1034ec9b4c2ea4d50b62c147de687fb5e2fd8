@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b59f1ad_7ba39a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T00:48:21Z",
+      "side": 1,
+      "message": "Want to land https://chrome-internal-review.googlesource.com/c/infradata/gae/+/7634864 first",
+      "revId": "5dd1034ec9b4c2ea4d50b62c147de687fb5e2fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
