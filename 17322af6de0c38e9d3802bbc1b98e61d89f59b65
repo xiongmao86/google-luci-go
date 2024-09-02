@@ -1,0 +1,388 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a273e6df_a2db8ce6",
+        "filename": "luci_notify/notify/tree_status_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T00:18:30Z",
+      "side": 1,
+      "message": "tiny nit: error strings should not be capitalised (except when starting with a proper noun, etc.) go/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 656,
+        "startChar": 28,
+        "endLine": 656,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e133c5d9_09ed6e10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luci_notify/notify/tree_status_test.go",
+              "range": {
+                "startLine": 652,
+                "startChar": 0,
+                "endLine": 653,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil, errors.Reason(\"not implemented\").Err()\n"
+            },
+            {
+              "path": "luci_notify/notify/tree_status_test.go",
+              "range": {
+                "startLine": 656,
+                "startChar": 0,
+                "endLine": 657,
+                "endChar": 0
+              },
+              "replacement": "\treturn nil, errors.Reason(\"not implemented\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74f7931_5457668f",
+        "filename": "tree_status/internal/perms/perms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T00:18:30Z",
+      "side": 1,
+      "message": "In my mind, the tree is the resource we are controlling access to, not the tree name.\n\nWith the resource hierarchy being\n\n```\nTree\n|- Status\n```\n\nSee https://google.aip.dev/121, \"Resources\".\n\nIt follow that I would recommend then naming the permission:\n```\ntreestatus.trees.list\n```\n\n(with `list` instead of `query` to align with standard operations on resources, and as query can be implemented via a list...)",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "37df3cdd_7c53cff4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/perms/perms.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t// PermQueryTree allows users to query the tree.\n\tPermQueryTree \u003d realms.RegisterPermission(\"treestatus.tree.query\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269548d1_5d53dbbc",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T00:18:30Z",
+      "side": 1,
+      "message": "This method is operating on tree resources, not on the tree status resource.\nI would recommend moving it to a new service, `service Trees`.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e821796_f59f193f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "\nservice Trees {\n  // Query tree name for a LUCI project.\n  // If no tree was found, return empty tree_name, instead of NOT_FOUND.\n  // This is because not all projects have a tree attached to it,\n  // and returning NOT_FOUND can spam the log with unimportant error.\n  rpc QueryTreeName(QueryTreeNameRequest) returns (QueryTreeNameResponse) {};\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe6be74_a917bf3e",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T00:18:30Z",
+      "side": 1,
+      "message": "Is the mapping Project --\u003e Tree strictly N:1?\nIf the answer is yes, see (1), else see (2).\n\nPath (1):\n\nIn other contexts, the Query ... RPC is expected to return a list of results, i.e. as an alternative to a List RPC based on https://google.aip.dev/132 because we cannot comply with all AIPs. However, this RPC only returns one item. This is a bit unusual. I would suggest using the word `Lookup` instead.\n\n```\nrpc LookupProject(LookupProjectRequest) returns (LookupProjectResponse) {};\n\nmessage LookupProjectRequest {\n    // The LUCI Project.\n    string project \u003d 1;\n}\n\nmessage LookupProjectResponse {\n   // The tree resource name.\n   // Format: trees/{tree}.\n   string tree \u003d 1;\n}\n```\n\nI suggested `LookupProject` instead of `LookupTree` as:\n(1) once the method is moved to the trees service, the resource being operated on (i.e. `Tree`) is already clear.\n(2) it enables extension of the API to other lookup methods over time (based on other foreign key relationships that might exist, e.g. git repos)\n\nPath (2):\n\nI would suggest changing this method to return multiple items using AIP-132 as a guide.\n\nThere is an option of actually making this an AIP-132 compliant List method, and allowing the user to filter to a project via a string filter` option on the request (see also https://google.aip.dev/160). We have some libraries for implementing AIP-160 filters we can extract into LUCI common for this.",
+      "fixSuggestions": [
+        {
+          "fixId": "fc906222_f8c2672f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  // List all tree names for a LUCI project.\n  rpc ListTreeNames(ListTreeNamesRequest) returns (ListTreeNamesResponse) {};\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "message ListTreeNamesRequest {\n  // The LUCI project to list tree status names.\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "message ListTreeNamesResponse {\n  // The LUCI Tree Status tree names.\n  repeated string tree_names \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666374f6_3694ec71",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T00:18:30Z",
+      "side": 1,
+      "message": "In this proto file, I think we should clearly distinguish tree IDs and tree resource names.\n\nThat means updating all\n```\n// Format: trees/{tree}/status\n```\nto \n```\n// Format: trees/{tree_id}/status\n```\n.\n\nWith resource-oriented API design we typically emphasise the resource name over the individual ID components (see guidance under http://google.aip.dev/122). Thus field I believe this field should be the tree resource name (not the tree ID). And as such updated to:\n```\n// Format: trees/{tree_id}.\nstring tree \u003d 1;\n```\n\nThe `_name` suffix aught to be dropped. As per AIP-122, \"Fields representing another resource\":\n\u003e Field names should not use the _name suffix unless the field would be ambiguous without it",
+      "range": {
+        "startLine": 158,
+        "startChar": 9,
+        "endLine": 158,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7a70cc83_dea497de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  // i.e. set the name to \u0027trees/{tree_id}/status/latest\u0027.\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  // \u0027trees/{tree_id}/status/fallback\u0027, which is otherwise not a valid name.\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  // Format: trees/{tree_id}/status/{id}\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  // Format: trees/{tree_id}/status/{id}\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  // Format: trees/{tree_id}/status\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "  // Format: trees/{tree_id}/status\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "  // The LUCI Tree Status tree ID.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bd8029_7076be57",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T00:18:30Z",
+      "side": 1,
+      "message": "optional: confirm that config validation guarantees that the mapping from projects to trees is N:1, i.e. no tree can claim a project already claimed by another tree.",
+      "fixSuggestions": [
+        {
+          "fixId": "31da52b2_a85bf615",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/rpc/status.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/data/stringset\"\n"
+            },
+            {
+              "path": "tree_status/rpc/status.go",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\ttreeNames :\u003d treeNamesForProject(config, request.Project)\n\tif len(treeNames) \u003d\u003d 0 {\n\t\treturn \u0026pb.QueryTreeNameResponse{}, nil\n"
+            },
+            {
+              "path": "tree_status/rpc/status.go",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "\tif len(treeNames) \u003e 1 {\n\t\treturn nil, errors.Reason(\"project %s is claimed by multiple trees: %s\", request.Project, treeNames).Err()\n\t}\n\ttreeName :\u003d treeNames[0]\n\thasAccess, msg, err :\u003d perms.HasQueryTreeNamePermission(ctx, treeName)\n\tif err !\u003d nil {\n\t\treturn nil, errors.Annotate(err, \"checking query tree name permission\").Err()\n\t}\n\tif !hasAccess {\n\t\treturn nil, appstatus.Errorf(codes.PermissionDenied, msg)\n\t}\n\treturn \u0026pb.QueryTreeNameResponse{\n\t\tTreeName: treeName,\n\t}, nil\n"
+            },
+            {
+              "path": "tree_status/rpc/status.go",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "func treeNamesForProject(config *configpb.Config, project string) []string {\n\ttreeNames :\u003d stringset.New(0)\n"
+            },
+            {
+              "path": "tree_status/rpc/status.go",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\ttreeNames.Add(tree.Name)\n"
+            },
+            {
+              "path": "tree_status/rpc/status.go",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "\treturn treeNames.ToSlice()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
