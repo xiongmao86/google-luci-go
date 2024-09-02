@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b92596_fa6d042c",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T05:28:23Z",
+      "side": 1,
+      "message": "clar: In prod it seems we burned through the all of the start-up tasks in about 10 minutes and it is now fine, do you think this complexity is useful on an ongoing basis?",
+      "fixSuggestions": [
+        {
+          "fixId": "35f6f4de_2ac6876e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/cron.go",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tscheduleCommitIngestion(ctx, task)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "19d58dbec9d7806af613a074f6b4d017775eb12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
