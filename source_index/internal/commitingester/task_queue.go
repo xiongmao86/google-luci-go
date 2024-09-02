@@ -32,7 +32,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/source_index/internal/commit"
-	"go.chromium.org/luci/source_index/internal/commitingester/taskspb"
+	"go.chromium.org/luci/source_index/internal/commitingester/internal/taskspb"
 	"go.chromium.org/luci/source_index/internal/gitilesutil"
 
 	// Add support for Spanner transactions in TQ.
@@ -42,6 +42,9 @@ import (
 const (
 	commitIngestionTaskClass = "commit-ingestion"
 	commitIngestionQueue     = "commit-ingestion"
+
+	commitIngestionSlowTaskClass = "commit-ingestion-slow"
+	commitIngestionSlowQueue     = "commit-ingestion-slow"
 )
 
 var commitIngestion = tq.RegisterTaskClass(tq.TaskClass{
@@ -55,10 +58,18 @@ var commitIngestion = tq.RegisterTaskClass(tq.TaskClass{
 	Kind: tq.Transactional,
 })
 
+var commitIngestionSlow = tq.RegisterTaskClass(tq.TaskClass{
+	ID:        commitIngestionSlowTaskClass,
+	Prototype: &taskspb.IngestCommitsSlow{},
+	Queue:     commitIngestionSlowQueue,
+	Kind:      tq.Transactional,
+})
+
 // RegisterTaskQueueHandlers registers the task queue handlers for Source
 // Index's commit ingestion.
 func RegisterTaskQueueHandlers(srv *server.Server) error {
 	commitIngestion.AttachHandler(handleCommitIngestion)
+	commitIngestionSlow.AttachHandler(handleCommitIngestion)
 
 	return nil
 }
@@ -69,6 +80,25 @@ func scheduleCommitIngestion(ctx context.Context, task *taskspb.IngestCommits) {
 	tq.MustAddTask(ctx, &tq.Task{
 		Title:   fmt.Sprintf("%s-%s-%s-page-%d", task.Host, task.Repository, task.Commitish, task.TaskIndex),
 		Payload: task,
+	})
+}
+
+// scheduleCommitIngestionSlow is the same as scheduleCommitIngestion, except
+// that the task will be dispatched to the commit-ingestion-slow task queue,
+// which has lower rate limits and SLO target.
+func scheduleCommitIngestionSlow(ctx context.Context, task *taskspb.IngestCommits) {
+	tq.MustAddTask(ctx, &tq.Task{
+		Title: fmt.Sprintf("%s-%s-%s-page-%d", task.Host, task.Repository, task.Commitish, task.TaskIndex),
+		// Re-create the task using `taskspb.IngestCommitsSlow` here so the caller
+		// doesn't need to know the difference between `taskspb.IngestCommitsSlow`
+		// and `taskspb.IngestCommits`.
+		Payload: &taskspb.IngestCommitsSlow{
+			Host:       task.Host,
+			Repository: task.Repository,
+			Commitish:  task.Commitish,
+			PageToken:  task.PageToken,
+			TaskIndex:  task.TaskIndex,
+		},
 	})
 }
 
