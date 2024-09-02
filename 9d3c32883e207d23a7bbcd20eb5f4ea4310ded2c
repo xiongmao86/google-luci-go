@@ -22,6 +22,30 @@
       },
       "revId": "9d3c32883e207d23a7bbcd20eb5f4ea4310ded2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40a33a5_a8f3fe0c",
+        "filename": "milo/ui/src/bisection/pages/analysis_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-02T06:36:43Z",
+      "side": 0,
+      "message": "forgot to move it back, used it at first but then used MUIs one",
+      "parentUuid": "df7787f1_a042ba74",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 24
+      },
+      "revId": "9d3c32883e207d23a7bbcd20eb5f4ea4310ded2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
