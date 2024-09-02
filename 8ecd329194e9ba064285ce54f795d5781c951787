@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d27b1c_870db8af",
+        "filename": "milo/ui/src/monitoring/components/alerts/alert_tabs.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T01:17:42Z",
+      "side": 1,
+      "message": "did not fully review this.\nAssuming there are no change other than adding tabs.",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "8ecd329194e9ba064285ce54f795d5781c951787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea72366_ec252f7a",
+        "filename": "milo/ui/src/monitoring/components/alerts/alert_tabs.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T01:17:42Z",
+      "side": 1,
+      "message": "maybe use a default value instead (or in addition to this) so we don\u0027t need to worry about weird code path causing the tab to be unselected past the initial render?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "8ecd329194e9ba064285ce54f795d5781c951787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99ff593_c80bfdfe",
+        "filename": "milo/ui/src/monitoring/components/alerts/alert_tabs.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T01:17:42Z",
+      "side": 1,
+      "message": "optional: use a string tab ID (e.g. `\u0027untriaged\u0027`, `\u0027bugs\u0027`) instead of indexes in case we want to add/reorder tabs.",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "8ecd329194e9ba064285ce54f795d5781c951787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a2ac32_db53a8ea",
+        "filename": "milo/ui/src/monitoring/components/alerts/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T01:17:42Z",
+      "side": 1,
+      "message": "optional:\nif you intend to make this the main/only tab selector on the page, maybe it should go into the path param rather than query string.\nif you don\u0027t want this to be the main/only tab selector on the page, maybe use a more descriptive key (maybe `issues_tab`?).",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "8ecd329194e9ba064285ce54f795d5781c951787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
