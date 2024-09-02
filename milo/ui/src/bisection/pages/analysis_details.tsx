@@ -42,13 +42,13 @@ import {
   QueryAnalysisRequest,
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
 
-export interface TabPanelProps {
+interface TabPanelProps {
   readonly name: string;
   readonly value: string;
   readonly children?: React.ReactNode;
 }
 
-export function TabPanel({ value, name, children }: TabPanelProps) {
+function TabPanel({ value, name, children }: TabPanelProps) {
   return (
     <div hidden={value !== name} className="tab-panel">
       {value === name && <div className="tab-panel-contents">{children}</div>}

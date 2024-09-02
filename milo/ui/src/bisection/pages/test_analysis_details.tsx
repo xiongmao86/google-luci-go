@@ -37,9 +37,8 @@ import {
   GenericSuspect,
 } from '@/bisection/types';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { TabPanel } from '@/common/components/tab_panel';
 import { GetTestAnalysisRequest } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
-
-import { TabPanel } from './analysis_details';
 
 enum AnalysisComponentTabs {
   NTH_SECTION = 'Nth section analysis',
