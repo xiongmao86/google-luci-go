@@ -37,24 +37,11 @@ import {
   GenericSuspect,
 } from '@/bisection/types';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { TabPanel } from '@/common/components/tab_panel';
 import {
   Analysis,
   QueryAnalysisRequest,
 } from '@/proto/go.chromium.org/luci/bisection/proto/v1/analyses.pb';
-
-export interface TabPanelProps {
-  readonly name: string;
-  readonly value: string;
-  readonly children?: React.ReactNode;
-}
-
-export function TabPanel({ value, name, children }: TabPanelProps) {
-  return (
-    <div hidden={value !== name} className="tab-panel">
-      {value === name && <div className="tab-panel-contents">{children}</div>}
-    </div>
-  );
-}
 
 function getSuspects(analysis: Analysis): readonly GenericSuspect[] {
   const heuristicSuspects = analysis.heuristicResult?.suspects || [];
