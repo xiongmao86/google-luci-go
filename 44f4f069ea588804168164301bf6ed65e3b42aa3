@@ -22,6 +22,30 @@
       },
       "revId": "44f4f069ea588804168164301bf6ed65e3b42aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7feb16e_3829c739",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-02T21:16:01Z",
+      "side": 0,
+      "message": "I just wonder if we will run into the scenario like a build started after but finished before another build in the same builder, like:\n\n- Build 100 started\n- Build 101 started\n- Build 101 failed -\u003e we closed the tree automatically\n- Build 100 succeeded (in this case, will the tree closer be \"succeded\" status?) -\u003e we reopen the tree?\n\nI am not sure if this will be an issue, but just want to raise it so we can consider this possibility,",
+      "parentUuid": "a6438418_b132eeb9",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 18
+      },
+      "revId": "44f4f069ea588804168164301bf6ed65e3b42aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

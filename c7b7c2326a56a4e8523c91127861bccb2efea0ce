@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01810332_379f3bfe",
+        "filename": "luci_notify/notify/notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-02T21:16:01Z",
+      "side": 1,
+      "message": "Was this a bug before you fixed it? (it didn\u0027t set the `tc.Timestamp` if err \u003d\u003d nil)",
+      "revId": "c7b7c2326a56a4e8523c91127861bccb2efea0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9694c8c6_1ab37306",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-02T21:16:01Z",
+      "side": 1,
+      "message": "Nits: Maybe tree-closer build?",
+      "range": {
+        "startLine": 250,
+        "startChar": 72,
+        "endLine": 250,
+        "endChar": 77
+      },
+      "revId": "c7b7c2326a56a4e8523c91127861bccb2efea0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d22faf2_29247471",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-02T21:16:01Z",
+      "side": 1,
+      "message": "Nits: Reading this comment, I don\u0027t get the idea immediately. Maybe add an example (e.g. \"manually throttled\" is considered as \"manually closed\")?\n\nBut I think we never automatically set a tree to \"throttled\" or \"maintenanced\", so perhaps it\u0027s clearer if we state that they will remain unchanged?",
+      "revId": "c7b7c2326a56a4e8523c91127861bccb2efea0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c5280c_d699eceb",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-02T21:16:01Z",
+      "side": 1,
+      "message": "JFYI, LUCI Notify is not the only bot that updates tree status\n\nhttps://screenshot.googleplex.com/4WejvTWqqEEbNya\n\nBut perhaps it is OK since I don\u0027t see LUCI Notify update fuchsia tree.",
+      "range": {
+        "startLine": 256,
+        "startChar": 46,
+        "endLine": 256,
+        "endChar": 57
+      },
+      "revId": "c7b7c2326a56a4e8523c91127861bccb2efea0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
