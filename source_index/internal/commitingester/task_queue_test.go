@@ -29,7 +29,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/source_index/internal/commit"
-	"go.chromium.org/luci/source_index/internal/commitingester/taskspb"
+	"go.chromium.org/luci/source_index/internal/commitingester/internal/taskspb"
 	"go.chromium.org/luci/source_index/internal/config"
 	"go.chromium.org/luci/source_index/internal/gitilesutil"
 	"go.chromium.org/luci/source_index/internal/testutil"
@@ -82,7 +82,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 			expectedSavedCommits = append(expectedSavedCommits, commit.NewFromGitCommit(gitCommit))
 		}
 
-		expectedTasks := []*taskspb.IngestCommits{
+		expectedTasks := []*taskspb.IngestCommitsBackfill{
 			{
 				Host:       host,
 				Repository: repository,
@@ -91,10 +91,10 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 				TaskIndex:  1,
 			},
 		}
-		getOutputTasks := func() []*taskspb.IngestCommits {
-			actualTasks := make([]*taskspb.IngestCommits, 0, len(skdr.Tasks().Payloads()))
+		getOutputTasks := func() []*taskspb.IngestCommitsBackfill {
+			actualTasks := make([]*taskspb.IngestCommitsBackfill, 0, len(skdr.Tasks().Payloads()))
 			for _, payload := range skdr.Tasks().Payloads() {
-				actualTasks = append(actualTasks, payload.(*taskspb.IngestCommits))
+				actualTasks = append(actualTasks, payload.(*taskspb.IngestCommitsBackfill))
 			}
 
 			return actualTasks
@@ -116,7 +116,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 			commitsInPage = commits[:1000]
 			fakeGitilesClient.SetRepository(repository, nil, commits)
 			expectedSavedCommits = expectedSavedCommits[:800]
-			expectedTasks = []*taskspb.IngestCommits{}
+			expectedTasks = []*taskspb.IngestCommitsBackfill{}
 
 			err := processCommitIngestionTask(ctx, inputTask)
 
@@ -132,7 +132,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 			commit.MustSetForTesting(ctx, alreadySavedCommit)
 			fakeGitilesClient.SetRepository(repository, nil, commits)
 			expectedSavedCommits = []commit.Commit{alreadySavedCommit}
-			expectedTasks = []*taskspb.IngestCommits{}
+			expectedTasks = []*taskspb.IngestCommitsBackfill{}
 
 			err = processCommitIngestionTask(ctx, inputTask)
 
