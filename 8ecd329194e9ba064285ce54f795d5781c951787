@@ -163,6 +163,30 @@
       },
       "revId": "8ecd329194e9ba064285ce54f795d5781c951787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d902f4e4_42c9612b",
+        "filename": "milo/ui/src/monitoring/components/alerts/hooks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T07:34:37Z",
+      "side": 1,
+      "message": "Up to you. I don\u0027t have a strong preference.",
+      "parentUuid": "7f8a62f8_ebfc008a",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "8ecd329194e9ba064285ce54f795d5781c951787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
