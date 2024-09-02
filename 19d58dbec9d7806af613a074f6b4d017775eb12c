@@ -34,6 +34,24 @@
       ],
       "revId": "19d58dbec9d7806af613a074f6b4d017775eb12c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b303bec0_39dff6db",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T05:52:46Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a lot of complexity in principle. Most of the complexity is actually from the fact that we use payload type to select task queue instead of just a plain task queue ID. Maybe we should tweak the tq package to accept task queue ID when scheduling a task. But that will be another CL if we want to go down that approach.\n\nI think this has a slight chance of getting out of hand as we index more refs. Ideally I want to ensure the latency to ingest commits stay in a reasonable range (with a tighter SLO). So that when the UI load a commit position based blamelist, it does not need to worry about data latency issue.",
+      "parentUuid": "58b92596_fa6d042c",
+      "revId": "19d58dbec9d7806af613a074f6b4d017775eb12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
