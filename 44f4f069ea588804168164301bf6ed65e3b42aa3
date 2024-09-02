@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6438418_b132eeb9",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T05:04:13Z",
+      "side": 0,
+      "message": "I got rid of this new build logic as I thought it was unnecessary and prone to data races. When in automatic operation, it should be as simple as setting the tree status to be the same as the condensed status of all the tree closers.\n\nFor example, the following sequence of events would have been incorrectly handled by the old logic:\n```\n10:05am: builder A failure at 10:01am acknowledged via pub/sub -\u003e tree closer A closed.\n10:06am: tree closer runs, closes tree due to failure of builder A.\n10:07am: builder A pass at 10:04am acknowledged via pub/sub -\u003e tree closer A open.\n10:08am: tree closer runs, does not re-open tree as 10:04am not after last status update (10:06am).\n```",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 18
+      },
+      "revId": "44f4f069ea588804168164301bf6ed65e3b42aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
