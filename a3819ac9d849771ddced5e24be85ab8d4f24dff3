@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b820ee_c37c58cf",
+        "filename": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T06:26:45Z",
+      "side": 1,
+      "message": "Optionally you could have both messages include a common message...\n\nmessage IngestCommitsNormalQueueTask {\n  IngestCommits body \u003d 1;\n}\n\nmessage IngestCommitsSlowQueueTask {\n  IngestCommits body \u003d 1;\n}\n\nmessage IngestCommits {\n  ...\n}",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70e5e997_ef2d0d9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// Payload of IngestCommits task in the normal queue.\nmessage IngestCommitsNormalQueueTask {\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "}\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "// Payload of IngestCommits task in the slow queue.\nmessage IngestCommitsSlowQueueTask {\n  // Required. The gitiles host. Must be a subdomain of `.googlesource.com`\n  // (e.g. chromium.googlesource.com).\n  string host \u003d 1;\n\n  // Required. The Git project (e.g. chromium/src).\n  string repository \u003d 2;\n\n  // Required. The commit to start the ingestion from. This commit and all of\n  // its ancestors will all be ingested.\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  // In practice, the ingestion will stop\n  //  1. when it reaches a commit that is already ingested, or\n  //  2. when it reaches the first commit (the commit with no ancestors).\n  //\n  // See documentation on proto message `gitiles.Gitiles.LogRequest.commitish`\n  // for the list of acceptable values.\n  string commitish \u003d 3;\n\n  // The page token value to use when calling Gitiles.Log.\n  //  - For the first task, this should be \"\".\n  //  - For subsequent tasks, this is the next_page_token value returned by the\n  //   last call.\n  string page_token \u003d 4;\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "// Payload of IngestCommits task.\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "// Must be kept in sync with IngestCommitsNormalQueueTask and\n// IngestCommitsSlowQueueTask.\nmessage IngestCommits {\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022bf509_0a5a093b",
+        "filename": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T06:26:45Z",
+      "side": 1,
+      "message": "should we call this `IngestCommitsBackfill`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1ce3de78_eeab2c0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "// Must be kept in sync with IngestCommitsBackfill.\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "message IngestCommitsBackfill {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0936a476_527c351e",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T06:26:45Z",
+      "side": 1,
+      "message": "see naming suggestion above about `-backfill`",
+      "range": {
+        "startLine": 46,
+        "startChar": 50,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc71a57d_271607be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\tcommitIngestionBackfillTaskClass \u003d \"commit-ingestion-backfill\"\n\tcommitIngestionBackfillQueue     \u003d \"commit-ingestion-backfill\"\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "var commitIngestionBackfill \u003d tq.RegisterTaskClass(tq.TaskClass{\n\tID:        commitIngestionBackfillTaskClass,\n\tPrototype: \u0026taskspb.IngestCommitsBackfill{},\n\tQueue:     commitIngestionBackfillQueue,\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\tcommitIngestionBackfill.AttachHandler(handleCommitIngestionBackfill)\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "// scheduleCommitIngestionBackfill is the same as scheduleCommitIngestion,\n// except that the task will be dispatched to the commit-ingestion-backfill task\n// queue, which has lower rate limits and SLO target.\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "func scheduleCommitIngestionBackfill(ctx context.Context, task *taskspb.IngestCommits) {\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\t\t// Re-create the task using `taskspb.IngestCommitsBackfill` here so the\n\t\t// caller doesn\u0027t need to know the difference between\n\t\t// `taskspb.IngestCommitsBackfill` and `taskspb.IngestCommits`.\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t\tPayload: \u0026taskspb.IngestCommitsBackfill{\n"
+            },
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "func handleCommitIngestionBackfill(ctx context.Context, payload proto.Message) error {\n\ttask :\u003d payload.(*taskspb.IngestCommitsBackfill)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9931c5f8_5fb17676",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-02T06:26:45Z",
+      "side": 1,
+      "message": "in my mind, this should also get punted to the slow queue, as it indicates we are far behind and need to do a backfill?\n\nFor the tasks coming off the pub/sub we generally shouldn\u0027t be hitting this unless we are missing significant data?",
+      "range": {
+        "startLine": 193,
+        "startChar": 3,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0806a768_0ca3354d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/internal/commitingester/task_queue.go",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tscheduleCommitIngestionSlow(ctx, \u0026taskspb.IngestCommits{\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
