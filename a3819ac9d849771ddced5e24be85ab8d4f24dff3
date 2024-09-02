@@ -102,6 +102,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b668aa6_c2db6a5b",
+        "filename": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T07:49:03Z",
+      "side": 1,
+      "message": "Let\u0027s keep it as is. I prefer making server/tq package support dispatching the same payload to different queues. Then we can get rid of the duplicated message entirely.",
+      "parentUuid": "69b820ee_c37c58cf",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "022bf509_0a5a093b",
@@ -149,6 +173,30 @@
           ]
         }
       ],
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29fcd13_220a4c06",
+        "filename": "source_index/internal/commitingester/internal/taskspb/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T07:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022bf509_0a5a093b",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 25
+      },
       "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -264,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873b8281_766cb081",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T07:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0936a476_527c351e",
+      "range": {
+        "startLine": 46,
+        "startChar": 50,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9931c5f8_5fb17676",
@@ -301,6 +373,30 @@
           ]
         }
       ],
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f08ffe7_8aa52c98",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T07:49:03Z",
+      "side": 1,
+      "message": "I misunderstood what you meant.\nI thought you meant only putting continuation tasks created from the slow queue tasks to the slow queue. Hence I thought we needed a boolean flag. But actually we can just unconditionally send continuation tasks to the slow queue.",
+      "parentUuid": "9931c5f8_5fb17676",
+      "range": {
+        "startLine": 193,
+        "startChar": 3,
+        "endLine": 193,
+        "endChar": 26
+      },
       "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

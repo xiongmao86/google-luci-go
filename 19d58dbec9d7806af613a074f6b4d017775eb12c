@@ -52,6 +52,24 @@
       "parentUuid": "58b92596_fa6d042c",
       "revId": "19d58dbec9d7806af613a074f6b4d017775eb12c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e30b17_63759277",
+        "filename": "source_index/internal/commitingester/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-02T07:49:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b303bec0_39dff6db",
+      "revId": "19d58dbec9d7806af613a074f6b4d017775eb12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
