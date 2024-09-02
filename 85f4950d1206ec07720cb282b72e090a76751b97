@@ -16,6 +16,24 @@
       "message": "I think it\u0027d be best to add a separate HTML element for this. Otherwise the form will be invalid.\n\nRight now, `callerCanViewMembers` implies it\u0027s an external group, which will make it read-only. But that won\u0027t necessarily hold true. `callerCanModify` and `callerCanViewMembers` are separate fields - we should be able to handle them being set independently.",
       "revId": "85f4950d1206ec07720cb282b72e090a76751b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94e6cc9_80da21f0",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-02T06:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab07a62d_eb5b63bd",
+      "revId": "85f4950d1206ec07720cb282b72e090a76751b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
