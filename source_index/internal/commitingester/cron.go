@@ -26,7 +26,7 @@ import (
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/span"
 
-	"go.chromium.org/luci/source_index/internal/commitingester/taskspb"
+	"go.chromium.org/luci/source_index/internal/commitingester/internal/taskspb"
 	"go.chromium.org/luci/source_index/internal/config"
 	"go.chromium.org/luci/source_index/internal/gitilesutil"
 )
@@ -131,7 +131,12 @@ func scheduleTasks(
 	processBatch := func(currentBatch []*taskspb.IngestCommits) error {
 		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 			for _, task := range currentBatch {
-				scheduleCommitIngestion(ctx, task)
+				// Schedule a commit ingestion task to the slow queue so creating a
+				// large amount of tasks in a short period of time won't trigger SLO
+				// alerts. Note that most tasks are expected to be NOOP tasks. When
+				// there are newly indexed refs, subsequent tasks are still scheduled
+				// to the normal commit-ingestion queue.
+				scheduleCommitIngestionSlow(ctx, task)
 			}
 			return nil
 		})
