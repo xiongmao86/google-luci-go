@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "4faed34b7c5ab8869a5bb4a13c46ffaaced7600b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b7d41d_36eddaa8",
+        "filename": "swarming/server/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-03T22:07:21Z",
+      "side": 1,
+      "message": "This is weird. I think logically this should be in \"model\" package. Is it because of a package import cycle?\n\nWe should do a refactor to avoid this.\n\nAnother concern I had is that global functions may not be a good fit for representing some more complicated flows that we\u0027ll need to do when scheduling tasks: we may need to pass a bunch of parameters into all of them (and I\u0027m against shoving them into context.Context, I\u0027m trying to keep Swarming codebase clean of context abuse).\n\nI\u0027ll send you a CL with what I have in mind for these refactors.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "4faed34b7c5ab8869a5bb4a13c46ffaaced7600b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
