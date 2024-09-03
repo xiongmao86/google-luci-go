@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc39ea8a_0ec50a26",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-03T04:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c658e16_bc118d93",
+      "revId": "9e9a8b20de2e5386e114af8bc40bca0c717bbda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c39278c5_e498f94f",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-09-03T01:43:28Z",
       "side": 1,
       "message": "Potentially you could add a `label` instead of a `span` element, and add the same class `col-form-label` to match the padding.",
+      "revId": "9e9a8b20de2e5386e114af8bc40bca0c717bbda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29d26bc_950dc24f",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-03T04:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39278c5_e498f94f",
       "revId": "9e9a8b20de2e5386e114af8bc40bca0c717bbda0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
