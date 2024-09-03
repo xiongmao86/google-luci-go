@@ -46,6 +46,30 @@
       },
       "revId": "44f4f069ea588804168164301bf6ed65e3b42aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065344c6_9015a986",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-03T05:12:52Z",
+      "side": 0,
+      "message": "The tree closer updater side deals with ensuring we keep only the most recent build in the tree closer state, so 101 instead of 100. That is upstream of this code.",
+      "parentUuid": "d7feb16e_3829c739",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 18
+      },
+      "revId": "44f4f069ea588804168164301bf6ed65e3b42aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
