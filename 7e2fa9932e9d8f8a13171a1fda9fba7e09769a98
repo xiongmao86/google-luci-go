@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07defac8_70290942",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-03T07:53:28Z",
+      "side": 1,
+      "message": "The 2nd layer is redis. It\u0027s optional. I plan to set it up in a later CL. Need to figure out how to configure it on the terraform side first.",
+      "parentUuid": "9e408755_47caae67",
+      "range": {
+        "startLine": 61,
+        "startChar": 35,
+        "endLine": 61,
+        "endChar": 58
+      },
+      "revId": "7e2fa9932e9d8f8a13171a1fda9fba7e09769a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c206cc3_e18d57f6",
