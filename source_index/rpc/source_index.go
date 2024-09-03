@@ -16,6 +16,8 @@ package rpc
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	"google.golang.org/grpc/codes"
 
@@ -25,6 +27,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching/layered"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/source_index/internal/commit"
@@ -45,6 +48,28 @@ func NewSourceIndexServer() pb.SourceIndexServer {
 		Postlude: gRPCifyAndLogPostlude,
 	}
 }
+
+// canKnowGitilesRepoExistsCacheDuration is the cache duration for whether
+// the user should be able to know the existence of the Gitiles repository.
+//
+// We don't return any confidential data in the RPC. Note that commit hashes
+// from confidential repositories are not considered confidential (see
+// b/352641557). Even if the user's access to a repository was revoked while the
+// result is cached, they already knew that the repository existed. As a result,
+// this can be cached for a long time.
+var canKnowGitilesRepoExistsCacheDuration = time.Hour * 24 * 7 * 4
+var canKnowGitilesRepoExistsCache = layered.RegisterCache(layered.Parameters[bool]{
+	GlobalNamespace: "can-know-gitiles-repository-exists-v1",
+	Marshal: func(item bool) ([]byte, error) {
+		if item {
+			return []byte{0}, nil
+		}
+		return nil, nil
+	},
+	Unmarshal: func(blob []byte) (bool, error) {
+		return len(blob) > 0, nil
+	},
+})
 
 // QueryCommitHash returns commit that matches desired position of commit,
 // based on QueryCommitHashRequest parameters
@@ -69,16 +94,25 @@ func (si *sourceIndexServer) QueryCommitHash(ctx context.Context, req *pb.QueryC
 	// 2. we must check ACL before reading the database otherwise unauthorized
 	//    users can still verify the existence of a repository by observing the
 	//    query latency.
-	//
-	// Future improvements:
-	// - Cache the (successful) response for each user to improve RPC latency.
 	client, err := gitilesutil.NewClient(ctx, req.Host, auth.AsCredentialsForwarder)
 	if err != nil {
 		return nil, errors.Annotate(err, "initialize Gitiles client").Err()
 	}
-	_, err = client.GetProject(ctx, &gitilespb.GetProjectRequest{Name: req.Repository})
+	cacheKey := fmt.Sprintf("user/%s/gitiles/%s/repository/%s", string(auth.CurrentUser(ctx).Identity), req.Host, req.Repository)
+	canAccessRepo, err := canKnowGitilesRepoExistsCache.GetOrCreate(ctx, cacheKey, func() (v bool, exp time.Duration, err error) {
+		_, err = client.GetProject(ctx, &gitilespb.GetProjectRequest{Name: req.Repository})
+		if err != nil {
+			// Do not cache failed responses. Always return an error.
+			return false, 0, err
+		}
+		return true, canKnowGitilesRepoExistsCacheDuration, nil
+	})
 	if err != nil {
 		return nil, appstatus.Attachf(err, grpcutil.Code(err), "cannot access repository https://%s/%s", req.Host, req.Repository)
+	}
+	if !canAccessRepo {
+		// This branch should never been hit.
+		return nil, appstatus.Errorf(codes.Internal, "invariant violated: the user must be have access to the repository")
 	}
 
 	cfg, err := config.Get(ctx)
