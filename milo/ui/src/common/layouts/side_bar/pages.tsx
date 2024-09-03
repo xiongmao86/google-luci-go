@@ -17,6 +17,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import BuildIcon from '@mui/icons-material/Build';
 import EngineeringIcon from '@mui/icons-material/Engineering';
 import GrainTwoToneIcon from '@mui/icons-material/GrainTwoTone';
+import GroupsIcon from '@mui/icons-material/Groups';
 import HouseIcon from '@mui/icons-material/House';
 import LineAxisIcon from '@mui/icons-material/LineAxis';
 import LineStyleIcon from '@mui/icons-material/LineStyle';
@@ -39,7 +40,7 @@ export interface SidebarPage {
 }
 
 export interface SidebarSection {
-  readonly title: 'Builds' | 'Tests' | 'Monitoring' | 'Releases';
+  readonly title: 'Builds' | 'Tests' | 'Monitoring' | 'Releases' | 'Auth Service';
   readonly pages: SidebarPage[];
 }
 
@@ -50,6 +51,7 @@ export function generateSidebarSections(project: string | undefined) {
       generateTestsSection(project),
       generateMonitoringSection(project),
       generateReleasesSection(project),
+      generateAuthServiceSection(),
     ]
       // Remove empty sections.
       .filter((sec) => sec.pages.length)
@@ -215,6 +217,20 @@ function generateReleasesSection(project: string | undefined): SidebarSection {
 
   return {
     title: 'Releases',
+    pages,
+  };
+}
+
+function generateAuthServiceSection(): SidebarSection {
+  const pages: SidebarPage[] = [];
+  pages.push(
+  {
+    page: UiPage.AuthService,
+    url: '/ui/auth-service',
+    icon: <GroupsIcon />,
+  });
+  return {
+    title: 'Auth Service',
     pages,
   };
 }
