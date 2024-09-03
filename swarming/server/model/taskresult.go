@@ -587,6 +587,25 @@ func (p *TaskResultSummary) TaskRunID() string {
 	}
 }
 
+// PendingNow returns the timedelta the task spent pending to be scheduled as of now.
+//
+// If the timedelta is less than 0, return 0.
+func (p *TaskResultSummary) PendingNow(ctx context.Context, now time.Time) time.Duration {
+	started := p.Started.Get()
+	if p.DedupedFrom == "" && !started.IsZero() {
+		now = started
+	}
+
+	nowUTC := now.UTC()
+	createdUTC := p.Created.UTC()
+	diff := nowUTC.Sub(createdUTC)
+	if diff < 0 {
+		logging.Warningf(ctx, "Pending time %ds (%s - %s) should not be negative", diff.Seconds(), nowUTC, createdUTC)
+		return 0
+	}
+	return diff
+}
+
 // TaskResultSummaryKey construct a summary key given a task request key.
 func TaskResultSummaryKey(ctx context.Context, taskReq *datastore.Key) *datastore.Key {
 	return datastore.NewKey(ctx, "TaskResultSummary", "", 1, taskReq)

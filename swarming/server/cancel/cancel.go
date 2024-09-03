@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	"go.chromium.org/luci/swarming/server/metrics"
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/notifications"
 	"go.chromium.org/luci/swarming/server/rbe"
@@ -70,7 +71,7 @@ func Run(ctx context.Context, taskID string, killRunning bool) (bool, error) {
 	}
 
 	if stateChanged {
-		// TODO(b/355013314): report to task_status_change_scheduler_latency metric if state changed.
+		metrics.OnTaskStatusChangeSchedulerLatency(ctx, trs)
 	}
 
 	return wasRunning, nil
