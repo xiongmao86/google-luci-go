@@ -219,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2da183c4_00c52bb3",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-03T06:21:53Z",
+      "side": 1,
+      "message": "FWIW I prefer option 2, even if it is strictly N:1, purely for consistency with other APIs.",
+      "parentUuid": "789b6f6d_6264ea3d",
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "666374f6_3694ec71",
         "filename": "tree_status/proto/v1/tree_status.proto",
         "patchSetId": 3
