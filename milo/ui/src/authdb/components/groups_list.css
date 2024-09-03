@@ -32,3 +32,8 @@
 .item-row:hover .remove-icon {
     visibility: visible;
 }
+
+/* Subtract approx. drawer width to ensure there is no horizontal scroll when drawer is expanded */
+.groups-container {
+    max-width: calc(100vw - 275px)
+}
