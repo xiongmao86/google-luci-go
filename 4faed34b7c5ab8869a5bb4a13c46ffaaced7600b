@@ -87,6 +87,30 @@
       },
       "revId": "4faed34b7c5ab8869a5bb4a13c46ffaaced7600b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f966028_6866935f",
+        "filename": "swarming/server/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-03T23:30:06Z",
+      "side": 1,
+      "message": "\u003e \u003e I put it here to group all task cancellation logic in one place\n\u003e \n\u003e I think granularity of \"package for cancel\" is too small and arbitrary. Why cancel is special? Why didn\u0027t we put other RPCs into their own packages?\n\nCancel is special because the logic will be shared between the CancelTask RPC and the batch task cancellation cloud task.\n\nBut I\u0027ll follow your suggestion of making a broader \"tasks\" package. And move the cancel logic there to make it less arbitrary.\n\n\u003e \n\u003e \u003e I don\u0027t fully understand this - I don\u0027t see a flow where scheduling tasks and cancelling tasks intersects?\n\n\u003e \u003e But if we do see the need of passing more parameters, I think we could do refactor then.\n\u003e \n\u003e I believe using structs with methods results in more testable and maintainable code, since structs have space in them to place fakes and parameters used by multiple parts of the code. Otherwise they either need to be passed via function arguments (sucks if there\u0027s a chain of calls) or via context.Context (sucks because they are not discoverable and crash at runtime). Code managing task\u0027s lifecycle will be relatively complex, so I feel like it may benefit from using a struct to specify mocks/dependencies/etc.\n\nGot it. I\u0027ll refactor the CL based on this suggestion.",
+      "parentUuid": "86882729_aa0a30b4",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "4faed34b7c5ab8869a5bb4a13c46ffaaced7600b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
