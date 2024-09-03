@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c658e16_bc118d93",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-03T01:38:13Z",
+      "side": 1,
+      "message": "nit: end with `;`. Otherwise LGTM.",
+      "fixSuggestions": [
+        {
+          "fixId": "063e60ec_469a1790",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/services/frontend/static/js/groups.js",
+              "range": {
+                "startLine": 794,
+                "startChar": 0,
+                "endLine": 795,
+                "endChar": 0
+              },
+              "replacement": "      let numRedacted \u003d group.numRedacted || 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e9a8b20de2e5386e114af8bc40bca0c717bbda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
