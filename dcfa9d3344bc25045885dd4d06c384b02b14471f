@@ -23,6 +23,30 @@
       },
       "revId": "dcfa9d3344bc25045885dd4d06c384b02b14471f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bef71e_779d08b2",
+        "filename": "luci_notify/notify/tree_status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-03T07:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd928eb_8e22a489",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "dcfa9d3344bc25045885dd4d06c384b02b14471f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
