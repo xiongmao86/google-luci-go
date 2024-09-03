@@ -16,12 +16,18 @@
 package metrics
 
 import (
+	"context"
+	"fmt"
 	"math"
 	"time"
 
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
+
+	"go.chromium.org/luci/swarming/server/model"
 )
 
 const (
@@ -106,3 +112,34 @@ var (
 		nil,
 	)
 )
+
+// OnTaskStatusChangeSchedulerLatency reports to TaskStatusChangeSchedulerLatency
+// for the task.
+func OnTaskStatusChangeSchedulerLatency(ctx context.Context, trs *model.TaskResultSummary) {
+	tags := strpair.ParseMap(trs.Tags)
+	latency := trs.PendingNow(ctx, clock.Now(ctx))
+	fmt.Println(latency.Hours(), float64(latency.Milliseconds()))
+	TaskStatusChangeSchedulerLatency.Add(ctx, float64(latency.Milliseconds()), tags.Get("pool"), getSpecName(tags), trs.State.String(), tags.Get("device_type"))
+}
+
+func getSpecName(tags strpair.Map) (specName string) {
+	specName = tags.Get("spec_name")
+	if specName != "" {
+		return
+	}
+
+	// Generate from buildername
+	specName = tags.Get("buildername")
+	if tags.Contains("build_is_experimental", "true") {
+		specName = fmt.Sprintf("%s:experimental", specName)
+	}
+	if specName != "" {
+		return
+	}
+
+	// Generate from terminate
+	if tags.Contains("terminate", "1") {
+		return "swarming:terminate"
+	}
+	return
+}
