@@ -32,3 +32,7 @@
 .item-row:hover .remove-icon {
     visibility: visible;
 }
+
+.groups-container {
+    max-width: calc(100vw - 275px)
+}
