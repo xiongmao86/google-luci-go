@@ -39,6 +39,30 @@
       },
       "revId": "4faed34b7c5ab8869a5bb4a13c46ffaaced7600b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b561d218_736f3fa2",
+        "filename": "swarming/server/cancel/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-03T22:29:48Z",
+      "side": 1,
+      "message": "\u003e This is weird. I think logically this should be in \"model\" package. Is it because of a package import cycle?\n\u003e \n\nI put it here to group all task cancellation logic in one place. E.g. in my follow-up CLs I\u0027ll add the cloud tasks of cancelling a task\u0027s children and cancelling a batch of tasks here as well. I don\u0027t get why putting this in \"model\" package would be more logical.\n\u003e \n\u003e Another concern I had is that global functions may not be a good fit for representing some more complicated flows that we\u0027ll need to do when scheduling tasks: we may need to pass a bunch of parameters into all of them (and I\u0027m against shoving them into context.Context, I\u0027m trying to keep Swarming codebase clean of context abuse).\n\u003e \nI don\u0027t fully understand this - I don\u0027t see a flow where scheduling tasks and cancelling tasks intersects? But if we do see the need of passing more parameters, I think we could do refactor then.\n\n\u003e I\u0027ll send you a CL with what I have in mind for these refactors.\n\nYeah I can wait for your CL, I think that could help me understand more on this comment.",
+      "parentUuid": "52b7d41d_36eddaa8",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "4faed34b7c5ab8869a5bb4a13c46ffaaced7600b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
