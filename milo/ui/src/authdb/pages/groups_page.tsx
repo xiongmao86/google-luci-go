@@ -16,10 +16,13 @@ import Grid from '@mui/material/Grid';
 
 import { GroupsList } from '@/authdb/components/groups_list';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { UiPage } from '@/common/constants/view';
+import { PageMeta } from '@/common/components/page_meta';
 
 export function GroupsPage() {
   return (
     <Grid container sx={{p: 0}}>
+      <PageMeta title="Auth Service" selectedPage={UiPage.AuthService} />
       <Grid item xs={12}>
         <GroupsList />
       </Grid>
@@ -31,7 +34,7 @@ export function Component() {
   return (
     // See the documentation for `<LoginPage />` for why we handle error this
     // way.
-    <RecoverableErrorBoundary key="group">
+    <RecoverableErrorBoundary key="auth-service">
       <GroupsPage />
     </RecoverableErrorBoundary>
   );
