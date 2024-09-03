@@ -33,12 +33,16 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	tspb "go.chromium.org/luci/tree_status/proto/v1"
+	"golang.org/x/exp/slices"
 
 	"go.chromium.org/luci/luci_notify/config"
 )
 
-const botUsername = "luci-notify@appspot.gserviceaccount.com"
-const legacyBotUsername = "buildbot@chromium.org"
+var botUsernames = []string{
+	"luci-notify@appspot.gserviceaccount.com",
+	"luci-notify-dev@appspot.gserviceaccount.com",
+	"buildbot@chromium.org", // Legacy bot.
+}
 
 type treeStatus struct {
 	username           string
@@ -256,7 +260,7 @@ func updateTree(c context.Context, ts treeStatusClient, treeClosers []*config.Tr
 	// which can also be in 'throttled' or 'maintenance' state.
 	// The special 'throttled' and 'maintenance' states are interpreted as 'closed'
 	// by getStatus above and only ever set manually, so they are never modified.
-	isLastUpdateManual := treeStatus.username != botUsername && treeStatus.username != legacyBotUsername
+	isLastUpdateManual := !slices.Contains(botUsernames, treeStatus.username)
 	if treeStatus.status == config.Closed && isLastUpdateManual {
 		// Don't do anything if the tree was manually closed.
 		logging.Debugf(c, "Tree is closed and last update was from non-bot user %s; not doing anything", treeStatus.username)
