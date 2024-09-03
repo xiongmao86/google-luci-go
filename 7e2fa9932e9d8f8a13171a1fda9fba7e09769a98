@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e408755_47caae67",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-03T07:50:28Z",
+      "side": 1,
+      "message": "Have not used this. I assume the first layer is an in-process cache, what is the second level cache?",
+      "range": {
+        "startLine": 61,
+        "startChar": 35,
+        "endLine": 61,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e56c7fb_107a4584",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/rpc/source_index.go",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\n// canKnowGitilesRepoExistsCache is a layered cache for whether the user should\n// be able to know the existence of the Gitiles repository.\n//\n// The first layer is an in-process cache. The second layer is a memcache.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e2fa9932e9d8f8a13171a1fda9fba7e09769a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c206cc3_e18d57f6",
+        "filename": "source_index/rpc/source_index.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-03T07:50:28Z",
+      "side": 1,
+      "message": "To make it obvious there are no bugs here, it would be great to choose a function that is clearly injective without having to consider the provenance of the user, gitiles host or repo.\n\nThe types of things I worry about:\nE.g. if for some reason a valid host was \"a/repository/b\" and valid repository was \"b\", then this could map to `user/user/gitiles/a/repository/b/repository/b`.\nAnd if \"a\" was a valid host and \"b/repository/b\" was a valid repository, then this could also map to  `user/user/gitiles/a/repository/b/repository/b`.\n\nUsing %q instead of %s avoids this.",
+      "range": {
+        "startLine": 101,
+        "startChar": 27,
+        "endLine": 101,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c487b497_e4bb8c34",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "source_index/rpc/source_index.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "source_index/rpc/source_index.go",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\tcacheKey :\u003d commit.Position{\n\t\tRef:    req.PositionRef,\n\t\tNumber: req.PositionNumber,\n\t}.String()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e2fa9932e9d8f8a13171a1fda9fba7e09769a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
