@@ -399,6 +399,30 @@
       },
       "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3fee54_bf1e3f2c",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-03T00:02:10Z",
+      "side": 1,
+      "message": "Actually, I think it\u0027s still better to put this into the original queue (pubsub task to normal queue, cron task to backfill queue).\n\nSo that in the rare case when pubsub task needs a continuation task (e.g. fast forward), the continuation task is still handled quickly.",
+      "parentUuid": "8f08ffe7_8aa52c98",
+      "range": {
+        "startLine": 193,
+        "startChar": 3,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "a3819ac9d849771ddced5e24be85ab8d4f24dff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
