@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1377f11_c474c499",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-03T22:20:13Z",
+      "side": 1,
+      "message": "curious if it is intentional that this is missing \"a\".",
+      "range": {
+        "startLine": 480,
+        "startChar": 11,
+        "endLine": 480,
+        "endChar": 14
+      },
+      "revId": "fdd9c42fcb03629220d6ebfefd1f5f1d9ad14bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
