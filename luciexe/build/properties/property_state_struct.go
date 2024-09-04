@@ -1,0 +1,94 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package properties
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"reflect"
+
+	"go.chromium.org/luci/common/errors"
+
+	"google.golang.org/protobuf/types/known/structpb"
+)
+
+type propertyStateStruct struct {
+	propertyState
+
+	// data is *struct
+	data          any
+	unknownFields UnknownFieldSetting
+}
+
+func (state *propertyStateStruct) fromStruct(s *structpb.Struct) error {
+	return state.propertyState.fromStruct(s, func(jsonBlob []byte) error {
+		dec := json.NewDecoder(bytes.NewReader(jsonBlob))
+		dec.UseNumber()
+		if state.unknownFields == RejectUnknownFields {
+			dec.DisallowUnknownFields()
+		}
+		return errors.Annotate(dec.Decode(state.data), "propertyStateStruct.fromStruct").Err()
+	})
+}
+
+func (state *propertyStateStruct) toStruct() *structpb.Struct {
+	return state.propertyState.toStruct(func() []byte {
+		buf := &bytes.Buffer{}
+		enc := json.NewEncoder(buf)
+		enc.SetEscapeHTML(false)
+		if err := enc.Encode(state.data); err != nil {
+			panic(err)
+		}
+		return buf.Bytes()
+	})
+}
+
+func (state *propertyStateStruct) hasField(name string) bool {
+	typ := reflect.TypeOf(state.data).Elem()
+	_, ok := typ.FieldByName(name)
+	return ok
+}
+
+type RegisteredStruct[S any] struct {
+	registry  *Registry
+	namespace string
+}
+
+func (r *RegisteredStruct[S]) Initial(s *State) S {
+	mustMatchRegistry(r.registry, s.registry)
+	istate := s.initialState[r.namespace].(*propertyStateProto)
+
+	var ret S
+	istate.interact(func() bool {
+		ret = istate.data.(S)
+		return false
+	}, s.notify)
+
+	return ret
+}
+
+func (r *RegisteredStruct[S]) Interact(s *State, cb func(S) (mutated bool)) {
+	mustMatchRegistry(r.registry, s.registry)
+	istate := s.state[r.namespace].(*propertyStateProto)
+
+	istate.interact(func() bool {
+		return cb(istate.data.(S))
+	}, s.notify)
+}
+
+func (r *RegisteredStruct[S]) InteractCtx(ctx context.Context, cb func(S) (mutated bool)) {
+	r.Interact(GetState(ctx), cb)
+}
