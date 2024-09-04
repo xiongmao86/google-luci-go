@@ -16,6 +16,7 @@ package tasks
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"cloud.google.com/go/bigquery"
@@ -122,7 +123,7 @@ func TestBQ(t *testing.T) {
 
 		Convey("output properties too large", func() {
 			originLimit := maxBuildSizeInBQ
-			maxBuildSizeInBQ = 10
+			maxBuildSizeInBQ = 600
 			defer func() {
 				maxBuildSizeInBQ = originLimit
 			}()
@@ -132,7 +133,7 @@ func TestBQ(t *testing.T) {
 					Fields: map[string]*structpb.Value{
 						"output": {
 							Kind: &structpb.Value_StringValue{
-								StringValue: "output value",
+								StringValue: strings.Repeat("output value", 50),
 							},
 						},
 					},
@@ -186,6 +187,96 @@ func TestBQ(t *testing.T) {
 					},
 				},
 			})
+		})
+
+		Convey("strip step log as well if build is still too big", func() {
+			originLimit := maxBuildSizeInBQ
+			maxBuildSizeInBQ = 500
+			defer func() {
+				maxBuildSizeInBQ = originLimit
+			}()
+			bo := &model.BuildOutputProperties{
+				Build: bk,
+				Proto: &structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						"output": {
+							Kind: &structpb.Value_StringValue{
+								StringValue: strings.Repeat("output value", 50),
+							},
+						},
+					},
+				},
+			}
+			So(datastore.Put(ctx, bo), ShouldBeNil)
+
+			So(ExportBuild(ctx, 123), ShouldBeNil)
+			rows := fakeBq.GetRows("raw", "completed_builds")
+			So(len(rows), ShouldEqual, 1)
+			So(rows[0].InsertID, ShouldEqual, "123")
+			p, _ := rows[0].Message.(*pb.Build)
+			So(p, ShouldResembleProto, &pb.Build{
+				Id: 123,
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Status: pb.Status_CANCELED,
+				Steps: []*pb.Step{{
+					Name: "step",
+				}},
+				Infra: &pb.BuildInfra{
+					Backend: &pb.BuildInfra_Backend{
+						Task: &pb.Task{
+							Id: &pb.TaskID{
+								Id:     "s93k0402js90",
+								Target: "swarming://chromium-swarm",
+							},
+							Status: pb.Status_CANCELED,
+							Link:   "www.google.com/404",
+						},
+					},
+					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Swarming: &pb.BuildInfra_Swarming{
+						TaskId: "s93k0402js90",
+					},
+				},
+				Input: &pb.Build_Input{},
+				Output: &pb.Build_Output{
+					Properties: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"strip_reason": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "output properties is stripped because it's too large which makes the whole build larger than BQ limit(10MB)",
+								},
+							},
+						},
+					},
+				},
+			})
+		})
+
+		Convey("fail export if build is still too big", func() {
+			originLimit := maxBuildSizeInBQ
+			maxBuildSizeInBQ = 50
+			defer func() {
+				maxBuildSizeInBQ = originLimit
+			}()
+			bo := &model.BuildOutputProperties{
+				Build: bk,
+				Proto: &structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						"output": {
+							Kind: &structpb.Value_StringValue{
+								StringValue: "output value",
+							},
+						},
+					},
+				},
+			}
+			So(datastore.Put(ctx, bo), ShouldBeNil)
+
+			So(ExportBuild(ctx, 123), ShouldErrLike, "build 123 too large for BQ exporting")
 		})
 
 		Convey("summary markdown and cancelation reason are concatenated", func() {
