@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f05547_cd845c52",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T02:28:58Z",
+      "side": 1,
+      "message": "I\u0027m unsure about adding this condition. After adding the check around L202~213.\nChecking whether the first commit is ingested is most likely to be useless on pubsub created tasks and continuation tasks. Yet it\u0027s very useful to reduce spanner writes on cron-created tasks.\n\nNot sure if this is a pre-mature optimization.",
+      "range": {
+        "startLine": 179,
+        "startChar": 21,
+        "endLine": 179,
+        "endChar": 89
+      },
+      "revId": "68c54dfb6ed59c8a8eaa1dc50489b5e68921bae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
