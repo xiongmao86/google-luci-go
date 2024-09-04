@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be18965_316af9fb",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-04T04:29:24Z",
+      "side": 1,
+      "message": "move to trees.proto (one service per file)?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d3c37cc_656ea7d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b89d4c251d818cdafe3ab415d960992315fb6159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
