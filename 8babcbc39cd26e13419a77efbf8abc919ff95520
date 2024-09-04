@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "8babcbc39cd26e13419a77efbf8abc919ff95520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9751aa5f_9124b3d2",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-04T21:24:28Z",
+      "side": 1,
+      "message": "This is actually pretty expensive operation considering how our protos look like. Yet on a happy path it is called 3 times. Please optimize. There\u0027s no need to recheck the size if nothing changes.\n\nWe should also consider using https://pkg.go.dev/google.golang.org/protobuf/proto#Size as an approximation of the final encoded size. It is much faster than actually serializing stuff.\n\nFinally, it is likely possible to refactor this code to push to BQ first and handle \"request is too larger\" error later. Then it will have no extra cost for rows that fit.",
+      "range": {
+        "startLine": 104,
+        "startChar": 13,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "8babcbc39cd26e13419a77efbf8abc919ff95520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
