@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package cancel
+package tasks
 
 import (
 	"context"
@@ -59,18 +59,39 @@ func TestCancel(t *testing.T) {
 
 		trs := &model.TaskResultSummary{
 			Key: model.TaskResultSummaryKey(ctx, reqKey),
+			TaskResultCommon: model.TaskResultCommon{
+				Modified: now.Add(-time.Minute),
+			},
 		}
 		assert.Loosely(t, datastore.Put(ctx, tr), should.BeNil)
 
+		t.Run("no task id specied", func(t *ftt.Test) {
+			c := &Cancellation{}
+			_, err := c.Run(ctx)
+			assert.Loosely(t, err, should.ErrLike("no task id specified for cancellation"))
+		})
+
+		c := &Cancellation{
+			TaskID:      tID,
+			KillRunning: true,
+		}
+
+		t.Run("bot id and kill runing uncompitable", func(t *ftt.Test) {
+			c.KillRunning = false
+			c.BotID = "bot"
+			_, err := c.Run(ctx)
+			assert.Loosely(t, err, should.ErrLike("can only specify bot id in cancellation if can kill a running task"))
+		})
+
 		t.Run("failed to get some entity", func(t *ftt.Test) {
-			_, err := Run(ctx, tID, true)
+			_, err := c.Run(ctx)
 			assert.Loosely(t, err, should.ErrLike("datastore error fetching entities for task 65aba3a3e6b99310"))
 		})
 
 		t.Run("cancel ended task", func(t *ftt.Test) {
 			trs.State = apipb.TaskState_COMPLETED
 			assert.Loosely(t, datastore.Put(ctx, trs), should.BeNil)
-			wasRunning, err := Run(ctx, tID, true)
+			wasRunning, err := c.Run(ctx)
 			assert.Loosely(t, wasRunning, should.Equal(false))
 			assert.Loosely(t, err, should.BeNil)
 		})
@@ -89,7 +110,7 @@ func TestCancel(t *testing.T) {
 				Expiration:  datastore.NewIndexedOptional(now.Add(time.Hour)),
 			}
 			assert.Loosely(t, datastore.Put(ctx, trs, tr), should.BeNil)
-			wasRunning, err := Run(ctx, tID, true)
+			wasRunning, err := c.Run(ctx)
 			assert.Loosely(t, wasRunning, should.Equal(false))
 			assert.Loosely(t, err, should.BeNil)
 
@@ -105,9 +126,18 @@ func TestCancel(t *testing.T) {
 			trs.State = apipb.TaskState_RUNNING
 			assert.Loosely(t, datastore.Put(ctx, trs), should.BeNil)
 			t.Run("don't kill running", func(t *ftt.Test) {
-				wasRunning, err := Run(ctx, tID, false)
+				c.KillRunning = false
+				wasRunning, err := c.Run(ctx)
 				assert.Loosely(t, wasRunning, should.Equal(true))
 				assert.Loosely(t, err, should.BeNil)
+			})
+
+			t.Run("wrong bot id", func(t *ftt.Test) {
+				c.BotID = "bot"
+				_, err := c.Run(ctx)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, datastore.Get(ctx, trs), should.BeNil)
+				assert.Loosely(t, trs.Modified, should.Equal(now.Add(-time.Minute)))
 			})
 
 			t.Run("kill running", func(t *ftt.Test) {
@@ -118,7 +148,7 @@ func TestCancel(t *testing.T) {
 					Key: model.TaskRunResultKey(ctx, reqKey),
 				}
 				assert.Loosely(t, datastore.Put(ctx, trr), should.BeNil)
-				wasRunning, err := Run(ctx, tID, true)
+				wasRunning, err := c.Run(ctx)
 				assert.Loosely(t, wasRunning, should.Equal(true))
 				assert.Loosely(t, err, should.BeNil)
 

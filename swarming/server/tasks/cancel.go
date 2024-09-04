@@ -12,20 +12,49 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package cancel
+// Package cancel contains task cancellation logic.
+package tasks
 
 import (
 	"context"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	"go.chromium.org/luci/swarming/server/metrics"
 	"go.chromium.org/luci/swarming/server/model"
 	"go.chromium.org/luci/swarming/server/notifications"
 	"go.chromium.org/luci/swarming/server/rbe"
 )
+
+// Cancellation contains information to cancel a task.
+type Cancellation struct {
+	TaskID string
+
+	TaskRequest       *model.TaskRequest
+	TaskResultSummary *model.TaskResultSummary
+
+	// Whether to kill the task if it has started running.
+	KillRunning bool
+	// ID of the bot the task should run on. Can only be specified if
+	// KillRunning is true.
+	BotID string
+}
+
+func (c *Cancellation) validate() error {
+	if c.TaskID == "" {
+		return errors.New("no task id specified for cancellation")
+	}
+
+	if c.BotID != "" && !c.KillRunning {
+		return errors.New("can only specify bot id in cancellation if can kill a running task")
+	}
+
+	return nil
+}
 
 // Run cancels a task if possible.
 //
@@ -40,28 +69,31 @@ import (
 //
 // Returns a bool for whether the task was running when being canceled, and
 // an err for errors to cancel the task.
-func Run(ctx context.Context, taskID string, killRunning bool) (bool, error) {
-	trKey, err := model.TaskIDToRequestKey(ctx, taskID)
+func (c *Cancellation) Run(ctx context.Context) (bool, error) {
+	if err := c.validate(); err != nil {
+		return false, err
+	}
+	trKey, err := model.TaskIDToRequestKey(ctx, c.TaskID)
 	if err != nil {
-		return false, errors.Annotate(err, "failed to convert task_id %s to task request key", taskID).Err()
+		return false, errors.Annotate(err, "failed to convert task_id %s to task request key", c.TaskID).Err()
 	}
 
 	stateChanged := false
 	var wasRunning bool
-	tr := &model.TaskRequest{Key: trKey}
-	trs := &model.TaskResultSummary{Key: model.TaskResultSummaryKey(ctx, trKey)}
+	c.TaskRequest = &model.TaskRequest{Key: trKey}
+	c.TaskResultSummary = &model.TaskResultSummary{Key: model.TaskResultSummaryKey(ctx, trKey)}
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		if err := datastore.Get(ctx, tr, trs); err != nil {
-			return errors.Annotate(err, "datastore error fetching entities for task %s", taskID).Err()
+		if err := datastore.Get(ctx, c.TaskRequest, c.TaskResultSummary); err != nil {
+			return errors.Annotate(err, "datastore error fetching entities for task %s", c.TaskID).Err()
 		}
 
-		origState := trs.State
+		origState := c.TaskResultSummary.State
 		wasRunning = origState == apipb.TaskState_RUNNING
-		if err = RunInTxn(ctx, taskID, tr, trs, killRunning); err != nil {
+		if err = c.RunInTxn(ctx); err != nil {
 			return err
 		}
 
-		stateChanged = trs.State != origState
+		stateChanged = c.TaskResultSummary.State != origState
 		return nil
 	}, nil)
 
@@ -70,7 +102,7 @@ func Run(ctx context.Context, taskID string, killRunning bool) (bool, error) {
 	}
 
 	if stateChanged {
-		// TODO(b/355013314): report to task_status_change_scheduler_latency metric if state changed.
+		metrics.OnTaskStatusChangeSchedulerLatency(ctx, c.TaskResultSummary)
 	}
 
 	return wasRunning, nil
@@ -81,17 +113,29 @@ func Run(ctx context.Context, taskID string, killRunning bool) (bool, error) {
 // Mutates TaskResultSummary in place.
 //
 // Must run in a transaction.
-func RunInTxn(ctx context.Context, taskID string, tr *model.TaskRequest, trs *model.TaskResultSummary, killRunning bool) error {
+func (c *Cancellation) RunInTxn(ctx context.Context) error {
 	if datastore.CurrentTransaction(ctx) == nil {
 		panic("cancel.RunInTxn must run in a transaction")
 	}
 
+	if err := c.validate(); err != nil {
+		return err
+	}
+	if c.TaskRequest == nil || c.TaskResultSummary == nil {
+		return errors.Reason("missing entities when cancelling %s", c.TaskID).Err()
+	}
+
+	tr := c.TaskRequest
+	trs := c.TaskResultSummary
 	wasRunning := trs.State == apipb.TaskState_RUNNING
 	switch {
-	case trs.State != apipb.TaskState_PENDING && trs.State != apipb.TaskState_RUNNING:
+	case trs.HasCompleted():
 		// Finished tasks can't be canceled.
 		return nil
-	case wasRunning && !killRunning:
+	case wasRunning && !c.KillRunning:
+		return nil
+	case wasRunning && c.BotID != "" && c.BotID != trs.BotID.Get():
+		logging.Debugf(ctx, "request to cancel task %s on bot %s, got bot %s instead", c.TaskID, c.BotID, trs.BotID.Get())
 		return nil
 	}
 
@@ -108,17 +152,17 @@ func RunInTxn(ctx context.Context, taskID string, tr *model.TaskRequest, trs *mo
 		// Update TaskToRun.
 		toRunKey, err := model.TaskRequestToToRunKey(ctx, tr, int(trs.CurrentTaskSlice))
 		if err != nil {
-			return errors.Annotate(err, "failed to get the TaskToRun key for task %s", taskID).Err()
+			return errors.Annotate(err, "failed to get the TaskToRun key for task %s", c.TaskID).Err()
 		}
 		toRun := &model.TaskToRun{Key: toRunKey}
 		if err = datastore.Get(ctx, toRun); err != nil {
-			return errors.Annotate(err, "datastore error fetching TaskToRun for task %s", taskID).Err()
+			return errors.Annotate(err, "datastore error fetching TaskToRun for task %s", c.TaskID).Err()
 		}
 
 		toRun.Consume("")
 		toPut = append(toPut, toRun)
 		if err = rbe.EnqueueCancel(ctx, tr, toRun); err != nil {
-			return errors.Annotate(err, "failed to cancel RBE resevation for task %s", taskID).Err()
+			return errors.Annotate(err, "failed to cancel RBE resevation for task %s", c.TaskID).Err()
 		}
 		return nil
 	}
@@ -131,7 +175,7 @@ func RunInTxn(ctx context.Context, taskID string, tr *model.TaskRequest, trs *mo
 		// to KILLED.
 		trr := &model.TaskRunResult{Key: model.TaskRunResultKey(ctx, tr.Key)}
 		if err := datastore.Get(ctx, trr); err != nil {
-			return errors.Annotate(err, "datastore error fetching TaskRunResult for task %s", taskID).Err()
+			return errors.Annotate(err, "datastore error fetching TaskRunResult for task %s", c.TaskID).Err()
 		}
 		trr.Killing = true
 		trr.Abandoned = datastore.NewIndexedNullable(now)
@@ -153,8 +197,8 @@ func RunInTxn(ctx context.Context, taskID string, tr *model.TaskRequest, trs *mo
 	}
 
 	if putErr := datastore.Put(ctx, toPut...); putErr != nil {
-		return errors.Annotate(putErr, "datastore error saving entities for canceling task %s", taskID).Err()
+		return errors.Annotate(putErr, "datastore error saving entities for canceling task %s", c.TaskID).Err()
 	}
 
-	return errors.Annotate(notifications.SendOnTaskUpdate(ctx, tr, trs), "failed to enqueue pubsub notification cloud tasks for canceling task %s", taskID).Err()
+	return errors.Annotate(notifications.SendOnTaskUpdate(ctx, tr, trs), "failed to enqueue pubsub notification cloud tasks for canceling task %s", c.TaskID).Err()
 }

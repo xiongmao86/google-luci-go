@@ -569,6 +569,10 @@ func (p *TaskResultSummary) TaskRequestKey() *datastore.Key {
 	return key
 }
 
+func (p *TaskResultSummary) HasCompleted() bool {
+	return p.State != apipb.TaskState_PENDING && p.State != apipb.TaskState_RUNNING
+}
+
 // TaskRunID returns the packed TaskRunResult key of the actual execution.
 //
 // If the task was dedupped, it will be the key of the run that actually
@@ -585,6 +589,25 @@ func (p *TaskResultSummary) TaskRunID() string {
 	default:
 		return ""
 	}
+}
+
+// PendingNow returns the timedelta the task spent pending to be scheduled as of now.
+//
+// If the timedelta is less than 0, return 0.
+func (p *TaskResultSummary) PendingNow(ctx context.Context, now time.Time) time.Duration {
+	started := p.Started.Get()
+	if p.DedupedFrom == "" && !started.IsZero() {
+		now = started
+	}
+
+	nowUTC := now.UTC()
+	createdUTC := p.Created.UTC()
+	diff := nowUTC.Sub(createdUTC)
+	if diff < 0 {
+		logging.Warningf(ctx, "Pending time %ds (%s - %s) should not be negative", diff.Seconds(), nowUTC, createdUTC)
+		return 0
+	}
+	return diff
 }
 
 // TaskResultSummaryKey construct a summary key given a task request key.
