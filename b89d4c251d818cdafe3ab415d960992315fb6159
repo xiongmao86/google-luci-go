@@ -50,6 +50,57 @@
       ],
       "revId": "b89d4c251d818cdafe3ab415d960992315fb6159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c1059d_9324a223",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-04T04:30:52Z",
+      "side": 1,
+      "message": "optional/tiny nit: one (use words for numbers less than ~twenty?)\n\nditto the two other occurrences of \u00271\u0027 in this description",
+      "range": {
+        "startLine": 159,
+        "startChar": 26,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9bf84c07_50f87538",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "  // Currently we only return at most one tree, as each project is attached to at most one tree.\n"
+            },
+            {
+              "path": "tree_status/proto/v1/tree_status.proto",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "  // to support more than one tree for a project.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b89d4c251d818cdafe3ab415d960992315fb6159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
