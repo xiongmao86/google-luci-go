@@ -27,6 +27,7 @@ import (
 	"syscall"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry"
 
 	"go.chromium.org/luci/common/system/filesystem"
 	"go.chromium.org/luci/common/system/port"
@@ -64,35 +65,45 @@ func StartEmulator(ctx context.Context) (*Emulator, error) {
 		return nil, errors.Annotate(err, "find emulator").Err()
 	}
 
-	p, err := port.PickUnusedPort()
-	if err != nil {
-		return nil, errors.Annotate(err, "picking port").Err()
+	var emulator *Emulator
+
+	attemptStart := func() error {
+		p, err := port.PickUnusedPort()
+		if err != nil {
+			return errors.Annotate(err, "picking port").Err()
+		}
+
+		hostport := fmt.Sprintf("localhost:%d", p)
+		emulator = &Emulator{
+			hostport: hostport,
+		}
+
+		if emulator.cfgDir, err = emulator.createSpannerEmulatorConfig(); err != nil {
+			return err
+		}
+
+		ctx, emulator.cancel = context.WithCancel(ctx)
+		emulator.cmd = exec.CommandContext(ctx, emulatorPath, "--host_port", emulator.hostport)
+		emulator.cmd.Env = append(emulator.cmd.Env, fmt.Sprintf("SPANNER_EMULATOR_HOST=%s", emulator.hostport), fmt.Sprintf("CLOUDSDK_CONFIG=%s", emulator.cfgDir))
+		emulator.cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+		// Without this, test will hang when finish.
+		// But unfortunately this is only supported on Linux.
+		emulator.cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGKILL}
+		emulator.cmd.Stdout = os.Stdout
+		emulator.cmd.Stderr = os.Stderr
+
+		if err = emulator.cmd.Start(); err != nil {
+			return err
+		}
+
+		return nil
 	}
-
-	hostport := fmt.Sprintf("localhost:%d", p)
-	e := &Emulator{
-		hostport: hostport,
-	}
-
-	if e.cfgDir, err = e.createSpannerEmulatorConfig(); err != nil {
-		return nil, err
-	}
-
-	ctx, e.cancel = context.WithCancel(ctx)
-	e.cmd = exec.CommandContext(ctx, emulatorPath, "--host_port", e.hostport)
-	e.cmd.Env = append(e.cmd.Env, fmt.Sprintf("SPANNER_EMULATOR_HOST=%s", e.hostport), fmt.Sprintf("CLOUDSDK_CONFIG=%s", e.cfgDir))
-	e.cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	// Without this, test will hang when finish.
-	// But unfortunately this is only supported on Linux.
-	e.cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGKILL}
-	e.cmd.Stdout = os.Stdout
-	e.cmd.Stderr = os.Stderr
-
-	if err = e.cmd.Start(); err != nil {
-		return nil, err
-	}
-
-	return e, nil
+	err = retry.Retry(
+		ctx,
+		func() retry.Iterator { return &retry.Limited{Retries: 3} },
+		attemptStart,
+		nil)
+	return emulator, err
 }
 
 // Stop kills the emulator process and removes the temporary gcloud config directory.
