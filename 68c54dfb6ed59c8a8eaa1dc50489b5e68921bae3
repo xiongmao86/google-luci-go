@@ -22,6 +22,30 @@
       },
       "revId": "68c54dfb6ed59c8a8eaa1dc50489b5e68921bae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c258d0_d817a0a1",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-04T03:56:08Z",
+      "side": 1,
+      "message": "Spanner reads are pretty cheap (compared to gitiles RPCs, and a lesser extent, writes), so I would emphasize readability over minimising the number of Spanner reads required.\n\noptional: Consider moving most of the body into a\n```\nif len(res.Log) \u003e 0 {\n\n}\n``` \n\nso that the structure becomes:\n\n```\nres, err :\u003d client.Log(ctx, req)\n\nshouldIngestNextPage :\u003d res.NextPageToken !\u003d \"\"\nif len(res.Log) \u003e 0 {\n   // (Optional:) Check if we have have already ingested the first commit and exit early.\n\n   // Check if we have already ingested the last commit.\n   ...\n   if exists {\n      shouldIngestNextPage \u003d false\n   }\n\n   // Write commits\n}\nif shouldIngestNextPage {\n   // Schedule continuation\n}\n```",
+      "parentUuid": "20f05547_cd845c52",
+      "range": {
+        "startLine": 179,
+        "startChar": 21,
+        "endLine": 179,
+        "endChar": 89
+      },
+      "revId": "68c54dfb6ed59c8a8eaa1dc50489b5e68921bae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
