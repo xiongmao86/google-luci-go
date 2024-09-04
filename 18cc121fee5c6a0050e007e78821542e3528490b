@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f982d12_3ffffb5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T23:52:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79830969_dda87196",
+      "revId": "18cc121fee5c6a0050e007e78821542e3528490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba6966c_3b5ff889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T23:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5972f128_b50cd546",
+      "revId": "18cc121fee5c6a0050e007e78821542e3528490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be17560_607f7923",
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ecf783_3cf59716",
+        "filename": "server/auth/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T23:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be17560_607f7923",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "18cc121fee5c6a0050e007e78821542e3528490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "643f67e3_7caf1101",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-09-04T16:38:40Z",
       "side": 1,
       "message": "How to pass a set of scopes?",
+      "range": {
+        "startLine": 532,
+        "startChar": 3,
+        "endLine": 532,
+        "endChar": 69
+      },
+      "revId": "18cc121fee5c6a0050e007e78821542e3528490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79f6c5f_e8ad3990",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T23:52:43Z",
+      "side": 1,
+      "message": "Originally I thought we would just use a space delimited string. But []string is definitely better",
+      "parentUuid": "643f67e3_7caf1101",
       "range": {
         "startLine": 532,
         "startChar": 3,
