@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ca4112_e9233ce0",
+        "filename": "hardcoded/chromeinfra/chromeinfra.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-04T16:23:31Z",
+      "side": 1,
+      "message": "\"https://milo.api.luci.app/cli/confirm\" will have to be added as an authorized redirect URI in this OAuth client. I think this can be done via a security ticket.",
+      "range": {
+        "startLine": 107,
+        "startChar": 22,
+        "endLine": 107,
+        "endChar": 94
+      },
+      "revId": "e826cfb93dfdfaff82420cc537f89b9102262392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
