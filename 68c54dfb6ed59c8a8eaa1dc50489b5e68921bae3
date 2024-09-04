@@ -46,6 +46,30 @@
       },
       "revId": "68c54dfb6ed59c8a8eaa1dc50489b5e68921bae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f44db2_825e45bf",
+        "filename": "source_index/internal/commitingester/task_queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T04:57:24Z",
+      "side": 1,
+      "message": "SG. Removed the extra condition.\n\n\u003e  Consider moving most of the body into a\n\nI prefer keeping them separated. So we have one less indentation level.",
+      "parentUuid": "77c258d0_d817a0a1",
+      "range": {
+        "startLine": 179,
+        "startChar": 21,
+        "endLine": 179,
+        "endChar": 89
+      },
+      "revId": "68c54dfb6ed59c8a8eaa1dc50489b5e68921bae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
