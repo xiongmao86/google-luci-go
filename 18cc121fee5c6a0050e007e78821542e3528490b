@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79830969_dda87196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T01:30:37Z",
+      "side": 1,
+      "message": "PTAL. Not quite sure if this covers all the necessary changes.",
+      "revId": "18cc121fee5c6a0050e007e78821542e3528490b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
