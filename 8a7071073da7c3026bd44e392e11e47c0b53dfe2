@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342a35ea_653bd7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T04:53:23Z",
+      "side": 1,
+      "message": "Demo: https://16629-267bfa5-weiwei-regression-ui-commit-met-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/regressions/details?tvb\u003dprojects%2Fchromium%2Ftests%2Fninja%253A%252F%252Fchrome%252Ftest%253Atelemetry_gpu_integration_test_android_chrome%252Fgpu_tests.webgpu_cts_integration_test.WebGpuCtsIntegrationTest.webgpu%253Ashader%252Cvalidation%252Cexpression%252Ccall%252Cbuiltin%252CinsertBits%253Acount_offset%253AoffsetStage%253D%2522constant%2522%253BcountStage%253D%2522override%2522%2Fvariants%2F8098230e33f76713%2Frefs%2Fb920e251d550bbf7\u0026sh\u003d2024-09-04T03%3A00%3A00Z\u0026nsp\u003d1350550\u0026cp\u003d%7B%7D",
+      "revId": "8a7071073da7c3026bd44e392e11e47c0b53dfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
