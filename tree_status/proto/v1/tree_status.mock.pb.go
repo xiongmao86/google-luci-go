@@ -161,3 +161,84 @@ func (mr *MockTreeStatusServerMockRecorder) ListStatus(arg0, arg1 interface{}) *
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListStatus", reflect.TypeOf((*MockTreeStatusServer)(nil).ListStatus), arg0, arg1)
 }
+
+// MockTreesClient is a mock of TreesClient interface.
+type MockTreesClient struct {
+	ctrl     *gomock.Controller
+	recorder *MockTreesClientMockRecorder
+}
+
+// MockTreesClientMockRecorder is the mock recorder for MockTreesClient.
+type MockTreesClientMockRecorder struct {
+	mock *MockTreesClient
+}
+
+// NewMockTreesClient creates a new mock instance.
+func NewMockTreesClient(ctrl *gomock.Controller) *MockTreesClient {
+	mock := &MockTreesClient{ctrl: ctrl}
+	mock.recorder = &MockTreesClientMockRecorder{mock}
+	return mock
+}
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockTreesClient) EXPECT() *MockTreesClientMockRecorder {
+	return m.recorder
+}
+
+// QueryTrees mocks base method.
+func (m *MockTreesClient) QueryTrees(ctx context.Context, in *QueryTreesRequest, opts ...grpc.CallOption) (*QueryTreesResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "QueryTrees", varargs...)
+	ret0, _ := ret[0].(*QueryTreesResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryTrees indicates an expected call of QueryTrees.
+func (mr *MockTreesClientMockRecorder) QueryTrees(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTrees", reflect.TypeOf((*MockTreesClient)(nil).QueryTrees), varargs...)
+}
+
+// MockTreesServer is a mock of TreesServer interface.
+type MockTreesServer struct {
+	ctrl     *gomock.Controller
+	recorder *MockTreesServerMockRecorder
+}
+
+// MockTreesServerMockRecorder is the mock recorder for MockTreesServer.
+type MockTreesServerMockRecorder struct {
+	mock *MockTreesServer
+}
+
+// NewMockTreesServer creates a new mock instance.
+func NewMockTreesServer(ctrl *gomock.Controller) *MockTreesServer {
+	mock := &MockTreesServer{ctrl: ctrl}
+	mock.recorder = &MockTreesServerMockRecorder{mock}
+	return mock
+}
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockTreesServer) EXPECT() *MockTreesServerMockRecorder {
+	return m.recorder
+}
+
+// QueryTrees mocks base method.
+func (m *MockTreesServer) QueryTrees(arg0 context.Context, arg1 *QueryTreesRequest) (*QueryTreesResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "QueryTrees", arg0, arg1)
+	ret0, _ := ret[0].(*QueryTreesResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// QueryTrees indicates an expected call of QueryTrees.
+func (mr *MockTreesServerMockRecorder) QueryTrees(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTrees", reflect.TypeOf((*MockTreesServer)(nil).QueryTrees), arg0, arg1)
+}
