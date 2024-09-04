@@ -100,17 +100,18 @@ func ExportBuild(ctx context.Context, buildID int64) error {
 		}
 	}
 
-	// Check if the cleaned Build too large.
-	pj, err := protojson.Marshal(p)
-	if err != nil {
-		logging.Errorf(ctx, "failed to calculate Build size for %d: %s, continue to try to insert the build...", buildID, err)
+	buildIsTooLarge := func() bool {
+		pj, err := protojson.Marshal(p)
+		if err != nil {
+			logging.Errorf(ctx, "failed to calculate Build size for %d: %s, continue to try to insert the build...", buildID, err)
+		}
+		return len(pj) > maxBuildSizeInBQ
 	}
-	// We only strip out the outputProperties here.
-	// Usually,large build size is caused by large outputProperties size since we
-	// only expanded the 1MB Datastore limit per field for BuildOutputProperties.
-	// If there are failures for any other fields, we'd like this job to continue
-	// to try so that we can be alerted.
-	if len(pj) > maxBuildSizeInBQ && p.Output.GetProperties() != nil {
+
+	// Check if the cleaned Build too large.
+
+	// Strip out the outputProperties first.
+	if buildIsTooLarge() && p.Output.GetProperties() != nil {
 		logging.Warningf(ctx, "striping out outputProperties for build %d in BQ exporting", buildID)
 		p.Output.Properties = &structpb.Struct{
 			Fields: map[string]*structpb.Value{
@@ -122,6 +123,18 @@ func ExportBuild(ctx context.Context, buildID int64) error {
 			},
 		}
 	}
+
+	if buildIsTooLarge() {
+		logging.Warningf(ctx, "striping out step logs for build %d in BQ exporting", buildID)
+		for _, step := range p.GetSteps() {
+			step.Logs = nil
+		}
+	}
+
+	if buildIsTooLarge() {
+		return errors.Reason("build %d too large for BQ exporting", buildID).Tag(tq.Fatal).Err()
+	}
+
 	// Set timeout to avoid a hanging call.
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
