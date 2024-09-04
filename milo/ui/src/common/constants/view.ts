@@ -36,7 +36,8 @@ export enum UiPage {
   Monitoring = 'monitoring',
   RecentRegressions = 'recent-regressions',
   RegressionDetails = 'regression-details',
-  LogSearch = "log-search"
+  LogSearch = "log-search",
+  AuthService = 'auth-service',
 }
 
 export enum CommonColors {
