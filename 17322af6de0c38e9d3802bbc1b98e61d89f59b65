@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762517a4_a7bd7c6f",
+        "filename": "luci_notify/notify/tree_status_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-04T04:08:41Z",
+      "side": 1,
+      "message": "After we moved the new RPC to the Trees service, we don\u0027t need this anymore.",
+      "parentUuid": "a273e6df_a2db8ce6",
+      "range": {
+        "startLine": 656,
+        "startChar": 28,
+        "endLine": 656,
+        "endChar": 29
+      },
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74f7931_5457668f",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4762d6c2_940fe0ab",
+        "filename": "tree_status/internal/perms/perms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-04T04:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74f7931_5457668f",
+      "range": {
+        "startLine": 44,
+        "startChar": 48,
+        "endLine": 44,
+        "endChar": 73
+      },
       "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +188,30 @@
           ]
         }
       ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fe72bf_0ff264e1",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-04T04:08:41Z",
+      "side": 1,
+      "message": "Done. Moved this into the Trees service.",
+      "parentUuid": "269548d1_5d53dbbc",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 19
+      },
       "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -231,6 +303,24 @@
       "side": 1,
       "message": "FWIW I prefer option 2, even if it is strictly N:1, purely for consistency with other APIs.",
       "parentUuid": "789b6f6d_6264ea3d",
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2b9b7a_e3027f91",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-04T04:08:41Z",
+      "side": 1,
+      "message": "I updated the rpc to QueryTrees, which returns a list of trees (although currently we only return at most 1 tree).\n\nI prefer using QueryTrees instead of the standard ListTrees because there are some required fields in AIP-132 that we don\u0027t need, like pagination. I think it\u0027s cumbersome to force this to compliance to the standard List method.",
+      "parentUuid": "2da183c4_00c52bb3",
       "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -336,6 +426,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56ae967_1f65f389",
+        "filename": "tree_status/proto/v1/tree_status.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-04T04:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666374f6_3694ec71",
+      "range": {
+        "startLine": 158,
+        "startChar": 9,
+        "endLine": 158,
+        "endChar": 18
+      },
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39bd8029_7076be57",
@@ -417,6 +531,24 @@
           ]
         }
       ],
+      "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d67d16_0414df9b",
+        "filename": "tree_status/rpc/status.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-04T04:08:41Z",
+      "side": 1,
+      "message": "It is actually already checking to avoid a project belonging to multiple trees\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/tree_status/internal/config/validate.go;l\u003d51\n\nBut we may decide to remove this restriction, if we really need to support N:N mapping (which I hope we don\u0027t need to do).",
+      "parentUuid": "39bd8029_7076be57",
       "revId": "17322af6de0c38e9d3802bbc1b98e61d89f59b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
