@@ -21,23 +21,10 @@ import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider
 
 import { Alerts } from './alerts';
 
-const hotlistBug: Bug = {
-  summary: 'Hotlist Bug',
-  labels: [],
-  link: 'https://b/1234',
-  number: '1234',
-  priority: 1,
-  status: 'Fixed',
-};
-
 describe('<Alerts />', () => {
   it('displays filter and alert groups', async () => {
     render(
-      <FakeContextProvider
-        routerOptions={{
-          initialEntries: ['/?alerts_tab=untriaged'],
-        }}
-      >
+      <FakeContextProvider>
         <MonitoringCtxForTest.Provider
           value={{
             alerts: [],
@@ -58,11 +45,7 @@ describe('<Alerts />', () => {
 
   it('displays no bugs mesage', async () => {
     render(
-      <FakeContextProvider
-        routerOptions={{
-          initialEntries: ['/?alerts_tab=bugs'],
-        }}
-      >
+      <FakeContextProvider>
         <MonitoringCtxForTest.Provider
           value={{
             alerts: [],
@@ -81,11 +64,7 @@ describe('<Alerts />', () => {
 
   it('displays a group for a bug in the hotlist when there are no alerts', async () => {
     render(
-      <FakeContextProvider
-        routerOptions={{
-          initialEntries: ['/?alerts_tab=bugs'],
-        }}
-      >
+      <FakeContextProvider>
         <MonitoringCtxForTest.Provider
           value={{
             alerts: [],
@@ -104,7 +83,7 @@ describe('<Alerts />', () => {
     render(
       <FakeContextProvider
         routerOptions={{
-          initialEntries: ['/?q=linux-rel&alerts_tab=untriaged'],
+          initialEntries: ['/?q=linux-rel'],
         }}
         mountedPath="/"
       >
@@ -122,3 +101,12 @@ describe('<Alerts />', () => {
     expect(screen.getByRole('searchbox')).toHaveValue('linux-rel');
   });
 });
+
+const hotlistBug: Bug = {
+  summary: 'Hotlist Bug',
+  labels: [],
+  link: 'https://b/1234',
+  number: '1234',
+  priority: 1,
+  status: 'Fixed',
+};
