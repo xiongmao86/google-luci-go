@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48128332_2ef532b8",
+        "filename": "common/testing/truth/option_modify_summary.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-04T16:57:40Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported function ModifySummary should be of the form \"ModifySummary ...\"\n\nPlease fix.",
+      "parentUuid": "b192eed5_97ed092c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "186b16727a978f5c24899fb04a4b176bba84a819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
