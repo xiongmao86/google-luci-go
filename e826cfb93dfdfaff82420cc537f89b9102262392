@@ -22,6 +22,30 @@
       },
       "revId": "e826cfb93dfdfaff82420cc537f89b9102262392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71685956_2dfac636",
+        "filename": "hardcoded/chromeinfra/chromeinfra.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-04T16:24:30Z",
+      "side": 1,
+      "message": "Oh wait, you still want the UI to be served via ci.chromium.org? Then this is not necessary.",
+      "parentUuid": "26ca4112_e9233ce0",
+      "range": {
+        "startLine": 107,
+        "startChar": 22,
+        "endLine": 107,
+        "endChar": 94
+      },
+      "revId": "e826cfb93dfdfaff82420cc537f89b9102262392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
