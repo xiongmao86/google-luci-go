@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2ab4bc_1f4c87ce",
+        "filename": "source_index/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-04T03:18:36Z",
+      "side": 1,
+      "message": "@meiring@google.com This works really well! Thanks!\n\nIt would\u0027ve been nice if we can make the link obtained from panthon maps to this automatically however. Not sure if that\u0027s possible. And probably not worth the effort.\n\nFor milo, I guess the plan is to keep using the appspot.com domain? Given that on most deployments we want the UI not the API?",
+      "range": {
+        "startLine": 19,
+        "startChar": 60,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "6215f1b208c04b0f8af8de33dc0e7c59cc0e827c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
