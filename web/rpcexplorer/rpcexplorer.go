@@ -100,6 +100,7 @@ type configResponse struct {
 	LogoutURL    string `json:"logoutUrl,omitempty"`
 	AuthStateURL string `json:"authStateUrl,omitempty"`
 	ClientID     string `json:"clientId,omitempty"`
+	Scope        string `json:"scope,omitempty"`
 }
 
 func getConfigResponse(ctx context.Context, m AuthMethod) (*configResponse, error) {
