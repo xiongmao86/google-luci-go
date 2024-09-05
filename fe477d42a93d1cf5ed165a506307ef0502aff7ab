@@ -40,6 +40,30 @@
       ],
       "revId": "fe477d42a93d1cf5ed165a506307ef0502aff7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0309fd6_7ceb6922",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-09-05T18:08:19Z",
+      "side": 1,
+      "message": "From what I understand, having this entity as a child of Builder may lead to entity group contention. It seems like Datastore has a limit to concurrent transactions impacting the same entity group.\n\nAlso, since this feature is meant to be used by very few Builders it might make more sense to have it separated?",
+      "parentUuid": "ab5d60e0_e1b548fd",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 22
+      },
+      "revId": "fe477d42a93d1cf5ed165a506307ef0502aff7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
