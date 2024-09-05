@@ -1,0 +1,339 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7d4c13_ca5f4e5e",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:37:56Z",
+      "side": 1,
+      "message": "nit: I think builderID (or bldrID) is better",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90fd79b2_8d8e4e19",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "func PushPendingBuildTask(ctx context.Context, bID int64, bldrID *pb.BuilderID) error {\n\tbldrQID :\u003d builderQueueID(ctx, bldrID)\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\t\tID:     bldrID.Builder,\n\t\tParent: model.BucketKey(ctx, bldrID.Project, bldrID.Bucket),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d5f454_834c58ef",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:37:56Z",
+      "side": 1,
+      "message": "I think this read should happen out of the transaction\n\nAt least we don\u0027t need to read bldr in the transaction",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc4c6528_78a4c1e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "func PushPendingBuildTask(ctx context.Context, bID int64, fullname *pb.BuilderID) (err error) {\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d datastore.Get(ctx, bldrQ); err !\u003d nil {\n\t\tswitch merr, ok :\u003d err.(errors.MultiError); {\n\t\tcase ok \u0026\u0026 merr[0] !\u003d nil:\n\t\t\t// Error getting the builder is not recoverable.\n\t\t\treturn merr[0]\n\t\tcase ok \u0026\u0026 errors.Contains(merr[0], datastore.ErrNoSuchEntity):\n\t\t\t// BuilderQueue does not exist for this builder, yet.\n\t\t\t// The BuilderQueue entity will be created at the end of the flow.\n\t\tdefault:\n\t\t\treturn err\n\t\t}\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\n\terr \u003d datastore.RunInTransaction(ctx, func(ctx context.Context) error {\n\t\tif err :\u003d datastore.Get(ctx, bldrQ); err !\u003d nil {\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\tmcb :\u003d bldrQ.Config.GetMaxConcurrentBuilds()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8f1eb9_9fcc2920",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:37:56Z",
+      "side": 1,
+      "message": "Need to check if mcb is 0",
+      "fixSuggestions": [
+        {
+          "fixId": "591f68aa_a482aced",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "\t\tif mcb \u003d\u003d 0 {\n\t\t\t// If max concurrent builds is not set, use the default value of 100.\n\t\t\tmcb \u003d 100\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf0609e_22f77239",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:37:56Z",
+      "side": 1,
+      "message": "bldrQ could be nil here, right?",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6902c88e_6028b617",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d datastore.Get(ctx, bldrQ); err !\u003d nil {\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\tif err :\u003d datastore.Get(ctx, bldr); err !\u003d nil {\n\t\t\treturn err\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d26e183_837c0a39",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:37:56Z",
+      "side": 1,
+      "message": "Hmm I remember we discussed about this case and the conclusion then was to do this at builder config ingestion time so neither push nor pop queue need to handle this.\n\nI couldn\u0027t find that in the design doc though.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98d188b6_6e7abb7c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e10b771_781ca703",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:37:56Z",
+      "side": 1,
+      "message": "I think this function should be moved to model/builder.go instead",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6b6c844_17aad15f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\tbldrQID :\u003d model.BuilderQueueID(ctx, fullname)\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63493d77_925011c2",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:37:56Z",
+      "side": 1,
+      "message": "how about builder_id?",
+      "fixSuggestions": [
+        {
+          "fixId": "301c995c_7aaff605",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/tasks.go",
+              "range": {
+                "startLine": 369,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "\tif task.GetBuilderId() \u003d\u003d nil {\n\t\treturn errors.Reason(\"builder_id is required\").Err()\n\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
