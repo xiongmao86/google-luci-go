@@ -18,18 +18,20 @@
 package spantest
 
 import (
+	"bufio"
 	"context"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"syscall"
 
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/luci/common/system/filesystem"
-	"go.chromium.org/luci/common/system/port"
 )
 
 // emulatorRelativePath is the relative path of the Cloud Spanner Emulator binary to gcloud root.
@@ -64,35 +66,51 @@ func StartEmulator(ctx context.Context) (*Emulator, error) {
 		return nil, errors.Annotate(err, "find emulator").Err()
 	}
 
-	p, err := port.PickUnusedPort()
-	if err != nil {
-		return nil, errors.Annotate(err, "picking port").Err()
+	emulator := &Emulator{
+		hostport: "localhost:0",
 	}
 
-	hostport := fmt.Sprintf("localhost:%d", p)
-	e := &Emulator{
-		hostport: hostport,
-	}
-
-	if e.cfgDir, err = e.createSpannerEmulatorConfig(); err != nil {
+	if emulator.cfgDir, err = emulator.createSpannerEmulatorConfig(); err != nil {
 		return nil, err
 	}
 
-	ctx, e.cancel = context.WithCancel(ctx)
-	e.cmd = exec.CommandContext(ctx, emulatorPath, "--host_port", e.hostport)
-	e.cmd.Env = append(e.cmd.Env, fmt.Sprintf("SPANNER_EMULATOR_HOST=%s", e.hostport), fmt.Sprintf("CLOUDSDK_CONFIG=%s", e.cfgDir))
-	e.cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	ctx, emulator.cancel = context.WithCancel(ctx)
+	emulator.cmd = exec.CommandContext(ctx, emulatorPath, "--host_port", emulator.hostport)
+	emulator.cmd.Env = append(emulator.cmd.Env, fmt.Sprintf("SPANNER_EMULATOR_HOST=%s", emulator.hostport), fmt.Sprintf("CLOUDSDK_CONFIG=%s", emulator.cfgDir))
+	emulator.cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	// Without this, test will hang when finish.
 	// But unfortunately this is only supported on Linux.
-	e.cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGKILL}
-	e.cmd.Stdout = os.Stdout
-	e.cmd.Stderr = os.Stderr
+	emulator.cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGKILL}
+	emulator.cmd.Stdout = os.Stdout
 
-	if err = e.cmd.Start(); err != nil {
+	hostportChannel := make(chan string)
+	portRe := regexp.MustCompile(`Server address: (localhost:\d+)`)
+	matchAndTee := func(reader io.Reader, writer io.Writer) {
+		tee := io.TeeReader(reader, writer)
+		scanner := bufio.NewScanner(tee)
+		found := false
+		for scanner.Scan() {
+			if !found {
+				if matches := portRe.FindStringSubmatch(scanner.Text()); matches != nil {
+					hostportChannel <- matches[1]
+					close(hostportChannel)
+					found = true
+				}
+			}
+		}
+	}
+	reader, err := emulator.cmd.StderrPipe()
+	if err != nil {
+		return nil, errors.Annotate(err, "creating stderr pipe").Err()
+	}
+	go matchAndTee(reader, os.Stderr)
+
+	if err = emulator.cmd.Start(); err != nil {
 		return nil, err
 	}
 
-	return e, nil
+	emulator.hostport = <-hostportChannel
+	return emulator, nil
 }
 
 // Stop kills the emulator process and removes the temporary gcloud config directory.
