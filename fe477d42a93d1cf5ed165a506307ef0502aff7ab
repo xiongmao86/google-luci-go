@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9996f0f0_d42f7676",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T19:11:54Z",
+      "side": 1,
+      "message": "change it to \"{project}/{bucket}/{builder}\"?\n\nSo you could use [protoutil.FormatBuilderID()](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/protoutil/builder.go;l\u003d71) to construct the ID",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b630abd5_aba67d82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/model/builder.go",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "\t// e.g. \"angle/ci/linux-test\".\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe477d42a93d1cf5ed165a506307ef0502aff7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5d60e0_e1b548fd",
         "filename": "buildbucket/appengine/model/builder.go",
         "patchSetId": 1
@@ -56,6 +97,30 @@
       "side": 1,
       "message": "From what I understand, having this entity as a child of Builder may lead to entity group contention. It seems like Datastore has a limit to concurrent transactions impacting the same entity group.\n\nAlso, since this feature is meant to be used by very few Builders it might make more sense to have it separated?",
       "parentUuid": "ab5d60e0_e1b548fd",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 22
+      },
+      "revId": "fe477d42a93d1cf5ed165a506307ef0502aff7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a075e217_7d0643c7",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T19:11:54Z",
+      "side": 1,
+      "message": "Oh right the one write per second limit... I don\u0027t expect Builder to be an entity that updates much though, so whether BuilderQueue is a child or not may not affect the overall situation much...\n\nWith that said, Let\u0027s keep the model independent. We may want to replace it with dsset if seeing scalability issue in the future.",
+      "parentUuid": "e0309fd6_7ceb6922",
       "range": {
         "startLine": 194,
         "startChar": 0,
