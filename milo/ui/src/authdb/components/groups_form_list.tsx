@@ -24,7 +24,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import {useState, forwardRef, useImperativeHandle, useEffect} from 'react';
+import {useState, forwardRef, useImperativeHandle, useEffect } from 'react';
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
 
 import './groups_list.css';
@@ -57,6 +57,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [errorMessage, setErrorMessage] = useState<string>('');
     const [removedItems, setRemovedItems] = useState<string[]>();
     const [removedMessage, setRemovedMessage] = useState<string>('');
+    let prevItemCount = initialItems.length;
 
     useImperativeHandle(ref, () => ({
       getItems: () => items,
@@ -116,6 +117,13 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
 
     useEffect(() => {
       itemsChanged();
+      // If an item is added & there is a scrollbar on the element, scroll to the bottom. 
+      // This makes it obvious that an item is added.
+      if (items.length > prevItemCount) {
+        let tableContainer = document.getElementById("groups-form-list");
+        tableContainer!.scrollTop = tableContainer!.scrollHeight;
+      }
+      prevItemCount = items.length;
     }, [items])
 
     const isNewItem = (item: string) => {
@@ -150,62 +158,64 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       }
 
     return (
-    <TableContainer data-testid='groups-form-list'>
-    <Table sx={{ p: 0, pt: '15px', width: '100%' }} data-testid='mouse-enter-table'>
+    <>
+    <Typography variant="h6" sx={{m: '16px'}}> {name}</Typography>
+    <TableContainer data-testid='groups-form-list' sx={{maxHeight: '500px'}} id='groups-form-list'>
+      <Table sx={{ p: 0, pt: '15px', width: '100%' }} data-testid='mouse-enter-table'>
+        <TableBody className='groups-form-list'>
+          {items && items.map((item, index) =>
+            <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item}`}>
+              <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
+                  <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
+                    <CancelIcon/>
+                  </IconButton>
+                {isNewItem(item)
+                ? <Typography variant="body2" color="green">{item}</Typography>
+                : <Typography variant="body2">{item}</Typography>
+                }
+              </TableCell>
+            </TableRow>
+          )}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <Table>
         <TableBody>
-      <TableRow>
-        <TableCell colSpan={2} sx={{pb :0}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
-          <Typography variant="h6"> {name}</Typography>
-        </TableCell>
-      </TableRow>
-      {items && items.map((item, index) =>
-        <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item}`}>
-          <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-              <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
-                <CancelIcon/>
+        {addingItem && (
+          <TableRow>
+            <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
+              <TextField label='Add New' style={{width: '100%'}} onChange={(e) => setCurrentItem(e.target.value)} onKeyDown={submitItem} value={currentItem} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField>
+            </TableCell>
+            <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
+              <IconButton color='success' sx={{p: 0}} onClick={() => {addToItems()}} data-testid='confirm-button'>
+                <DoneIcon />
               </IconButton>
-            {isNewItem(item)
-            ? <Typography variant="body2" color="green">{item}</Typography>
-            : <Typography variant="body2">{item}</Typography>
-            }
-          </TableCell>
+            </TableCell>
+            <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
+              <IconButton color='error' sx={{p: 0}} onClick={resetTextfield} data-testid='clear-button'>
+                <ClearIcon />
+              </IconButton>
+            </TableCell>
+          </TableRow>)
+        }
+        {!addingItem &&
+          <TableRow>
+              <TableCell>
+            <Button sx={{mt: '10px'}} variant="outlined" startIcon={<AddCircleIcon />} onClick={resetTextfield} data-testid='add-button'>
+              Add
+            </Button>
+            </TableCell>
         </TableRow>
-      )}
-      {addingItem && (
-        <TableRow>
-          <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
-            <TextField label='Add New' style={{width: '100%'}} onChange={(e) => setCurrentItem(e.target.value)} onKeyDown={submitItem} value={currentItem} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField>
-          </TableCell>
-          <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-            <IconButton color='success' sx={{p: 0}} onClick={() => {addToItems()}} data-testid='confirm-button'>
-              <DoneIcon />
-            </IconButton>
-          </TableCell>
-          <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-            <IconButton color='error' sx={{p: 0}} onClick={resetTextfield} data-testid='clear-button'>
-              <ClearIcon />
-            </IconButton>
-          </TableCell>
-        </TableRow>)
-      }
-      {!addingItem &&
-        <TableRow>
-            <TableCell>
-          <Button sx={{mt: '10px'}} variant="outlined" startIcon={<AddCircleIcon />} onClick={resetTextfield} data-testid='add-button'>
-            Add
-          </Button>
-          </TableCell>
-      </TableRow>
-      }
-      {(removedItems && removedItems.length > 0) &&
-        <TableRow>
-          <TableCell sx={{pt: 0, pb: 0}}>
-            <Typography variant="subtitle1" sx={{p: 0}}>{removedMessage}</Typography>
-          </TableCell>
-        </TableRow>
-      }
-      </TableBody>
+        }
+        {(removedItems && removedItems.length > 0) &&
+          <TableRow>
+            <TableCell sx={{pt: 0, pb: 0}}>
+              <Typography variant="subtitle1" sx={{p: 0}}>{removedMessage}</Typography>
+            </TableCell>
+          </TableRow>
+        }
+        </TableBody>
     </Table>
-  </TableContainer>);
+  </>);
 }
 );
