@@ -68,6 +68,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af986731_151ea426",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-05T19:44:05Z",
+      "side": 1,
+      "message": "This guidance is BS. It has been there since 2016 and the promised future functionality that \"/\" is supposedly interfering with is still not here. Lots and lots of existing entities are using \"/\" in keys and this is unlikely to change, so I think this particular bit of the doc can be ignored.",
+      "parentUuid": "a9b63216_b87550fe",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "fe477d42a93d1cf5ed165a506307ef0502aff7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5d60e0_e1b548fd",
         "filename": "buildbucket/appengine/model/builder.go",
         "patchSetId": 1
