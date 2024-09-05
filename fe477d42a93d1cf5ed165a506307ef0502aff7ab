@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9b63216_b87550fe",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-09-05T19:31:57Z",
+      "side": 1,
+      "message": "Unfortunately forward slash is forbidden is custom key names which I think encompass ID? I should have added more context in the commit message https://cloud.google.com/datastore/docs/best-practices#general",
+      "parentUuid": "9996f0f0_d42f7676",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "fe477d42a93d1cf5ed165a506307ef0502aff7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5d60e0_e1b548fd",
         "filename": "buildbucket/appengine/model/builder.go",
         "patchSetId": 1
