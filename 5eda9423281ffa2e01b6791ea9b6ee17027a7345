@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27172411_ab078998",
+        "filename": "resultdb/internal/ensureviews/ensure_views.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-05T06:36:25Z",
+      "side": 1,
+      "message": "we should bump this to 2 to trigger rollout of the new view definition",
+      "range": {
+        "startLine": 49,
+        "startChar": 56,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "467a4c85_46f66804",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "resultdb/internal/ensureviews/ensure_views.go",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tLabels:    map[string]string{bq.MetadataVersionKey: \"2\"},\n"
+            },
+            {
+              "path": "resultdb/internal/ensureviews/ensure_views.go",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tLabels:    map[string]string{bq.MetadataVersionKey: \"2\"},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5eda9423281ffa2e01b6791ea9b6ee17027a7345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
