@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09f590e_4e24b4cb",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:38:04Z",
+      "side": 1,
+      "message": "Public functions should have a comment",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb78de60_52eecef7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "// PushPendingBuildTask pushes a pending build to the buildbucket pubsub topic.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a771ae21e22818020031e3e9c91b62d9759d4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49debaf3_79cebbef",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-05T17:38:04Z",
+      "side": 1,
+      "message": "errors.New(\"NotImplemented\")",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5768ef2_c18340d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "\t\"errors\"\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\treturn errors.New(\"NotImplemented\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a771ae21e22818020031e3e9c91b62d9759d4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
