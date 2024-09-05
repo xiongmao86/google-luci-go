@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195073b9_ee5ee11d",
+        "filename": "web/rpcexplorer/rpcexplorer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-05T00:01:56Z",
+      "side": 1,
+      "message": "scopes",
+      "range": {
+        "startLine": 103,
+        "startChar": 30,
+        "endLine": 103,
+        "endChar": 35
+      },
+      "revId": "3046950e1453e89c8b7e0a430249e2a3bd3465eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
