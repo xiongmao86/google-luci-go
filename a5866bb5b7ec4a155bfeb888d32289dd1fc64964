@@ -33,6 +33,102 @@
       "message": "(Note that the subsequent CL will end up removing a whole bunch of code from go.chromium.org/luci/luciexe/build - the code in this CL will replace it)",
       "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a4600c_8e663ff6",
+        "filename": "luciexe/build/properties/property_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-05T22:42:37Z",
+      "side": 1,
+      "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
+      "parentUuid": "83d7addf_54aabfee",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc76fc02_ad897796",
+        "filename": "luciexe/build/properties/property_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-05T22:42:37Z",
+      "side": 1,
+      "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
+      "parentUuid": "386a0456_eef716d4",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59aee244_360a0aca",
+        "filename": "luciexe/build/properties/property_state_struct.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-05T22:42:37Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix luciexe/build/properties` to fix this.\n\nPlease fix.",
+      "parentUuid": "04658791_cd172ac5",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012412cb_6ae75e1d",
+        "filename": "luciexe/build/properties/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2024-09-05T22:42:37Z",
+      "side": 1,
+      "message": "\u003e ST1003: struct field Id should be ID\n\nPlease fix. There are other similar ones on this file.",
+      "parentUuid": "d60e8945_0aec4378",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
