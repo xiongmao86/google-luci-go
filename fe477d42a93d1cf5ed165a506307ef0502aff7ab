@@ -90,6 +90,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14cd522_fca864ea",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-09-05T19:55:27Z",
+      "side": 1,
+      "message": "Sounds good to me. I\u0027ll update the ID to \"{project}/{bucket}/{builder}\".",
+      "parentUuid": "af986731_151ea426",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "fe477d42a93d1cf5ed165a506307ef0502aff7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab5d60e0_e1b548fd",
