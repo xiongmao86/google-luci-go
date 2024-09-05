@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3eb08b_b6803050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-05T07:11:29Z",
+      "side": 1,
+      "message": "PTAL - This is the first CL to just lay down the new API, docs and tests.\n\nThe followup plan is to refactor go.chromium.org/luci/luciexe/build to expose a single properties.Registry (e.g. `build.PropertyRegistry`), as well as helpers like `build.MustRegisterProto` and `build.MustRegisterStruct` which implicitly target this registry.\n\nUser code will be able to use MustRegisterProto and/or MustRegisterStruct to establish proto or *struct schemas for various portions of the input/output properties, and go.chromium.org/luci/luciexe/build.Start will insert a properties.State into the context with a notification function to trigger a buffered serialize \u0026\u0026 send of the underlying Build proto.\n\nEnd-user code will use the returned Registered{Proto,Struct}.InitialValueCtx(ctx) to get the parsed value from input properties, and Registered{Proto,Struct}.ModifyOutput to manipulate the output properties.\n\nSeem about right?",
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
