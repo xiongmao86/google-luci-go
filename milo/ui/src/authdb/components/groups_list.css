@@ -32,3 +32,8 @@
 .item-row:hover .remove-icon {
     visibility: visible;
 }
+
+.groups-form-list {
+    max-height: 100px;
+    overflow: auto;
+}
