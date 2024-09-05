@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee326e4d_53acdb66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-05T16:31:20Z",
+      "side": 1,
+      "message": "I wonder if we should add a monitoring counter to have more visibility into how often this happens (grouped by project and what was stripped) or if nobody really cares.",
+      "revId": "9b6321137cfda52479ab382feaa8e7246d7506f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6826c497_f9463b9b",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-05T16:31:20Z",
+      "side": 1,
+      "message": "nit: this is repeated twice, it can be part of tryUpload, i.e. make tryUpload itself detect StatusRequestEntityTooLarge and return some `errRowTooBig` (and annotated and tag other errors appropriately), then here and below the logic will be\n\n```\nif err :\u003d tryUpload(...); err !\u003d errRowTooBig {\n  return err // either success or some bad error\n}\n\n...\n\n```\n\n(`errRowTooBig` itself tagged with tq.Fatal, since it is a fatal error if returned by the TQ handler)",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 59
+      },
+      "revId": "9b6321137cfda52479ab382feaa8e7246d7506f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
