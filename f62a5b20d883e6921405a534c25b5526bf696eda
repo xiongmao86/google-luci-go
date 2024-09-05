@@ -298,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "437b360c_e45baca2",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-09-05T18:25:15Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right, we can definitely do that. I\u0027ll update the code to reflect this.",
+      "parentUuid": "2279032e_d23f6f14",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 60
+      },
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e10b771_781ca703",
