@@ -16,6 +16,24 @@
       "message": "I wonder if you can switch this to use `error` and `helperText` attributes like in `groups_form_new.tsx`?",
       "revId": "7345149fbc3e021e1c936f8eda164fe82dba550d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce327bd3_34192eee",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-06T04:57:22Z",
+      "side": 1,
+      "message": "Yep will update all in new CL",
+      "parentUuid": "2b964a22_ca89af3c",
+      "revId": "7345149fbc3e021e1c936f8eda164fe82dba550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
