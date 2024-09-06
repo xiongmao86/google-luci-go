@@ -13,16 +13,19 @@
 ** limitations under the License.
 */
 
-.groups-list-container {
-    height: 100vh;
-    overflow:hidden;
-    overflow-y:auto;
-}
 
 .groups-container {
-    height: 100%;
     display: flex;
     flex-direction: row;
+}
+
+.container-left, .container-right {
+    height: 90vh;
+}
+
+.groups-list-container, .groups-details-container {
+    overflow:hidden;
+    overflow-y:auto;
 }
 
 .item-row .remove-icon {
