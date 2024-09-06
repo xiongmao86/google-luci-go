@@ -22,7 +22,7 @@ describe('<GroupsFormList readonly/>', () => {
     beforeEach(async () => {
       render(
         <FakeContextProvider>
-          <GroupsFormListReadonly name='Members' initialItems={mockGroup.members as string[]}/>
+          <GroupsFormListReadonly name='Members' initialItems={mockGroup.members as string[]} isExternal={false}/>
         </FakeContextProvider>,
       );
       await screen.findByTestId('groups-form-list-readonly');

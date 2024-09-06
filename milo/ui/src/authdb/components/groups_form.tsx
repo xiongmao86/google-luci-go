@@ -37,7 +37,7 @@ import { useState, useEffect, createRef } from 'react';
 import { GroupsFormList, FormListElement } from '@/authdb/components/groups_form_list';
 import { GroupsFormListReadonly } from '@/authdb/components/groups_form_list_readonly';
 import { AuthGroup, UpdateGroupRequest, DeleteGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
-import { addPrefixToItems } from '@/authdb/common/helpers';
+import { addPrefixToItems, isExternalGroupName } from '@/authdb/common/helpers';
 
 interface GroupsFormProps {
   name: string;
@@ -75,12 +75,6 @@ function stripPrefix(prefix: string, str: string) {
     return str;
   }
 };
-
-// True if group name starts with '<something>/' prefix, where
-// <something> is a non-empty string.
-function isExternalGroupName(name: string) {
-  return name.indexOf('/') > 0;
-}
 
 export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   const [descriptionMode, setDescriptionMode] = useState<boolean>();
@@ -347,7 +341,7 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
             ?
             <>
               {callerCanViewMembers
-                ? <GroupsFormListReadonly name='Members' initialItems={members} />
+                ? <GroupsFormListReadonly name='Members' initialItems={members} isExternal={true}/>
                 : <Typography variant="h6" sx={{p: 1.5}}> {numRedacted} members redacted</Typography>
               }
             </>
@@ -389,11 +383,11 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
                 :
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormListReadonly name='Members' initialItems={members} />
+                    ? <GroupsFormListReadonly name='Members' initialItems={members} isExternal={false}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormListReadonly name='Globs' initialItems={globs} />
-                  <GroupsFormListReadonly name='Subgroups' initialItems={subgroups} />
+                  <GroupsFormListReadonly name='Globs' initialItems={globs} isExternal={false}/>
+                  <GroupsFormListReadonly name='Subgroups' initialItems={subgroups} isExternal={false}/>
                   <Typography variant="caption" sx={{ p: '16px' }} style={{ fontStyle: 'italic' }}>You do not have sufficient permissions to modify this group.</Typography>
                 </>
               }
