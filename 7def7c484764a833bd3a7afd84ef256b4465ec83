@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb8f6ae_d5a49b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-06T08:07:18Z",
+      "side": 1,
+      "message": "Maybe we can discuss in-person on the intent for this one. On your demo page, I still get 2 vertical scroll bars which feels a bit weird: https://screenshot.googleplex.com/9Ze5H5ujmF9UtgT",
+      "revId": "7def7c484764a833bd3a7afd84ef256b4465ec83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
