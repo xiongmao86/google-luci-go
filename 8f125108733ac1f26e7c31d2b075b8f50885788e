@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95281e15_788fa996",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "This should be moved out of the transaction as well",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df16e2e6_24de0adc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\tmcb :\u003d bldr.Config.GetMaxConcurrentBuilds()\n\t// max_concurrent_builds has been reset (set to 0) after the task was created.\n\t// Send the build to task Backend without updating the BuilderQueue.\n\tif mcb \u003d\u003d 0 {\n\t\treturn CreateBackendBuildTask(ctx, \u0026taskdefs.CreateBackendBuildTask{\n\t\t\tBuildId:   bID,\n\t\t\tRequestId: uuid.New().String(),\n\t\t})\n\t}\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\terr :\u003d datastore.RunInTransaction(ctx, func(ctx context.Context) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04491f8_ef7639e8",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "This is only true if the err is datastore.ErrNoSuchEntity. For other errors we should failed the task and let it retry",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 96
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b6b7353_5695ac3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err !\u003d datastore.ErrNoSuchEntity {\n\t\t\t\treturn errors.Annotate(err, \"failed to get BuilderQueue: %s\", bldrQID).Err()\n\t\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260d76cc_725dcd54",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "Nit: because this is multiple lines, it\u0027s easier to read if change to\n\n```\nerr :\u003d CreateBackendBuildTask(ctx, \u0026taskdefs.CreateBackendBuildTask{\n\t\t\t\tBuildId:   bID,\n\t\t\t\tRequestId: uuid.New().String(),\n\t\t\t})\n\t\t\t\nif err !\u003d nil {...}\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d6fe083_9205d0a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr :\u003d CreateBackendBuildTask(ctx, \u0026taskdefs.CreateBackendBuildTask{\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t})\n\t\t\tif err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919536a1_77470ed9",
+        "filename": "buildbucket/appengine/tasks/push_pending_build_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "Do we need metrics here?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b451243_d3d06802",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce8e1cf_f5c8279d",
+        "filename": "buildbucket/appengine/tasks/push_pending_build_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "Why create bld here, I don\u0027t think we need it for the test?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6df589aa_87e3faad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tSo(datastore.Put(ctx, bldr), ShouldBeNil)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a6766a_c3031c9b",
+        "filename": "buildbucket/appengine/tasks/push_pending_build_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "Q for future CL, if a builder reset its max_concurrent_builds, in the PopPendingBuildTask, after successfully popping all pending builds, we\u0027ll delete the builderQueue entity, right?",
+      "fixSuggestions": [
+        {
+          "fixId": "75229e97_5bd9b4bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t// TODO(crbug/1444513): Delete the builderQueue entity in\n\t\t\t// PopPendingBuildTask after popping all pending builds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f90375_a5fc66a9",
+        "filename": "buildbucket/appengine/tasks/push_pending_build_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "Same here, we don\u0027t need the build entities in this task?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd5a2842_eff39280",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tSo(datastore.Put(ctx, bldr, bq), ShouldBeNil)\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tSo(datastore.Put(ctx, bldr, bq), ShouldBeNil)\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tSo(datastore.Put(ctx, bldr, bq), ShouldBeNil)\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/appengine/tasks/push_pending_build_test.go",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tSo(datastore.Put(ctx, bldr, bq), ShouldBeNil)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

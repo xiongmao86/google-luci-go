@@ -299,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23701547_51008547",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T21:17:22Z",
+      "side": 1,
+      "message": "Ah NVM I was thinking about the case where we failed to get bldrQ from datastore, but even in that case bldrQ shouldn\u0027t be nil.",
+      "parentUuid": "82a60d83_3df31854",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "f62a5b20d883e6921405a534c25b5526bf696eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d26e183_837c0a39",
