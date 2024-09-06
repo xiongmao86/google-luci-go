@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd0642d_249ffd90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-06T00:35:25Z",
+      "side": 1,
+      "message": "This CL is updated to let the simluator pick the port.  PTAL.",
+      "revId": "6f0f5f7a657824a2a74a00cdfd77028f1e23924a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
