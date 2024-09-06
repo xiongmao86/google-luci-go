@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9507e600_c8178b4c",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T00:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfcd820_8a40832c",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 47
+      },
+      "revId": "892bd1cb9da2cebb93ee44dfadd37f3fbff55e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bb41ec_a848404a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-05T17:06:47Z",
       "side": 1,
       "message": "nit: comment that these are required when using RunInTxn",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "892bd1cb9da2cebb93ee44dfadd37f3fbff55e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d1f02a_297dd581",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T00:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bb41ec_a848404a",
       "range": {
         "startLine": 35,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de41310_c28a1af0",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T00:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "387eaa21_ca40daba",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 104
+      },
+      "revId": "892bd1cb9da2cebb93ee44dfadd37f3fbff55e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9de10d7_abf9a222",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35633b65_4ce6b868",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T00:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9de10d7_abf9a222",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "892bd1cb9da2cebb93ee44dfadd37f3fbff55e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "130f2177_98aaa1f9",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-09-05T17:06:47Z",
       "side": 1,
       "message": "This uses global variable in a test. When more tests are added to this package, this will result in flakiness/panics, since tests run in parallel and they all will use this global variable concurrently.\n\nThis is where the struct comes in. Instead of depending on tq.Dispatcher and real tasks, this dependency can be mocked:\n\n```\ntype Cancelation struct {\n  ...\n\n  testEnqueueRBECancel func(context.Context, *model.TaskRequest, *model.TaskToRun) error\n}\n\nfunc (c *Cancelation) enqueueRBECancel(...) ... {\n  if c.testEnqueueRBECancel !\u003d nil {\n    return c.testEnqueueRBECancel(...)\n  }\n  return rbe.EnqueueCancel(...)\n}\n\n```\n\nThe test can then supply `testEnqueueRBECancel` that checks if it was called etc, without setting up complicated fakes.\n\nSame for SendOnTaskUpdate.\n\n-----\n\nIt is possible this will be refactored in the future to use something like this interface as a central hub for sending TQ tasks. That way different tests can reuse the same mock, reducing overall copy-pasta. This would also allow to decouple packages that enqueue tasks from packages that process them (in case we have a package import cycle). We\u0027ll see.\n\n```\ntype AsyncTasks interface {\n  EnqueueRBECancel(...)\n  SendOnTaskUpdate(...)\n  ...\n}\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 35
+      },
+      "revId": "892bd1cb9da2cebb93ee44dfadd37f3fbff55e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be1afd5_6e730493",
+        "filename": "swarming/server/tasks/cancel_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T00:29:15Z",
+      "side": 1,
+      "message": "Done adding the mocks. We could do the interface refactor in the future.",
+      "parentUuid": "130f2177_98aaa1f9",
       "range": {
         "startLine": 102,
         "startChar": 0,
