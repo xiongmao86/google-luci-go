@@ -40,3 +40,10 @@ export const isMember = (item: string) => {
 export const isSubgroup = (item: string) => {
     return nameRe.test(item!);
 }
+
+// True if group name starts with '<something>/' prefix, where
+// <something> is a non-empty string.
+export const isExternalGroupName = (name: string) => {
+    return name.indexOf('/') > 0;
+}
+  
