@@ -26,7 +26,7 @@ import {
 
 import { AlertJson, TreeJson, Bug } from '@/monitoring/util/server_json';
 
-import { AlertTable } from '../../components/alert_table';
+import { AlertTable } from '../alert_table';
 
 interface BugGroupProps {
   bug: Bug;

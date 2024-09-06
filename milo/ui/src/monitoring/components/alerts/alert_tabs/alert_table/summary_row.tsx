@@ -17,7 +17,13 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import NotificationsPausedIcon from '@mui/icons-material/NotificationsPaused';
-import { IconButton, TableCell, TableRow, Tooltip } from '@mui/material';
+import {
+  Checkbox,
+  IconButton,
+  TableCell,
+  TableRow,
+  Tooltip,
+} from '@mui/material';
 import { Link } from '@mui/material';
 import { Stack } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -37,10 +43,60 @@ import {
   UpdateAlertRequest,
 } from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
 
-import { BuilderHistorySparkline } from '../builder_history_sparkline';
+import { BuilderHistorySparkline } from '../../../builder_history_sparkline';
+import {
+  useAddAlertToSelectedAlerts,
+  useRemoveAlertFromSelectedAlerts,
+  useSelectedAlerts,
+} from '../context';
 
 import { BugMenu } from './bug_menu';
 import { PrefillFilterIcon } from './prefill_filter_icon';
+
+// shortTestName applies various heuristics to try to get the best test name in less than 80 characters.
+const shortTestName = (name: string | null | undefined): string | undefined => {
+  if (!name) {
+    return undefined;
+  }
+  const parts = name.split('/');
+  let short = parts.pop();
+  while (parts.length && short && short.length < 5) {
+    short = parts.pop() + '/' + short;
+  }
+  if (short && short?.length <= 80) {
+    return short;
+  }
+  return short?.slice(0, 77) + '...';
+};
+
+// stepRE extracts the step name from an alert title.
+const stepRe = /Step "([^"]*)/;
+
+interface ToggleSelectAlertProps {
+  alert: AlertJson;
+}
+
+function ToggleSelectAlert({ alert }: ToggleSelectAlertProps) {
+  const addAlertToSelectAlerts = useAddAlertToSelectedAlerts();
+  const removeAlertFromSelectedAlerts = useRemoveAlertFromSelectedAlerts();
+  const selectedAlerts = useSelectedAlerts();
+  const isSelected =
+    selectedAlerts && selectedAlerts.findIndex((a) => a.key === alert.key) >= 0;
+  function handleCheckboxToggled(event: React.ChangeEvent<HTMLInputElement>) {
+    if (event.target.checked) {
+      addAlertToSelectAlerts(alert);
+    } else {
+      removeAlertFromSelectedAlerts(alert);
+    }
+  }
+  return (
+    <Checkbox
+      onClick={(e) => e.stopPropagation()}
+      onChange={handleCheckboxToggled}
+      checked={isSelected || false}
+    />
+  );
+}
 
 interface AlertSummaryRowProps {
   alert: AlertJson;
@@ -49,6 +105,7 @@ interface AlertSummaryRowProps {
   onExpand: () => void;
   tree: TreeJson;
   bugs: Bug[];
+  selectable?: boolean;
 }
 
 // An expandable row in the AlertTable containing a summary of a single alert.
@@ -59,6 +116,7 @@ export const AlertSummaryRow = ({
   onExpand,
   tree,
   bugs,
+  selectable,
 }: AlertSummaryRowProps) => {
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -113,6 +171,11 @@ export const AlertSummaryRow = ({
           {expanded ? <ExpandMoreIcon /> : <ChevronRightIcon />}
         </IconButton>
       </TableCell>
+      {selectable && (
+        <TableCell>
+          <ToggleSelectAlert alert={alert} />
+        </TableCell>
+      )}
       <TableCell>
         <Stack alignItems="center" direction="row">
           <Link
@@ -238,22 +301,3 @@ export const AlertSummaryRow = ({
     </TableRow>
   );
 };
-
-// shortTestName applies various heuristics to try to get the best test name in less than 80 characters.
-const shortTestName = (name: string | null | undefined): string | undefined => {
-  if (!name) {
-    return undefined;
-  }
-  const parts = name.split('/');
-  let short = parts.pop();
-  while (parts.length && short && short.length < 5) {
-    short = parts.pop() + '/' + short;
-  }
-  if (short && short?.length <= 80) {
-    return short;
-  }
-  return short?.slice(0, 77) + '...';
-};
-
-// stepRE extracts the step name from an alert title.
-const stepRe = /Step "([^"]*)/;

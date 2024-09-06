@@ -15,7 +15,7 @@
 import SearchIcon from '@mui/icons-material/Search';
 import { Tooltip } from '@mui/material';
 
-import { useFilterQuery } from '../alerts/hooks';
+import { useFilterQuery } from '../../hooks';
 
 interface PrefillFilterIconProps {
   filter: string;

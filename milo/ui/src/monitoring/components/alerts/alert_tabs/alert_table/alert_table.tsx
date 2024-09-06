@@ -26,6 +26,7 @@ import {
   TableSortLabel,
   Tooltip,
 } from '@mui/material';
+import { Checkbox } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Fragment, useState } from 'react';
 
@@ -42,19 +43,58 @@ import {
   UpdateAlertRequest,
 } from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
 
+import { useUpdateSelectedAlerts, useSelectedAlerts } from '../context';
+
 import { AlertDetailsRow } from './alert_details';
 import { BugMenu } from './bug_menu';
 import { AlertSummaryRow } from './summary_row';
+
+interface ToggleSelectAllAlertsProps {
+  alerts: AlertJson[];
+}
+
+function ToggleSelectAllAlerts({ alerts }: ToggleSelectAllAlertsProps) {
+  const updateSelectedAlerts = useUpdateSelectedAlerts();
+  const selectedAlerts = useSelectedAlerts();
+  const isSelected = selectedAlerts && selectedAlerts.length === alerts.length;
+  const isIndeterminate =
+    selectedAlerts &&
+    selectedAlerts.length > 0 &&
+    selectedAlerts.length !== alerts.length;
+  function handleSelectAllAlertsClicked(
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) {
+    if (event.target.checked) {
+      updateSelectedAlerts(alerts);
+    } else {
+      updateSelectedAlerts(undefined);
+    }
+  }
+  return (
+    <Checkbox
+      onChange={handleSelectAllAlertsClicked}
+      checked={isSelected || false}
+      indeterminate={isIndeterminate || false}
+    />
+  );
+}
 
 interface AlertTableProps {
   tree: TreeJson;
   alerts: AlertJson[];
   bug?: Bug;
   bugs: Bug[];
+  selectable?: boolean;
 }
 
 // An AlertTable shows a list of alerts.  There are usually several on the page at once.
-export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
+export const AlertTable = ({
+  tree,
+  alerts,
+  bug,
+  bugs,
+  selectable,
+}: AlertTableProps) => {
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
   const [expanded, setExpanded] = useState({} as { [alert: string]: boolean });
   const [expandAll, setExpandAll] = useState(false);
@@ -92,13 +132,13 @@ export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
   if (!alerts) {
     return null;
   }
-  const toggleExpandAll = () => {
+  function toggleExpandAll() {
     setExpanded(Object.fromEntries(alerts.map((a) => [a.key, !expandAll])));
     setExpandAll(!expandAll);
-  };
-  const isSilenced = (alert: AlertJson): boolean => {
+  }
+  function isSilenced(alert: AlertJson): boolean {
     return (latestBuild(alert) || '') === alert.silenceUntil;
-  };
+  }
   const sortAlerts = (alerts: AlertJson[]): AlertJson[] => {
     if (!sortColumn) {
       return alerts;
@@ -118,14 +158,14 @@ export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
     ...sortAlerts(alerts.filter(isSilenced)),
   ];
 
-  const clickSortColumn = (column: string) => {
+  function clickSortColumn(column: string) {
     if (sortColumn === column) {
       setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
     } else {
       setSortColumn(column);
       setSortDirection('asc');
     }
-  };
+  }
 
   return (
     <Table size="small">
@@ -136,6 +176,12 @@ export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
               {expandAll ? <ExpandMoreIcon /> : <ChevronRightIcon />}
             </IconButton>
           </TableCell>
+          {selectable && (
+            <TableCell>
+              <ToggleSelectAllAlerts alerts={alerts} />
+            </TableCell>
+          )}
+
           <TableCell>
             <TableSortLabel
               active={sortColumn === 'failed_builder'}
@@ -217,6 +263,7 @@ export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
                       }}
                       tree={tree}
                       bugs={bugs}
+                      selectable={selectable}
                     />
                     {expanded[alert.key] && (
                       <AlertDetailsRow

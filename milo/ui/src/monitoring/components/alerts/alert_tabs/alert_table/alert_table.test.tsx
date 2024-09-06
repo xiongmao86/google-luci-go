@@ -18,7 +18,7 @@ import { act } from 'react';
 import { configuredTrees } from '@/monitoring/util/config';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
-import { testAlert, testAlert2 } from '../testing_tools/test_utils';
+import { testAlert, testAlert2 } from '../../../testing_tools/test_utils';
 
 import { AlertTable } from './alert_table';
 

@@ -33,7 +33,7 @@ import {
   TreeJson,
 } from '@/monitoring/util/server_json';
 
-import { PrefillFilterIcon } from '../alert_table/prefill_filter_icon';
+import { PrefillFilterIcon } from '../alerts/alert_tabs/alert_table/prefill_filter_icon';
 import { TestHistorySparkline } from '../test_history_sparkline';
 
 import { AIAnalysis } from './ai_analysis';
