@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb84a7a4_0589b197",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab733ba0_cf957099",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8afd5c79_325bad5b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-06T18:04:37Z",
       "side": 1,
       "message": "This function already exists: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/scan/active_jobs.go#112 Should probably be exposed publicly in some central place (either `model` or maybe even in `metrics` as long as it doesn\u0027t import `model` itself).",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c95a963_00d28954",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8afd5c79_325bad5b",
       "range": {
         "startLine": 124,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bd4341_5e2ef225",
+        "filename": "swarming/server/metrics/metrics_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b291a7_c6f63de2",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b02a5d_780cb431",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-06T18:04:37Z",
       "side": 1,
       "message": "duration\n\ntimedelta is a python type",
+      "range": {
+        "startLine": 595,
+        "startChar": 26,
+        "endLine": 595,
+        "endChar": 35
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0b3328_e0348f66",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b02a5d_780cb431",
       "range": {
         "startLine": 595,
         "startChar": 26,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43b93cf_6cfc50f6",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e451f85d_b00a2fec",
+      "range": {
+        "startLine": 600,
+        "startChar": 4,
+        "endLine": 600,
+        "endChar": 23
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eeec47d_aa213ca6",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08529eb_a84b18ad",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eeec47d_aa213ca6",
+      "range": {
+        "startLine": 604,
+        "startChar": 15,
+        "endLine": 604,
+        "endChar": 20
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac33577c_05967988",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-09-06T18:04:37Z",
       "side": 1,
       "message": "Seconds() is float64, %d will fail to format it.\n\nJust use `%s` and `diff`, time.Duration knows how to format itself: https://go.dev/play/p/AcChR_qotpI",
+      "range": {
+        "startLine": 608,
+        "startChar": 38,
+        "endLine": 608,
+        "endChar": 40
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdee8f3e_580dc05b",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-06T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac33577c_05967988",
       "range": {
         "startLine": 608,
         "startChar": 38,
