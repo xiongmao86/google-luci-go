@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf1c70f_5b9c6d8a",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T22:51:39Z",
+      "side": 1,
+      "message": "I plan to remove it once b/362324087 is fixed. Until then we should not expose bot_version publicly...",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 174,
+        "endChar": 21
+      },
+      "revId": "17cde0e4627e77f97b9e8609557aaf020c95ee93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
