@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab733ba0_cf957099",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T18:04:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this function should be here, it introduces a dependency on `model` package which will likely be problematic at some point (when we want to import `metrics` from `model`). I think this function should be in `model` or `tasks`.",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afd5c79_325bad5b",
+        "filename": "swarming/server/metrics/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T18:04:37Z",
+      "side": 1,
+      "message": "This function already exists: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/scan/active_jobs.go#112 Should probably be exposed publicly in some central place (either `model` or maybe even in `metrics` as long as it doesn\u0027t import `model` itself).",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b291a7_c6f63de2",
+        "filename": "swarming/server/metrics/metrics_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T18:04:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure this test is useful. It tests one new line of code that doesn\u0027t have any branches.\n\nA more useful tests would be in cancel_test.go: canceling a task for real should report the metric, with expected value.",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b02a5d_780cb431",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T18:04:37Z",
+      "side": 1,
+      "message": "duration\n\ntimedelta is a python type",
+      "range": {
+        "startLine": 595,
+        "startChar": 26,
+        "endLine": 595,
+        "endChar": 35
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e451f85d_b00a2fec",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T18:04:37Z",
+      "side": 1,
+      "message": "I think we should change how dedupped tasks are reported into metrics, in particular state change metric: we should just not report them at all.\n\nDedupped tasks are created immediately in the final state. They have no state changes, they have no pending time. Reporting 0 to metrics is not useful IMO, it just dilutes actually interesting signal. \n\nPython\u0027s `pending_now` is sloppy. It should return 0 for dedupped tasks or just refuse to work with them. Instead it measures something weird (I suspect the code path in `pending_now` for dedupped tasks is actually dead and is never get hit).",
+      "range": {
+        "startLine": 600,
+        "startChar": 4,
+        "endLine": 600,
+        "endChar": 23
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eeec47d_aa213ca6",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T18:04:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, Sub(...) takes into account time zones already.",
+      "range": {
+        "startLine": 604,
+        "startChar": 15,
+        "endLine": 604,
+        "endChar": 20
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac33577c_05967988",
+        "filename": "swarming/server/model/taskresult.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-06T18:04:37Z",
+      "side": 1,
+      "message": "Seconds() is float64, %d will fail to format it.\n\nJust use `%s` and `diff`, time.Duration knows how to format itself: https://go.dev/play/p/AcChR_qotpI",
+      "range": {
+        "startLine": 608,
+        "startChar": 38,
+        "endLine": 608,
+        "endChar": 40
+      },
+      "revId": "a6a82c386398d0980ee28abffd11f1ac28567de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
