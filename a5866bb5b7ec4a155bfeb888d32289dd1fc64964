@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab08462_7ece436d",
+        "filename": "luciexe/build/properties/property_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-06T20:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a4600c_8e663ff6",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc76fc02_ad897796",
@@ -73,6 +97,30 @@
       "side": 1,
       "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
       "parentUuid": "386a0456_eef716d4",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2836b547_9a52184a",
+        "filename": "luciexe/build/properties/property_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-06T20:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc76fc02_ad897796",
       "range": {
         "startLine": 90,
         "startChar": 0,
@@ -121,6 +169,30 @@
       "side": 1,
       "message": "\u003e ST1003: struct field Id should be ID\n\nPlease fix. There are other similar ones on this file.",
       "parentUuid": "d60e8945_0aec4378",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a353890_667b56b9",
+        "filename": "luciexe/build/properties/state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-06T20:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012412cb_6ae75e1d",
       "range": {
         "startLine": 31,
         "startChar": 0,
