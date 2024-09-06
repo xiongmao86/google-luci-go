@@ -24,32 +24,33 @@ import './groups_list.css';
 interface GroupsFormListReadonlyProps {
     initialItems: string[];
     name: string;
+    isExternal: boolean;
 }
 
-export function GroupsFormListReadonly({ initialItems, name } :GroupsFormListReadonlyProps) {
+export function GroupsFormListReadonly({ initialItems, name, isExternal } :GroupsFormListReadonlyProps) {
     const [items, setItems] = useState<string[]>(initialItems);
+    // If group is external, this will be the only list, so we allow the max height to be larger to show more members.
+    const maxHeight = isExternal ? '1000px' : '500px';
 
     useEffect(() => {
         setItems(initialItems)
     }, [initialItems])
 
     return (
-    <TableContainer data-testid='groups-form-list-readonly'>
-    <Table sx={{ p: 0, pt: '15px', width: '100%' }}>
+    <>
+    <Typography variant="h6" sx={{m: '16px'}}> {name}</Typography>
+      <TableContainer data-testid='groups-form-list-readonly' sx={{maxHeight: `${maxHeight}`}}>
+      <Table sx={{ p: 0, pt: '15px', width: '100%' }}>
         <TableBody>
-      <TableRow>
-        <TableCell colSpan={2} sx={{pb :0}} style={{minHeight: '45px'}}>
-          <Typography variant="h6"> {name}</Typography>
-        </TableCell>
-      </TableRow>
-      {items && items.map((item, index) =>
-        <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} data-testid={`item-row-${item}`}>
-          <TableCell sx={{p: 0, pt: '1px'}} style={{minHeight: '30px'}}>
-            <Typography variant="body2" sx={{ml: 1.5}}>{item}</Typography>
-          </TableCell>
-        </TableRow>
-      )}
-      </TableBody>
-    </Table>
-  </TableContainer>);
+        {items && items.map((item, index) =>
+          <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} data-testid={`item-row-${item}`}>
+            <TableCell sx={{p: 0, pt: '1px'}} style={{minHeight: '30px'}}>
+              <Typography variant="body2" sx={{ml: 1.5}}>{item}</Typography>
+            </TableCell>
+            </TableRow>
+        )}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  </>);
 }
