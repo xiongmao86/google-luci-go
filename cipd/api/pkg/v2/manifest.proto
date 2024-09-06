@@ -1,0 +1,213 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package go.chromium.org.luci.cipd.api.pkg.v2;
+
+import "google/protobuf/wrappers.proto"
+
+option go_package = "go.chromium.org/luci/cipd/api/pkg/v2;pkg";
+
+message Installation {
+  // Path from the cipd installation root to the location of a VersionFile JSON
+  // document.
+  string version_file = 1;
+
+  enum Mode {
+    // SYMLINK (not recommended) is an Installation.Mode unpacks the package to
+    // an internal folder within the CIPD installation root, writes symlinks of
+    // the form:
+    //
+    //   `root/path/to/file -> <internal>/<pkg_num>/_current/path/to/file`
+    //
+    // Into the installation directory, and then updates the
+    // `<internal>/<pkg_num>/_current` symlink to point to the actual package
+    // contents, then cleans up any symlinks in the installation root which
+    // pointed to files not contained by this package version.
+    //
+    // This was originally intended as an 'atomic' way to deploy CIPD packages
+    // in environments where services or tools may be accessing the files during
+    // the CIPD deployment.
+    //
+    // However, most uses of CIPD today (in 2024) do not need the additional
+    // complexity here, and should use COPY mode instead.
+    SYMLINK = 0;
+
+    // COPY is an Installation.Mode which directly unpacks the CIPD files into
+    // the installation root.
+    COPY = 1;
+  }
+  // RecommendedMode is the Installation.Mode which the packager recommended for
+  // this package.
+  Mode recommended_mode = 2;
+
+  // ActualMode (only for installed packages) is the Installation.Mode that the
+  // package was actually installed as.
+  Mode actual_mode = 3;
+}
+
+message Manifest {
+  // FormatVersion is currently "2".
+  //
+  // This field must be serialized first.
+  string format_version = 1;
+
+  // This a list of CIPD package URIs which this package was created for.
+  //
+  // Currently supported URI forms are:
+  //
+  //   cipd://<hostname>/+/<name/of/package>
+  repeated string cipd_package_uri = 2;
+
+  // Installation indicates information about how this package should be
+  // installed, and information about how this package was actually installed.
+  Installation installation = 3;
+
+  // Files contains information about each file in this package.
+  //
+  // A well-formed package will always sort this by FileInfo.Path.
+  //
+  // There can only ever be one entry of type ManifestFile in `files`.
+  //
+  // There can never be two files with the same `name`.
+  repeated FileInfo files = 4;
+}
+
+message FileInfo {
+  // Path is the /-delimited path where this file is installed, relative to the
+  // CIPD installation root.
+  string path = 1;
+
+  // Symlink indicates that this file points to another file or directory via
+  // symlink.
+  //
+  // NOTE: This CAN work on Windows, for sufficiently new versions of Windows,
+  // with all standard caveats (e.g. attempting to link to a file, and then
+  // overwriting that file with a directory will cause the link to break).
+  message Symlink {
+    // Target is either:
+    //
+    //   * An absolute path.
+    //   * A /-delimited path relative to the parent directory of `name`.
+    //     This relative path may not escape the installation root.
+    string target = 1;
+  }
+
+  // Attribute is an enumeration of additional 'bits' that CIPD allows to be
+  // recorded on a file.
+  enum Attribute {
+    Attr_INVALID = 0;
+
+    // Attr_Executable (!Windows) indicates that the unpacked file should be
+    // marked with `chmod a+x`.
+    Attr_Executable = 1;
+
+    // Attr_Writeable indicates that the unpacked file should be marked as
+    // writeable `chmod a+x`.
+    Attr_Writeable = 2;
+
+    // Attr_WinSystem (Windows) indicates that the unpacked file should have
+    // the Windows "System" attribute set.
+    Attr_WinSystem = 3;
+
+    // Attr_WinHidden (Windows) indicates that the unpacked file should have
+    // the Windows "Hidden" attribute set.
+    Attr_WinHidden = 4;
+  }
+
+
+  // InlineData allows for small data items to be embedded directly in this
+  // Manifest.
+  //
+  // This is useful if the metadata for ZipData would exceed the actual contents
+  // of the file, which is the sum of:
+  //   * len(Path)*2 - (one central and one local header)
+  //   * 84 bytes - fixed overhead from zip entries
+  //   * 5*4 -
+  message InlineData {
+    // The data for this file.
+    bytes data = 1;
+
+    // Attributes has zero or more additional attributes which should be set on
+    // this file when unpacked.
+    repeated Attribute attributes = 2;
+
+    // ModTime, if present, indicates that CIPD should set the mtime of the
+    // unpacked file.
+    google.protobuf.Int64Value mod_time = 3;
+  }
+
+  message ZipData {
+    // Attributes has zero or more additional attributes which should be set on
+    // this file when unpacked.
+    repeated Attribute attributes = 1;
+
+    // ModTime, if present, indicates that CIPD should set the mtime of the
+    // unpacked file.
+    google.protobuf.Int64Value mod_time = 2;
+
+    // PackedDataOffset holds the offset from the beginning of the .zip archive
+    // to where the compressed data for this file starts.
+    uint64 packed_data_offset = 3;
+
+    // PackedDataSize holds the number of bytes of packed data present in the
+    // .zip archive.
+    uint64 packed_data_size = 4;
+
+    // PackedDataHash is the encoded ObjectRef for the possibly-compressed data
+    // for this file in the .zip archive.
+    string packed_data_hash = 5;
+
+    enum Method {
+      STORE = 0;
+      DEFLATE = 8;
+    }
+    Method packed_method = 6;
+
+    // UnpackedSize is the number of bytes of the data for this file.
+    uint64 unpacked_size = 7;
+
+    // UnpackedHash is the encoded ObjectRef for the unpacked data for this
+    // file.
+    uint64 unpacked_hash = 8;
+  }
+
+  message ManifestFile {
+  }
+
+  oneof data {
+    Symlink symlink = 3;
+    ZipData zip = 4;
+    InlineData inline = 5;
+    ManifestFile manifest = 6;
+  }
+}
+
+
+// VersionFile is the contents of the file that CIPD clients would deploy to
+// allow binaries to understand their own package_name/instance_id.
+message VersionFile {
+  // CIPDPackageURI has the same form as Manifest.cipd_package_uri and will
+  // reflect the URI actually used to refer to this package at install time.
+	string cipd_package_uri = 1;
+
+  // InstanceID is the encoded CIPD ObjectRef for the installed package.
+	string instance_id = 2;
+
+  // RequestedVersion is the version key (tag, ref or instance_id) which the
+  // user requested this package be installed as.
+  string requested_version = 3;
+}
+
