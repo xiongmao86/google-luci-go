@@ -1,0 +1,219 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caae3825_25634996",
+        "filename": "tree_status/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-06T07:26:07Z",
+      "side": 1,
+      "message": "optional: update to: `when use_default_acls set` to make the error really clear about what this is referring to",
+      "range": {
+        "startLine": 71,
+        "startChar": 34,
+        "endLine": 71,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "855e97e0_f805911f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/config/validate.go",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx.Errorf(\"should be empty when use_default_acls set\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d918aba0b6b7149c2906d0836b83d247d11de81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f192ee_dd70de95",
+        "filename": "tree_status/internal/perms/perm_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-06T07:26:07Z",
+      "side": 1,
+      "message": "Suggest to inline this, it is only an extra line or two and makes it really clear what this does in a way that the function name doesn\u0027t...",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a6ba3d9_08bb1c15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/perms/perm_check.go",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "\tsubrealm :\u003d treeCfg.Subrealm\n\tif subrealm \u003d\u003d \"\" {\n\t\tsubrealm \u003d realms.ProjectRealm\n\t}\n"
+            },
+            {
+              "path": "tree_status/internal/perms/perm_check.go",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0d918aba0b6b7149c2906d0836b83d247d11de81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960bde19_f6ef123e",
+        "filename": "tree_status/internal/perms/perms.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-06T07:26:07Z",
+      "side": 1,
+      "message": "update to: `tree` (delete status)",
+      "range": {
+        "startLine": 24,
+        "startChar": 71,
+        "endLine": 24,
+        "endChar": 82
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e9e03f3b_a8e41be8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/perms/perms.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// realm, where the \u003cluciproject\u003e refers to the primary project of the tree.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d918aba0b6b7149c2906d0836b83d247d11de81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6198ae_bb7a8547",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-06T07:26:07Z",
+      "side": 1,
+      "message": "Update to: \"The first project in this list is the primary project. This means:\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b4b9bf5_9648de58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  // The first project in this list is the primary project. This means:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d918aba0b6b7149c2906d0836b83d247d11de81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45db654_0de56dd1",
+        "filename": "tree_status/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-06T07:26:07Z",
+      "side": 1,
+      "message": "Suggest to replace with:\n```\nDetermines the realm in the primary project (i.e. projects[0]) that the tree is deemed to reside in for ACLing purposes. If unset, defaults to `@project` (project-scoped) realm. This is to support multiple trees per project.\n\nOnly applies if use_default_acls is not in use.\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 102
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "beb00ef1_7f43b189",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/config/config.proto",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  // Determines the realm in the primary project (i.e. projects[0]) that the\n  // tree is deemed to reside in for ACLing purposes. If unset, defaults to\n  // `@project` (project-scoped)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d918aba0b6b7149c2906d0836b83d247d11de81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
