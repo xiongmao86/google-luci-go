@@ -22,6 +22,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"golang.org/x/time/rate"
+	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
@@ -85,17 +86,18 @@ func TestState(t *testing.T) {
 			build.GetInfra().Buildbucket.ServiceConfigRevision = "narf"
 			So(origInfra.Buildbucket.ServiceConfigRevision, ShouldResemble, "I am a string")
 
-			Convey(`nil build`, func() {
-				st, _, err := Start(ctx, nil)
-				So(err, ShouldBeNil)
-				defer func() {
-					if st != nil {
-						st.End(nil)
-					}
-				}()
-				So(st.Build().GetInfra(), ShouldBeNil)
-			})
 		})
+	})
+
+	Convey(`nil build`, t, func() {
+		st, _, err := Start(context.Background(), nil)
+		So(err, ShouldBeNil)
+		defer func() {
+			if st != nil {
+				st.End(nil)
+			}
+		}()
+		So(st.Build().GetInfra(), ShouldBeNil)
 	})
 }
 
@@ -242,7 +244,8 @@ func TestStateSend(t *testing.T) {
 				StartTime: ts,
 				Input:     &bbpb.Build_Input{},
 				Output: &bbpb.Build_Output{
-					Status: bbpb.Status_STARTED,
+					Status:     bbpb.Status_STARTED,
+					Properties: &structpb.Struct{},
 				},
 				Steps: []*bbpb.Step{
 					{
@@ -260,7 +263,8 @@ func TestStateSend(t *testing.T) {
 					StartTime: ts,
 					Input:     &bbpb.Build_Input{},
 					Output: &bbpb.Build_Output{
-						Status: bbpb.Status_STARTED,
+						Status:     bbpb.Status_STARTED,
+						Properties: &structpb.Struct{},
 					},
 					Steps: []*bbpb.Step{
 						{
@@ -280,7 +284,8 @@ func TestStateSend(t *testing.T) {
 					StartTime: ts,
 					Input:     &bbpb.Build_Input{},
 					Output: &bbpb.Build_Output{
-						Status: bbpb.Status_STARTED,
+						Status:     bbpb.Status_STARTED,
+						Properties: &structpb.Struct{},
 					},
 					Steps: []*bbpb.Step{
 						{
@@ -303,7 +308,8 @@ func TestStateSend(t *testing.T) {
 				EndTime:   ts,
 				Input:     &bbpb.Build_Input{},
 				Output: &bbpb.Build_Output{
-					Status: bbpb.Status_SUCCESS,
+					Status:     bbpb.Status_SUCCESS,
+					Properties: &structpb.Struct{},
 				},
 			})
 		})
