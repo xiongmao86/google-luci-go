@@ -285,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73304338_5303293b",
+        "filename": "luciexe/build/properties/property_state_struct.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-07T09:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59aee244_360a0aca",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "012412cb_6ae75e1d",
