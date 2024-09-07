@@ -1,0 +1,87 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package properties
+
+import (
+	"reflect"
+	"sync"
+
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/types/known/structpb"
+
+	"go.chromium.org/luci/common/errors"
+)
+
+// TODO - implement more direct encode/decode routines
+
+// outputPropertyState retains the state for a single output property in State.
+type outputPropertyState struct {
+	mu sync.Mutex
+
+	// data is the non-nil proto.Message or *struct for this property state.
+	// This is the authoritative value for this property.
+	data any
+	// dataIsStructPB is true iff data is *structpb.Struct. This enables some
+	// passthrough optimizations.
+	dataIsStructPB bool
+	// dataIsMap is true iff data is a *map... This is used to dereference the map
+	// pointer in `interact`
+	dataIsMap bool
+
+	toJSON func(source any) []byte
+	cached *structpb.Struct
+}
+
+func (pstate *outputPropertyState) toStruct() *structpb.Struct {
+	pstate.mu.Lock()
+	defer pstate.mu.Unlock()
+
+	if pstate.cached != nil {
+		return pstate.cached
+	}
+
+	var ret *structpb.Struct
+	if pstate.dataIsStructPB {
+		ret = pstate.data.(*structpb.Struct)
+	} else {
+		ret = &structpb.Struct{}
+		if err := protojson.Unmarshal(pstate.toJSON(pstate.data), ret); err != nil {
+			// NOTE: this can never happen - we already know that pstate.data can be
+			// serialized to JSON, and thus can be unmarshaled to a Struct.
+			panic(errors.Annotate(err, "impossible - JSON cannot Unmarshal to Struct").Err())
+		}
+	}
+
+	pstate.cached = ret
+
+	return ret
+}
+
+func (pstate *outputPropertyState) interact(s *State, cb func(dat any) bool) {
+	pstate.mu.Lock()
+	defer pstate.mu.Unlock()
+	dat := pstate.data
+	if pstate.dataIsMap {
+		dat = reflect.ValueOf(dat).Elem().Interface()
+	}
+
+	if mutated := cb(dat); mutated {
+		pstate.cached = nil
+		vers := s.version.Add(1)
+		for _, fn := range s.notifyFuncs {
+			fn(vers)
+		}
+	}
+}
