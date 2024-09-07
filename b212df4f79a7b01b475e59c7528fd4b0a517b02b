@@ -421,6 +421,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16db834_0364543b",
+        "filename": "luciexe/build/properties/registry.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:27:43Z",
+      "side": 1,
+      "message": "After reviewing the whole CL I believe they are input and output properties. So NVM...",
+      "parentUuid": "d405a3ad_d64e9d94",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5521a30_37ef8e85",
