@@ -23,6 +23,30 @@
       },
       "revId": "186b16727a978f5c24899fb04a4b176bba84a819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1293f6b1_fc80c562",
+        "filename": "common/testing/truth/option_modify_summary.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-07T06:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48128332_2ef532b8",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "186b16727a978f5c24899fb04a4b176bba84a819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
