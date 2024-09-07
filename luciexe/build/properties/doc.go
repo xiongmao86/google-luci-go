@@ -37,8 +37,8 @@
 //
 // Logically input and output `properties` exist as single JSON objects. This
 // package divides that object into multiple type-safe regions via a Registry.
-// If you are using this with the `go.chromium.org/luci/build` library, see the
-// exported symbol `build.PropertyRegistry`.
+// If you are using this with the `go.chromium.org/luci/luciexe/build` library,
+// see the exported symbol `build.Properties`.
 //
 // The form of the top-level JSON object is described by either a proto.Message
 // or a Go struct, and then zero or more of the top-level keys in this JSON
