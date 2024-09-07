@@ -37,6 +37,88 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f0648eb_751a1a6e",
+        "filename": "luciexe/build/properties/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "nit: remove the space",
+      "range": {
+        "startLine": 73,
+        "startChar": 73,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "49ef1f12_185576f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/doc.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "// with this Go program without needing to share soruce with this program.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a13997_0b5e950c",
+        "filename": "luciexe/build/properties/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "source",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "405e571b_9d65966a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/doc.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "// with this Go program without needing to share source with this program .\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5866bb5b7ec4a155bfeb888d32289dd1fc64964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17a4600c_8e663ff6",
         "filename": "luciexe/build/properties/property_state.go",
         "patchSetId": 3

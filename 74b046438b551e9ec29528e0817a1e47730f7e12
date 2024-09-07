@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed16213_580c88f8",
+        "filename": "luciexe/build/properties/registry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "Could you add a comment on why do we need InputLocation and OutputLocation?",
+      "fixSuggestions": [
+        {
+          "fixId": "85f2d7f1_f6df6bcc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/registry.go",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "\t// The location of the input registration.\n"
+            },
+            {
+              "path": "luciexe/build/properties/registry.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "\t// The type of the input registration.\n"
+            },
+            {
+              "path": "luciexe/build/properties/registry.go",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\t// The location of the output registration.\n"
+            },
+            {
+              "path": "luciexe/build/properties/registry.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t// The type of the output registration.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74b046438b551e9ec29528e0817a1e47730f7e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

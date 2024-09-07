@@ -1,0 +1,465 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a9def8_0125bd94",
+        "filename": "cipd/api/pkg/v2/:",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "Unrelated files?",
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9dc28d_8ed0d203",
+        "filename": "luciexe/build/properties/doc.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "We only support reading the input properties in this package.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "769bf6c0_7e8757f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/doc.go",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "// reading the input properties of a LUCI Build.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05c7186_d7a5fb1e",
+        "filename": "luciexe/build/properties/register.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "`for ns :\u003d range *m`? At least `reg` here conflicts with the reg of the current one to be registered.",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b16e41a2_9194806c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/register.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfor ns :\u003d range *m {\n\t\t\t\tif (*m)[ns].visibleFields.Has(ns) {\n"
+            },
+            {
+              "path": "luciexe/build/properties/register.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tns, (*m)[ns].file, (*m)[ns].line).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8169cf81_0d5f7ee5",
+        "filename": "luciexe/build/properties/register.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "What if the top-level registration opts in ignoreUnknownFields and ns is not visible to it? The registration will succeed here. But will it cause any issue later?",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a3fe577_c362c93e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/register.go",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif reg.visibleFields.Has(ns) \u0026\u0026 !reg.ignoreUnknownFields {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d15307e_42724f25",
+        "filename": "luciexe/build/properties/register.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "T?",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afeec387_23df24d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/register.go",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "// T must be either:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655dcf19_0215c380",
+        "filename": "luciexe/build/properties/register.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "They will still be merged into the same registrationInfo in listRegistrations, right?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d840899_5222cf89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/register.go",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "// It is allowed to register different input and output types for the same top\n// level namespace by using OptInputOnly() and OptOutputOnly() for two separate\n// calls to Register.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe4f5e7_5c9d43ee",
+        "filename": "luciexe/build/properties/register_options.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "Nit: Mutually exclusive with OptInputOnly.",
+      "fixSuggestions": [
+        {
+          "fixId": "b241c1d5_32204784",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/register_options.go",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "//\n// Mutually exclusive with OptInputOnly.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbaa526f_e0413796",
+        "filename": "luciexe/build/properties/register_struct.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "nit: maybe call it structFromStructPB or nativeStructFromStruct or something? I mean it\u0027d be better if we differentiate the 2 structs in the function name",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4cfa34de_04d0c3f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/register_struct.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "luciexe/build/properties/register_struct.go",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "func structFromStructPB(unknownFields unknownFieldSetting) func(s *structpb.Struct, target any) error {\n"
+            },
+            {
+              "path": "luciexe/build/properties/register_struct.go",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn err\n"
+            },
+            {
+              "path": "luciexe/build/properties/register_struct.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\t\tif unknownFields \u003d\u003d rejectUnknownFields {\n\t\t\tdec.DisallowUnknownFields()\n\t\t}\n\t\treturn dec.Decode(target)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00b4e0f_ba5719fe",
+        "filename": "luciexe/build/properties/registered_property.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "What\u0027s `M`?",
+      "range": {
+        "startLine": 87,
+        "startChar": 65,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94f23e90_82072d6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/registered_property.go",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "// This will always return the same value - you MUST NOT mutate `T`. If you\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d405a3ad_d64e9d94",
+        "filename": "luciexe/build/properties/registry.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "Could you add comments for input and output here? When I started reviewing the CL I assumed they are input and output properties. But reading Instantiate, it seems that they are really the input (as in being initialized with) and output (as in being updated to)?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2debfcbe_7c9f22a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/registry.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "\t//\n\t// The input map is for the input properties, and the output map is for the\n\t// output properties.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5521a30_37ef8e85",
+        "filename": "luciexe/build/properties/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-07T00:20:25Z",
+      "side": 1,
+      "message": "How\u0027s version handled in that case?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c28fa40_11b5a6ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/state.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "// with any State from that Registry. The version number is shared across all\n// States for a given Registry.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
