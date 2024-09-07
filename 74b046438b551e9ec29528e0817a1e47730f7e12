@@ -64,6 +64,24 @@
       ],
       "revId": "74b046438b551e9ec29528e0817a1e47730f7e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83fea7c_95475a0f",
+        "filename": "luciexe/build/properties/registry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-07T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ed16213_580c88f8",
+      "revId": "74b046438b551e9ec29528e0817a1e47730f7e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
