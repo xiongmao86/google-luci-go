@@ -85,17 +85,18 @@ func TestState(t *testing.T) {
 			build.GetInfra().Buildbucket.ServiceConfigRevision = "narf"
 			So(origInfra.Buildbucket.ServiceConfigRevision, ShouldResemble, "I am a string")
 
-			Convey(`nil build`, func() {
-				st, _, err := Start(ctx, nil)
-				So(err, ShouldBeNil)
-				defer func() {
-					if st != nil {
-						st.End(nil)
-					}
-				}()
-				So(st.Build().GetInfra(), ShouldBeNil)
-			})
 		})
+	})
+
+	Convey(`nil build`, t, func() {
+		st, _, err := Start(context.Background(), nil)
+		So(err, ShouldBeNil)
+		defer func() {
+			if st != nil {
+				st.End(nil)
+			}
+		}()
+		So(st.Build().GetInfra(), ShouldBeNil)
 	})
 }
 

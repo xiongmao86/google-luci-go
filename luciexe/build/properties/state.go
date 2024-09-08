@@ -46,8 +46,8 @@ type State struct {
 
 var ctxKey = "holds a *State"
 
-// SetInContext installs the State into context, returning an error if `ctx` already
-// includes a State.
+// SetInContext installs the State into context, returning an unmodified context
+// and an error if `ctx` already includes a State.
 func (s *State) SetInContext(ctx context.Context) (context.Context, error) {
 	if s == nil {
 		return ctx, nil
