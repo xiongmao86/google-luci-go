@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e3422c_285ae5ee",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-09T06:30:52Z",
+      "side": 1,
+      "message": "\"without react query.\" It wasn\u0027t clear to me what \"regular client\" means.",
+      "range": {
+        "startLine": 34,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 76
+      },
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf575f5_2e36706e",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-09T06:30:52Z",
+      "side": 1,
+      "message": "Isn\u0027t this inferred automatically?  I could be misremembering.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb19276_f06910e9",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-09T06:30:52Z",
+      "side": 1,
+      "message": "Can you explain what it means in this context to \"batch\" queries?\n\nYou explain it below, but it takes a while to get there.",
+      "range": {
+        "startLine": 109,
+        "startChar": 18,
+        "endLine": 109,
+        "endChar": 36
+      },
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
