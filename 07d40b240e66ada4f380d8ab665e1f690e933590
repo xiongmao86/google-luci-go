@@ -45,6 +45,30 @@
       },
       "revId": "07d40b240e66ada4f380d8ab665e1f690e933590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807d6048_300c1efe",
+        "filename": "server/cmd/envoy-cloudrun/envoy.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T23:56:33Z",
+      "side": 1,
+      "message": "(Envoy docs mention other random timeouts like https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/route/v3/route_components.proto#envoy-v3-api-msg-config-route-v3-routeaction-maxstreamduration, it is not clear how they interact with idle_timeout, I guess we\u0027ll see)",
+      "parentUuid": "afe68db2_b8e9284b",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "07d40b240e66ada4f380d8ab665e1f690e933590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
