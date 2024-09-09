@@ -136,11 +136,11 @@ func TestLoader(t *testing.T) {
 		}
 
 		init, err := l.Load("init.star")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, symbolToString(init), should.Equal(expectedInitStar))
 
 		third, err := l.Load("third.star")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, symbolToString(third), should.Equal(expectedThirdStar))
 
 		// 'another.star' is not reparsed. Both init and third eventually refer to

@@ -97,7 +97,7 @@ func TestCheckAccess(t *testing.T) {
 				Writer:  rw,
 			}
 			err := CheckAccess(rctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":false,"gs":{"auth_db_gs_path":"","authorized":false}}`)
 			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 		})
@@ -117,7 +117,7 @@ func TestCheckAccess(t *testing.T) {
 				Writer:  rw,
 			}
 			err := CheckAccess(rctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":true,"gs":{"auth_db_gs_path":"","authorized":true}}`)
 			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 		})
@@ -196,7 +196,7 @@ func TestAuthorize(t *testing.T) {
 				Writer:  rw,
 			}
 			err := Authorize(rctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":true,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":true}}`)
 			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 		})
@@ -230,7 +230,7 @@ func TestAuthorize(t *testing.T) {
 				Writer:  rw,
 			}
 			err := Authorize(rctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":true,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":true}}`)
 			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 		})
@@ -300,7 +300,7 @@ func TestDeauthorize(t *testing.T) {
 				Writer:  rw,
 			}
 			err := Deauthorize(rctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":false,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":false}}`)
 			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 		})
@@ -326,7 +326,7 @@ func TestDeauthorize(t *testing.T) {
 				Writer:  rw,
 			}
 			err := Deauthorize(rctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedBlob := []byte(`{"topic":"projects/app/topics/auth-db-changed","authorized":false,"gs":{"auth_db_gs_path":"chrome-infra-auth-test.appspot.com/auth-db","authorized":false}}`)
 			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 		})

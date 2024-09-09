@@ -64,7 +64,7 @@ func TestTaskResults(t *testing.T) {
 
 		t.Run("OK", func(t *ftt.Test) {
 			res, err := impl.TaskResults(ctx, taskIDs, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, getTaskIDs(res), should.Resemble(taskIDs))
 
 			// No overlaps between calls. Requested all tasks. Note that the order of

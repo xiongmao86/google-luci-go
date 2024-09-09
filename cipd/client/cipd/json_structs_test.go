@@ -42,7 +42,7 @@ func TestUnixTime(t *testing.T) {
 		buf, err := json.Marshal(map[string]any{
 			"key": z,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(buf), should.Equal(`{"key":0}`))
 	})
 
@@ -55,7 +55,7 @@ func TestUnixTime(t *testing.T) {
 		buf, err := json.Marshal(map[string]any{
 			"key": t1,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(buf), should.Equal(`{"key":1530934723}`))
 
 		assert.Loosely(t, t1.Before(UnixTime{}), should.BeFalse)
@@ -69,7 +69,7 @@ func TestJSONError(t *testing.T) {
 		buf, err := json.Marshal(map[string]any{
 			"key": JSONError{},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(buf), should.Equal(`{"key":null}`))
 	})
 
@@ -77,7 +77,7 @@ func TestJSONError(t *testing.T) {
 		buf, err := json.Marshal(map[string]any{
 			"key": JSONError{fmt.Errorf("some error message")},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(buf), should.Equal(`{"key":"some error message"}`))
 	})
 }

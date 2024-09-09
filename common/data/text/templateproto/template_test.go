@@ -134,14 +134,14 @@ func TestTemplateNormalize(t *testing.T) {
 			t.Run("parse", func(t *ftt.Test) {
 				t.Run("not obj value", func(t *ftt.Test) {
 					m, err := (LiteralMap{"$key": &Value_Object{"querp"}}).Convert()
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					spec := &Specifier{TemplateName: "thing", Params: m}
 					assert.Loosely(t, spec.Normalize(), should.ErrLike("param \"$key\": invalid character 'q'"))
 				})
 
 				t.Run("not ary value", func(t *ftt.Test) {
 					m, err := (LiteralMap{"$key": &Value_Array{"querp"}}).Convert()
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					spec := &Specifier{TemplateName: "thing", Params: m}
 					assert.Loosely(t, spec.Normalize(), should.ErrLike("param \"$key\": invalid character 'q'"))
 				})
@@ -196,7 +196,7 @@ func TestTemplateNormalize(t *testing.T) {
 				t.Run("object", func(t *ftt.Test) {
 					m, err := (LiteralMap{
 						"${value}": &Value_Object{`{}, "otherKey": {}`}}).Convert()
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					spec := &Specifier{TemplateName: "thing", Params: m}
 					assert.Loosely(t, spec.Normalize(), should.ErrLike("param \"${value}\": got extra junk"))
 
@@ -226,7 +226,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.Render(nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": 20}`))
 			})
 
@@ -243,7 +243,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.Render(nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": "9223372036854775807"}`))
 			})
 
@@ -260,7 +260,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.Render(nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": "18446744073709551615"}`))
 			})
 
@@ -276,7 +276,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.RenderL(LiteralMap{"${value}": uint(19)})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": 19}`))
 			})
 
@@ -292,7 +292,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.RenderL(LiteralMap{"${value}": 19.1})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": 19.1}`))
 			})
 
@@ -308,7 +308,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.RenderL(LiteralMap{"${value}": true})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": true}`))
 			})
 
@@ -324,7 +324,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.RenderL(LiteralMap{"${value}": []any{"hi", 20}})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": ["hi",20]}`))
 			})
 
@@ -341,7 +341,7 @@ func TestTemplateNormalize(t *testing.T) {
 				`)
 				assert.Loosely(t, template.Normalize(), should.BeNil)
 				doc, err := template.RenderL(LiteralMap{"${value}": nil})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, doc, should.Equal(`{"key": null}`))
 			})
 		})

@@ -111,25 +111,25 @@ func TestMetadataFetching(t *testing.T) {
 
 		t.Run("GetPrefixMetadata happy path", func(t *ftt.Test) {
 			resp, err := callGet("a/b/c/d", "user:top-owner@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(leafMeta))
 		})
 
 		t.Run("GetPrefixMetadata happy path via global group", func(t *ftt.Test) {
 			resp, err := callGet("a/b/c/d", "user:prefixes-viewer@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(leafMeta))
 		})
 
 		t.Run("GetInheritedPrefixMetadata happy path", func(t *ftt.Test) {
 			resp, err := callGetInherited("a/b/c/d", "user:top-owner@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble([]*api.PrefixMetadata{rootMeta, topMeta, leafMeta}))
 		})
 
 		t.Run("GetInheritedPrefixMetadata happy path via global group", func(t *ftt.Test) {
 			resp, err := callGetInherited("a/b/c/d", "user:prefixes-viewer@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble([]*api.PrefixMetadata{rootMeta, topMeta, leafMeta}))
 		})
 
@@ -153,7 +153,7 @@ func TestMetadataFetching(t *testing.T) {
 
 		t.Run("GetInheritedPrefixMetadata no metadata, caller has access", func(t *ftt.Test) {
 			resp, err := callGetInherited("a/b", "user:top-owner@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble([]*api.PrefixMetadata{rootMeta, topMeta}))
 		})
 
@@ -235,7 +235,7 @@ func TestMetadataUpdating(t *testing.T) {
 					{Role: api.Role_READER, Principals: []string{"user:reader@example.com"}},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := &api.PrefixMetadata{
 				Prefix:      "a/b",
@@ -253,7 +253,7 @@ func TestMetadataUpdating(t *testing.T) {
 			updated := proto.Clone(expected).(*api.PrefixMetadata)
 			updated.Acls = nil
 			meta, err = callUpdate("user:top-owner@example.com", updated)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, meta, should.Resemble(&api.PrefixMetadata{
 				Prefix:      "a/b",
 				Fingerprint: "oQ2uuVbjV79prXxl4jyJkOpff90",
@@ -264,7 +264,7 @@ func TestMetadataUpdating(t *testing.T) {
 			// Have these in the event log as well.
 			datastore.GetTestable(ctx).CatchupIndexes()
 			ev, err := model.QueryEvents(ctx, model.NewEventsQuery())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ev, should.Resemble([]*api.Event{
 				{
 					Kind:    api.EventKind_PREFIX_ACL_CHANGED,
@@ -354,7 +354,7 @@ func TestMetadataUpdating(t *testing.T) {
 
 			// Someone comes and updates it.
 			updated, err := callUpdate("user:top-owner@example.com", m)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updated.Fingerprint, should.NotEqual(m.Fingerprint))
 
 			// Trying to do it again fails, 'm' is stale now.
@@ -405,7 +405,7 @@ func TestGetRolesInPrefixOnBehalfOf(t *testing.T) {
 
 		t.Run("Happy path", func(t *ftt.Test) {
 			resp, err := call("a/b/c/d", "user:writer@example.com", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RolesInPrefixResponse{
 				Roles: []*api.RolesInPrefixResponse_RoleInPrefix{
 					{Role: api.Role_READER},
@@ -416,13 +416,13 @@ func TestGetRolesInPrefixOnBehalfOf(t *testing.T) {
 
 		t.Run("Anonymous", func(t *ftt.Test) {
 			resp, err := call("a/b/c/d", "anonymous:anonymous", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RolesInPrefixResponse{}))
 		})
 
 		t.Run("Admin", func(t *ftt.Test) {
 			resp, err := call("a/b/c/d", "user:admin@example.com", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RolesInPrefixResponse{
 				Roles: []*api.RolesInPrefixResponse_RoleInPrefix{
 					{Role: api.Role_READER},
@@ -446,7 +446,7 @@ func TestGetRolesInPrefixOnBehalfOf(t *testing.T) {
 		t.Run("Disallowed identity types", func(t *ftt.Test) {
 			for _, kind := range []identity.Kind{identity.Bot, identity.Project, identity.Service} {
 				ident, err := identity.MakeIdentity(string(kind) + ":somevalue")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				_, err = call("a/b/c/d", ident, true)
 				assert.Loosely(t, status.Code(err), should.Equal(codes.InvalidArgument))
@@ -492,7 +492,7 @@ func TestGetRolesInPrefix(t *testing.T) {
 
 		t.Run("Happy path", func(t *ftt.Test) {
 			resp, err := call("a/b/c/d", "user:writer@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RolesInPrefixResponse{
 				Roles: []*api.RolesInPrefixResponse_RoleInPrefix{
 					{Role: api.Role_READER},
@@ -503,13 +503,13 @@ func TestGetRolesInPrefix(t *testing.T) {
 
 		t.Run("Anonymous", func(t *ftt.Test) {
 			resp, err := call("a/b/c/d", "anonymous:anonymous")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RolesInPrefixResponse{}))
 		})
 
 		t.Run("Admin", func(t *ftt.Test) {
 			resp, err := call("a/b/c/d", "user:admin@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RolesInPrefixResponse{
 				Roles: []*api.RolesInPrefixResponse_RoleInPrefix{
 					{Role: api.Role_READER},
@@ -623,7 +623,7 @@ func TestListPrefix(t *testing.T) {
 		t.Run("Full listing", func(t *ftt.Test) {
 			t.Run("Root recursive (including hidden)", func(t *ftt.Test) {
 				resp, err := call("", true, true, "user:admin@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1", "1/a", "1/a/b", "1/a/b/c", "1/a/c", "1/b", "1/c", "1/d/a",
 					"2/a/b/c", "3", "4", "5/a/b", "6", "6/a/b", "7/a",
@@ -636,7 +636,7 @@ func TestListPrefix(t *testing.T) {
 
 			t.Run("Root recursive (visible only)", func(t *ftt.Test) {
 				resp, err := call("", true, false, "user:admin@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1", "1/a", "1/a/b", "1/a/b/c", "1/b", "2/a/b/c", "3", "6/a/b",
 				}))
@@ -647,21 +647,21 @@ func TestListPrefix(t *testing.T) {
 
 			t.Run("Root non-recursive (including hidden)", func(t *ftt.Test) {
 				resp, err := call("", false, true, "user:admin@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{"1", "3", "4", "6"}))
 				assert.Loosely(t, resp.Prefixes, should.Resemble([]string{"1", "2", "5", "6", "7"}))
 			})
 
 			t.Run("Root non-recursive (visible only)", func(t *ftt.Test) {
 				resp, err := call("", false, false, "user:admin@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{"1", "3"}))
 				assert.Loosely(t, resp.Prefixes, should.Resemble([]string{"1", "2", "6"}))
 			})
 
 			t.Run("Non-root recursive (including hidden)", func(t *ftt.Test) {
 				resp, err := call("1", true, true, "user:admin@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1/a", "1/a/b", "1/a/b/c", "1/a/c", "1/b", "1/c", "1/d/a",
 				}))
@@ -670,7 +670,7 @@ func TestListPrefix(t *testing.T) {
 
 			t.Run("Non-root recursive (visible only)", func(t *ftt.Test) {
 				resp, err := call("1", true, false, "user:admin@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1/a", "1/a/b", "1/a/b/c", "1/b",
 				}))
@@ -681,7 +681,7 @@ func TestListPrefix(t *testing.T) {
 		t.Run("Restricted listing", func(t *ftt.Test) {
 			t.Run("Root recursive (including hidden)", func(t *ftt.Test) {
 				resp, err := call("", true, true, "user:reader@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1/a", "1/a/b", "1/a/b/c", "1/a/c", "6", "6/a/b", "7/a",
 				}))
@@ -692,7 +692,7 @@ func TestListPrefix(t *testing.T) {
 
 			t.Run("Root recursive (visible only)", func(t *ftt.Test) {
 				resp, err := call("", true, false, "user:reader@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1/a", "1/a/b", "1/a/b/c", "6/a/b",
 				}))
@@ -703,21 +703,21 @@ func TestListPrefix(t *testing.T) {
 
 			t.Run("Root non-recursive (including hidden)", func(t *ftt.Test) {
 				resp, err := call("", false, true, "user:reader@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{"6"}))
 				assert.Loosely(t, resp.Prefixes, should.Resemble([]string{"1", "6", "7"}))
 			})
 
 			t.Run("Root non-recursive (visible only)", func(t *ftt.Test) {
 				resp, err := call("", false, false, "user:reader@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string(nil)))
 				assert.Loosely(t, resp.Prefixes, should.Resemble([]string{"1", "6"}))
 			})
 
 			t.Run("Non-root recursive (including hidden)", func(t *ftt.Test) {
 				resp, err := call("1", true, true, "user:reader@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1/a", "1/a/b", "1/a/b/c", "1/a/c",
 				}))
@@ -726,7 +726,7 @@ func TestListPrefix(t *testing.T) {
 
 			t.Run("Non-root recursive (visible only)", func(t *ftt.Test) {
 				resp, err := call("1", true, false, "user:reader@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Packages, should.Resemble([]string{
 					"1/a", "1/a/b", "1/a/b/c",
 				}))
@@ -736,7 +736,7 @@ func TestListPrefix(t *testing.T) {
 
 		t.Run("The package is not listed when listing its name directly", func(t *ftt.Test) {
 			resp, err := call("3", true, true, "user:admin@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Packages, should.HaveLength(0))
 			assert.Loosely(t, resp.Prefixes, should.HaveLength(0))
 		})
@@ -776,16 +776,16 @@ func TestHideUnhidePackage(t *testing.T) {
 
 		t.Run("Hides and unhides", func(t *ftt.Test) {
 			_, err := impl.HidePackage(ctx, &api.PackageRequest{Package: "a/b"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetch("a/b").Hidden, should.BeTrue)
 
 			// Noop is fine.
 			_, err = impl.HidePackage(ctx, &api.PackageRequest{Package: "a/b"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetch("a/b").Hidden, should.BeTrue)
 
 			_, err = impl.UnhidePackage(ctx, &api.PackageRequest{Package: "a/b"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetch("a/b").Hidden, should.BeFalse)
 		})
 
@@ -845,7 +845,7 @@ func TestDeletePackage(t *testing.T) {
 			_, err := impl.DeletePackage(as("root@example.com"), &api.PackageRequest{
 				Package: "a/b",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Gone now.
 			assert.Loosely(t, model.CheckPackageExists(ctx, "a/b"), should.NotBeNil)
@@ -955,7 +955,7 @@ func TestRegisterInstance(t *testing.T) {
 
 			// The instance is not uploaded yet => asks to upload.
 			resp, err := impl.RegisterInstance(ctx, inst)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RegisterInstanceResponse{
 				Status:   api.RegistrationStatus_NOT_UPLOADED,
 				UploadOp: &uploadOp,
@@ -974,7 +974,7 @@ func TestRegisterInstance(t *testing.T) {
 				RegisteredTs: timestamppb.New(testutil.TestTime),
 			}
 			resp, err = impl.RegisterInstance(ctx, inst)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RegisterInstanceResponse{
 				Status:   api.RegistrationStatus_REGISTERED,
 				Instance: fullInstProto,
@@ -996,10 +996,10 @@ func TestRegisterInstance(t *testing.T) {
 				RegisteredBy: "user:someone@example.com",
 			}).FromProto(ctx, inst)
 			_, _, err := model.RegisterInstance(ctx, instance, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := impl.RegisterInstance(ctx, inst)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.RegisterInstanceResponse{
 				Status: api.RegistrationStatus_ALREADY_REGISTERED,
 				Instance: &api.Instance{
@@ -1149,10 +1149,10 @@ func TestProcessors(t *testing.T) {
 				assert.Loosely(t, i.Proto(), should.Resemble(inst))
 
 				rd, _, err := r.Open("file2")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer rd.Close()
 				blob, err := io.ReadAll(rd)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(blob), should.Equal("blah"))
 
 				return processing.Result{Result: goodResult}, nil
@@ -1170,7 +1170,7 @@ func TestProcessors(t *testing.T) {
 
 			// Run the processor.
 			err := impl.runProcessorsTask(ctx, &tasks.RunProcessors{Instance: inst})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Both succeeded.
 			inst := fetchInstance()
@@ -1191,7 +1191,7 @@ func TestProcessors(t *testing.T) {
 			storeInstance([]string{"proc"})
 
 			err := impl.runProcessorsTask(ctx, &tasks.RunProcessors{Instance: inst})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Failed.
 			assert.Loosely(t, fetchProcFail("proc"), should.Equal(`unknown processor "proc"`))
@@ -1209,7 +1209,7 @@ func TestProcessors(t *testing.T) {
 			}
 
 			err := impl.runProcessorsTask(ctx, &tasks.RunProcessors{Instance: inst})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Failed.
 			assert.Loosely(t, fetchProcFail("proc"), should.Equal(`error when opening the package: zip: not a valid zip file`))
@@ -1252,7 +1252,7 @@ func TestProcessors(t *testing.T) {
 			}
 
 			err := impl.runProcessorsTask(ctx, &tasks.RunProcessors{Instance: inst})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Failed.
 			assert.Loosely(t, fetchProcFail("proc"), should.Equal("boom"))
@@ -1374,7 +1374,7 @@ func TestListInstances(t *testing.T) {
 			res, err := impl.ListInstances(ctx, &api.ListInstancesRequest{
 				Package: "a/empty",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Resemble(&api.ListInstancesResponse{}))
 		})
 
@@ -1382,7 +1382,7 @@ func TestListInstances(t *testing.T) {
 			res, err := impl.ListInstances(ctx, &api.ListInstancesRequest{
 				Package: "a/b",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Resemble(&api.ListInstancesResponse{
 				Instances: []*api.Instance{inst(3), inst(2), inst(1), inst(0)},
 			}))
@@ -1394,7 +1394,7 @@ func TestListInstances(t *testing.T) {
 				Package:  "a/b",
 				PageSize: 3,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Instances, should.Resemble([]*api.Instance{
 				inst(3), inst(2), inst(1),
 			}))
@@ -1406,7 +1406,7 @@ func TestListInstances(t *testing.T) {
 				PageSize:  3,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Resemble(&api.ListInstancesResponse{
 				Instances: []*api.Instance{inst(0)},
 			}))
@@ -1536,7 +1536,7 @@ func TestSearchInstances(t *testing.T) {
 				Package: "a/b",
 				Tags:    []*api.Tag{{Key: "a", Value: "missing"}},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ids(out.Instances), should.HaveLength(0))
 			assert.Loosely(t, out.NextPageToken, should.BeEmpty)
 		})
@@ -1546,7 +1546,7 @@ func TestSearchInstances(t *testing.T) {
 				Package: "a/b",
 				Tags:    []*api.Tag{{Key: "a", Value: "b"}},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ids(out.Instances), should.Resemble(expectedIIDs))
 			assert.Loosely(t, out.NextPageToken, should.BeEmpty)
 		})
@@ -1557,7 +1557,7 @@ func TestSearchInstances(t *testing.T) {
 				Tags:     []*api.Tag{{Key: "a", Value: "b"}},
 				PageSize: 6,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ids(out.Instances), should.Resemble(expectedIIDs[:6]))
 			assert.Loosely(t, out.NextPageToken, should.NotEqual(""))
 
@@ -1567,7 +1567,7 @@ func TestSearchInstances(t *testing.T) {
 				PageSize:  6,
 				PageToken: out.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ids(out.Instances), should.Resemble(expectedIIDs[6:]))
 			assert.Loosely(t, out.NextPageToken, should.BeEmpty)
 		})
@@ -1619,11 +1619,11 @@ func TestRefs(t *testing.T) {
 					HexDigest: digest,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Can be listed now.
 			refs, err := impl.ListRefs(ctx, &api.ListRefsRequest{Package: "a/b/c"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, refs.Refs, should.Resemble([]*api.Ref{
 				{
 					Name:    "latest",
@@ -1641,11 +1641,11 @@ func TestRefs(t *testing.T) {
 				Name:    "latest",
 				Package: "a/b/c",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Missing now.
 			refs, err = impl.ListRefs(ctx, &api.ListRefsRequest{Package: "a/b/c"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, refs.Refs, should.HaveLength(0))
 		})
 
@@ -1865,7 +1865,7 @@ func TestTags(t *testing.T) {
 			if err == datastore.ErrNoSuchEntity {
 				return nil
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return mTag
 		}
 
@@ -1892,7 +1892,7 @@ func TestTags(t *testing.T) {
 				Instance: objRef,
 				Tags:     tags("a:0", "a:1"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Attached both.
 			assert.Loosely(t, getTag(inst, "a:0").RegisteredBy, should.Equal("user:writer@example.com"))
@@ -1904,7 +1904,7 @@ func TestTags(t *testing.T) {
 				Instance: objRef,
 				Tags:     tags("a:0", "a:1", "a:missing"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Missing now.
 			assert.Loosely(t, getTag(inst, "a:0"), should.BeNil)
@@ -2106,7 +2106,7 @@ func TestInstanceMetadata(t *testing.T) {
 				Instance:    datastore.KeyForObj(ctx, inst),
 			}
 			if err := datastore.Get(ctx, meta); err != datastore.ErrNoSuchEntity {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				return meta
 			}
 			return nil
@@ -2139,7 +2139,7 @@ func TestInstanceMetadata(t *testing.T) {
 				Instance: objRef,
 				Metadata: md("k0:0", "k1:1"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Attached both.
 			assert.Loosely(t, getMD(inst, "k0:0").AttachedBy, should.Equal("user:writer@example.com"))
@@ -2150,7 +2150,7 @@ func TestInstanceMetadata(t *testing.T) {
 				Package:  "a/b/c",
 				Instance: objRef,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Metadata, should.HaveLength(2))
 
 			// Can retrieve an individual key.
@@ -2159,7 +2159,7 @@ func TestInstanceMetadata(t *testing.T) {
 				Instance: objRef,
 				Keys:     []string{"k0"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Metadata, should.HaveLength(1))
 
 			// Detaching requires OWNER. Detach one by giving a KV pair, and another
@@ -2177,7 +2177,7 @@ func TestInstanceMetadata(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Missing now.
 			assert.Loosely(t, getMD(inst, "k0:0"), should.BeNil)
@@ -2475,7 +2475,7 @@ func TestResolveVersion(t *testing.T) {
 				Package: "a/pkg",
 				Version: "latest",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, inst, should.Resemble(inst2.Proto()))
 		})
 
@@ -2594,7 +2594,7 @@ func TestGetInstanceURLAndDownloads(t *testing.T) {
 					Package:  inst.Package.StringID(),
 					Instance: inst.Proto().Instance,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp, should.Resemble(&api.ObjectURL{
 					SignedUrl: "http://example.com/1111111111111111111111111111111111111111?d=",
 				}))
@@ -2742,7 +2742,7 @@ func TestDescribeInstance(t *testing.T) {
 				Package:  "a/pkg",
 				Instance: inst.Proto().Instance,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.DescribeInstanceResponse{
 				Instance: inst.Proto(),
 			}))
@@ -2786,7 +2786,7 @@ func TestDescribeInstance(t *testing.T) {
 				DescribeProcessors: true,
 				DescribeMetadata:   true,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.DescribeInstanceResponse{
 				Instance: inst.Proto(),
 				Tags: []*api.Tag{
@@ -2995,7 +2995,7 @@ func TestDescribeBootstrapBundle(t *testing.T) {
 					Prefix:  "a/pkg",
 					Version: "latest",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp, should.Resemble(&api.DescribeBootstrapBundleResponse{
 					Files: []*api.DescribeBootstrapBundleResponse_BootstrapFile{
 						expectedFile("a/pkg/var-1", "file1"),
@@ -3011,7 +3011,7 @@ func TestDescribeBootstrapBundle(t *testing.T) {
 					Variants: []string{"var-3", "var-1"},
 					Version:  "latest",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp, should.Resemble(&api.DescribeBootstrapBundleResponse{
 					Files: []*api.DescribeBootstrapBundleResponse_BootstrapFile{
 						expectedFile("a/pkg/var-3", "file3"),
@@ -3029,7 +3029,7 @@ func TestDescribeBootstrapBundle(t *testing.T) {
 				Prefix:  "a/pkg",
 				Version: "latest",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&api.DescribeBootstrapBundleResponse{
 				Files: []*api.DescribeBootstrapBundleResponse_BootstrapFile{
 					expectedFile("a/pkg/var-1", "file1"),
@@ -3180,11 +3180,11 @@ func TestClientBootstrap(t *testing.T) {
 			HexDigest: goodDigest,
 		})
 		goodPkg, err := processing.GetClientPackage(goodPlat)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		setup := func(res *processing.ClientExtractorResult, fail string) (*model.Instance, *model.ProcessingResult) {
 			pkgName, err := processing.GetClientPackage(goodPlat)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkg := &model.Package{Name: pkgName}
 			inst := &model.Instance{
 				InstanceID: goodIID,
@@ -3313,7 +3313,7 @@ func TestClientBootstrap(t *testing.T) {
 
 			t.Run("Happy path", func(t *ftt.Test) {
 				resp, err := call(goodPkg, goodDigest)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp, should.Resemble(&api.DescribeClientResponse{
 					Instance: &api.Instance{
 						Package: goodPkg,
@@ -3653,17 +3653,17 @@ func TestParseDownloadPath(t *testing.T) {
 
 	ftt.Run("OK", t, func(t *ftt.Test) {
 		pkg, ver, err := parseDownloadPath("/a/b/c/+/latest")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pkg, should.Equal("a/b/c"))
 		assert.Loosely(t, ver, should.Equal("latest"))
 
 		pkg, ver, err = parseDownloadPath("/a/b/c/+/repo:https://abc")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pkg, should.Equal("a/b/c"))
 		assert.Loosely(t, ver, should.Equal("repo:https://abc"))
 
 		pkg, ver, err = parseDownloadPath("/a/b/c/+/" + strings.Repeat("a", 40))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pkg, should.Equal("a/b/c"))
 		assert.Loosely(t, ver, should.Equal(strings.Repeat("a", 40)))
 	})

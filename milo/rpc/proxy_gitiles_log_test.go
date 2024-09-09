@@ -41,7 +41,7 @@ func TestValidateProxyGitilesLogRequest(t *testing.T) {
 				Host:    "chromium.googlesource.com",
 				Request: &gitiles.LogRequest{},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

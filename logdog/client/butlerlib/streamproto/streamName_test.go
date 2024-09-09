@@ -34,7 +34,7 @@ func TestStreamName(t *testing.T) {
 
 			t.Run(`Will successfully parse a valid stream name.`, func(t *ftt.Test) {
 				err := fs.Parse([]string{"-name", "test/stream/name"})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, sn, should.Equal(StreamNameFlag("test/stream/name")))
 			})
 
@@ -48,13 +48,13 @@ func TestStreamName(t *testing.T) {
 			t.Run(`Will marshal into a JSON string.`, func(t *ftt.Test) {
 				sn = "test/stream/name"
 				d, err := json.Marshal(&sn)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(d), should.Resemble(`"test/stream/name"`))
 
 				t.Run(`And successfully unmarshal.`, func(t *ftt.Test) {
 					sn = ""
 					err := json.Unmarshal(d, &sn)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, sn, should.Equal(StreamNameFlag("test/stream/name")))
 				})
 			})

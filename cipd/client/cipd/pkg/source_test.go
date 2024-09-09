@@ -28,24 +28,24 @@ func TestReadSeekerSource(t *testing.T) {
 
 	ftt.Run("With buffer", t, func(t *ftt.Test) {
 		src, err := NewReadSeekerSource(bytes.NewReader([]byte("12345")))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, src.Size(), should.Equal(5))
 
 		buf := make([]byte, 2)
 
 		t.Run("Sequential reads", func(t *ftt.Test) {
 			n, err := src.ReadAt(buf, 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, n, should.Equal(2))
 			assert.Loosely(t, buf, should.Resemble([]byte("12")))
 
 			n, err = src.ReadAt(buf, 2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, n, should.Equal(2))
 			assert.Loosely(t, buf, should.Resemble([]byte("34")))
 
 			n, err = src.ReadAt(buf, 4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, n, should.Equal(1))
 			assert.Loosely(t, buf[:1], should.Resemble([]byte("5")))
 
@@ -56,18 +56,18 @@ func TestReadSeekerSource(t *testing.T) {
 
 		t.Run("Random reads", func(t *ftt.Test) {
 			n, err := src.ReadAt(buf, 4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, n, should.Equal(1))
 			assert.Loosely(t, buf[:1], should.Resemble([]byte("5")))
 
 			n, err = src.ReadAt(buf, 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, n, should.Equal(2))
 			assert.Loosely(t, buf, should.Resemble([]byte("12")))
 
 			// Again.
 			n, err = src.ReadAt(buf, 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, n, should.Equal(2))
 			assert.Loosely(t, buf, should.Resemble([]byte("12")))
 

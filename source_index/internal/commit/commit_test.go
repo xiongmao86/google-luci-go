@@ -56,7 +56,7 @@ func TestCommit(t *testing.T) {
 			t.Run("with position", func(t *ftt.Test) {
 				err := saveCommit()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, MustReadAllForTesting(span.Single(ctx)), ShouldMatchCommits(([]Commit{commit})))
 			})
 
@@ -65,7 +65,7 @@ func TestCommit(t *testing.T) {
 
 				err := saveCommit()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, MustReadAllForTesting(span.Single(ctx)), ShouldMatchCommits(([]Commit{commit})))
 			})
 		})
@@ -76,7 +76,7 @@ func TestCommit(t *testing.T) {
 
 				readCommit, err := ReadByKey(span.Single(ctx), key)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, readCommit, ShouldMatchCommitsIn(commit))
 			})
 
@@ -86,7 +86,7 @@ func TestCommit(t *testing.T) {
 
 				readCommit, err := ReadByKey(span.Single(ctx), key)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, readCommit, ShouldMatchCommitsIn(commit))
 			})
 		})
@@ -101,7 +101,7 @@ func TestCommit(t *testing.T) {
 					Position:   *commit.position,
 				})
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, readCommit, ShouldMatchCommitsIn(commit))
 			})
 
@@ -135,7 +135,7 @@ func TestCommit(t *testing.T) {
 					},
 				})
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, readCommit, ShouldMatchCommitsIn(commit, commitWithTheSamePosition))
 			})
 		})

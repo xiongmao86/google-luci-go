@@ -42,7 +42,7 @@ func TestTrees(t *testing.T) {
 		ctx = memory.Use(ctx)
 		testConfig := config.TestConfig()
 		err := config.SetConfig(ctx, testConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// For user identification.
 		ctx = authtest.MockAuthConfig(ctx)
@@ -61,7 +61,7 @@ func TestTrees(t *testing.T) {
 					Project: "nothing",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{}))
 			})
 			t.Run("Default ACLs anonymous returns empty response", func(t *ftt.Test) {
@@ -71,7 +71,7 @@ func TestTrees(t *testing.T) {
 					Project: "chromium",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{}))
 			})
 			t.Run("Default ACLs no read access returns empty response", func(t *ftt.Test) {
@@ -80,20 +80,20 @@ func TestTrees(t *testing.T) {
 					Project: "chromium",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{}))
 			})
 			t.Run("Realm-based ACLs no read access returns empty response", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().SetInContext(ctx)
 				request := &pb.QueryTreesRequest{
 					Project: "chromium",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{}))
 			})
 
@@ -103,7 +103,7 @@ func TestTrees(t *testing.T) {
 					Project: "chromium",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{
 					Trees: []*pb.Tree{
 						{
@@ -117,14 +117,14 @@ func TestTrees(t *testing.T) {
 				testConfig.Trees[1].Name = "chromium1"
 				testConfig.Trees[1].Projects = []string{"chromium"}
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithReadAccess().SetInContext(ctx)
 				request := &pb.QueryTreesRequest{
 					Project: "chromium",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{
 					Trees: []*pb.Tree{
 						{
@@ -140,14 +140,14 @@ func TestTrees(t *testing.T) {
 			t.Run("Realm-based successful query", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermListTree, "chromium:@project").SetInContext(ctx)
 				request := &pb.QueryTreesRequest{
 					Project: "chromium",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{
 					Trees: []*pb.Tree{
 						{
@@ -163,7 +163,7 @@ func TestTrees(t *testing.T) {
 					Project: "pigweed",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{
 					Trees: []*pb.Tree{
 						{
@@ -182,7 +182,7 @@ func TestTrees(t *testing.T) {
 					Project: "pigweed",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{
 					Trees: []*pb.Tree{
 						{
@@ -195,14 +195,14 @@ func TestTrees(t *testing.T) {
 			t.Run("Mixed ACLs", func(t *ftt.Test) {
 				testConfig.Trees[4].UseDefaultAcls = true
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermListTree, "pigweed:subrealm").WithReadAccess().SetInContext(ctx)
 				request := &pb.QueryTreesRequest{
 					Project: "pigweed",
 				}
 				res, err := server.QueryTrees(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res, should.Match(&pb.QueryTreesResponse{
 					Trees: []*pb.Tree{
 						{

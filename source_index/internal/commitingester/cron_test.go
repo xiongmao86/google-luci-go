@@ -42,7 +42,7 @@ func TestSyncCommitsHandler(t *testing.T) {
 
 		ctx = memory.Use(ctx)
 		err := config.SetTestConfig(ctx, config.TestCfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Which commit a ref points to doesn't matter.
 		// Create some random commits and point refs to them.
@@ -146,7 +146,7 @@ func TestSyncCommitsHandler(t *testing.T) {
 
 			err := syncCommitsHandler(ctx)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 		})
 

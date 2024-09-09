@@ -36,14 +36,14 @@ func TestValidateConsolePredicate(t *testing.T) {
 					Builder: "builder",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run(`valid without builder`, func(t *ftt.Test) {
 			err := ValidateConsolePredicate(&milopb.ConsolePredicate{
 				Project: "project",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run(`partial builder`, func(t *ftt.Test) {

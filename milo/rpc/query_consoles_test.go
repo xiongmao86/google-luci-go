@@ -57,7 +57,7 @@ func TestQueryConsoles(t *testing.T) {
 				ACL: projectconfig.ACL{Identities: []identity.Identity{"user"}},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		consoleIDs := []*projectconfig.ConsoleID{
 			{
@@ -171,7 +171,7 @@ func TestQueryConsoles(t *testing.T) {
 		}
 
 		err = datastore.Put(ctx, consoles)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		srv := &MiloInternalService{}
 
@@ -188,7 +188,7 @@ func TestQueryConsoles(t *testing.T) {
 				},
 				PageSize: 2,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Consoles, should.Resemble([]*projectconfigpb.Console{
 				{
 					Id:    "con1",
@@ -212,7 +212,7 @@ func TestQueryConsoles(t *testing.T) {
 				PageSize:  2,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Consoles, should.Resemble([]*projectconfigpb.Console{
 				{
 					Id:    "con4",
@@ -230,7 +230,7 @@ func TestQueryConsoles(t *testing.T) {
 					Project: "allowed-project",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Consoles, should.Resemble([]*projectconfigpb.Console{
 				{
 					Id:    "con1",
@@ -260,7 +260,7 @@ func TestQueryConsoles(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Consoles, should.Resemble([]*projectconfigpb.Console{
 				{
 					Id:    "con1",
@@ -277,7 +277,7 @@ func TestQueryConsoles(t *testing.T) {
 			ctx := auth.WithState(ctx, &authtest.FakeState{Identity: "user"})
 
 			res, err := srv.QueryConsoles(ctx, &milopb.QueryConsolesRequest{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Consoles, should.Resemble([]*projectconfigpb.Console{
 				{
 					Id:    "con1",
@@ -362,14 +362,14 @@ func TestValidateQueryConsolesQuery(t *testing.T) {
 				},
 				PageSize: 10,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run(`valid with no predicate`, func(t *ftt.Test) {
 			err := validatesQueryConsolesRequest(&milopb.QueryConsolesRequest{
 				PageSize: 10,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run(`valid with only project`, func(t *ftt.Test) {
@@ -378,7 +378,7 @@ func TestValidateQueryConsolesQuery(t *testing.T) {
 					Project: "project",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run(`valid with only builder`, func(t *ftt.Test) {
@@ -391,7 +391,7 @@ func TestValidateQueryConsolesQuery(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

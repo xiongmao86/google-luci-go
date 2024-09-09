@@ -67,28 +67,28 @@ func TestGetOne(t *testing.T) {
 
 		t.Run("Already done task: Wait", func(t *ftt.Test) {
 			res, err := GetOne(ctx, client, doneTaskID, nil, WaitAll)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.State, should.Equal(swarmingv2.TaskState_COMPLETED))
 			assert.Loosely(t, sleeps, should.BeZero)
 		})
 
 		t.Run("Already done task: Poll", func(t *ftt.Test) {
 			res, err := GetOne(ctx, client, doneTaskID, nil, NoWait)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.State, should.Equal(swarmingv2.TaskState_COMPLETED))
 			assert.Loosely(t, sleeps, should.BeZero)
 		})
 
 		t.Run("Pending task: Wait", func(t *ftt.Test) {
 			res, err := GetOne(ctx, client, doneLaterID, nil, WaitAll)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.State, should.Equal(swarmingv2.TaskState_COMPLETED))
 			assert.Loosely(t, sleeps, should.Equal(254)) // ~= 1h / 15s sans ramp up and random
 		})
 
 		t.Run("Pending task: Poll", func(t *ftt.Test) {
 			res, err := GetOne(ctx, client, doneLaterID, nil, NoWait)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.State, should.Equal(swarmingv2.TaskState_PENDING))
 			assert.Loosely(t, sleeps, should.BeZero)
 		})

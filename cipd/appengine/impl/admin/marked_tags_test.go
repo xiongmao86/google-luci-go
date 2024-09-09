@@ -46,7 +46,7 @@ func TestVisitAndMarkTags(t *testing.T) {
 
 		tagKey := func(i *model.Instance, tag string) *datastore.Key {
 			parsed, err := common.ParseInstanceTag(tag)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return datastore.KeyForObj(ctx, &model.Tag{
 				ID:       model.TagID(parsed),
 				Instance: datastore.KeyForObj(ctx, i),
@@ -55,7 +55,7 @@ func TestVisitAndMarkTags(t *testing.T) {
 
 		attachTag := func(i *model.Instance, tag string) *datastore.Key {
 			parsed, err := common.ParseInstanceTag(tag)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, model.AttachTags(ctx, i, []*api.Tag{parsed}), should.BeNil)
 			return tagKey(i, tag)
 		}
@@ -81,13 +81,13 @@ func TestVisitAndMarkTags(t *testing.T) {
 				}
 				return ""
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Mark all tags (in a different job).
 			err = visitAndMarkTags(ctx, 2, keys, func(mTag *model.Tag) string {
 				return "all"
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			datastore.GetTestable(ctx).CatchupIndexes()
 
@@ -158,7 +158,7 @@ func TestVisitAndMarkTags(t *testing.T) {
 			err := visitAndMarkTags(ctx, 1, keys, func(mTag *model.Tag) string {
 				return "all"
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			datastore.GetTestable(ctx).CatchupIndexes()
 

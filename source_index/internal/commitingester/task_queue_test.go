@@ -42,7 +42,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 
 		ctx = memory.Use(ctx)
 		err := config.SetTestConfig(ctx, config.TestCfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		rng := rand.New(rand.NewSource(7671861294544766002))
 		commits := gitilespb.MakeFakeCommits(rng, 1001, nil)
@@ -79,7 +79,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 		expectedSavedCommits := make([]commit.Commit, 0, firstTaskPageSize)
 		for _, c := range commitsInPage[:firstTaskPageSize] {
 			gitCommit, err := commit.NewGitCommit(host, repository, c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedSavedCommits = append(expectedSavedCommits, commit.NewFromGitCommit(gitCommit))
 		}
 
@@ -107,7 +107,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 
 				err := processCommitIngestionTask(ctx, inputTask)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, commit.MustReadAllForTesting(span.Single(ctx)), commit.ShouldMatchCommits(expectedSavedCommits))
 				assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 			})
@@ -121,14 +121,14 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 
 				err := processCommitIngestionTask(ctx, inputTask)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, commit.MustReadAllForTesting(span.Single(ctx)), commit.ShouldMatchCommits(expectedSavedCommits))
 				assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 			})
 
 			t.Run(`with already ingested first commit`, func(t *ftt.Test) {
 				firstGitCommit, err := commit.NewGitCommit(host, repository, commits[0])
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				alreadySavedCommit := commit.NewFromGitCommit(firstGitCommit)
 				commit.MustSetForTesting(ctx, alreadySavedCommit)
 				fakeGitilesClient.SetRepository(repository, nil, commits)
@@ -137,14 +137,14 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 
 				err = processCommitIngestionTask(ctx, inputTask)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, commit.MustReadAllForTesting(span.Single(ctx)), commit.ShouldMatchCommits(expectedSavedCommits))
 				assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 			})
 
 			t.Run(`with already ingested last commit`, func(t *ftt.Test) {
 				lastGitCommit, err := commit.NewGitCommit(host, repository, commits[firstTaskPageSize-1])
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				alreadySavedCommit := commit.NewFromGitCommit(lastGitCommit)
 				commit.MustSetForTesting(ctx, alreadySavedCommit)
 				fakeGitilesClient.SetRepository(repository, nil, commits)
@@ -152,7 +152,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 
 				err = processCommitIngestionTask(ctx, inputTask)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, commit.MustReadAllForTesting(span.Single(ctx)), commit.ShouldMatchCommits(expectedSavedCommits))
 				assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 			})
@@ -184,7 +184,7 @@ func TestProcessCommitIngestionTask(t *testing.T) {
 
 				err := processCommitIngestionTask(ctx, inputTask)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, commit.MustReadAllForTesting(span.Single(ctx)), commit.ShouldMatchCommits(expectedSavedCommits))
 				assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 			})

@@ -87,7 +87,7 @@ func TestAuthDBProvider(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				projectRealms := &model.AuthProjectRealms{
 					Kind:   "AuthProjectRealms",
 					ID:     "test-project",
@@ -96,7 +96,7 @@ func TestAuthDBProvider(t *testing.T) {
 				}
 				return datastore.Put(ctx, globals, state, group, realmsGlobals, projectRealms)
 			}, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		// Initial revision.
@@ -104,30 +104,30 @@ func TestAuthDBProvider(t *testing.T) {
 
 		// Got it.
 		db1, err := authDB.GetAuthDB(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, authdb.Revision(db1), should.Equal(1000))
 
 		// Works.
 		yes, err := db1.IsMember(ctx, "user:a@example.com", []string{"test-group"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, yes, should.BeTrue)
 
 		// Check permission which hasn't been granted.
 		allowed, err := db1.HasPermission(ctx, "user:a@example.com", testPerm1, "test-project:@root", nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, allowed, should.BeFalse)
 		// Check permission which has been granted.
 		allowed, err = db1.HasPermission(ctx, "user:a@example.com", testPerm2, "test-project:@root", nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, allowed, should.BeTrue)
 		// Check realms fall back to @root.
 		allowed, err = db1.HasPermission(ctx, "user:a@example.com", testPerm2, "test-project:unknown", nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, allowed, should.BeTrue)
 
 		// Calling again returns the exact same object.
 		db2, err := authDB.GetAuthDB(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, db2, should.Equal(db1))
 
 		// Updated.
@@ -135,18 +135,18 @@ func TestAuthDBProvider(t *testing.T) {
 
 		// Got the new one.
 		db3, err := authDB.GetAuthDB(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, authdb.Revision(db3), should.Equal(1001))
 
 		// The group there is updated too.
 		yes, err = db3.IsMember(ctx, "user:a@example.com", []string{"test-group"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, yes, should.BeFalse)
 
 		// Check permission which hasn't been granted, as the member is
 		// no longer in the group.
 		allowed, err = db3.HasPermission(ctx, "user:a@example.com", testPerm2, "test-project:@root", nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, allowed, should.BeFalse)
 	})
 }

@@ -52,7 +52,7 @@ func TestCombinedLogs(t *testing.T) {
 		acls, err := gitacls.FromConfig(c, []*configpb.Settings_SourceAcls{
 			{Hosts: []string{host}, Readers: []string{"allowed@example.com"}},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		impl := implementation{mockGitiles: gitilesMock, acls: acls}
 		c = Use(c, &impl)
 		cAllowed := auth.WithState(c, &authtest.FakeState{Identity: "user:allowed@example.com"})
@@ -62,7 +62,7 @@ func TestCombinedLogs(t *testing.T) {
 		commitID := make([]byte, 20)
 		commitID[0] = 255
 		epoch, err := time.Parse(time.RFC3339, "2018-06-22T19:34:06Z")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		for i := range fakeCommits {
 			fakeCommits[i] = &gitpb.Commit{
 				Id: hex.EncodeToString(commitID),
@@ -101,7 +101,7 @@ func TestCombinedLogs(t *testing.T) {
 			commits, err := impl.CombinedLogs(
 				cAllowed, host, "project", "refs/heads/main",
 				[]string{`regexp:refs/branch-heads/\d+\.\d+`}, 50)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(commits), should.BeZero)
 		})
 
@@ -115,7 +115,7 @@ func TestCombinedLogs(t *testing.T) {
 			commits, err := impl.CombinedLogs(
 				cAllowed, host, "project", "refs/heads/main",
 				[]string{`regexp:refs/branch-heads/\d+\.\d+`}, 50)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble(fakeCommits[0:5]))
 		})
 
@@ -150,7 +150,7 @@ func TestCombinedLogs(t *testing.T) {
 					`regexp:refs/branch-heads/\d+\.\d+`,
 					`regexp:refs/heads/\d+\.\d+\.\d+`,
 				}, 7)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble([]*gitpb.Commit{
 				fakeCommits[0], fakeCommits[20], fakeCommits[1], fakeCommits[21],
 				fakeCommits[22], fakeCommits[2], fakeCommits[23],
@@ -169,7 +169,7 @@ func TestCombinedLogs(t *testing.T) {
 			commits, err := impl.CombinedLogs(
 				cAllowed, host, "project", "refs/heads/main",
 				[]string{`regexp:refs/branch-heads/\d+\.\d+`}, 50)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble(fakeCommits[0:10]))
 		})
 
@@ -185,14 +185,14 @@ func TestCombinedLogs(t *testing.T) {
 			commits, err := impl.CombinedLogs(
 				cAllowed, host, "project", "refs/heads/main",
 				[]string{`regexp:refs/branch-heads/\d+\.\d+`}, 50)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble(fakeCommits[0:20]))
 
 			// This call should use logs from cache.
 			commits, err = impl.CombinedLogs(
 				cAllowed, host, "project", "refs/heads/main",
 				[]string{`regexp:refs/branch-heads/\d+\.\d+`}, 50)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble(fakeCommits[0:20]))
 		})
 
@@ -216,14 +216,14 @@ func TestCombinedLogs(t *testing.T) {
 			commits, err := impl.CombinedLogs(
 				cAllowed, host, "project", "refs/heads/main",
 				[]string{`regexp:refs/branch-heads/\d+\.\d+`}, 50)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble([]*gitpb.Commit{
 				fakeCommits[0], fakeCommits[1], fakeCommits[11], fakeCommits[12]}))
 
 			commits, err = impl.CombinedLogs(
 				cAllowed, host, "project", "refs/heads/main",
 				[]string{`regexp:refs/branch-heads/\d+\.\d+`}, 50)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble([]*gitpb.Commit{
 				fakeCommits[0], fakeCommits[1], fakeCommits[10], fakeCommits[11],
 				fakeCommits[12]}))

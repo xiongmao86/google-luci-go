@@ -39,22 +39,22 @@ func TestIDs(t *testing.T) {
 
 		t.Run("NewOpID works", func(t *ftt.Test) {
 			op1, err := NewOpID(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op1, should.Equal(1))
 
 			op2, err := NewOpID(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op2, should.Equal(2))
 		})
 
 		t.Run("Wrap/unwrap works", func(t *ftt.Test) {
 			caller := identity.Identity("user:caller@example.com")
 			wrapped, err := WrapOpID(ctx, 1234, caller)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Ok.
 			unwrapped, err := UnwrapOpID(ctx, wrapped, caller)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, unwrapped, should.Equal(1234))
 
 			// Wrong caller ID.

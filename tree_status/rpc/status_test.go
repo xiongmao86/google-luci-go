@@ -54,7 +54,7 @@ func TestStatus(t *testing.T) {
 		ctx = memory.Use(ctx)
 		testConfig := config.TestConfig()
 		err := config.SetConfig(ctx, testConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// For user identification.
 		ctx = authtest.MockAuthConfig(ctx)
@@ -93,7 +93,7 @@ func TestStatus(t *testing.T) {
 				ctx = perms.FakeAuth().SetInContext(ctx)
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				request := &pb.GetStatusRequest{
 					Name: "trees/chromium/status/latest",
@@ -112,7 +112,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status.Name, should.Equal("trees/chromium/status/fallback"))
 				assert.Loosely(t, status.GeneralState, should.Equal(pb.GeneralState_OPEN))
 				assert.Loosely(t, status.Message, should.Equal("Tree is open (fallback due to no status updates in past 140 days)"))
@@ -127,7 +127,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", latest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -140,7 +140,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs read latest", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermGetStatus, "chromium:@project").WithPermissionInRealm(perms.PermGetStatusLimited, "chromium:@project").WithAuditAccess().SetInContext(ctx)
 				NewStatusBuilder().WithMessage("earliest").CreateInDB(ctx)
@@ -151,7 +151,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", latest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -171,7 +171,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", latest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -183,7 +183,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs read latest with PermGetStatusLimited access hides username", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermGetStatusLimited, "chromium:@project").SetInContext(ctx)
 				NewStatusBuilder().WithMessage("earliest").CreateInDB(ctx)
@@ -194,7 +194,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", latest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -206,7 +206,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs read latest without audit access access hides username", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermGetStatus, "chromium:@project").WithPermissionInRealm(perms.PermGetStatusLimited, "chromium:@project").SetInContext(ctx)
 				NewStatusBuilder().WithMessage("earliest").CreateInDB(ctx)
@@ -217,7 +217,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", latest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -236,7 +236,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", earliest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -249,7 +249,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs read by name", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermGetStatus, "chromium:@project").WithPermissionInRealm(perms.PermGetStatusLimited, "chromium:@project").WithAuditAccess().SetInContext(ctx)
 				earliest := NewStatusBuilder().WithMessage("earliest").CreateInDB(ctx)
@@ -260,7 +260,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", earliest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -280,7 +280,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", earliest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -292,7 +292,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs read by name with PermGetStatusLimited permission hides username", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermGetStatusLimited, "chromium:@project").SetInContext(ctx)
 				earliest := NewStatusBuilder().WithMessage("earliest").CreateInDB(ctx)
@@ -303,7 +303,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", earliest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -315,7 +315,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs read by name with no audit access hides username", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermGetStatus, "chromium:@project").WithPermissionInRealm(perms.PermGetStatusLimited, "chromium:@project").SetInContext(ctx)
 				earliest := NewStatusBuilder().WithMessage("earliest").CreateInDB(ctx)
@@ -326,7 +326,7 @@ func TestStatus(t *testing.T) {
 				}
 				status, err := server.GetStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, status, should.Match(&pb.Status{
 					Name:         fmt.Sprintf("trees/chromium/status/%s", earliest.StatusID),
 					GeneralState: pb.GeneralState_OPEN,
@@ -394,7 +394,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs no write access rejected", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().SetInContext(ctx)
 
@@ -419,7 +419,7 @@ func TestStatus(t *testing.T) {
 				}
 				actual, err := server.CreateStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual, should.Match(&pb.Status{
 					Name:               actual.Name,
 					GeneralState:       pb.GeneralState_CLOSED,
@@ -433,7 +433,7 @@ func TestStatus(t *testing.T) {
 
 				// Check it was actually written to the DB.
 				s, err := status.ReadLatest(span.Single(ctx), "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, s, should.Match(&status.Status{
 					TreeName:           "chromium",
 					StatusID:           strings.Split(actual.Name, "/")[3],
@@ -448,7 +448,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs successful create", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermCreateStatus, "chromium:@project").SetInContext(ctx)
 
@@ -462,7 +462,7 @@ func TestStatus(t *testing.T) {
 				}
 				actual, err := server.CreateStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual, should.Match(&pb.Status{
 					Name:               actual.Name,
 					GeneralState:       pb.GeneralState_CLOSED,
@@ -476,7 +476,7 @@ func TestStatus(t *testing.T) {
 
 				// Check it was actually written to the DB.
 				s, err := status.ReadLatest(span.Single(ctx), "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, s, should.Match(&status.Status{
 					TreeName:           "chromium",
 					StatusID:           strings.Split(actual.Name, "/")[3],
@@ -501,7 +501,7 @@ func TestStatus(t *testing.T) {
 				}
 				actual, err := server.CreateStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual, should.Match(&pb.Status{
 					Name:         actual.Name,
 					GeneralState: pb.GeneralState_OPEN,
@@ -514,7 +514,7 @@ func TestStatus(t *testing.T) {
 
 				// Check it was actually written to the DB.
 				s, err := status.ReadLatest(span.Single(ctx), "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, s, should.Match(&status.Status{
 					TreeName:      "chromium",
 					StatusID:      strings.Split(actual.Name, "/")[3],
@@ -551,7 +551,7 @@ func TestStatus(t *testing.T) {
 				}
 				actual, err := server.CreateStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual.Name, should.ContainSubstring("trees/chromium/status/"))
 			})
 			t.Run("Empty general_state", func(t *ftt.Test) {
@@ -593,7 +593,7 @@ func TestStatus(t *testing.T) {
 				}
 				actual, err := server.CreateStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual.CreateUser, should.Equal("someone@example.com"))
 			})
 			t.Run("Time ignored", func(t *ftt.Test) {
@@ -609,7 +609,7 @@ func TestStatus(t *testing.T) {
 				}
 				actual, err := server.CreateStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, time.Since(actual.CreateTime.AsTime()), should.BeLessThan(time.Minute))
 			})
 
@@ -641,7 +641,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs no read access rejected", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().SetInContext(ctx)
 
@@ -662,7 +662,7 @@ func TestStatus(t *testing.T) {
 				}
 				response, err := server.ListStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response.NextPageToken, should.BeEmpty)
 				assert.Loosely(t, response.Status, should.BeEmpty)
 			})
@@ -677,7 +677,7 @@ func TestStatus(t *testing.T) {
 				}
 				response, err := server.ListStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response.NextPageToken, should.BeEmpty)
 				assert.Loosely(t, response, should.Match(&pb.ListStatusResponse{
 					Status: []*pb.Status{
@@ -696,10 +696,10 @@ func TestStatus(t *testing.T) {
 					PageSize: 1,
 				}
 				response1, err := server.ListStatus(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				request.PageToken = response1.NextPageToken
 				response2, err := server.ListStatus(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, response1.NextPageToken, should.NotBeEmpty)
 				assert.Loosely(t, response2.NextPageToken, should.BeEmpty)
@@ -710,7 +710,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs list", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermListStatusLimited, "chromium:@project").WithPermissionInRealm(perms.PermListStatus, "chromium:@project").WithAuditAccess().SetInContext(ctx)
 				earliest := NewStatusBuilder().WithMessage("earliest").CreateInDB(ctx)
@@ -722,7 +722,7 @@ func TestStatus(t *testing.T) {
 				}
 				response, err := server.ListStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response.NextPageToken, should.BeEmpty)
 				assert.Loosely(t, response, should.Match(&pb.ListStatusResponse{
 					Status: []*pb.Status{
@@ -742,7 +742,7 @@ func TestStatus(t *testing.T) {
 				}
 				response, err := server.ListStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.Match(&pb.ListStatusResponse{
 					Status: []*pb.Status{expected},
 				}))
@@ -751,7 +751,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs list with PermListStatusLimited hides usernames", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermListStatusLimited, "chromium:@project").SetInContext(ctx)
 				expected := toStatusProto(NewStatusBuilder().CreateInDB(ctx), true)
@@ -762,7 +762,7 @@ func TestStatus(t *testing.T) {
 				}
 				response, err := server.ListStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.Match(&pb.ListStatusResponse{
 					Status: []*pb.Status{expected},
 				}))
@@ -771,7 +771,7 @@ func TestStatus(t *testing.T) {
 			t.Run("Realm-based ACLs list with no audit access hides usernames", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ctx = perms.FakeAuth().WithPermissionInRealm(perms.PermListStatusLimited, "chromium:@project").WithPermissionInRealm(perms.PermListStatus, "chromium:@project").SetInContext(ctx)
 				expected := toStatusProto(NewStatusBuilder().CreateInDB(ctx), true)
@@ -782,7 +782,7 @@ func TestStatus(t *testing.T) {
 				}
 				response, err := server.ListStatus(ctx, request)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.Match(&pb.ListStatusResponse{
 					Status: []*pb.Status{expected},
 				}))

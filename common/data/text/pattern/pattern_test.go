@@ -64,14 +64,14 @@ func TestPattern(t *testing.T) {
 				}
 				for _, p := range patterns {
 					p2, err := Parse(p.String())
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, p2.String(), should.Equal(p.String()))
 				}
 			})
 
 			t.Run("Without '^' and '$'", func(t *ftt.Test) {
 				p, err := Parse("regex:deadbeef")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, p.String(), should.Equal("regex:^deadbeef$"))
 			})
 

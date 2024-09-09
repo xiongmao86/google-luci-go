@@ -33,11 +33,11 @@ func TestGetTreeConfig(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		testConfig := TestConfig()
 		err := SetConfig(ctx, testConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("returns existing config", func(t *ftt.Test) {
 			treeCfg, err := GetTreeConfig(ctx, "chromium")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, treeCfg, should.Match(&configpb.Tree{
 				Name:           "chromium",
 				Projects:       []string{"chromium"},

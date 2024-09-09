@@ -46,7 +46,7 @@ func TestCancel(t *testing.T) {
 
 		tID := "65aba3a3e6b99310"
 		reqKey, err := model.TaskIDToRequestKey(ctx, tID)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tr := &model.TaskRequest{
 			Key: reqKey,
 			TaskSlices: []model.TaskSlice{
@@ -117,13 +117,13 @@ func TestCancel(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, trs), should.BeNil)
 			wasRunning, err := c.Run(ctx)
 			assert.Loosely(t, wasRunning, should.Equal(false))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("cancel pending task", func(t *ftt.Test) {
 			trs.State = apipb.TaskState_PENDING
 			toRunKey, err := model.TaskRequestToToRunKey(ctx, tr, 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			tr := &model.TaskToRun{
 				Key:            toRunKey,
 				QueueNumber:    datastore.NewIndexedOptional(int64(2)),
@@ -133,7 +133,7 @@ func TestCancel(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, trs, tr), should.BeNil)
 			wasRunning, err := c.Run(ctx)
 			assert.Loosely(t, wasRunning, should.Equal(false))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, datastore.Get(ctx, trs, tr), should.BeNil)
 			assert.Loosely(t, trs.Abandoned.Get(), should.Equal(now))
@@ -155,13 +155,13 @@ func TestCancel(t *testing.T) {
 				c.KillRunning = false
 				wasRunning, err := c.Run(ctx)
 				assert.Loosely(t, wasRunning, should.Equal(true))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("wrong bot id", func(t *ftt.Test) {
 				c.BotID = "bot"
 				_, err := c.Run(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, datastore.Get(ctx, trs), should.BeNil)
 				assert.Loosely(t, trs.Modified, should.Equal(now.Add(-time.Minute)))
 			})
@@ -176,7 +176,7 @@ func TestCancel(t *testing.T) {
 				assert.Loosely(t, datastore.Put(ctx, trr), should.BeNil)
 				wasRunning, err := c.Run(ctx)
 				assert.Loosely(t, wasRunning, should.Equal(true))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, datastore.Get(ctx, trr, trs), should.BeNil)
 				assert.Loosely(t, trs.Abandoned.Get(), should.Equal(trr.Abandoned.Get()))

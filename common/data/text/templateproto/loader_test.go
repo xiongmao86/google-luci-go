@@ -88,7 +88,7 @@ func TestLoadFromConfig(t *testing.T) {
 
 		t.Run("basic load", func(t *ftt.Test) {
 			file, err := LoadFile(templateContent)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(&File{Template: map[string]*File_Template{
 				"hardcode": {
 					Doc:  "it's hard-coded",
@@ -124,7 +124,7 @@ func TestLoadFromConfig(t *testing.T) {
 
 			t.Run("basic render", func(t *ftt.Test) {
 				ret, err := file.RenderL("templ_1", LiteralMap{"${thing}": "white", "${json_key}": 20})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, ret, should.Equal(`{
 	"json_key": 20,
 	"cmd": ["array", "of", "white"],
@@ -134,7 +134,7 @@ func TestLoadFromConfig(t *testing.T) {
 
 			t.Run("null override", func(t *ftt.Test) {
 				ret, err := file.RenderL("templ_1", LiteralMap{"${thing}": "white", "${json_key}": 20, "${extra}": nil})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, ret, should.Equal(`{
 	"json_key": 20,
 	"cmd": ["array", "of", "white"],
@@ -149,7 +149,7 @@ func TestLoadFromConfig(t *testing.T) {
 
 			t.Run("hardcode", func(t *ftt.Test) {
 				ret, err := file.RenderL("hardcode", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, ret, should.Equal(`{"woot": ["sauce"]}`))
 			})
 		})

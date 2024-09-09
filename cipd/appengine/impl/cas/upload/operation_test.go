@@ -85,7 +85,7 @@ func TestOperation(t *testing.T) {
 					o.Error = "zzz"
 					return nil
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, newOp, should.Resemble(&Operation{
 					ID:        123,
 					Status:    api.UploadStatus_ERRORED,
@@ -109,7 +109,7 @@ func TestOperation(t *testing.T) {
 				newOp, err := op.Advance(ctx, func(context.Context, *Operation) error {
 					panic("must not be called")
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, newOp, should.Resemble(&cpy))
 			})
 

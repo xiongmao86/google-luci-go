@@ -96,7 +96,7 @@ func TestAuthDBServing(t *testing.T) {
 			Writer: rw,
 		}
 		err := server.HandleLegacyAuthDBServing(rctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		return rw.Body.Bytes()
 	}
 
@@ -130,7 +130,7 @@ func TestAuthDBServing(t *testing.T) {
 				Revision: 2,
 			}
 			snapshot, err := server.GetSnapshot(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, snapshot, should.Resemble(&rpcpb.Snapshot{
 				AuthDbRev:      2,
 				AuthDbSha256:   testHash,
@@ -145,7 +145,7 @@ func TestAuthDBServing(t *testing.T) {
 				Revision: 0,
 			}
 			latestSnapshot, err := server.GetSnapshot(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, latestSnapshot, should.Resemble(&rpcpb.Snapshot{
 				AuthDbRev:      4,
 				AuthDbSha256:   testHash,
@@ -160,7 +160,7 @@ func TestAuthDBServing(t *testing.T) {
 				SkipBody: true,
 			}
 			snapshot, err := server.GetSnapshot(ctx, requestSnapshotSkip)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, snapshot, should.Resemble(&rpcpb.Snapshot{
 				AuthDbRev:    3,
 				AuthDbSha256: testHash,
@@ -173,7 +173,7 @@ func TestAuthDBServing(t *testing.T) {
 				SkipBody: true,
 			}
 			latest, err := server.GetSnapshot(ctx, requestLatestSkip)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, latest, should.Resemble(&rpcpb.Snapshot{
 				AuthDbRev:    4,
 				AuthDbSha256: testHash,
@@ -208,7 +208,7 @@ func TestAuthDBServing(t *testing.T) {
 				Revision: 42,
 			}
 			snapshot, err := server.GetSnapshot(ctx, requestSnapshot)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, snapshot, should.Resemble(&rpcpb.Snapshot{
 				AuthDbRev:      42,
 				AuthDbSha256:   testHash,
@@ -251,7 +251,7 @@ func TestAuthDBServing(t *testing.T) {
 			skipBody := true
 			actualBlob := legacyCall(server, ctx, rid, skipBody)
 			expectedBlob, err := expectedJSON(rid, skipBody)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualBlob, should.Resemble(expectedBlob))
 		})
 
@@ -260,7 +260,7 @@ func TestAuthDBServing(t *testing.T) {
 			skipBody := false
 			actualBlob := legacyCall(server, ctx, rid, skipBody)
 			expectedBlob, err := expectedJSON(rid, skipBody)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualBlob, should.Resemble(expectedBlob))
 		})
 
@@ -269,7 +269,7 @@ func TestAuthDBServing(t *testing.T) {
 			skipBody := true
 			actualBlob := legacyCall(server, ctx, rid, skipBody)
 			expectedBlob, err := expectedJSON(rid, skipBody)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualBlob, should.Resemble(expectedBlob))
 
 		})
@@ -279,7 +279,7 @@ func TestAuthDBServing(t *testing.T) {
 			skipBody := false
 			actualBlob := legacyCall(server, ctx, rid, skipBody)
 			expectedBlob, err := expectedJSON(rid, skipBody)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualBlob, should.Resemble(expectedBlob))
 		})
 	})

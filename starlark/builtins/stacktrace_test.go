@@ -53,7 +53,7 @@ s = func1()
 
 out = str(s)
 `)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Equal(`Traceback (most recent call last):
   main: in <toplevel>
   main: in func1
@@ -72,7 +72,7 @@ def func2():
 
 out = str(func1())
 `)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Equal(`Traceback (most recent call last):
   main: in <toplevel>
   main: in func1

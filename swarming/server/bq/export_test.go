@@ -57,9 +57,9 @@ func TestScheduleExportTasks(t *testing.T) {
 				NextExport: start,
 			}
 			err := datastore.Put(ctx, &schedule)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = scheduleExportTasks(ctx, disp, "", maxTasksToSchedule, "foo", "bar", TaskRequests)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expected := []*taskspb.ExportInterval{
 				{
 					OperationId:  "task_requests:1454472125:15",
@@ -106,17 +106,17 @@ func TestScheduleExportTasks(t *testing.T) {
 			})
 			assert.Loosely(t, payloads, should.Resemble(expected))
 			err = datastore.Get(ctx, &schedule)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, schedule.NextExport, should.Equal(start.Add(4*exportDuration)))
 		})
 
 		t.Run("Creates 0 export tasks if ExportSchedule doesn't exist", func(t *ftt.Test) {
 			err := scheduleExportTasks(ctx, disp, "", maxTasksToSchedule, "foo", "bar", TaskRequests)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tasks.Tasks(), should.BeEmpty)
 			schedule := ExportSchedule{ID: TaskRequests}
 			err = datastore.Get(ctx, &schedule)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, schedule.NextExport, should.Equal(testTime.Add(-minEventAge).Truncate(time.Minute)))
 		})
 
@@ -127,7 +127,7 @@ func TestScheduleExportTasks(t *testing.T) {
 				NextExport: start,
 			}), should.BeNil)
 			err := scheduleExportTasks(ctx, disp, "", maxTasksToSchedule, "foo", "bar", TaskRequests)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tasks.Tasks(), should.HaveLength(20))
 		})
 
@@ -138,7 +138,7 @@ func TestScheduleExportTasks(t *testing.T) {
 				NextExport: start,
 			}), should.BeNil)
 			err := scheduleExportTasks(ctx, disp, "", maxTasksToSchedule, "foo", "bar", TaskRequests)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tasks.Tasks(), should.HaveLength(0))
 		})
 
@@ -148,7 +148,7 @@ func TestScheduleExportTasks(t *testing.T) {
 				NextExport: testTime.Add(-minEventAge - time.Minute),
 			}), should.BeNil)
 			err := scheduleExportTasks(ctx, disp, "key-prefix:", 1, "foo", "bar", TaskRequests)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tasks.Tasks(), should.HaveLength(1))
 			task := tasks.Tasks().Payloads()[0].(*taskspb.ExportInterval)
 			assert.Loosely(t, task.OperationId, should.Equal("key-prefix:task_requests:1454472126:15"))

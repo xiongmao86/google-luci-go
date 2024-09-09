@@ -136,7 +136,7 @@ func TestGetExpandedGroup(t *testing.T) {
 
 		t.Run("group with no nesting works", func(t *ftt.Test) {
 			expanded, err := graph.GetExpandedGroup(testGroup0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, expanded, should.Resemble(&rpcpb.AuthGroup{
 				Name:    testGroup0,
 				Members: []string{testUser0},
@@ -147,7 +147,7 @@ func TestGetExpandedGroup(t *testing.T) {
 
 		t.Run("group with nested group works", func(t *ftt.Test) {
 			expanded, err := graph.GetExpandedGroup(testGroup1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, expanded, should.Resemble(&rpcpb.AuthGroup{
 				Name:    testGroup1,
 				Members: []string{testUser0, testUser1},
@@ -158,7 +158,7 @@ func TestGetExpandedGroup(t *testing.T) {
 
 		t.Run("subgroup nested twice", func(t *ftt.Test) {
 			expanded, err := graph.GetExpandedGroup(testGroup2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, expanded, should.Resemble(&rpcpb.AuthGroup{
 				Name:    testGroup2,
 				Members: []string{testUser0, testUser1},
@@ -192,7 +192,7 @@ func TestGetRelevantSubgraph(t *testing.T) {
 			principal := NodeKey{Group, testGroup1}
 
 			subgraph, err := graph.GetRelevantSubgraph(principal)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedSubgraph := &Subgraph{
 				Nodes: []*SubgraphNode{
@@ -215,7 +215,7 @@ func TestGetRelevantSubgraph(t *testing.T) {
 			principal := NodeKey{Identity, testUser0}
 
 			subgraph, err := graph.GetRelevantSubgraph(principal)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedSubgraph := &Subgraph{
 				Nodes: []*SubgraphNode{
@@ -269,7 +269,7 @@ func TestGetRelevantSubgraph(t *testing.T) {
 			principal := NodeKey{Glob, testGlob}
 
 			subgraph, err := graph.GetRelevantSubgraph(principal)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedSubgraph := &Subgraph{
 				Nodes: []*SubgraphNode{
@@ -328,7 +328,7 @@ func TestGetRelevantSubgraph(t *testing.T) {
 			graph2 := NewGraph(authGroups2)
 
 			subgraph, err := graph2.GetRelevantSubgraph(principal)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedSubgraph := &Subgraph{
 				Nodes: []*SubgraphNode{

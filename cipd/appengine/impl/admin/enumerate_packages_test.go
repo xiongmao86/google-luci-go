@@ -45,7 +45,7 @@ func TestEnumeratePackages(t *testing.T) {
 		_, err := RunMapper(ctx, admin, sched, &api.JobConfig{
 			Kind: api.MapperKind_ENUMERATE_PACKAGES,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, log, convey.Adapt(memlogger.ShouldHaveLog)(logging.Info, "Found package: a/b"))
 		assert.Loosely(t, log, convey.Adapt(memlogger.ShouldHaveLog)(logging.Info, "Found package: a/b/c"))

@@ -34,7 +34,7 @@ func TestUser(t *testing.T) {
 			assert.Loosely(t, user.Current(c), should.BeNil)
 
 			usr, err := user.CurrentOAuth(c, "something")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, usr, should.BeNil)
 
 			assert.Loosely(t, user.IsAdmin(c), should.BeFalse)
@@ -50,7 +50,7 @@ func TestUser(t *testing.T) {
 
 			usr, err := user.CurrentOAuth(c, "scope")
 			assert.Loosely(t, usr, should.BeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("and logout", func(t *ftt.Test) {
 				user.GetTestable(c).Logout()
@@ -58,7 +58,7 @@ func TestUser(t *testing.T) {
 
 				usr, err := user.CurrentOAuth(c, "scope")
 				assert.Loosely(t, usr, should.BeNil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 
@@ -76,7 +76,7 @@ func TestUser(t *testing.T) {
 		t.Run("can login (oauth)", func(t *ftt.Test) {
 			user.GetTestable(c).Login("hello@world.com", "clientID", false)
 			usr, err := user.CurrentOAuth(c, "scope")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, usr, should.Resemble(&user.User{
 				Email:      "hello@world.com",
 				AuthDomain: "world.com",
@@ -92,7 +92,7 @@ func TestUser(t *testing.T) {
 
 				usr, err := user.CurrentOAuth(c, "scope")
 				assert.Loosely(t, usr, should.BeNil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 
@@ -104,11 +104,11 @@ func TestUser(t *testing.T) {
 
 		t.Run("fake URLs", func(t *ftt.Test) {
 			url, err := user.LoginURL(c, "https://funky.example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://fakeapp.example.com/_ah/login?redirect=https%3A%2F%2Ffunky.example.com"))
 
 			url, err = user.LogoutURL(c, "https://funky.example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://fakeapp.example.com/_ah/logout?redirect=https%3A%2F%2Ffunky.example.com"))
 		})
 

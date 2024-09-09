@@ -75,13 +75,13 @@ func TestSessionServer(t *testing.T) {
 
 		payload := func(taskID string) *anypb.Any {
 			msg, err := anypb.New(&internalspb.TaskPayload{TaskId: taskID})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return msg
 		}
 
 		result := func() *anypb.Any {
 			msg, err := anypb.New(&internalspb.TaskResult{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return msg
 		}
 
@@ -143,7 +143,7 @@ func TestSessionServer(t *testing.T) {
 				},
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedExpiry := now.Add(sessionTokenExpiry).Round(time.Second)
 
@@ -216,7 +216,7 @@ func TestSessionServer(t *testing.T) {
 				},
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedExpiry := now.Add(sessionTokenExpiry).Round(time.Second)
 
@@ -243,7 +243,7 @@ func TestSessionServer(t *testing.T) {
 				Status: "OK",
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedExpiry := now.Add(sessionTokenExpiry).Round(time.Second)
 
@@ -274,7 +274,7 @@ func TestSessionServer(t *testing.T) {
 				Status: "BOT_TERMINATING",
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			msg := resp.(*UpdateBotSessionResponse)
 			assert.Loosely(t, msg.Status, should.Equal("OK"))
@@ -302,7 +302,7 @@ func TestSessionServer(t *testing.T) {
 				Status: "OK",
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			msg := resp.(*UpdateBotSessionResponse)
 			assert.Loosely(t, msg.Status, should.Equal("BOT_TERMINATING"))
@@ -335,7 +335,7 @@ func TestSessionServer(t *testing.T) {
 				Status: "OK",
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lease := resp.(*UpdateBotSessionResponse).Lease
 			assert.Loosely(t, lease.ID, should.Equal(fakeFirstLeaseID))
@@ -380,7 +380,7 @@ func TestSessionServer(t *testing.T) {
 				},
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lease := resp.(*UpdateBotSessionResponse).Lease
 			assert.Loosely(t, lease.ID, should.Equal(fakeFirstLeaseID))
@@ -423,7 +423,7 @@ func TestSessionServer(t *testing.T) {
 				},
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lease := resp.(*UpdateBotSessionResponse).Lease
 			assert.Loosely(t, lease.ID, should.Equal(fakeFirstLeaseID))
@@ -457,7 +457,7 @@ func TestSessionServer(t *testing.T) {
 				},
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.(*UpdateBotSessionResponse).Lease, should.BeNil)
 		})
 
@@ -494,7 +494,7 @@ func TestSessionServer(t *testing.T) {
 				},
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lease := resp.(*UpdateBotSessionResponse).Lease
 			assert.Loosely(t, lease.ID, should.Equal(fakeSecondLeaseID))
@@ -518,7 +518,7 @@ func TestSessionServer(t *testing.T) {
 			}, &botsrv.Request{
 				SessionTokenExpired: true,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&UpdateBotSessionResponse{
 				Status: "BOT_TERMINATING",
 			}))
@@ -600,7 +600,7 @@ func TestSessionServer(t *testing.T) {
 				},
 			}, fakeRequest)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.(*UpdateBotSessionResponse).Lease, should.BeNil)
 		})
 

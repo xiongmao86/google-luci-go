@@ -38,7 +38,7 @@ func TestNewHash(t *testing.T) {
 
 	ftt.Run("SHA1", t, func(t *ftt.Test) {
 		algo, err := NewHash(api.HashAlgo_SHA1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, algo, should.NotBeNil)
 		assert.Loosely(t, ObjectRefFromHash(algo), should.Resemble(&api.ObjectRef{
 			HashAlgo:  api.HashAlgo_SHA1,
@@ -48,7 +48,7 @@ func TestNewHash(t *testing.T) {
 
 	ftt.Run("SHA256", t, func(t *ftt.Test) {
 		algo, err := NewHash(api.HashAlgo_SHA256)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, algo, should.NotBeNil)
 		assert.Loosely(t, ObjectRefFromHash(algo), should.Resemble(&api.ObjectRef{
 			HashAlgo:  api.HashAlgo_SHA256,

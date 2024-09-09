@@ -41,12 +41,12 @@ func TestSetExecutor(t *testing.T) {
 
 		t.Run("ok", func(t *ftt.Test) {
 			err := SetExecutor[*anypb.Any](reg, func(ctx context.Context, msg *anypb.Any, out string) error { return nil })
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("duplicated", func(t *ftt.Test) {
 			err := SetExecutor[*anypb.Any](reg, func(ctx context.Context, msg *anypb.Any, out string) error { return nil })
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = SetExecutor[*anypb.Any](reg, func(ctx context.Context, msg *anypb.Any, out string) error { return nil })
 			assert.Loosely(t, errors.Is(err, ErrExecutorExisted), should.BeTrue)
 		})
@@ -90,14 +90,14 @@ func TestBinLookup(t *testing.T) {
 		bin := t.TempDir()
 
 		f, err := os.CreateTemp(bin, "something*.exe")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = f.Close()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		olddir, err := os.Getwd()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = os.Chdir(bin)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Cleanup(func() {
 			if err := os.Chdir(olddir); err != nil {
 				t.Fatal(err)
@@ -107,13 +107,13 @@ func TestBinLookup(t *testing.T) {
 		fname := filepath.Base(f.Name())
 
 		err = os.Unsetenv("NoDefaultCurrentDirectoryInExePath")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		_, err = exec.LookPath(fname)
 		assert.Loosely(t, errors.Is(err, exec.ErrDot), should.BeTrue)
 
 		err = os.Setenv("NoDefaultCurrentDirectoryInExePath", "1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		_, err = exec.LookPath(fname)
 		assert.Loosely(t, errors.Is(err, exec.ErrNotFound), should.BeTrue)

@@ -30,11 +30,11 @@ func TestCodec(t *testing.T) {
 
 		// Check compressing executes.
 		compressed, err := Compress(data)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check decompressing executes.
 		decompressed, err := Decompress(compressed)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check the decompressed compressed data matches the original.
 		assert.Loosely(t, decompressed, should.Match(data))

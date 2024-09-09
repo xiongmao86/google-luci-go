@@ -71,7 +71,7 @@ func TestFixMalformedTags(t *testing.T) {
 		jobID, err := RunMapper(ctx, admin, sched, &api.JobConfig{
 			Kind: api.MapperKind_FIND_MALFORMED_TAGS,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Verify all bad tags (and only them) were marked.
 		var marked []markedTag
@@ -89,7 +89,7 @@ func TestFixMalformedTags(t *testing.T) {
 
 		// Fix fixable tags and delete unfixable.
 		report, err := fixMarkedTags(ctx, jobID)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		sort.Slice(report, func(i, j int) bool {
 			return report[i].BrokenTag < report[j].BrokenTag

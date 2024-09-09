@@ -81,7 +81,7 @@ func TestConfigContext(t *testing.T) {
 	ftt.Run("Testing basic config operations", t, func(t *ftt.Test) {
 		assert.Loosely(t, SetConfig(ctx, permissionsCfg), should.BeNil)
 		cfgFromGet, err := Get(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cfgFromGet, should.Resemble(permissionsCfg))
 	})
 
@@ -92,7 +92,7 @@ func TestConfigContext(t *testing.T) {
 		}
 		assert.Loosely(t, SetConfigWithMetadata(ctx, permissionsCfg, metadata), should.BeNil)
 		cfgFromGet, metadataFromGet, err := GetWithMetadata(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cfgFromGet, should.Resemble(permissionsCfg))
 		assert.Loosely(t, metadataFromGet, should.Resemble(metadata))
 	})

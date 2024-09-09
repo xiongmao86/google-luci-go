@@ -39,7 +39,7 @@ func TestLoaders(t *testing.T) {
 
 	ftt.Run("FileSystemLoader", t, func(t *ftt.Test) {
 		tmp, err := ioutil.TempDir("", "starlark")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tmp)
 
 		loader := FileSystemLoader(tmp)
@@ -55,7 +55,7 @@ func TestLoaders(t *testing.T) {
 			put("a/b/c/2.star", "print('Hi')\nsym = 1")
 
 			logs, err := runScriptWithLoader(`load("@custom//1.star", "sym")`, loader)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, logs, should.Resemble([]string{
 				"[@custom//a/b/c/2.star:1] Hi",
 			}))
@@ -82,7 +82,7 @@ func TestLoaders(t *testing.T) {
 			})
 
 			logs, err := runScriptWithLoader(`load("@custom//1.star", "sym")`, loader)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, logs, should.Resemble([]string{
 				"[@custom//a/b/c/2.star:1] Hi",
 			}))

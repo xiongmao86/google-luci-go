@@ -34,7 +34,7 @@ func TestHasAccess(t *testing.T) {
 	ftt.Run("has access", t, func(t *ftt.Test) {
 		testConfig := config.TestConfig()
 		err := config.SetConfig(ctx, testConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Fake the group that the user belongs to.
 		ctx = authtest.MockAuthConfig(ctx)
@@ -43,14 +43,14 @@ func TestHasAccess(t *testing.T) {
 		t.Run("common", func(t *ftt.Test) {
 			t.Run("tree not configured", func(t *ftt.Test) {
 				allowed, message, err := hasAccess(ctx, "some-tree", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("tree has not been configured"))
 			})
 			t.Run("default acl anonymous should not have access", func(t *ftt.Test) {
 				ctx = FakeAuth().Anonymous().SetInContext(ctx)
 				allowed, message, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("please log in for access"))
 			})
@@ -58,7 +58,7 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acl do not have access", func(t *ftt.Test) {
 				ctx = FakeAuth().SetInContext(ctx)
 				allowed, message, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-access\""))
 			})
@@ -66,7 +66,7 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acl have access", func(t *ftt.Test) {
 				ctx = FakeAuth().WithReadAccess().SetInContext(ctx)
 				allowed, _, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
@@ -74,9 +74,9 @@ func TestHasAccess(t *testing.T) {
 				testConfig.Trees[0].Projects = []string{}
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("projects in tree has not been configured"))
 			})
@@ -84,9 +84,9 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based permission denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -95,9 +95,9 @@ func TestHasAccess(t *testing.T) {
 				ctx = FakeAuth().WithPermissionInRealm(PermGetStatusLimited, "chromium:@project").SetInContext(ctx)
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, _, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
@@ -106,9 +106,9 @@ func TestHasAccess(t *testing.T) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				testConfig.Trees[0].Subrealm = "subrealm"
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -118,9 +118,9 @@ func TestHasAccess(t *testing.T) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				testConfig.Trees[0].Subrealm = "subrealm"
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, _, err := hasAccess(ctx, "chromium", "luci-tree-status-access", PermGetStatusLimited)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 		})
@@ -128,7 +128,7 @@ func TestHasAccess(t *testing.T) {
 		t.Run("has get status limited permission", func(t *ftt.Test) {
 			t.Run("default acls, denied", func(t *ftt.Test) {
 				allowed, message, err := HasGetStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-access\""))
 			})
@@ -136,16 +136,16 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acls, allowed", func(t *ftt.Test) {
 				ctx = FakeAuth().WithReadAccess().SetInContext(ctx)
 				allowed, _, err := HasGetStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
 			t.Run("realm-based acls, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := HasGetStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -153,10 +153,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, allowed", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermGetStatusLimited, "chromium:@project").SetInContext(ctx)
 				allowed, _, err := HasGetStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 		})
@@ -164,7 +164,7 @@ func TestHasAccess(t *testing.T) {
 		t.Run("has list status limited permission", func(t *ftt.Test) {
 			t.Run("default acls, denied", func(t *ftt.Test) {
 				allowed, message, err := HasListStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-access\""))
 			})
@@ -172,16 +172,16 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acls, allowed", func(t *ftt.Test) {
 				ctx = FakeAuth().WithReadAccess().SetInContext(ctx)
 				allowed, _, err := HasListStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
 			t.Run("realm-based acls, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := HasListStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -189,10 +189,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, allowed", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermListStatusLimited, "chromium:@project").SetInContext(ctx)
 				allowed, _, err := HasListStatusLimitedPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 		})
@@ -200,7 +200,7 @@ func TestHasAccess(t *testing.T) {
 		t.Run("has get status permission", func(t *ftt.Test) {
 			t.Run("default acls, denied", func(t *ftt.Test) {
 				allowed, message, err := HasGetStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-audit-access\""))
 			})
@@ -208,16 +208,16 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acls, allowed", func(t *ftt.Test) {
 				ctx = FakeAuth().WithAuditAccess().SetInContext(ctx)
 				allowed, _, err := HasGetStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
 			t.Run("realm-based acls, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := HasGetStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -225,10 +225,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, no audit access, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermGetStatus, "chromium:@project").SetInContext(ctx)
 				allowed, message, err := HasGetStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-audit-access\""))
 			})
@@ -236,10 +236,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, allowed", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermGetStatus, "chromium:@project").WithAuditAccess().SetInContext(ctx)
 				allowed, _, err := HasGetStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 		})
@@ -247,7 +247,7 @@ func TestHasAccess(t *testing.T) {
 		t.Run("has list status permission", func(t *ftt.Test) {
 			t.Run("default acls, denied", func(t *ftt.Test) {
 				allowed, message, err := HasListStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-audit-access\""))
 			})
@@ -255,16 +255,16 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acls, allowed", func(t *ftt.Test) {
 				ctx = FakeAuth().WithAuditAccess().SetInContext(ctx)
 				allowed, _, err := HasListStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
 			t.Run("realm-based acls, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := HasListStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -272,10 +272,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, no audit access, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermListStatus, "chromium:@project").SetInContext(ctx)
 				allowed, message, err := HasListStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-audit-access\""))
 			})
@@ -283,10 +283,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, allowed", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermListStatus, "chromium:@project").WithAuditAccess().SetInContext(ctx)
 				allowed, _, err := HasListStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 		})
@@ -294,7 +294,7 @@ func TestHasAccess(t *testing.T) {
 		t.Run("has create status permission", func(t *ftt.Test) {
 			t.Run("default acls, denied", func(t *ftt.Test) {
 				allowed, message, err := HasCreateStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-writers\""))
 			})
@@ -302,16 +302,16 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acls, allowed", func(t *ftt.Test) {
 				ctx = FakeAuth().WithWriteAccess().SetInContext(ctx)
 				allowed, _, err := HasCreateStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
 			t.Run("realm-based acls, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := HasCreateStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -319,10 +319,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, allowed", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermCreateStatus, "chromium:@project").SetInContext(ctx)
 				allowed, _, err := HasCreateStatusPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 		})
@@ -330,7 +330,7 @@ func TestHasAccess(t *testing.T) {
 		t.Run("has query trees permission", func(t *ftt.Test) {
 			t.Run("default acls, denied", func(t *ftt.Test) {
 				allowed, message, err := HasQueryTreesPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user is not a member of group \"luci-tree-status-access\""))
 			})
@@ -338,16 +338,16 @@ func TestHasAccess(t *testing.T) {
 			t.Run("default acls, allowed", func(t *ftt.Test) {
 				ctx = FakeAuth().WithReadAccess().SetInContext(ctx)
 				allowed, _, err := HasQueryTreesPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 
 			t.Run("realm-based acls, denied", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				allowed, message, err := HasQueryTreesPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeFalse)
 				assert.That(t, message, should.Equal("user does not have permission to perform this action"))
 			})
@@ -355,10 +355,10 @@ func TestHasAccess(t *testing.T) {
 			t.Run("realm-based acls, allowed", func(t *ftt.Test) {
 				testConfig.Trees[0].UseDefaultAcls = false
 				err := config.SetConfig(ctx, testConfig)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx = FakeAuth().WithPermissionInRealm(PermListTree, "chromium:@project").SetInContext(ctx)
 				allowed, _, err := HasQueryTreesPermission(ctx, "chromium")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, allowed, should.BeTrue)
 			})
 		})

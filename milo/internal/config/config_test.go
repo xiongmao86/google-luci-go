@@ -50,7 +50,7 @@ func TestConfig(t *testing.T) {
 				}
 				c = cfgclient.Use(c, memcfg.New(mockedConfigs))
 				rSettings, err := UpdateServiceConfig(c)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				settings := GetSettings(c)
 				assert.Loosely(t, rSettings, should.Resemble(settings))
 				assert.Loosely(t, settings.Buildbucket.Name, should.Equal("dev"))

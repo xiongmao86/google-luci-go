@@ -48,12 +48,12 @@ func TestInternalsServer(t *testing.T) {
 
 		t.Run("RefreshXSRFToken: OK", func(t *ftt.Test) {
 			goodTok, err := xsrf.Token(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := srv.RefreshXSRFToken(ctx, &internalspb.RefreshXSRFTokenRequest{
 				XsrfToken: goodTok,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, xsrf.Check(ctx, resp.XsrfToken), should.BeNil)
 		})

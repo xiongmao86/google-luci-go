@@ -43,7 +43,7 @@ func TestConfigureAuthService(t *testing.T) {
 		}))
 
 		info, err := GetLatestSnapshotInfo(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, info, should.Resemble(&SnapshotInfo{
 			AuthServiceURL: "http://auth-service",
 			Rev:            123,
@@ -53,7 +53,7 @@ func TestConfigureAuthService(t *testing.T) {
 		_, err = GetAuthDBSnapshot(ctx, "missing")
 		assert.Loosely(t, err, should.Equal(datastore.ErrNoSuchEntity))
 		snap, err := GetAuthDBSnapshot(ctx, info.GetSnapshotID())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, snap, should.Resemble(&protocol.AuthDB{
 			OauthClientId:     "client-id-for-rev-123",
 			OauthClientSecret: "secret",
@@ -77,7 +77,7 @@ func TestConfigureAuthService(t *testing.T) {
 		assert.Loosely(t, ConfigureAuthService(ctx, "http://base_url", "http://auth-service-2"), should.BeNil)
 
 		info, err := GetLatestSnapshotInfo(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, info, should.Resemble(&SnapshotInfo{
 			AuthServiceURL: "http://auth-service-2",
 			Rev:            123,
@@ -100,7 +100,7 @@ func TestConfigureAuthService(t *testing.T) {
 		assert.Loosely(t, ConfigureAuthService(ctx, "http://base_url", ""), should.BeNil)
 
 		info, err := GetLatestSnapshotInfo(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, info, should.BeNil)
 
 		assert.Loosely(t, srv.Calls, should.Resemble([]string{
@@ -119,7 +119,7 @@ func TestSyncAuthDB(t *testing.T) {
 		assert.Loosely(t, ConfigureAuthService(ctx, "http://base_url", "http://auth-service"), should.BeNil)
 
 		info, err := syncAuthDB(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, info, should.Resemble(&SnapshotInfo{
 			AuthServiceURL: "http://auth-service",
 			Rev:            123,
@@ -134,7 +134,7 @@ func TestSyncAuthDB(t *testing.T) {
 		srv.LatestRev = 456
 
 		info, err := syncAuthDB(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, info, should.Resemble(&SnapshotInfo{
 			AuthServiceURL: "http://auth-service",
 			Rev:            456,
@@ -150,7 +150,7 @@ func TestSharding(t *testing.T) {
 
 		t.Run("Shard+unshard", func(t *ftt.Test) {
 			shardIDs, err := shardAuthDB(ctx, "some-id", []byte("0123456789"), 3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, shardIDs, should.Resemble([]string{
 				"some-id:bf6aaaab7c143ca12ae448c69fb72bb4cf1b29154b9086a927a0a91ae334cdf7",
 				"some-id:da70dfa4d9f95ac979f921e8e623358236313f334afcd06cddf8a5621cf6a1e9",
@@ -160,7 +160,7 @@ func TestSharding(t *testing.T) {
 
 			t.Run("OK", func(t *ftt.Test) {
 				blob, err := unshardAuthDB(ctx, shardIDs)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(blob), should.Equal("0123456789"))
 			})
 
@@ -176,7 +176,7 @@ func TestSharding(t *testing.T) {
 
 			t.Run("OK", func(t *ftt.Test) {
 				blob, _, err := fetchDeflated(ctx, "some-id")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(blob), should.Equal("0123456789"))
 			})
 
@@ -193,7 +193,7 @@ func TestSharding(t *testing.T) {
 
 			t.Run("OK", func(t *ftt.Test) {
 				blob, _, err := fetchDeflated(ctx, "some-id")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(blob), should.Equal("0123456789"))
 			})
 

@@ -73,7 +73,7 @@ func TestTagGRPC(t *testing.T) {
 	ftt.Run("ParseLegacyBuilderID", t, func(t *ftt.Test) {
 		t.Run("For valid ID", func(t *ftt.Test) {
 			builderID, err := ParseLegacyBuilderID("buildbucket/luci.test project.test bucket/test builder")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, builderID, should.Resemble(&buildbucketpb.BuilderID{
 				Project: "test project",
 				Bucket:  "test bucket",
@@ -83,7 +83,7 @@ func TestTagGRPC(t *testing.T) {
 
 		t.Run("Allow '.' in builder ID", func(t *ftt.Test) {
 			builderID, err := ParseLegacyBuilderID("buildbucket/luci.test project.test bucket/test.builder")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, builderID, should.Resemble(&buildbucketpb.BuilderID{
 				Project: "test project",
 				Bucket:  "test bucket",
@@ -93,7 +93,7 @@ func TestTagGRPC(t *testing.T) {
 
 		t.Run("Allow '.' in bucket ID", func(t *ftt.Test) {
 			builderID, err := ParseLegacyBuilderID("buildbucket/luci.test project.test.bucket/test builder")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, builderID, should.Resemble(&buildbucketpb.BuilderID{
 				Project: "test project",
 				Bucket:  "test.bucket",
@@ -116,7 +116,7 @@ func TestTagGRPC(t *testing.T) {
 				Bucket:  "test bucket",
 				Builder: "test builder",
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("For invalid ID", func(t *ftt.Test) {
@@ -129,7 +129,7 @@ func TestTagGRPC(t *testing.T) {
 	ftt.Run("ParseBuildbucketBuildID", t, func(t *ftt.Test) {
 		t.Run("For valid build ID", func(t *ftt.Test) {
 			bid, err := ParseBuildbucketBuildID("buildbucket/123456")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bid, should.Equal(123456))
 		})
 
@@ -143,7 +143,7 @@ func TestTagGRPC(t *testing.T) {
 	ftt.Run("ParseLegacyBuildbucketBuildID", t, func(t *ftt.Test) {
 		t.Run("For valid build ID", func(t *ftt.Test) {
 			builderID, buildNum, err := ParseLegacyBuildbucketBuildID("buildbucket/luci.test project.test bucket/test builder/123456")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, builderID, should.Resemble(&buildbucketpb.BuilderID{
 				Project: "test project",
 				Bucket:  "test bucket",
@@ -154,7 +154,7 @@ func TestTagGRPC(t *testing.T) {
 
 		t.Run("Allow '.' in builder ID", func(t *ftt.Test) {
 			builderID, buildNum, err := ParseLegacyBuildbucketBuildID("buildbucket/luci.test project.test bucket/test.builder/123456")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, builderID, should.Resemble(&buildbucketpb.BuilderID{
 				Project: "test project",
 				Bucket:  "test bucket",
@@ -165,7 +165,7 @@ func TestTagGRPC(t *testing.T) {
 
 		t.Run("Allow '.' in bucket ID", func(t *ftt.Test) {
 			builderID, buildNum, err := ParseLegacyBuildbucketBuildID("buildbucket/luci.test project.test.bucket/test builder/123456")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, builderID, should.Resemble(&buildbucketpb.BuilderID{
 				Project: "test project",
 				Bucket:  "test.bucket",

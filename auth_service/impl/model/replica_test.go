@@ -111,7 +111,7 @@ func TestGetAllReplicas(t *testing.T) {
 			ctx := memory.Use(context.Background())
 
 			replicas, err := GetAllReplicas(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, replicas, should.BeEmpty)
 		})
 
@@ -130,7 +130,7 @@ func TestGetAllReplicas(t *testing.T) {
 
 			// Check all the replica states were returned, sorted by App ID.
 			replicas, err := GetAllReplicas(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, replicas, should.Resemble([]*AuthReplicaState{
 				testReplicaState(ctx, "dev~appA", 4),
 				testReplicaState(ctx, "dev~appB", 5),
@@ -152,7 +152,7 @@ func TestGetAllStaleReplicas(t *testing.T) {
 			ctx := memory.Use(context.Background())
 
 			replicas, err := GetAllStaleReplicas(ctx, 1000)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, replicas, should.BeEmpty)
 		})
 
@@ -172,7 +172,7 @@ func TestGetAllStaleReplicas(t *testing.T) {
 			// Check the replicas returned were limited to stale ones, and are
 			// in ascending order of the app ID.
 			replicas, err := GetAllStaleReplicas(ctx, 4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, replicas, should.Resemble([]*AuthReplicaState{
 				testReplicaState(ctx, "dev~appC", 3),
 				testReplicaState(ctx, "dev~appD", 2),
@@ -199,7 +199,7 @@ func TestGetAuthReplicaState(t *testing.T) {
 		assert.Loosely(t, datastore.Put(ctx, r), should.BeNil)
 
 		actual, err := getAuthReplicaState(ctx, replicaStateKey(ctx, "dev~appA"))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Resemble(r))
 	})
 }
@@ -233,7 +233,7 @@ func TestUpdateReplicaStateOnSuccess(t *testing.T) {
 
 			storedRev, err := updateReplicaStateOnSuccess(ctx, testAppID,
 				started, finished, currentRevision, authCodeVersion)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, storedRev, should.Equal(1001))
 
 			// Check the replica state was updated.
@@ -290,7 +290,7 @@ func TestUpdateReplicaStateOnFail(t *testing.T) {
 
 			storedRev, err := updateReplicaStateOnFail(ctx, testAppID,
 				oldReplicaRev, started, finished, pushErr)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, storedRev, should.Equal(advancedRev))
 
 			// Check the replica state was unchanged.
@@ -310,7 +310,7 @@ func TestUpdateReplicaStateOnFail(t *testing.T) {
 
 			storedRev, err := updateReplicaStateOnFail(ctx, testAppID,
 				oldReplicaRev, started, finished, pushErr)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, storedRev, should.Equal(oldReplicaRev))
 
 			// Check the replica state was updated.

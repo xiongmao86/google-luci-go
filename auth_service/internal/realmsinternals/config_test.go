@@ -65,7 +65,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -105,7 +105,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -153,7 +153,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -239,7 +239,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -298,7 +298,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -379,7 +379,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -493,7 +493,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -558,7 +558,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -627,7 +627,7 @@ func TestRealmsExpansion(t *testing.T) {
 				},
 			}
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -726,7 +726,7 @@ func TestRealmsExpansion(t *testing.T) {
 				},
 			}
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -764,7 +764,7 @@ func TestRealmsExpansion(t *testing.T) {
 				},
 			}
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 
@@ -829,7 +829,7 @@ func TestRealmsExpansion(t *testing.T) {
 					},
 				},
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.Resemble(expectedRealms))
 		})
 	})
@@ -844,7 +844,7 @@ func TestFetchLatestRealmsConfigs(t *testing.T) {
 		ctx = cfgclient.Use(ctx, testConfigClient)
 
 		latestConfigs, err := FetchLatestRealmsConfigs(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, latestConfigs, should.Resemble(
 			testConfigClient.GetExpectedConfigsForTest(ctx)))
 	})

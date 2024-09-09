@@ -32,33 +32,33 @@ func TestToJSONProperty(t *testing.T) {
 
 	ftt.Run("With a value", t, func(t *ftt.Test) {
 		p, err := ToJSONProperty(map[string]string{"a": "b"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Type(), should.Equal(datastore.PTString))
 		assert.Loosely(t, p.Value().(string), should.Equal(`{"a":"b"}`))
 	})
 
 	ftt.Run("With empty map", t, func(t *ftt.Test) {
 		p, err := ToJSONProperty(map[string]string{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Type(), should.Equal(datastore.PTNull))
 	})
 
 	ftt.Run("With empty list", t, func(t *ftt.Test) {
 		p, err := ToJSONProperty([]string{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Type(), should.Equal(datastore.PTNull))
 	})
 
 	ftt.Run("With nil", t, func(t *ftt.Test) {
 		p, err := ToJSONProperty(nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Type(), should.Equal(datastore.PTNull))
 	})
 
 	ftt.Run("With typed nil", t, func(t *ftt.Test) {
 		var m map[string]string
 		p, err := ToJSONProperty(m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Type(), should.Equal(datastore.PTNull))
 	})
 }

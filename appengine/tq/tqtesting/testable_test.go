@@ -195,7 +195,7 @@ func TestRunSimulation(t *testing.T) {
 			addTask(ctx, 1, 0, "")
 
 			executed, pending, err := tst.RunSimulation(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(pending), should.BeZero)
 
 			// Task executed in correct sequence and duplicated task is skipped.
@@ -210,7 +210,7 @@ func TestRunSimulation(t *testing.T) {
 			executed, pending, err := tst.RunSimulation(ctx, &SimulationParams{
 				Deadline: epoch.Add(2500 * time.Millisecond),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// The last task is still pending.
 			assert.Loosely(t, toIndexes(pending), should.Resemble([]int64{6}))
@@ -228,7 +228,7 @@ func TestRunSimulation(t *testing.T) {
 					return toIndex(t) == 5
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// The task we stopped before is still pending.
 			assert.Loosely(t, toIndexes(pending), should.Resemble([]int64{5}))
@@ -246,7 +246,7 @@ func TestRunSimulation(t *testing.T) {
 					return toIndex(t) == 5
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// The next task is the one submitted by the task we stopped at.
 			assert.Loosely(t, toIndexes(pending), should.Resemble([]int64{6}))
@@ -295,7 +295,7 @@ func TestRunSimulation(t *testing.T) {
 						return nil
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(executed), should.Equal(7)) // executed all tasks + 1 bad, see "happy path"
 				assert.Loosely(t, len(pending), should.BeZero)
 				assert.Loosely(t, unknown, should.Resemble([]*taskqueue.Task{&unknownTask}))

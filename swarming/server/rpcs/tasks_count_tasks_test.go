@@ -110,7 +110,7 @@ func TestCountTasks(t *testing.T) {
 				End:   endTS,
 				Tags:  []string{"pool:visible-pool1|visible-pool2"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Listing visible and invisible pool: permission denied", func(t *ftt.Test) {
@@ -128,7 +128,7 @@ func TestCountTasks(t *testing.T) {
 				End:   endTS,
 				Tags:  []string{"pool:visible-pool1|hidden-pool1"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Listing all pools as non-admin: permission denied", func(t *ftt.Test) {
@@ -144,7 +144,7 @@ func TestCountTasks(t *testing.T) {
 				Start: startTS,
 				End:   endTS,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 
@@ -158,7 +158,7 @@ func TestCountTasks(t *testing.T) {
 				End:   endRange,
 				Tags:  tags,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Now, should.NotBeNil)
 			return int(resp.Count)
 		}

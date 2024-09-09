@@ -64,7 +64,7 @@ func TestError(t *testing.T) {
 
 		var err error
 		AttachDetails(&err, d)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = errors.New("blah", Auth)
 		AttachDetails(&err, d)

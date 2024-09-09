@@ -61,7 +61,7 @@ func TestExpand(t *testing.T) {
 	ftt.Run("Expand works", t, func(t *ftt.Test) {
 		call := func(s string) []string {
 			out, err := Expand(s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return out
 		}
 

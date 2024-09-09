@@ -69,13 +69,13 @@ func TestIsAuthorizedReader(t *testing.T) {
 
 		t.Run("true for authorized user", func(t *ftt.Test) {
 			authorized, err := IsAuthorizedReader(ctx, "someone@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authorized, should.BeTrue)
 		})
 
 		t.Run("false for not authorized user", func(t *ftt.Test) {
 			authorized, err := IsAuthorizedReader(ctx, "somebody@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authorized, should.BeFalse)
 		})
 	})
@@ -89,7 +89,7 @@ func TestGetAuthorizedEmails(t *testing.T) {
 
 		// No readers.
 		readers, err := GetAuthorizedEmails(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, readers, should.BeEmpty)
 
 		// A couple of readers.
@@ -98,7 +98,7 @@ func TestGetAuthorizedEmails(t *testing.T) {
 			testReader(ctx, "eve@example.com"),
 		), should.BeNil)
 		readers, err = GetAuthorizedEmails(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, readers, should.Match(
 			stringset.NewFromSlice("eve@example.com", "adam@example.com")))
 	})
@@ -247,7 +247,7 @@ func TestRevokeStaleReaderAccess(t *testing.T) {
 			testReader(ctx, "someone@example.com"),
 			testReader(ctx, "somebody@example.com"),
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// The group name for trusted accounts that are eligible to be
 		// readers.

@@ -90,7 +90,7 @@ func TestReservationServer(t *testing.T) {
 		}
 
 		taskReqKey, err := model.TaskIDToRequestKey(ctx, enqueueTask.Payload.TaskId)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		taskToRun := &model.TaskToRun{
 			Key: model.TaskToRunKey(ctx, taskReqKey,
 				enqueueTask.Payload.TaskToRunShard,
@@ -102,7 +102,7 @@ func TestReservationServer(t *testing.T) {
 
 		t.Run("handleEnqueueRBETask ok", func(t *ftt.Test) {
 			err := srv.handleEnqueueRBETask(ctx, enqueueTask)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedPayload, _ := anypb.New(&internalspb.TaskPayload{
 				ReservationId:  rbeReservation,
@@ -135,7 +135,7 @@ func TestReservationServer(t *testing.T) {
 			assert.Loosely(t, datastore.Delete(ctx, datastore.KeyForObj(ctx, taskToRun)), should.BeNil)
 
 			err := srv.handleEnqueueRBETask(ctx, enqueueTask)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Didn't call RBE.
 			assert.Loosely(t, rbe.reservation, should.BeNil)
@@ -146,7 +146,7 @@ func TestReservationServer(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, taskToRun), should.BeNil)
 
 			err := srv.handleEnqueueRBETask(ctx, enqueueTask)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Didn't call RBE.
 			assert.Loosely(t, rbe.reservation, should.BeNil)
@@ -162,7 +162,7 @@ func TestReservationServer(t *testing.T) {
 		t.Run("handleEnqueueRBETask already exists", func(t *ftt.Test) {
 			rbe.errCreate = status.Errorf(codes.AlreadyExists, "boom")
 			err := srv.handleEnqueueRBETask(ctx, enqueueTask)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("handleEnqueueRBETask fatal error", func(t *ftt.Test) {
@@ -215,7 +215,7 @@ func TestReservationServer(t *testing.T) {
 				RbeInstance:   rbeInstance,
 				ReservationId: rbeReservation,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rbe.lastCancel, should.Resemble(&remoteworkers.CancelReservationRequest{
 				Name:   fmt.Sprintf("%s/reservations/%s", rbeInstance, rbeReservation),
 				Intent: remoteworkers.CancelReservationIntent_ANY,

@@ -33,7 +33,7 @@ func TestMustNamespace(t *testing.T) {
 		assert.Loosely(t, info.FullyQualifiedAppID(c), should.Equal("dev~app-id"))
 		assert.Loosely(t, info.RequestID(c), should.Equal("test-request-id"))
 		sa, err := info.ServiceAccount(c)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sa, should.Equal("gae_service_account@example.com"))
 
 		// Setting to "override" applies to initial context.

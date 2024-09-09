@@ -31,6 +31,7 @@ package assert
 import (
 	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/comparison"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 // That will compare `actual` using `compare(actual)`.
@@ -62,5 +63,17 @@ func Loosely[T any](t truth.TestingTB, actual any, compare comparison.Func[T], o
 		t.Helper()
 		truth.Report(t, "assert.Loosely", summary)
 		t.FailNow()
+	}
+}
+
+// NoErr is a useful shortcut for checking that errors are nil.
+//
+// Exactly equivalent to:
+//
+//	assert.NoErr(t, err)
+func NoErr(t truth.TestingTB, err error) {
+	if err != nil { // avoid walking the stack in the happy path
+		t.Helper()
+		That(t, err, should.ErrLike(nil))
 	}
 }

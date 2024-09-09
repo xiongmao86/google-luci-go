@@ -42,7 +42,7 @@ func TestCIPDExport(t *testing.T) {
 			ServiceURL: "http://something",
 		}
 		a, err := g.Generate(ctx, plats)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		cipd := testutils.Assert[*core.Action_Cipd](t, a.Spec)
 		assert.Loosely(t, cipd.Cipd.EnsureFile, should.Equal("infra/3pp/tools/git  version:2@2.36.1.chromium.8\n"))

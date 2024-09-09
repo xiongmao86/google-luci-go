@@ -95,7 +95,7 @@ func TestQueryRecentBuilds(t *testing.T) {
 		}
 
 		err := datastore.Put(ctx, builds)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run(`get all recent builds`, func(t *ftt.Test) {
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -112,7 +112,7 @@ func TestQueryRecentBuilds(t *testing.T) {
 				Builder:  builder1,
 				PageSize: 2,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builds, should.Resemble([]*buildbucketpb.Build{
 				{
 					Builder:    builder1,
@@ -134,7 +134,7 @@ func TestQueryRecentBuilds(t *testing.T) {
 				PageSize:  2,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builds, should.Resemble([]*buildbucketpb.Build{
 				{
 					Builder:    builder1,
@@ -198,7 +198,7 @@ func TestValidatesQueryRecentBuildsRequest(t *testing.T) {
 					Builder: "fake_builder1",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

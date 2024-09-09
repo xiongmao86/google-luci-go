@@ -25,7 +25,7 @@ import (
 func TestIdentity(t *testing.T) {
 	ftt.Run("MakeIdentity works", t, func(t *ftt.Test) {
 		id, err := MakeIdentity("anonymous:anonymous")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, id, should.Equal(Identity("anonymous:anonymous")))
 		assert.Loosely(t, id.Kind(), should.Equal(Anonymous))
 		assert.Loosely(t, id.Value(), should.Equal("anonymous"))

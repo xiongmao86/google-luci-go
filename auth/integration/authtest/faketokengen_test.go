@@ -44,7 +44,7 @@ func TestFakeTokenGenerator(t *testing.T) {
 			DefaultAccountID: "authtest",
 		}
 		la, err := srv.Start(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Cleanup(func() { srv.Stop(ctx) })
 		ctx = lucictx.SetLocalAuth(ctx, la)
 
@@ -55,11 +55,11 @@ func TestFakeTokenGenerator(t *testing.T) {
 				})
 
 				email, err := auth.GetEmail()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, email, should.Equal(DefaultFakeEmail))
 
 				tok, err := auth.GetAccessToken(time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, tok.AccessToken, should.Equal(fmt.Sprintf("fake_token_%d", idx)))
 
 				// Expiry is rounded to integer number of seconds, since that's the
@@ -81,11 +81,11 @@ func TestFakeTokenGenerator(t *testing.T) {
 				})
 
 				email, err := auth.GetEmail()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, email, should.Equal(DefaultFakeEmail))
 
 				tok, err := auth.GetAccessToken(time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, tok.AccessToken, should.Equal(fmt.Sprintf("fake_token_%d", idx)))
 
 				// Expiry is rounded to integer number of seconds, since that's the

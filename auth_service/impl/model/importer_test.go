@@ -88,7 +88,7 @@ func TestGroupImporterConfigModel(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, groupCfg), should.BeNil)
 
 			actual, err := GetGroupImporterConfig(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Match(groupCfg))
 		})
 
@@ -120,9 +120,9 @@ func TestGroupImporterConfigModel(t *testing.T) {
 				assert.Loosely(t, updateGroupImporterConfig(ctx, testConfig, testMeta, false), should.BeNil)
 
 				stored, err := GetGroupImporterConfig(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				actual, err := stored.ToProto()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual, should.Match(testConfig))
 
 				t.Run("updating works", func(t *ftt.Test) {
@@ -132,10 +132,10 @@ func TestGroupImporterConfigModel(t *testing.T) {
 						assert.Loosely(t, updateGroupImporterConfig(ctx, testConfig, testMeta, false), should.BeNil)
 
 						stored, err := GetGroupImporterConfig(ctx)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, stored.ModifiedTS, should.Equal(testCreatedTS))
 						actual, err := stored.ToProto()
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, actual, should.Match(testConfig))
 					})
 
@@ -159,10 +159,10 @@ func TestGroupImporterConfigModel(t *testing.T) {
 						assert.Loosely(t, updateGroupImporterConfig(ctx, otherConfig, otherMeta, false), should.BeNil)
 
 						stored, err := GetGroupImporterConfig(ctx)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, stored.ModifiedTS, should.Equal(testModifiedTS))
 						actual, err := stored.ToProto()
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, actual, should.Match(otherConfig))
 					})
 
@@ -186,10 +186,10 @@ func TestGroupImporterConfigModel(t *testing.T) {
 						assert.Loosely(t, updateGroupImporterConfig(ctx, otherConfig, otherMeta, true), should.BeNil)
 
 						stored, err := GetGroupImporterConfig(ctx)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, stored.ModifiedTS, should.Equal(testCreatedTS))
 						actual, err := stored.ToProto()
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, actual, should.Match(testConfig))
 					})
 				})
@@ -208,7 +208,7 @@ func TestLoadGroupFile(t *testing.T) {
 			aIdent, _ := identity.MakeIdentity(fmt.Sprintf("user:a@%s", testDomain))
 			bIdent, _ := identity.MakeIdentity(fmt.Sprintf("user:b@%s", testDomain))
 			actual, err := loadGroupFile(body, testDomain)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Match([]identity.Identity{
 				aIdent,
 				bIdent,
@@ -217,7 +217,7 @@ func TestLoadGroupFile(t *testing.T) {
 		t.Run("Handles temporary accounts", func(t *ftt.Test) {
 			cIdent, _ := identity.MakeIdentity("user:c@test")
 			actual, err := loadGroupFile("c%test@gtempaccount.com", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Match([]identity.Identity{
 				cIdent,
 			}))
@@ -244,7 +244,7 @@ func TestExtractTarArchive(t *testing.T) {
 		}
 		bundle := testsupport.BuildTargz(expected)
 		entries, err := extractTarArchive(bytes.NewReader(bundle))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, entries, should.Match(expected))
 	})
 }
@@ -274,7 +274,7 @@ func TestLoadTarball(t *testing.T) {
 				"InvalidSystem/group-valid": []byte("a\nb"),
 			})
 			m, err := loadTarball(ctx, bytes.NewReader(bundle), "example.com", []string{"ldap", "InvalidSystem"}, []string{"ldap/group-a", "ldap/group-b", "InvalidSystem/group-valid"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
 			bIdent, _ := identity.MakeIdentity("user:b@example.com")
 			assert.Loosely(t, m, should.Match(map[string]GroupBundle{
@@ -371,7 +371,7 @@ func TestIngestTarball(t *testing.T) {
 				assert.Loosely(t, datastore.Put(ctx, g), should.BeNil)
 
 				updatedGroups, revision, err := IngestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal(1))
 				assert.Loosely(t, updatedGroups, should.Match([]string{
 					"tst/group-a",
@@ -438,23 +438,23 @@ func TestImportBundles(t *testing.T) {
 				eGroupA := testExternalAuthGroup(ctx, "ext/group-a", modifier, []string{string(aIdent)}, testModifiedTS)
 
 				updatedGroups, revision, err := importBundles(ctx, bundles, callerIdent, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(baseGroupBundles))
 				assert.Loosely(t, revision, should.Equal(1))
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 
 				// Check each group was created as expected.
 				groupA, err := GetAuthGroup(ctx, sGroupA.ID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, groupA, should.Match(sGroupA))
 				groupB, err := GetAuthGroup(ctx, sGroupB.ID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, groupB, should.Match(sGroupB))
 				groupC, err := GetAuthGroup(ctx, sGroupC.ID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, groupC, should.Match(sGroupC))
 				groupAe, err := GetAuthGroup(ctx, eGroupA.ID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, groupAe, should.Match(eGroupA))
 			})
 
@@ -464,7 +464,7 @@ func TestImportBundles(t *testing.T) {
 				assert.Loosely(t, datastore.Put(ctx, g, testAuthReplicationState(ctx, 1)), should.BeNil)
 
 				updatedGroups, revision, err := importBundles(ctx, bundles, callerIdent, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(baseGroupBundles))
 				assert.Loosely(t, revision, should.Equal(2))
 
@@ -477,7 +477,7 @@ func TestImportBundles(t *testing.T) {
 					AuthDBPrevRev: 1,
 				}
 				actual, err := GetAuthGroup(ctx, sGroupA.ID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual, should.Match(sGroupA))
 			})
 
@@ -487,7 +487,7 @@ func TestImportBundles(t *testing.T) {
 				assert.Loosely(t, datastore.Put(ctx, g, testAuthReplicationState(ctx, 1)), should.BeNil)
 
 				updatedGroups, revision, err := importBundles(ctx, bundles, callerIdent, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(append(baseGroupBundles, "sys/group-d")))
 				assert.Loosely(t, revision, should.Equal(2))
 
@@ -503,24 +503,24 @@ func TestImportBundles(t *testing.T) {
 				assert.Loosely(t, datastore.Put(ctx, g, superGroup, testAuthReplicationState(ctx, 1)), should.BeNil)
 
 				updatedGroups, revision, err := importBundles(ctx, bundles, callerIdent, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(append(baseGroupBundles, "sys/group-e")))
 				assert.Loosely(t, revision, should.Equal(2))
 
 				actual, err := GetAuthGroup(ctx, g.ID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual.Members, should.BeEmpty)
 			})
 
 			t.Run("Large groups", func(t *ftt.Test) {
 				bundle, groupsBundled := makeGroupBundle("test", 400)
 				updatedGroups, rev, err := importBundles(ctx, bundle, callerIdent, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(groupsBundled))
 				assert.Loosely(t, rev, should.Equal(2))
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				groups, err := GetAllAuthGroups(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, groups, should.HaveLength(401))
 			})
 
@@ -529,7 +529,7 @@ func TestImportBundles(t *testing.T) {
 				updatedGroups, rev, err := importBundles(ctx, bundle, callerIdent, func() {
 					assert.Loosely(t, datastore.Put(ctx, testAuthReplicationState(ctx, 3)), should.BeNil)
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(groupsBundled))
 				assert.Loosely(t, rev, should.Equal(5))
 			})
@@ -537,12 +537,12 @@ func TestImportBundles(t *testing.T) {
 			t.Run("Large put Large delete", func(t *ftt.Test) {
 				bundle, groupsBundledTest := makeGroupBundle("test", 1000)
 				updatedGroups, rev, err := importBundles(ctx, bundle, callerIdent, func() {})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(groupsBundledTest))
 				assert.Loosely(t, rev, should.Equal(5))
 				bundle, groupsBundled := makeGroupBundle("example", 400)
 				updatedGroups, rev, err = importBundles(ctx, bundle, callerIdent, func() {})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(groupsBundled))
 				assert.Loosely(t, rev, should.Equal(7))
 
@@ -550,7 +550,7 @@ func TestImportBundles(t *testing.T) {
 				bundle["test"] = GroupBundle{}
 				groupsBundled = append(groupsBundled, groupsBundledTest...)
 				updatedGroups, rev, err = importBundles(ctx, bundle, callerIdent, func() {})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				sort.Strings(groupsBundled)
 				assert.Loosely(t, updatedGroups, should.Match(groupsBundled))
 				assert.Loosely(t, rev, should.Equal(15))
@@ -563,7 +563,7 @@ func TestImportBundles(t *testing.T) {
 			t.Run("150 put 150 del", func(t *ftt.Test) {
 				bundle, groupsBundledTest := makeGroupBundle("test", 150)
 				updatedGroups, rev, err := importBundles(ctx, bundle, callerIdent, func() {})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(groupsBundledTest))
 				assert.Loosely(t, rev, should.Equal(1))
 				bundle, groupsBundled := makeGroupBundle("tst", 150)
@@ -571,7 +571,7 @@ func TestImportBundles(t *testing.T) {
 				groupsBundled = append(groupsBundled, groupsBundledTest...)
 				sort.Strings(groupsBundled)
 				updatedGroups, rev, err = importBundles(ctx, bundle, callerIdent, func() {})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, updatedGroups, should.Match(groupsBundled))
 				assert.Loosely(t, rev, should.Equal(3))
 			})

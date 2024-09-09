@@ -39,7 +39,7 @@ func TestAccountsServer(t *testing.T) {
 
 		t.Run("GetSelf anonymous", func(t *ftt.Test) {
 			resp, err := srv.GetSelf(ctx, &emptypb.Empty{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&rpcpb.SelfInfo{
 				Identity: "anonymous:anonymous",
 				Ip:       "127.0.0.1",
@@ -52,7 +52,7 @@ func TestAccountsServer(t *testing.T) {
 				PeerIPOverride: net.ParseIP("192.168.0.1"),
 			})
 			resp, err := srv.GetSelf(ctx, &emptypb.Empty{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&rpcpb.SelfInfo{
 				Identity: "user:someone@example.com",
 				Ip:       "192.168.0.1",

@@ -106,7 +106,7 @@ func TestMutateACLs(t *testing.T) {
 			{Action: GrantRole, Role: "OWNER", Principal: "group:b"},
 			{Action: RevokeRole, Role: "READER", Principal: "group:a"},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, dirty, should.BeTrue)
 		assert.Loosely(t, meta, should.Resemble(api.PrefixMetadata{
 			Acls: []*api.PrefixMetadata_ACL{
@@ -120,7 +120,7 @@ func TestMutateACLs(t *testing.T) {
 		dirty, err := mutateACLs(&meta, []PackageACLChange{
 			{Action: GrantRole, Role: "READER", Principal: "group:a"},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, dirty, should.BeFalse)
 		assert.Loosely(t, meta, should.Resemble(original()))
 	})

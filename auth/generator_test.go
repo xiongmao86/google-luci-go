@@ -42,23 +42,23 @@ func TestTokenGenerator(t *testing.T) {
 
 		t.Run("GenerateOAuthToken", func(t *ftt.Test) {
 			tok, err := gen.GenerateOAuthToken(ctx, []string{"b", "a"}, time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tok, should.NotBeNil)
 			assert.Loosely(t, tok.AccessToken, should.Equal("some minted access token"))
 
 			tok, err = gen.GenerateOAuthToken(ctx, []string{"a", "b"}, time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tok, should.NotBeNil)
 
 			email, err := gen.GetEmail()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, email, should.Equal("some-email-minttoken@example.com"))
 
 			// Created only one authenticator.
 			assert.Loosely(t, gen.authenticators, should.HaveLength(1))
 
 			tok, err = gen.GenerateOAuthToken(ctx, []string{"a"}, time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tok, should.NotBeNil)
 
 			// Created one more.
@@ -69,23 +69,23 @@ func TestTokenGenerator(t *testing.T) {
 			provider.useIDTokens = true
 
 			tok, err := gen.GenerateIDToken(ctx, "aud_1", time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tok, should.NotBeNil)
 			assert.Loosely(t, tok.AccessToken, should.Equal("some minted ID token"))
 
 			tok, err = gen.GenerateIDToken(ctx, "aud_1", time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tok, should.NotBeNil)
 
 			email, err := gen.GetEmail()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, email, should.Equal("some-email-minttoken@example.com"))
 
 			// Created only one authenticator.
 			assert.Loosely(t, gen.authenticators, should.HaveLength(1))
 
 			tok, err = gen.GenerateIDToken(ctx, "aud_2", time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tok, should.NotBeNil)
 
 			// Created one more.
@@ -94,7 +94,7 @@ func TestTokenGenerator(t *testing.T) {
 
 		t.Run("GetEmail", func(t *ftt.Test) {
 			email, err := gen.GetEmail()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, email, should.Equal("some-email-minttoken@example.com"))
 		})
 	})

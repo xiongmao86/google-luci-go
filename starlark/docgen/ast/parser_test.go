@@ -126,7 +126,7 @@ func TestParseModule(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		mod, err := ParseModule("mod.star", goodInput, func(s string) (string, error) { return s, nil })
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		buf := strings.Builder{}
 		dumpTree(mod, &buf, "")
 		assert.Loosely(t, buf.String(), should.Equal(expectedDumpOutput))

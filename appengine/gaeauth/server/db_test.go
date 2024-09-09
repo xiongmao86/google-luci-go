@@ -34,7 +34,7 @@ func TestGetAuthDB(t *testing.T) {
 	ftt.Run("Unconfigured", t, func(t *ftt.Test) {
 		ctx := gaetesting.TestingContext()
 		authDB, err := GetAuthDB(ctx, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, authDB, should.HaveType[authdb.DevServerDB])
 	})
 
@@ -43,17 +43,17 @@ func TestGetAuthDB(t *testing.T) {
 
 		bumpAuthDB(ctx, 123)
 		authDB, err := GetAuthDB(ctx, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, authDB, should.HaveType[*authdb.SnapshotDB])
 		assert.Loosely(t, authDB.(*authdb.SnapshotDB).Rev, should.Equal(123))
 
 		newOne, err := GetAuthDB(ctx, authDB)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, newOne, should.Equal(authDB)) // exact same pointer
 
 		bumpAuthDB(ctx, 124)
 		anotherOne, err := GetAuthDB(ctx, authDB)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, anotherOne, should.HaveType[*authdb.SnapshotDB])
 		assert.Loosely(t, anotherOne.(*authdb.SnapshotDB).Rev, should.Equal(124))
 	})

@@ -42,7 +42,7 @@ import (
 
 func mkSymlink(t testing.TB, target string, link string) {
 	err := os.Symlink(target, link)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 }
 
 func withMemLogger() context.Context {
@@ -70,21 +70,21 @@ func TestUtilities(t *testing.T) {
 		touch := func(rel string) {
 			abs := filepath.Join(tempDir, filepath.FromSlash(rel))
 			err := os.MkdirAll(filepath.Dir(abs), 0777)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			f, err := os.Create(abs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			f.Close()
 		}
 		ensureLink := func(symlinkRel string, target string) {
 			err := os.Symlink(target, filepath.Join(tempDir, symlinkRel))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		t.Run("scanPackageDir works with empty dir", func(t *ftt.Test) {
 			err := os.Mkdir(filepath.Join(tempDir, "dir"), 0777)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			files, err := scanPackageDir(ctx, filepath.Join(tempDir, "dir"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(files), should.BeZero)
 		})
 
@@ -98,7 +98,7 @@ func TestUtilities(t *testing.T) {
 
 			runScanPackageDir := func() sort.StringSlice {
 				files, err := scanPackageDir(ctx, filepath.Join(tempDir, "dir"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				names := sort.StringSlice{}
 				for _, f := range files {
 					names = append(names, f.Name)
@@ -176,7 +176,7 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 		t.Run("DeployInstance new empty package instance", func(t *ftt.Test) {
 			inst := makeTestInstance("test/package", nil, pkg.InstallModeSymlink)
 			info, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, info, should.Resemble(inst.Pin()))
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -185,12 +185,12 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 				".cipd/tmp!",
 			}))
 			fInfo, err := os.Stat(filepath.Join(tempDir, ".cipd", "pkgs", "0"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fInfo.Mode(), should.Equal(os.FileMode(0755)|os.ModeDir))
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				info, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, info, should.Resemble(inst.Pin()))
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -213,7 +213,7 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 				fs.NewTestFile(".cipd/pkg/0/description.json", "{}", fs.TestFileOpts{}), // should be ignored
 			}, pkg.InstallModeSymlink)
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/some/executable*",
@@ -228,16 +228,16 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 			}))
 			// Ensure symlinks are actually traversable.
 			body, err := os.ReadFile(filepath.Join(tempDir, "some", "file", "path"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(body), should.Equal("data a"))
 			// Symlink to symlink is traversable too.
 			body, err = os.ReadFile(filepath.Join(tempDir, "some", "symlink"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(body), should.Equal("data b"))
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/some/executable*",
@@ -262,11 +262,11 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 
 				// Ensure symlinks are actually traversable.
 				body, err := os.ReadFile(filepath.Join(tempDir, "subdir", "some", "file", "path"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(body), should.Equal("data a"))
 				// Symlink to symlink is traversable too.
 				body, err = os.ReadFile(filepath.Join(tempDir, "subdir", "some", "symlink"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(body), should.Equal("data b"))
 			})
 		})
@@ -279,7 +279,7 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 				fs.NewTestFile(".cipd/pkg/0/description.json", "{}", fs.TestFileOpts{}), // should be ignored
 			}, pkg.InstallModeSymlink)
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, pkg.InstallModeCopy, 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/_current:-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC",
@@ -291,16 +291,16 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 			}))
 			// Ensure symlinks are actually traversable.
 			body, err := os.ReadFile(filepath.Join(tempDir, "some", "file", "path"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(body), should.Equal("data a"))
 			// Symlink to symlink is traversable too.
 			body, err = os.ReadFile(filepath.Join(tempDir, "some", "symlink"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(body), should.Equal("data b"))
 			// manifest lists actual install mode
 			manifest, err := New(tempDir).(*deployerImpl).readManifest(
 				ctx, filepath.Join(tempDir, ".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, manifest.InstallMode, should.Equal(pkg.InstallModeSymlink))
 			assert.Loosely(t, manifest.ActualInstallMode, should.Equal(pkg.InstallModeCopy))
 		})
@@ -312,9 +312,9 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 				fs.NewTestSymlink("some/symlink", "executable"),
 			}, pkg.InstallModeSymlink)
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/some/executable*",
@@ -331,9 +331,9 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/some/executable*",
@@ -384,9 +384,9 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 			newPkg.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 
 			_, err := New(tempDir).DeployInstance(ctx, "", oldPkg, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", newPkg, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -409,9 +409,9 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", oldPkg, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", newPkg, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -466,9 +466,9 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 			pkg2.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 
 			_, err := New(tempDir).DeployInstance(ctx, "", pkg1, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", pkg2, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// TODO: Conflicting symlinks point to last installed package, it is not
 			// very deterministic.
@@ -494,9 +494,9 @@ func TestDeployInstanceSymlinkMode(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", pkg1, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", pkg2, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// TODO: Conflicting symlinks point to last installed package, it is not
 				// very deterministic.
@@ -555,7 +555,7 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 		t.Run("DeployInstance new empty package instance", func(t *ftt.Test) {
 			inst := makeTestInstance("test/package", nil, pkg.InstallModeCopy)
 			info, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, info, should.Resemble(inst.Pin()))
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -567,7 +567,7 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 			t.Run("in subdir", func(t *ftt.Test) {
 				inst := makeTestInstance("test/package", nil, pkg.InstallModeCopy)
 				info, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, info, should.Resemble(inst.Pin()))
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -590,7 +590,7 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 				fs.NewTestFile(".cipd/pkg/0/description.json", "{}", fs.TestFileOpts{}), // should be ignored
 			}, pkg.InstallModeCopy)
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/_current:-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC",
@@ -603,7 +603,7 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/_current:-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC",
@@ -629,9 +629,9 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 				fs.NewTestSymlink("some/symlink", "executable"),
 			}, pkg.InstallModeCopy)
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/_current:-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC",
@@ -645,9 +645,9 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "somedir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "somedir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/_current:-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC",
@@ -692,9 +692,9 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 			newPkg.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 
 			_, err := New(tempDir).DeployInstance(ctx, "", oldPkg, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", newPkg, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -711,9 +711,9 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", oldPkg, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", newPkg, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -756,9 +756,9 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 			pkg2.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 
 			_, err := New(tempDir).DeployInstance(ctx, "", pkg1, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", pkg2, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -776,9 +776,9 @@ func TestDeployInstanceCopyModePosix(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "somedir", pkg1, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "somedir", pkg2, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -823,7 +823,7 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 		t.Run("DeployInstance new empty package instance", func(t *ftt.Test) {
 			inst := makeTestInstance("test/package", nil, pkg.InstallModeCopy)
 			info, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, info, should.Resemble(inst.Pin()))
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -836,7 +836,7 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				info, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, info, should.Resemble(inst.Pin()))
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -862,7 +862,7 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 				fs.NewTestFile(".cipd/pkg/0/description.json", "{}", fs.TestFileOpts{}), // should be ignored
 			}, pkg.InstallModeCopy)
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/_current.txt",
@@ -876,7 +876,7 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/_current.txt",
@@ -903,9 +903,9 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 				fs.NewTestFile("some/executable", "data b", fs.TestFileOpts{Executable: true}),
 			}, pkg.InstallModeCopy)
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/_current.txt",
@@ -920,9 +920,9 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/_current.txt",
@@ -964,9 +964,9 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 			newPkg.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 
 			_, err := New(tempDir).DeployInstance(ctx, "", oldPkg, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", newPkg, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -983,9 +983,9 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", oldPkg, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", newPkg, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -1028,9 +1028,9 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 			pkg2.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 
 			_, err := New(tempDir).DeployInstance(ctx, "", pkg1, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "", pkg2, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -1052,9 +1052,9 @@ func TestDeployInstanceCopyModeWindows(t *testing.T) {
 
 			t.Run("in subdir", func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", pkg1, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", pkg2, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
@@ -1110,13 +1110,13 @@ func TestDeployInstanceSwitchingModes(t *testing.T) {
 			inst := makeTestInstance("test/package", files, pkg.InstallModeCopy)
 			inst.instanceID = "000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			inst = makeTestInstance("test/package", files, pkg.InstallModeSymlink)
 			inst.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 			_, err = New(tempDir).DeployInstance(ctx, "", inst, "", 0)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/some/executable*",
@@ -1134,13 +1134,13 @@ func TestDeployInstanceSwitchingModes(t *testing.T) {
 				inst := makeTestInstance("test/package", files, pkg.InstallModeCopy)
 				inst.instanceID = "000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				inst = makeTestInstance("test/package", files, pkg.InstallModeSymlink)
 				inst.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/some/executable*",
@@ -1169,13 +1169,13 @@ func TestDeployInstanceSwitchingModes(t *testing.T) {
 			inst := makeTestInstance("test/package", files, pkg.InstallModeSymlink)
 			inst.instanceID = "000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 			_, err := New(tempDir).DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			inst = makeTestInstance("test/package", files, pkg.InstallModeCopy)
 			inst.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 			_, err = New(tempDir).DeployInstance(ctx, "", inst, "", 0)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				".cipd/pkgs/0/_current:111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC",
@@ -1190,13 +1190,13 @@ func TestDeployInstanceSwitchingModes(t *testing.T) {
 				inst := makeTestInstance("test/package", files, pkg.InstallModeSymlink)
 				inst.instanceID = "000000000_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 				_, err := New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				inst = makeTestInstance("test/package", files, pkg.InstallModeCopy)
 				inst.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 				_, err = New(tempDir).DeployInstance(ctx, "subdir", inst, "", 0)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 					".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 					".cipd/pkgs/0/_current:111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC",
@@ -1239,9 +1239,9 @@ func TestDeployInstanceUpgradeFileToDir(t *testing.T) {
 		// Note: specifically use '/' even on Windows here, to make sure deployer
 		// guts do slash conversion correctly inside.
 		_, err := New(tempDir).DeployInstance(ctx, "sub/dir", oldPkg, "", 0)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = New(tempDir).DeployInstance(ctx, "sub/dir", newPkg, "", 0)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// The new file is deployed successfully.
 		assert.Loosely(t, readFile(t, tempDir, "sub/dir/some/path/file"), should.Equal("data new"))
@@ -1282,9 +1282,9 @@ func TestDeployInstanceDirAndSymlinkSwaps(t *testing.T) {
 
 			t.Run(fmt.Sprintf("Replace directory with symlink (subdir %q)", subDir), func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, subDir, pkgWithDir, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, subDir, pkgWithSym, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, scanDirAndSkipGuts(subDirAbsPath), should.Resemble([]string{
 					"some/another/a/b/file3",
@@ -1302,9 +1302,9 @@ func TestDeployInstanceDirAndSymlinkSwaps(t *testing.T) {
 
 			t.Run(fmt.Sprintf("Replace symlink with directory (subdir %q)", subDir), func(t *ftt.Test) {
 				_, err := New(tempDir).DeployInstance(ctx, subDir, pkgWithSym, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = New(tempDir).DeployInstance(ctx, subDir, pkgWithDir, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, scanDirAndSkipGuts(subDirAbsPath), should.Resemble([]string{
 					"some/path/a/b/file3",
@@ -1321,9 +1321,9 @@ func TestDeployInstanceDirAndSymlinkSwaps(t *testing.T) {
 
 		t.Run("Sub_lk is a symlink and it shouldn't be deleted", func(t *ftt.Test) {
 			caseSensitiveFS, err := New(tempDir).(*deployerImpl).fs.CaseSensitive()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = os.Mkdir(filepath.Join(tempDir, "sub"), 0777)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			linkName := "Sub_lk"
 			if !caseSensitiveFS {
@@ -1332,9 +1332,9 @@ func TestDeployInstanceDirAndSymlinkSwaps(t *testing.T) {
 			mkSymlink(t, filepath.Join(tempDir, "sub"), filepath.Join(tempDir, linkName))
 
 			_, err = New(tempDir).DeployInstance(ctx, "Sub_lk/dir", pkgWithSym, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = New(tempDir).DeployInstance(ctx, "Sub_lk/dir", pkgWithDir, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, scanDir(filepath.Join(tempDir, "sub", "dir")), should.Resemble([]string{
 				"some/path/a/b/file3",
@@ -1437,7 +1437,7 @@ func TestFindDeployed(t *testing.T) {
 
 		t.Run("FindDeployed works with empty dir", func(t *ftt.Test) {
 			out, err := New(tempDir).FindDeployed(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.BeNil)
 		})
 
@@ -1446,35 +1446,35 @@ func TestFindDeployed(t *testing.T) {
 
 			// Deploy a bunch of stuff.
 			_, err := d.DeployInstance(ctx, "", makeTestInstance("test/pkg/123", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = d.DeployInstance(ctx, "", makeTestInstance("test/pkg/456", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = d.DeployInstance(ctx, "", makeTestInstance("test/pkg", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = d.DeployInstance(ctx, "", makeTestInstance("test", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = d.DeployInstance(ctx, "subdir", makeTestInstance("test/pkg/123", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = d.DeployInstance(ctx, "subdir", makeTestInstance("test/pkg/456", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = d.DeployInstance(ctx, "subdir", makeTestInstance("test/pkg", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = d.DeployInstance(ctx, "subdir", makeTestInstance("test", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// including some broken packages
 			_, err = d.DeployInstance(ctx, "", makeTestInstance("broken", nil, pkg.InstallModeCopy), "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			if runtime.GOOS == "windows" {
 				err = os.Remove(filepath.Join(tempDir, fs.SiteServiceDir, "pkgs", "8", "_current.txt"))
 			} else {
 				err = os.Remove(filepath.Join(tempDir, fs.SiteServiceDir, "pkgs", "8", "_current"))
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify it is discoverable.
 			out, err := d.FindDeployed(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Resemble(PinSliceBySubdir{
 				"": PinSlice{
 					{"test", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
@@ -1501,9 +1501,9 @@ func TestRemoveDeployedCommon(t *testing.T) {
 
 		t.Run("RemoveDeployed works with missing package", func(t *ftt.Test) {
 			err := New(tempDir).RemoveDeployed(ctx, "", "package/path")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = New(tempDir).RemoveDeployed(ctx, "subdir", "package/path")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -1529,7 +1529,7 @@ func TestRemoveDeployedPosix(t *testing.T) {
 				fs.NewTestFile("some/executable1", "data b", fs.TestFileOpts{Executable: true}),
 			}, pkg.InstallModeCopy)
 			_, err := d.DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Deploy another instance (to remove it).
 			inst2 := makeTestInstance("test/package", []fs.File{
@@ -1539,11 +1539,11 @@ func TestRemoveDeployedPosix(t *testing.T) {
 				fs.NewTestSymlink("some/symlink", "executable"),
 			}, pkg.InstallModeCopy)
 			_, err = d.DeployInstance(ctx, "", inst2, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Now remove the second package.
 			err = d.RemoveDeployed(ctx, "", "test/package")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify the final state (only first package should survive).
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
@@ -1558,15 +1558,15 @@ func TestRemoveDeployedPosix(t *testing.T) {
 			t.Run("in subdir", func(t *ftt.Test) {
 				// Deploy some instance (to keep it).
 				_, err := d.DeployInstance(ctx, "subdir", inst2, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Deploy another instance (to remove it).
 				_, err = d.DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Now remove the second package.
 				err = d.RemoveDeployed(ctx, "subdir", "test/package")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Verify the final state (only first package should survive).
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
@@ -1610,7 +1610,7 @@ func TestRemoveDeployedWindows(t *testing.T) {
 				fs.NewTestFile("some/executable1", "data b", fs.TestFileOpts{Executable: true}),
 			}, pkg.InstallModeCopy)
 			_, err := d.DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Deploy another instance (to remove it).
 			inst2 := makeTestInstance("test/package", []fs.File{
@@ -1619,11 +1619,11 @@ func TestRemoveDeployedWindows(t *testing.T) {
 				fs.NewTestFile("some/to-be-empty-dir/file", "data", fs.TestFileOpts{}),
 			}, pkg.InstallModeCopy)
 			_, err = d.DeployInstance(ctx, "", inst2, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Now remove the second package.
 			err = d.RemoveDeployed(ctx, "", "test/package")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify the final state (only first package should survive).
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
@@ -1638,15 +1638,15 @@ func TestRemoveDeployedWindows(t *testing.T) {
 			t.Run("in subdir", func(t *ftt.Test) {
 				// Deploy some instance (to keep it).
 				_, err := d.DeployInstance(ctx, "subdir", inst2, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Deploy another instance (to remove it).
 				_, err = d.DeployInstance(ctx, "subdir", inst, "", 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Now remove the second package.
 				err = d.RemoveDeployed(ctx, "subdir", "test/package")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Verify the final state (only first package should survive).
 				assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
@@ -1680,7 +1680,7 @@ func TestCheckDeployedAndRepair(t *testing.T) {
 			inst := makeTestInstance("test/package", f, mode)
 			inst.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 			_, err := dep.DeployInstance(ctx, "subdir", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return inst
 		}
 
@@ -1690,7 +1690,7 @@ func TestCheckDeployedAndRepair(t *testing.T) {
 
 		check := func(expected *DeployedPackage) *DeployedPackage {
 			dp, err := dep.CheckDeployed(ctx, "subdir", "test/package", CheckPresence, pkg.WithoutManifest)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dp.Manifest, should.NotBeNil)
 			dp.Manifest = nil
 			assert.Loosely(t, dp, should.Resemble(expected))
@@ -1706,12 +1706,12 @@ func TestCheckDeployedAndRepair(t *testing.T) {
 				ToRedeploy: p.ToRedeploy,
 				ToRelink:   p.ToRelink,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		checkHealthy := func() {
 			dp, err := dep.CheckDeployed(ctx, "subdir", "test/package", CheckPresence, pkg.WithoutManifest)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dp.Deployed, should.BeTrue)
 			assert.Loosely(t, dp.ToRedeploy, should.HaveLength(0))
 			assert.Loosely(t, dp.ToRelink, should.HaveLength(0))
@@ -1875,7 +1875,7 @@ func TestUpgradeOldPkgDir(t *testing.T) {
 
 		inst := makeTestInstance("test/package", nil, pkg.InstallModeSymlink)
 		_, err := d.DeployInstance(ctx, "", inst, "", 0)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		currentLine := func(folder, inst string) string {
 			if runtime.GOOS == "windows" {
@@ -1896,7 +1896,7 @@ func TestUpgradeOldPkgDir(t *testing.T) {
 
 		t.Run("reading the packages finds it", func(t *ftt.Test) {
 			pins, err := d.FindDeployed(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pins, should.Resemble(PinSliceBySubdir{
 				"": PinSlice{
 					{"test/package", "-wEu41lw0_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"},
@@ -1916,7 +1916,7 @@ func TestUpgradeOldPkgDir(t *testing.T) {
 		t.Run("can deploy new instance", func(t *ftt.Test) {
 			inst.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 			_, err := d.DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/test_package-deadbeef/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				currentLine("test_package-deadbeef", "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"),
@@ -1929,7 +1929,7 @@ func TestUpgradeOldPkgDir(t *testing.T) {
 			inst.packageName = "something/cool"
 			inst.instanceID = "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"
 			_, err := d.DeployInstance(ctx, "", inst, "", 0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, scanDir(tempDir), should.Resemble([]string{
 				".cipd/pkgs/0/111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC/.cipdpkg/manifest.json",
 				currentLine("0", "111111111_aOomrCDp4gKs0uClIlMg25S2j-UMHKwFYC"),
@@ -1984,16 +1984,16 @@ func TestResolveValidPackageDirs(t *testing.T) {
 		tempDir := t.TempDir()
 		d := New(tempDir).(*deployerImpl)
 		pkgdir, err := d.fs.RootRelToAbs(filepath.FromSlash(packagesDir))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		writeFiles := func(files ...fs.File) {
 			for _, f := range files {
 				name := filepath.Join(tempDir, f.Name())
 				if f.Symlink() {
 					targ, err := f.SymlinkTarget()
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					err = d.fs.EnsureSymlink(ctx, name, targ)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				} else {
 					err := d.fs.EnsureFile(ctx, name, func(wf *os.File) error {
 						reader, err := f.Open()
@@ -2004,7 +2004,7 @@ func TestResolveValidPackageDirs(t *testing.T) {
 						_, err = io.Copy(wf, reader)
 						return err
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				}
 			}
 		}
@@ -2019,7 +2019,7 @@ func TestResolveValidPackageDirs(t *testing.T) {
 			nums, all := d.resolveValidPackageDirs(ctx, pkgdir)
 			for desc, absPath := range all {
 				rel, err := filepath.Rel(tempDir, absPath)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				all[desc] = strings.Replace(filepath.Clean(rel), "\\", "/", -1)
 			}
 			return nums, all
@@ -2105,7 +2105,7 @@ func TestResolveValidPackageDirs(t *testing.T) {
 			linkExpect := curLink.Name()
 			if curLink.Symlink() {
 				targ, err := curLink.SymlinkTarget()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				linkExpect = fmt.Sprintf("%s:%s", curLink.Name(), targ)
 			}
 
@@ -2223,9 +2223,9 @@ func TestRemoveEmptyTrees(t *testing.T) {
 		touch := func(rel string) {
 			abs := absPath(rel)
 			err := os.MkdirAll(filepath.Dir(abs), 0777)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			f, err := os.Create(abs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			f.Close()
 		}
 		delete := func(rel string) {
@@ -2385,6 +2385,6 @@ func isEmptyDir(path string) bool {
 // a native path, rel - as a slash-separated path.
 func readFile(t testing.TB, root, rel string) string {
 	body, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return string(body)
 }

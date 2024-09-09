@@ -52,14 +52,14 @@ func TestGetProjectCfg(t *testing.T) {
 			},
 		}
 		mcbytes, err := proto.Marshal(mc)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = datastore.Put(c, &projectconfig.Project{
 			ID:             "fake_project",
 			ACL:            projectconfig.ACL{Identities: []identity.Identity{"user_with_access"}},
 			LogoURL:        "https://logo.com",
 			MetadataConfig: mcbytes,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run(`reject users with no access`, func(t *ftt.Test) {
 			c = auth.WithState(c, &authtest.FakeState{Identity: "user_without_access"})
@@ -79,7 +79,7 @@ func TestGetProjectCfg(t *testing.T) {
 			}
 
 			cfg, err := srv.GetProjectCfg(c, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cfg.GetLogoUrl(), should.Equal("https://logo.com"))
 			assert.Loosely(t, cfg.MetadataConfig, should.Resemble(mc))
 		})

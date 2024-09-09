@@ -55,13 +55,13 @@ func TestWorks(t *testing.T) {
 
 		// Nothing's there yet.
 		bundle, exp, err := s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, exp, should.Equal(time.Second))
 		assert.Loosely(t, len(bundle.Values), should.BeZero)
 
 		conTime, err := s.GetConsistencyTime(ctx)
 		assert.Loosely(t, conTime.IsZero(), should.BeTrue)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Produce a bunch of versions.
 		tc.Add(time.Minute)
@@ -72,13 +72,13 @@ func TestWorks(t *testing.T) {
 		assert.Loosely(t, s.UpdateSetting(ctx, "key", json.RawMessage(`"val3"`)), should.BeNil)
 
 		bundle, exp, err = s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, exp, should.Equal(time.Second))
 		assert.Loosely(t, *bundle.Values["key"], should.Resemble(json.RawMessage(`"val3"`)))
 
 		conTime, err = s.GetConsistencyTime(ctx)
 		assert.Loosely(t, conTime, should.Resemble(clock.Now(ctx).UTC().Add(time.Second)))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check all log entities is there.
 		ds.GetTestable(ctx).CatchupIndexes()
@@ -130,12 +130,12 @@ func TestWorks(t *testing.T) {
 
 		// Works when using default namespace.
 		bundle, _, err := s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, *bundle.Values["key"], should.Resemble(json.RawMessage(`"val1"`)))
 
 		// Works when using non-default namespace too.
 		bundle, _, err = s.FetchAllSettings(namespaced)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, *bundle.Values["key"], should.Resemble(json.RawMessage(`"val1"`)))
 		assert.
 
@@ -144,7 +144,7 @@ func TestWorks(t *testing.T) {
 
 		// Works when using default namespace.
 		bundle, _, err = s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, *bundle.Values["key"], should.Resemble(json.RawMessage(`"val2"`)))
 	})
 
@@ -158,13 +158,13 @@ func TestWorks(t *testing.T) {
 
 		// Works when fetching outside of a transaction.
 		bundle, _, err := s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 
 		// Works when fetching from inside of a transaction.
 		ds.RunInTransaction(ctx, func(ctx context.Context) error {
 			bundle, _, err := s.FetchAllSettings(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 			return nil
 		}, nil)
@@ -180,14 +180,14 @@ func TestWorks(t *testing.T) {
 
 		// Works when fetching outside of a transaction.
 		bundle, _, err := s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 
 		// Works when fetching from inside of a transaction.
 		namespaced := info.MustNamespace(ctx, "blah")
 		ds.RunInTransaction(namespaced, func(ctx context.Context) error {
 			bundle, _, err := s.FetchAllSettings(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 			return nil
 		}, nil)
@@ -203,13 +203,13 @@ func TestWorks(t *testing.T) {
 
 		// Works when fetching outside of a transaction.
 		bundle, _, err := s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 
 		// Works when fetching from inside of a transaction.
 		ds.RunInTransaction(txnBuf.FilterRDS(ctx), func(ctx context.Context) error {
 			bundle, _, err := s.FetchAllSettings(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 			return nil
 		}, nil)
@@ -225,14 +225,14 @@ func TestWorks(t *testing.T) {
 
 		// Works when fetching outside of a transaction.
 		bundle, _, err := s.FetchAllSettings(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 
 		// Works when fetching from inside of a transaction.
 		namespaced := info.MustNamespace(ctx, "blah")
 		ds.RunInTransaction(txnBuf.FilterRDS(namespaced), func(ctx context.Context) error {
 			bundle, _, err := s.FetchAllSettings(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(bundle.Values), should.Resemble(1))
 			return nil
 		}, nil)

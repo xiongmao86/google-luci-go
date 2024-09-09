@@ -337,7 +337,7 @@ func TestValidateStartEndTime(t *testing.T) {
 			endTime := timestamppb.New(time.Date(2024, 7, 27, 0, 0, 0, 0, time.UTC))
 
 			err := validateStartEndTime(startTime, endTime)
-			assert.That(t, err, should.ErrLike(nil))
+			assert.NoErr(t, err)
 		})
 	})
 }

@@ -59,7 +59,7 @@ func TestTaskToRuns(t *testing.T) {
 		}
 
 		key, err := TaskIDToRequestKey(ctx, "65aba3a3e6b99310")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		taskSlices := buildTaskSlices([]string{"v3", "v4", "v5"}, key)
 		taskReq := &TaskRequest{
@@ -90,7 +90,7 @@ func TestTaskToRuns(t *testing.T) {
 			})
 			t.Run("pass", func(t *ftt.Test) {
 				key, err := TaskRequestToToRunKey(ctx, taskReq, 0)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				toRun := &TaskToRun{Key: key}
 				assert.Loosely(t, datastore.Get(ctx, toRun), should.BeNil)
 				assert.Loosely(t, toRun.Dimensions["d2"], should.Match([]string{"v3"}))

@@ -35,7 +35,7 @@ func TestKey(t *testing.T) {
 			t.Run("valid", func(t *ftt.Test) {
 				key, err := NewKey(host, repository, commitHash)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, key, ShouldMatchKey(Key{
 					host:       host,
 					repository: repository,
@@ -75,7 +75,7 @@ func TestKey(t *testing.T) {
 
 				key, err := NewKey(host, repository, commitHash)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, key, ShouldMatchKey(Key{
 					host:       host,
 					repository: repository,
@@ -106,7 +106,7 @@ func TestKey(t *testing.T) {
 
 					exists, err := Exists(span.Single(ctx), key)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, exists, should.BeTrue)
 				})
 
@@ -116,7 +116,7 @@ func TestKey(t *testing.T) {
 
 					exists, err := Exists(span.Single(ctx), key)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, exists, should.BeFalse)
 				})
 			})

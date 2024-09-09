@@ -36,7 +36,7 @@ func TestProcessSourceRepoEvent(t *testing.T) {
 
 		ctx = memory.Use(ctx)
 		err := config.SetTestConfig(ctx, config.TestCfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		gitilesHost := "chromium.googlesource.com"
 		event := &gerritpb.SourceRepoEvent{
@@ -99,7 +99,7 @@ func TestProcessSourceRepoEvent(t *testing.T) {
 		t.Run(`With repo that should be ingested`, func(t *ftt.Test) {
 			_, err := processSourceRepoEvent(ctx, gitilesHost, event)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 		})
 
@@ -110,7 +110,7 @@ func TestProcessSourceRepoEvent(t *testing.T) {
 
 			_, err := processSourceRepoEvent(ctx, gitilesHost, event)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, getOutputTasks(), should.Match(expectedTasks))
 		})
 

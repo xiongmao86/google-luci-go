@@ -44,7 +44,7 @@ func TestMemoryTokenCache(t *testing.T) {
 func testCacheSemantics(ctx context.Context, cache TokenCache, t testing.TB) {
 	// Missing is fine.
 	tok, err := cache.GetToken(&CacheKey{Key: "missing"})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, tok, should.BeNil)
 
 	// Deleting missing is fine.
@@ -60,7 +60,7 @@ func testCacheSemantics(ctx context.Context, cache TokenCache, t testing.TB) {
 	}
 	assert.Loosely(t, cache.PutToken(&CacheKey{Key: "k"}, tok1), should.BeNil)
 	tok, err = cache.GetToken(&CacheKey{Key: "k"})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, tok, should.Resemble(tok1))
 
 	// Put a bunch more.
@@ -78,20 +78,20 @@ func testCacheSemantics(ctx context.Context, cache TokenCache, t testing.TB) {
 	}
 	assert.Loosely(t, cache.PutToken(&CacheKey{Key: "k"}, tok2), should.BeNil)
 	tok, err = cache.GetToken(&CacheKey{Key: "k"})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, tok, should.Resemble(tok2))
 
 	// Delete -> Get.
 	assert.Loosely(t, cache.DeleteToken(&CacheKey{Key: "k"}), should.BeNil)
 	tok, err = cache.GetToken(&CacheKey{Key: "k"})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, tok, should.BeNil)
 
 	// The rest is still there. Remove it.
 	for i := 0; i < 5; i++ {
 		k := &CacheKey{Key: fmt.Sprintf("k%d", i)}
 		tok, err = cache.GetToken(k)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.Resemble(tok1))
 		assert.Loosely(t, cache.DeleteToken(k), should.BeNil)
 	}
@@ -132,7 +132,7 @@ func testCacheInParallel(ctx context.Context, cache TokenCache, t testing.TB) {
 	// The channel with errors should be empty.
 	select {
 	case err := <-errs:
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	default:
 	}
 }

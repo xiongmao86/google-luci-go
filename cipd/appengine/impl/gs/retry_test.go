@@ -44,7 +44,7 @@ func TestRetryAndStatusCode(t *testing.T) {
 				return nil
 			})
 			assert.Loosely(t, calls, should.Equal(1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, StatusCode(err), should.Equal(200))
 		})
 

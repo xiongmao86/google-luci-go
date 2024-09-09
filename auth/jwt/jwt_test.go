@@ -41,13 +41,13 @@ func TestVerifyJWT(t *testing.T) {
 
 	prepareJWT := func(alg, kid string, body fakeBody) string {
 		bodyBlob, err := json.Marshal(&body)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		b64hdr := base64.RawURLEncoding.EncodeToString([]byte(
 			fmt.Sprintf(`{"alg": "%s","kid": "%s"}`, alg, kid),
 		))
 		b64bdy := base64.RawURLEncoding.EncodeToString(bodyBlob)
 		_, sig, err := signer.SignBytes(ctx, []byte(b64hdr+"."+b64bdy))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		return b64hdr + "." + b64bdy + "." + base64.RawURLEncoding.EncodeToString(sig)
 	}
 
@@ -59,7 +59,7 @@ func TestVerifyJWT(t *testing.T) {
 	ftt.Run("Happy path", t, func(t *ftt.Test) {
 		body := fakeBody{"body"}
 		verifiedBody, err := verifyJWT(prepareJWT("RS256", goodKeyID, body))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, verifiedBody, should.Resemble(body))
 	})
 

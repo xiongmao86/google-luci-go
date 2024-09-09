@@ -52,7 +52,7 @@ func TestValidatePackagePrefix(t *testing.T) {
 
 	ftt.Run("ValidatePackagePrefix strips suffix", t, func(t *ftt.Test) {
 		p, err := ValidatePackagePrefix("good/name/")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p, should.Equal("good/name"))
 	})
 
@@ -107,21 +107,21 @@ func TestParseInstanceTag(t *testing.T) {
 
 	ftt.Run("ParseInstanceTag works", t, func(t *ftt.Test) {
 		pTag, err := ParseInstanceTag("good:tag")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pTag, should.Resemble(&api.Tag{
 			Key:   "good",
 			Value: "tag",
 		}))
 
 		pTag, err = ParseInstanceTag("good:tag:blah")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pTag, should.Resemble(&api.Tag{
 			Key:   "good",
 			Value: "tag:blah",
 		}))
 
 		pTag, err = ParseInstanceTag("good_tag:A a0$()*+,-./:;<=>@\\_{}~")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pTag, should.Resemble(&api.Tag{
 			Key:   "good_tag",
 			Value: "A a0$()*+,-./:;<=>@\\_{}~",

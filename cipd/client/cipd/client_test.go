@@ -1132,10 +1132,10 @@ func TestEnsurePackage(t *testing.T) {
 			setupRemoteInstance(body, pin, repo, storage)
 
 			_, err := ensurePackages(common.PinSliceBySubdir{"": {pin}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			body, err = os.ReadFile(filepath.Join(client.Root, "test_name"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(body), should.Equal(testFileBody))
 		})
 
@@ -1149,11 +1149,11 @@ func TestEnsurePackage(t *testing.T) {
 					OverrideInstallMode: pkg.InstallModeCopy,
 				}
 				_, err := client.EnsurePackages(ctx, pins, eo)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				testFile := filepath.Join(client.Root, "test_name")
 				fi, err := os.Lstat(testFile)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fi.Mode().IsRegular(), should.BeTrue) // it's a file
 
 				// and can reverse the override
@@ -1161,10 +1161,10 @@ func TestEnsurePackage(t *testing.T) {
 				setupRemoteInstance(body, pin, repo, storage)
 				eo.OverrideInstallMode = ""
 				_, err = client.EnsurePackages(ctx, pins, eo)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				fi, err = os.Lstat(testFile)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fi.Mode().IsRegular(), should.BeFalse) // it's a symlink
 			})
 		}
@@ -1175,17 +1175,17 @@ func TestEnsurePackage(t *testing.T) {
 
 			// The initial fetch.
 			_, err := ensurePackages(common.PinSliceBySubdir{"1": {pin}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, storage.downloads(), should.Equal(1))
 
 			// The file is in the cache now.
 			_, err = os.Stat(filepath.Join(cacheDir, "instances", pin.InstanceID))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// The second fetch should use the instance cache (and thus make no
 			// additional RPCs).
 			_, err = ensurePackages(common.PinSliceBySubdir{"1": {pin}, "2": {pin}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, storage.downloads(), should.Equal(1))
 		})
 
@@ -1195,23 +1195,23 @@ func TestEnsurePackage(t *testing.T) {
 
 			// The initial fetch.
 			_, err := ensurePackages(common.PinSliceBySubdir{"1": {pin}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, storage.downloads(), should.Equal(1))
 
 			// The file is in the cache now. Corrupt it by writing a bunch of zeros
 			// in the middle.
 			f, err := os.OpenFile(filepath.Join(cacheDir, "instances", pin.InstanceID), os.O_RDWR, 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			off, _ := f.Seek(1000, 0)
 			assert.Loosely(t, off, should.Equal(1000))
 			_, err = f.Write(bytes.Repeat([]byte{0}, 100))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, f.Close(), should.BeNil)
 
 			// The second fetch should discard the cache and redownload the package.
 			setupRemoteInstance(body, pin, repo, storage)
 			_, err = ensurePackages(common.PinSliceBySubdir{"1": {pin}, "2": {pin}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, storage.downloads(), should.Equal(2))
 		})
 
@@ -1468,7 +1468,7 @@ func TestNewClientFromEnv(t *testing.T) {
 		cl, err := NewClientFromEnv(ctx, ClientOptions{
 			mockedConfigFile: "something-definitely-missing-and-thats-ok.cfg",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		opts := cl.Options()
 		assert.Loosely(t, opts.ServiceURL, should.HavePrefix("https://"))
@@ -1499,11 +1499,11 @@ func TestNewClientFromEnv(t *testing.T) {
 				}
 			}
 		}`), 0600)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("Without CIPD_CONFIG_FILE", func(t *ftt.Test) {
 			cl, err := NewClientFromEnv(ctx, ClientOptions{mockedConfigFile: cfg})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cl.Options().AdmissionPlugin, should.Resemble([]string{"something", "arg 1", "arg 2"}))
 		})
 
@@ -1515,14 +1515,14 @@ func TestNewClientFromEnv(t *testing.T) {
 					cmd: "override"
 				}
 			}`), 0600)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			env := environ.FromCtx(ctx)
 			env.Set(EnvConfigFile, cfg2)
 			ctx := env.SetInCtx(ctx)
 
 			cl, err := NewClientFromEnv(ctx, ClientOptions{mockedConfigFile: cfg})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cl.Options().AdmissionPlugin, should.Resemble([]string{"override"}))
 		})
 
@@ -1532,7 +1532,7 @@ func TestNewClientFromEnv(t *testing.T) {
 			ctx := env.SetInCtx(ctx)
 
 			cl, err := NewClientFromEnv(ctx, ClientOptions{mockedConfigFile: cfg})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cl.Options().AdmissionPlugin, should.Resemble([]string{"something", "arg 1", "arg 2"}))
 		})
 
@@ -1542,7 +1542,7 @@ func TestNewClientFromEnv(t *testing.T) {
 			ctx := env.SetInCtx(ctx)
 
 			cl, err := NewClientFromEnv(ctx, ClientOptions{mockedConfigFile: cfg})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cl.Options().AdmissionPlugin, should.BeNil)
 		})
 
@@ -1587,12 +1587,12 @@ func fakeInstance(t testing.TB, name string) pkg.Instance {
 		Output:      &out,
 		PackageName: name,
 	})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	inst, err := reader.OpenInstance(ctx, bytesInstance(out.Bytes()), reader.OpenInstanceOpts{
 		VerificationMode: reader.CalculateHash,
 		HashAlgo:         api.HashAlgo_SHA256,
 	})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return inst
 }
 
@@ -1662,7 +1662,7 @@ func mockedClientOpts(t testing.TB) (ClientOptions, *mockedStorageClient, *mocke
 func mockedCipdClient(t testing.TB) (*clientImpl, *mockedStorageClient, *mockedRepoClient, *mockedStorage) {
 	opts, cas, repo, storage := mockedClientOpts(t)
 	client, err := NewClient(opts)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	t.Cleanup(func() { client.Close(context.Background()) })
 	impl := client.(*clientImpl)
 	return impl, cas, repo, storage

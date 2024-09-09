@@ -62,7 +62,7 @@ func TestTakeSnapshot(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		projectRealms2 := testAuthProjectRealms(ctx, "project-2")
 		projectRealms2.Realms, err = ToStorableRealms(&protocol.Realms{
 			Permissions: makeTestPermissions("luci.dev.p1"),
@@ -80,7 +80,7 @@ func TestTakeSnapshot(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, datastore.Put(ctx,
 			testAuthReplicationState(ctx, testAuthDBRev),
 			testAuthGlobalConfig(ctx),
@@ -94,7 +94,7 @@ func TestTakeSnapshot(t *testing.T) {
 		), should.BeNil)
 
 		snap, err := TakeSnapshot(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, snap, should.Resemble(&Snapshot{
 			ReplicationState: testAuthReplicationState(ctx, 12345),
@@ -177,7 +177,7 @@ func TestTakeSnapshot(t *testing.T) {
 			}
 
 			authDBProto, err := snap.ToAuthDBProto(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authDBProto, should.Resemble(&protocol.AuthDB{
 				OauthClientId:     "test-client-id",
 				OauthClientSecret: "test-client-secret",
@@ -218,7 +218,7 @@ func TestTakeSnapshot(t *testing.T) {
 				expectedGroup1 := groupProto("group-1")
 				expectedGroup1.Description = "empty"
 				authDBProto, err := sparseSnapshot.ToAuthDBProto(ctx, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authDBProto, should.Resemble(&protocol.AuthDB{
 					OauthClientId:     "empty",
 					OauthClientSecret: "empty",
@@ -236,7 +236,7 @@ func TestTakeSnapshot(t *testing.T) {
 
 		t.Run("ToAuthDB", func(t *ftt.Test) {
 			db, err := snap.ToAuthDB(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, db.Rev, should.Equal(testAuthDBRev))
 		})
 	})

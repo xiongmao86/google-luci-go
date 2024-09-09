@@ -49,7 +49,7 @@ func TestGetPath(t *testing.T) {
 			assert.Loosely(t, settingscfg.SetConfig(ctx, cfg), should.BeNil)
 
 			gsPath, err := GetPath(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gsPath, should.BeEmpty)
 		})
 
@@ -61,7 +61,7 @@ func TestGetPath(t *testing.T) {
 			assert.Loosely(t, settingscfg.SetConfig(ctx, cfg), should.BeNil)
 
 			gsPath, err := GetPath(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gsPath, should.Equal("chrome-infra-auth-test.appspot.com/auth-db/"))
 		})
 	})

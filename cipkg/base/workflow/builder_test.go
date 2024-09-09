@@ -48,7 +48,7 @@ func TestExecutor(t *testing.T) {
 				Args: []string{"bin", "-args", "1"},
 				Env:  []string{"env1=1", "env2=2"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			usage := uses.Snapshot()
 			assert.Loosely(t, usage[0].Args, should.Match([]string{"bin", "-args", "1"}))
 			assert.Loosely(t, usage[0].Env.Sorted(), should.Match([]string{"env1=1", "env2=2", fmt.Sprintf("out=%s", out)}))
@@ -65,7 +65,7 @@ func TestExecutor(t *testing.T) {
 				Args: []string{"bin", "-args", "1"},
 				Env:  []string{"env1=1", "env2=2", "out=something"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			usage := uses.Snapshot()
 			assert.Loosely(t, usage[0].Args, should.Match([]string{"bin", "-args", "1"}))
 			assert.Loosely(t, usage[0].Env.Sorted(), should.Match([]string{"env1=1", "env2=2", fmt.Sprintf("out=%s", out)}))
@@ -78,7 +78,7 @@ func TestBuilder(t *testing.T) {
 		ctx := context.Background()
 
 		pm, err := NewLocalPackageManager(t.TempDir())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		b := NewBuilder(generators.Platforms{}, pm, actions.NewActionProcessor())
 		pe := NewPackageExecutor("", nil, nil, nil, func(context.Context, *ExecutionConfig, *core.Derivation) error { return nil })
@@ -90,7 +90,7 @@ func TestBuilder(t *testing.T) {
 					{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// all packages are available
 			assert.Loosely(t, func() { MustIncRefRecursiveRuntime(pkg) }, should.NotPanic)
@@ -110,7 +110,7 @@ func TestBuilder(t *testing.T) {
 			)
 
 			_, err := b.Build(ctx, pe, &Generator{Name: "first"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("PrePost"))
 		})
 
@@ -125,7 +125,7 @@ func TestBuilder(t *testing.T) {
 				)
 
 				_, err := b.Build(ctx, pe, &Generator{Name: "first"})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, res, should.Equal("PreExecPost"))
 			})
 
@@ -202,7 +202,7 @@ func TestBuilder(t *testing.T) {
 					{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
 				},
 			}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = b.BuildPackages(ctx, pe, pkgs, true)
 			assert.Loosely(t, err, should.NotBeNil)

@@ -125,7 +125,7 @@ func TestPlugins(t *testing.T) {
 
 		t.Run("Plugin exits when host closes", func(t *ftt.Test) {
 			proc, err := launchPlugin(ctx, host, "WAIT")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, proc.Err(), should.BeNil)
 			host.Close(ctx)
 			assert.Loosely(t, proc.Err(), should.Equal(ErrTerminated))
@@ -133,7 +133,7 @@ func TestPlugins(t *testing.T) {
 
 		t.Run("Terminate works", func(t *ftt.Test) {
 			proc, err := launchPlugin(ctx, host, "WAIT")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, proc.Err(), should.BeNil)
 			assert.Loosely(t, proc.Terminate(ctx), should.Equal(ErrTerminated))
 			assert.Loosely(t, proc.Err(), should.Equal(ErrTerminated))
@@ -141,7 +141,7 @@ func TestPlugins(t *testing.T) {
 
 		t.Run("Respects Terminate timeout", func(t *ftt.Test) {
 			proc, err := launchPlugin(ctx, host, "STUCK_IN_TERMINATION")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
 			defer cancel()
@@ -157,7 +157,7 @@ func TestPlugins(t *testing.T) {
 
 		t.Run("Plugin crashing after RPC", func(t *ftt.Test) {
 			proc, err := launchPlugin(ctx, host, "CRASHING_AFTER_RPC")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			select {
 			case <-time.After(30 * time.Second):
 				panic("the test is stuck")
@@ -169,7 +169,7 @@ func TestPlugins(t *testing.T) {
 		t.Run("Logging from plugin works", func(t *ftt.Test) {
 			ctx := memlogger.Use(ctx)
 			proc, err := launchPlugin(ctx, host, "LOG_STUFF_AND_EXIT")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			select {
 			case <-time.After(30 * time.Second):
 				panic("the test is stuck")

@@ -54,7 +54,7 @@ func TestEvalSymlinksAndAbs(t *testing.T) {
 	ftt.Run(`evalSymlinksAndAbs`, t, func(t *ftt.Test) {
 		t.Run(`works`, func(t *ftt.Test) {
 			dir, err := ioutil.TempDir("", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.RemoveAll(dir)
 
 			p := func(path string) string {
@@ -62,25 +62,25 @@ func TestEvalSymlinksAndAbs(t *testing.T) {
 			}
 
 			err = os.MkdirAll(p(`.cipd/pkgs/0/deadbeef`), 0755)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = os.MkdirAll(p(`a`), 0755)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			f, err := os.Create(p(`.cipd/pkgs/0/deadbeef/foo`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			f.Close()
 
 			err = os.Symlink(p(`.cipd/pkgs/0/deadbeef/foo`), p(`.cipd/pkgs/0/deadbeef/bar`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = os.Symlink(p(`.cipd/pkgs/0/deadbeef`), p(`.cipd/pkgs/0/_current`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = os.Symlink(p(`.cipd/pkgs/0/_current/foo`), p(`a/foo`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			pth, err := evalSymlinksAndAbs(p(`a/foo`), nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pth, should.HaveSuffix(`.cipd/pkgs/0/deadbeef/foo`))
 		})
 	})

@@ -22,9 +22,9 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/convey"
-	"go.chromium.org/luci/common/testing/truth"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -130,7 +130,7 @@ func TestSwarmingServer(t *testing.T) {
 
 		call := func(caller identity.Identity, botID, taskID string, tags []string) *apipb.ClientPermissions {
 			resp, err := callWithErr(caller, botID, taskID, tags)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return resp
 		}
 

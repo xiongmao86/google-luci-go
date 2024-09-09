@@ -78,7 +78,7 @@ func TestNewBotGroups(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		bg, err := newBotGroups(goodBotsCfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, bg.trustedDimensions, should.Resemble([]string{"a", "b", "pool"}))
 
 		group0 := bg.directMatches["bot-0"]

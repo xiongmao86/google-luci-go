@@ -35,7 +35,7 @@ func TestPrepareGetBuildRequest(t *testing.T) {
 
 		t.Run("Should parse build number correctly", func(t *ftt.Test) {
 			req, err := prepareGetBuildRequest(builderID, "123")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.BuildNumber, should.Equal(123))
 			assert.Loosely(t, req.Builder, should.Equal(builderID))
 		})
@@ -54,7 +54,7 @@ func TestPrepareGetBuildRequest(t *testing.T) {
 
 		t.Run("Should parse build ID correctly", func(t *ftt.Test) {
 			req, err := prepareGetBuildRequest(builderID, "b123")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.Id, should.Equal(123))
 			assert.Loosely(t, req.Builder, should.BeNil)
 		})

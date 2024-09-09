@@ -46,7 +46,7 @@ func TestCLEmail(t *testing.T) {
 		acls, err := gitacls.FromConfig(c, []*configpb.Settings_SourceAcls{
 			{Hosts: []string{"limited.googlesource.com"}, Readers: []string{"allowed@example.com"}},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		impl := implementation{mockGerrit: gerritMock, acls: acls}
 		c = Use(c, &impl)
 		cAllowed := auth.WithState(c, &authtest.FakeState{Identity: "user:allowed@example.com"})
@@ -73,7 +73,7 @@ func TestCLEmail(t *testing.T) {
 
 		t.Run("Happy cached path", func(t *ftt.Test) {
 			email, err := impl.CLEmail(cAllowed, host, 123)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, email, should.Match("user@example.com"))
 		})
 	})

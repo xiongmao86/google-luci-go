@@ -93,14 +93,14 @@ func TestQueryBuilderStats(t *testing.T) {
 		}
 
 		err := datastore.Put(ctx, builds)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = datastore.Put(ctx, &projectconfig.Project{
 			ID:      "fake_project",
 			ACL:     projectconfig.ACL{Identities: []identity.Identity{"user"}},
 			LogoURL: "https://logo.com",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run(`get build stats`, func(t *ftt.Test) {
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -116,7 +116,7 @@ func TestQueryBuilderStats(t *testing.T) {
 			res, err := srv.QueryBuilderStats(ctx, &milopb.QueryBuilderStatsRequest{
 				Builder: builder1,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.PendingBuildsCount, should.Equal(1))
 			assert.Loosely(t, res.RunningBuildsCount, should.Equal(2))
 		})
@@ -160,7 +160,7 @@ func TestValidatesQueryBuilderStatsRequest(t *testing.T) {
 					Builder: "fake_builder1",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

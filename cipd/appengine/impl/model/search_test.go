@@ -77,7 +77,7 @@ func TestSearchInstances(t *testing.T) {
 				out, cur, err := SearchInstances(ctx, "pkg", []*api.Tag{
 					{Key: "k", Value: "missing"},
 				}, 11, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, out, should.HaveLength(0))
 			})
@@ -86,7 +86,7 @@ func TestSearchInstances(t *testing.T) {
 				out, cur, err := SearchInstances(ctx, "pkg", []*api.Tag{
 					{Key: "k", Value: "v0"},
 				}, 11, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, ids(out), should.Resemble(expectedIIDs))
 			})
@@ -95,14 +95,14 @@ func TestSearchInstances(t *testing.T) {
 				out, cur, err := SearchInstances(ctx, "pkg", []*api.Tag{
 					{Key: "k", Value: "v0"},
 				}, 6, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.NotBeNil)
 				assert.Loosely(t, ids(out), should.Resemble(expectedIIDs[:6]))
 
 				out, cur, err = SearchInstances(ctx, "pkg", []*api.Tag{
 					{Key: "k", Value: "v0"},
 				}, 6, cur)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, ids(out), should.Resemble(expectedIIDs[6:10]))
 			})
@@ -116,7 +116,7 @@ func TestSearchInstances(t *testing.T) {
 				out, cur, err := SearchInstances(ctx, "pkg", []*api.Tag{
 					{Key: "k", Value: "v0"},
 				}, 11, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, ids(out), should.Resemble(append(append([]string(nil),
 					expectedIIDs[:4]...),
@@ -145,7 +145,7 @@ func TestSearchInstances(t *testing.T) {
 					{Key: "k", Value: "missing"},
 					{Key: "k", Value: "v2"},
 				}, 11, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, out, should.HaveLength(0))
 			})
@@ -156,7 +156,7 @@ func TestSearchInstances(t *testing.T) {
 					{Key: "k", Value: "v1"},
 					{Key: "k", Value: "v1"}, // dup
 				}, 11, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, ids(out), should.Resemble([]string{
 					iid(8), iid(6), iid(4), iid(2), iid(0),
@@ -168,7 +168,7 @@ func TestSearchInstances(t *testing.T) {
 					{Key: "k", Value: "v0"},
 					{Key: "k", Value: "v1"},
 				}, 3, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.NotBeNil)
 				assert.Loosely(t, ids(out), should.Resemble([]string{
 					iid(8), iid(6), iid(4),
@@ -178,7 +178,7 @@ func TestSearchInstances(t *testing.T) {
 					{Key: "k", Value: "v0"},
 					{Key: "k", Value: "v1"},
 				}, 3, cur)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, ids(out), should.Resemble([]string{
 					iid(2), iid(0),
@@ -191,7 +191,7 @@ func TestSearchInstances(t *testing.T) {
 					{Key: "k", Value: "v1"},
 					{Key: "k", Value: "v2"},
 				}, 11, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, ids(out), should.Resemble([]string{
 					iid(6), iid(0),
@@ -204,7 +204,7 @@ func TestSearchInstances(t *testing.T) {
 					{Key: "k", Value: "v1"},
 					{Key: "k", Value: "v0"},
 				}, 11, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cur, should.BeNil)
 				assert.Loosely(t, ids(out), should.Resemble([]string{
 					iid(6), iid(0),

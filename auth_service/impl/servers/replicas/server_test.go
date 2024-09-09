@@ -118,7 +118,7 @@ func TestReplicasServer(t *testing.T) {
 
 		srv := Server{}
 		resp, err := srv.ListReplicas(ctx, &emptypb.Empty{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Resemble(expectedResp))
 	})
 }
