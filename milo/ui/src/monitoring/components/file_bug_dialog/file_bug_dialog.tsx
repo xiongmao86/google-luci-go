@@ -28,7 +28,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { useNotifyAlertsClient } from '@/monitoring/hooks/prpc_clients';
-import { AlertJson, TreeJson } from '@/monitoring/util/server_json';
+import { useTree } from '@/monitoring/pages/monitoring_page/context';
+import { AlertJson } from '@/monitoring/util/server_json';
 import {
   BatchUpdateAlertsRequest,
   UpdateAlertRequest,
@@ -38,17 +39,16 @@ import { fileBugLink } from './file_bug_link';
 
 interface FileBugDialogProps {
   alerts: AlertJson[];
-  tree: TreeJson;
   open: boolean;
   onClose: () => void;
 }
 
 export const FileBugDialog = ({
   alerts,
-  tree,
   open,
   onClose,
 }: FileBugDialogProps) => {
+  const tree = useTree();
   const [bugId, setBugId] = useState('');
   const queryClient = useQueryClient();
   const client = useNotifyAlertsClient();
