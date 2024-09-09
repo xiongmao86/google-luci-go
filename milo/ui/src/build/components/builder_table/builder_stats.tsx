@@ -17,12 +17,11 @@ import { CircularProgress, Link } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { Link as RouterLink } from 'react-router-dom';
 
+import { useBatchedBuildsClient } from '@/build/hooks/prpc_clients';
 import { getBuilderURLPath } from '@/common/tools/url_utils';
 import { BuilderID } from '@/proto/go.chromium.org/luci/buildbucket/proto/builder_common.pb';
 import { SearchBuildsRequest } from '@/proto/go.chromium.org/luci/buildbucket/proto/builds_service.pb';
 import { Status } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
-
-import { useBuildsClient } from './context';
 
 const SEARCH_BUILD_FIELD_MASK = Object.freeze(['status']);
 
@@ -59,7 +58,11 @@ export interface BuilderStatsProps {
 export function BuilderStats({ builder }: BuilderStatsProps) {
   const builderLink = getBuilderURLPath(builder);
 
-  const client = useBuildsClient();
+  // Each <BuilderStats /> needs 2 SearchBuilds RPC. So the number should
+  // be a multiple of 2 to achieve best results.
+  // 10 is picked to achieve a balance between HTTP/server overhead and
+  // RPC latency (< 1s).
+  const client = useBatchedBuildsClient(10);
   const { data, isLoading, isError, error } = useQuery({
     ...client.Batch.query({
       requests: [
