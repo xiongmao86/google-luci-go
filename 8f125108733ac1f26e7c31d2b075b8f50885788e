@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b3e670_d22dd219",
+        "filename": "buildbucket/appengine/tasks/push_pending_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-09T17:29:14Z",
+      "side": 1,
+      "message": "Oh that\u0027s why it\u0027s in transaction...\n\nI think in that case we could change `CreateBackendBuildTask` to `FollowsContext`. But it\u0027s not a big deal, so NVM",
+      "parentUuid": "d881bc23_d8deda15",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "8f125108733ac1f26e7c31d2b075b8f50885788e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b04491f8_ef7639e8",
