@@ -16,6 +16,24 @@
       "message": "Q: are these two different subscriber with the same value `{}`? How does the SingletonState.subscribers distinguish them?",
       "revId": "48edb4f67e6873df37fb48ec75ff41cd27b815fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea44a84f_41e5a20d",
+        "filename": "milo/ui/src/generic_libs/hooks/singleton/singleton_store.test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-09T01:09:34Z",
+      "side": 1,
+      "message": "they are referentially different. i.e. have different memory address, `sub1 \u003d\u003d\u003d sub2` evaluates to false, not considered the same key when inserting into an ES6 `Map`",
+      "parentUuid": "a949b4fd_3a408a66",
+      "revId": "48edb4f67e6873df37fb48ec75ff41cd27b815fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
