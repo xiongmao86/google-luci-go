@@ -26,37 +26,90 @@ import {
   TableSortLabel,
   Tooltip,
 } from '@mui/material';
+import { Checkbox } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Fragment, useState } from 'react';
 
 import { useNotifyAlertsClient } from '@/monitoring/hooks/prpc_clients';
-import {
-  AlertJson,
-  TreeJson,
-  Bug,
-  buildIdFromUrl,
-} from '@/monitoring/util/server_json';
+import { AlertJson, Bug, buildIdFromUrl } from '@/monitoring/util/server_json';
 import {
   BatchUpdateAlertsRequest,
   UpdateAlertRequest,
 } from '@/proto/go.chromium.org/luci/luci_notify/api/service/v1/alerts.pb';
 
+import {
+  useUpdateSelectedAlerts,
+  useSelectedAlerts,
+} from '../alerts/alert_tabs/context';
+
 import { AlertDetailsRow } from './alert_details';
 import { BugMenu } from './bug_menu';
+import { AlertsTableProvider } from './context/context';
+import { useUpdateExpandedAlerts } from './context/hooks';
 import { AlertSummaryRow } from './summary_row';
 
+interface ToggleSelectAllAlertsProps {
+  alerts: AlertJson[];
+}
+
+function ToggleSelectAllAlerts({ alerts }: ToggleSelectAllAlertsProps) {
+  const updateSelectedAlerts = useUpdateSelectedAlerts();
+  const selectedAlerts = useSelectedAlerts();
+  const isSelected = selectedAlerts && selectedAlerts.length === alerts.length;
+  const isIndeterminate =
+    selectedAlerts &&
+    selectedAlerts.length > 0 &&
+    selectedAlerts.length !== alerts.length;
+  function handleSelectAllAlertsClicked(
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) {
+    if (event.target.checked) {
+      updateSelectedAlerts(alerts);
+    } else {
+      updateSelectedAlerts(undefined);
+    }
+  }
+  return (
+    <Checkbox
+      onChange={handleSelectAllAlertsClicked}
+      checked={isSelected || false}
+      indeterminate={isIndeterminate || false}
+    />
+  );
+}
+
+interface ToggleExpandAllAlertsProps {
+  alerts: AlertJson[];
+}
+
+function ToggleExpandAllAlerts({ alerts }: ToggleExpandAllAlertsProps) {
+  const [expandAll, setExpandAll] = useState<boolean>(false);
+  const updateExpanded = useUpdateExpandedAlerts();
+  function toggleExpandAll() {
+    if (expandAll) {
+      updateExpanded([]);
+    } else {
+      updateExpanded(alerts.map((a) => a.key));
+    }
+    setExpandAll(!expandAll);
+  }
+
+  return (
+    <IconButton onClick={toggleExpandAll}>
+      {expandAll ? <ExpandMoreIcon /> : <ChevronRightIcon />}
+    </IconButton>
+  );
+}
+
 interface AlertTableProps {
-  tree: TreeJson;
   alerts: AlertJson[];
   bug?: Bug;
-  bugs: Bug[];
+  selectable?: boolean;
 }
 
 // An AlertTable shows a list of alerts.  There are usually several on the page at once.
-export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
+export const AlertTable = ({ alerts, bug, selectable }: AlertTableProps) => {
   const [menuAnchorEl, setMenuAnchorEl] = useState<null | HTMLElement>(null);
-  const [expanded, setExpanded] = useState({} as { [alert: string]: boolean });
-  const [expandAll, setExpandAll] = useState(false);
   const [sortColumn, setSortColumn] = useState<string | undefined>(undefined);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
 
@@ -85,16 +138,14 @@ export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
     },
     onSuccess: () => queryClient.invalidateQueries(),
   });
+
   if (!alerts) {
     return null;
   }
-  const toggleExpandAll = () => {
-    setExpanded(Object.fromEntries(alerts.map((a) => [a.key, !expandAll])));
-    setExpandAll(!expandAll);
-  };
-  const isSilenced = (alert: AlertJson): boolean => {
+
+  function isSilenced(alert: AlertJson): boolean {
     return (latestBuild(alert) || '') === alert.silenceUntil;
-  };
+  }
   const sortAlerts = (alerts: AlertJson[]): AlertJson[] => {
     if (!sortColumn) {
       return alerts;
@@ -114,122 +165,116 @@ export const AlertTable = ({ tree, alerts, bug, bugs }: AlertTableProps) => {
     ...sortAlerts(alerts.filter(isSilenced)),
   ];
 
-  const clickSortColumn = (column: string) => {
+  function clickSortColumn(column: string) {
     if (sortColumn === column) {
       setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
     } else {
       setSortColumn(column);
       setSortDirection('asc');
     }
-  };
+  }
 
   return (
-    <Table size="small">
-      <TableHead>
-        <TableRow>
-          <TableCell>
-            <IconButton onClick={toggleExpandAll}>
-              {expandAll ? <ExpandMoreIcon /> : <ChevronRightIcon />}
-            </IconButton>
-          </TableCell>
-          <TableCell>
-            <TableSortLabel
-              active={sortColumn === 'failed_builder'}
-              onClick={() => clickSortColumn('failed_builder')}
-              direction={sortDirection}
-            >
-              Failed Builder
-            </TableSortLabel>
-          </TableCell>
-          <TableCell>Builder History</TableCell>
-          <TableCell>
-            <TableSortLabel
-              active={sortColumn === 'failed_step'}
-              onClick={() => clickSortColumn('failed_step')}
-              direction={sortDirection}
-            >
-              Failed Step
-            </TableSortLabel>
-          </TableCell>
-          <TableCell>
-            <TableSortLabel
-              active={sortColumn === 'failed_builds'}
-              onClick={() => clickSortColumn('failed_builds')}
-              direction={sortDirection}
-            >
-              Failed Builds
-            </TableSortLabel>
-          </TableCell>
-          <TableCell>
-            <TableSortLabel
-              active={sortColumn === 'blamelist'}
-              onClick={() => clickSortColumn('blamelist')}
-              direction={sortDirection}
-            >
-              Blamelist
-            </TableSortLabel>
-          </TableCell>
-          <TableCell>
-            <div css={{ display: 'flex' }}>
-              <Tooltip title="Link bug to all displayed alerts">
-                <IconButton onClick={(e) => setMenuAnchorEl(e.currentTarget)}>
-                  <BugReportIcon />
-                </IconButton>
-              </Tooltip>
-              <BugMenu
-                anchorEl={menuAnchorEl}
-                onClose={() => setMenuAnchorEl(null)}
-                alerts={alerts}
-                tree={tree}
-                bugs={bugs}
-              />
-              <Tooltip title="Snooze all displayed alerts until the next build">
-                <IconButton onClick={() => silenceAllMutation.mutate(alerts)}>
-                  <NotificationsPausedIcon />
-                </IconButton>
-              </Tooltip>
-            </div>
-          </TableCell>
-        </TableRow>
-      </TableHead>
-      <TableBody>
-        {sortedAlerts.map((alert) => {
-          // There should only be one builder, but we iterate the builders just in case.
-          // It will result in some UI weirdness if there are ever more than one builder, but better
-          // than not showing data.
-          return (
-            <Fragment key={alert.key}>
-              {alert.extension.builders.map((builder) => {
-                return (
-                  <Fragment key={builder.name}>
-                    <AlertSummaryRow
-                      alert={alert}
-                      builder={builder}
-                      expanded={expanded[alert.key]}
-                      onExpand={() => {
-                        const copy = { ...expanded };
-                        copy[alert.key] = !copy[alert.key];
-                        setExpanded(copy);
-                      }}
-                      tree={tree}
-                      bugs={bugs}
-                    />
-                    {expanded[alert.key] && (
+    <AlertsTableProvider>
+      <Table size="small">
+        <TableHead>
+          <TableRow>
+            <TableCell>
+              <ToggleExpandAllAlerts alerts={alerts} />
+            </TableCell>
+            {selectable && (
+              <TableCell>
+                <ToggleSelectAllAlerts alerts={alerts} />
+              </TableCell>
+            )}
+
+            <TableCell>
+              <TableSortLabel
+                active={sortColumn === 'failed_builder'}
+                onClick={() => clickSortColumn('failed_builder')}
+                direction={sortDirection}
+              >
+                Failed Builder
+              </TableSortLabel>
+            </TableCell>
+            <TableCell>Builder History</TableCell>
+            <TableCell>
+              <TableSortLabel
+                active={sortColumn === 'failed_step'}
+                onClick={() => clickSortColumn('failed_step')}
+                direction={sortDirection}
+              >
+                Failed Step
+              </TableSortLabel>
+            </TableCell>
+            <TableCell>
+              <TableSortLabel
+                active={sortColumn === 'failed_builds'}
+                onClick={() => clickSortColumn('failed_builds')}
+                direction={sortDirection}
+              >
+                Failed Builds
+              </TableSortLabel>
+            </TableCell>
+            <TableCell>
+              <TableSortLabel
+                active={sortColumn === 'blamelist'}
+                onClick={() => clickSortColumn('blamelist')}
+                direction={sortDirection}
+              >
+                Blamelist
+              </TableSortLabel>
+            </TableCell>
+            <TableCell>
+              <div css={{ display: 'flex' }}>
+                <Tooltip title="Link bug to all displayed alerts">
+                  <IconButton onClick={(e) => setMenuAnchorEl(e.currentTarget)}>
+                    <BugReportIcon />
+                  </IconButton>
+                </Tooltip>
+                <BugMenu
+                  anchorEl={menuAnchorEl}
+                  onClose={() => setMenuAnchorEl(null)}
+                  alerts={alerts}
+                />
+                <Tooltip title="Snooze all displayed alerts until the next build">
+                  <IconButton onClick={() => silenceAllMutation.mutate(alerts)}>
+                    <NotificationsPausedIcon />
+                  </IconButton>
+                </Tooltip>
+              </div>
+            </TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {sortedAlerts.map((alert) => {
+            // There should only be one builder, but we iterate the builders just in case.
+            // It will result in some UI weirdness if there are ever more than one builder, but better
+            // than not showing data.
+            return (
+              <Fragment key={alert.key}>
+                {alert.extension.builders.map((builder) => {
+                  return (
+                    <Fragment key={builder.name}>
+                      <AlertSummaryRow
+                        alert={alert}
+                        builder={builder}
+                        selectable={selectable}
+                      />
                       <AlertDetailsRow
-                        tree={tree}
                         alert={alert}
                         bug={bug}
                         key={alert.key + builder.name}
                       />
-                    )}
-                  </Fragment>
-                );
-              })}
-            </Fragment>
-          );
-        })}
-      </TableBody>
-    </Table>
+                    </Fragment>
+                  );
+                })}
+              </Fragment>
+            );
+          })}
+        </TableBody>
+      </Table>
+    </AlertsTableProvider>
   );
 };
 

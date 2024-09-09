@@ -26,17 +26,16 @@ import {
 
 import { AlertJson, TreeJson, Bug } from '@/monitoring/util/server_json';
 
-import { AlertTable } from '../../components/alert_table';
+import { AlertTable } from '../../../alert_table';
 
 interface BugGroupProps {
   bug: Bug;
   alerts: AlertJson[];
   tree: TreeJson;
-  bugs: Bug[];
 }
 // A collapsible group of failures that are associated with a bug.
 // Similar to AlertGroup, but displays bug information as well.
-export const BugGroup = ({ bug, alerts, tree, bugs }: BugGroupProps) => {
+export const BugGroup = ({ bug, alerts, tree }: BugGroupProps) => {
   return (
     <>
       <Accordion defaultExpanded={false}>
@@ -103,7 +102,7 @@ export const BugGroup = ({ bug, alerts, tree, bugs }: BugGroupProps) => {
         </AccordionSummary>
         <AccordionDetails>
           {alerts && alerts.length ? (
-            <AlertTable alerts={alerts} tree={tree} bugs={bugs} />
+            <AlertTable alerts={alerts} />
           ) : (
             <>
               <Typography sx={{ opacity: '50%' }}>

@@ -25,12 +25,12 @@ import { Stack } from '@mui/material';
 
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { DisableTestButton } from '@/monitoring/components/disable_button';
+import { useTree } from '@/monitoring/pages/monitoring_page/context';
 import {
   AlertBuilderJson,
   AlertReasonJson,
   AlertReasonTestJson,
   Bug,
-  TreeJson,
 } from '@/monitoring/util/server_json';
 
 import { PrefillFilterIcon } from '../alert_table/prefill_filter_icon';
@@ -41,14 +41,12 @@ import { AIAnalysis } from './ai_analysis';
 interface ReasonSectionProps {
   builder: AlertBuilderJson;
   failureBuildUrl: string;
-  tree: TreeJson;
   reason?: AlertReasonJson;
   bug?: Bug;
 }
 
 export const ReasonSection = ({
   builder,
-  tree,
   failureBuildUrl,
   reason,
   bug,
@@ -81,7 +79,6 @@ export const ReasonSection = ({
               builder={builder}
               key={t.test_id}
               test={t}
-              tree={tree}
               bug={bug}
               failureBuildUrl={failureBuildUrl}
             />
@@ -154,7 +151,6 @@ const testBisectionLink = (t: AlertReasonTestJson): string => {
 interface TestFailureRowProps {
   builder: AlertBuilderJson;
   test: AlertReasonTestJson;
-  tree: TreeJson;
   bug?: Bug;
   failureBuildUrl: string;
 }
@@ -162,10 +158,10 @@ interface TestFailureRowProps {
 const TestFailureRow = ({
   builder,
   test,
-  tree,
   bug,
   failureBuildUrl,
 }: TestFailureRowProps) => {
+  const tree = useTree();
   const [searchParams] = useSyncedSearchParams();
   const useAIAnalysis = searchParams.get('aia');
 
@@ -243,7 +239,7 @@ const TestFailureRow = ({
             }/${test.prev_counts.total_results})`}
       </TableCell>
       <TableCell>
-        {isChromiumSrc(tree.name) ? (
+        {isChromiumSrc(tree?.name || '') ? (
           <Link href={codeSearchLink(test)} target="_blank" rel="noreferrer">
             Code Search
           </Link>
@@ -264,7 +260,7 @@ const TestFailureRow = ({
         <SimilarFailuresLink test={test} />
       </TableCell>
       <TableCell>
-        {isChromiumSrc(tree.name) && failureBuildId ? (
+        {isChromiumSrc(tree?.name || '') && failureBuildId ? (
           <DisableTestButton
             bug={bug}
             testID={test.test_id}
@@ -272,7 +268,7 @@ const TestFailureRow = ({
           />
         ) : null}
       </TableCell>
-      {useAIAnalysis && (
+      {useAIAnalysis && tree && (
         <TableCell>
           <AIAnalysis project={tree.project} test={test} />
         </TableCell>

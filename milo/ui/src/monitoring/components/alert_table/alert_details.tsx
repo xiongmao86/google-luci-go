@@ -16,17 +16,23 @@ import { TableCell, TableRow } from '@mui/material';
 
 import { LuciBisectionResultSection } from '@/monitoring/components/luci_bisection_result';
 import { ReasonSection } from '@/monitoring/components/reason_section';
-import { AlertJson, Bug, TreeJson } from '@/monitoring/util/server_json';
+import { AlertJson, Bug } from '@/monitoring/util/server_json';
+
+import { useIsExpanded } from './context/hooks';
 
 interface AlertDetailsRowProps {
-  tree: TreeJson;
   alert: AlertJson;
   bug?: Bug;
 }
 
 // A row in the AlertTable showing the details for an alert.  These will only be displayed if the alert is expanded.  They are always shown
 // directly below the AlertSummaryRow for the same alert.
-export const AlertDetailsRow = ({ alert, tree, bug }: AlertDetailsRowProps) => {
+export const AlertDetailsRow = ({ alert, bug }: AlertDetailsRowProps) => {
+  const isExpanded = useIsExpanded(alert.key);
+
+  if (!isExpanded) {
+    return <></>;
+  }
   return (
     <TableRow sx={{ backgroundColor: 'var(--block-background-color)' }}>
       <TableCell></TableCell>
@@ -34,7 +40,6 @@ export const AlertDetailsRow = ({ alert, tree, bug }: AlertDetailsRowProps) => {
         <div css={{ marginBottom: '10px', backgroundColor: '#fff' }}>
           <ReasonSection
             builder={alert.extension.builders[0]}
-            tree={tree}
             reason={alert.extension.reason}
             failureBuildUrl={alert.extension.builders[0].latest_failure_url}
             bug={bug}
