@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a949b4fd_3a408a66",
+        "filename": "milo/ui/src/generic_libs/hooks/singleton/singleton_store.test.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-09T00:56:45Z",
+      "side": 1,
+      "message": "Q: are these two different subscriber with the same value `{}`? How does the SingletonState.subscribers distinguish them?",
+      "revId": "48edb4f67e6873df37fb48ec75ff41cd27b815fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
