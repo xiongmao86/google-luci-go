@@ -3,6 +3,109 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b21fbc8_8097825a",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "nit: Would also be good to include a directory architecture recommendation.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7118bad_fec8ab24",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "probably just normal points, there is no need to link them with an and, so perhaps:\n\nIt provides the following:\n\n1.\n2.\n3.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9862bf74_a9ce4cd7",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "This step should be optional",
+      "fixSuggestions": [
+        {
+          "fixId": "a8709d77_52511417",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/guides/make_prpc_queries.md",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "### Declare a client (optional).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920c093c_850e7118",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "nit: to make it easier to do a copy paste, perhaps place the text outside the code block. Ditto below.\nIt is also far more readable to read Markdown and you can use it to it\u0027s full potential than using code snippets.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4af229f_df3f76ea",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "we should also mention that there are common clients and that they should be included in the common directory.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6e3422c_285ae5ee",
         "filename": "milo/ui/guides/make_prpc_queries.md",
         "patchSetId": 5
@@ -26,6 +129,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e82e65f5_6d15ea68",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "same not here about the \"and\" bullet points",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54100f6_0dbd4e12",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "perhaps add a link to the `fromPartial` docs if people want more information.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c025ce5_dc3364aa",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "nit: a link to react query options would be good here.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cf575f5_2e36706e",
         "filename": "milo/ui/guides/make_prpc_queries.md",
         "patchSetId": 5
@@ -37,6 +191,40 @@
       "writtenOn": "2024-09-09T06:30:52Z",
       "side": 1,
       "message": "Isn\u0027t this inferred automatically?  I could be misremembering.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a2bf5a_1384fefa",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "mostly this is not needed though right? we may want to mention that this is only required if typecasting is required.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35cb4f2d_1557ac51",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "useInfiniteQuery is one way of doing this but we should also mention that you can do it using useQuery with `keepPreviousData`. https://tanstack.com/query/v4/docs/framework/react/guides/paginated-queries\n\nA link to the pages might explain to people what they need to know if they want to understand more.",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +248,57 @@
         "endLine": 109,
         "endChar": 36
       },
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39346b3_e34cc7c9",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "this part would need more expansion as it is not quite obvious to someone unfamiliar with the idea of different instances existing. It should probably give an example that multiple components using `useBatchedBuildsClient` are creating different clients, and that if it is required to batch requests you may want to move the client creation to a parent or a context.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85180b5_4d4e3e5d",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "a little bit more about how the batching mechanism would be useful, alternatively just a link to how react batches it\u0027s rendering cycle would be suffice.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b5068d_28ea2a52",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-09T06:35:19Z",
+      "side": 1,
+      "message": "we should mention whether we allow headers override or not and weather users need to be careful when overriding headers.",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
