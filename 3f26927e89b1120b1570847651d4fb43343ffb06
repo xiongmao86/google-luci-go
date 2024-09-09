@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6f63ce_83ff19c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T22:05:37Z",
+      "side": 1,
+      "message": "PTAL.\n\nLatest() will be used in \"/bot_code\" implementation (and later in \"/handshake\").",
+      "revId": "3f26927e89b1120b1570847651d4fb43343ffb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e80b81_66f73cec",
+        "filename": "swarming/server/cfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T22:05:37Z",
+      "side": 1,
+      "message": "Datastore actually internally truncates to microseconds. This can screw up with expectation of monotonicity of Fetched, so I decided to be explicit about it (and truncate to milliseconds, it should be plenty of precision).",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 104,
+        "endChar": 56
+      },
+      "revId": "3f26927e89b1120b1570847651d4fb43343ffb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

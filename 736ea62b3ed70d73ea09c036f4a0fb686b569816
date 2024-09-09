@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9cb16c_1c875d7d",
+        "filename": "swarming/server/cfg/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T22:05:37Z",
+      "side": 0,
+      "message": "Equivalent tests are in provider_test.go now.",
+      "revId": "736ea62b3ed70d73ea09c036f4a0fb686b569816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
