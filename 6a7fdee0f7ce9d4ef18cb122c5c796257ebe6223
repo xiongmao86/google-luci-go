@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e510ed8_3633821f",
+        "filename": "cv/internal/common/eventbox/box_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-09T14:27:11Z",
+      "side": 1,
+      "message": "oops...",
+      "range": {
+        "startLine": 557,
+        "startChar": 5,
+        "endLine": 557,
+        "endChar": 24
+      },
+      "revId": "6a7fdee0f7ce9d4ef18cb122c5c796257ebe6223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
