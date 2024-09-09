@@ -303,6 +303,17 @@ func (s *Server) GetLegacyAuthGroup(ctx *router.Context) error {
 		return status.Errorf(codes.Internal, "failed to fetch group %q", name)
 	}
 
+	// Define Members, Globs and Nested if they are not set so the fields are
+	// marshalled to empty arrays instead of null.
+	if g.Members == nil {
+		g.Members = make([]string, 0)
+	}
+	if g.Globs == nil {
+		g.Globs = make([]string, 0)
+	}
+	if g.Nested == nil {
+		g.Nested = make([]string, 0)
+	}
 
 	// Set the Last-Modified header.
 	w.Header().Set("Last-Modified", group.ModifiedTS.Format(time.RFC1123Z))
@@ -346,19 +357,4 @@ func convertPrincipal(p *rpcpb.Principal) (graph.NodeKey, error) {
 	default:
 		return graph.NodeKey{}, status.Errorf(codes.InvalidArgument, "invalid principal kind")
 	}
-}
-
-// canCallerModify returns whether the current identity can modify the
-// given group.
-func canCallerModify(ctx context.Context, g *model.AuthGroup) bool {
-	if model.IsExternalAuthGroupName(g.ID) {
-		return false
-	}
-
-	isOwner, err := auth.IsMember(ctx, model.AdminGroup, g.Owners)
-	if err != nil {
-		logging.Errorf(ctx, "error checking group owner status: %w", err)
-		return false
-	}
-	return isOwner
 }
