@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae20d413_bc238d10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T23:50:19Z",
+      "side": 1,
+      "message": "`[server]`\n\nThis applies to other services, not only fleet-cost.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "07d40b240e66ada4f380d8ab665e1f690e933590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe68db2_b8e9284b",
+        "filename": "server/cmd/envoy-cloudrun/envoy.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T23:50:19Z",
+      "side": 1,
+      "message": "Let\u0027s just set it to 0 to disable it. https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/route/v3/route_components.proto#config-route-v3-routeaction says \"A value of 0 will disable the route’s timeout.\"\n\nNeed to set idle_timeout to 0 as well, otherwise there\u0027ll be 5m default timeout (inherited from stream_idle_timeout).\n\nidle_timeout matters because when the server crunches data, the stream is idle.",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "07d40b240e66ada4f380d8ab665e1f690e933590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
