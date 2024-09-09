@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec8a201_a0f0ec7c",
+        "filename": "common/testing/truth/assert/that.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T22:47:10Z",
+      "side": 1,
+      "message": "equivalent to itself?..",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "941c75d0d0f21d9492582963ea08901a96c03fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309ca727_3fea88de",
+        "filename": "common/testing/truth/assert/that.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-09T22:47:10Z",
+      "side": 1,
+      "message": "What happens if `err` is a \"nil-valued non-nil\" interface? e.g.\n\n```\nvar err *ConcreteType\nreturn err\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "941c75d0d0f21d9492582963ea08901a96c03fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
