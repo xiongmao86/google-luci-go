@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4016014e_576a52d7",
+        "filename": "milo/ui/src/monitoring/components/alerts/alert_tabs.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-09T00:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b0e3431_abc3f5f8",
+      "revId": "1521b17934f1d7eeaf25f43d42def701a1348550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de784242_0c2817b4",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-09T00:13:16Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 184,
+        "startChar": 15,
+        "endLine": 184,
+        "endChar": 16
+      },
+      "revId": "1521b17934f1d7eeaf25f43d42def701a1348550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e31e08_735f6874",
+        "filename": "milo/ui/src/monitoring/components/alerts/alert_tabs.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-09T00:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de784242_0c2817b4",
       "range": {
         "startLine": 184,
         "startChar": 15,
