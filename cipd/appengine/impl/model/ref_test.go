@@ -68,7 +68,7 @@ func TestRefs(t *testing.T) {
 
 			// Exists now.
 			ref, err = GetRef(ctx, "pkg", "latest")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ref.Proto(), should.Resemble(&api.Ref{
 				Name:    "latest",
 				Package: "pkg",
@@ -87,7 +87,7 @@ func TestRefs(t *testing.T) {
 				Package:    PackageKey(ctx, "pkg"),
 			}), should.BeNil)
 			ref, err = GetRef(ctx, "pkg", "latest")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ref.Proto().Instance.HexDigest, should.Equal(digestB))
 
 			// Delete.
@@ -165,7 +165,7 @@ func TestRefs(t *testing.T) {
 			}), should.BeNil)
 
 			ref, err := GetRef(ctx, "pkg", "latest")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ref.ModifiedBy, should.Equal(string(testutil.TestUser))) // the initial one
 		})
 
@@ -186,7 +186,7 @@ func TestRefs(t *testing.T) {
 			}), should.BeNil)
 
 			refs, err := ListPackageRefs(ctx, "pkg")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, refs, should.Resemble([]*Ref{
 				{
 					Name:       "ref-1",
@@ -226,7 +226,7 @@ func TestRefs(t *testing.T) {
 			assert.Loosely(t, SetRef(ctx, "another-ref", inst2), should.BeNil)
 
 			refs, err := ListInstanceRefs(ctx, inst1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, refs, should.Resemble([]*Ref{
 				{
 					Name:       "ref-1",

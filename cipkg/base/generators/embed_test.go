@@ -47,7 +47,7 @@ func TestEmbeddedFiles(t *testing.T) {
 
 		t.Run("Test normal", func(t *ftt.Test) {
 			a, err := embeddedFilesTestGen.Generate(ctx, plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			embedFiles := testutils.Assert[*core.Action_Copy](t, a.Spec)
 			assert.Loosely(t, embedFiles.Copy.Files, should.Match(map[string]*core.ActionFilesCopy_Source{
@@ -73,7 +73,7 @@ func TestEmbeddedFiles(t *testing.T) {
 		})
 		t.Run("Test subdir", func(t *ftt.Test) {
 			a, err := embeddedFilesTestGen.SubDir("testdata").Generate(ctx, plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			embedFiles := testutils.Assert[*core.Action_Copy](t, a.Spec)
 			assert.Loosely(t, embedFiles.Copy.Files, should.Match(map[string]*core.ActionFilesCopy_Source{

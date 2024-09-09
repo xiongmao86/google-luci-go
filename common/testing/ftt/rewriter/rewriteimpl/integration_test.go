@@ -38,7 +38,7 @@ func TestMain(m *testing.M) {
 
 func TestRewriter(t *testing.T) {
 	testdata, err := os.ReadDir("testinputs")
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 
 	rewriteTest := func(testName string) func(t *testing.T) {
 		return func(t *testing.T) {
@@ -49,7 +49,7 @@ func TestRewriter(t *testing.T) {
 				t.Fatal(err)
 			}
 			newFil, rewrote, warned, err := Rewrite(dec, fil, stringset.New(0))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			if warned {
 				check.That(t, testName, should.ContainSubstring("_warning"))
@@ -78,7 +78,7 @@ func TestRewriter(t *testing.T) {
 				assert.Loosely(t, os.WriteFile(expectedFile, buf.Bytes(), 0666), should.BeNil)
 			} else {
 				expected, err := os.ReadFile(expectedFile)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, buf.String(), should.Equal(string(expected)))
 			}
 		}

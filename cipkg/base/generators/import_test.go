@@ -47,7 +47,7 @@ func TestImport(t *testing.T) {
 					},
 				}
 				a, err := g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				imports := testutils.Assert[*core.Action_Copy](t, a.Spec)
 				assert.Loosely(t, imports.Copy.Files, should.Match(map[string]*core.ActionFilesCopy_Source{
@@ -76,7 +76,7 @@ func TestImport(t *testing.T) {
 					Targets: map[string]ImportTarget{"test1": test1},
 				}
 				a, err := g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				imports := testutils.Assert[*core.Action_Copy](t, a.Spec)
 				assert.Loosely(t, imports.Copy.Files, should.Match(map[string]*core.ActionFilesCopy_Source{
@@ -94,12 +94,12 @@ func TestImport(t *testing.T) {
 					Targets: map[string]ImportTarget{"test1": test1},
 				}
 				a, err := g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				buf := bytes.NewBufferString("!<symlink>")
 				enc := unicode.UTF16(unicode.LittleEndian, unicode.UseBOM).NewEncoder()
 				_, err = transform.NewWriter(buf, enc).Write([]byte(filepath.FromSlash("//path/to/host1") + "\x00"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				imports := testutils.Assert[*core.Action_Copy](t, a.Spec)
 				assert.Loosely(t, imports.Copy.Files, should.Match(map[string]*core.ActionFilesCopy_Source{
@@ -117,11 +117,11 @@ func TestImport(t *testing.T) {
 			dir := t.TempDir()
 			file := filepath.Join(dir, "file")
 			f, err := os.Create(file)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = f.WriteString("something")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = f.Close()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("ok", func(t *ftt.Test) {
 				g := ImportTargets{
@@ -132,7 +132,7 @@ func TestImport(t *testing.T) {
 				}
 
 				a, err := g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				imports := testutils.Assert[*core.Action_Copy](t, a.Spec)
 				assert.Loosely(t, imports.Copy.Files["dir"].Version, should.NotBeEmpty)
 				assert.Loosely(t, fs.FileMode(imports.Copy.Files["dir"].Mode).IsDir(), should.BeTrue)
@@ -146,18 +146,18 @@ func TestImport(t *testing.T) {
 					},
 				}
 				a, err := g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				imports1 := testutils.Assert[*core.Action_Copy](t, a.Spec)
 
 				err = os.Rename(dir, dir+".else")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				g = ImportTargets{
 					Targets: map[string]ImportTarget{
 						"dir": {Source: dir + ".else", Mode: fs.ModeDir, Version: "123"},
 					},
 				}
 				a, err = g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				imports2 := testutils.Assert[*core.Action_Copy](t, a.Spec)
 
 				assert.Loosely(t, imports1.Copy.Files["dir"].Version, should.Equal(imports2.Copy.Files["dir"].Version))
@@ -169,18 +169,18 @@ func TestImport(t *testing.T) {
 					},
 				}
 				a, err := g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				imports1 := testutils.Assert[*core.Action_Copy](t, a.Spec)
 
 				err = os.Rename(dir, dir+".else")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				g = ImportTargets{
 					Targets: map[string]ImportTarget{
 						"dir": {Source: dir + ".else", Mode: fs.ModeDir, Version: "123", SourcePathDependent: true},
 					},
 				}
 				a, err = g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				imports2 := testutils.Assert[*core.Action_Copy](t, a.Spec)
 
 				assert.Loosely(t, imports1.Copy.Files["dir"].Version, should.NotEqual(imports2.Copy.Files["dir"].Version))

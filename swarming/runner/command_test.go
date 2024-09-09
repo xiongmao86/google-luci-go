@@ -33,7 +33,7 @@ func TestReplaceCommandParameters(t *testing.T) {
 
 		t.Run("test EXECUTABLE_SUFFIX", func(t *ftt.Test) {
 			arg, err := ReplaceCommandParameters(ctx, "program${EXECUTABLE_SUFFIX}", "", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			if runtime.GOOS == "windows" {
 				assert.Loosely(t, arg, should.Equal("program.exe"))
 			} else {
@@ -43,13 +43,13 @@ func TestReplaceCommandParameters(t *testing.T) {
 
 		t.Run("test ISOLATED_OUTDIR", func(t *ftt.Test) {
 			arg, err := ReplaceCommandParameters(ctx, "${ISOLATED_OUTDIR}/result.txt", "out", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, arg, should.Equal(filepath.Join("out", "result.txt")))
 		})
 
 		t.Run("test SWARMING_BOT_FILE", func(t *ftt.Test) {
 			arg, err := ReplaceCommandParameters(ctx, "${SWARMING_BOT_FILE}/config", "", "cfgdir")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, arg, should.Equal(filepath.Join("cfgdir", "config")))
 		})
 	})
@@ -66,7 +66,7 @@ func TestProcessCommand(t *testing.T) {
 			"${SWARMING_BOT_FILE}/config",
 		}, "out", "cfgdir")
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executableSuffix := ""
 		if runtime.GOOS == "windows" {

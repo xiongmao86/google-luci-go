@@ -78,7 +78,7 @@ func TestTaskQueue(t *testing.T) {
 
 				t.Run("picks up namespace", func(t *ftt.Test) {
 					c, err := info.Namespace(c, "coolNamespace")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					task := &tq.Task{}
 					assert.Loosely(t, tq.Add(c, "", task), should.BeNil)
@@ -176,7 +176,7 @@ func TestTaskQueue(t *testing.T) {
 						assert.Loosely(t, tq.Add(c, "", task), should.BeNil)
 
 						stats, err := tq.Stats(c, "")
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, stats[0].Tasks, should.Equal(3))
 						assert.Loosely(t, stats[0].OldestETA, should.HappenOnOrBefore(clock.Now(c).Add(delay)))
 
@@ -206,7 +206,7 @@ func TestTaskQueue(t *testing.T) {
 
 				t.Run("works", func(t *ftt.Test) {
 					err := tq.Delete(c, "", task)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tqt.GetScheduledTasks()["default"]), should.BeZero)
 					assert.Loosely(t, len(tqt.GetTombstonedTasks()["default"]), should.Equal(1))
 					assert.Loosely(t, tqt.GetTombstonedTasks()["default"][task.Name], should.Resemble(task))
@@ -285,7 +285,7 @@ func TestTaskQueue(t *testing.T) {
 					assert.Loosely(t, tqt.GetTransactionTasks()["default"][0], should.Resemble(t3))
 					return nil
 				}, nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				for _, tsk := range tqt.GetScheduledTasks()["default"] {
 					if tsk.Name == task.Name {
@@ -399,7 +399,7 @@ func TestTaskQueue(t *testing.T) {
 					assert.Loosely(t, tq.Delete(noTxn, "", task), should.BeNil)
 					assert.Loosely(t, tq.Purge(noTxn, ""), should.BeNil)
 					_, err := tq.Stats(noTxn, "")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					return nil
 				}, nil), should.BeNil)
 			})
@@ -445,18 +445,18 @@ func TestTaskQueue(t *testing.T) {
 						Payload: []byte("zzz"),
 						Tag:     "tag",
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Lease.
 					tasks, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 					assert.Loosely(t, tasks[0].Payload, should.Resemble([]byte("zzz")))
 
 					// "Disappears" from the queue while leased.
 					tc.Add(30 * time.Second)
 					tasks2, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks2), should.BeZero)
 
 					// Remove after "processing".
@@ -465,7 +465,7 @@ func TestTaskQueue(t *testing.T) {
 					// Still nothing there even after lease expires.
 					tc.Add(50 * time.Second)
 					tasks3, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks3), should.BeZero)
 				})
 
@@ -475,11 +475,11 @@ func TestTaskQueue(t *testing.T) {
 						Method:  "PULL",
 						Payload: []byte("zzz"),
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Lease.
 					tasks, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 					assert.Loosely(t, tasks[0].Payload, should.Resemble([]byte("zzz")))
 
@@ -488,7 +488,7 @@ func TestTaskQueue(t *testing.T) {
 
 					// Available again, someone grabs it.
 					tasks2, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks2), should.Equal(1))
 					assert.Loosely(t, tasks2[0].Payload, should.Resemble([]byte("zzz")))
 
@@ -503,11 +503,11 @@ func TestTaskQueue(t *testing.T) {
 						Method:  "PULL",
 						Payload: []byte("zzz"),
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Lease.
 					tasks, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 					assert.Loosely(t, tasks[0].Payload, should.Resemble([]byte("zzz")))
 
@@ -523,23 +523,23 @@ func TestTaskQueue(t *testing.T) {
 						Method:  "PULL",
 						Payload: []byte("zzz"),
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Lease.
 					tasks, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 					assert.Loosely(t, tasks[0].Payload, should.Resemble([]byte("zzz")))
 
 					// Time passes, the lease is updated.
 					tc.Add(59 * time.Second)
 					err = tq.ModifyLease(c, tasks[0], "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Not available, still leased.
 					tc.Add(30 * time.Second)
 					tasks2, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks2), should.BeZero)
 				})
 
@@ -549,21 +549,21 @@ func TestTaskQueue(t *testing.T) {
 						Method:  "PULL",
 						Payload: []byte("zzz"),
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Lease.
 					tasks, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 					assert.Loosely(t, tasks[0].Payload, should.Resemble([]byte("zzz")))
 
 					// Put back by using 0 sec lease.
 					err = tq.ModifyLease(c, tasks[0], "pull", 0)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Available again.
 					tasks2, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks2), should.Equal(1))
 				})
 
@@ -574,24 +574,24 @@ func TestTaskQueue(t *testing.T) {
 						Payload: []byte("zzz"),
 						Tag:     "tag",
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Try different tag first, should return nothing.
 					tasks, err := tq.LeaseByTag(c, 1, "pull", time.Minute, "wrong_tag")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.BeZero)
 
 					// Leased.
 					tasks, err = tq.LeaseByTag(c, 1, "pull", time.Minute, "tag")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 
 					// No ready tasks anymore.
 					tasks2, err := tq.LeaseByTag(c, 1, "pull", time.Minute, "tag")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks2), should.BeZero)
 					tasks2, err = tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks2), should.BeZero)
 
 					// Return back to the queue later.
@@ -600,7 +600,7 @@ func TestTaskQueue(t *testing.T) {
 
 					// Available again.
 					tasks, err = tq.LeaseByTag(c, 1, "pull", time.Minute, "tag")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 				})
 
@@ -613,7 +613,7 @@ func TestTaskQueue(t *testing.T) {
 					}, nil), should.BeNil)
 
 					tasks, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.Equal(1))
 				})
 
@@ -623,12 +623,12 @@ func TestTaskQueue(t *testing.T) {
 							Method:  "PULL",
 							Payload: []byte("zzz"),
 						})
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						return fmt.Errorf("meh")
 					}, nil), should.ErrLike("meh"))
 
 					tasks, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(tasks), should.BeZero)
 				})
 
@@ -712,18 +712,18 @@ func TestTaskQueue(t *testing.T) {
 
 					// Add in some "random" order.
 					err := tq.Add(c, "pull", tasks[4], tasks[2], tasks[0], tasks[1], tasks[3])
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Nothing to pull, no available tasks yet.
 					leased, err := tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(leased), should.BeZero)
 
 					tc.Add(time.Second)
 
 					// First task appears.
 					leased, err = tq.Lease(c, 1, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(leased), should.Equal(1))
 					assert.Loosely(t, leased[0].Name, should.Equal("task-0"))
 
@@ -731,7 +731,7 @@ func TestTaskQueue(t *testing.T) {
 
 					// The rest of them appear, in sorted order.
 					leased, err = tq.Lease(c, 100, "pull", time.Minute)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, len(leased), should.Equal(4))
 					for i := 0; i < 4; i++ {
 						assert.Loosely(t, leased[i].Name, should.Equal(fmt.Sprintf("task-%d", i+1)))
@@ -748,14 +748,14 @@ func TestTaskQueue(t *testing.T) {
 						Name:   fmt.Sprintf("task-%d", i),
 						ETA:    now.Add(time.Duration(i+1) * time.Second),
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				}
 
 				tc.Add(time.Second)
 
 				// Lease the first task for 3 sec.
 				leased, err := tq.Lease(c, 1, "pull", 3*time.Second)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(1))
 				assert.Loosely(t, leased[0].Name, should.Equal("task-0"))
 
@@ -764,7 +764,7 @@ func TestTaskQueue(t *testing.T) {
 
 				// Lease all we have there.
 				leased, err = tq.Lease(c, 100, "pull", time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(5))
 				assert.Loosely(t, leased[0].Name, should.Equal("task-1"))
 				assert.Loosely(t, leased[1].Name, should.Equal("task-2"))
@@ -782,14 +782,14 @@ func TestTaskQueue(t *testing.T) {
 						Name:   fmt.Sprintf("task-%d", i),
 						ETA:    now.Add(time.Duration(i+1) * time.Second),
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				}
 
 				tc.Add(time.Second)
 
 				// Lease the first task for 1 minute.
 				leased, err := tq.Lease(c, 1, "pull", time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(1))
 				assert.Loosely(t, leased[0].Name, should.Equal("task-0"))
 
@@ -801,7 +801,7 @@ func TestTaskQueue(t *testing.T) {
 
 				// Lease all we have there.
 				leased, err = tq.Lease(c, 100, "pull", time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(5))
 				assert.Loosely(t, leased[0].Name, should.Equal("task-1"))
 				assert.Loosely(t, leased[1].Name, should.Equal("task-2"))
@@ -819,14 +819,14 @@ func TestTaskQueue(t *testing.T) {
 						Name:   fmt.Sprintf("task-%d", i),
 						ETA:    now.Add(time.Duration(i+1) * time.Second),
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				}
 
 				tc.Add(time.Second)
 
 				// Lease the first task for 3 sec.
 				leased, err := tq.Lease(c, 1, "pull", 3*time.Second)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(1))
 				assert.Loosely(t, leased[0].Name, should.Equal("task-0"))
 
@@ -837,7 +837,7 @@ func TestTaskQueue(t *testing.T) {
 
 				// Lease all we have there.
 				leased, err = tq.Lease(c, 100, "pull", time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(4))
 				assert.Loosely(t, leased[0].Name, should.Equal("task-1"))
 				assert.Loosely(t, leased[1].Name, should.Equal("task-2"))
@@ -867,14 +867,14 @@ func TestTaskQueue(t *testing.T) {
 							ETA:    now.Add(time.Duration(i+1) * time.Second),
 							Tag:    "b",
 						})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				}
 
 				tc.Add(time.Second)
 
 				// Lease leases all regardless of tags.
 				leased, err := tq.Lease(c, 100, "pull", time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(3))
 				assert.Loosely(t, leased[0].Name, should.Equal("task-0"))
 				assert.Loosely(t, leased[1].Name, should.Equal("task-a-0"))
@@ -882,14 +882,14 @@ func TestTaskQueue(t *testing.T) {
 
 				// Nothing to least per tag for now.
 				leased, err = tq.LeaseByTag(c, 100, "pull", time.Minute, "a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.BeZero)
 
 				tc.Add(10 * time.Second)
 
 				// Grab all "a" tasks.
 				leased, err = tq.LeaseByTag(c, 100, "pull", time.Minute, "a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(4))
 				for i := 0; i < 4; i++ {
 					assert.Loosely(t, leased[i].Name, should.Equal(fmt.Sprintf("task-a-%d", i+1)))
@@ -897,7 +897,7 @@ func TestTaskQueue(t *testing.T) {
 
 				// Only "b" and untagged tasks left.
 				leased, err = tq.Lease(c, 100, "pull", time.Minute)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(8))
 				for i := 0; i < 4; i++ {
 					assert.Loosely(t, leased[i*2].Name, should.Equal(fmt.Sprintf("task-%d", i+1)))
@@ -910,7 +910,7 @@ func TestTaskQueue(t *testing.T) {
 
 				// Nothing to pull, nothing there yet.
 				leased, err := tq.LeaseByTag(c, 1, "pull", time.Minute, "")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.BeZero)
 
 				for i := 0; i < 5; i++ {
@@ -926,19 +926,19 @@ func TestTaskQueue(t *testing.T) {
 							Name:   fmt.Sprintf("task-%d", i),
 							ETA:    now.Add(time.Duration(i*2+2) * time.Second),
 						})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				}
 
 				// Nothing to pull, no available tasks yet.
 				leased, err = tq.LeaseByTag(c, 1, "pull", time.Minute, "")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.BeZero)
 
 				tc.Add(time.Minute)
 
 				// Hits "a" first and fetches only "a" tasks.
 				leased, err = tq.LeaseByTag(c, 100, "pull", time.Minute, "")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(5))
 				for i := 0; i < 5; i++ {
 					assert.Loosely(t, leased[i].Name, should.Equal(fmt.Sprintf("task-a-%d", i)))
@@ -961,14 +961,14 @@ func TestTaskQueue(t *testing.T) {
 							ETA:    now.Add(time.Duration(i*2+2) * time.Second),
 							Tag:    "a",
 						})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				}
 
 				tc.Add(time.Minute)
 
 				// Hits "" first and fetches only "" tasks.
 				leased, err := tq.LeaseByTag(c, 100, "pull", time.Minute, "")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(leased), should.Equal(5))
 				for i := 0; i < 5; i++ {
 					assert.Loosely(t, leased[i].Name, should.Equal(fmt.Sprintf("task-%d", i)))

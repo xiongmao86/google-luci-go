@@ -63,7 +63,7 @@ func TestMetadata(t *testing.T) {
 				Instance:    datastore.KeyForObj(ctx, inst),
 			}
 			if err := datastore.Get(ctx, ent); err != datastore.ErrNoSuchEntity {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				return ent
 			}
 			return nil
@@ -469,7 +469,7 @@ func TestMetadata(t *testing.T) {
 			t.Run("ListMetadata", func(t *ftt.Test) {
 				t.Run("Some", func(t *ftt.Test) {
 					md, err := ListMetadata(ctx, inst)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, pairs(md), should.Resemble([]string{
 						"a:2", "b:2", "c:2", "a:1", "b:1", "c:1", "a:0", "b:0", "c:0",
 					}))
@@ -477,7 +477,7 @@ func TestMetadata(t *testing.T) {
 				t.Run("None", func(t *ftt.Test) {
 					inst := putInst("another/pkg", digest, nil)
 					md, err := ListMetadata(ctx, inst)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, md, should.HaveLength(0))
 				})
 			})
@@ -485,14 +485,14 @@ func TestMetadata(t *testing.T) {
 			t.Run("ListMetadataWithKeys", func(t *ftt.Test) {
 				t.Run("Some", func(t *ftt.Test) {
 					md, err := ListMetadataWithKeys(ctx, inst, []string{"a", "c", "missing"})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, pairs(md), should.Resemble([]string{
 						"a:2", "c:2", "a:1", "c:1", "a:0", "c:0",
 					}))
 				})
 				t.Run("None", func(t *ftt.Test) {
 					md, err := ListMetadataWithKeys(ctx, inst, []string{"missing"})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, md, should.HaveLength(0))
 				})
 			})

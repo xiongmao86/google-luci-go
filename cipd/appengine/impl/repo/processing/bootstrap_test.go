@@ -69,7 +69,7 @@ func TestBootstrapPackageExtractor(t *testing.T) {
 				".cipdpkg/ignored":      "zzz",
 				".cipdpkg/also ignored": "zzz",
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Err, should.BeNil)
 
 			assert.Loosely(t, res.Result.(BootstrapExtractorResult), should.Resemble(BootstrapExtractorResult{
@@ -91,7 +91,7 @@ func TestBootstrapPackageExtractor(t *testing.T) {
 				"some_binary.exe":    testBody,
 				"another_binary.exe": testBody,
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Err, should.ErrLike("contains multiple files"))
 		})
 
@@ -100,7 +100,7 @@ func TestBootstrapPackageExtractor(t *testing.T) {
 				".cipdpkg/ignored":      "zzz",
 				".cipdpkg/also ignored": "zzz",
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Err, should.ErrLike("contains no files"))
 		})
 
@@ -108,7 +108,7 @@ func TestBootstrapPackageExtractor(t *testing.T) {
 			res, err := ex.Run(ctx, testInstance, packageReader(map[string]string{
 				"dir/some_binary.exe": testBody,
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Err, should.ErrLike("not at the package root"))
 		})
 	})

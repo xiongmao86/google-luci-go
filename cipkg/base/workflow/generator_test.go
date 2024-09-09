@@ -39,7 +39,7 @@ func TestGenerator(t *testing.T) {
 		}
 
 		a, err := g.Generate(ctx, generators.Platforms{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, a.Name, should.Equal("first"))
 		assert.Loosely(t, a.Deps, should.HaveLength(1))

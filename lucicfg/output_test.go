@@ -33,7 +33,7 @@ func TestOutput(t *testing.T) {
 
 	ftt.Run("With temp dir", t, func(t *ftt.Test) {
 		tmp, err := ioutil.TempDir("", "lucicfg")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tmp)
 
 		path := func(p string) string {
@@ -42,7 +42,7 @@ func TestOutput(t *testing.T) {
 
 		read := func(p string) string {
 			body, err := os.ReadFile(path(p))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return string(body)
 		}
 
@@ -69,7 +69,7 @@ func TestOutput(t *testing.T) {
 			changed, unchanged, err := out.Write(tmp, false)
 			assert.Loosely(t, changed, should.Resemble([]string{"a", "dir/a"}))
 			assert.Loosely(t, unchanged, should.HaveLength(0))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, read("a"), should.Match("111"))
 			assert.Loosely(t, read("dir/a"), should.Match("222"))
@@ -78,7 +78,7 @@ func TestOutput(t *testing.T) {
 			changed, unchanged, err = out.Write(tmp, false)
 			assert.Loosely(t, changed, should.Resemble([]string{"a"}))
 			assert.Loosely(t, unchanged, should.Resemble([]string{"dir/a"}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, read("a"), should.Match("333"))
 		})
@@ -163,7 +163,7 @@ func TestOutput(t *testing.T) {
 			changed, unchanged, err := out.Write(tmp, false)
 			assert.Loosely(t, changed, should.Resemble([]string{"m1", "m2"}))
 			assert.Loosely(t, unchanged, should.HaveLength(0))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, read("m1"), should.Match("i: 111\n"))
 			assert.Loosely(t, read("m2"), should.Match("# Header\ni: 222\n"))
@@ -174,7 +174,7 @@ func TestOutput(t *testing.T) {
 
 				// If using semantic comparison, recognizes nothing has changed.
 				cmp, err := out.Compare(tmp, true)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cmp, should.Resemble(map[string]CompareResult{
 					"m1": Identical,
 					"m2": SemanticallyEqual,
@@ -182,7 +182,7 @@ func TestOutput(t *testing.T) {
 
 				// Byte-to-byte comparison recognizes the change.
 				cmp, err = out.Compare(tmp, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cmp, should.Resemble(map[string]CompareResult{
 					"m1": Identical,
 					"m2": Different,
@@ -191,7 +191,7 @@ func TestOutput(t *testing.T) {
 				t.Run("Write, force=false", func(t *ftt.Test) {
 					// Output didn't really change, so nothing is overwritten.
 					changed, unchanged, err := out.Write(tmp, false)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, changed, should.HaveLength(0))
 					assert.Loosely(t, unchanged, should.Resemble([]string{"m1", "m2"}))
 				})
@@ -199,7 +199,7 @@ func TestOutput(t *testing.T) {
 				t.Run("Write, force=true", func(t *ftt.Test) {
 					// We ask to overwrite files even if they all are semantically same.
 					changed, unchanged, err := out.Write(tmp, true)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, changed, should.Resemble([]string{"m2"}))
 					assert.Loosely(t, unchanged, should.Resemble([]string{"m1"}))
 
@@ -214,7 +214,7 @@ func TestOutput(t *testing.T) {
 
 				// Detected it.
 				cmp, err := out.Compare(tmp, true)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cmp, should.Resemble(map[string]CompareResult{
 					"m1": Identical,
 					"m2": Different,
@@ -222,7 +222,7 @@ func TestOutput(t *testing.T) {
 
 				// Writes it to disk, even when force=false.
 				changed, unchanged, err := out.Write(tmp, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, changed, should.Resemble([]string{"m2"}))
 				assert.Loosely(t, unchanged, should.Resemble([]string{"m1"}))
 			})
@@ -233,7 +233,7 @@ func TestOutput(t *testing.T) {
 
 				// Detected the file as changed.
 				cmp, err := out.Compare(tmp, true)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cmp, should.Resemble(map[string]CompareResult{
 					"m1": Identical,
 					"m2": Different,
@@ -262,7 +262,7 @@ func TestOutput(t *testing.T) {
 
 		configSets := func() []ConfigSet {
 			cs, err := out.ConfigSets()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return cs
 		}
 

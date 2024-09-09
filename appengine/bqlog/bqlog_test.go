@@ -78,7 +78,7 @@ func TestInsert(t *testing.T) {
 				testEntry{
 					InsertID: "def",
 				})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			tasks := tq.GetScheduledTasks()["pull-queue"]
 			assert.Loosely(t, len(tasks), should.Equal(1))
@@ -109,7 +109,7 @@ func TestInsert(t *testing.T) {
 
 		t.Run("null insert works", func(t *ftt.Test) {
 			err := testingLog.Insert(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			tasks := tq.GetScheduledTasks()["pull-queue"]
 			assert.Loosely(t, len(tasks), should.BeZero)
 		})
@@ -134,7 +134,7 @@ func TestFlush(t *testing.T) {
 				err := testingLog.Insert(ctx, testEntry{
 					Data: map[string]bigquery.Value{"i": i},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				tc.Add(time.Millisecond) // emulate passage of time to sort entries
 			}
 
@@ -142,7 +142,7 @@ func TestFlush(t *testing.T) {
 			mockInsertAll(&testingLog, &reqs)
 
 			count, err := testingLog.Flush(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, count, should.Equal(3))
 
 			assert.Loosely(t, len(reqs), should.Equal(1))
@@ -178,7 +178,7 @@ func TestFlush(t *testing.T) {
 
 			// Nothing to flush.
 			count, err = testingLog.Flush(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, count, should.BeZero)
 			assert.Loosely(t, len(reqs), should.Equal(1))
 		})
@@ -192,7 +192,7 @@ func TestFlush(t *testing.T) {
 				err := testingLog.Insert(ctx, testEntry{
 					Data: map[string]bigquery.Value{"i": i},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				tc.Add(time.Millisecond) // emulate passage of time to sort entries
 			}
 
@@ -200,7 +200,7 @@ func TestFlush(t *testing.T) {
 			mockInsertAll(&testingLog, &reqs)
 
 			count, err := testingLog.Flush(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, count, should.Equal(20))
 
 			assert.Loosely(t, len(reqs), should.Equal(10))
@@ -232,7 +232,7 @@ func TestFlush(t *testing.T) {
 				err := testingLog.Insert(ctx, testEntry{
 					Data: map[string]bigquery.Value{"i": i},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				tc.Add(time.Millisecond) // emulate passage of time to sort entries
 			}
 
@@ -246,12 +246,12 @@ func TestFlush(t *testing.T) {
 
 			// First batch (until timeout).
 			count, err := testingLog.Flush(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, count, should.Equal(5))
 
 			// The rest.
 			count, err = testingLog.Flush(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, count, should.Equal(5))
 
 			// Total number of requests.
@@ -271,7 +271,7 @@ func TestFlush(t *testing.T) {
 				err := testingLog.Insert(ctx, testEntry{
 					Data: map[string]bigquery.Value{"i": i},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				tc.Add(time.Millisecond) // emulate passage of time to sort entries
 			}
 
@@ -299,7 +299,7 @@ func TestFlush(t *testing.T) {
 				err := testingLog.Insert(ctx, testEntry{
 					Data: map[string]bigquery.Value{"i": i},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				tc.Add(time.Millisecond) // emulate passage of time to sort entries
 			}
 
@@ -332,7 +332,7 @@ func TestFlush(t *testing.T) {
 				err := testingLog.Insert(ctx, testEntry{
 					Data: map[string]bigquery.Value{"i": i},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				tc.Add(time.Millisecond) // emulate passage of time to sort entries
 			}
 

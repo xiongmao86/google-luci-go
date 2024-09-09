@@ -77,7 +77,7 @@ func TestDiskTokenCache(t *testing.T) {
 		}
 
 		tok, err := cache.GetToken(&CacheKey{Key: "a"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.Resemble(&Token{
 			Token: oauth2.Token{AccessToken: "abc"},
 			Email: "a@example.com",
@@ -92,7 +92,7 @@ func TestDiskTokenCache(t *testing.T) {
 
 		// Check "random_stuff" and "abc" were preserved by the update.
 		blob, err := os.ReadFile(cacheFile)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(blob), should.Equal(`{
   "cache": [
     {
@@ -183,7 +183,7 @@ func TestDiskTokenCache(t *testing.T) {
 		}
 
 		tok, err := cache.GetToken(&CacheKey{Key: "a"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.Token.AccessToken, should.Equal("better-abc"))
 		assert.Loosely(t, cache.PutToken(&CacheKey{Key: "a"}, &Token{
 			Token: oauth2.Token{
@@ -194,7 +194,7 @@ func TestDiskTokenCache(t *testing.T) {
 		}), should.BeNil)
 
 		updatedOld, err := os.ReadFile(oldCacheFile)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(updatedOld), should.Equal(`{
   "cache": [
     {
@@ -240,7 +240,7 @@ func TestDiskTokenCache(t *testing.T) {
 
 		// tokens.json is almost identical, except last_update is newer.
 		updatedNew, err := os.ReadFile(newCacheFile)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(updatedNew), should.Equal(`{
   "cache": [
     {
@@ -333,12 +333,12 @@ func TestDiskTokenCache(t *testing.T) {
 		cache.PutToken(&CacheKey{Key: "unused"}, unused)
 
 		tok, err := cache.GetToken(&CacheKey{Key: "a"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.BeNil)
 
 		// "b" is still there.
 		tok, err = cache.GetToken(&CacheKey{Key: "b"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.RefreshToken, should.Equal("def"))
 
 		// Some time later "b" is also removed.
@@ -346,7 +346,7 @@ func TestDiskTokenCache(t *testing.T) {
 		cache.PutToken(&CacheKey{Key: "unused"}, unused)
 
 		tok, err = cache.GetToken(&CacheKey{Key: "b"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.BeNil)
 	})
 }

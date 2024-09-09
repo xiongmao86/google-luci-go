@@ -74,7 +74,7 @@ func TestImportedConfigRevisions(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, testEntity), should.BeNil)
 
 			actual, err := getImportedConfigRevisions(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(testEntity))
 		})
 
@@ -108,7 +108,7 @@ func TestImportedConfigRevisions(t *testing.T) {
 				assert.Loosely(t, updateImportedConfigRevisions(ctx, testRevs, false), should.BeNil)
 
 				actual, err := getImportedConfigRevisions(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actual, should.Resemble(testImportedConfigRevisions(ctx, affectedRevs)))
 
 				t.Run("updating existing works", func(t *ftt.Test) {
@@ -131,7 +131,7 @@ func TestImportedConfigRevisions(t *testing.T) {
 						},
 					}
 					actual, err := getImportedConfigRevisions(ctx)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, actual, should.Resemble(testImportedConfigRevisions(ctx, expectedRevs)))
 				})
 
@@ -159,7 +159,7 @@ func TestImportedConfigRevisions(t *testing.T) {
 						},
 					}
 					actual, err := getImportedConfigRevisions(ctx)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, actual, should.Resemble(testImportedConfigRevisions(ctx, expectedRevs)))
 				})
 
@@ -173,7 +173,7 @@ func TestImportedConfigRevisions(t *testing.T) {
 					assert.Loosely(t, updateImportedConfigRevisions(ctx, trivialRev, false), should.BeNil)
 
 					actual, err := getImportedConfigRevisions(ctx)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, actual, should.Resemble(testImportedConfigRevisions(ctx, affectedRevs)))
 				})
 			})
@@ -189,7 +189,7 @@ func TestGetStoredRealmsCfgRevs(t *testing.T) {
 
 		t.Run("successful if none exist", func(t *ftt.Test) {
 			configRevs, err := getStoredRealmsCfgRevs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, configRevs, should.BeEmpty)
 		})
 
@@ -206,7 +206,7 @@ func TestGetStoredRealmsCfgRevs(t *testing.T) {
 			}), should.BeNil)
 
 			configRevs, err := getStoredRealmsCfgRevs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, configRevs, should.Resemble([]*RealmsCfgRev{
 				{
 					ProjectID:    "test",
@@ -279,7 +279,7 @@ func TestUpdateRealms(t *testing.T) {
 					},
 				}
 				err := updateRealms(ctx, testsupport.PermissionsDB(false), revs, false, "latest config")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 
 				expectedRealmsBody, err := ToStorableRealms(&protocol.Realms{
@@ -292,14 +292,14 @@ func TestUpdateRealms(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				fetchedPRealms, err := GetAuthProjectRealms(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealms, should.Resemble(simpleProjectRealm(ctx, "a", expectedRealmsBody, 1)))
 
 				fetchedPRealmMeta, err := GetAuthProjectRealmsMeta(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealmMeta, should.Resemble(simpleProjectRealmMeta(ctx, "a")))
 			})
 
@@ -333,14 +333,14 @@ func TestUpdateRealms(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				fetchedPRealms, err := GetAuthProjectRealms(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealms, should.Resemble(simpleProjectRealm(ctx, "a", expectedRealmsBody, 1)))
 
 				fetchedPRealmMeta, err := GetAuthProjectRealmsMeta(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealmMeta, should.Resemble(simpleProjectRealmMeta(ctx, "a")))
 
 				cfgBody, _ = prototext.Marshal(&realmsconf.RealmsCfg{
@@ -378,14 +378,14 @@ func TestUpdateRealms(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				fetchedPRealms, err = GetAuthProjectRealms(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealms, should.Resemble(simpleProjectRealm(ctx, "a", expectedRealmsBody, 2)))
 
 				fetchedPRealmMeta, err = GetAuthProjectRealmsMeta(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealmMeta, should.Resemble(simpleProjectRealmMeta(ctx, "a")))
 			})
 
@@ -442,7 +442,7 @@ func TestUpdateRealms(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				expectedRealmsBodyB, err := ToStorableRealms(&protocol.Realms{
 					Realms: []*protocol.Realm{
@@ -457,22 +457,22 @@ func TestUpdateRealms(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				fetchedPRealmsA, err := GetAuthProjectRealms(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealmsA, should.Resemble(simpleProjectRealm(ctx, "a", expectedRealmsBodyA, 1)))
 
 				fetchedPRealmsB, err := GetAuthProjectRealms(ctx, "test-project-b")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealmsB, should.Resemble(simpleProjectRealm(ctx, "b", expectedRealmsBodyB, 1)))
 
 				fetchedPRealmMetaA, err := GetAuthProjectRealmsMeta(ctx, "test-project-a")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealmMetaA, should.Resemble(simpleProjectRealmMeta(ctx, "a")))
 
 				fetchedPRealmMetaB, err := GetAuthProjectRealmsMeta(ctx, "test-project-b")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, fetchedPRealmMetaB, should.Resemble(simpleProjectRealmMeta(ctx, "b")))
 			})
 		})
@@ -568,18 +568,18 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			assert.Loosely(t, putProjectRealms(ctx, "@internal"), should.BeNil)
 
 			jobs, err := processRealmsConfigChanges(ctx, permsDB, latest, stored, false, "Updated from update-realms cron job")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, jobs, should.BeEmpty)
 
 			assert.Loosely(t, runJobs(jobs), should.BeTrue)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(0))
 
 			actualRealms, err := GetAllAuthProjectRealms(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.HaveLength(2))
 			// Confirm realms metadata was not created as this should be no-op.
 			actualRealmsMeta, err := GetAllAuthProjectRealmsMeta(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealmsMeta, should.HaveLength(0))
 		})
 
@@ -594,17 +594,17 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			assert.Loosely(t, putProjectRealms(ctx, "@internal"), should.BeNil)
 
 			jobs, err := processRealmsConfigChanges(ctx, permsDB, latest, stored, false, "Updated from update-realms cron job")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, jobs, should.HaveLength(1))
 
 			assert.Loosely(t, runJobs(jobs), should.BeTrue)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 
 			actualRealms, err := GetAllAuthProjectRealms(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.HaveLength(2))
 			actualRealmsMeta, err := GetAllAuthProjectRealmsMeta(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only one project had its realms created, so only one would have
 			// its metadata created.
 			assert.Loosely(t, actualRealmsMeta, should.HaveLength(1))
@@ -624,17 +624,17 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			assert.Loosely(t, putProjectRealms(ctx, "@internal"), should.BeNil)
 
 			jobs, err := processRealmsConfigChanges(ctx, permsDB, latest, stored, false, "Updated from update-realms cron job")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, jobs, should.HaveLength(1))
 
 			assert.Loosely(t, runJobs(jobs), should.BeTrue)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 
 			actualRealms, err := GetAllAuthProjectRealms(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.HaveLength(2))
 			actualRealmsMeta, err := GetAllAuthProjectRealmsMeta(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only one project had its realms updated, so only one would have
 			// its metadata created as part of the update.
 			assert.Loosely(t, actualRealmsMeta, should.HaveLength(1))
@@ -655,17 +655,17 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			assert.Loosely(t, putProjectRealmsMeta(ctx, "@internal"), should.BeNil)
 
 			jobs, err := processRealmsConfigChanges(ctx, permsDB, latest, stored, false, "Updated from update-realms cron job")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, jobs, should.HaveLength(1))
 
 			assert.Loosely(t, runJobs(jobs), should.BeTrue)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 
 			actualRealms, err := GetAllAuthProjectRealms(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.HaveLength(1))
 			actualRealmsMeta, err := GetAllAuthProjectRealmsMeta(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only one project had its realms deleted, so there should still be
 			// one remaining.
 			assert.Loosely(t, actualRealmsMeta, should.HaveLength(1))
@@ -684,7 +684,7 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			assert.Loosely(t, putProjectRealmsMeta(ctx, "test-project-a"), should.BeNil)
 
 			jobs, err := processRealmsConfigChanges(ctx, permsDB, latest, stored, false, "Updated from update-realms cron job")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, jobs, should.HaveLength(1))
 
 			assert.Loosely(t, runJobs(jobs), should.BeTrue)
@@ -692,10 +692,10 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(0))
 
 			actualRealms, err := GetAllAuthProjectRealms(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.HaveLength(1))
 			actualRealmsMeta, err := GetAllAuthProjectRealmsMeta(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealmsMeta, should.HaveLength(0))
 		})
 
@@ -713,17 +713,17 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			assert.Loosely(t, putProjectRealms(ctx, "@internal"), should.BeNil)
 
 			jobs, err := processRealmsConfigChanges(ctx, permsDB, latest, stored, false, "Updated from update-realms cron job")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, jobs, should.HaveLength(1))
 
 			assert.Loosely(t, runJobs(jobs), should.BeTrue)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 
 			actualRealms, err := GetAllAuthProjectRealms(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRealms, should.HaveLength(2))
 			actualRealmsMeta, err := GetAllAuthProjectRealmsMeta(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only one project had its realms updated, so only one would have
 			// its metadata created as part of the update.
 			assert.Loosely(t, actualRealmsMeta, should.HaveLength(1))
@@ -742,7 +742,7 @@ func TestProcessRealmsConfigChanges(t *testing.T) {
 			}
 
 			jobs, err := processRealmsConfigChanges(ctx, permsDB, latest, stored, false, "Updated from update-realms cron job")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, jobs, should.HaveLength(maxReevaluationRevisions))
 
 			assert.Loosely(t, runJobs(jobs), should.BeTrue)

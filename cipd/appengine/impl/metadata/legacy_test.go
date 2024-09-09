@@ -125,7 +125,7 @@ func TestLegacyMetadata(t *testing.T) {
 
 		t.Run("GetMetadata returns root metadata which has fingerprint", func(t *ftt.Test) {
 			md, err := impl.GetMetadata(ctx, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{rootMeta}))
 			assert.Loosely(t, rootMeta, should.Resemble(&api.PrefixMetadata{
 				Acls: []*api.PrefixMetadata_ACL{
@@ -140,7 +140,7 @@ func TestLegacyMetadata(t *testing.T) {
 
 		t.Run("GetMetadata handles one prefix", func(t *ftt.Test) {
 			md, err := impl.GetMetadata(ctx, "a")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{
 				rootMeta,
 				expected["a"],
@@ -150,7 +150,7 @@ func TestLegacyMetadata(t *testing.T) {
 		t.Run("GetMetadata handles many prefixes", func(t *ftt.Test) {
 			// Returns only existing metadata, silently skipping undefined.
 			md, err := impl.GetMetadata(ctx, "a/b/c/d/e/")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{
 				rootMeta,
 				expected["a"],
@@ -161,7 +161,7 @@ func TestLegacyMetadata(t *testing.T) {
 
 		t.Run("GetMetadata handles root metadata", func(t *ftt.Test) {
 			md, err := impl.GetMetadata(ctx, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{rootMeta}))
 		})
 
@@ -175,7 +175,7 @@ func TestLegacyMetadata(t *testing.T) {
 				assert.Loosely(t, md, should.Resemble(expected["a"]))
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updated, should.Resemble(expected["a"]))
 		})
 
@@ -203,7 +203,7 @@ func TestLegacyMetadata(t *testing.T) {
 				*md = *newMD
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// The returned metadata is different from newMD: order of principals is
 			// not preserved, and the fingerprint is populated.
@@ -217,7 +217,7 @@ func TestLegacyMetadata(t *testing.T) {
 
 			// GetMetadata sees the new metadata.
 			md, err := impl.GetMetadata(ctx, "a")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{rootMeta, newMD}))
 
 			// Only touched "OWNER:..." legacy entity, since only owners changed.
@@ -259,12 +259,12 @@ func TestLegacyMetadata(t *testing.T) {
 				assert.Loosely(t, md, should.Resemble(&api.PrefixMetadata{Prefix: "z"}))
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updated, should.BeNil)
 
 			// Still missing.
 			md, err := impl.GetMetadata(ctx, "z")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{rootMeta}))
 		})
 
@@ -288,7 +288,7 @@ func TestLegacyMetadata(t *testing.T) {
 				}
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Changes compared to what was stored in the callback:
 			//  * Acls are ordered by Role now.
@@ -314,7 +314,7 @@ func TestLegacyMetadata(t *testing.T) {
 
 			// Stored indeed.
 			md, err := impl.GetMetadata(ctx, "z")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{rootMeta, expected}))
 		})
 
@@ -329,7 +329,7 @@ func TestLegacyMetadata(t *testing.T) {
 
 			// Still missing.
 			md, err := impl.GetMetadata(ctx, "z")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, md, should.Resemble([]*api.PrefixMetadata{rootMeta}))
 		})
 	})
@@ -371,7 +371,7 @@ func TestVisitMetadata(t *testing.T) {
 				res = append(res, visited{p, extract})
 				return true, nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return
 		}
 
@@ -479,7 +479,7 @@ func TestVisitMetadata(t *testing.T) {
 				seen = append(seen, p)
 				return false, nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, seen, should.Resemble([]string{"a"}))
 		})
 
@@ -489,7 +489,7 @@ func TestVisitMetadata(t *testing.T) {
 				seen = append(seen, p)
 				return p != "a/b/c", nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, seen, should.Resemble([]string{"a", "a/b/c"})) // no a/b/c/d
 		})
 	})
@@ -517,7 +517,7 @@ func TestParseKey(t *testing.T) {
 			assert.Loosely(t, role, should.Equal(c.role))
 			assert.Loosely(t, pfx, should.Equal(c.prefix))
 			if c.err == "" {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			} else {
 				assert.Loosely(t, err, should.ErrLike(c.err))
 			}
@@ -541,7 +541,7 @@ func TestListACLsByPrefix(t *testing.T) {
 
 		list := func(role, pfx string) (out []string) {
 			acls, err := listACLsByPrefix(ctx, role, pfx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			for _, acl := range acls {
 				assert.Loosely(t, acl.Groups, should.Resemble([]string{"blah"}))
 				out = append(out, acl.ID)
@@ -628,7 +628,7 @@ func TestMetadataGraph(t *testing.T) {
 				v = append(v, visited{n.prefix, extract})
 				return true, nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return
 		}
 

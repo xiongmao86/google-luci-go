@@ -33,17 +33,17 @@ func TestWorks(t *testing.T) {
 
 		// Autogenerates one.
 		s1, err := secrets.RandomSecret(c, "key1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(s1.Active), should.Equal(32))
 
 		// Returns same one.
 		s2, err := secrets.RandomSecret(c, "key1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, s2, should.Resemble(s1))
 
 		// Can also be fetched as stored.
 		s3, err := secrets.StoredSecret(c, "key1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, s3, should.Resemble(s1))
 
 		// Missing stored secrets are not auto-generated though.

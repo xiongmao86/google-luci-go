@@ -29,13 +29,13 @@ func TestGitConfig(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		tmp, err := ioutil.TempDir("", "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tmp)
 
 		gen := func(name string, cfg gitConfig) string {
 			assert.Loosely(t, cfg.Write(filepath.Join(tmp, name)), should.BeNil)
 			body, err := os.ReadFile(filepath.Join(tmp, name))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return string(body)
 		}
 

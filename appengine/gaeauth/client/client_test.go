@@ -42,7 +42,7 @@ func TestGetAccessToken(t *testing.T) {
 		// Getting initial token.
 		ctx = mockAccessTokenRPC(ctx, t, []string{"A", "B"}, "access_token_1", testclock.TestRecentTimeUTC.Add(time.Hour))
 		tok, err := GetAccessToken(ctx, []string{"B", "B", "A"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.Resemble(&oauth2.Token{
 			AccessToken: "access_token_1",
 			TokenType:   "Bearer",
@@ -54,7 +54,7 @@ func TestGetAccessToken(t *testing.T) {
 
 		ctx = mockAccessTokenRPC(ctx, t, []string{"A", "B"}, "access_token_none", testclock.TestRecentTimeUTC.Add(time.Hour))
 		tok, err = GetAccessToken(ctx, []string{"B", "B", "A"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.Resemble(&oauth2.Token{
 			AccessToken: "access_token_1",
 			TokenType:   "Bearer",
@@ -67,7 +67,7 @@ func TestGetAccessToken(t *testing.T) {
 		for i := 0; ; i++ {
 			ctx = mockAccessTokenRPC(ctx, t, []string{"A", "B"}, fmt.Sprintf("access_token_%d", i+2), testclock.TestRecentTimeUTC.Add(2*time.Hour))
 			tok, err = GetAccessToken(ctx, []string{"B", "B", "A"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			if tok.AccessToken != "access_token_1" {
 				break // got refreshed token!
 			}
@@ -83,7 +83,7 @@ func TestGetAccessToken(t *testing.T) {
 		clock.Get(ctx).(testclock.TestClock).Add(2 * time.Hour)
 		ctx = mockAccessTokenRPC(ctx, t, []string{"A", "B"}, "access_token_new", testclock.TestRecentTimeUTC.Add(5*time.Hour))
 		tok, err = GetAccessToken(ctx, []string{"B", "B", "A"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.AccessToken, should.Equal("access_token_new"))
 	})
 }

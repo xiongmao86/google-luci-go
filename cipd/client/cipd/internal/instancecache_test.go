@@ -47,7 +47,7 @@ func TestInstanceCache(t *testing.T) {
 		ctx, tc := testclock.UseTime(context.Background(), testclock.TestTimeLocal)
 
 		tempDir, err := ioutil.TempDir("", "instanceche_test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tempDir)
 		fs := fs.NewFileSystem(tempDir, "")
 
@@ -113,7 +113,7 @@ func TestInstanceCache(t *testing.T) {
 
 		readSrc := func(src pkg.Source) string {
 			buf, err := io.ReadAll(io.NewSectionReader(src, 0, src.Size()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return string(buf)
 		}
 
@@ -137,10 +137,10 @@ func TestInstanceCache(t *testing.T) {
 
 		countTempFiles := func() int {
 			tempDirFile, err := os.Open(tempDir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer tempDirFile.Close()
 			files, err := tempDirFile.Readdirnames(0)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return len(files)
 		}
 
@@ -398,14 +398,14 @@ func TestInstanceCache(t *testing.T) {
 			t.Run("state.db disappeared", func(t *ftt.Test) {
 				testSync(func() {
 					err := os.Remove(stateDbPath)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 
 			t.Run("state.db corrupted", func(t *ftt.Test) {
 				testSync(func() {
 					f, err := os.Create(stateDbPath)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					f.WriteString("blah")
 					defer f.Close()
 				})

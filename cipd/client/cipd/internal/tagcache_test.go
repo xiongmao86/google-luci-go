@@ -51,7 +51,7 @@ func TestTagCacheWorks(t *testing.T) {
 
 	ftt.Run("with temp dir", t, func(t *ftt.Test) {
 		tempDir, err := ioutil.TempDir("", "instanceche_test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tempDir)
 
 		fs := fs.NewFileSystem(tempDir, "")
@@ -64,11 +64,11 @@ func TestTagCacheWorks(t *testing.T) {
 		t.Run("single tag", func(t *ftt.Test) {
 			tc := NewTagCache(fs, "service.example.com")
 			pin, err := tc.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(common.Pin{}))
 
 			file, err := tc.ResolveExtractedObjectRef(ctx, cannedPin, "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.BeNil)
 
 			// Add new.
@@ -77,14 +77,14 @@ func TestTagCacheWorks(t *testing.T) {
 				InstanceID:  strings.Repeat("a", 40),
 			}, "tag:1")
 			pin, err = tc.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(common.Pin{
 				PackageName: "pkg",
 				InstanceID:  strings.Repeat("a", 40),
 			}))
 			tc.AddExtractedObjectRef(ctx, cannedPin, "filename", numberedObjRef(1))
 			file, err = tc.ResolveExtractedObjectRef(ctx, cannedPin, "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(1)))
 
 			// Replace existing.
@@ -93,14 +93,14 @@ func TestTagCacheWorks(t *testing.T) {
 				InstanceID:  strings.Repeat("b", 40),
 			}, "tag:1")
 			pin, err = tc.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(common.Pin{
 				PackageName: "pkg",
 				InstanceID:  strings.Repeat("b", 40),
 			}))
 			tc.AddExtractedObjectRef(ctx, cannedPin, "filename", numberedObjRef(2))
 			file, err = tc.ResolveExtractedObjectRef(ctx, cannedPin, "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(2)))
 
 			// Save.
@@ -109,13 +109,13 @@ func TestTagCacheWorks(t *testing.T) {
 			// Load.
 			another := NewTagCache(fs, "service.example.com")
 			pin, err = another.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(common.Pin{
 				PackageName: "pkg",
 				InstanceID:  strings.Repeat("b", 40),
 			}))
 			file, err = tc.ResolveExtractedObjectRef(ctx, cannedPin, "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(2)))
 		})
 
@@ -133,10 +133,10 @@ func TestTagCacheWorks(t *testing.T) {
 
 			// Oldest tag is still resolvable.
 			pin, err := tc.ResolveTag(ctx, "pkg", "tag:0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(cannedPin))
 			file, err := tc.ResolveExtractedObjectRef(ctx, numberedPin(0), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(0)))
 
 			// Add one more tag. Should evict the oldest one.
@@ -146,26 +146,26 @@ func TestTagCacheWorks(t *testing.T) {
 
 			// Oldest tag is evicted.
 			pin, err = tc.ResolveTag(ctx, "pkg", "tag:0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(common.Pin{}))
 			file, err = tc.ResolveExtractedObjectRef(ctx, numberedPin(0), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.BeNil)
 
 			// But next one is alive.
 			pin, err = tc.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(cannedPin))
 			file, err = tc.ResolveExtractedObjectRef(ctx, numberedPin(1), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(1)))
 
 			// Most recent one is also alive.
 			pin, err = tc.ResolveTag(ctx, "pkg", "one_more_tag:0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(cannedPin))
 			file, err = tc.ResolveExtractedObjectRef(ctx, numberedPin(tagCacheMaxExeSize), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(tagCacheMaxExeSize)))
 		})
 
@@ -185,16 +185,16 @@ func TestTagCacheWorks(t *testing.T) {
 
 			// Both tags are resolvable.
 			pin, err := tc3.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(cannedPin))
 			file, err := tc3.ResolveExtractedObjectRef(ctx, numberedPin(0), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(0)))
 			pin, err = tc3.ResolveTag(ctx, "pkg", "tag:2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(cannedPin))
 			file, err = tc3.ResolveExtractedObjectRef(ctx, numberedPin(1), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(1)))
 		})
 
@@ -217,27 +217,27 @@ func TestTagCacheWorks(t *testing.T) {
 
 			// Tags are resolvable. tc2.Save didn't overwrite tc1 data.
 			pin, err := tc1.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(numberedPin(0)))
 			pin, err = tc2.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(numberedPin(2)))
 
 			// File hashes are cached too.
 			file, err := tc1.ResolveExtractedObjectRef(ctx, numberedPin(1), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(10)))
 			file, err = tc2.ResolveExtractedObjectRef(ctx, numberedPin(1), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.Resemble(numberedObjRef(20)))
 
 			// No "ghost" records for some different service.
 			tc3 := NewTagCache(fs, "service3.example.com")
 			pin, err = tc3.ResolveTag(ctx, "pkg", "tag:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pin, should.Resemble(common.Pin{}))
 			file, err = tc3.ResolveExtractedObjectRef(ctx, numberedPin(1), "filename")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file, should.BeNil)
 		})
 	})

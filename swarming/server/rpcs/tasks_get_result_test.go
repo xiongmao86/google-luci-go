@@ -47,7 +47,7 @@ func TestGetResult(t *testing.T) {
 		ctx = MockRequestState(ctx, state)
 		srv := TasksServer{}
 		reqKey, err := model.TaskIDToRequestKey(ctx, "65aba3a3e6b99310")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		var testTime = time.Date(2023, time.January, 1, 2, 3, 4, 0, time.UTC)
 		tr := &model.TaskRequest{
 			Key:     reqKey,
@@ -210,7 +210,7 @@ func TestGetResult(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, ps), should.BeNil)
 			req := &apipb.TaskIdWithPerfRequest{TaskId: "65aba3a3e6b99310", IncludePerformanceStats: true}
 			resp, err := srv.GetResult(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&apipb.TaskResultResponse{
 				BotDimensions: []*apipb.StringListPair{
 					{Key: "cpu", Value: []string{"x86_64"}},
@@ -265,7 +265,7 @@ func TestGetResult(t *testing.T) {
 		t.Run("no performance stats", func(t *ftt.Test) {
 			req := &apipb.TaskIdWithPerfRequest{TaskId: "65aba3a3e6b99310", IncludePerformanceStats: false}
 			resp, err := srv.GetResult(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Resemble(&apipb.TaskResultResponse{
 				BotDimensions: []*apipb.StringListPair{
 					{Key: "cpu", Value: []string{"x86_64"}},
@@ -333,7 +333,7 @@ func TestGetResult(t *testing.T) {
 
 		t.Run("requestor does not have ACLs", func(t *ftt.Test) {
 			reqKey, err := model.TaskIDToRequestKey(ctx, "65aba3a3e6b99320")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			trs := model.TaskResultSummary{
 				Key:                  model.TaskResultSummaryKey(ctx, reqKey),
 				RequestRealm:         "project:no-access-realm",

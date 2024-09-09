@@ -224,7 +224,7 @@ func TestQueryConsoleSnapshots(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 
 		err := datastore.Put(ctx, projects)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Transform & save console defs to datastore.
 		consoles := make([]*projectconfig.Console, 0, len(consoleDefs))
@@ -244,10 +244,10 @@ func TestQueryConsoleSnapshots(t *testing.T) {
 			consoles = append(consoles, console)
 		}
 		err = datastore.Put(ctx, consoles)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = datastore.Put(ctx, builderSummaries)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		srv := &MiloInternalService{}
 
@@ -260,7 +260,7 @@ func TestQueryConsoleSnapshots(t *testing.T) {
 				},
 				PageSize: 2,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Snapshots, should.Resemble([]*milopb.ConsoleSnapshot{
 				{
 					Console: &projectconfigpb.Console{
@@ -376,7 +376,7 @@ func TestQueryConsoleSnapshots(t *testing.T) {
 				PageSize:  2,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Snapshots, should.Resemble([]*milopb.ConsoleSnapshot{
 				{
 					Console: &projectconfigpb.Console{
@@ -428,7 +428,7 @@ func TestQueryConsoleSnapshots(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Snapshots, should.Resemble([]*milopb.ConsoleSnapshot{
 				{
 					Console: &projectconfigpb.Console{
@@ -562,7 +562,7 @@ func TestQueryConsoleSnapshots(t *testing.T) {
 					Project: "project-with-external-ref",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Snapshots, should.Resemble([]*milopb.ConsoleSnapshot{
 				{
 					Console: &projectconfigpb.Console{
@@ -692,7 +692,7 @@ func TestValidateQueryConsoleSnapshotsQuery(t *testing.T) {
 				},
 				PageSize: 10,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run(`valid with only project`, func(t *ftt.Test) {
@@ -701,7 +701,7 @@ func TestValidateQueryConsoleSnapshotsQuery(t *testing.T) {
 					Project: "project",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

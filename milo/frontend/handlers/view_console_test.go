@@ -55,7 +55,7 @@ func TestRenderOncallers(t *testing.T) {
 				Url: server.URL + "?name=bad",
 			}
 			result, err := getOncallData(ctx, &oncallConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, result.Oncallers, should.Equal(template.HTML(`ERROR: Fetching oncall failed`)))
 		})
 		t.Run("Fetch succeeded", func(t *ftt.Test) {
@@ -64,7 +64,7 @@ func TestRenderOncallers(t *testing.T) {
 				Url:  server.URL + "?name=good",
 			}
 			result, err := getOncallData(ctx, &oncallConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, result.Name, should.Equal("Good rotation"))
 			assert.Loosely(t, result.Oncallers, should.Equal(template.HTML(`foo`)))
 		})

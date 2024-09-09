@@ -55,9 +55,9 @@ func TestUpdateBuilder(t *testing.T) {
 			err := datastore.RunInTransaction(c, func(c context.Context) error {
 				return UpdateBuilderForBuild(c, build)
 			}, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = datastore.Get(c, builder)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		t.Run("Updating appropriate builder having existing last finished build", func(t *ftt.Test) {
@@ -65,7 +65,7 @@ func TestUpdateBuilder(t *testing.T) {
 			builder.LastFinishedStatus = milostatus.Success
 			builder.LastFinishedBuildID = builds[5].BuildID
 			err := datastore.Put(c, builder)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("with finished build should not update last finished build info", func(t *ftt.Test) {
 				builds[6].Summary.Status = milostatus.Failure

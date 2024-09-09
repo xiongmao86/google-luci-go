@@ -65,7 +65,7 @@ func TestGetGlobalPermissions(t *testing.T) {
 		testV1StoredPerms := make([]string, len(testV1Perms))
 		for i, perm := range testV1Perms {
 			storedPerm, err := proto.Marshal(perm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testV1StoredPerms[i] = string(storedPerm)
 		}
 
@@ -79,13 +79,13 @@ func TestGetGlobalPermissions(t *testing.T) {
 
 		t.Run("gets v1 permissions", func(t *ftt.Test) {
 			actual, err := getGlobalPermissions(ctx, realmsGlobals, true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(testV1Perms))
 		})
 
 		t.Run("gets v2 permissions", func(t *ftt.Test) {
 			actual, err := getGlobalPermissions(ctx, realmsGlobals, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(testV2Perms))
 		})
 
@@ -94,7 +94,7 @@ func TestGetGlobalPermissions(t *testing.T) {
 				Permissions: testV1StoredPerms,
 			}
 			actual, err := getGlobalPermissions(ctx, bareRealmsGlobals, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(testV1Perms))
 
 			emptyRealmsGlobals := &AuthRealmsGlobals{
@@ -104,17 +104,17 @@ func TestGetGlobalPermissions(t *testing.T) {
 				},
 			}
 			actual, err = getGlobalPermissions(ctx, emptyRealmsGlobals, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(testV1Perms))
 		})
 
 		t.Run("returns empty slice", func(t *ftt.Test) {
 			actual, err := getGlobalPermissions(ctx, &AuthRealmsGlobals{}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.BeEmpty)
 
 			actual, err = getGlobalPermissions(ctx, &AuthRealmsGlobals{}, true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.BeEmpty)
 		})
 	})
@@ -134,7 +134,7 @@ func TestMergeRealms(t *testing.T) {
 			}
 			projectRealms := []*AuthProjectRealms{}
 			merged, err := MergeRealms(ctx, realmsGlobals, projectRealms, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, merged, should.Resemble(&protocol.Realms{
 				ApiVersion:  RealmsAPIVersion,
 				Permissions: []*protocol.Permission{},
@@ -169,7 +169,7 @@ func TestMergeRealms(t *testing.T) {
 				},
 			}
 			blob, err := ToStorableRealms(proj1Realms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			projectRealms := []*AuthProjectRealms{
 				{ID: "proj1", Realms: blob},
 			}
@@ -204,7 +204,7 @@ func TestMergeRealms(t *testing.T) {
 				}
 
 				merged, err := MergeRealms(ctx, realmsGlobals, projectRealms, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, merged, should.Resemble(expectedRealms))
 			})
 
@@ -212,17 +212,17 @@ func TestMergeRealms(t *testing.T) {
 				luciDevP1, err := proto.Marshal(&protocol.Permission{
 					Name: "luci.dev.p1",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				luciDevP2, err := proto.Marshal(&protocol.Permission{
 					Name: "luci.dev.p2",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				realmsGlobals := &AuthRealmsGlobals{
 					Permissions: []string{string(luciDevP1), string(luciDevP2)},
 				}
 
 				merged, err := MergeRealms(ctx, realmsGlobals, projectRealms, true)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, merged, should.Resemble(expectedRealms))
 			})
 		})
@@ -252,7 +252,7 @@ func TestMergeRealms(t *testing.T) {
 				},
 			}
 			blob1, err := ToStorableRealms(proj1Realms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			proj2Realms := &protocol.Realms{
 				Permissions: makeTestPermissions("luci.dev.p1"),
 				Conditions:  makeTestConditions("c", "a", "b"),
@@ -283,14 +283,14 @@ func TestMergeRealms(t *testing.T) {
 				},
 			}
 			blob2, err := ToStorableRealms(proj2Realms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			projectRealms := []*AuthProjectRealms{
 				{ID: "proj1", Realms: blob1},
 				{ID: "proj2", Realms: blob2},
 			}
 
 			merged, err := MergeRealms(ctx, realmsGlobals, projectRealms, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, merged, should.Resemble(&protocol.Realms{
 				ApiVersion:  RealmsAPIVersion,
 				Permissions: makeTestPermissions("luci.dev.p1"),
@@ -360,7 +360,7 @@ func TestMergeRealms(t *testing.T) {
 				},
 			}
 			blob1, err := ToStorableRealms(proj1Realms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			proj2Realms := &protocol.Realms{
 				Permissions: makeTestPermissions("luci.dev.p2", "luci.dev.p3"),
 				Realms: []*protocol.Realm{
@@ -377,14 +377,14 @@ func TestMergeRealms(t *testing.T) {
 				},
 			}
 			blob2, err := ToStorableRealms(proj2Realms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			projectRealms := []*AuthProjectRealms{
 				{ID: "proj1", Realms: blob1},
 				{ID: "proj2", Realms: blob2},
 			}
 
 			merged, err := MergeRealms(ctx, realmsGlobals, projectRealms, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, merged, should.Resemble(&protocol.Realms{
 				ApiVersion:  RealmsAPIVersion,
 				Permissions: makeTestPermissions("luci.dev.p1", "luci.dev.p2", "luci.dev.p3"),
@@ -431,7 +431,7 @@ func TestMergeRealms(t *testing.T) {
 				},
 			}
 			blob, err := ToStorableRealms(proj1Realms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			projectRealms := []*AuthProjectRealms{
 				{ID: "proj1", Realms: blob},
 			}

@@ -46,7 +46,7 @@ func TestListPackages(t *testing.T) {
 
 		list := func(prefix string, includeHidden bool) []string {
 			p, err := ListPackages(ctx, prefix, includeHidden)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return p
 		}
 
@@ -111,7 +111,7 @@ func TestCheckPackages(t *testing.T) {
 
 		check := func(names []string, includeHidden bool) []string {
 			p, err := CheckPackages(ctx, names, includeHidden)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return p
 		}
 

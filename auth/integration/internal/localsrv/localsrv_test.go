@@ -37,7 +37,7 @@ func TestServerLifecycle(t *testing.T) {
 		s := Server{}
 		defer s.Stop(ctx)
 		_, err := s.Start(ctx, "test", 0, noopServe)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = s.Start(ctx, "test", 0, noopServe)
 		assert.Loosely(t, err, should.ErrLike("already initialized"))
 	})
@@ -45,7 +45,7 @@ func TestServerLifecycle(t *testing.T) {
 	ftt.Run("Start after Stop", t, func(t *ftt.Test) {
 		s := Server{}
 		_, err := s.Start(ctx, "test", 0, noopServe)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, s.Stop(ctx), should.BeNil)
 		_, err = s.Start(ctx, "test", 0, noopServe)
 		assert.Loosely(t, err, should.ErrLike("already initialized"))
@@ -59,7 +59,7 @@ func TestServerLifecycle(t *testing.T) {
 			<-c.Done() // the context is canceled by Stop() call below
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		<-serving // wait until really started
 

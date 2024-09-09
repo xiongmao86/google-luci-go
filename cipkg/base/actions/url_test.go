@@ -50,7 +50,7 @@ func TestProcessURL(t *testing.T) {
 			Name: "url",
 			Spec: &core.Action_Url{Url: url},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		checkReexecArg(t, pkg.Derivation.Args, url)
 	})
@@ -79,14 +79,14 @@ func TestExecuteURL(t *testing.T) {
 			}
 
 			err := ActionURLFetchExecutor(ctx, a, out)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			{
 				f, err := os.Open(filepath.Join(out, "file"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer f.Close()
 				b, err := io.ReadAll(f)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(b), should.Equal("something"))
 			}
 		})
@@ -109,14 +109,14 @@ func TestExecuteURL(t *testing.T) {
 			}
 
 			err := ActionURLFetchExecutor(ctx, a, out)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			{
 				f, err := os.Open(filepath.Join(out, "file"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer f.Close()
 				b, err := io.ReadAll(f)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(b), should.Equal("something"))
 			}
 		})
@@ -155,16 +155,16 @@ func TestReexecURL(t *testing.T) {
 				HashValue:     "3fc9b689459d738f8c88a3a48aa9e33542016b7a4052e001aaa536fca74813cb",
 			}},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		runWithDrv(t, ctx, pkg.Derivation, out)
 
 		{
 			f, err := os.Open(filepath.Join(out, "file"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer f.Close()
 			b, err := io.ReadAll(f)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(b), should.Equal("something"))
 		}
 	})

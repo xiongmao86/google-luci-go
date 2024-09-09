@@ -123,7 +123,7 @@ func TestSanitize(t *testing.T) {
 		t.Run(c.in, func(t *testing.T) {
 			buf := &bytes.Buffer{}
 			err := Sanitize(buf, strings.NewReader(c.in))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, buf.String(), should.Equal(c.out))
 		})
 	}

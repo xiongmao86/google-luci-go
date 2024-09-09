@@ -61,7 +61,7 @@ func TestMemcache(t *testing.T) {
 					CasID: 1,
 				}
 				getItm, err := mc.GetKey(c, "sup")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, getItm, should.Resemble(testItem))
 
 				t.Run("which can expire", func(t *ftt.Test) {
@@ -109,7 +109,7 @@ func TestMemcache(t *testing.T) {
 					CasID: 2,
 				}
 				getItm, err := mc.GetKey(c, "sup")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, getItm, should.Resemble(testItem))
 
 				t.Run("Flush works too", func(t *ftt.Test) {
@@ -123,28 +123,28 @@ func TestMemcache(t *testing.T) {
 				assert.Loosely(t, mc.Set(c, mc.NewItem(c, "bob")), should.BeNil)
 
 				bob, err := mc.GetKey(c, "bob")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, bob.Value(), should.Resemble([]byte{}))
 			})
 
 			t.Run("Increment", func(t *ftt.Test) {
 				val, err := mc.Increment(c, "num", 7, 2)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, val, should.Equal[uint64](9))
 
 				t.Run("Increment again", func(t *ftt.Test) {
 					val, err = mc.Increment(c, "num", 7, 2)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, val, should.Equal[uint64](16))
 				})
 
 				t.Run("IncrementExisting", func(t *ftt.Test) {
 					val, err := mc.IncrementExisting(c, "num", -2)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, val, should.Equal[uint64](7))
 
 					val, err = mc.IncrementExisting(c, "num", -100)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, val, should.BeZero)
 
 					_, err = mc.IncrementExisting(c, "noexist", 2)
@@ -167,7 +167,7 @@ func TestMemcache(t *testing.T) {
 
 				t.Run("works after a Get", func(t *ftt.Test) {
 					itm, err := mc.GetKey(c, "sup")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, itm.(*mcItem).CasID, should.Equal[uint64](1))
 
 					itm.SetValue([]byte("newp"))
@@ -197,7 +197,7 @@ func TestMemcache(t *testing.T) {
 
 			for i := 0; i < 4; i++ {
 				_, err := mc.GetKey(c, "sup")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 			_, err = mc.GetKey(c, "wot")
 			assert.Loosely(t, err, should.ErrLike(mc.ErrCacheMiss))
@@ -205,7 +205,7 @@ func TestMemcache(t *testing.T) {
 			mci := mc.Raw(c).(*memcacheImpl)
 
 			stats, err := mc.Stats(c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, stats.Items, should.Equal[uint64](1))
 			assert.That(t, stats.Bytes, should.Equal[uint64](4))
 			assert.That(t, stats.Hits, should.Equal[uint64](4))
@@ -219,7 +219,7 @@ func TestMemcache(t *testing.T) {
 			}))
 
 			getItm, err := mc.GetKey(c, "sup")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, len(mci.data.items), should.Equal(1))
 			assert.That(t, mci.data.casID, should.Equal[uint64](1))
 
@@ -239,7 +239,7 @@ func TestMemcache(t *testing.T) {
 
 			t.Run("The item can be retrieved from the unset namespace.", func(t *ftt.Test) {
 				got, err := mc.GetKey(c, "foo")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, got.Value(), should.Resemble([]byte("heya")))
 			})
 
@@ -248,7 +248,7 @@ func TestMemcache(t *testing.T) {
 				c = info.MustNamespace(c, "")
 
 				got, err := mc.GetKey(c, "foo")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, got.Value(), should.Resemble([]byte("heya")))
 			})
 		})

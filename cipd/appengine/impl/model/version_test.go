@@ -89,19 +89,19 @@ func TestResolveVersion(t *testing.T) {
 
 		t.Run("Resolves instance ID", func(t *ftt.Test) {
 			inst, err := ResolveVersion(ctx, "pkg", inst1.InstanceID)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, inst, should.Resemble(inst1))
 		})
 
 		t.Run("Resolves ref", func(t *ftt.Test) {
 			inst, err := ResolveVersion(ctx, "pkg", "latest")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, inst, should.Resemble(inst2))
 		})
 
 		t.Run("Resolves tag", func(t *ftt.Test) {
 			inst, err := ResolveVersion(ctx, "pkg", "ver:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, inst, should.Resemble(inst1))
 		})
 

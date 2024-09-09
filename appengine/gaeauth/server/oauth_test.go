@@ -40,7 +40,7 @@ func TestGetUserCredentials(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		tok, err := call("Bearer abc.def")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.Resemble(&oauth2.Token{
 			AccessToken: "abc.def",
 			TokenType:   "Bearer",

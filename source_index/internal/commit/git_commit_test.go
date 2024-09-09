@@ -83,7 +83,7 @@ func TestGitCommit(t *testing.T) {
 
 				commit, err := NewGitCommit(host, repository, commit)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, commit.Key(), ShouldMatchKey(Key{
 					host:       host,
 					commitHash: commitHash,
@@ -96,7 +96,7 @@ func TestGitCommit(t *testing.T) {
 
 				commit, err := NewGitCommit(host, repository, commit)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, commit.Key(), ShouldMatchKey(Key{
 					host:       host,
 					commitHash: commitHash,
@@ -118,73 +118,73 @@ func TestGitCommit(t *testing.T) {
 			t.Run("no commit position", func(t *ftt.Test) {
 				commit.Message = msgWithNoCommitPosition
 				c, err := NewGitCommit(host, repository, commit)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				pos, err := c.Position()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, pos, should.BeNil)
 			})
 
 			t.Run("with Cr-Commit-Position footer", func(t *ftt.Test) {
 				commit.Message = msgWithCrCommitPosition
 				c, err := NewGitCommit(host, repository, commit)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				pos, err := c.Position()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, pos, should.Match(&Position{Ref: "refs/heads/main", Number: 42}))
 			})
 
 			t.Run("with multiple Cr-Commit-Position footers", func(t *ftt.Test) {
 				commit.Message = msgWithMultipleCrCommitPositions
 				c, err := NewGitCommit(host, repository, commit)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				pos, err := c.Position()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, pos, should.Match(&Position{Ref: "refs/heads/main", Number: 42}))
 			})
 
 			t.Run("with git-svn-id footer", func(t *ftt.Test) {
 				commit.Message = msgWithSVNCommitPosition
 				c, err := NewGitCommit(host, repository, commit)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				pos, err := c.Position()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, pos, should.Match(&Position{Ref: "svn://svn.chromium.org/chrome/trunk/src", Number: 42}))
 			})
 
 			t.Run("with mixed footers", func(t *ftt.Test) {
 				commit.Message = msgWithMixedCommitPositions
 				c, err := NewGitCommit(host, repository, commit)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				pos, err := c.Position()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, pos, should.Match(&Position{Ref: "refs/heads/main", Number: 42}))
 			})
 
 			t.Run("with mixed footers ans git-svn-id first", func(t *ftt.Test) {
 				commit.Message = msgWithMixedCommitPositionsSvnFirst
 				c, err := NewGitCommit(host, repository, commit)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				pos, err := c.Position()
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, pos, should.Match(&Position{Ref: "refs/heads/main", Number: 42}))
 			})
 
 			t.Run("with invalid footer", func(t *ftt.Test) {
 				commit.Message = msgWithInvalidCommitPosition
 				c, err := NewGitCommit(host, repository, commit)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				pos, err := c.Position()
 

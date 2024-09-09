@@ -153,7 +153,7 @@ func TestClientDigestsFile(t *testing.T) {
 			"linux-amd64	sha1  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
 			"windows-amd64	sha1	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 		}, "\n")))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, df, should.Resemble(&ClientDigestsFile{
 			entries: []clientDigestEntry{
 				{"linux-amd64", sha256("c")},

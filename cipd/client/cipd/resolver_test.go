@@ -75,7 +75,7 @@ func TestResolve(t *testing.T) {
 			}
 
 			res, err := r.Resolve(ctx, file, exp)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.PackagesBySubdir, should.Resemble(common.PinSliceBySubdir{
 				"1": common.PinSlice{
 					{"pkg1/zzz", iid1},
@@ -101,7 +101,7 @@ func TestResolve(t *testing.T) {
 			r := Resolver{Client: mc, VerifyPresence: false}
 
 			res, err := r.Resolve(ctx, file, exp)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.PackagesBySubdir, should.Resemble(common.PinSliceBySubdir{
 				"1": common.PinSlice{
 					{"pkg1/zzz", iid1},
@@ -187,7 +187,7 @@ func TestResolveAllPlatforms(t *testing.T) {
 		r := Resolver{Client: mc}
 
 		res, err := r.ResolveAllPlatforms(ctx, file)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, res, should.HaveLength(2))
 		assert.Loosely(t, res[template.Platform{"linux", "amd64"}].PackagesBySubdir, should.Resemble(common.PinSliceBySubdir{
 			"": common.PinSlice{

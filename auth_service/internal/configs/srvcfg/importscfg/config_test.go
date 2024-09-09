@@ -86,7 +86,7 @@ func TestConfigContext(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		assert.Loosely(t, SetConfig(ctx, importsCfg), should.BeNil)
 		cfgFromGet, err := Get(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cfgFromGet, should.Match(importsCfg))
 	})
 
@@ -98,7 +98,7 @@ func TestConfigContext(t *testing.T) {
 		}
 		assert.Loosely(t, SetConfigWithMetadata(ctx, importsCfg, metadata), should.BeNil)
 		cfgFromGet, metadataFromGet, err := GetWithMetadata(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cfgFromGet, should.Match(importsCfg))
 		assert.Loosely(t, metadataFromGet, should.Match(metadata))
 	})
@@ -119,28 +119,28 @@ func TestConfigContext(t *testing.T) {
 			t.Run("empty tarball name", func(t *ftt.Test) {
 				authorized, err := IsAuthorizedUploader(
 					ctx, "test-service-account@example.com", "")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authorized, should.BeFalse)
 			})
 
 			t.Run("unknown tarball", func(t *ftt.Test) {
 				authorized, err := IsAuthorizedUploader(
 					ctx, "test-service-account@example.com", "test-tarball.tz")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authorized, should.BeFalse)
 			})
 
 			t.Run("unauthorized uploader", func(t *ftt.Test) {
 				authorized, err := IsAuthorizedUploader(
 					ctx, "somebody@example.com", "example-tarball.tz")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authorized, should.BeFalse)
 			})
 
 			t.Run("authorized uploader", func(t *ftt.Test) {
 				authorized, err := IsAuthorizedUploader(
 					ctx, "test-service-account@example.com", "example-tarball.tz")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authorized, should.BeTrue)
 			})
 		})

@@ -76,7 +76,7 @@ func TestRawArtifactHandler(t *testing.T) {
 				}, nil)
 
 			url, err := url.Parse("/prefix/test/artifact/name?n=50000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &http.Request{URL: url}
 			w := httptest.NewRecorder()
@@ -88,7 +88,7 @@ func TestRawArtifactHandler(t *testing.T) {
 			}
 
 			err = handler(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res := w.Result()
 			assert.Loosely(t, res.StatusCode, should.Equal(http.StatusFound))
@@ -110,7 +110,7 @@ func TestRawArtifactHandler(t *testing.T) {
 
 			url, err := url.Parse("/prefix/test/artifact%2fname?n=50000")
 			assert.Loosely(t, url.RawPath, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &http.Request{URL: url}
 			ctx := &router.Context{
@@ -119,7 +119,7 @@ func TestRawArtifactHandler(t *testing.T) {
 			}
 
 			err = handler(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res := w.Result()
 			assert.Loosely(t, res.StatusCode, should.Equal(http.StatusFound))
@@ -140,7 +140,7 @@ func TestRawArtifactHandler(t *testing.T) {
 				}, nil)
 
 			url, err := url.Parse("/prefix/test/artifact%20name?n=50000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url.RawPath, should.BeEmpty)
 
 			req := &http.Request{URL: url}
@@ -150,7 +150,7 @@ func TestRawArtifactHandler(t *testing.T) {
 			}
 
 			err = handler(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res := w.Result()
 			assert.Loosely(t, res.StatusCode, should.Equal(http.StatusFound))
@@ -171,7 +171,7 @@ func TestRawArtifactHandler(t *testing.T) {
 				}, nil)
 
 			url, err := url.Parse("/prefix/test/artifact/name?n=50000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &http.Request{URL: url}
 			w := httptest.NewRecorder()
@@ -183,7 +183,7 @@ func TestRawArtifactHandler(t *testing.T) {
 			}
 
 			err = handler(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res := w.Result()
 			assert.Loosely(t, res.StatusCode, should.Equal(http.StatusFound))

@@ -45,14 +45,14 @@ func TestVersionsFile(t *testing.T) {
 		assert.Loosely(t, v, should.HaveLength(1))
 
 		pin, err := v.ResolveVersion("pkg", "ver")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pin, should.Resemble(common.Pin{
 			PackageName: "pkg",
 			InstanceID:  iid1,
 		}))
 
 		pin, err = v.ResolveVersion("other-pkg", iid1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pin, should.Resemble(common.Pin{
 			PackageName: "other-pkg",
 			InstanceID:  iid1,
@@ -118,19 +118,19 @@ pkg2
 
 		t.Run("Parsing success", func(t *ftt.Test) {
 			v, err := ParseVersionsFile(strings.NewReader(expectedSerialization))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, v, should.Resemble(testVersion))
 		})
 
 		t.Run("Parsing empty", func(t *ftt.Test) {
 			v, err := ParseVersionsFile(strings.NewReader(""))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, v, should.Resemble(VersionsFile{}))
 		})
 
 		t.Run("Parsing one", func(t *ftt.Test) {
 			v, err := ParseVersionsFile(strings.NewReader(fmt.Sprintf("pkg\nver\n%s", iid1)))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, v, should.Resemble(VersionsFile{
 				{"pkg", "ver"}: iid1,
 			}))
@@ -139,7 +139,7 @@ pkg2
 		t.Run("Many new lines", func(t *ftt.Test) {
 			v, err := ParseVersionsFile(strings.NewReader(
 				fmt.Sprintf("pkg\nver1\n%s\n\n\npkg\nver2\n%s", iid1, iid2)))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, v, should.Resemble(VersionsFile{
 				{"pkg", "ver1"}: iid1,
 				{"pkg", "ver2"}: iid2,

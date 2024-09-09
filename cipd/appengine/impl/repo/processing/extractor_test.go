@@ -83,7 +83,7 @@ func TestExtractor(t *testing.T) {
 
 		t.Run("Happy path, SHA256", func(t *ftt.Test) {
 			res, err := ex.Run(ctx, "test/file")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Check the return value.
 			assert.Loosely(t, res.Path, should.Equal("test/file"))

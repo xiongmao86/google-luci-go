@@ -37,7 +37,7 @@ func TestReadManifest(t *testing.T) {
 			FormatVersion: "1",
 			PackageName:   "package/name",
 		}))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("ReadManifest rejects invalid manifest", t, func(t *ftt.Test) {

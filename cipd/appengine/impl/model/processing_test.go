@@ -57,7 +57,7 @@ func TestProcessingResult(t *testing.T) {
 	ftt.Run("Conversion to proto", t, func(t *ftt.Test) {
 		t.Run("Pending", func(t *ftt.Test) {
 			p, err := (&ProcessingResult{ProcID: "zzz"}).Proto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, p, should.Resemble(&api.Processor{
 				Id:    "zzz",
 				State: api.Processor_PENDING,
@@ -73,7 +73,7 @@ func TestProcessingResult(t *testing.T) {
 			proc.WriteResult(map[string]int{"a": 1})
 
 			p, err := proc.Proto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, p, should.Resemble(&api.Processor{
 				Id:         "zzz",
 				State:      api.Processor_SUCCEEDED,
@@ -92,7 +92,7 @@ func TestProcessingResult(t *testing.T) {
 				CreatedTs: testutil.TestTime,
 				Error:     "blah",
 			}).Proto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, p, should.Resemble(&api.Processor{
 				Id:         "zzz",
 				State:      api.Processor_FAILED,

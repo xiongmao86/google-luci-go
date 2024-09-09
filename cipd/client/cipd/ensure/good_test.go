@@ -255,7 +255,7 @@ func TestGoodEnsureFiles(t *testing.T) {
 			t.Run(tc.name, func(t *ftt.Test) {
 				buf := bytes.NewBufferString(tc.file)
 				f, err := ParseFile(buf)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				switch expect := tc.expect.(type) {
 				case *File:
@@ -266,7 +266,7 @@ func TestGoodEnsureFiles(t *testing.T) {
 						"arch":     "test_arch",
 						"platform": "test_os-test_arch",
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, rf, should.Resemble(expect))
 				default:
 					panic("unexpected type")

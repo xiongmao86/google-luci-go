@@ -42,11 +42,11 @@ func TestWorks(t *testing.T) {
 		}
 
 		sid, err := s.OpenSession(c, "uid", &u, clock.Now(c).Add(time.Hour))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sid, should.Equal("ns/uid/1"))
 
 		session, err := s.GetSession(c, sid)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, session, should.Resemble(&deprecated.Session{
 			SessionID: "ns/uid/1",
 			UserID:    "uid",
@@ -58,7 +58,7 @@ func TestWorks(t *testing.T) {
 
 		session, err = s.GetSession(c, sid)
 		assert.Loosely(t, session, should.BeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Closed closed session is fine.
 		assert.Loosely(t, s.CloseSession(c, sid), should.BeNil)
@@ -71,17 +71,17 @@ func TestWorks(t *testing.T) {
 		u := auth.User{Identity: "user:abc@example.com"}
 
 		sid, err := s.OpenSession(c, "uid", &u, clock.Now(c).Add(time.Hour))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sid, should.Equal("ns/uid/1"))
 
 		session, err := s.GetSession(c, sid)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, session, should.NotBeNil)
 
 		tc.Add(2 * time.Hour)
 
 		session, err = s.GetSession(c, sid)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, session, should.BeNil)
 	})
 
@@ -108,18 +108,18 @@ func TestWorks(t *testing.T) {
 
 		session, err := s.GetSession(c, "ns/uid")
 		assert.Loosely(t, session, should.BeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		session, err = s.GetSession(c, "badns/uid/1")
 		assert.Loosely(t, session, should.BeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		session, err = s.GetSession(c, "ns/uid/notint")
 		assert.Loosely(t, session, should.BeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		session, err = s.GetSession(c, "ns/missing/1")
 		assert.Loosely(t, session, should.BeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

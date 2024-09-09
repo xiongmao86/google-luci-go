@@ -108,7 +108,7 @@ func TestBotHandler(t *testing.T) {
 
 		call := func(body testRequest, mockedResp Response, mockedErr error) (b *testRequest, req *Request, status int, resp string) {
 			blob, err := json.Marshal(&body)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return callRaw(blob, "application/json; charset=utf-8", mockedResp, mockedErr)
 		}
 
@@ -500,7 +500,7 @@ func TestCheckCredentials(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Wrong parameters #1.
 		err = checkCredentials(ctx, &internalspb.PollState{
@@ -538,7 +538,7 @@ func TestCheckCredentials(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Wrong email.
 		err = checkCredentials(ctx, &internalspb.PollState{
@@ -567,7 +567,7 @@ func TestCheckCredentials(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Wrong FQDN.
 		err = checkCredentials(ctx, &internalspb.PollState{
@@ -595,7 +595,7 @@ func TestCheckCredentials(t *testing.T) {
 			AuthMethod:  &internalspb.PollState_IpAllowlistAuth{},
 			IpAllowlist: "good",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Wrong IP.
 		err = checkCredentials(ctx, &internalspb.PollState{

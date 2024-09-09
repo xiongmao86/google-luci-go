@@ -34,7 +34,7 @@ import (
 func TestLocalPackageManager(t *testing.T) {
 	ftt.Run("Test LocalPackageManager", t, func(t *ftt.Test) {
 		pm, err := NewLocalPackageManager(t.TempDir())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("new package - ok", func(t *ftt.Test) {
 			h := pm.Get("something")
@@ -48,18 +48,18 @@ func TestLocalPackageManager(t *testing.T) {
 				return nil
 			})
 			assert.Loosely(t, built, should.BeTrue)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = h.IncRef()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ok, err := h.TryRemove() // We can't remove a package in use.
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ok, should.BeFalse)
 
 			err = h.DecRef()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ok, err = h.TryRemove()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ok, should.BeTrue)
 
 			err = h.IncRef()
@@ -155,7 +155,7 @@ func TestRefRecursiveRuntime(t *testing.T) {
 		ctx := context.Background()
 
 		pm, err := NewLocalPackageManager(t.TempDir())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		b := NewBuilder(generators.Platforms{}, pm, actions.NewActionProcessor())
 		pe := NewPackageExecutor("", nil, nil, nil, func(context.Context, *ExecutionConfig, *core.Derivation) error { return nil })
@@ -165,7 +165,7 @@ func TestRefRecursiveRuntime(t *testing.T) {
 				{Generator: &Generator{Name: "second"}, Type: generators.DepsBuildHost, Runtime: true},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("ok", func(t *ftt.Test) {
 			assert.Loosely(t, func() { MustIncRefRecursiveRuntime(first) }, should.NotPanic)

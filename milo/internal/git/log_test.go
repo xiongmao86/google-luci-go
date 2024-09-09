@@ -46,7 +46,7 @@ func TestLog(t *testing.T) {
 
 		// Set up a test redis server.
 		s, err := miniredis.Run()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer s.Close()
 		c = redisconn.UsePool(c, &redis.Pool{
 			Dial: func() (redis.Conn, error) {
@@ -62,7 +62,7 @@ func TestLog(t *testing.T) {
 		acls, err := gitacls.FromConfig(c, []*configpb.Settings_SourceAcls{
 			{Hosts: []string{host}, Readers: []string{"allowed@example.com"}},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		impl := implementation{mockGitiles: gitilesMock, acls: acls}
 		c = Use(c, &impl)
 		cAllowed := auth.WithState(c, &authtest.FakeState{Identity: "user:allowed@example.com"})
@@ -97,7 +97,7 @@ func TestLog(t *testing.T) {
 			gitilesMock.EXPECT().Log(gomock.Any(), proto.MatcherEqual(req)).Return(res, nil)
 
 			commits, err := impl.Log(cAllowed, host, "project", "refs/heads/main", &LogOptions{Limit: 100})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble(res.Log))
 
 			// Now that we have something in cache, call Log with cached commits.
@@ -120,7 +120,7 @@ func TestLog(t *testing.T) {
 				}
 				gitilesMock.EXPECT().Log(gomock.Any(), proto.MatcherEqual(req2)).Return(res2, nil)
 				commits, err := impl.Log(cAllowed, host, "project", "refs/heads/main", &LogOptions{Limit: 101})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.Resemble(fakeCommits[1:102]))
 			})
 
@@ -135,31 +135,31 @@ func TestLog(t *testing.T) {
 				}
 				gitilesMock.EXPECT().Log(gomock.Any(), proto.MatcherEqual(req2)).Return(res2, nil).Times(0)
 				commits, err := impl.Log(cAllowed, host, "project", fakeCommits[51].Id, &LogOptions{Limit: 50})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.Resemble(fakeCommits[51:101]))
 			})
 
 			t.Run("with ref in cache", func(t *ftt.Test) {
 				commits, err := impl.Log(cAllowed, host, "project", "refs/heads/main", &LogOptions{Limit: 50})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.Resemble(res.Log[:50]))
 			})
 
 			t.Run("with top commit in cache", func(t *ftt.Test) {
 				commits, err := impl.Log(cAllowed, host, "project", fakeCommits[1].Id, &LogOptions{Limit: 50})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.Resemble(res.Log[:50]))
 			})
 
 			t.Run("with ancestor commit in cache", func(t *ftt.Test) {
 				commits, err := impl.Log(cAllowed, host, "project", fakeCommits[2].Id, &LogOptions{Limit: 50})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.Resemble(res.Log[1:51]))
 			})
 
 			t.Run("with second ancestor commit in cache", func(t *ftt.Test) {
 				commits, err := impl.Log(cAllowed, host, "project", fakeCommits[3].Id, &LogOptions{Limit: 50})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.Resemble(res.Log[2:52]))
 			})
 
@@ -175,7 +175,7 @@ func TestLog(t *testing.T) {
 				gitilesMock.EXPECT().Log(gomock.Any(), proto.MatcherEqual(req2)).Return(res2, nil)
 
 				commits, err := impl.Log(cAllowed, host, "project", fakeCommits[2].Id, &LogOptions{Limit: 100})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.HaveLength(100))
 				assert.Loosely(t, commits, should.Resemble(res2.Log))
 			})
@@ -191,7 +191,7 @@ func TestLog(t *testing.T) {
 				}
 				gitilesMock.EXPECT().Log(gomock.Any(), proto.MatcherEqual(req2)).Return(res2, nil)
 				commits, err := impl.Log(cAllowed, host, "project", fakeCommits[101].Id, &LogOptions{Limit: 50})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.HaveLength(50))
 				assert.Loosely(t, commits, should.Resemble(res2.Log[:50]))
 			})
@@ -203,10 +203,10 @@ func TestLog(t *testing.T) {
 				}).mkCacheKey(c, "refs/heads/main")
 
 				conn, err := redisconn.Get(c)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer conn.Close()
 				_, err = conn.Do("DEL", refCacheKey)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				req2 := &gitilespb.LogRequest{
 					Project:    "project",
@@ -218,7 +218,7 @@ func TestLog(t *testing.T) {
 				}
 				gitilesMock.EXPECT().Log(gomock.Any(), proto.MatcherEqual(req2)).Return(res2, nil)
 				commits, err := impl.Log(cAllowed, host, "project", "refs/heads/main", &LogOptions{Limit: 50})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commits, should.Resemble(res2.Log[:50]))
 			})
 		})
@@ -243,7 +243,7 @@ func TestLog(t *testing.T) {
 			gitilesMock.EXPECT().Log(gomock.Any(), proto.MatcherEqual(req2)).Return(res2, nil)
 
 			commits, err := impl.Log(cAllowed, host, "project", "refs/heads/main", &LogOptions{Limit: 150})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commits, should.Resemble(fakeCommits[:150]))
 		})
 	})

@@ -37,7 +37,7 @@ func TestMetadataStore(t *testing.T) {
 
 	getMD := func(s *MetadataStore, pfx string) []string {
 		md, err := s.GetMetadata(ctx, pfx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		out := make([]string, len(md))
 		for i, m := range md {
 			out[i] = m.Prefix
@@ -50,7 +50,7 @@ func TestMetadataStore(t *testing.T) {
 			visited = append(visited, p)
 			return true, nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		return
 	}
 
@@ -59,19 +59,19 @@ func TestMetadataStore(t *testing.T) {
 
 		// Empty at the start.
 		metas, err := s.GetMetadata(ctx, "a/b/c")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.BeNil)
 
 		// Start creating metadata for 'a', but don't actually touch it.
 		meta, err := s.UpdateMetadata(ctx, "a/", func(_ context.Context, m *api.PrefixMetadata) error {
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, meta, should.BeNil) // it is missing
 
 		// Still missing.
 		metas, err = s.GetMetadata(ctx, "a/b/c")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.BeNil)
 
 		// Create metadata for 'a' for real this time.
@@ -81,7 +81,7 @@ func TestMetadataStore(t *testing.T) {
 			m.UpdateUser = "user:a@example.com"
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		expected_a := &api.PrefixMetadata{
 			Prefix:      "a",
@@ -95,7 +95,7 @@ func TestMetadataStore(t *testing.T) {
 			assert.Loosely(t, m, should.Resemble(expected_a))
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, meta, should.Resemble(expected_a))
 
 		// Create metadata for 'a/b/c'.
@@ -103,7 +103,7 @@ func TestMetadataStore(t *testing.T) {
 			m.UpdateUser = "user:abc@example.com"
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		expected_abc := &api.PrefixMetadata{
 			Prefix:      "a/b/c",
@@ -118,31 +118,31 @@ func TestMetadataStore(t *testing.T) {
 			m.UpdateUser = "user:abd@example.com"
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Fetching 'a' returns only 'a'.
 		metas, err = s.GetMetadata(ctx, "a")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{expected_a}))
 
 		// Prefix matches respects '/'.
 		metas, err = s.GetMetadata(ctx, "ab")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.BeNil)
 
 		// Still only 'a'.
 		metas, err = s.GetMetadata(ctx, "a/b")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{expected_a}))
 
 		// And now we also see 'a/b/c'.
 		metas, err = s.GetMetadata(ctx, "a/b/c")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{expected_a, expected_abc}))
 
 		// And that's all we can ever see, even if we do deeper.
 		metas, err = s.GetMetadata(ctx, "a/b/c/d/e/f")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{expected_a, expected_abc}))
 	})
 
@@ -154,7 +154,7 @@ func TestMetadataStore(t *testing.T) {
 			m.UpdateUser = "user:root@example.com"
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, rootMeta, should.Resemble(&api.PrefixMetadata{
 			Fingerprint: "a7QYP7C3AXksn_pfotXl2OwBevc",
@@ -163,12 +163,12 @@ func TestMetadataStore(t *testing.T) {
 
 		// Fetchable now.
 		metas, err := s.GetMetadata(ctx, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{rootMeta}))
 
 		// "/" is also accepted.
 		metas, err = s.GetMetadata(ctx, "/")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{rootMeta}))
 
 		// Make sure UpdateMetadata see the root metadata too.
@@ -176,21 +176,21 @@ func TestMetadataStore(t *testing.T) {
 			assert.Loosely(t, m, should.Resemble(rootMeta))
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Create metadata for some prefix.
 		abMeta, err := s.UpdateMetadata(ctx, "a/b", func(_ context.Context, m *api.PrefixMetadata) error {
 			m.UpdateUser = "user:ab@example.com"
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Fetching meta for prefixes picks up root metadata too.
 		metas, err = s.GetMetadata(ctx, "a")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{rootMeta}))
 		metas, err = s.GetMetadata(ctx, "a/b/c")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metas, should.Resemble([]*api.PrefixMetadata{rootMeta, abMeta}))
 	})
 

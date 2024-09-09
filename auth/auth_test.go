@@ -56,7 +56,7 @@ func TestTransportFactory(t *testing.T) {
 		// Note: we don't use ShouldNotEqual because it tries to read guts of
 		// http.DefaultTransport and it sometimes triggers race detector.
 		transport, err := auth.Transport()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, transport != http.DefaultTransport, should.BeTrue)
 
 		// MintToken is called by Login.
@@ -76,7 +76,7 @@ func TestTransportFactory(t *testing.T) {
 			interactive: true,
 		}, nil, "")
 		transport, err := auth.Transport()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, transport == http.DefaultTransport, should.BeTrue)
 	})
 
@@ -86,7 +86,7 @@ func TestTransportFactory(t *testing.T) {
 			auth, _ := newAuth(mode, &fakeTokenProvider{}, nil, "")
 			assert.Loosely(t, auth.Login(), should.BeNil) // noop
 			transport, err := auth.Transport()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, transport != http.DefaultTransport, should.BeTrue)
 		}
 	})
@@ -108,17 +108,17 @@ func TestRefreshToken(t *testing.T) {
 
 		// No token yet, it is is lazily loaded below.
 		tok, err := auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.BeNil)
 
 		// The token is minted on first request.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("minted"))
 
 		// And we also get an email straight from MintToken call.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("freshly-minted@example.com"))
 	})
 
@@ -139,12 +139,12 @@ func TestRefreshToken(t *testing.T) {
 
 		// Cached token is used.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("cached"))
 
 		// Cached email is used.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("cached-email@example.com"))
 	})
 
@@ -169,12 +169,12 @@ func TestRefreshToken(t *testing.T) {
 
 		// The usage triggers refresh procedure.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("refreshed"))
 
 		// Using a newly fetched email.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("new-email@example.com"))
 	})
 
@@ -191,7 +191,7 @@ func TestRefreshToken(t *testing.T) {
 
 		// No token cached.
 		tok, err := auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.BeNil)
 
 		// Login is required, as reported by various methods.
@@ -207,22 +207,22 @@ func TestRefreshToken(t *testing.T) {
 
 		// Do it.
 		err = auth.Login()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, auth.CheckLoginRequired(), should.BeNil)
 
 		// Minted initial token.
 		tok, err = auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.AccessToken, should.Equal("minted"))
 
 		// And it is actually used.
 		oauthTok, err = auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("minted"))
 
 		// Email works too now.
 		email, err = auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("freshly-minted@example.com"))
 	})
 
@@ -244,17 +244,17 @@ func TestRefreshToken(t *testing.T) {
 
 		// Loaded cached token.
 		tok, err := auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.AccessToken, should.Equal("cached"))
 
 		// And it is actually used.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("cached"))
 
 		// Email works too now.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("cached-email@example.com"))
 	})
 
@@ -281,17 +281,17 @@ func TestRefreshToken(t *testing.T) {
 
 		// Loaded cached token.
 		tok, err := auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.AccessToken, should.Equal("cached"))
 
 		// Attempting to use it triggers a refresh.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("refreshed"))
 
 		// Email is also refreshed.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("refreshed-email@example.com"))
 	})
 
@@ -316,7 +316,7 @@ func TestRefreshToken(t *testing.T) {
 
 		// Loaded cached token.
 		tok, err := auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.AccessToken, should.Equal("cached"))
 
 		// Attempting to use it triggers a refresh that fails.
@@ -376,7 +376,7 @@ func TestRefreshToken(t *testing.T) {
 		// Attempting to use expired cached token triggers a refresh that fails a
 		// bunch of times, but the succeeds.
 		tok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok.AccessToken, should.Equal("refreshed"))
 
 		// All calls were actually made.
@@ -454,17 +454,17 @@ func TestActorMode(t *testing.T) {
 
 		// No token yet, it is is lazily loaded below.
 		tok, err := auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.BeNil)
 
 		// The token is minted on the first request. It is IAM-derived token.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("minted-iam"))
 
 		// The email also matches the IAM token.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("minted-iam@example.com"))
 
 		// The correct base token was minted as well and used by IAM call.
@@ -476,12 +476,12 @@ func TestActorMode(t *testing.T) {
 
 		// Getting a refreshed IAM token.
 		oauthTok, err = auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("refreshed-iam"))
 
 		// The email also matches the IAM token.
 		email, err = auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("refreshed-iam@example.com"))
 
 		// Using existing base token (still valid).
@@ -649,12 +649,12 @@ func TestGetEmail(t *testing.T) {
 
 		// No cached token.
 		tok, err := auth.currentToken()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tok, should.BeNil)
 
 		// We get the email directly from the provider.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("known-email@example.com"))
 
 		// MintToken was NOT called.
@@ -679,18 +679,18 @@ func TestGetEmail(t *testing.T) {
 
 		// GetAccessToken returns the cached token.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("cached"))
 
 		// But getting an email triggers a refresh, since the cached token doesn't
 		// have an email.
 		email, err := auth.GetEmail()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, email, should.Equal("some-email-refreshtoken@example.com"))
 
 		// GetAccessToken picks up the refreshed token too.
 		oauthTok, err = auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("some refreshed access token"))
 	})
 
@@ -707,7 +707,7 @@ func TestGetEmail(t *testing.T) {
 
 		// The token is minted on first request.
 		oauthTok, err := auth.GetAccessToken(time.Minute)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oauthTok.AccessToken, should.Equal("minted"))
 
 		// But getting an email fails with ErrNoEmail.

@@ -58,7 +58,7 @@ func TestPrepareQueryBlamelistRequest(t *testing.T) {
 						Builder: "builder",
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				// commit ID should take priority.
 				assert.Loosely(t, startRev, should.Equal("commit-id"))
 			})
@@ -76,7 +76,7 @@ func TestPrepareQueryBlamelistRequest(t *testing.T) {
 						Builder: "builder",
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, startRev, should.Equal("commit-ref"))
 			})
 
@@ -93,13 +93,13 @@ func TestPrepareQueryBlamelistRequest(t *testing.T) {
 						Builder: "builder",
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, startRev, should.Equal("commit-id-1"))
 
 				pageToken, err := serializeQueryBlamelistPageToken(&milopb.QueryBlamelistPageToken{
 					NextCommitId: "commit-id-2",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				nextCommitRev, err := prepareQueryBlamelistRequest(&milopb.QueryBlamelistRequest{
 					GitilesCommit: &buildbucketpb.GitilesCommit{
@@ -114,7 +114,7 @@ func TestPrepareQueryBlamelistRequest(t *testing.T) {
 					},
 					PageToken: pageToken,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, nextCommitRev, should.Equal("commit-id-2"))
 			})
 		})
@@ -257,14 +257,14 @@ func TestQueryBlamelist(t *testing.T) {
 		}
 
 		err := datastore.Put(c, builds)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = datastore.Put(c, &projectconfig.Project{
 			ID:      "fake_project",
 			ACL:     projectconfig.ACL{Identities: []identity.Identity{"user"}},
 			LogoURL: "https://logo.com",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run(`reject users with no access`, func(t *ftt.Test) {
 			req := &milopb.QueryBlamelistRequest{
@@ -308,7 +308,7 @@ func TestQueryBlamelist(t *testing.T) {
 					}, nil)
 
 				_, err := srv.QueryBlamelist(c, req)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run(`to 100 if it's not set`, func(t *ftt.Test) {
@@ -333,7 +333,7 @@ func TestQueryBlamelist(t *testing.T) {
 					}, nil)
 
 				_, err := srv.QueryBlamelist(c, req)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 
@@ -361,7 +361,7 @@ func TestQueryBlamelist(t *testing.T) {
 						}, nil)
 
 					res, err := srv.QueryBlamelist(c, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, res.Commits, should.HaveLength(3))
 					assert.Loosely(t, res.Commits[0].Id, should.Equal("commit8"))
 					assert.Loosely(t, res.Commits[1].Id, should.Equal("commit7"))
@@ -391,7 +391,7 @@ func TestQueryBlamelist(t *testing.T) {
 						}, nil)
 
 					res, err := srv.QueryBlamelist(c, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, res.Commits, should.HaveLength(3))
 					assert.Loosely(t, res.Commits[0].Id, should.Equal("commit3"))
 					assert.Loosely(t, res.Commits[1].Id, should.Equal("commit2"))
@@ -426,7 +426,7 @@ func TestQueryBlamelist(t *testing.T) {
 						}, nil)
 
 					res, err := srv.QueryBlamelist(c, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, res.Commits, should.HaveLength(2))
 					assert.Loosely(t, res.Commits[0].Id, should.Equal("commit8"))
 					assert.Loosely(t, res.Commits[1].Id, should.Equal("commit7"))
@@ -458,7 +458,7 @@ func TestQueryBlamelist(t *testing.T) {
 						}, nil)
 
 					res, err = srv.QueryBlamelist(c, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, res.Commits, should.HaveLength(1))
 					assert.Loosely(t, res.Commits[0].Id, should.Equal("commit6"))
 					assert.Loosely(t, res.NextPageToken, should.Equal(""))
@@ -490,7 +490,7 @@ func TestQueryBlamelist(t *testing.T) {
 						}, nil)
 
 					res, err := srv.QueryBlamelist(c, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, res.Commits, should.HaveLength(2))
 					assert.Loosely(t, res.Commits[0].Id, should.Equal("commit3"))
 					assert.Loosely(t, res.Commits[1].Id, should.Equal("commit2"))
@@ -522,7 +522,7 @@ func TestQueryBlamelist(t *testing.T) {
 						}, nil)
 
 					res, err = srv.QueryBlamelist(c, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, res.Commits, should.HaveLength(1))
 					assert.Loosely(t, res.Commits[0].Id, should.Equal("commit1"))
 					assert.Loosely(t, res.NextPageToken, should.Equal(""))
@@ -553,7 +553,7 @@ func TestQueryBlamelist(t *testing.T) {
 				}, nil)
 
 			res, err := srv.QueryBlamelist(c, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Commits, should.HaveLength(2))
 			assert.Loosely(t, res.Commits[0].Id, should.Equal("commit3"))
 			assert.Loosely(t, res.Commits[1].Id, should.Equal("commit2"))

@@ -108,7 +108,7 @@ func TestPackageReading(t *testing.T) {
 			PackageName:      "testing",
 			CompressionLevel: 5,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pin, should.Resemble(Pin{
 			PackageName: "testing",
 			InstanceID:  "PPM180-5i-V1q5554ewKGO4jq4cWB-cOwTuyhoCv3joC",
@@ -120,7 +120,7 @@ func TestPackageReading(t *testing.T) {
 			HashAlgo:         api.HashAlgo_SHA256,
 		})
 		assert.Loosely(t, inst, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer inst.Close(ctx, false)
 
 		assert.Loosely(t, inst.Pin(), should.Resemble(pin))
@@ -128,7 +128,7 @@ func TestPackageReading(t *testing.T) {
 
 		// CalculatePin also agrees with the value of the pin.
 		calcedPin, err := CalculatePin(ctx, pkg.NewBytesSource(out.Bytes()), api.HashAlgo_SHA256)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, calcedPin, should.Resemble(pin))
 
 		// Contains single manifest file.
@@ -139,9 +139,9 @@ func TestPackageReading(t *testing.T) {
 		if r != nil {
 			defer r.Close()
 		}
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		manifest, err := io.ReadAll(r)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		goodManifest := `{
 			"format_version": "1.1",
@@ -158,14 +158,14 @@ func TestPackageReading(t *testing.T) {
 			PackageName:      "testing",
 			CompressionLevel: 5,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Attempt to open it, providing correct instance ID, should work.
 		inst, err := OpenInstance(ctx, bytesFile(&out), OpenInstanceOpts{
 			VerificationMode: VerifyHash,
 			InstanceID:       "PPM180-5i-V1q5554ewKGO4jq4cWB-cOwTuyhoCv3joC",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, inst, should.NotBeNil)
 		defer inst.Close(ctx, false)
 
@@ -187,7 +187,7 @@ func TestPackageReading(t *testing.T) {
 			VerificationMode: SkipHashVerification,
 			InstanceID:       "ZZZZZZZZ_LlIHZUsZlTzpmiCs8AqvAhz9TZzN96Qpx4C",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, inst, should.NotBeNil)
 		defer inst.Close(ctx, false)
 
@@ -200,7 +200,7 @@ func TestPackageReading(t *testing.T) {
 	ftt.Run("OpenInstanceFile works", t, func(t *ftt.Test) {
 		// Open temp file.
 		tempFile, err := ioutil.TempFile("", "cipdtest")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tempFilePath := tempFile.Name()
 		defer os.Remove(tempFilePath)
 
@@ -210,7 +210,7 @@ func TestPackageReading(t *testing.T) {
 			PackageName:      "testing",
 			CompressionLevel: 5,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tempFile.Close()
 
 		// Read the package.
@@ -218,7 +218,7 @@ func TestPackageReading(t *testing.T) {
 			VerificationMode: CalculateHash,
 			HashAlgo:         api.HashAlgo_SHA256,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, inst, should.NotBeNil)
 		assert.Loosely(t, inst.Close(ctx, false), should.BeNil)
 	})
@@ -249,19 +249,19 @@ func TestPackageReading(t *testing.T) {
 			VersionFile:      "subpath/version.json",
 			CompressionLevel: 5,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Extract files.
 		inst, err := OpenInstance(ctx, bytesFile(&out), OpenInstanceOpts{
 			VerificationMode: CalculateHash,
 			HashAlgo:         api.HashAlgo_SHA256,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer inst.Close(ctx, false)
 
 		dest := &testDestination{}
 		_, err = ExtractFilesTxn(ctx, inst.Files(), dest, 16, pkg.WithManifest, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, dest.beginCalls, should.Equal(1))
 		assert.Loosely(t, dest.endCalls, should.Equal(1))
 
@@ -416,19 +416,19 @@ func TestPackageReading(t *testing.T) {
 			CompressionLevel:      5,
 			OverrideFormatVersion: "1",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Extract files.
 		inst, err := OpenInstance(ctx, bytesFile(&out), OpenInstanceOpts{
 			VerificationMode: CalculateHash,
 			HashAlgo:         api.HashAlgo_SHA256,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer inst.Close(ctx, false)
 
 		dest := &testDestination{}
 		_, err = ExtractFilesTxn(ctx, inst.Files(), dest, 16, pkg.WithManifest, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, dest.beginCalls, should.Equal(1))
 		assert.Loosely(t, dest.endCalls, should.Equal(1))
 

@@ -96,16 +96,16 @@ func TestProtos(t *testing.T) {
 	// at all.
 	ftt.Run("testMessage works", t, func(t *ftt.Test) {
 		i, err := testMessage(123, 0).Attr("i")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		asInt, err := starlark.AsInt32(i)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, asInt, should.Equal(123))
 	})
 
 	ftt.Run("testMessageProto works", t, func(t *ftt.Test) {
 		msg := testMessageProto("i: 456")
 		blob, err := textpb.Marshal(msg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(blob), should.Equal("i: 456\n"))
 	})
 

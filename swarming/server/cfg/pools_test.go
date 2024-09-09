@@ -46,7 +46,7 @@ func TestNewPoolsConfig(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		pools, err := newPoolsConfig(goodPoolsCfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pools, should.HaveLength(3))
 
 		assert.Loosely(t, pools["a"].Realm, should.Equal("test:1"))

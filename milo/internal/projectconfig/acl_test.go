@@ -43,7 +43,7 @@ func TestACL(t *testing.T) {
 		t.Run("Set up projects", func(t *ftt.Test) {
 			c = cfgclient.Use(c, memcfg.New(aclConfgs))
 			err := UpdateProjects(c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("Anon wants to...", func(t *ftt.Test) {
 				c = auth.WithState(c, &authtest.FakeState{
@@ -53,12 +53,12 @@ func TestACL(t *testing.T) {
 				t.Run("Read public project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "opensource")
 					assert.Loosely(t, ok, should.Equal(true))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 				t.Run("Read private project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "secret")
 					assert.Loosely(t, ok, should.Equal(false))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 
@@ -70,12 +70,12 @@ func TestACL(t *testing.T) {
 				t.Run("Read private project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "secret")
 					assert.Loosely(t, ok, should.Equal(true))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 				t.Run("Read un/misconfigured project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "misconfigured")
 					assert.Loosely(t, ok, should.Equal(false))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 
@@ -87,12 +87,12 @@ func TestACL(t *testing.T) {
 				t.Run("Read private project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "secret")
 					assert.Loosely(t, ok, should.Equal(true))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 				t.Run("Read un/misconfigured project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "misconfigured")
 					assert.Loosely(t, ok, should.Equal(false))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 
@@ -104,12 +104,12 @@ func TestACL(t *testing.T) {
 				t.Run("Read public project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "opensource")
 					assert.Loosely(t, ok, should.Equal(true))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 				t.Run("Read private project", func(t *ftt.Test) {
 					ok, err := IsAllowed(c, "secret")
 					assert.Loosely(t, ok, should.Equal(false))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 		})

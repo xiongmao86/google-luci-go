@@ -112,7 +112,7 @@ func TestTaskRequest(t *testing.T) {
 		}
 
 		key, err := TaskIDToRequestKey(ctx, "65aba3a3e6b99310")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		fullyPopulated := TaskRequest{
 			Key:     key,
@@ -202,7 +202,7 @@ func TestTaskRequestToProto(t *testing.T) {
 		ctx := memory.Use(context.Background())
 
 		key, err := TaskIDToRequestKey(ctx, "65aba3a3e6b99310")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		tr := &TaskRequest{
 			Key:     key,

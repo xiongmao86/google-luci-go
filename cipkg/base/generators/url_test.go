@@ -46,7 +46,7 @@ func TestFetchURLs(t *testing.T) {
 				},
 			}
 			a, err := g.Generate(ctx, plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			url := testutils.Assert[*core.Action_Copy](t, a.Spec)
 			assert.Loosely(t, url.Copy.Files, should.Match(map[string]*core.ActionFilesCopy_Source{
@@ -98,7 +98,7 @@ func TestFetchURLs(t *testing.T) {
 				},
 			}
 			a, err := g.Generate(ctx, plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, a.Metadata.GetContextInfo(), should.Equal("info"))
 			assert.Loosely(t, a.Deps, should.HaveLength(1))
@@ -121,11 +121,11 @@ func TestFetchURLs(t *testing.T) {
 				},
 			}
 			a, err := g.Generate(ctx, plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			for range 10 {
 				aa, err := g.Generate(ctx, plats)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, aa, should.Match(a))
 			}
 		})

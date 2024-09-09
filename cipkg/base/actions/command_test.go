@@ -48,7 +48,7 @@ func TestProcessCommand(t *testing.T) {
 				},
 				Spec: &core.Action_Command{Command: cmd},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, pkg.BuildDependencies, should.HaveLength(1))
 			assert.Loosely(t, pkg.BuildDependencies[0].Action.Name, should.Equal("something"))

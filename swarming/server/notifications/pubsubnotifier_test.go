@@ -55,7 +55,7 @@ func TestHandlePubSubNotifyTask(t *testing.T) {
 		now := time.Date(2024, time.January, 1, 1, 1, 1, 1, time.UTC)
 		ctx, _ = testclock.UseTime(ctx, now)
 		psServer, psClient, err := setupTestPubsub(ctx, "foo")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer func() {
 			_ = psClient.Close()
 			_ = psServer.Close()
@@ -65,7 +65,7 @@ func TestHandlePubSubNotifyTask(t *testing.T) {
 			client: psClient,
 		}
 		fooTopic, err := psClient.CreateTopic(ctx, "swarming-updates")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		psTask := &taskspb.PubSubNotifyTask{
 			TaskId:    "task_id_0",
@@ -94,13 +94,13 @@ func TestHandlePubSubNotifyTask(t *testing.T) {
 
 		t.Run("ok", func(t *ftt.Test) {
 			err := notifier.handlePubSubNotifyTask(ctx, psTask)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, psServer.Messages(), should.HaveLength(1))
 			publishedMsg := psServer.Messages()[0]
 			assert.Loosely(t, publishedMsg.Attributes["auth_token"], should.Equal("auth_token"))
 			data := &PubSubNotification{}
 			err = json.Unmarshal(publishedMsg.Data, data)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, data, should.Resemble(&PubSubNotification{
 				TaskID:   "task_id_0",
 				Userdata: "user_data",
@@ -134,7 +134,7 @@ func TestHandleBBNotifyTask(t *testing.T) {
 	ftt.Run("handleBBNotifyTask", t, func(t *ftt.Test) {
 		ctx := memory.Use(context.Background())
 		psServer, psClient, err := setupTestPubsub(ctx, "bb")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer func() {
 			_ = psClient.Close()
 			_ = psServer.Close()
@@ -145,10 +145,10 @@ func TestHandleBBNotifyTask(t *testing.T) {
 			cloudProject: "app",
 		}
 		bbTopic, err := psClient.CreateTopic(ctx, "bb-updates")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		reqKey, err := model.TaskIDToRequestKey(ctx, "65aba3a3e6b99310")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		buildTask := &model.BuildTask{
 			Key:              model.BuildTaskKey(ctx, reqKey),
@@ -197,7 +197,7 @@ func TestHandleBBNotifyTask(t *testing.T) {
 				UpdateId: 101,
 			}
 			err := notifier.handleBBNotifyTask(ctx, psTask)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, psServer.Messages(), should.HaveLength(0))
 		})
 
@@ -210,13 +210,13 @@ func TestHandleBBNotifyTask(t *testing.T) {
 
 			err := notifier.handleBBNotifyTask(ctx, psTask)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, psServer.Messages(), should.HaveLength(1))
 			bbTopic.Stop()
 			publishedMsg := psServer.Messages()[0]
 			sentBBUpdate := &bbpb.BuildTaskUpdate{}
 			err = proto.Unmarshal(publishedMsg.Data, sentBBUpdate)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, sentBBUpdate, should.Resemble(&bbpb.BuildTaskUpdate{
 				BuildId: "1",
 				Task: &bbpb.Task{
@@ -268,7 +268,7 @@ func TestEnqueueNotificationTasks(t *testing.T) {
 	ctx, _ = testclock.UseTime(ctx, now)
 	ctx, sch := tq.TestingContext(ctx, nil)
 	psServer, psClient, err := setupTestPubsub(ctx, "bb")
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	defer func() {
 		_ = psClient.Close()
 		_ = psServer.Close()
@@ -281,7 +281,7 @@ func TestEnqueueNotificationTasks(t *testing.T) {
 	ftt.Run("SendOnTaskUpdate", t, func(t *ftt.Test) {
 		tID := "65aba3a3e6b99310"
 		reqKey, err := model.TaskIDToRequestKey(ctx, tID)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tr := &model.TaskRequest{
 			Key:             reqKey,
 			PubSubTopic:     "projects/bb/topics/swarming-updates",
@@ -324,13 +324,13 @@ func TestEnqueueNotificationTasks(t *testing.T) {
 
 			// Test added tasks are what the handlers expect.
 			_, err := psClient.CreateTopic(ctx, "swarming-updates")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			task := sch.Tasks()[1].Payload.(*taskspb.PubSubNotifyTask)
 			err = notifier.handlePubSubNotifyTask(ctx, task)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = psClient.CreateTopic(ctx, "bb-updates")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			buildTask := &model.BuildTask{
 				Key:              model.BuildTaskKey(ctx, reqKey),
 				BuildID:          "1",
@@ -349,7 +349,7 @@ func TestEnqueueNotificationTasks(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, buildTask, resultSummary), should.BeNil)
 			bbTask := sch.Tasks()[0].Payload.(*taskspb.BuildbucketNotifyTask)
 			err = notifier.handleBBNotifyTask(ctx, bbTask)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

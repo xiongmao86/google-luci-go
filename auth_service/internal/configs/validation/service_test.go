@@ -848,22 +848,22 @@ func TestNormalizeSubnet(t *testing.T) {
 		})
 		t.Run("IPv4 CIDR", func(t *ftt.Test) {
 			subnet, err := normalizeSubnet("123.4.5.64/26")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, subnet, should.Equal("123.4.5.64/26"))
 		})
 		t.Run("IPv6 CIDR", func(t *ftt.Test) {
 			subnet, err := normalizeSubnet("123:0004:0050:0:0000:0:0:abcd/120")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, subnet, should.Equal("123:4:50::ab00/120"))
 		})
 		t.Run("Single IPv4", func(t *ftt.Test) {
 			subnet, err := normalizeSubnet("123.4.5.6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, subnet, should.Equal("123.4.5.6/32"))
 		})
 		t.Run("Single IPv6", func(t *ftt.Test) {
 			subnet, err := normalizeSubnet("123:0004:0050:0:0000:0:0:abcd")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, subnet, should.Equal("123:4:50::abcd/128"))
 		})
 	})

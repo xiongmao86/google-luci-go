@@ -33,7 +33,7 @@ func TestLoadPackageDef(t *testing.T) {
 	ftt.Run("LoadPackageDef empty works", t, func(t *ftt.Test) {
 		body := strings.NewReader(`{"package": "package/name"}`)
 		def, err := LoadPackageDef(body, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, def, should.Resemble(PackageDef{
 			Package: "package/name",
 			Root:    ".",
@@ -71,7 +71,7 @@ func TestLoadPackageDef(t *testing.T) {
 			"var1": "value1",
 			"var2": "value2",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, def, should.Resemble(PackageDef{
 			Package:     "package/value1",
 			Root:        "../..",
@@ -193,7 +193,7 @@ func TestExclusion(t *testing.T) {
 			"bin/activate",
 			"lib/.*/site-packages/.*\\.dist-info/RECORD",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, filter, should.NotBeNil)
 
 		// *.pyc filtering.
@@ -260,7 +260,7 @@ func TestFindFiles(t *testing.T) {
 
 			assertFiles := func(pkgDef PackageDef, cwd string) {
 				files, err := pkgDef.FindFiles(cwd)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				names := make([]string, len(files))
 				byName := make(map[string]fs.File, len(files))
 				for i, f := range files {
@@ -367,6 +367,6 @@ func writeSymlink(root string, path string, target string) {
 func ensureSymlinkTarget(t testing.TB, file fs.File, target string) {
 	assert.Loosely(t, file.Symlink(), should.BeTrue)
 	discoveredTarget, err := file.SymlinkTarget()
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, discoveredTarget, should.Equal(target))
 }

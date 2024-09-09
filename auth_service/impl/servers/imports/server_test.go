@@ -140,7 +140,7 @@ func TestIngestTarball(t *testing.T) {
 				}), should.BeNil)
 
 				res, err := callEndpoint(ctx, "test_groups.tar.gz", io.NopCloser(bytes.NewReader(tarfile)))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				actual := GroupsJSON{}
 				assert.Loosely(t, json.Unmarshal(res, &actual), should.BeNil)

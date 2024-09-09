@@ -49,7 +49,7 @@ func TestConfig(t *testing.T) {
 			assert.Loosely(t, ImportConfig(ctx), should.BeNil)
 
 			cfg, err := monitoringConfig(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cfg, should.BeNil)
 		})
 
@@ -75,7 +75,7 @@ func TestConfig(t *testing.T) {
 				e, err := monitoringConfig(auth.WithState(ctx, &authtest.FakeState{
 					PeerIPAllowlist: []string{"bots"},
 				}))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, e.Label, should.Equal("bots-label"))
 			})
 
@@ -83,7 +83,7 @@ func TestConfig(t *testing.T) {
 				e, err := monitoringConfig(auth.WithState(ctx, &authtest.FakeState{
 					PeerIPAllowlist: []string{"something-else"},
 				}))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, e, should.BeNil)
 			})
 		})

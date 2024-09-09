@@ -187,7 +187,7 @@ func TestGroupsServer(t *testing.T) {
 		}
 
 		resp, err := srv.ListGroups(ctx, &emptypb.Empty{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp.Groups, should.Match(expectedResp.Groups))
 	})
 
@@ -252,7 +252,7 @@ func TestGroupsServer(t *testing.T) {
 		}
 
 		actualGroupResponse, err := srv.GetGroup(ctx, request)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actualGroupResponse, should.Match(expectedResponse))
 		t.Run("AdminGroup can view external group", func(t *ftt.Test) {
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -294,7 +294,7 @@ func TestGroupsServer(t *testing.T) {
 				Etag:                 etag,
 			}
 			actualGroupResponse, err := srv.GetGroup(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualGroupResponse, should.Match(expectedResponse))
 		})
 		t.Run("Non admin group redacts external group", func(t *ftt.Test) {
@@ -334,7 +334,7 @@ func TestGroupsServer(t *testing.T) {
 				Etag:                 etag,
 			}
 			actualGroupResponse, err := srv.GetGroup(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualGroupResponse, should.Match(expectedResponse))
 		})
 
@@ -395,7 +395,7 @@ func TestGroupsServer(t *testing.T) {
 				Writer: rw,
 			}
 			err := srv.GetLegacyAuthGroup(rctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedBlob, err := json.Marshal(map[string]any{
 				"group": AuthGroupJSON{
@@ -415,7 +415,7 @@ func TestGroupsServer(t *testing.T) {
 					CallerCanModify: true,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 			assert.Loosely(t, rw.Header().Get("Last-Modified"), should.Equal(lastModifiedHeader))
 		})
@@ -524,7 +524,7 @@ func TestGroupsServer(t *testing.T) {
 			}
 
 			resp, err := srv.CreateGroup(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Name, should.Equal("test-group"))
 			assert.Loosely(t, resp.Description, should.Equal("This is a test group."))
 			assert.Loosely(t, resp.Owners, should.Equal("test-group"))
@@ -671,7 +671,7 @@ func TestGroupsServer(t *testing.T) {
 					IdentityGroups: []string{"owners"},
 				})
 				_, err := srv.UpdateGroup(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("Admin succeeds", func(t *ftt.Test) {
@@ -680,7 +680,7 @@ func TestGroupsServer(t *testing.T) {
 					IdentityGroups: []string{model.AdminGroup},
 				})
 				_, err := srv.UpdateGroup(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 
@@ -702,13 +702,13 @@ func TestGroupsServer(t *testing.T) {
 			t.Run("Empty etag succeeds", func(t *ftt.Test) {
 				request.Group.Etag = ""
 				_, err := srv.UpdateGroup(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("Correct etag succeeds if present", func(t *ftt.Test) {
 				request.Group.Etag = etag
 				_, err := srv.UpdateGroup(ctx, request)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 	})
@@ -811,7 +811,7 @@ func TestGroupsServer(t *testing.T) {
 				_, err := srv.DeleteGroup(ctx, &rpcpb.DeleteGroupRequest{
 					Name: "test-group",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("Admin succeeds", func(t *ftt.Test) {
@@ -822,7 +822,7 @@ func TestGroupsServer(t *testing.T) {
 				_, err := srv.DeleteGroup(ctx, &rpcpb.DeleteGroupRequest{
 					Name: "test-group",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 
@@ -844,7 +844,7 @@ func TestGroupsServer(t *testing.T) {
 				_, err := srv.DeleteGroup(ctx, &rpcpb.DeleteGroupRequest{
 					Name: "test-group",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("Correct etag succeeds if present", func(t *ftt.Test) {
@@ -852,7 +852,7 @@ func TestGroupsServer(t *testing.T) {
 					Name: "test-group",
 					Etag: etag,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 	})
@@ -921,7 +921,7 @@ func TestGroupsServer(t *testing.T) {
 		t.Run("works for standalone group", func(t *ftt.Test) {
 			request := &rpcpb.GetGroupRequest{Name: soloGroup}
 			expandedGroup, err := srv.GetExpandedGroup(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, expandedGroup, should.Match(&rpcpb.AuthGroup{
 				Name:  soloGroup,
 				Globs: []string{testGlob1},
@@ -931,7 +931,7 @@ func TestGroupsServer(t *testing.T) {
 		t.Run("nested memberships returned", func(t *ftt.Test) {
 			request := &rpcpb.GetGroupRequest{Name: owningGroup}
 			expandedGroup, err := srv.GetExpandedGroup(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, expandedGroup, should.Match(&rpcpb.AuthGroup{
 				Name:    owningGroup,
 				Members: []string{testUser0, testUser1, testUser2},
@@ -943,7 +943,7 @@ func TestGroupsServer(t *testing.T) {
 		t.Run("works for nested group with no subgroups", func(t *ftt.Test) {
 			request := &rpcpb.GetGroupRequest{Name: nestedGroup}
 			expandedGroup, err := srv.GetExpandedGroup(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, expandedGroup, should.Match(&rpcpb.AuthGroup{
 				Name:    nestedGroup,
 				Members: []string{testUser2},
@@ -1011,7 +1011,7 @@ func TestGroupsServer(t *testing.T) {
 			}
 
 			actualSubgraph, err := srv.GetSubgraph(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedSubgraph := &rpcpb.Subgraph{
 				Nodes: []*rpcpb.Node{
@@ -1057,7 +1057,7 @@ func TestGroupsServer(t *testing.T) {
 			}
 
 			actualSubgraph, err := srv.GetSubgraph(ctx, &request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedSubgraph := &rpcpb.Subgraph{
 				Nodes: []*rpcpb.Node{
@@ -1087,7 +1087,7 @@ func TestGroupsServer(t *testing.T) {
 			}
 
 			actualSubgraph, err := srv.GetSubgraph(ctx, &request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedSubgraph := &rpcpb.Subgraph{
 				Nodes: []*rpcpb.Node{

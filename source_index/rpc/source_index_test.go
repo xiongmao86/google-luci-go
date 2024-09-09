@@ -44,7 +44,7 @@ func TestSourceIndexServer(t *testing.T) {
 		ctx = caching.WithEmptyProcessCache(ctx)
 		ctx = memory.Use(ctx)
 		err := config.SetTestConfig(ctx, config.TestCfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		rng := rand.New(rand.NewSource(7671861294544766002))
 		publicCommits := gitilespb.MakeFakeCommits(rng, 5, nil)
@@ -91,18 +91,18 @@ func TestSourceIndexServer(t *testing.T) {
 		indexedCommits := make([]commit.Commit, 0, len(publicCommits)+len(confidentialCommits))
 		for _, c := range publicCommits {
 			gc, err := commit.NewGitCommit(host, publicRepository, c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			indexedCommits = append(indexedCommits, commit.NewFromGitCommit(gc))
 		}
 		for _, c := range confidentialCommits {
 			gc, err := commit.NewGitCommit(host, confidentialRepository, c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			indexedCommits = append(indexedCommits, commit.NewFromGitCommit(gc))
 		}
 		commit.MustSetForTesting(ctx, indexedCommits...)
 
 		err = config.SetTestConfig(ctx, config.TestCfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		s := &pb.DecoratedSourceIndex{
 			Service:  &sourceIndexServer{},
@@ -121,7 +121,7 @@ func TestSourceIndexServer(t *testing.T) {
 					PositionNumber: queryPosition,
 				})
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, res.GetHash(), should.Equal(strings.ToLower(publicCommits[1].Id)))
 			})
 

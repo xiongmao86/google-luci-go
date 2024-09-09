@@ -107,7 +107,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 
 				t.Run("but it's hidden from a different namespace", func(t *ftt.Test) {
 					c, err := infoS.Namespace(c, "whombat")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, ds.Get(c, f), should.Equal(ds.ErrNoSuchEntity))
 				})
 
@@ -152,7 +152,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 				count := 0
 				assert.Loosely(t, ds.Raw(c).DeleteMulti(keys, func(idx int, err error) {
 					assert.Loosely(t, idx, should.Equal(count))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					count++
 				}), should.BeNil)
@@ -256,7 +256,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 						assert.Loosely(t, ds.CurrentTransaction(nc), should.BeNil)
 						return nil
 					}, nil)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 
 				t.Run("can Put new entity groups", func(t *ftt.Test) {
@@ -272,7 +272,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 
 						return nil
 					}, nil)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					f := &Foo{ID: 2}
 					assert.Loosely(t, ds.Get(c, f), should.BeNil)
@@ -296,7 +296,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 
 						return nil
 					}, nil)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					f := &Foo{ID: 1, Parent: k}
 					assert.Loosely(t, ds.Get(c, f), should.BeNil)
@@ -311,7 +311,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 					err := ds.RunInTransaction(c, func(c context.Context) error {
 						return ds.Delete(c, k)
 					}, nil)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, ds.Get(c, &Foo{ID: 1}), should.Equal(ds.ErrNoSuchEntity))
 				})
 
@@ -330,7 +330,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 
 						return nil
 					}, nil)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					f := &Foo{ID: 1}
 					assert.Loosely(t, ds.Get(c, f), should.BeNil)
@@ -373,7 +373,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 						assert.Loosely(t, ds.Get(c, f), should.BeNil)
 						return nil
 					}, nil)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, ds.Get(txnCtx, f).Error(), should.ContainSubstring("expired"))
 				})
 
@@ -385,7 +385,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 						assert.Loosely(t, err.Error(), should.ContainSubstring("nested transactions"))
 						return nil
 					}, nil)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 
 				t.Run("Transactions can be escaped.", func(t *ftt.Test) {
@@ -435,7 +435,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 							assert.Loosely(t, ds.Put(c, &Foo{ID: 1, Val: 27}), should.BeNil)
 							return nil
 						}, nil)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 
 						return nil
 					}, nil)
@@ -571,18 +571,18 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 				}
 				q := ds.NewQuery("Foo").Gt("Val", 3)
 				count, err := ds.Count(c, q)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, count, should.BeZero)
 
 				assert.Loosely(t, ds.Delete(c, ds.MakeKey(c, "Foo", 4)), should.BeNil)
 
 				count, err = ds.Count(c, q)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, count, should.BeZero)
 
 				ds.GetTestable(c).Consistent(true)
 				count, err = ds.Count(c, q)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, count, should.Equal(6))
 			})
 
@@ -593,13 +593,13 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 				}
 				q := ds.NewQuery("Foo").Gt("Val", 3)
 				count, err := ds.Count(c, q)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, count, should.Equal(7))
 
 				assert.Loosely(t, ds.Delete(c, ds.MakeKey(c, "Foo", 4)), should.BeNil)
 
 				count, err = ds.Count(c, q)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, count, should.Equal(6))
 			})
 		})
@@ -614,7 +614,7 @@ func TestDatastoreSingleReadWriter(t *testing.T) {
 			ds.GetTestable(c).CatchupIndexes()
 
 			count, err := ds.Count(c, ds.NewQuery(""))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, count, should.Equal(1)) // normally this would include __entity_group__
 		})
 

@@ -65,7 +65,7 @@ func TestConfigContext(t *testing.T) {
 	ftt.Run("Testing basic Config operations", t, func(t *ftt.Test) {
 		assert.Loosely(t, SetConfig(ctx, allowlistCfg), should.BeNil)
 		cfgFromGet, err := Get(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cfgFromGet, should.Resemble(allowlistCfg))
 	})
 
@@ -77,7 +77,7 @@ func TestConfigContext(t *testing.T) {
 		}
 		assert.Loosely(t, SetConfigWithMetadata(ctx, allowlistCfg, metadata), should.BeNil)
 		metadataFromGet, err := GetMetadata(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metadataFromGet, should.Resemble(metadata))
 	})
 }

@@ -84,7 +84,7 @@ func TestValidateConfig(t *testing.T) {
 		t.Run("accept project in multiple trees", func(t *ftt.Test) {
 			cfg.Trees[1].Projects = []string{"chromium"}
 			err := validateCfg(cfg)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 	})

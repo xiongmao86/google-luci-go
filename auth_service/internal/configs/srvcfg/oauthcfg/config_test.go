@@ -47,7 +47,7 @@ func TestConfigContext(t *testing.T) {
 	ftt.Run("Testing basic Config operations", t, func(t *ftt.Test) {
 		assert.Loosely(t, SetConfig(ctx, oauthCfg), should.BeNil)
 		cfgFromGet, err := Get(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cfgFromGet, should.Resemble(oauthCfg))
 	})
 }

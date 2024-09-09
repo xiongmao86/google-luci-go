@@ -60,7 +60,7 @@ func testAuthDBGroupChange(ctx context.Context, t testing.TB, target string, cha
 
 	var err error
 	change.ID, err = ChangeID(ctx, change)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return change
 }
 
@@ -81,7 +81,7 @@ func testAuthDBIPAllowlistChange(ctx context.Context, t testing.TB, authDBRev in
 
 	var err error
 	change.ID, err = ChangeID(ctx, change)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return change
 }
 
@@ -102,7 +102,7 @@ func testAuthDBIPAllowlistAssignmentChange(ctx context.Context, t testing.TB, au
 
 	var err error
 	change.ID, err = ChangeID(ctx, change)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return change
 }
 
@@ -123,7 +123,7 @@ func testAuthDBConfigChange(ctx context.Context, t testing.TB, authDBRev int64) 
 
 	var err error
 	change.ID, err = ChangeID(ctx, change)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return change
 }
 
@@ -143,7 +143,7 @@ func testAuthRealmsGlobalsChange(ctx context.Context, t testing.TB, authDBRev in
 
 	var err error
 	change.ID, err = ChangeID(ctx, change)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return change
 }
 
@@ -166,7 +166,7 @@ func testAuthProjectRealmsChange(ctx context.Context, t testing.TB, authDBRev in
 
 	var err error
 	change.ID, err = ChangeID(ctx, change)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return change
 }
 
@@ -194,7 +194,7 @@ func TestGetAllAuthDBChange(t *testing.T) {
 
 		t.Run("Sort by key", func(t *ftt.Test) {
 			changes, pageToken, err := GetAllAuthDBChange(ctx, "", 0, 5, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pageToken, should.NotBeEmpty)
 			assert.Loosely(t, changes, should.Resemble([]*AuthDBChange{
 				testAuthDBGroupChange(ctx, t, "AuthGroup$groupB", ChangeGroupMembersAdded, 1136),
@@ -205,7 +205,7 @@ func TestGetAllAuthDBChange(t *testing.T) {
 			}))
 
 			changes, _, err = GetAllAuthDBChange(ctx, "", 0, 5, pageToken)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.Resemble([]*AuthDBChange{
 				testAuthDBGroupChange(ctx, t, "AuthGroup$groupB", ChangeGroupMembersAdded, 1120),
 				testAuthDBGroupChange(ctx, t, "AuthGroup$groupA", ChangeGroupCreated, 1120),
@@ -216,7 +216,7 @@ func TestGetAllAuthDBChange(t *testing.T) {
 		})
 		t.Run("Filter by target", func(t *ftt.Test) {
 			changes, _, err := GetAllAuthDBChange(ctx, "AuthGroup$groupB", 0, 10, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.Resemble([]*AuthDBChange{
 				testAuthDBGroupChange(ctx, t, "AuthGroup$groupB", ChangeGroupMembersAdded, 1136),
 				testAuthDBGroupChange(ctx, t, "AuthGroup$groupB", ChangeGroupMembersAdded, 1120),
@@ -224,7 +224,7 @@ func TestGetAllAuthDBChange(t *testing.T) {
 		})
 		t.Run("Filter by authDBRev", func(t *ftt.Test) {
 			changes, _, err := GetAllAuthDBChange(ctx, "", 1136, 10, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.Resemble([]*AuthDBChange{
 				testAuthDBGroupChange(ctx, t, "AuthGroup$groupB", ChangeGroupMembersAdded, 1136),
 			}))
@@ -260,7 +260,7 @@ func TestGenerateChanges(t *testing.T) {
 			err := datastore.Run(ctx, query, func(change *AuthDBChange) {
 				changes = append(changes, change)
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return changes
 		}
 
@@ -300,10 +300,10 @@ func TestGenerateChanges(t *testing.T) {
 			t.Run("AuthGroup Created/Deleted", func(t *ftt.Test) {
 				ag1 := makeAuthGroup(ctx, "group-1")
 				_, err := CreateAuthGroup(ctx, ag1, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				// Check that common fields were set as expected; these fields
 				// are ignored for most other test cases.
 				assert.Loosely(t, actualChanges, should.Resemble([]*AuthDBChange{{
@@ -328,7 +328,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, DeleteAuthGroup(ctx, ag1.ID, "", "Go pRPC API", false), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "delete group", 2, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupDeleted,
 					OldOwners:  AdminGroup,
@@ -337,7 +337,7 @@ func TestGenerateChanges(t *testing.T) {
 				// Check calling generateChanges for an already-processed
 				// AuthDB revision does not make duplicate changes.
 				repeated, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, repeated, should.BeNil)
 				// Check the changelog for the revision actually exists.
 				expectedStoredChanges := []*AuthDBChange(actualChanges)
@@ -353,10 +353,10 @@ func TestGenerateChanges(t *testing.T) {
 
 				ag1 := makeAuthGroup(ctx, "group-1")
 				_, err := CreateAuthGroup(ctx, ag1, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "create group no owners", 1, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupCreated,
 					Owners:     AdminGroup,
@@ -365,10 +365,10 @@ func TestGenerateChanges(t *testing.T) {
 				ag1.Owners = og.ID
 				ag1.Description = "test-desc"
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group owners & desc", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:  ChangeGroupDescriptionChanged,
 					Description: "test-desc",
@@ -380,10 +380,10 @@ func TestGenerateChanges(t *testing.T) {
 
 				ag1.Description = "new-desc"
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
 				actualChanges, err = generateChanges(ctx, 3, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group desc", 3, actualChanges, []*AuthDBChange{{
 					ChangeType:     ChangeGroupDescriptionChanged,
 					Description:    "new-desc",
@@ -396,10 +396,10 @@ func TestGenerateChanges(t *testing.T) {
 				ag1 := makeAuthGroup(ctx, "group-1")
 				ag1.Members = []string{"user:someone@example.com"}
 				_, err := CreateAuthGroup(ctx, ag1, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "create group +mems", 1, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupCreated,
 					Owners:     AdminGroup,
@@ -411,10 +411,10 @@ func TestGenerateChanges(t *testing.T) {
 				// Add members to already existing group
 				ag1.Members = append(ag1.Members, "user:another-one@example.com")
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group +mems", 2, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupMembersAdded,
 					Members:    []string{"user:another-one@example.com"},
@@ -423,10 +423,10 @@ func TestGenerateChanges(t *testing.T) {
 				// Remove members from existing group
 				ag1.Members = []string{"user:someone@example.com"}
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
 				actualChanges, err = generateChanges(ctx, 3, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group -mems", 3, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupMembersRemoved,
 					Members:    []string{"user:another-one@example.com"},
@@ -436,7 +436,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, DeleteAuthGroup(ctx, ag1.ID, "", "Go pRPC API", false), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(8))
 				actualChanges, err = generateChanges(ctx, 4, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "delete group -mems", 4, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupMembersRemoved,
 					Members:    []string{"user:someone@example.com"},
@@ -451,10 +451,10 @@ func TestGenerateChanges(t *testing.T) {
 				ag1 := makeAuthGroup(ctx, "group-1")
 				ag1.Globs = []string{"user:*@example.com"}
 				_, err := CreateAuthGroup(ctx, ag1, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "create group +globs", 1, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupCreated,
 					Owners:     AdminGroup,
@@ -466,10 +466,10 @@ func TestGenerateChanges(t *testing.T) {
 				// Add globs to already existing group
 				ag1.Globs = append(ag1.Globs, "user:test-*@test.com")
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group +globs", 2, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupGlobsAdded,
 					Globs:      []string{"user:test-*@test.com"},
@@ -477,11 +477,11 @@ func TestGenerateChanges(t *testing.T) {
 
 				ag1.Globs = []string{"user:test-*@test.com"}
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				actualChanges, err = generateChanges(ctx, 3, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group -globs", 3, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupGlobsRemoved,
 					Globs:      []string{"user:*@example.com"},
@@ -490,7 +490,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, DeleteAuthGroup(ctx, ag1.ID, "", "Go pRPC API", false), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(8))
 				actualChanges, err = generateChanges(ctx, 4, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "delete group -globs", 4, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupGlobsRemoved,
 					Globs:      []string{"user:test-*@test.com"},
@@ -509,10 +509,10 @@ func TestGenerateChanges(t *testing.T) {
 				ag1 := makeAuthGroup(ctx, "group-1")
 				ag1.Nested = []string{ag2.ID}
 				_, err := CreateAuthGroup(ctx, ag1, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "create group +nested", 1, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupCreated,
 					Owners:     AdminGroup,
@@ -524,10 +524,10 @@ func TestGenerateChanges(t *testing.T) {
 				// Add globs to already existing group
 				ag1.Nested = append(ag1.Nested, ag3.ID)
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group +nested", 2, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupNestedAdded,
 					Nested:     []string{"group-3"},
@@ -535,11 +535,11 @@ func TestGenerateChanges(t *testing.T) {
 
 				ag1.Nested = []string{"group-2"}
 				_, err = UpdateAuthGroup(ctx, ag1, nil, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				actualChanges, err = generateChanges(ctx, 3, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update group -nested", 3, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupNestedRemoved,
 					Nested:     []string{"group-3"},
@@ -548,7 +548,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, DeleteAuthGroup(ctx, ag1.ID, "", "Go pRPC API", false), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(8))
 				actualChanges, err = generateChanges(ctx, 4, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "delete group -nested", 4, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeGroupNestedRemoved,
 					Nested:     []string{"group-2"},
@@ -567,7 +567,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "create allowlist", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:  ChangeIPALCreated,
 					Description: "Imported from ip_allowlist.cfg",
@@ -578,7 +578,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "delete allowlist", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:     ChangeIPALDeleted,
 					OldDescription: "Imported from ip_allowlist.cfg",
@@ -589,7 +589,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
 				actualChanges, err = generateChanges(ctx, 3, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "create allowlist w/ subnet", 3, actualChanges, []*AuthDBChange{{
 					ChangeType:  ChangeIPALCreated,
 					Description: "Imported from ip_allowlist.cfg",
@@ -603,7 +603,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(8))
 				actualChanges, err = generateChanges(ctx, 4, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "add subnet", 4, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeIPALSubnetsAdded,
 					Subnets:    []string{"567.8.9.10"},
@@ -614,7 +614,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(10))
 				actualChanges, err = generateChanges(ctx, 5, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "remove subnet", 5, actualChanges, []*AuthDBChange{{
 					ChangeType: ChangeIPALSubnetsRemoved,
 					Subnets:    []string{"123.4.5.6"},
@@ -625,7 +625,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(12))
 				actualChanges, err = generateChanges(ctx, 6, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "delete allowlist w/ subnet", 6, actualChanges, []*AuthDBChange{{
 					ChangeType:     ChangeIPALDeleted,
 					OldDescription: "Imported from ip_allowlist.cfg",
@@ -641,16 +641,16 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				_, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				al, err := GetAuthIPAllowlist(ctx, "test-allowlist-1")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, runAuthDBChange(ctx, "test for AuthIPAllowlist changelog", func(ctx context.Context, cae commitAuthEntity) error {
 					al.Description = "new-desc"
 					return cae(al, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false)
 				}), should.BeNil)
 				actualChanges, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "change description", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:     ChangeIPALDescriptionChanged,
 					Description:    "new-desc",
@@ -670,7 +670,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, baseCfg, nil, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update config with no old config present", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:        ChangeConfOauthClientChanged,
 					OauthClientID:     "test-client-id",
@@ -683,7 +683,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, newCfg, nil, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update config with client id changed", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:    ChangeConfOauthClientChanged,
 					OauthClientID: "diff-client-id",
@@ -698,7 +698,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, baseCfg, nil, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update config with client ids, old config not present", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:               ChangeConfClientIDsAdded,
 					OauthAdditionalClientIDs: []string{"test.example.com"},
@@ -710,7 +710,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, newCfg, nil, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update config with client id added and client id removed, old config is present",
 					2, actualChanges, []*AuthDBChange{{
 						ChangeType:               ChangeConfClientIDsAdded,
@@ -729,7 +729,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, baseCfg, nil, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update config with token server url, old config not present", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:        ChangeConfTokenServerURLChanged,
 					TokenServerURLNew: "test-token-server-url.example.com",
@@ -744,7 +744,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, baseCfg, secCfg, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				expectedNewConfig, _ := proto.Marshal(secCfg)
 				validateChanges(ctx, "update config with security config, old config not present", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:        ChangeConfSecurityConfigChanged,
@@ -759,7 +759,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, baseCfg, secCfg, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update config with security config, old config present", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:        ChangeConfSecurityConfigChanged,
 					SecurityConfigNew: expectedNewConfig,
@@ -781,7 +781,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthGlobalConfig(ctx, baseCfg, secCfg, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "all changes at once, old config not present", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:        ChangeConfOauthClientChanged,
 					OauthClientID:     "test-client-id",
@@ -828,7 +828,7 @@ func TestGenerateChanges(t *testing.T) {
 				},
 			}
 			err := updateAuthProjectRealms(ctx, expandedRealms, "permissions.cfg:abc", false, "Go pRPC API")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("project realms created", func(t *ftt.Test) {
 				expandedRealms := []*ExpandedRealms{
@@ -842,10 +842,10 @@ func TestGenerateChanges(t *testing.T) {
 				}
 
 				err := updateAuthProjectRealms(ctx, expandedRealms, "permissions.cfg:abc", false, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				actualChanges, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "project realms created", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:   ChangeProjectRealmsCreated,
 					ConfigRevNew: "1",
@@ -855,10 +855,10 @@ func TestGenerateChanges(t *testing.T) {
 
 			t.Run("project realms deleted", func(t *ftt.Test) {
 				err = deleteAuthProjectRealms(ctx, "proj1", false, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				actualChanges, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "project realms removed", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:   ChangeProjectRealmsRemoved,
 					ConfigRevOld: "10001",
@@ -879,10 +879,10 @@ func TestGenerateChanges(t *testing.T) {
 					},
 				}
 				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:abc", false, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				actualChanges, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actualChanges, should.BeEmpty)
 			})
 
@@ -898,10 +898,10 @@ func TestGenerateChanges(t *testing.T) {
 					},
 				}
 				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:abc", false, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				actualChanges, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "project realms changed", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:   ChangeProjectRealmsChanged,
 					ConfigRevOld: "10001",
@@ -921,10 +921,10 @@ func TestGenerateChanges(t *testing.T) {
 					},
 				}
 				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:abc", false, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				actualChanges, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "project realms changed", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:   ChangeProjectRealmsChanged,
 					ConfigRevOld: "10001",
@@ -959,10 +959,10 @@ func TestGenerateChanges(t *testing.T) {
 					},
 				}
 				err = updateAuthProjectRealms(ctx, updatedExpandedRealms, "permissions.cfg:def", false, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				actualChanges, err := generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "project realms changed and reevaluated", 2, actualChanges, []*AuthDBChange{
 					{
 						ChangeType:   ChangeProjectRealmsChanged,
@@ -1012,7 +1012,7 @@ func TestGenerateChanges(t *testing.T) {
 					{Name: "test.perm.edit"},
 				}), should.BeNil)
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update realms globals, old config not present", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:       ChangeRealmsGlobalsChanged,
 					PermissionsAdded: []string{"test.perm.create", "test.perm.edit"},
@@ -1023,7 +1023,7 @@ func TestGenerateChanges(t *testing.T) {
 					{Name: "test.perm.create", Internal: true},
 				}), should.BeNil)
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update realms globals, old config present", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:         ChangeRealmsGlobalsChanged,
 					PermissionsChanged: []string{"test.perm.create"},
@@ -1036,7 +1036,7 @@ func TestGenerateChanges(t *testing.T) {
 					{Name: "test.perm.edit"},
 				}), should.BeNil)
 				actualChanges, err = generateChanges(ctx, 3, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "add perm to realms globals, old config present", 3, actualChanges, []*AuthDBChange{{
 					ChangeType:       ChangeRealmsGlobalsChanged,
 					PermissionsAdded: []string{"test.perm.edit"},
@@ -1067,7 +1067,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthRealmsGlobals(ctx, permCfg, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 				actualChanges, err := generateChanges(ctx, 1, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update realms globals, old config not present", 1, actualChanges, []*AuthDBChange{{
 					ChangeType:       ChangeRealmsGlobalsChanged,
 					PermissionsAdded: []string{"test.perm.create", "test.perm.edit"},
@@ -1089,7 +1089,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthRealmsGlobals(ctx, permCfg, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(4))
 				actualChanges, err = generateChanges(ctx, 2, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "update realms globals, old config present", 2, actualChanges, []*AuthDBChange{{
 					ChangeType:         ChangeRealmsGlobalsChanged,
 					PermissionsChanged: []string{"test.perm.create"},
@@ -1119,7 +1119,7 @@ func TestGenerateChanges(t *testing.T) {
 				assert.Loosely(t, updateAuthRealmsGlobals(ctx, permCfg, false, "Go pRPC API"), should.BeNil)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
 				actualChanges, err = generateChanges(ctx, 3, false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				validateChanges(ctx, "add perm to realms globals, old config present", 3, actualChanges, []*AuthDBChange{{
 					ChangeType:         ChangeRealmsGlobalsChanged,
 					PermissionsAdded:   []string{"test.perm.edit"},
@@ -1134,14 +1134,14 @@ func TestGenerateChanges(t *testing.T) {
 			for _, groupName := range groupNames {
 				ag := makeAuthGroup(ctx, groupName)
 				_, err := CreateAuthGroup(ctx, ag, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 			// There should be a changelog task and replication task for
 			// each group.
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
 
 			actualChanges, err := generateChanges(ctx, 1, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			validateChanges(ctx, "created first group in cascade test", 1, actualChanges, []*AuthDBChange{{
 				ChangeType: ChangeGroupCreated,
 				Owners:     AdminGroup,
@@ -1151,7 +1151,7 @@ func TestGenerateChanges(t *testing.T) {
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(6))
 
 			actualChanges, err = generateChanges(ctx, 3, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			validateChanges(ctx, "created third group in cascade test", 3, actualChanges, []*AuthDBChange{{
 				ChangeType: ChangeGroupCreated,
 				Owners:     AdminGroup,
@@ -1161,7 +1161,7 @@ func TestGenerateChanges(t *testing.T) {
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(7))
 
 			actualChanges, err = generateChanges(ctx, 2, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			validateChanges(ctx, "created second group in cascade test", 2, actualChanges, []*AuthDBChange{{
 				ChangeType: ChangeGroupCreated,
 				Owners:     AdminGroup,
@@ -1174,10 +1174,10 @@ func TestGenerateChanges(t *testing.T) {
 		t.Run("dry run of changelog generation works", func(t *ftt.Test) {
 			agDryRun := makeAuthGroup(ctx, "group-dry-run")
 			_, err := CreateAuthGroup(ctx, agDryRun, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 			_, err = generateChanges(ctx, 1, true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Check the changelog was created in dry run mode.
 			actualChanges := getChanges(ctx, 1, true)

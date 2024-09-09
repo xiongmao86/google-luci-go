@@ -49,7 +49,7 @@ func TestIsAuthorized(t *testing.T) {
 			)
 
 			authorized, err := IsAuthorizedSubscriber(ctx, "someone@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authorized, should.BeTrue)
 		})
 
@@ -61,7 +61,7 @@ func TestIsAuthorized(t *testing.T) {
 			)
 
 			authorized, err := IsAuthorizedSubscriber(ctx, "somebody@example.com")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authorized, should.BeFalse)
 		})
 	})

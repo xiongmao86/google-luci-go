@@ -48,7 +48,7 @@ func TestValidateToken(t *testing.T) {
 				internalspb.TaggedMessage_POLL_STATE,
 				[]byte("secret"),
 			), extracted)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, extracted, should.Resemble(original))
 
 			// Non-active secret is also OK.
@@ -58,7 +58,7 @@ func TestValidateToken(t *testing.T) {
 				internalspb.TaggedMessage_POLL_STATE,
 				[]byte("also-secret"),
 			), extracted)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, extracted, should.Resemble(original))
 		})
 
@@ -99,7 +99,7 @@ func TestGenerateToken(t *testing.T) {
 		t.Run("PollState", func(t *ftt.Test) {
 			original := &internalspb.PollState{Id: "testing"}
 			tok, err := s.GenerateToken(original)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			decoded := &internalspb.PollState{}
 			assert.Loosely(t, s.ValidateToken(tok, decoded), should.BeNil)
@@ -110,7 +110,7 @@ func TestGenerateToken(t *testing.T) {
 		t.Run("BotSession", func(t *ftt.Test) {
 			original := &internalspb.BotSession{RbeBotSessionId: "testing"}
 			tok, err := s.GenerateToken(original)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			decoded := &internalspb.BotSession{}
 			assert.Loosely(t, s.ValidateToken(tok, decoded), should.BeNil)

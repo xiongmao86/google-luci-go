@@ -98,7 +98,7 @@ func TestListBuilders(t *testing.T) {
 				ID: "other_project",
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = datastore.Put(ctx, []*projectconfig.Console{
 			{
@@ -121,7 +121,7 @@ func TestListBuilders(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Mock the first buildbucket ListBuilders response.
 		expectedReq := &buildbucketpb.ListBuildersRequest{
@@ -192,7 +192,7 @@ func TestListBuilders(t *testing.T) {
 			res, err := srv.ListBuilders(ctx, &milopb.ListBuildersRequest{
 				PageSize: 3,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builders, should.Resemble([]*buildbucketpb.BuilderItem{
 				{
 					Id: &buildbucketpb.BuilderID{
@@ -226,7 +226,7 @@ func TestListBuilders(t *testing.T) {
 				PageSize:  3,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builders, should.Resemble([]*buildbucketpb.BuilderItem{
 				{
 					Id: &buildbucketpb.BuilderID{
@@ -247,7 +247,7 @@ func TestListBuilders(t *testing.T) {
 				Project:  "this_project",
 				PageSize: 2,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builders, should.Resemble([]*buildbucketpb.BuilderItem{
 				{
 					Id: &buildbucketpb.BuilderID{
@@ -274,7 +274,7 @@ func TestListBuilders(t *testing.T) {
 				PageSize:  2,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builders, should.Resemble([]*buildbucketpb.BuilderItem{
 				{
 					Id: &buildbucketpb.BuilderID{
@@ -300,7 +300,7 @@ func TestListBuilders(t *testing.T) {
 				PageSize:  2,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builders, should.Resemble([]*buildbucketpb.BuilderItem{
 				{
 					Id: &buildbucketpb.BuilderID{
@@ -321,7 +321,7 @@ func TestListBuilders(t *testing.T) {
 				Group:    "console1",
 				PageSize: 2,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builders, should.Resemble([]*buildbucketpb.BuilderItem{
 				{
 					Id: &buildbucketpb.BuilderID{
@@ -348,7 +348,7 @@ func TestListBuilders(t *testing.T) {
 				PageSize:  2,
 				PageToken: res.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Builders, should.Resemble([]*buildbucketpb.BuilderItem{
 				{
 					Id: &buildbucketpb.BuilderID{

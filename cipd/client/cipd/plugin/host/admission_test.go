@@ -213,7 +213,7 @@ func TestAdmissionPlugins(t *testing.T) {
 			}
 			for _, p := range promises {
 				if err := p.Wait(ctx); err != nil {
-					assert.Loosely(t, err, should.BeNil) // spam convey only on failures
+					assert.NoErr(t, err) // spam convey only on failures
 				}
 			}
 

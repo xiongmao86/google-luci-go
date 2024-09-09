@@ -57,7 +57,7 @@ func TestGetSignedURL(t *testing.T) {
 		t.Run("Works", func(t *ftt.Test) {
 			signature = "sig1"
 			url1, size, err := getSignedURL(ctx, "/bucket/path", "", signer, &mockedSignerGS{exists: true})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url1, should.Equal("https://storage.googleapis.com"+
 				"/bucket/path?Expires=1454479506&"+
 				"GoogleAccessId=test%40example.com&"+
@@ -70,7 +70,7 @@ func TestGetSignedURL(t *testing.T) {
 
 			signature = "sig2" // must not be picked up
 			url2, _, err := getSignedURL(ctx, "/bucket/path", "", signer, &mockedSignerGS{exists: true})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url2, should.Equal(url1))
 
 			// 31min later the cache expires and new link is generated.
@@ -78,7 +78,7 @@ func TestGetSignedURL(t *testing.T) {
 
 			signature = "sig3"
 			url3, _, err := getSignedURL(ctx, "/bucket/path", "", signer, &mockedSignerGS{exists: true})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url3, should.Equal("https://storage.googleapis.com"+
 				"/bucket/path?Expires=1454484966&"+
 				"GoogleAccessId=test%40example.com&"+

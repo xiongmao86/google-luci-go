@@ -45,7 +45,7 @@ func TestBuildInstance(t *testing.T) {
 			PackageName:      "testing",
 			CompressionLevel: 5,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// BuildInstance builds deterministic zip. It MUST NOT depend on
 		// the platform, or a time of day, or anything else, only on the input data,
@@ -164,7 +164,7 @@ func TestBuildInstance(t *testing.T) {
 		for lvl := 0; lvl <= 9; lvl++ {
 			out := bytes.Buffer{}
 			_, err := BuildInstance(ctx, makeOpts(&out, lvl))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, readZip(out.Bytes()), should.Resemble(goodFiles))
 		}
 	})
@@ -261,7 +261,7 @@ func TestBuildInstance(t *testing.T) {
 		for lvl := 0; lvl <= 9; lvl++ {
 			out := bytes.Buffer{}
 			_, err := BuildInstance(ctx, makeOpts(&out, lvl))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, readZip(out.Bytes()), should.Resemble(goodFiles))
 		}
 	})

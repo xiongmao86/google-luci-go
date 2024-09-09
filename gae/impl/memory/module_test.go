@@ -30,15 +30,15 @@ func TestModule(t *testing.T) {
 
 		i, err := module.NumInstances(c, "foo", "bar")
 		assert.Loosely(t, i, should.Equal(1))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, module.SetNumInstances(c, "foo", "bar", 42), should.BeNil)
 		i, err = module.NumInstances(c, "foo", "bar")
 		assert.Loosely(t, i, should.Equal(42))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		i, err = module.NumInstances(c, "foo", "baz")
 		assert.Loosely(t, i, should.Equal(1))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

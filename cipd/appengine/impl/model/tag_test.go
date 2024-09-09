@@ -69,7 +69,7 @@ func TestTags(t *testing.T) {
 			if err == datastore.ErrNoSuchEntity {
 				return nil
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return mTag
 		}
 
@@ -290,7 +290,7 @@ func TestTags(t *testing.T) {
 
 			t.Run("Happy path", func(t *ftt.Test) {
 				iid, err := ResolveTag(ctx, "pkg", common.MustParseInstanceTag("ver:1"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, iid, should.Equal(inst1.InstanceID))
 			})
 
@@ -321,7 +321,7 @@ func TestTags(t *testing.T) {
 			// Tags registered at the same time are sorted alphabetically.
 			AttachTags(ctx, inst, tags("z:1", "b:2", "b:1"))
 			mTag, err := ListInstanceTags(ctx, inst)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, asStr(mTag), should.Resemble([]string{"b:1", "b:2", "z:1"}))
 
 			tc.Add(time.Minute)
@@ -329,7 +329,7 @@ func TestTags(t *testing.T) {
 			// Tags are sorted by key first, and then by timestamp within the key.
 			AttachTags(ctx, inst, tags("y:1", "a:1", "b:3"))
 			mTag, err = ListInstanceTags(ctx, inst)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, asStr(mTag), should.Resemble([]string{
 				"a:1",
 				"b:3",

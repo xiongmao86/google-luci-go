@@ -47,7 +47,7 @@ func TestConfig(t *testing.T) {
 			assert.Loosely(t, ImportConfig(ctx), should.BeNil)
 
 			cfg, err := BootstrapConfig(ctx, "some/pkg")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cfg, should.BeNil)
 		})
 
@@ -69,21 +69,21 @@ func TestConfig(t *testing.T) {
 
 			t.Run("Scans in order", func(t *ftt.Test) {
 				cfg, err := BootstrapConfig(ctx, "pkg/a/specific/zzz")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cfg.Prefix, should.Equal("pkg/a/specific"))
 
 				cfg, err = BootstrapConfig(ctx, "pkg/a/specific")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cfg.Prefix, should.Equal("pkg/a/specific"))
 
 				cfg, err = BootstrapConfig(ctx, "pkg/a/another")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cfg.Prefix, should.Equal("pkg/a"))
 			})
 
 			t.Run("No matching entry", func(t *ftt.Test) {
 				cfg, err := BootstrapConfig(ctx, "pkg/b/another")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cfg, should.BeNil)
 			})
 		})

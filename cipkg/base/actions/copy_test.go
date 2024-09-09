@@ -58,7 +58,7 @@ func TestProcessCopy(t *testing.T) {
 				},
 				Spec: &core.Action_Copy{Copy: copy},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			checkReexecArg(t, pkg.Derivation.Args, copy)
 			assert.Loosely(t, environ.New(pkg.Derivation.Env).Get("something"), should.Equal(pkg.BuildDependencies[0].Handler.OutputDirectory()))
@@ -85,7 +85,7 @@ func TestProcessCopy(t *testing.T) {
 				},
 				Spec: &core.Action_Copy{Copy: copy1},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			copy2 := &core.ActionFilesCopy{
 				Files: map[string]*core.ActionFilesCopy_Source{
@@ -106,7 +106,7 @@ func TestProcessCopy(t *testing.T) {
 				},
 				Spec: &core.Action_Copy{Copy: copy2},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, pkg1.Derivation.Args, should.NotMatch(pkg2.Derivation.Args))
 			assert.Loosely(t, pkg1.DerivationID, should.Equal(pkg2.DerivationID))
@@ -167,11 +167,11 @@ func TestExecuteCopy(t *testing.T) {
 			}
 
 			err := e.Execute(ctx, a, out)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			{
 				l, err := os.Readlink(filepath.Join(out, "test/file"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, l, should.Equal(filepath.FromSlash("/abc/efg/something")))
 			}
 		})
@@ -179,11 +179,11 @@ func TestExecuteCopy(t *testing.T) {
 		t.Run("local", func(t *ftt.Test) {
 			src := t.TempDir()
 			f, err := os.Create(filepath.Join(src, "file"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = f.WriteString("content")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = f.Close()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("dir", func(t *ftt.Test) {
 				a := &core.ActionFilesCopy{
@@ -198,14 +198,14 @@ func TestExecuteCopy(t *testing.T) {
 				}
 
 				err := e.Execute(ctx, a, out)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				{
 					f, err := os.Open(filepath.Join(out, filepath.FromSlash("test/dir/file")))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					defer f.Close()
 					b, err := io.ReadAll(f)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, string(b), should.Equal("content"))
 				}
 			})
@@ -223,14 +223,14 @@ func TestExecuteCopy(t *testing.T) {
 				}
 
 				err := e.Execute(ctx, a, out)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				{
 					f, err := os.Open(filepath.Join(out, filepath.FromSlash("test/file")))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					defer f.Close()
 					b, err := io.ReadAll(f)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, string(b), should.Equal("content"))
 				}
 			})
@@ -248,11 +248,11 @@ func TestExecuteCopy(t *testing.T) {
 				}
 
 				err := e.Execute(ctx, a, out)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				{
 					l, err := os.Readlink(filepath.Join(out, "test/file"))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, l, should.Equal(filepath.FromSlash("something")))
 				}
 			})
@@ -279,22 +279,22 @@ func TestExecuteCopy(t *testing.T) {
 			}
 
 			err := e.Execute(ctx, a, out)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			{
 				f, err := os.Open(filepath.Join(out, filepath.FromSlash("test/files/copy_test.go")))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer f.Close()
 				b, err := io.ReadAll(f)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(b), should.ContainSubstring("Test copy ref embed"))
 			}
 			{
 				f, err := os.Open(filepath.Join(out, filepath.FromSlash("test/file")))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer f.Close()
 				b, err := io.ReadAll(f)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(b), should.ContainSubstring("Test copy ref embed"))
 			}
 		})
@@ -328,11 +328,11 @@ func TestExecuteCopy(t *testing.T) {
 
 				e := newFilesCopyExecutor()
 				err := e.Execute(ctx, a, out)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				{
 					info, err := os.Stat(filepath.Join(out, filepath.FromSlash("test/file")))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, info.IsDir(), should.BeTrue)
 				}
 			})
@@ -349,20 +349,20 @@ func TestExecuteCopy(t *testing.T) {
 
 				e := newFilesCopyExecutor()
 				err := e.Execute(ctx, a, out)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				{
 					f, err := os.Open(filepath.Join(out, filepath.FromSlash("test/file")))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					defer f.Close()
 					b, err := io.ReadAll(f)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, string(b), should.Equal("something"))
 
 					// Windows will ignore mode bits
 					if runtime.GOOS != "windows" {
 						info, err := f.Stat()
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, info.Mode().Perm(), should.Equal(0o777))
 					}
 				}
@@ -382,18 +382,18 @@ func TestExecuteCopy(t *testing.T) {
 
 			e := newFilesCopyExecutor()
 			err := e.Execute(ctx, a, out)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			{
 				f, err := os.Open(filepath.Join(out, filepath.FromSlash("test/file")))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer f.Close()
 				b, err := io.ReadAll(f)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(b), should.Equal("something"))
 
 				info, err := f.Stat()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				if runtime.GOOS == "windows" {
 					// *syscall.Win32FileAttributeData
 					assert.Loosely(t, reflect.ValueOf(info.Sys()).Elem().FieldByName("FileAttributes").Uint()&0x4, should.NotBeZero)
@@ -423,21 +423,21 @@ func TestReexecExecuteCopy(t *testing.T) {
 				},
 			}},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		runWithDrv(t, ctx, pkg.Derivation, out)
 
 		{
 			f, err := os.Open(filepath.Join(out, "test", "file"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer f.Close()
 			b, err := io.ReadAll(f)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(b), should.Equal("something"))
 			// Windows will ignore mode bits
 			if runtime.GOOS != "windows" {
 				info, err := f.Stat()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, info.Mode().Perm(), should.Equal(0o777))
 			}
 		}

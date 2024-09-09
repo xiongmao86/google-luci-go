@@ -53,7 +53,7 @@ func TestPublishAuthDBRevision(t *testing.T) {
 				ModifiedTs: testModifiedTS.UnixMicro(),
 			}
 			err := PublishAuthDBRevision(ctx, testRev, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 
@@ -85,6 +85,6 @@ func TestPublishAuthDBRevision(t *testing.T) {
 			ModifiedTs: testModifiedTS.UnixMicro(),
 		}
 		err := publish(ctx, testRev, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

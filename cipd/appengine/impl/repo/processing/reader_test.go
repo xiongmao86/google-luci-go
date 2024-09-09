@@ -49,21 +49,21 @@ func TestPackageReader(t *testing.T) {
 
 	ftt.Run("Happy path", t, func(t *ftt.Test) {
 		pkg, err := NewPackageReader(reader, size)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, pkg.Files(), should.Resemble([]string{"file1", "file2"}))
 
 		fr, actualSize, err := pkg.Open("file2")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actualSize, should.Equal(4))
 		blob, err := io.ReadAll(fr)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(blob), should.Equal("blah"))
 	})
 
 	ftt.Run("No such file", t, func(t *ftt.Test) {
 		pkg, err := NewPackageReader(reader, size)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		_, _, err = pkg.Open("zzz")
 		assert.Loosely(t, err.Error(), should.Equal(`no file "zzz" inside the package`))
@@ -91,7 +91,7 @@ func TestPackageReader(t *testing.T) {
 
 		// Let the directory be read successfully.
 		pkg, err := NewPackageReader(r, size)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Now inject errors.
 		r.readAt = func([]byte, int64) (int, error) { return 0, readErr }

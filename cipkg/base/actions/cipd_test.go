@@ -40,7 +40,7 @@ func TestProcessCIPD(t *testing.T) {
 			Name: "url",
 			Spec: &core.Action_Cipd{Cipd: cipd},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		checkReexecArg(t, pkg.Derivation.Args, cipd)
 	})
@@ -58,7 +58,7 @@ func TestExecuteCIPD(t *testing.T) {
 			}
 
 			err := ActionCIPDExportExecutor(ctx, a, out)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			{
 				usage := uses.Snapshot()
@@ -83,7 +83,7 @@ func TestReexecCIPD(t *testing.T) {
 				EnsureFile: "",
 			}},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		runWithDrv(t, ctx, pkg.Derivation, out)
 

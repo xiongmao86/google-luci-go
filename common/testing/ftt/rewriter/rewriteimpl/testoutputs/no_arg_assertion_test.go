@@ -26,6 +26,6 @@ func TestNoArgAssertion(t *testing.T) {
 
 	ftt.Run("something", t, func(t *ftt.Test) {
 		var err error
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

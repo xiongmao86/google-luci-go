@@ -34,28 +34,28 @@ func TestMakeModuleKey(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		k, err := MakeModuleKey(th, "//some/mod")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, k, should.Resemble(ModuleKey{"cur_pkg", "some/mod"}))
 
 		k, err = MakeModuleKey(th, "//some/mod/../blah")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, k, should.Resemble(ModuleKey{"cur_pkg", "some/blah"}))
 
 		k, err = MakeModuleKey(th, "some/mod")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, k, should.Resemble(ModuleKey{"cur_pkg", "dir/some/mod"}))
 
 		k, err = MakeModuleKey(th, "./mod")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, k, should.Resemble(ModuleKey{"cur_pkg", "dir/mod"}))
 
 		k, err = MakeModuleKey(th, "../mod")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, k, should.Resemble(ModuleKey{"cur_pkg", "mod"}))
 
 		// For absolute paths the thread is optional.
 		k, err = MakeModuleKey(nil, "@pkg//some/mod")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, k, should.Resemble(ModuleKey{"pkg", "some/mod"}))
 	})
 
@@ -96,7 +96,7 @@ func TestInterpreter(t *testing.T) {
 				"main.star": `print(reimported_sym, exported_sym)`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, keys, should.HaveLength(0)) // main.star doesn't export anything itself
 		assert.Loosely(t, logs, should.Resemble([]string{"[//main.star:1] loaded_sym_val exported_sym_val"}))
 	})
@@ -117,7 +117,7 @@ func TestInterpreter(t *testing.T) {
 				"sub/loaded.star": `loaded_sym = True`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, keys, should.Resemble([]string{
 			"lib_sym",
 			"loaded_sym",
@@ -173,7 +173,7 @@ func TestInterpreter(t *testing.T) {
 				"main.star": `print(imported_sym)`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs, should.Resemble([]string{
 			"[@stdlib//builtins.star:1] 123",
 			"[//main.star:1] 123",
@@ -195,7 +195,7 @@ func TestInterpreter(t *testing.T) {
 				"main.star": `call_me()`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, fromCtx, should.Equal("ctx value"))
 	})
 
@@ -216,7 +216,7 @@ func TestInterpreter(t *testing.T) {
 				`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs, should.Resemble([]string{
 			"[//mod.star:2] Loading", // only once
 			"[//main.star:5] 1 2",
@@ -273,7 +273,7 @@ Error: invalid call of non-function (NoneType)`))
 				`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs, should.Resemble([]string{
 			"[//execed.star:2] hi",
 			"[//main.star:3] 123",
@@ -288,7 +288,7 @@ Error: invalid call of non-function (NoneType)`))
 				"sub/2.star": `print('hi')`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs, should.Resemble([]string{
 			"[//sub/2.star:1] hi",
 		}))
@@ -304,7 +304,7 @@ Error: invalid call of non-function (NoneType)`))
 				"exec2.star": `print("hi")`,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs, should.Resemble([]string{
 			"[@stdlib//exec2.star:1] hi",
 		}))
@@ -398,7 +398,7 @@ Error: invalid call of non-function (NoneType)`))
 				hooks = append(hooks, fmt.Sprintf("post %s", module))
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, hooks, should.Resemble([]string{
 			"pre //main.star",
 			"pre @stdlib//exec1.star",
@@ -454,7 +454,7 @@ Error: invalid call of non-function (NoneType)`))
 			},
 			visited: &visited,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, visited, should.Resemble([]ModuleKey{
 			{MainPkg, "main.star"},
 			{MainPkg, "a.star"},
@@ -485,7 +485,7 @@ Error: invalid call of non-function (NoneType)`))
 				"data3.txt":   "blah 3",
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs, should.Resemble([]string{
 			"[//main.star:2] blah 1",
 			"[//main.star:3] blah 2",
@@ -515,7 +515,7 @@ Error: invalid call of non-function (NoneType)`))
 				"inner/data3.txt":   "blah 3",
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs, should.Resemble([]string{
 			"[//main.star:2] blah 1",
 			"[//main.star:3] blah 2",

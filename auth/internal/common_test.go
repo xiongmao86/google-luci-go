@@ -216,7 +216,7 @@ func TestIsBadKeyError(t *testing.T) {
 			"auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs"
 		}`
 		cfg, err := google.JWTConfigFromJSON([]byte(brokenKeyJSON), "scope")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = cfg.TokenSource(context.Background()).Token()
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, isBadKeyError(err), should.BeTrue)

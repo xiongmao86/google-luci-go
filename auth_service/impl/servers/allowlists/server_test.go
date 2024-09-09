@@ -81,7 +81,7 @@ func TestAllowlistsServer(t *testing.T) {
 		}
 
 		actualResponse, err := srv.GetAllowlist(ctx, request)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actualResponse, should.Resemble(expectedResponse))
 	})
 
@@ -170,7 +170,7 @@ func TestAllowlistsServer(t *testing.T) {
 		}
 
 		actualResponse, err := srv.ListAllowlists(ctx, &emptypb.Empty{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, expectedAllowlists.Allowlists, should.Resemble(actualResponse.Allowlists))
 	})
 }

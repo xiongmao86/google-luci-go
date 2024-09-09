@@ -96,7 +96,7 @@ func TestRoles(t *testing.T) {
 					haveRoles := []api.Role{}
 					for _, r := range allRoles {
 						yes, err := hasRole(ctx, metas, r)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						if yes {
 							haveRoles = append(haveRoles, r)
 						}
@@ -107,7 +107,7 @@ func TestRoles(t *testing.T) {
 				// Get the same set of roles through rolesInPrefix.
 				t.Run("rolesInPrefix", func(t *ftt.Test) {
 					haveRoles, err := rolesInPrefix(ctx, tc.user, metas)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, haveRoles, should.Resemble(tc.expectedRoles))
 				})
 			})

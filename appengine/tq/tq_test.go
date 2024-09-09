@@ -77,7 +77,7 @@ func TestDispatcher(t *testing.T) {
 			var calls []proto.Message
 			handler := func(ctx context.Context, payload proto.Message) error {
 				hdr, err := RequestHeaders(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, hdr, should.Resemble(&taskqueue.RequestHeaders{}))
 				calls = append(calls, payload)
 				return nil
@@ -96,7 +96,7 @@ func TestDispatcher(t *testing.T) {
 				Title:            "abc-def",
 				Delay:            30 * time.Second,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Added the task.
 			expectedPath := "/internal/tasks/default/abc-def"
@@ -122,7 +122,7 @@ func TestDispatcher(t *testing.T) {
 				DeduplicationKey: "abc",
 				NamePrefix:       "prefix",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// No new tasks.
 			tasks = taskqueue.GetTestable(ctx).GetScheduledTasks()
@@ -191,7 +191,7 @@ func TestDispatcher(t *testing.T) {
 				}
 			}
 			err := d.AddTask(ctx, tasks...)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Added all the tasks.
 			allTasks := taskqueue.GetTestable(ctx).GetScheduledTasks()

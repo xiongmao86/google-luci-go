@@ -606,7 +606,7 @@ func TestFindCycle(t *testing.T) {
 			"C": {},
 		}
 		cycle, err := findCycle("A", graph)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cycle, should.BeEmpty)
 	})
 
@@ -615,7 +615,7 @@ func TestFindCycle(t *testing.T) {
 			"A": {"A"},
 		}
 		cycle, err := findCycle("A", graph)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cycle, should.Resemble([]string{"A", "A"}))
 	})
 
@@ -626,7 +626,7 @@ func TestFindCycle(t *testing.T) {
 			"C": {"A"},
 		}
 		cycle, err := findCycle("A", graph)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cycle, should.Resemble([]string{"A", "B", "C", "A"}))
 	})
 
@@ -637,7 +637,7 @@ func TestFindCycle(t *testing.T) {
 			"C": {"B"},
 		}
 		cycle, err := findCycle("A", graph)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cycle, should.BeEmpty)
 	})
 
@@ -649,7 +649,7 @@ func TestFindCycle(t *testing.T) {
 			"D": {"B", "C", "A"},
 		}
 		cycle, err := findCycle("A", graph)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cycle, should.Resemble([]string{"A", "B", "C", "D", "A"}))
 	})
 
@@ -661,7 +661,7 @@ func TestFindCycle(t *testing.T) {
 			"C":  {},
 		}
 		cycle, err := findCycle("A", graph)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cycle, should.BeEmpty)
 	})
 
@@ -673,7 +673,7 @@ func TestFindCycle(t *testing.T) {
 			"C":  {"A"},
 		}
 		cycle, err := findCycle("A", graph)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Note: this graph has two cycles, but the slice order dictates
 		// the exploration order.
 		assert.Loosely(t, cycle, should.Resemble([]string{"A", "B2", "C", "A"}))

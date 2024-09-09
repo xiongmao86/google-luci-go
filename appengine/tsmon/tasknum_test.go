@@ -95,10 +95,10 @@ func TestAssignTaskNumbers(t *testing.T) {
 
 		// Both get 0, since they belong to different targets.
 		i, err := allocator.NotifyTaskIsAlive(c, &task1, "some.id")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, i, should.BeZero)
 		i, err = allocator.NotifyTaskIsAlive(c, &task2, "some.id")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, i, should.BeZero)
 
 		// Once numbers are assigned, AssignTaskNumbers is noop.
@@ -116,10 +116,10 @@ func TestAssignTaskNumbers(t *testing.T) {
 
 		// Get different task numbers.
 		i, err := allocator.NotifyTaskIsAlive(c, &task1, "some.task.0")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, i, should.BeZero)
 		i, err = allocator.NotifyTaskIsAlive(c, &task1, "some.task.1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, i, should.Equal(1))
 	})
 
@@ -141,7 +141,7 @@ func TestAssignTaskNumbers(t *testing.T) {
 				numbers := map[int]struct{}{}
 				for i := 0; i < count; i++ {
 					num, err := allocator.NotifyTaskIsAlive(c, &task1, fmt.Sprintf("%d", i))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					numbers[num] = struct{}{}
 				}
 				assert.Loosely(t, len(numbers), should.Equal(count))

@@ -36,14 +36,14 @@ func TestScanFileSystem(t *testing.T) {
 
 		t.Run("Scan empty dir works", func(t *ftt.Test) {
 			files, err := ScanFileSystem(tempDir, tempDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, files, should.BeEmpty)
 		})
 
 		t.Run("Discovering single file works", func(t *ftt.Test) {
 			writeFile(tempDir, "single_file", "12345", 0666)
 			files, err := ScanFileSystem(tempDir, tempDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(files), should.Equal(1))
 
 			file := files[0]
@@ -55,9 +55,9 @@ func TestScanFileSystem(t *testing.T) {
 			if r != nil {
 				defer r.Close()
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			buf, err := io.ReadAll(r)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, buf, should.Resemble([]byte("12345")))
 		})
 
@@ -68,7 +68,7 @@ func TestScanFileSystem(t *testing.T) {
 			writeFile(tempDir, "1/b", "", 0666)
 			writeFile(tempDir, "1/2/a", "", 0666)
 			files, err := ScanFileSystem(tempDir, tempDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			names := make([]string, len(files))
 			for i, f := range files {
 				names[i] = f.Name()
@@ -89,7 +89,7 @@ func TestScanFileSystem(t *testing.T) {
 			mkDir(tempDir, "1/c")
 			writeFile(tempDir, "1/d/file", "1234", 0666)
 			files, err := ScanFileSystem(tempDir, tempDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(files), should.Equal(1))
 			assert.Loosely(t, files[0].Name(), should.Equal("1/d/file"))
 		})
@@ -101,7 +101,7 @@ func TestScanFileSystem(t *testing.T) {
 			writeFile(tempDir, "1/b", "", 0666)
 			writeFile(tempDir, "1/2/a", "", 0666)
 			files, err := ScanFileSystem(filepath.Join(tempDir, "1"), tempDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			names := make([]string, len(files))
 			for i, f := range files {
 				names[i] = f.Name()
@@ -135,7 +135,7 @@ func TestScanFileSystem(t *testing.T) {
 			}
 
 			files, err := ScanFileSystem(tempDir, tempDir, excluder, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(files), should.Equal(2))
 			assert.Loosely(t, files[0].Name(), should.Equal("b"))
 			assert.Loosely(t, files[1].Name(), should.Equal("c/a"))
@@ -154,7 +154,7 @@ func TestScanFileSystem(t *testing.T) {
 			writeSymlink(tempDir, "some_file", ".cipd/pkgs/0/current/some_file")
 
 			files, err := ScanFileSystem(tempDir, tempDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(files), should.Equal(2))
 
 			if runtime.GOOS != "windows" {
@@ -166,11 +166,11 @@ func TestScanFileSystem(t *testing.T) {
 			assert.Loosely(t, files[1].Symlink(), should.BeFalse)
 			assert.Loosely(t, files[1].Executable(), should.BeFalse)
 			rc, err := files[1].Open()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer rc.Close()
 
 			data, err := io.ReadAll(rc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, string(data), should.Match("hello"))
 		})
@@ -179,7 +179,7 @@ func TestScanFileSystem(t *testing.T) {
 			t.Run("Discovering single executable file works", func(t *ftt.Test) {
 				writeFile(tempDir, "single_file", "12345", 0766)
 				files, err := ScanFileSystem(tempDir, tempDir, nil, ScanOptions{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(files), should.Equal(1))
 				file := files[0]
 				assert.Loosely(t, file.Executable(), should.BeTrue)
@@ -198,7 +198,7 @@ func TestScanFileSystem(t *testing.T) {
 				symlinkRootAbs := filepath.Join(tempDir, "symlink_root")
 
 				files, err := ScanFileSystem(symlinkRootAbs, symlinkRootAbs, nil, ScanOptions{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(files), should.Equal(1))
 				assert.Loosely(t, files[0].Name(), should.Equal("file"))
 			})
@@ -215,7 +215,7 @@ func TestWrapFile(t *testing.T) {
 		t.Run("WrapFile simple file works", func(t *ftt.Test) {
 			writeFile(tempDir, "dir/a/b", "12345", 0666)
 			out, err := WrapFile(filepath.Join(tempDir, "dir", "a", "b"), tempDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out.Name(), should.Equal("dir/a/b"))
 		})
 
@@ -244,7 +244,7 @@ func TestWrapFile(t *testing.T) {
 			t.Run("WrapFile executable file works", func(t *ftt.Test) {
 				writeFile(tempDir, "single_file", "12345", 0766)
 				out, err := WrapFile(filepath.Join(tempDir, "single_file"), tempDir, nil, ScanOptions{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, out.Executable(), should.BeTrue)
 			})
 
@@ -252,7 +252,7 @@ func TestWrapFile(t *testing.T) {
 				writeSymlink(tempDir, "a/b/c", filepath.FromSlash("../../d"))
 				mkDir(tempDir, "d")
 				out, err := WrapFile(filepath.Join(tempDir, "a", "b", "c"), tempDir, nil, ScanOptions{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ensureSymlinkTarget(t, out, "../../d")
 			})
 
@@ -262,7 +262,7 @@ func TestWrapFile(t *testing.T) {
 				writeSymlink(tempDir, "some_executable", ".cipd/pkgs/0/current/some_executable")
 
 				out, err := WrapFile(filepath.Join(tempDir, "some_executable"), tempDir, nil, ScanOptions{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				if runtime.GOOS != "windows" {
 					assert.Loosely(t, out.Executable(), should.BeTrue)
 				}
@@ -279,14 +279,14 @@ func TestWrapFile(t *testing.T) {
 			t.Run("WrapFile abs symlink in root", func(t *ftt.Test) {
 				writeSymlink(tempDir, "a/b/c", filepath.Join(tempDir, "a", "d"))
 				out, err := WrapFile(filepath.Join(tempDir, "a", "b", "c"), tempDir, nil, ScanOptions{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ensureSymlinkTarget(t, out, "../d")
 			})
 
 			t.Run("WrapFile abs symlink outside root", func(t *ftt.Test) {
 				writeSymlink(tempDir, "a/b/c", filepath.Dir(tempDir))
 				out, err := WrapFile(filepath.Join(tempDir, "a", "b", "c"), tempDir, nil, ScanOptions{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ensureSymlinkTarget(t, out, filepath.ToSlash(filepath.Dir(tempDir)))
 			})
 		}
@@ -321,17 +321,17 @@ func writeSymlink(root string, path string, target string) {
 
 func writeFileToDest(t testing.TB, dest Destination, name string, opts CreateFileOptions, data string) {
 	writer, err := dest.CreateFile(context.Background(), name, opts)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	_, err = writer.Write([]byte(data))
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, writer.Close(), should.BeNil)
 }
 
 func writeAttrFileToDest(t testing.TB, dest Destination, name string, attr WinAttrs, data string) {
 	writer, err := dest.CreateFile(context.Background(), name, CreateFileOptions{WinAttrs: attr})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	_, err = writer.Write([]byte(data))
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, writer.Close(), should.BeNil)
 }
 
@@ -342,7 +342,7 @@ func writeSymlinkToDest(t testing.TB, dest Destination, name string, target stri
 func ensureSymlinkTarget(t testing.TB, file File, target string) {
 	assert.Loosely(t, file.Symlink(), should.BeTrue)
 	discoveredTarget, err := file.SymlinkTarget()
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, discoveredTarget, should.Equal(target))
 }
 
@@ -371,7 +371,7 @@ func checkBunchOfFiles(t testing.TB, destDir, tempDir string) {
 		PreserveModTime:  true,
 		PreserveWritable: true,
 	})
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	names := make([]string, len(files))
 	mapping := make(map[string]File, len(files))
 	for i, f := range files {
@@ -408,9 +408,9 @@ func checkBunchOfFiles(t testing.TB, destDir, tempDir string) {
 	if r != nil {
 		defer r.Close()
 	}
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	data, err := io.ReadAll(r)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, data, should.Resemble([]byte("a data")))
 
 	// File mode and symlinks are valid.
@@ -443,7 +443,7 @@ func TestExistingDestination(t *testing.T) {
 
 		readFromDest := func(name string) string {
 			b, err := os.ReadFile(filepath.Join(destDir, name))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return string(b)
 		}
 
@@ -467,7 +467,7 @@ func TestExistingDestination(t *testing.T) {
 
 		t.Run("Can't have two instances of a file open at the same time", func(t *ftt.Test) {
 			wr, err := dest.CreateFile(ctx, "a/b/c", CreateFileOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Open same file (perhaps via lexically different path).
 			_, err = dest.CreateFile(ctx, "a/b/d/../c", CreateFileOptions{})
@@ -477,14 +477,14 @@ func TestExistingDestination(t *testing.T) {
 
 			// Can be opened now.
 			wr, err = dest.CreateFile(ctx, "a/b/d/../c", CreateFileOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, wr.Close(), should.BeNil)
 		})
 
 		t.Run("CreateFile rejects invalid relative paths", func(t *ftt.Test) {
 			// Rel path that is still inside the package is ok.
 			wr, err := dest.CreateFile(ctx, "a/b/c/../../../d", CreateFileOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			wr.Close()
 			// Rel path pointing outside is forbidden.
 			_, err = dest.CreateFile(ctx, "a/b/c/../../../../d", CreateFileOptions{})
@@ -523,12 +523,12 @@ func TestNewDestination(t *testing.T) {
 
 			// Should create a new directory.
 			stat, err := os.Stat(destDir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, stat.IsDir(), should.BeTrue)
 
 			// And it should be empty.
 			files, err := ScanFileSystem(destDir, destDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(files), should.BeZero)
 		})
 
@@ -578,9 +578,9 @@ func TestNewDestination(t *testing.T) {
 		t.Run("Overwriting a directory works", func(t *ftt.Test) {
 			// Create dest directory manually with some stuff.
 			err := os.Mkdir(destDir, 0777)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = os.WriteFile(filepath.Join(destDir, "data"), []byte("data"), 0666)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Now deploy something to it.
 			assert.Loosely(t, dest.Begin(ctx), should.BeNil)
@@ -594,9 +594,9 @@ func TestNewDestination(t *testing.T) {
 		t.Run("Not overwriting a directory works", func(t *ftt.Test) {
 			// Create dest directory manually with some stuff.
 			err := os.Mkdir(destDir, 0777)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = os.WriteFile(filepath.Join(destDir, "data"), []byte("data"), 0666)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Now attempt deploy something to it, but roll back.
 			assert.Loosely(t, dest.Begin(ctx), should.BeNil)
@@ -605,7 +605,7 @@ func TestNewDestination(t *testing.T) {
 
 			// Kept as is.
 			files, err := ScanFileSystem(destDir, destDir, nil, ScanOptions{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(files), should.Equal(1))
 			assert.Loosely(t, files[0].Name(), should.Equal("data"))
 		})
@@ -614,7 +614,7 @@ func TestNewDestination(t *testing.T) {
 			assert.Loosely(t, dest.Begin(ctx), should.BeNil)
 			w, err := dest.CreateFile(ctx, "a", CreateFileOptions{})
 			assert.Loosely(t, w, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dest.End(ctx, true), should.NotBeNil)
 			w.Close()
 			assert.Loosely(t, dest.End(ctx, true), should.BeNil)

@@ -121,7 +121,7 @@ func TestOAuthServing(t *testing.T) {
 				testGlobalConfig,
 				testAuthReplicationState(ctx)), should.BeNil)
 			actualBlob, err := legacyCall(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			actualJSON := &OAuthJSON{}
 			expectedJSON := &OAuthJSON{

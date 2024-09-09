@@ -265,7 +265,7 @@ func TestGetReplicationState(t *testing.T) {
 		assert.Loosely(t, datastore.Put(ctx, state), should.BeNil)
 
 		actual, err := GetReplicationState(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(state))
 	})
 }
@@ -287,7 +287,7 @@ func TestGetAuthGroup(t *testing.T) {
 
 			// Group should be returned now that it exists.
 			actual, err := GetAuthGroup(ctx, "test-auth-group-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Match(authGroup))
 		})
 
@@ -301,7 +301,7 @@ func TestGetAuthGroup(t *testing.T) {
 
 			// Returned group should have Owners set to AdminGroup.
 			actual, err := GetAuthGroup(ctx, "test-auth-group-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expected := testAuthGroup(ctx, "test-auth-group-1")
 			expected.Owners = AdminGroup
 			assert.Loosely(t, actual, should.Match(expected))
@@ -324,7 +324,7 @@ func TestGetAllAuthGroups(t *testing.T) {
 			), should.BeNil)
 
 			actualAuthGroups, err := GetAllAuthGroups(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Returned in alphabetical order.
 			assert.Loosely(t, actualAuthGroups, should.Match([]*AuthGroup{
@@ -345,7 +345,7 @@ func TestGetAllAuthGroups(t *testing.T) {
 			), should.BeNil)
 
 			actualAuthGroups, err := GetAllAuthGroups(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expectedAuthGroup1 := testAuthGroup(ctx, "test-auth-group-1")
 			expectedAuthGroup1.Owners = AdminGroup
@@ -445,7 +445,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group.Owners = ""
 
 			createdGroup, err := CreateAuthGroup(ctx, group, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, createdGroup.Owners, should.Equal(AdminGroup))
 		})
 
@@ -454,7 +454,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group.Owners = "foo"
 
 			createdGroup, err := CreateAuthGroup(ctx, group, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, createdGroup.Owners, should.Equal(createdGroup.ID))
 		})
 
@@ -464,7 +464,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group.Globs = []string{"project:proj-*-test"}
 
 			createdGroup, err := CreateAuthGroup(ctx, group, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, createdGroup.ID, should.Equal(group.ID))
 			assert.Loosely(t, createdGroup.Members, should.Match(createdGroup.Members))
 			assert.Loosely(t, createdGroup.Globs, should.Match(createdGroup.Globs))
@@ -474,7 +474,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := emptyAuthGroup(ctx, "foo")
 
 			createdGroup, err := CreateAuthGroup(ctx, group, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, createdGroup.ID, should.Equal(group.ID))
 			assert.Loosely(t, createdGroup.Description, should.Equal(group.Description))
 			assert.Loosely(t, createdGroup.Owners, should.Equal(group.Owners))
@@ -489,7 +489,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			assert.Loosely(t, createdGroup.AuthDBPrevRev, should.BeZero)
 
 			fetchedGroup, err := GetAuthGroup(ctx, "foo")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetchedGroup.ID, should.Equal(group.ID))
 			assert.Loosely(t, fetchedGroup.Description, should.Equal(group.Description))
 			assert.Loosely(t, fetchedGroup.Owners, should.Equal(group.Owners))
@@ -510,12 +510,12 @@ func TestCreateAuthGroup(t *testing.T) {
 				group1 := emptyAuthGroup(ctx, "foo")
 
 				createdGroup1, err := CreateAuthGroup(ctx, group1, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, createdGroup1.AuthDBRev, should.Equal(1))
 				assert.Loosely(t, createdGroup1.AuthDBPrevRev, should.BeZero)
 
 				state1, err := GetReplicationState(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, state1.AuthDBRev, should.Equal(1))
 				tasks := taskScheduler.Tasks()
 				assert.Loosely(t, tasks, should.HaveLength(2))
@@ -532,12 +532,12 @@ func TestCreateAuthGroup(t *testing.T) {
 				group2 := emptyAuthGroup(ctx, "foo2")
 
 				createdGroup2, err := CreateAuthGroup(ctx, group2, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, createdGroup2.AuthDBRev, should.Equal(2))
 				assert.Loosely(t, createdGroup2.AuthDBPrevRev, should.BeZero)
 
 				state2, err := GetReplicationState(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, state2.AuthDBRev, should.Equal(2))
 				tasks := taskScheduler.Tasks()
 				assert.Loosely(t, tasks, should.HaveLength(4))
@@ -549,7 +549,7 @@ func TestCreateAuthGroup(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike("already exists"))
 
 				state3, err := GetReplicationState(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, state3.AuthDBRev, should.Equal(2))
 				tasks := taskScheduler.Tasks()
 				assert.Loosely(t, tasks, should.HaveLength(4))
@@ -562,10 +562,10 @@ func TestCreateAuthGroup(t *testing.T) {
 				group := emptyAuthGroup(ctx, "foo")
 
 				_, err := CreateAuthGroup(ctx, group, "test historical comment", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, entities, should.HaveLength(1))
 				historicalEntity := entities[0]
 				assert.Loosely(t, getDatastoreKey(historicalEntity).String(), should.Equal("dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGroupHistory,\"foo\""))
@@ -595,10 +595,10 @@ func TestCreateAuthGroup(t *testing.T) {
 				group := emptyAuthGroup(ctx, "foo2")
 
 				_, err := CreateAuthGroup(ctx, group, "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 2))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, entities, should.HaveLength(1))
 				historicalEntity := entities[0]
 				assert.Loosely(t, getDatastoreKey(historicalEntity).String(), should.Equal("dev~app::/AuthGlobalConfig,\"root\"/Rev,2/AuthGroupHistory,\"foo2\""))
@@ -675,7 +675,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 
 			group.Description = "new description"
 			_, err := UpdateAuthGroup(ctx, group, nil, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 		})
 
@@ -728,7 +728,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 			group.Members = []string{"project:abc"}
 
 			updatedGroup, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"members"}}, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedGroup.Members, should.Match(group.Members))
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 		})
@@ -750,7 +750,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 			group.Globs = []string{"project:*"}
 
 			updatedGroup, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"globs"}}, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedGroup.Globs, should.Match(group.Globs))
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 		})
@@ -783,7 +783,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 			group.Owners = ""
 
 			updatedGroup, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"owners"}}, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedGroup.Owners, should.Equal(AdminGroup))
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 		})
@@ -792,7 +792,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, group), should.BeNil)
 
 			updatedGroup, err := UpdateAuthGroup(ctx, group, nil, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedGroup, should.Match(group))
 			assert.Loosely(t, taskScheduler.Tasks(), should.BeEmpty)
 		})
@@ -809,7 +809,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 			group.Nested = []string{"new-nested-group"}
 
 			updatedGroup, err := UpdateAuthGroup(ctx, group, nil, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 			assert.Loosely(t, updatedGroup.ID, should.Equal(group.ID))
 			assert.Loosely(t, updatedGroup.Description, should.Equal(group.Description))
@@ -825,7 +825,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 			assert.Loosely(t, updatedGroup.AuthDBPrevRev, should.Equal(1))
 
 			fetchedGroup, err := GetAuthGroup(ctx, "foo")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetchedGroup.ID, should.Equal(group.ID))
 			assert.Loosely(t, fetchedGroup.Description, should.Equal(group.Description))
 			assert.Loosely(t, fetchedGroup.Owners, should.Equal(group.Owners))
@@ -853,12 +853,12 @@ func TestUpdateAuthGroup(t *testing.T) {
 			group.Nested = []string{"new-nested-group"}
 
 			updatedGroup, err := UpdateAuthGroup(ctx, group, nil, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedGroup.AuthDBRev, should.Equal(11))
 			assert.Loosely(t, updatedGroup.AuthDBPrevRev, should.Equal(1))
 
 			state, err := GetReplicationState(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, state.AuthDBRev, should.Equal(11))
 			tasks := taskScheduler.Tasks()
 			assert.Loosely(t, tasks, should.HaveLength(2))
@@ -874,7 +874,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 			assert.Loosely(t, err, should.ErrLike("permission denied"))
 
 			state, err = GetReplicationState(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, state.AuthDBRev, should.Equal(11))
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 		})
@@ -892,11 +892,11 @@ func TestUpdateAuthGroup(t *testing.T) {
 			group.Nested = []string{"new-nested-group"}
 
 			_, err := UpdateAuthGroup(ctx, group, nil, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 
 			entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 11))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entities, should.HaveLength(1))
 			historicalEntity := entities[0]
 			assert.Loosely(t, getDatastoreKey(historicalEntity).String(), should.Equal("dev~app::/AuthGlobalConfig,\"root\"/Rev,11/AuthGroupHistory,\"foo\""))
@@ -1005,7 +1005,7 @@ func TestUpdateAuthGroup(t *testing.T) {
 				b2.Nested = []string{"C"}
 
 				_, err := UpdateAuthGroup(ctx, b2, &fieldmaskpb.FieldMask{Paths: []string{"nested"}}, "", "Go pRPC API", false)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, taskScheduler.Tasks(), should.HaveLength(2))
 			})
 		})
@@ -1092,10 +1092,10 @@ func TestDeleteAuthGroup(t *testing.T) {
 		t.Run("successfully deletes from datastore and updates AuthDB", func(t *ftt.Test) {
 			assert.Loosely(t, datastore.Put(ctx, group), should.BeNil)
 			err := DeleteAuthGroup(ctx, group.ID, etag, "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			state1, err := GetReplicationState(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, state1.AuthDBRev, should.Equal(1))
 			tasks := taskScheduler.Tasks()
 			assert.Loosely(t, tasks, should.HaveLength(2))
@@ -1110,10 +1110,10 @@ func TestDeleteAuthGroup(t *testing.T) {
 		t.Run("creates historical group entities", func(t *ftt.Test) {
 			assert.Loosely(t, datastore.Put(ctx, group), should.BeNil)
 			err := DeleteAuthGroup(ctx, group.ID, "", "Go pRPC API", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entities, should.HaveLength(1))
 			historicalEntity := entities[0]
 			assert.Loosely(t, getDatastoreKey(historicalEntity).String(), should.Equal("dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGroupHistory,\"foo\""))
@@ -1155,7 +1155,7 @@ func TestGetAuthIPAllowlist(t *testing.T) {
 		assert.Loosely(t, datastore.Put(ctx, authIPAllowlist), should.BeNil)
 
 		actual, err := GetAuthIPAllowlist(ctx, "test-auth-ip-allowlist-1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(authIPAllowlist))
 	})
 }
@@ -1174,7 +1174,7 @@ func TestGetAllAuthIPAllowlists(t *testing.T) {
 		), should.BeNil)
 
 		actualAuthIPAllowlists, err := GetAllAuthIPAllowlists(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Returned in alphabetical order.
 		assert.Loosely(t, actualAuthIPAllowlists, should.Match([]*AuthIPAllowlist{
@@ -1231,7 +1231,7 @@ func TestUpdateAllAuthIPAllowlists(t *testing.T) {
 		t.Run("no-op for identical subnet map", func(t *ftt.Test) {
 			assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 			allowlists, err := GetAllAuthIPAllowlists(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, allowlists, should.Match(baseAllowlistSlice))
 			assert.Loosely(t, taskScheduler.Tasks(), should.BeEmpty)
 
@@ -1241,7 +1241,7 @@ func TestUpdateAllAuthIPAllowlists(t *testing.T) {
 			baseSubnetMap["test-allowlist-3"] = []string{"123.4.5.6"}
 			assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 			allowlists, err := GetAllAuthIPAllowlists(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedSlice := append(baseAllowlistSlice, allowlistToCreate)
 			assert.Loosely(t, allowlists, should.Match(expectedSlice))
 		})
@@ -1257,7 +1257,7 @@ func TestUpdateAllAuthIPAllowlists(t *testing.T) {
 				AuthDBPrevRev: 1337,
 			}
 			baseAllowlistSlice[0].Subnets = []string{"122.22.44.66"}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, allowlists, should.Match(baseAllowlistSlice))
 		})
 
@@ -1266,7 +1266,7 @@ func TestUpdateAllAuthIPAllowlists(t *testing.T) {
 			assert.Loosely(t, updateAllAuthIPAllowlists(ctx, baseSubnetMap, false, "Go pRPC API"), should.BeNil)
 			allowlists, err := GetAllAuthIPAllowlists(ctx)
 			expectedSlice := baseAllowlistSlice[1:]
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, allowlists, should.Match(expectedSlice))
 		})
 
@@ -1285,11 +1285,11 @@ func TestUpdateAllAuthIPAllowlists(t *testing.T) {
 			}
 			allowlist0Copy.Subnets = baseSubnetMap["test-allowlist-1"]
 			expectedAllowlists := []*AuthIPAllowlist{&allowlist0Copy, allowlistToCreate}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, allowlists, should.Match(expectedAllowlists))
 
 			state1, err := GetReplicationState(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, state1.AuthDBRev, should.Equal(1))
 			tasks := taskScheduler.Tasks()
 			assert.Loosely(t, tasks, should.HaveLength(2))
@@ -1301,7 +1301,7 @@ func TestUpdateAllAuthIPAllowlists(t *testing.T) {
 			assert.Loosely(t, replicationTask.Payload, should.Match(&taskspb.ReplicationTask{AuthDbRev: 1}))
 
 			entities, err := getAllDatastoreEntities(ctx, "AuthIPWhitelistHistory", HistoricalRevisionKey(ctx, 1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entities, should.HaveLength(3))
 			historicalEntity := entities[0]
 			assert.Loosely(t, getDatastoreKey(historicalEntity).String(), should.Equal("dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-1\""))
@@ -1356,10 +1356,10 @@ func TestAuthGlobalConfig(t *testing.T) {
 
 		cfg := testAuthGlobalConfig(ctx)
 		err = datastore.Put(ctx, cfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		actual, err := GetAuthGlobalConfig(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(cfg))
 	})
 
@@ -1386,7 +1386,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 		t.Run("Creating new AuthGlobalConfig", func(t *ftt.Test) {
 			assert.Loosely(t, updateAuthGlobalConfig(ctx, oauthcfgpb, seccfgpb, false, "Go pRPC API"), should.BeNil)
 			updatedCfg, err := GetAuthGlobalConfig(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedCfg, should.Match(&AuthGlobalConfig{
 				AuthVersionedEntityMixin: AuthVersionedEntityMixin{
 					ModifiedTS:    testCreatedTS,
@@ -1403,7 +1403,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 				SecurityConfig:           testSecurityConfigBlob(),
 			}))
 			state1, err := GetReplicationState(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, state1.AuthDBRev, should.Equal(1))
 			tasks := taskScheduler.Tasks()
 			assert.Loosely(t, tasks, should.HaveLength(2))
@@ -1415,7 +1415,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 			assert.Loosely(t, replicationTask.Payload, should.Match(&taskspb.ReplicationTask{AuthDbRev: 1}))
 
 			entities, err := getAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entities, should.HaveLength(1))
 			historicalEntity := entities[0]
 			assert.Loosely(t, getDatastoreKey(historicalEntity).String(), should.Equal("dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\""))
@@ -1436,7 +1436,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, testAuthGlobalConfig(ctx)), should.BeNil)
 			assert.Loosely(t, updateAuthGlobalConfig(ctx, oauthcfgpb, seccfgpb, false, "Go pRPC API"), should.BeNil)
 			updatedCfg, err := GetAuthGlobalConfig(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedCfg, should.Match(&AuthGlobalConfig{
 				AuthVersionedEntityMixin: AuthVersionedEntityMixin{
 					ModifiedTS:    testCreatedTS,
@@ -1453,7 +1453,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 				SecurityConfig:           testSecurityConfigBlob(),
 			}))
 			state1, err := GetReplicationState(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, state1.AuthDBRev, should.Equal(1))
 			tasks := taskScheduler.Tasks()
 			assert.Loosely(t, tasks, should.HaveLength(2))
@@ -1465,7 +1465,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 			assert.Loosely(t, replicationTask.Payload, should.Match(&taskspb.ReplicationTask{AuthDbRev: 1}))
 
 			entities, err := getAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entities, should.HaveLength(1))
 			historicalEntity := entities[0]
 			assert.Loosely(t, getDatastoreKey(historicalEntity).String(), should.Equal("dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\""))
@@ -1503,7 +1503,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 
 			// AuthGlobalConfig should be unchanged.
 			updatedCfg, err := GetAuthGlobalConfig(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedCfg, should.Match(testAuthGlobalConfig(ctx)))
 		})
 	})
@@ -1530,10 +1530,10 @@ func TestAuthRealmsConfig(t *testing.T) {
 
 		realmGlobals := testAuthRealmsGlobals(ctx)
 		err = datastore.Put(ctx, realmGlobals)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		actual, err := GetAuthRealmsGlobals(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(realmGlobals))
 	})
 
@@ -1546,10 +1546,10 @@ func TestAuthRealmsConfig(t *testing.T) {
 
 		projectRealms := testAuthProjectRealms(ctx, testProject)
 		err = datastore.Put(ctx, projectRealms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		actual, err := GetAuthProjectRealms(ctx, testProject)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(projectRealms))
 	})
 
@@ -1558,7 +1558,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 
 		// Querying when there are no project realms should succeed.
 		actual, err := GetAllAuthProjectRealms(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.BeEmpty)
 
 		// Put 2 project realms in datastore.
@@ -1567,7 +1567,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 		assert.Loosely(t, datastore.Put(ctx, projectRealmsA, projectRealmsB), should.BeNil)
 
 		actual, err = GetAllAuthProjectRealms(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.HaveLength(2))
 		// No guarantees on order, so sort the output before comparing.
 		sort.Slice(actual, func(i, j int) bool {
@@ -1608,23 +1608,23 @@ func TestAuthRealmsConfig(t *testing.T) {
 			},
 		}
 		expectedRealms, err := ToStorableRealms(proj1Realms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("created for a new project", func(t *ftt.Test) {
 			ctx, ts := getCtx()
 
 			// Check updating realms for a new project works.
 			err := updateAuthProjectRealms(ctx, expandedRealms, permissionsRev, false, "Go pRPC API")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ts.Tasks(), should.HaveLength(2))
 			// Check the newly added project realms are as expected.
 			authProjectRealms, err := GetAuthProjectRealms(ctx, "proj1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authProjectRealms.ID, should.Equal("proj1"))
 			assert.Loosely(t, authProjectRealms.ModifiedBy, should.Equal("user:test-app-id@example.com"))
 			assert.Loosely(t, authProjectRealms.Realms, should.Match(expectedRealms))
 			authProjectRealmsMeta, err := GetAuthProjectRealmsMeta(ctx, "proj1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authProjectRealmsMeta, should.Match(&AuthProjectRealmsMeta{
 				Kind:         "AuthProjectRealmsMeta",
 				ID:           "meta",
@@ -1645,16 +1645,16 @@ func TestAuthRealmsConfig(t *testing.T) {
 
 			// Check updating realms for an existing project works.
 			err = updateAuthProjectRealms(ctx, expandedRealms, permissionsRev, false, "Go pRPC API")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ts.Tasks(), should.HaveLength(2))
 			// Check the newly added project realms are as expected.
 			authProjectRealms, err := GetAuthProjectRealms(ctx, "proj1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authProjectRealms.ID, should.Equal("proj1"))
 			assert.Loosely(t, authProjectRealms.ModifiedBy, should.Equal("user:test-app-id@example.com"))
 			assert.Loosely(t, authProjectRealms.Realms, should.Match(expectedRealms))
 			authProjectRealmsMeta, err := GetAuthProjectRealmsMeta(ctx, "proj1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authProjectRealmsMeta, should.Match(&AuthProjectRealmsMeta{
 				Kind:         "AuthProjectRealmsMeta",
 				ID:           "meta",
@@ -1673,13 +1673,13 @@ func TestAuthRealmsConfig(t *testing.T) {
 				// Check updating realms for a new project succeeds but doesn't
 				// create an AuthProjectRealms or AuthProjectRealmsMeta entity.
 				err := updateAuthProjectRealms(ctx, expandedRealms, permissionsRev, true, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, ts.Tasks(), should.HaveLength(0))
 				authProjectRealms, err := GetAllAuthProjectRealms(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authProjectRealms, should.BeEmpty)
 				authProjectRealmsMeta, err := GetAllAuthProjectRealmsMeta(ctx)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authProjectRealmsMeta, should.BeEmpty)
 			})
 
@@ -1693,15 +1693,15 @@ func TestAuthRealmsConfig(t *testing.T) {
 				// Check updating realms for a new project succeeds but doesn't
 				// update the AuthProjectRealms or AuthProjectRealmsMeta entity.
 				err = updateAuthProjectRealms(ctx, expandedRealms, permissionsRev, true, "Go pRPC API")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, ts.Tasks(), should.HaveLength(0))
 
 				// Check the newly added project realms are unchanged.
 				authProjectRealms, err := GetAuthProjectRealms(ctx, "proj1")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authProjectRealms, should.Match(originalAuthProjectRealms))
 				authProjectRealmsMeta, err := GetAuthProjectRealmsMeta(ctx, "proj1")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, authProjectRealmsMeta, should.Match(originalAuthProjectRealmsMeta))
 			})
 		})
@@ -1713,13 +1713,13 @@ func TestAuthRealmsConfig(t *testing.T) {
 		testProject := "testproject"
 		projectRealms := testAuthProjectRealms(ctx, testProject)
 		err := datastore.Put(ctx, projectRealms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		_, err = GetAuthProjectRealms(ctx, testProject)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = deleteAuthProjectRealms(ctx, testProject, false, "Go pRPC API")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, ts.Tasks(), should.HaveLength(2))
 
 		err = deleteAuthProjectRealms(ctx, testProject, false, "Go pRPC API")
@@ -1740,10 +1740,10 @@ func TestAuthRealmsConfig(t *testing.T) {
 		assert.Loosely(t, datastore.Put(ctx, projectRealmsMeta), should.BeNil)
 
 		actual, err := GetAuthProjectRealmsMeta(ctx, testProject)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(projectRealmsMeta))
 		actualID, err := actual.ProjectID()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actualID, should.Equal(testProject))
 	})
 
@@ -1761,11 +1761,11 @@ func TestAuthRealmsConfig(t *testing.T) {
 		assert.Loosely(t, datastore.Put(ctx, projectRealms, projectRealmsMeta), should.BeNil)
 
 		actual, err := GetAllAuthProjectRealmsMeta(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(projectRealmsMeta))
 		for idx, proj := range testProjects {
 			id, err := actual[idx].ProjectID()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, id, should.Equal(proj))
 		}
 	})
@@ -1788,11 +1788,11 @@ func TestAuthRealmsConfig(t *testing.T) {
 			}
 
 			err := updateAuthRealmsGlobals(ctx, permCfg, false, "Go pRPC API")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ts.Tasks(), should.HaveLength(2))
 
 			fetched, err := GetAuthRealmsGlobals(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetched.PermissionsList.GetPermissions(), should.Match(
 				[]*protocol.Permission{
 					{
@@ -1842,7 +1842,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 			assert.Loosely(t, ts.Tasks(), should.HaveLength(2))
 
 			fetched, err := GetAuthRealmsGlobals(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetched.PermissionsList.GetPermissions(), should.Match(
 				[]*protocol.Permission{
 					{
@@ -1916,7 +1916,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 			assert.Loosely(t, ts.Tasks(), should.HaveLength(0))
 
 			fetched, err := GetAuthRealmsGlobals(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fetched.PermissionsList.GetPermissions(), should.Match(
 				[]*protocol.Permission{
 					{
@@ -1948,17 +1948,17 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		snapshot := testAuthDBSnapshot(ctx, 42)
 
 		err = datastore.Put(ctx, snapshot)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		actual, err := GetAuthDBSnapshot(ctx, 42, false, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(snapshot))
 
 		err = datastore.Put(ctx, snapshot)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		actual, err = GetAuthDBSnapshot(ctx, 42, false, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(snapshot))
 	})
 
@@ -1977,10 +1977,10 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		}
 		err = datastore.Put(ctx, authDBSnapshotLatest)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		actual, err := GetAuthDBSnapshotLatest(ctx, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(authDBSnapshotLatest))
 	})
 
@@ -2002,21 +2002,21 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		assert.Loosely(t, datastore.Put(ctx, authDBShard2), should.BeNil)
 
 		actualBlob, err := unshardAuthDB(ctx, shardIDs, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actualBlob, should.Match(expectedBlob))
 	})
 
 	ftt.Run("Testing GetAuthDBSnapshot with sharded DB", t, func(t *ftt.Test) {
 		snapshot, expectedAuthDB, err := testAuthDBSnapshotSharded(ctx, 42, 3)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, datastore.Put(ctx, snapshot), should.BeNil)
 
 		actualSnapshot, err := GetAuthDBSnapshot(ctx, 42, false, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actualSnapshot.AuthDBDeflated, should.Match(expectedAuthDB))
 
 		actualSnapshot, err = GetAuthDBSnapshot(ctx, 42, true, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actualSnapshot.AuthDBDeflated, should.BeNil)
 	})
 }
@@ -2031,17 +2031,17 @@ func TestStoreAuthDBSnapshot(t *testing.T) {
 		// Set up the test data.
 		authDBBlob := []byte("test-authdb-blob")
 		expectedDeflated, err := zlib.Compress(authDBBlob)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		blobChecksum := sha256.Sum256(authDBBlob)
 		expectedHexDigest := hex.EncodeToString(blobChecksum[:])
 
 		// Store the AuthDBSnapshot.
 		err = StoreAuthDBSnapshot(ctx, testAuthReplicationState(ctx, 1), authDBBlob, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check the AuthDBSnapshot stored data.
 		authDBSnapshot, err := GetAuthDBSnapshot(ctx, 1, false, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, authDBSnapshot, should.Match(&AuthDBSnapshot{
 			Kind:           "AuthDBSnapshot",
 			ID:             1,
@@ -2055,11 +2055,11 @@ func TestStoreAuthDBSnapshot(t *testing.T) {
 		t.Run("no overwriting for existing revision", func(t *ftt.Test) {
 			// Attempt to store the AuthDBSnapshot for an existing revision.
 			err = StoreAuthDBSnapshot(ctx, testAuthReplicationState(ctx, 1), []byte("test-authdb-blob-changed"), dryRun)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Check the AuthDBSnapshot stored data was not actually changed.
 			authDBSnapshot, err := GetAuthDBSnapshot(ctx, 1, false, dryRun)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, authDBSnapshot, should.Match(&AuthDBSnapshot{
 				Kind:           "AuthDBSnapshot",
 				ID:             1,
@@ -2086,7 +2086,7 @@ func TestStoreAuthDBSnapshot(t *testing.T) {
 
 			// Check the latest AuthDBSnapshot pointer was updated.
 			latestSnapshot, err := GetAuthDBSnapshotLatest(ctx, dryRun)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, latestSnapshot.AuthDBRev, should.Equal(28))
 		})
 
@@ -2095,7 +2095,7 @@ func TestStoreAuthDBSnapshot(t *testing.T) {
 
 			// Check the latest AuthDBSnapshot pointer was not updated.
 			latestSnapshot, err := GetAuthDBSnapshotLatest(ctx, dryRun)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, latestSnapshot.AuthDBRev, should.Equal(24))
 		})
 	})
@@ -2106,11 +2106,11 @@ func TestStoreAuthDBSnapshot(t *testing.T) {
 		// Shard an AuthDB compressed blob.
 		authDBDeflatedBlob := []byte("this is test data")
 		shardIDs, err := shardAuthDB(ctx, 32, authDBDeflatedBlob, 8, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check the blob is reconstructed given the same shard IDs.
 		unshardedBlob, err := unshardAuthDB(ctx, shardIDs, dryRun)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, unshardedBlob, should.Match(authDBDeflatedBlob))
 	})
 
@@ -2120,17 +2120,17 @@ func TestStoreAuthDBSnapshot(t *testing.T) {
 		// Set up the test data.
 		authDBBlob := []byte("test-authdb-blob")
 		expectedDeflated, err := zlib.Compress(authDBBlob)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		blobChecksum := sha256.Sum256(authDBBlob)
 		expectedHexDigest := hex.EncodeToString(blobChecksum[:])
 
 		// Store the AuthDBSnapshot in dry run mode.
 		err = StoreAuthDBSnapshot(ctx, testAuthReplicationState(ctx, 12), authDBBlob, true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check the AuthDBSnapshot was stored in dry run mode.
 		authDBSnapshot, err := GetAuthDBSnapshot(ctx, 12, false, true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, authDBSnapshot, should.Match(&AuthDBSnapshot{
 			Kind:           "V2AuthDBSnapshot",
 			ID:             12,
@@ -2143,7 +2143,7 @@ func TestStoreAuthDBSnapshot(t *testing.T) {
 
 		// Check the AuthDBSnapshotLatest for dry run mode was updated.
 		latestSnapshot, err := GetAuthDBSnapshotLatest(ctx, true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, latestSnapshot.AuthDBRev, should.Equal(12))
 
 		// Check no snapshot was written with dry run mode off.
@@ -2170,7 +2170,7 @@ func TestProtoConversion(t *testing.T) {
 			Parent: RootKey(ctx),
 		}
 		emptyGroup, err := empty.ToProto(ctx, true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, AuthGroupFromProto(ctx, emptyGroup), should.Match(empty))
 
 		g := testAuthGroup(ctx, "foo-group")
@@ -2178,7 +2178,7 @@ func TestProtoConversion(t *testing.T) {
 		g.AuthVersionedEntityMixin = AuthVersionedEntityMixin{}
 
 		group, err := g.ToProto(ctx, true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, AuthGroupFromProto(ctx, group), should.Match(g))
 	})
 
@@ -2192,7 +2192,7 @@ func TestProtoConversion(t *testing.T) {
 		g.AuthVersionedEntityMixin = AuthVersionedEntityMixin{}
 
 		group, err := g.ToProto(ctx, true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, group.CallerCanViewMembers, should.Equal(false))
 		assert.Loosely(t, group.NumRedacted, should.Equal(2))
 	})
@@ -2220,27 +2220,27 @@ func TestRealmsToProto(t *testing.T) {
 
 		t.Run("modern format", func(t *ftt.Test) {
 			modernFormat, err := ToStorableRealms(projRealms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			apr := &AuthProjectRealms{
 				ID:     "testProj",
 				Realms: modernFormat,
 			}
 			parsed, err := apr.RealmsToProto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, parsed, should.Match(projRealms))
 		})
 
 		t.Run("uncompressed format", func(t *ftt.Test) {
 			marshalled, err := proto.Marshal(projRealms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			apr := &AuthProjectRealms{
 				ID:     "testProj",
 				Realms: marshalled,
 			}
 			parsed, err := apr.RealmsToProto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, parsed, should.Match(projRealms))
 		})
 
@@ -2248,16 +2248,16 @@ func TestRealmsToProto(t *testing.T) {
 			// This is an approximation of what the Python version of
 			// Auth Service would have put in Datastore.
 			marshalled, err := proto.Marshal(projRealms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			legacyFormat, err := zlib.Compress(marshalled)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			apr := &AuthProjectRealms{
 				ID:     "testProj",
 				Realms: legacyFormat,
 			}
 			parsed, err := apr.RealmsToProto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, parsed, should.Match(projRealms))
 		})
 	})
@@ -2283,10 +2283,10 @@ func TestStorableRealms(t *testing.T) {
 			},
 		}
 		blob, err := ToStorableRealms(projRealms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		actual, err := FromStorableRealms(blob)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Match(projRealms))
 	})
 }

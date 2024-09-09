@@ -148,10 +148,10 @@ func TestRolesExpander(t *testing.T) {
 			roles:        map[string]*indexSet{},
 		}
 		actual, err := r.role("role/dev.a")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Resemble(IndexSetFromSlice([]uint32{0, 1})))
 		actual, err = r.role("role/dev.b")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Resemble(IndexSetFromSlice([]uint32{1, 2})))
 		perms, mapping := r.sortedPermissions()
 		assert.Loosely(t, perms, should.Resemble([]string{"luci.dev.p1", "luci.dev.p2", "luci.dev.p3"}))
@@ -182,13 +182,13 @@ func TestRolesExpander(t *testing.T) {
 			roles:       map[string]*indexSet{},
 		}
 		actual, err := r.role("customRole/custom1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Resemble(IndexSetFromSlice([]uint32{0, 1, 2, 3, 4})))
 		actual, err = r.role("customRole/custom2")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Resemble(IndexSetFromSlice([]uint32{1, 2, 3, 4})))
 		actual, err = r.role("customRole/custom3")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Resemble(IndexSetFromSlice([]uint32{2, 3, 4})))
 		perms, mapping := r.sortedPermissions()
 		assert.Loosely(t, perms, should.Resemble([]string{"luci.dev.p1", "luci.dev.p2", "luci.dev.p3", "luci.dev.p4", "luci.dev.p5"}))
@@ -203,7 +203,7 @@ func TestRolesExpander(t *testing.T) {
 		// This test is a bit redundant but just to ensure the permissions since
 		// eyeballing the numbers is difficult.
 		permSet, err := r.role("customRole/custom1")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, reMap(perms, mapping, permSet.toSortedSlice()), should.Resemble([]string{
 			"luci.dev.p1",
 			"luci.dev.p4",
@@ -212,7 +212,7 @@ func TestRolesExpander(t *testing.T) {
 			"luci.dev.p3",
 		}))
 		permSet, err = r.role("customRole/custom2")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, reMap(perms, mapping, permSet.toSortedSlice()), should.Resemble([]string{
 			"luci.dev.p4",
 			"luci.dev.p2",
@@ -220,7 +220,7 @@ func TestRolesExpander(t *testing.T) {
 			"luci.dev.p3",
 		}))
 		permSet, err = r.role("customRole/custom3")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, reMap(perms, mapping, permSet.toSortedSlice()), should.Resemble([]string{
 			"luci.dev.p2",
 			"luci.dev.p5",

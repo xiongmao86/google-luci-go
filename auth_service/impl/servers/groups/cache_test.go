@@ -81,7 +81,7 @@ func TestCachingGroupsProvider(t *testing.T) {
 
 		// Check all groups were fetched.
 		groups, err := provider.GetAllAuthGroups(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, groups, should.Resemble([]*model.AuthGroup{
 			testGroup(ctx, "test-group-a", []string{"user:alice@example.com"}),
 			testGroup(ctx, "test-group-b", []string{"user:bob@example.com"}),
@@ -95,7 +95,7 @@ func TestCachingGroupsProvider(t *testing.T) {
 
 		// Check the cached group results were returned.
 		groups, err = provider.GetAllAuthGroups(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, groups, should.Resemble([]*model.AuthGroup{
 			testGroup(ctx, "test-group-a", []string{"user:alice@example.com"}),
 			testGroup(ctx, "test-group-b", []string{"user:bob@example.com"}),
@@ -107,7 +107,7 @@ func TestCachingGroupsProvider(t *testing.T) {
 
 		// Check the groups result now has the member update.
 		groups, err = provider.GetAllAuthGroups(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, groups, should.Resemble([]*model.AuthGroup{
 			testGroup(ctx, "test-group-a", []string{"user:alice@example.com", "user:eve@example.com"}),
 			testGroup(ctx, "test-group-b", []string{"user:bob@example.com"}),

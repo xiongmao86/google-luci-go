@@ -73,7 +73,7 @@ func TestGetReader(t *testing.T) {
 			HashAlgo:  api.HashAlgo_SHA256,
 			HexDigest: sha256,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, r, should.NotBeNilInterface)
 
 		body := make([]byte, 100)
@@ -124,7 +124,7 @@ func TestGetObjectURL(t *testing.T) {
 			},
 			DownloadFilename: "file.name",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Resemble(&api.ObjectURL{
 			SignedUrl: "http//signed.example.com/bucket/path/SHA256/" +
 				strings.Repeat("a", 64) + "?f=file.name",
@@ -250,11 +250,11 @@ func TestBeginUpload(t *testing.T) {
 			resp, err := impl.BeginUpload(ctx, &api.BeginUploadRequest{
 				HashAlgo: api.HashAlgo_SHA256,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// ID can be decoded back.
 			opID, err := upload.UnwrapOpID(ctx, resp.OperationId, testutil.TestUser)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, opID, should.Equal(1))
 
 			// Rest of the response looks OK too.
@@ -290,7 +290,7 @@ func TestBeginUpload(t *testing.T) {
 					HexDigest: strings.Repeat("a", 64),
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp.OperationId = ""
 			assert.Loosely(t, resp, should.Resemble(&api.UploadOperation{
@@ -416,7 +416,7 @@ func TestFinishUpload(t *testing.T) {
 			op, err := impl.BeginUpload(ctx, &api.BeginUploadRequest{
 				HashAlgo: api.HashAlgo_SHA256,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 				OperationId: op.OperationId,
 				Status:      api.UploadStatus_UPLOADING,
@@ -434,7 +434,7 @@ func TestFinishUpload(t *testing.T) {
 						HexDigest: strings.Repeat("a", 64),
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId: op.OperationId,
 					Status:      api.UploadStatus_PUBLISHED,
@@ -482,7 +482,7 @@ func TestFinishUpload(t *testing.T) {
 						HexDigest: strings.Repeat("a", 64),
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId:  op.OperationId,
 					Status:       api.UploadStatus_ERRORED,
@@ -497,7 +497,7 @@ func TestFinishUpload(t *testing.T) {
 			op, err := impl.BeginUpload(ctx, &api.BeginUploadRequest{
 				HashAlgo: api.HashAlgo_SHA256,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 				OperationId: op.OperationId,
 				Status:      api.UploadStatus_UPLOADING,
@@ -511,7 +511,7 @@ func TestFinishUpload(t *testing.T) {
 			op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 				UploadOperationId: op.OperationId,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 				OperationId: op.OperationId,
 				Status:      api.UploadStatus_VERIFYING,
@@ -528,7 +528,7 @@ func TestFinishUpload(t *testing.T) {
 				op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 					UploadOperationId: op.OperationId,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op.Status, should.Equal(api.UploadStatus_VERIFYING))
 
 				// Still only 1 task in the queue.
@@ -553,7 +553,7 @@ func TestFinishUpload(t *testing.T) {
 				op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 					UploadOperationId: op.OperationId,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId: op.OperationId,
 					Status:      api.UploadStatus_PUBLISHED,
@@ -594,7 +594,7 @@ func TestFinishUpload(t *testing.T) {
 				op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 					UploadOperationId: op.OperationId,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId: op.OperationId,
 					Status:      api.UploadStatus_VERIFYING,
@@ -633,7 +633,7 @@ func TestFinishUpload(t *testing.T) {
 				op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 					UploadOperationId: op.OperationId,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId:  op.OperationId,
 					Status:       api.UploadStatus_ERRORED,
@@ -667,7 +667,7 @@ func TestFinishUpload(t *testing.T) {
 					HexDigest: "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 				OperationId: op.OperationId,
 				Status:      api.UploadStatus_UPLOADING,
@@ -681,7 +681,7 @@ func TestFinishUpload(t *testing.T) {
 			op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 				UploadOperationId: op.OperationId,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 				OperationId: op.OperationId,
 				Status:      api.UploadStatus_VERIFYING,
@@ -711,7 +711,7 @@ func TestFinishUpload(t *testing.T) {
 				op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 					UploadOperationId: op.OperationId,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId: op.OperationId,
 					Status:      api.UploadStatus_PUBLISHED,
@@ -754,7 +754,7 @@ func TestFinishUpload(t *testing.T) {
 				op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 					UploadOperationId: op.OperationId,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId: op.OperationId,
 					Status:      api.UploadStatus_ERRORED,
@@ -780,7 +780,7 @@ func TestFinishUpload(t *testing.T) {
 				op, err = impl.FinishUpload(ctx, &api.FinishUploadRequest{
 					UploadOperationId: op.OperationId,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 					OperationId: op.OperationId,
 					Status:      api.UploadStatus_PUBLISHED,
@@ -831,7 +831,7 @@ func TestCancelUpload(t *testing.T) {
 		op, err := impl.BeginUpload(ctx, &api.BeginUploadRequest{
 			HashAlgo: api.HashAlgo_SHA256,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 			OperationId: op.OperationId,
 			Status:      api.UploadStatus_UPLOADING,
@@ -842,7 +842,7 @@ func TestCancelUpload(t *testing.T) {
 			op, err = impl.CancelUpload(ctx, &api.CancelUploadRequest{
 				UploadOperationId: op.OperationId,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op, should.Resemble(&api.UploadOperation{
 				OperationId: op.OperationId,
 				Status:      api.UploadStatus_CANCELED,
@@ -862,7 +862,7 @@ func TestCancelUpload(t *testing.T) {
 			op2, err := impl.CancelUpload(ctx, &api.CancelUploadRequest{
 				UploadOperationId: op.OperationId,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, op2, should.Resemble(op))
 			assert.Loosely(t, tq.Tasks(), should.HaveLength(1))
 
@@ -878,7 +878,7 @@ func TestCancelUpload(t *testing.T) {
 			_, err := impl.FinishUpload(ctx, &api.FinishUploadRequest{
 				UploadOperationId: op.OperationId,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = impl.CancelUpload(ctx, &api.CancelUploadRequest{
 				UploadOperationId: op.OperationId,

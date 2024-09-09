@@ -30,7 +30,7 @@ func TestFindTrackedFiles(t *testing.T) {
 
 	ftt.Run("With a bunch of files", t, func(t *ftt.Test) {
 		tmp, err := ioutil.TempDir("", "lucicfg")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tmp)
 
 		touch := func(p string) {
@@ -51,13 +51,13 @@ func TestFindTrackedFiles(t *testing.T) {
 
 		t.Run("Works", func(t *ftt.Test) {
 			files, err := FindTrackedFiles(tmp, []string{"*.cfg", "sub/*", "!**/*-dev.cfg"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, files, should.Resemble([]string{"a.cfg", "sub/a.cfg"}))
 		})
 
 		t.Run("No negative", func(t *ftt.Test) {
 			files, err := FindTrackedFiles(tmp, []string{"**/*.cfg"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, files, should.Resemble([]string{
 				"a-dev.cfg",
 				"a.cfg",
@@ -68,13 +68,13 @@ func TestFindTrackedFiles(t *testing.T) {
 
 		t.Run("No positive", func(t *ftt.Test) {
 			files, err := FindTrackedFiles(tmp, []string{"!**/*.cfg"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, files, should.HaveLength(0))
 		})
 
 		t.Run("Implied **/*", func(t *ftt.Test) {
 			files, err := FindTrackedFiles(tmp, []string{"!**/*-dev.cfg"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, files, should.Resemble([]string{
 				"a.cfg",
 				"sub/a.cfg",
@@ -83,13 +83,13 @@ func TestFindTrackedFiles(t *testing.T) {
 
 		t.Run("Missing directory", func(t *ftt.Test) {
 			files, err := FindTrackedFiles(filepath.Join(tmp, "missing"), []string{"*.cfg"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, files, should.HaveLength(0))
 		})
 
 		t.Run("Empty patterns", func(t *ftt.Test) {
 			files, err := FindTrackedFiles(tmp, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, files, should.HaveLength(0))
 		})
 

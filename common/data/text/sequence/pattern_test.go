@@ -30,19 +30,19 @@ func TestAutoPattern(t *testing.T) {
 		t.Run(`works`, func(t *ftt.Test) {
 			t.Run(`with empty input`, func(t *ftt.Test) {
 				pat, err := sequence.NewPattern()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, pat, should.BeNil)
 			})
 
 			t.Run(`with a literal`, func(t *ftt.Test) {
 				pat, err := sequence.NewPattern("hello")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, pat, should.Resemble(sequence.Pattern{sequence.LiteralMatcher("hello")}))
 			})
 
 			t.Run(`with a reserved literal`, func(t *ftt.Test) {
 				pat, err := sequence.NewPattern("=^", "==")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, pat, should.Resemble(sequence.Pattern{
 					sequence.LiteralMatcher("^"),
 					sequence.LiteralMatcher("="),
@@ -51,7 +51,7 @@ func TestAutoPattern(t *testing.T) {
 
 			t.Run(`with string regexp`, func(t *ftt.Test) {
 				pat, err := sequence.NewPattern("/hello/")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, pat, should.HaveLength(1))
 				assert.Loosely(t, pat[0], should.StaticallyHaveSameTypeAs(sequence.RegexpMatcher{}))
 				rem := pat[0].(sequence.RegexpMatcher)
@@ -60,13 +60,13 @@ func TestAutoPattern(t *testing.T) {
 
 			t.Run(`with string ellipsis`, func(t *ftt.Test) {
 				pat, err := sequence.NewPattern("...")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, pat, should.Resemble(sequence.Pattern{sequence.Ellipsis}))
 			})
 
 			t.Run(`with string edges`, func(t *ftt.Test) {
 				pat, err := sequence.NewPattern("^", "$")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, pat, should.Resemble(sequence.Pattern{sequence.Edge, sequence.Edge}))
 			})
 		})

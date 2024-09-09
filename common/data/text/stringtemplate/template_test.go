@@ -28,7 +28,7 @@ func TestResolve(t *testing.T) {
 	ftt.Run(`Testing substitution resolution`, t, func(t *ftt.Test) {
 		shouldResolve := func(v string, subst map[string]string) string {
 			val, err := Resolve(v, subst)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return val
 		}
 

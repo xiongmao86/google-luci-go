@@ -62,7 +62,7 @@ func TestConfigSet(t *testing.T) {
 		t.Run("Reading", func(t *ftt.Test) {
 			t.Run("Success", func(t *ftt.Test) {
 				cfg, err := ReadConfigSet(tmp, "set name")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cfg, should.Resemble(ConfigSet{
 					Name: "set name",
 					Data: map[string][]byte{
@@ -410,7 +410,7 @@ func TestLegacyRemoteValidator(t *testing.T) {
 		}
 
 		msg, err := val.Validate(ctx, cfgSet)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, msg, should.Resemble([]*config.ValidationResult_Message{
 			{Path: "a.cfg", Severity: config.ValidationResult_ERROR, Text: "Boom in a.cfg"},
 			{Path: "b.cfg", Severity: config.ValidationResult_ERROR, Text: "Boom in b.cfg"},

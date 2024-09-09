@@ -58,7 +58,7 @@ func TestBatchCheckPermissions(t *testing.T) {
 				Permissions: []string{bbperms.BuildsAdd.Name(), bbperms.BuildsList.Name(), bbperms.BuildsCancel.Name()},
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Results, should.Resemble(map[string]bool{
 				bbperms.BuildsAdd.Name():    true,
 				bbperms.BuildsList.Name():   true,
@@ -100,7 +100,7 @@ func TestValidateBatchCheckPermissionsRequest(t *testing.T) {
 
 		t.Run(`valid`, func(t *ftt.Test) {
 			err := validateBatchCheckPermissionsRequest(req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run(`no realm`, func(t *ftt.Test) {

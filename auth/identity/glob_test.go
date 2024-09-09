@@ -25,7 +25,7 @@ import (
 func TestGlob(t *testing.T) {
 	ftt.Run("MakeGlob works", t, func(t *ftt.Test) {
 		g, err := MakeGlob("user:*@example.com")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, g, should.Equal(Glob("user:*@example.com")))
 		assert.Loosely(t, g.Kind(), should.Equal(User))
 		assert.Loosely(t, g.Pattern(), should.Equal("*@example.com"))
@@ -89,7 +89,7 @@ func TestGlob(t *testing.T) {
 		}
 		for _, entry := range trials {
 			re, err := translate(entry.pat)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, re, should.Equal(entry.reg))
 		}
 	})
@@ -101,7 +101,7 @@ func TestGlob(t *testing.T) {
 
 	ftt.Run("Preprocess works", t, func(t *ftt.Test) {
 		k, r, err := Glob("user:*@example.com").Preprocess()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, k, should.Equal(User))
 		assert.Loosely(t, r, should.Equal("^.*@example\\.com$"))
 	})

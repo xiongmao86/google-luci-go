@@ -38,7 +38,7 @@ func TestNormalizeLintChecks(t *testing.T) {
 
 	ftt.Run("Default", t, func(t *ftt.Test) {
 		s, err := normalizeLintChecks(nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, s.ToSortedSlice(), should.Resemble(defaultChecks().ToSortedSlice()))
 	})
 
@@ -48,7 +48,7 @@ func TestNormalizeLintChecks(t *testing.T) {
 			"+some2",
 			"-some1",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, diff(s, defaultChecks()), should.Resemble([]string{"some2"}))
 	})
 
@@ -56,7 +56,7 @@ func TestNormalizeLintChecks(t *testing.T) {
 		s, err := normalizeLintChecks([]string{
 			"-module-docstring",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, diff(defaultChecks(), s), should.Resemble([]string{"module-docstring"}))
 	})
 }

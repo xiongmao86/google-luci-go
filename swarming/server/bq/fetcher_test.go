@@ -114,7 +114,7 @@ func TestFetcher(t *testing.T) {
 
 		t.Run("Visits correct time range", func(t *ftt.Test) {
 			err := fetcher.Fetch(ctx, testTime.Add(3*time.Second), 10*time.Second, []*Flusher{flusher})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, collected, should.Resemble([]int64{3, 4, 5, 6, 7, 8, 9, 10, 11, 12}))
 
 			// Respects queryBatchSize (== 3 entities).
@@ -232,7 +232,7 @@ func TestConvertTaskResults(t *testing.T) {
 					}
 				},
 			)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, out, should.Resemble([]*bqpb.TaskResult{
 				{TaskId: "692b33d4feb00010", ServerVersions: []string{"req-1", "123"}},

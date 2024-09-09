@@ -72,7 +72,7 @@ func TestRegisterInstance(t *testing.T) {
 				inst.ProcessorsPending = []string{"a"}
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, reg, should.BeTrue)
 
 			expected := &Instance{
@@ -120,7 +120,7 @@ func TestRegisterInstance(t *testing.T) {
 				inst.ProcessorsPending = []string{"a"}
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, reg, should.BeTrue)
 			assert.Loosely(t, out, should.Resemble(&Instance{
 				InstanceID:        inst.InstanceID,
@@ -154,7 +154,7 @@ func TestRegisterInstance(t *testing.T) {
 			reg, out, err := RegisterInstance(ctx, &modified, func(ctx context.Context, inst *Instance) error {
 				panic("must not be called")
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, reg, should.BeFalse)
 			assert.Loosely(t, out, should.Resemble(inst)) // the original one
 
@@ -182,19 +182,19 @@ func TestListInstances(t *testing.T) {
 
 		t.Run("Full listing", func(t *ftt.Test) {
 			out, cur, err := ListInstances(ctx, "a/b", 100, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cur, should.BeNil)
 			assert.Loosely(t, out, should.Resemble([]*Instance{inst(3), inst(2), inst(1), inst(0)}))
 		})
 
 		t.Run("Paginated listing", func(t *ftt.Test) {
 			out, cur, err := ListInstances(ctx, "a/b", 3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cur, should.NotBeNil)
 			assert.Loosely(t, out, should.Resemble([]*Instance{inst(3), inst(2), inst(1)}))
 
 			out, cur, err = ListInstances(ctx, "a/b", 3, cur)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cur, should.BeNil)
 			assert.Loosely(t, out, should.Resemble([]*Instance{inst(0)}))
 		})
@@ -316,7 +316,7 @@ func TestFetchProcessors(t *testing.T) {
 
 		t.Run("Works", func(t *ftt.Test) {
 			procs, err := FetchProcessors(ctx, inst)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, procs, should.Resemble([]*api.Processor{
 				{
 					Id:         "f1",

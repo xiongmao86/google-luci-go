@@ -88,7 +88,7 @@ func TestChangeLogsServer(t *testing.T) {
 			res, err := srv.ListChangeLogs(ctx, &rpcpb.ListChangeLogsRequest{
 				PageSize: 2,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.NextPageToken, should.NotBeEmpty)
 			assert.Loosely(t, len(res.Changes), should.Equal(2))
 			assert.Loosely(t, res.Changes[0], should.Resemble(&rpcpb.AuthDBChange{
@@ -115,7 +115,7 @@ func TestChangeLogsServer(t *testing.T) {
 				PageToken: res.NextPageToken,
 				PageSize:  2,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.NextPageToken, should.BeEmpty)
 			assert.Loosely(t, len(res.Changes), should.Equal(1))
 			assert.Loosely(t, res.Changes[0], should.Resemble(&rpcpb.AuthDBChange{
@@ -134,7 +134,7 @@ func TestChangeLogsServer(t *testing.T) {
 				Target:   "AuthRealmsGlobals$globals",
 				PageSize: 3,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(res.Changes), should.Equal(1))
 			assert.Loosely(t, res.Changes[0], should.Resemble(&rpcpb.AuthDBChange{
 				ChangeType:       "REALMS_GLOBALS_CHANGED",
@@ -151,7 +151,7 @@ func TestChangeLogsServer(t *testing.T) {
 				AuthDbRev: 10020,
 				PageSize:  3,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(res.Changes), should.Equal(1))
 			assert.Loosely(t, res.Changes[0], should.Resemble(&rpcpb.AuthDBChange{
 				ChangeType:       "REALMS_GLOBALS_CHANGED",

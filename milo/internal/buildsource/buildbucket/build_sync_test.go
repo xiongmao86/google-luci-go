@@ -79,13 +79,13 @@ func TestPubSub(t *testing.T) {
 			BuilderID: "buildbucket/luci.fake.bucket/fake_builder",
 		}
 		err := datastore.Put(c, builderSummary)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Initialize the appropriate project config.
 		err = datastore.Put(c, &projectconfig.Project{
 			ID: "fake",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// We'll copy this LegacyApiCommonBuildMessage base for convenience.
 		buildBase := &buildbucketpb.Build{
@@ -137,7 +137,7 @@ func TestPubSub(t *testing.T) {
 			t.Run("stores BuildSummary and BuilderSummary", func(t *ftt.Test) {
 				buildAct := model.BuildSummary{BuildKey: bKey}
 				err := datastore.Get(c, &buildAct)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, buildAct.BuildKey.String(), should.Equal(bKey.String()))
 				assert.Loosely(t, buildAct.BuilderID, should.Equal("buildbucket/luci.fake.bucket/fake_builder"))
 				assert.Loosely(t, buildAct.Summary, should.Match(model.Summary{
@@ -153,7 +153,7 @@ func TestPubSub(t *testing.T) {
 
 				blder := model.BuilderSummary{BuilderID: "buildbucket/luci.fake.bucket/fake_builder"}
 				err = datastore.Get(c, &blder)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, blder.LastFinishedStatus, should.Match(milostatus.NotRun))
 				assert.Loosely(t, blder.LastFinishedBuildID, should.BeEmpty)
 			})
@@ -180,7 +180,7 @@ func TestPubSub(t *testing.T) {
 			t.Run("stores BuildSummary and BuilderSummary", func(t *ftt.Test) {
 				buildAct := model.BuildSummary{BuildKey: bKey}
 				err := datastore.Get(c, &buildAct)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, buildAct.BuildKey.String(), should.Equal(bKey.String()))
 				assert.Loosely(t, buildAct.BuilderID, should.Equal("buildbucket/luci.fake.bucket/fake_builder"))
 				assert.Loosely(t, buildAct.Summary, should.Match(model.Summary{
@@ -192,7 +192,7 @@ func TestPubSub(t *testing.T) {
 
 				blder := model.BuilderSummary{BuilderID: "buildbucket/luci.fake.bucket/fake_builder"}
 				err = datastore.Get(c, &blder)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, blder.LastFinishedCreated, should.Match(RefTime.Add(2*time.Hour)))
 				assert.Loosely(t, blder.LastFinishedStatus, should.Match(milostatus.Success))
 				assert.Loosely(t, blder.LastFinishedBuildID, should.Equal("buildbucket/2234"))
@@ -226,7 +226,7 @@ func TestPubSub(t *testing.T) {
 
 				buildAct := model.BuildSummary{BuildKey: bKey}
 				err = datastore.Get(c, &buildAct)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, buildAct.Summary, should.Match(model.Summary{
 					Status: milostatus.Success,
 					Start:  RefTime.Add(3 * time.Hour),
@@ -236,7 +236,7 @@ func TestPubSub(t *testing.T) {
 
 				blder := model.BuilderSummary{BuilderID: "buildbucket/luci.fake.bucket/fake_builder"}
 				err = datastore.Get(c, &blder)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, blder.LastFinishedCreated, should.Match(RefTime.Add(2*time.Hour)))
 				assert.Loosely(t, blder.LastFinishedStatus, should.Match(milostatus.Success))
 				assert.Loosely(t, blder.LastFinishedBuildID, should.Equal("buildbucket/2234"))
@@ -253,7 +253,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 
 		// Set up a test redis server.
 		s, err := miniredis.Run()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer s.Close()
 		c = redisconn.UsePool(c, &redis.Pool{
 			Dial: func() (redis.Conn, error) {
@@ -278,7 +278,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 			start := clock.Now(c)
 			// Should return without advancing the clock.
 			shouldUpdate, err := shouldUpdateBuilderSummary(c, createBuildSummary("test-builder-id-1", buildbucketpb.Status_SUCCESS, start))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, shouldUpdate, should.BeTrue)
 		})
 
@@ -362,7 +362,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 			shouldUpdates := make([]bool, 4)
 
 			shouldUpdate, err := shouldUpdateBuilderSummary(c, createBuildSummary("test-builder-id-3", buildbucketpb.Status_SUCCESS, pivot))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			shouldUpdates[0] = shouldUpdate
 
 			err = parallel.FanOutIn(func(tasks chan<- func() error) {
@@ -403,7 +403,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				assert.Loosely(t, <-eventC, should.Equal("return"))
 				tClock.Add(time.Duration(entityUpdateIntervalInS) * time.Second)
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// The first value should be true because there's no pending/recent updates.
 			assert.Loosely(t, shouldUpdates[0], should.BeTrue)
@@ -429,7 +429,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 			shouldUpdates := make([]bool, 4)
 
 			shouldUpdate, err := shouldUpdateBuilderSummary(c, createBuildSummary("test-builder-id-4", buildbucketpb.Status_SUCCESS, pivot))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			shouldUpdates[0] = shouldUpdate
 
 			// Ensures the following `shouldUpdateBuilderSummary` calls are in a
@@ -474,7 +474,7 @@ func TestShouldUpdateBuilderSummary(t *testing.T) {
 				assert.Loosely(t, <-eventC, should.Equal("timer"))
 				tClock.Add(time.Duration(entityUpdateIntervalInS) * time.Second)
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// The first value should be true because there's no pending/recent updates.
 			assert.Loosely(t, shouldUpdates[0], should.BeTrue)

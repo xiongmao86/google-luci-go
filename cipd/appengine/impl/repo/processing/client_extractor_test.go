@@ -71,7 +71,7 @@ func TestGetClientPackage(t *testing.T) {
 
 	ftt.Run("works", t, func(t *ftt.Test) {
 		pkg, err := GetClientPackage("linux-amd64")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, pkg, should.Equal("infra/tools/cipd/linux-amd64"))
 	})
 
@@ -135,7 +135,7 @@ func TestClientExtractor(t *testing.T) {
 
 		t.Run("Happy path, SHA256", func(t *ftt.Test) {
 			res, err := ce.Run(ctx, instSHA256, goodPkg)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Err, should.BeNil)
 
 			r := res.Result.(ClientExtractorResult)
@@ -158,7 +158,7 @@ func TestClientExtractor(t *testing.T) {
 		t.Run("Happy path, SHA1", func(t *ftt.Test) {
 			expectedUploadAlgo = api.HashAlgo_SHA1
 			res, err := ce.Run(ctx, instSHA1, goodPkg)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Err, should.BeNil)
 
 			r := res.Result.(ClientExtractorResult)
@@ -175,7 +175,7 @@ func TestClientExtractor(t *testing.T) {
 
 		t.Run("No such file in the package", func(t *ftt.Test) {
 			res, err := ce.Run(ctx, instSHA256, packageReader(nil))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Err, should.ErrLike(`failed to open the file for reading: no file "cipd" inside the package`))
 		})
 
@@ -208,11 +208,11 @@ func TestClientExtractor(t *testing.T) {
 		ce := ClientExtractor{}
 
 		res, err := ce.Applicable(ctx, instance(ctx, "infra/tools/cipd/linux", api.HashAlgo_SHA256))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, res, should.BeTrue)
 
 		res, err = ce.Applicable(ctx, instance(ctx, "infra/tools/stuff/linux", api.HashAlgo_SHA256))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, res, should.BeFalse)
 	})
 }
@@ -260,11 +260,11 @@ func TestGetResult(t *testing.T) {
 				Package:  "a/b/c",
 				Instance: instRef,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Resemble(&res))
 
 			ref, err := out.ToObjectRef()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ref, should.Resemble(&api.ObjectRef{
 				HashAlgo:  api.HashAlgo_SHA256,
 				HexDigest: res.ClientBinary.HashDigest,
@@ -282,7 +282,7 @@ func TestGetResult(t *testing.T) {
 			res.ClientBinary.HashDigest = phonyHexDigest(api.HashAlgo_SHA1, "a")
 
 			ref, err := res.ToObjectRef()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ref, should.Resemble(&api.ObjectRef{
 				HashAlgo:  api.HashAlgo_SHA1,
 				HexDigest: res.ClientBinary.HashDigest,

@@ -75,7 +75,7 @@ func TestConfig(t *testing.T) {
 
 			t.Run("Check Console config updated", func(t *ftt.Test) {
 				cs, err := GetConsole(c, "foo", "default")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cs.ID, should.Equal("default"))
 				assert.Loosely(t, cs.Ordinal, should.BeZero)
 				assert.Loosely(t, cs.Def.Header, should.BeNil)
@@ -83,7 +83,7 @@ func TestConfig(t *testing.T) {
 
 			t.Run("Check Console config updated with header", func(t *ftt.Test) {
 				cs, err := GetConsole(c, "foo", "default_header")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cs.ID, should.Equal("default_header"))
 				assert.Loosely(t, cs.Ordinal, should.Equal(1))
 				assert.Loosely(t, cs.Def.Header.Id, should.Equal("main_header"))
@@ -92,7 +92,7 @@ func TestConfig(t *testing.T) {
 
 			t.Run("Check Console config updated with realm", func(t *ftt.Test) {
 				cs, err := GetConsole(c, "foo", "realm_test_console")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cs.ID, should.Equal("realm_test_console"))
 				assert.Loosely(t, cs.Ordinal, should.Equal(2))
 				assert.Loosely(t, cs.Realm, should.Equal("foo:fake_realm"))
@@ -100,7 +100,7 @@ func TestConfig(t *testing.T) {
 
 			t.Run("Check Console config updated with builder ID", func(t *ftt.Test) {
 				cs, err := GetConsole(c, "foo", "default_header")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cs.Def.Builders, should.Resemble([]*projectconfigpb.Builder{
 					{
 						Id: &buildbucketpb.BuilderID{
@@ -127,7 +127,7 @@ func TestConfig(t *testing.T) {
 
 			t.Run("Check external Console is resolved", func(t *ftt.Test) {
 				cs, err := GetConsole(c, "external", "foo-default")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cs.Ordinal, should.BeZero)
 				assert.Loosely(t, cs.ID, should.Equal("foo-default"))
 				assert.Loosely(t, cs.Def.Id, should.Equal("foo-default"))
@@ -140,7 +140,7 @@ func TestConfig(t *testing.T) {
 			t.Run("Check user can see external consoles they have access to", func(t *ftt.Test) {
 				cUser := auth.WithState(c, &authtest.FakeState{Identity: "user:a@example.com"})
 				cs, err := GetProjectConsoles(cUser, "external")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ids := make([]string, 0, len(cs))
 				for _, c := range cs {
@@ -152,7 +152,7 @@ func TestConfig(t *testing.T) {
 			t.Run("Check user can't see external consoles they don't have access to", func(t *ftt.Test) {
 				cUser := auth.WithState(c, &authtest.FakeState{Identity: "user:e@example.com"})
 				cs, err := GetProjectConsoles(cUser, "external")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				ids := make([]string, 0, len(cs))
 				for _, c := range cs {
@@ -189,19 +189,19 @@ func TestConfig(t *testing.T) {
 
 				t.Run("Check builder group configs in correct order", func(t *ftt.Test) {
 					cs, err := GetConsole(c, "foo", "default_header")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, cs.ID, should.Equal("default_header"))
 					assert.Loosely(t, cs.Ordinal, should.BeZero)
 					assert.Loosely(t, cs.Def.Header.Id, should.Equal("main_header"))
 					assert.Loosely(t, cs.Def.Header.TreeStatusHost, should.Equal("blarg.example.com"))
 					cs, err = GetConsole(c, "foo", "console.bar")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, cs.ID, should.Equal("console.bar"))
 					assert.Loosely(t, cs.Ordinal, should.Equal(1))
 					assert.Loosely(t, cs.Builders, should.Resemble([]string{"buildbucket/luci.foo.something/bar"}))
 
 					cs, err = GetConsole(c, "foo", "console.baz")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, cs.ID, should.Equal("console.baz"))
 					assert.Loosely(t, cs.Ordinal, should.Equal(2))
 					assert.Loosely(t, cs.Builders, should.Resemble([]string{"buildbucket/luci.foo.other/baz"}))
@@ -210,7 +210,7 @@ func TestConfig(t *testing.T) {
 				t.Run("Check getting project builder groups in correct order", func(t *ftt.Test) {
 					cUser := auth.WithState(c, &authtest.FakeState{Identity: "user:a@example.com"})
 					cs, err := GetProjectConsoles(cUser, "foo")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					ids := make([]string, 0, len(cs))
 					for _, c := range cs {
@@ -257,7 +257,7 @@ func TestConfig(t *testing.T) {
 
 				t.Run("Check kept the console", func(t *ftt.Test) {
 					_, err := GetConsole(c, "foo", "default")
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 		})
