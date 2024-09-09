@@ -14,17 +14,7 @@
 
 import { useContext } from 'react';
 
-import { BuildsClientCtx, NumOfBuildsCtx } from './context';
-
-export function useBuildsClient() {
-  const ctx = useContext(BuildsClientCtx);
-  if (ctx === undefined) {
-    throw new Error(
-      'useBuildsClient can only be used in a BuilderTableContextProvider',
-    );
-  }
-  return ctx;
-}
+import { NumOfBuildsCtx } from './context';
 
 export function useNumOfBuilds() {
   const ctx = useContext(NumOfBuildsCtx);
