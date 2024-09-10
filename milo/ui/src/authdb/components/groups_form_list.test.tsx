@@ -38,23 +38,15 @@ describe('<GroupsFormList editable/>', () => {
       expect(screen.queryAllByTestId('remove-button')).toHaveLength(0);
     });
 
-  test('shows remove button on hover', async () => {
+  test('shows removed members', async () => {
     // Simulate mouse enter event each row.
     for (let i = 0; i < mockGroup.members.length; i++) {
       const row = screen.getByTestId(`item-row-${mockGroup.members[i]}`);
       fireEvent.mouseEnter(row);
-      expect(screen.getByTestId(`remove-button-${mockGroup.members[i]}`)).not.toBeNull();
-    }
-  })
-
-  test('can remove members', async () => {
-    // Simulate mouse enter event each row.
-    for (let i = 0; i < mockGroup.members.length; i++) {
-      const row = screen.getByTestId(`item-row-${mockGroup.members[i]}`);
-      fireEvent.mouseEnter(row);
-      const removeButton = screen.getByTestId(`remove-button-${mockGroup.members[i]}`)
-      act(() => removeButton.click());
-      expect(screen.queryByText(mockGroup.members[i])).toBeNull();
+      const removeCheckbox = screen.getByTestId(`checkbox-button-${mockGroup.members[i]}`).querySelector('input');
+      act(() => removeCheckbox!.click());
+      const removedItem = screen.getByTestId(`removed-item-${mockGroup.members[i]}`);
+      expect(removedItem).toHaveStyle('text-decoration: line-through');
     }
   })
 
