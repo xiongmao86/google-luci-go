@@ -16,6 +16,57 @@
       "message": "oh. one more thing, I took out the implementation using git index because I feel like it will gives use more maintenance burden for having 2 separate implementations. Also, the performance of the current implementation is quite nice. bundling a fully bootstrapped build recipe repo only takes 450ms.",
       "revId": "da5232fa21f948827b3c261c9a7daba49e0755b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0284c8_fa78d4be",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T20:25:48Z",
+      "side": 1,
+      "message": "imo this should have some integration tests? (ah I see tests at the top of stack)",
+      "revId": "da5232fa21f948827b3c261c9a7daba49e0755b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88458e2d_13c8f944",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T20:25:48Z",
+      "side": 1,
+      "message": "this seems unittestable?",
+      "revId": "da5232fa21f948827b3c261c9a7daba49e0755b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff92d359_f8b50989",
+        "filename": "recipes_py/bundle.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T20:25:48Z",
+      "side": 1,
+      "message": "this seems unittestable?",
+      "revId": "da5232fa21f948827b3c261c9a7daba49e0755b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
