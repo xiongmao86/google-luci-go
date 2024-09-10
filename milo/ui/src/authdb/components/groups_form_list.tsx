@@ -14,9 +14,9 @@
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import ClearIcon from '@mui/icons-material/Clear';
-import CancelIcon from '@mui/icons-material/Cancel';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import DoneIcon from '@mui/icons-material/Done';
+import Checkbox from '@mui/material/Checkbox';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -55,21 +55,27 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
     const [errorMessage, setErrorMessage] = useState<string>('');
-    const [removedItems, setRemovedItems] = useState<string[]>();
-    const [removedMessage, setRemovedMessage] = useState<string>('');
-
+    const [removedItems, setRemovedItems] = useState<string[]>([]);
+    const [checkedState, setCheckedState] = useState(
+      new Array(initialItems.length).fill(true)
+  );
+  
     useImperativeHandle(ref, () => ({
-      getItems: () => items,
+      getItems: () => {
+        return getCurrentItemList();
+      },
       setReadonly: () => {
         setAddingItem(false);
         setCurrentItem("");
+        // When form is reset, make sure all checkboxes are selected (as no items are removed).
+        setCheckedState(new Array(initialItems.length).fill(true))
       },
       changeItems: (items: string[]) => {
         setItems(items);
         setRemovedItems([]);
       },
       isChanged: () => {
-        return !(items.length === initialItems.length && items.every((val, index) => val === initialItems[index]));
+        return !(items.length === initialItems.length && items.every((val, index) => val === initialItems[index]) && removedItems?.length == 0);
       }
     }));
 
@@ -78,6 +84,14 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         setCurrentItem('');
         setErrorMessage('');
       }
+
+    // Returns item list with removed items taken away to be sent for update.
+    const getCurrentItemList = () => {
+      let updatedItems = items.filter(function(item) {
+        return removedItems.indexOf(item) < 0;
+      });
+      return updatedItems;
+    }
 
     const addToItems = () => {
       // Make sure item added is not a duplicate.
@@ -115,13 +129,8 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     }
 
     useEffect(() => {
-      // Every time removed items array is updated, also update message shown.
-      updateRemovedMessage();
-    }, [removedItems])
-
-    useEffect(() => {
       itemsChanged();
-    }, [items])
+    }, [items, removedItems])
 
     const isNewItem = (item: string) => {
       if (initialItems.includes(item)) {
@@ -130,22 +139,13 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       return true;
     }
 
-    const updateRemovedMessage = () => {
-      if (removedItems && removedItems.length > 0) {
-        let newRemovedMessage = 'Removed: ' + removedItems.join(', ');
-        setRemovedMessage(newRemovedMessage);
-      } else {
-        setRemovedMessage('');
-      }
-    }
-
     const removeFromItems = (index: number) => {
         // We only consider if initial items are removed.
         if (!isNewItem(items[index])) {
           setRemovedItems([...removedItems || [], items[index]]);
-          updateRemovedMessage();
+        } else {
+          setItems(items.filter((_, i) => i != index));
         }
-        setItems(items.filter((_, i) => i != index));
     }
 
     const submitItem = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -153,6 +153,30 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
           addToItems();
         }
       }
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+      if (!e.target!.checked) {
+        removeFromItems(Number(e.target.id));
+      } else {
+        reAddToItems(Number(e.target.id));
+      }
+      const updatedCheckedState = checkedState;
+      updatedCheckedState[index] = !updatedCheckedState[index]
+      setCheckedState(updatedCheckedState);
+    }
+
+    const reAddToItems = (index: number) => {
+      // Re-add an item that was removed previously (has to be an initial list item).
+      let indexItem = removedItems?.indexOf(items[index]);
+      setRemovedItems(removedItems!.filter((_, i) => i != indexItem));
+    }
+
+    const isRemovedItem = (item: string) => {
+      if (removedItems?.includes(item)) {
+        return true
+      }
+      return false
+    }
 
     return (
     <TableContainer data-testid='groups-form-list'>
@@ -166,12 +190,15 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       {items && items.map((item, index) =>
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-              <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
-                <CancelIcon/>
-              </IconButton>
+            <Checkbox sx={{pt: 0, pb: 0}} checked={checkedState[index]} data-testid={`checkbox-button-${item}`} id={`${index}`} onChange={(e) => {handleChange(e, index)}}/>
             {isNewItem(item)
             ? <Typography variant="body2" color="green">{item}</Typography>
-            : <Typography variant="body2">{item}</Typography>
+            : <>
+              {isRemovedItem(item)
+                ? <Typography variant="body2" color="red" style={{textDecoration:'line-through'}} data-testid={`removed-item-${item}`} id="removed-item">{item}</Typography>
+                : <Typography variant="body2">{item}</Typography>
+              }
+              </>
             }
           </TableCell>
         </TableRow>
@@ -201,13 +228,6 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
           </Button>
           </TableCell>
       </TableRow>
-      }
-      {(removedItems && removedItems.length > 0) &&
-        <TableRow>
-          <TableCell sx={{pt: 0, pb: 0}}>
-            <Typography variant="subtitle1" sx={{p: 0}}>{removedMessage}</Typography>
-          </TableCell>
-        </TableRow>
       }
       </TableBody>
     </Table>
