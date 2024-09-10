@@ -17,6 +17,7 @@ package tasks
 import (
 	"context"
 	"fmt"
+	"sort"
 	"testing"
 	"time"
 
@@ -97,6 +98,11 @@ func TestCancel(t *testing.T) {
 				fakeTaskQueue = append(fakeTaskQueue, fmt.Sprintf("buildbucket-notify-go:%s", taskID))
 			}
 
+			return nil
+		}
+
+		c.testEnqueueChildCancellation = func(_ context.Context, taskID string) error {
+			fakeTaskQueue = append(fakeTaskQueue, fmt.Sprintf("cancel-children-tasks-go:%s", taskID))
 			return nil
 		}
 
@@ -186,6 +192,79 @@ func TestCancel(t *testing.T) {
 				assert.Loosely(t, trr.Killing, should.Equal(true))
 				assert.Loosely(t, trs.State, should.Equal(apipb.TaskState_RUNNING))
 			})
+		})
+	})
+}
+
+func TestCancelChildren(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("TestCancelChildren", t, func(t *ftt.Test) {
+		ctx := memory.Use(context.Background())
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+
+		pID := "65aba3a3e6b99310"
+		pReqKey, err := model.TaskIDToRequestKey(ctx, pID)
+		assert.Loosely(t, err, should.BeNil)
+
+		var fakeTaskQueue []string
+		cc := &childCancellation{
+			parentID: pID,
+			testEnqueueBatchCancel: func(_ context.Context, tasks []string) error {
+				sort.Strings(tasks)
+				fakeTaskQueue = append(fakeTaskQueue, fmt.Sprintf("cancel-tasks-go:%q", tasks))
+				return nil
+			},
+		}
+
+		t.Run("task has no children", func(t *ftt.Test) {
+			assert.Loosely(t, cc.queryToCancel(ctx), should.BeNil)
+			assert.Loosely(t, fakeTaskQueue, should.HaveLength(0))
+		})
+
+		t.Run("task has no running children to cancel", func(t *ftt.Test) {
+			cID := "65aba3a3e6b99100"
+			cReqKey, err := model.TaskIDToRequestKey(ctx, cID)
+			assert.Loosely(t, err, should.BeNil)
+			childReq := &model.TaskRequest{
+				Key:          cReqKey,
+				ParentTaskID: datastore.NewIndexedNullable(model.RequestKeyToTaskID(pReqKey, model.AsRunResult)),
+			}
+			childRes := &model.TaskResultSummary{
+				Key: model.TaskResultSummaryKey(ctx, cReqKey),
+				TaskResultCommon: model.TaskResultCommon{
+					State: apipb.TaskState_COMPLETED,
+				},
+			}
+			assert.Loosely(t, datastore.Put(ctx, childReq, childRes), should.BeNil)
+			assert.Loosely(t, cc.queryToCancel(ctx), should.BeNil)
+			assert.Loosely(t, fakeTaskQueue, should.HaveLength(0))
+		})
+
+		t.Run("task has running children to cancel", func(t *ftt.Test) {
+			cIDs := []string{"65aba3a3e6b99100", "65aba3a3e6b99200", "65aba3a3e6b99300"}
+			for i, cID := range cIDs {
+				cReqKey, _ := model.TaskIDToRequestKey(ctx, cID)
+				childReq := &model.TaskRequest{
+					Key:          cReqKey,
+					ParentTaskID: datastore.NewIndexedNullable(model.RequestKeyToTaskID(pReqKey, model.AsRunResult)),
+				}
+				childRes := &model.TaskResultSummary{
+					Key: model.TaskResultSummaryKey(ctx, cReqKey),
+					TaskResultCommon: model.TaskResultCommon{
+						State: apipb.TaskState_RUNNING,
+					},
+				}
+				if i == 1 {
+					childRes.State = apipb.TaskState_COMPLETED
+				}
+				assert.Loosely(t, datastore.Put(ctx, childReq, childRes), should.BeNil)
+			}
+			assert.Loosely(t, cc.queryToCancel(ctx), should.BeNil)
+			assert.Loosely(t, fakeTaskQueue, should.HaveLength(1))
+			fmt.Println(fakeTaskQueue[0])
+			assert.Loosely(t, fakeTaskQueue[0], should.Equal(`cancel-tasks-go:["65aba3a3e6b99100" "65aba3a3e6b99300"]`))
 		})
 	})
 }
