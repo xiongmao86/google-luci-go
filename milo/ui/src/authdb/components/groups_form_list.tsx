@@ -17,6 +17,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import CancelIcon from '@mui/icons-material/Cancel';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import DoneIcon from '@mui/icons-material/Done';
+import Checkbox from '@mui/material/Checkbox';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -55,7 +56,8 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
     const [errorMessage, setErrorMessage] = useState<string>('');
-    const [removedItems, setRemovedItems] = useState<string[]>();
+    const [removedItems, setRemovedItems] = useState<string[]>([]);
+    const [addedItems, setAddedItems] = useState<string[]>();
     const [removedMessage, setRemovedMessage] = useState<string>('');
 
     useImperativeHandle(ref, () => ({
@@ -69,7 +71,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         setRemovedItems([]);
       },
       isChanged: () => {
-        return !(items.length === initialItems.length && items.every((val, index) => val === initialItems[index]));
+        return !(items.length === initialItems.length && items.every((val, index) => val === initialItems[index]) && removedItems?.length == 0);
       }
     }));
 
@@ -116,12 +118,12 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
 
     useEffect(() => {
       // Every time removed items array is updated, also update message shown.
-      updateRemovedMessage();
+      //updateRemovedMessage();
     }, [removedItems])
 
     useEffect(() => {
       itemsChanged();
-    }, [items])
+    }, [items, removedItems])
 
     const isNewItem = (item: string) => {
       if (initialItems.includes(item)) {
@@ -153,6 +155,37 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
           addToItems();
         }
       }
+      
+    const handleChange = (e: Event) => {
+      if (!e.target.checked) {
+        removeFromItems2(e.target.id as number);
+      } else {
+        addToItems2(e.target.id as number);
+      }
+    }
+    
+    const removeFromItems2 = (index: number) => {
+      if (!isNewItem(items[index])) {
+        setRemovedItems([...removedItems || [], items[index]]);
+      } else {
+        // This is a newly added item.
+        setItems(items.filter((_, i) => i != index));
+      }
+    }
+    
+    const addToItems2 = (index: number) => {
+      if (!isNewItem(items[index])) {
+        let indexItem = removedItems?.indexOf(items[index]);
+        setRemovedItems(removedItems!.filter((_, i) => i != indexItem));
+      }
+    }
+    
+    const isRemovedItem = (item: string) => {
+      if (removedItems?.includes(item)) {
+        return true
+      }
+      return false
+    }
 
     return (
     <TableContainer data-testid='groups-form-list'>
@@ -166,12 +199,15 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       {items && items.map((item, index) =>
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-              <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
-                <CancelIcon/>
-              </IconButton>
+              <Checkbox sx={{pt: 0, pb: 0}} defaultChecked data-testid={`remove-button-${item}`} id={`${index}`} onChange={handleChange}/>
             {isNewItem(item)
             ? <Typography variant="body2" color="green">{item}</Typography>
-            : <Typography variant="body2">{item}</Typography>
+            : <>
+              {isRemovedItem(item)
+                ? <Typography variant="body2" color="red" style={{textDecoration:'line-through'}}>{item}</Typography>
+                : <Typography variant="body2">{item}</Typography>
+              }
+              </>
             }
           </TableCell>
         </TableRow>
