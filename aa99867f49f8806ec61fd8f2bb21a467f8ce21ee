@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f4532c_47761799",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:06:57Z",
+      "side": 1,
+      "message": "also added this section. Even though it\u0027s not strictly related to pRPC queries.\n\nPTAL @mwarton@chromium.org @mdraz@google.com",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 42
+      },
+      "revId": "aa99867f49f8806ec61fd8f2bb21a467f8ce21ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
