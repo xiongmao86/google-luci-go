@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0068fb61_3dc0c879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-10T08:38:31Z",
+      "side": 1,
+      "message": "v1 code within https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/ui/rest_api.py;l\u003d1218",
+      "revId": "e7cbf3afbedc6f3a06037ac0ff28b1e13b528dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
