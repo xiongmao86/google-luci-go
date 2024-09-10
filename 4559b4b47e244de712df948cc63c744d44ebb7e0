@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc9f68f_86929185",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-10T01:01:44Z",
+      "side": 1,
+      "message": "enforcing a directory and a naming convention for files helps us keep the structure of the files and folders especially when we have occasional contributors to the UI. If the UI had a specific maintaining team then I would be fine with not enforcing a particular structure. But to aid users when they are building a feature, we should be probably recommend a particular structure and naming.",
+      "parentUuid": "2f91c9d2_b427d753",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7118bad_fec8ab24",
