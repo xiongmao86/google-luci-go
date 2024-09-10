@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da807ed_ffbe52cb",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2024-09-10T05:32:34Z",
+      "side": 1,
+      "message": "should this be 301 ?",
+      "range": {
+        "startLine": 170,
+        "startChar": 55,
+        "endLine": 170,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbea6841_8a18ccb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/services/frontend/main.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\t\t\thttp.Redirect(ctx.Writer, ctx.Request, target, http.StatusMovedPermanently)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c6caf95ae066124ee6a1a13b6c3774274f583a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
