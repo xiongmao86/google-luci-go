@@ -19,6 +19,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"testing"
 	"time"
 
@@ -949,6 +950,94 @@ func TestGroupsServer(t *testing.T) {
 				Members: []string{testUser2},
 				Globs:   []string{testGlob0, testGlob1},
 			}))
+		})
+	})
+
+	ftt.Run("Legacy membership check call", t, func(t *ftt.Test) {
+		srv := Server{
+			authGroupsProvider: &CachingGroupsProvider{},
+		}
+		ctx := memory.Use(context.Background())
+		assert.Loosely(t, datastore.Put(ctx,
+			&model.AuthGroup{
+				ID:      "group-a",
+				Parent:  model.RootKey(ctx),
+				Members: []string{"user:somebody@example.com"},
+			},
+			&model.AuthGroup{
+				ID:     "group-b",
+				Parent: model.RootKey(ctx),
+				Nested: []string{"group-a"},
+			},
+		), should.BeNil)
+		assert.Loosely(t, putRev(ctx, 123), should.BeNil)
+
+		t.Run("validates identity", func(t *ftt.Test) {
+			rw := httptest.NewRecorder()
+			rctx := &router.Context{
+				Request: (&http.Request{
+					URL: &url.URL{
+						RawQuery: "identity=somebody@example.com&groups=group-a",
+					},
+				}).WithContext(ctx),
+				Writer: rw,
+			}
+			err := srv.CheckLegacyMembership(rctx)
+			assert.Loosely(t, err, convey.Adapt(ShouldHaveGRPCStatus)(codes.InvalidArgument))
+		})
+
+		t.Run("validates groups", func(t *ftt.Test) {
+			rw := httptest.NewRecorder()
+			rctx := &router.Context{
+				Request: (&http.Request{
+					URL: &url.URL{
+						RawQuery: "identity=user:foo@bar.com&groups=",
+					},
+				}).WithContext(ctx),
+				Writer: rw,
+			}
+			err := srv.CheckLegacyMembership(rctx)
+			assert.Loosely(t, err, convey.Adapt(ShouldHaveGRPCStatus)(codes.InvalidArgument))
+		})
+
+		t.Run("not a member for unknown group", func(t *ftt.Test) {
+			rw := httptest.NewRecorder()
+			rctx := &router.Context{
+				Request: (&http.Request{
+					URL: &url.URL{
+						RawQuery: "identity=user:somebody@example.com&groups=c",
+					},
+				}).WithContext(ctx),
+				Writer: rw,
+			}
+			err := srv.CheckLegacyMembership(rctx)
+			assert.Loosely(t, err, should.BeNil)
+
+			expectedBlob, err := json.Marshal(map[string]bool{
+				"is_member": false,
+			})
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
+		})
+
+		t.Run("nested works", func(t *ftt.Test) {
+			rw := httptest.NewRecorder()
+			rctx := &router.Context{
+				Request: (&http.Request{
+					URL: &url.URL{
+						RawQuery: "identity=user:somebody@example.com&groups=group-b",
+					},
+				}).WithContext(ctx),
+				Writer: rw,
+			}
+			err := srv.CheckLegacyMembership(rctx)
+			assert.Loosely(t, err, should.BeNil)
+
+			expectedBlob, err := json.Marshal(map[string]bool{
+				"is_member": true,
+			})
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, rw.Body.Bytes(), should.Match(expectedBlob))
 		})
 	})
 

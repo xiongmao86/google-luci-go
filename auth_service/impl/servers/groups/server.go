@@ -18,6 +18,7 @@ package groups
 import (
 	"context"
 	"encoding/json"
+	"slices"
 	"strings"
 	"time"
 
@@ -25,6 +26,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -278,7 +281,8 @@ func (srv *Server) GetSubgraph(ctx context.Context, request *rpcpb.GetSubgraphRe
 	return subgraphProto, nil
 }
 
-func (s *Server) GetLegacyAuthGroup(ctx *router.Context) error {
+// GetLegacyAuthGroup serves the legacy REST API GET request for an AuthGroup.
+func (srv *Server) GetLegacyAuthGroup(ctx *router.Context) error {
 	c, _, w := ctx.Request.Context(), ctx.Request, ctx.Writer
 
 	// Catch-all params match includes the directory index (the leading "/"), so
@@ -333,6 +337,85 @@ func (s *Server) GetLegacyAuthGroup(ctx *router.Context) error {
 			ModifiedBy: group.ModifiedBy,
 			ModifiedTS: group.ModifiedTS.UnixMicro(),
 		},
+	})
+	if err != nil {
+		return errors.Annotate(err, "error marshalling JSON").Err()
+	}
+
+	if _, err = w.Write(blob); err != nil {
+		return errors.Annotate(err, "error writing JSON").Err()
+	}
+
+	return nil
+}
+
+// CheckLegacyMembership serves the legacy REST API GET request to check whether
+// a given identity is a member of any of the given groups.
+//
+// Example query:
+//
+//	"identity=user:someone@example.com&groups=group-a&groups=group-b"
+//
+// Example response:
+//
+//	{
+//	   "is_member": true
+//	}
+func (srv *Server) CheckLegacyMembership(ctx *router.Context) error {
+	c, r, w := ctx.Request.Context(), ctx.Request, ctx.Writer
+	params := r.URL.Query()
+
+	// Validate the identity param.
+	id := params.Get("identity")
+	if id == "" {
+		return status.Error(codes.InvalidArgument,
+			"\"identity\" query parameter is required")
+	}
+	if _, err := identity.MakeIdentity(id); err != nil {
+		return status.Errorf(codes.InvalidArgument,
+			"Invalid \"identity\" - %s", err)
+	}
+
+	// Get all groups params (there may be multiple).
+	rawNames, ok := params["groups"]
+	if !ok {
+		return status.Error(codes.InvalidArgument,
+			"\"groups\" query parameter is required")
+	}
+	toCheck := stringset.New(len(rawNames))
+	for _, name := range rawNames {
+		if name != "" {
+			toCheck.Add(name)
+		}
+	}
+	if len(toCheck) == 0 {
+		return status.Error(codes.InvalidArgument,
+			"must specify at least one group to check membership")
+	}
+
+	// Get all groups.
+	groups, err := srv.authGroupsProvider.GetAllAuthGroups(c)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to fetch groups: %s", err)
+	}
+	// Build graph from groups.
+	groupsGraph := graph.NewGraph(groups)
+
+	isMember := false
+	for group := range toCheck {
+		expanded, err := groupsGraph.GetExpandedGroup(group)
+		if err != nil {
+			// Treat errors as not having membership.
+			continue
+		}
+		if slices.Contains(expanded.Members, id) {
+			isMember = true
+			break
+		}
+	}
+
+	blob, err := json.Marshal(map[string]bool{
+		"is_member": isMember,
 	})
 	if err != nil {
 		return errors.Annotate(err, "error marshalling JSON").Err()
