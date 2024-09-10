@@ -122,6 +122,7 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
         linkedBugs.length > 0 ? ' OR ' : ''
       }${linkedBugs.map((b) => 'id:' + b).join(' OR ')}`,
       orderBy: 'priority',
+      pageSize: 50,
     },
     {
       refetchInterval: 60000,
