@@ -1,5 +1,7 @@
 # Make pRPC Queries
 
+Self link: [go/luci-ui-rpc-tutorial](http://go/luci-ui-rpc-tutorial)
+
 `usePrpcServiceClient` from `@/common/hooks/prpc_query` provides an integration
 solution for making pRPC queries.
 
