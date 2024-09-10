@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fb38d9_1dd25811",
+        "filename": "luciexe/build/properties/instantiate.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T23:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a6648b_3bfa4d7c",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e50de0_2b148953",
@@ -72,6 +96,48 @@
       "writtenOn": "2024-09-10T08:19:26Z",
       "side": 1,
       "message": "nit: assuming the cost of looping over r.regs is neglectable. maybe move output handling into a dedicated loop altogether immediately after `s :\u003d \u0026State{...}` and check `input !\u003d nil` once after that. IMO that is a little bit more readable (seperating output handling and then skipping input handling if it\u0027s nil).",
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977a2c57_6cd15cf7",
+        "filename": "luciexe/build/properties/instantiate.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T23:41:24Z",
+      "side": 1,
+      "message": "Done - moved all input parsing code to its own method as well to make this even clearer.",
+      "parentUuid": "b1e50de0_2b148953",
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a25ed72_3081f606",
+        "filename": "luciexe/build/properties/register_impl.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T23:41:24Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix luciexe/build/properties` to fix this.\n\nDone",
+      "parentUuid": "98dcbc5f_b6153a29",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
       "revId": "5c9488506144e5898916dd507c140c7172f685aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "126a1576_4b053d6a",
+        "filename": "luciexe/build/properties/register_impl.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T23:41:24Z",
+      "side": 1,
+      "message": "done - and I realized that this was missing significant test coverage and actually had a few bugs. Added a test explicitly for getVisibleFields.",
+      "parentUuid": "a4bcf9ab_f68c6767",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074a1814_bcaf8c41",
@@ -113,6 +203,24 @@
       "writtenOn": "2024-09-10T08:19:26Z",
       "side": 1,
       "message": "IIUC an anonymous field with json tag will appear twice? First as an independent field (because hasExplicitName) then from VisibleFields. Is that the expected behavior?",
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd3dad6_8a6a77a0",
+        "filename": "luciexe/build/properties/register_json.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T23:41:24Z",
+      "side": 1,
+      "message": "This was all missing a bunch of test coverage - it turns out that the json name algorithm is quite complicated, so I had to make a tiny fork of it :/... it\u0027s correct in the latest patchset though.",
+      "parentUuid": "074a1814_bcaf8c41",
       "revId": "5c9488506144e5898916dd507c140c7172f685aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +296,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "108d6224_5bdc6732",
+        "filename": "luciexe/build/properties/registered_property.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T23:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684c32c7_cfca431e",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae39623f_1a68d127",
@@ -235,6 +367,30 @@
           ]
         }
       ],
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78300c9_2a9088e9",
+        "filename": "luciexe/build/properties/registry.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-10T23:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae39623f_1a68d127",
+      "range": {
+        "startLine": 52,
+        "startChar": 59,
+        "endLine": 53,
+        "endChar": 9
+      },
       "revId": "5c9488506144e5898916dd507c140c7172f685aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
