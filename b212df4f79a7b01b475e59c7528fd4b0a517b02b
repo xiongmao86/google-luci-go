@@ -103,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "069e497c_d9df445e",
+        "filename": "luciexe/build/properties/doc.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-10T00:38:19Z",
+      "side": 1,
+      "message": "What I tried to say here: this package supporting parsing(reading) input properties and serializing output properties after it\u0027s updated. But \"manipulating the input and output properties\" may confuse users that they could also e.g. updating input properties.",
+      "parentUuid": "cbd28d5b_205954d1",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c05c7186_d7a5fb1e",
         "filename": "luciexe/build/properties/register.go",
         "patchSetId": 10
@@ -231,6 +255,30 @@
       "side": 1,
       "message": "Assuming I understand the question correctly (a big assumption 😄) - the way I\u0027ve set this up, all types have the same rules for field visibility, regardless of any options passed in, so I don\u0027t think there can be a conflict.\n\nSo, for protos, this means that the field:\n\n```proto\n  string some_field \u003d 1 [json_name \u003d \"blarf\"];\n```\n\nwill actually reserve both names:\n  * someField\n  * blarf\n\n(and similarly without the json_name annotation, it would reserve someField and some_field).\n  \nBecause jsonproto.Unmarshal will accept both spellings, regardless of the options you give it.\n  \nGo structs just reserve the exact name that encoding/json would use.\n\nThe top level proto will only be decoded from the Struct after all other registered property namespaces have cleared those keys from the Struct. At that point, IgnoreUnknownFields takes place on the remainder.\n\nSo, consider this:\n\n```go\ntype topS struct {\n  A int    `json:\"a\"`\n  B string `json:\"b\"`\n}\n\ntype middleS struct {\n  A int `json:\"a\"`\n}\n\nr :\u003d Registry{}\n\ntop :\u003d MustRegister[*topS](\u0026r, \"\")\nmid :\u003d MustRegister[*middleS](\u0026r, \"mid\")\n\n// no conflict - top does not contain \"mid\"\n\nstate, _ :\u003d r.Instantiate({  // python syntax :)\n  \"a\": 100,\n  \"mid\": {\"a\": 200},\n  \"blarg\": \"hi\",\n})\n\ntop.InitialValue(state) \u003d\u003e {\"a\": 100}\nmid.InitialValue(state) \u003d\u003e {\"a\": 200}\n// blarg was ignored when parsing top\n```\n\nHOWEVER - I just realized that visibleFields should return the empty set when the proto type is structpb.Struct - that is, it can absorb ALL keys, and NOTHING should be indicated as conflict. If you set a *Struct at the top value, you will just get \u0027everything else\u0027.",
       "parentUuid": "8169cf81_0d5f7ee5",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73790778_9de6b1b0",
+        "filename": "luciexe/build/properties/register.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-10T00:38:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49c7f93e_757fe06f",
       "range": {
         "startLine": 69,
         "startChar": 11,
@@ -776,6 +824,30 @@
       "side": 1,
       "message": "They are independent - added comment.",
       "parentUuid": "c5521a30_37ef8e85",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "b212df4f79a7b01b475e59c7528fd4b0a517b02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ea6318_541b7e67",
+        "filename": "luciexe/build/properties/state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-10T00:38:19Z",
+      "side": 1,
+      "message": "To follow-up on this, if a user instantiated multiple output properties and made different changes in different states, how would they be merged when luciexe gets them?",
+      "parentUuid": "20162ade_456118bc",
       "range": {
         "startLine": 30,
         "startChar": 0,
