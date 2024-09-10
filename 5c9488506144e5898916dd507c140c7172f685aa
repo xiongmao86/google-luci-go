@@ -61,6 +61,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1e50de0_2b148953",
+        "filename": "luciexe/build/properties/instantiate.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-09-10T08:19:26Z",
+      "side": 1,
+      "message": "nit: assuming the cost of looping over r.regs is neglectable. maybe move output handling into a dedicated loop altogether immediately after `s :\u003d \u0026State{...}` and check `input !\u003d nil` once after that. IMO that is a little bit more readable (seperating output handling and then skipping input handling if it\u0027s nil).",
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4bcf9ab_f68c6767",
         "filename": "luciexe/build/properties/register_impl.go",
         "patchSetId": 18
@@ -79,6 +96,23 @@
         "endLine": 43,
         "endChar": 0
       },
+      "revId": "5c9488506144e5898916dd507c140c7172f685aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074a1814_bcaf8c41",
+        "filename": "luciexe/build/properties/register_json.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-09-10T08:19:26Z",
+      "side": 1,
+      "message": "IIUC an anonymous field with json tag will appear twice? First as an independent field (because hasExplicitName) then from VisibleFields. Is that the expected behavior?",
       "revId": "5c9488506144e5898916dd507c140c7172f685aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
