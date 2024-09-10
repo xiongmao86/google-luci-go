@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f91c9d2_b427d753",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "I\u0027m not very interested in enforcing a directory structure onto others.\nI think this matters very little. `@/*/hooks/prpc_clients.ts` merely host simple utility hooks that save you from specifying the host/client combination.\n\nFeel free to add a section about directory structure if you prefer enforcing that.",
+      "parentUuid": "2b21fbc8_8097825a",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7118bad_fec8ab24",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-09T06:35:19Z",
       "side": 1,
       "message": "probably just normal points, there is no need to link them with an and, so perhaps:\n\nIt provides the following:\n\n1.\n2.\n3.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9459beb2_59e22bba",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7118bad_fec8ab24",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff604c55_9d13cd51",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9862bf74_a9ce4cd7",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "920c093c_850e7118",
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffa3b35_c221b831",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920c093c_850e7118",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4af229f_df3f76ea",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-09-09T06:35:19Z",
       "side": 1,
       "message": "we should also mention that there are common clients and that they should be included in the common directory.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c73508c_eba919bd",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4af229f_df3f76ea",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e5488f_22127ec0",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6e3422c_285ae5ee",
+      "range": {
+        "startLine": 34,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 76
+      },
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e82e65f5_6d15ea68",
@@ -140,6 +254,24 @@
       "writtenOn": "2024-09-09T06:35:19Z",
       "side": 1,
       "message": "same not here about the \"and\" bullet points",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fb18c2_27067b58",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e82e65f5_6d15ea68",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6a0f09_4bdd736a",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f54100f6_0dbd4e12",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c025ce5_dc3364aa",
@@ -174,6 +324,24 @@
       "writtenOn": "2024-09-09T06:35:19Z",
       "side": 1,
       "message": "nit: a link to react query options would be good here.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf203ada_d82d95e7",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c025ce5_dc3364aa",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +380,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5702a42d_91fbf9df",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "yes. it\u0027s inferred automatcially. But the inferred type is not perfect. For example, we may know that `build.builder` is always defined. But the type generated from the proto message marks `build.builder` as nullable.\nThis is just a good place to bake in some type knowledge not expressible in the proto file. Added some explanation to the doc.",
+      "parentUuid": "1cf575f5_2e36706e",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15084646_2cda45a1",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Added an example. It saves you from having to do type casting elsewhere.",
+      "parentUuid": "79a2bf5a_1384fefa",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35cb4f2d_1557ac51",
@@ -225,6 +429,24 @@
       "writtenOn": "2024-09-09T06:35:19Z",
       "side": 1,
       "message": "useInfiniteQuery is one way of doing this but we should also mention that you can do it using useQuery with `keepPreviousData`. https://tanstack.com/query/v4/docs/framework/react/guides/paginated-queries\n\nA link to the pages might explain to people what they need to know if they want to understand more.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a49ab27_4c80a90f",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35cb4f2d_1557ac51",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -252,6 +474,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c116266_5ebfd3fe",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Added more explanation.",
+      "parentUuid": "eeb19276_f06910e9",
+      "range": {
+        "startLine": 109,
+        "startChar": 18,
+        "endLine": 109,
+        "endChar": 36
+      },
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e39346b3_e34cc7c9",
@@ -265,6 +511,24 @@
       "writtenOn": "2024-09-09T06:35:19Z",
       "side": 1,
       "message": "this part would need more expansion as it is not quite obvious to someone unfamiliar with the idea of different instances existing. It should probably give an example that multiple components using `useBatchedBuildsClient` are creating different clients, and that if it is required to batch requests you may want to move the client creation to a parent or a context.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210af76a_13dae287",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Added more explanation.",
+      "parentUuid": "e39346b3_e34cc7c9",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -286,6 +550,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0725edf1_7439f836",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "added more explanation. It has more to do with JS event cycle than React\u0027s rendering cycle. Reworded and provided a link to JS event cycle.",
+      "parentUuid": "f85180b5_4d4e3e5d",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b5068d_28ea2a52",
@@ -299,6 +581,24 @@
       "writtenOn": "2024-09-09T06:35:19Z",
       "side": 1,
       "message": "we should mention whether we allow headers override or not and weather users need to be careful when overriding headers.",
+      "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef4bcbc_67aa2238",
+        "filename": "milo/ui/guides/make_prpc_queries.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-10T00:04:47Z",
+      "side": 1,
+      "message": "Critical headers are not allowed to be overwritten. Added to the doc.",
+      "parentUuid": "b6b5068d_28ea2a52",
       "revId": "4559b4b47e244de712df948cc63c744d44ebb7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
