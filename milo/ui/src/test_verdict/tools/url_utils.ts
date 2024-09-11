@@ -39,3 +39,16 @@ export function getRegressionDetailsURLPath({
 
   return `/ui/labs/p/${project}/regressions/details?${searchParams}`;
 }
+
+export function getBlamelistUrl(
+  tvb: ParsedTestVariantBranchName,
+  commitPosition: string,
+) {
+  return (
+    `/ui/labs/p/${encodeURIComponent(tvb.project)}` +
+    `/tests/${encodeURIComponent(tvb.testId)}` +
+    `/variants/${tvb.variantHash}` +
+    `/refs/${tvb.refHash}` +
+    `/blamelist#CP-${commitPosition}`
+  );
+}
