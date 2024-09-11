@@ -16,6 +16,24 @@
       "message": "When a new member is added, I think the checkbox next to that should be ticked. See \nhttps://screenshot.googleplex.com/C42YiPjGdqcmMTd\n\nThere are now a lot of states to keep track of here, being:\n* array of current items;\n* array of checked/not checked; and\n* array of removed items.\n\nMaybe a refactor of the data structure to represent this might be best?",
       "revId": "df729306043e0d186f4969be691a2005d5c826af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8ec724_90066ab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-11T05:56:11Z",
+      "side": 1,
+      "message": "yep on second thought can just use the check boxes to know which are removed. changed now",
+      "parentUuid": "230e585d_aa6ee19d",
+      "revId": "df729306043e0d186f4969be691a2005d5c826af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
