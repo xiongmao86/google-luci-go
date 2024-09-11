@@ -54,6 +54,8 @@ func (a *AuthDBProvider) GetAuthDB(ctx context.Context) (db authdb.DB, err error
 		span.End()
 	}()
 
+	logging.Debugf(ctx, "GetAuthDB was called!")
+
 	// Grab the latest AuthDB revision number in the datastore.
 	latestState, err := model.GetReplicationState(ctx)
 	if err != nil {
