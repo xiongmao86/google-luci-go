@@ -14,9 +14,9 @@
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import ClearIcon from '@mui/icons-material/Clear';
-import CancelIcon from '@mui/icons-material/Cancel';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import DoneIcon from '@mui/icons-material/Done';
+import Checkbox from '@mui/material/Checkbox';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -55,21 +55,25 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
     const [errorMessage, setErrorMessage] = useState<string>('');
-    const [removedItems, setRemovedItems] = useState<string[]>();
-    const [removedMessage, setRemovedMessage] = useState<string>('');
+    const [checkedState, setCheckedState] = useState(
+      new Array(initialItems.length).fill(true)
+  );
 
     useImperativeHandle(ref, () => ({
-      getItems: () => items,
+      getItems: () => {
+        return getCurrentItemList();
+      },
       setReadonly: () => {
         setAddingItem(false);
         setCurrentItem("");
+        // When form is reset, make sure all checkboxes are selected (as no items are removed).
+        setCheckedState(new Array(initialItems.length).fill(true))
       },
       changeItems: (items: string[]) => {
         setItems(items);
-        setRemovedItems([]);
       },
       isChanged: () => {
-        return !(items.length === initialItems.length && items.every((val, index) => val === initialItems[index]));
+        return !(items.length === initialItems.length && items.every((val, index) => val === initialItems[index]) && checkedState.every((item) => item === true));
       }
     }));
 
@@ -78,6 +82,16 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         setCurrentItem('');
         setErrorMessage('');
       }
+
+    // Returns item list with removed items taken away to be sent for update.
+    const getCurrentItemList = () => {
+      const updatedItems = items;
+      for (let i = items.length -1; i >= 0; i--)
+        if (!checkedState[i]) {
+          updatedItems.splice(i, 1)
+        }
+      return updatedItems;
+    }
 
     const addToItems = () => {
       // Make sure item added is not a duplicate.
@@ -104,24 +118,16 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         }
       }
       if (currentItem) {
-        // If we re-add a previously removed member, delete it from removed items array.
-        if (removedItems) {
-          let newRemovedItems = removedItems.filter(item => item !== currentItem);
-          setRemovedItems(newRemovedItems);
-        }
+        const updatedCheckedState = [...checkedState, true];
+        setCheckedState(updatedCheckedState);
         setItems([...items, currentItem]);
         resetTextfield()
       }
     }
 
     useEffect(() => {
-      // Every time removed items array is updated, also update message shown.
-      updateRemovedMessage();
-    }, [removedItems])
-
-    useEffect(() => {
       itemsChanged();
-    }, [items])
+    }, [items, checkedState])
 
     const isNewItem = (item: string) => {
       if (initialItems.includes(item)) {
@@ -130,29 +136,23 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       return true;
     }
 
-    const updateRemovedMessage = () => {
-      if (removedItems && removedItems.length > 0) {
-        let newRemovedMessage = 'Removed: ' + removedItems.join(', ');
-        setRemovedMessage(newRemovedMessage);
-      } else {
-        setRemovedMessage('');
-      }
-    }
-
-    const removeFromItems = (index: number) => {
-        // We only consider if initial items are removed.
-        if (!isNewItem(items[index])) {
-          setRemovedItems([...removedItems || [], items[index]]);
-          updateRemovedMessage();
-        }
-        setItems(items.filter((_, i) => i != index));
-    }
-
     const submitItem = (e: React.KeyboardEvent<HTMLDivElement>) => {
         if (e.key == 'Enter') {
           addToItems();
         }
       }
+
+    const handleChange = (index: number) => {
+      const updatedCheckedState = [...checkedState];
+      // This is a new item, so just remove.
+      if (index >= initialItems.length) {
+        setItems(items.filter((_, i) => i != index));
+        updatedCheckedState.splice(index, 1)
+      } else {
+        updatedCheckedState[index] = !updatedCheckedState[index]
+      }
+      setCheckedState(updatedCheckedState);
+    }
 
     return (
     <TableContainer data-testid='groups-form-list'>
@@ -166,12 +166,15 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       {items && items.map((item, index) =>
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-              <IconButton className='remove-icon' color='error' sx={{p: 0, ml: 0.5, mr: 0.5}} onClick={() => removeFromItems(index as number)} data-testid={`remove-button-${item}`}>
-                <CancelIcon/>
-              </IconButton>
+            <Checkbox sx={{pt: 0, pb: 0}} checked={checkedState[index]} data-testid={`checkbox-button-${item}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
             {isNewItem(item)
             ? <Typography variant="body2" color="green">{item}</Typography>
-            : <Typography variant="body2">{item}</Typography>
+            : <>
+              {(!checkedState[index])
+                ? <Typography variant="body2" color="red" style={{textDecoration:'line-through'}} data-testid={`removed-item-${item}`} id="removed-item">{item}</Typography>
+                : <Typography variant="body2">{item}</Typography>
+              }
+              </>
             }
           </TableCell>
         </TableRow>
@@ -201,13 +204,6 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
           </Button>
           </TableCell>
       </TableRow>
-      }
-      {(removedItems && removedItems.length > 0) &&
-        <TableRow>
-          <TableCell sx={{pt: 0, pb: 0}}>
-            <Typography variant="subtitle1" sx={{p: 0}}>{removedMessage}</Typography>
-          </TableCell>
-        </TableRow>
       }
       </TableBody>
     </Table>
