@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "09e347a6_9570f40f",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-11T05:07:44Z",
+      "side": 1,
+      "message": "Obsolete - now using `authdb.IsMember` and returning the error through.",
+      "parentUuid": "9e795c99_e390c729",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 44
+      },
+      "revId": "e7cbf3afbedc6f3a06037ac0ff28b1e13b528dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ae75726_9ac9ba07",
         "filename": "auth_service/impl/servers/groups/server.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-10T22:48:52Z",
       "side": 1,
       "message": "nit: maybe new encoder is nicer ?",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "e7cbf3afbedc6f3a06037ac0ff28b1e13b528dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bd48e3_d4588643",
+        "filename": "auth_service/impl/servers/groups/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-11T05:07:44Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4ae75726_9ac9ba07",
       "range": {
         "startLine": 417,
         "startChar": 0,

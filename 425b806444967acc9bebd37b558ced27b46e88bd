@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18211355_1fa06af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-11T05:07:44Z",
+      "side": 1,
+      "message": "I refactored to use `authdb.DB.IsMember` - this means if the identity satisfies any of the `glob` patterns in the groups, `is_member` will now correctly be `true`.",
+      "revId": "425b806444967acc9bebd37b558ced27b46e88bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
