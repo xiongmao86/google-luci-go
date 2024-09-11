@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aa72187_71f32a45",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_pager/regression_pager_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-11T00:23:55Z",
+      "side": 1,
+      "message": "it\u0027s probably better to normalize the timestamp to start of week here.\notherwise, it\u0027s possible to pass invalid week as an URL search param.",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "dc1a20db6d313ee763938c9e83bffa0000889b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "862241d2_f3553f60",
         "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_pager/regression_pager_utils.ts",
         "patchSetId": 3
@@ -42,6 +65,29 @@
         "startChar": 3,
         "endLine": 28,
         "endChar": 17
+      },
+      "revId": "dc1a20db6d313ee763938c9e83bffa0000889b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77994b43_593ad38d",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_pager/regression_pager_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-11T00:23:55Z",
+      "side": 1,
+      "message": "Optional:\nthe default value is not a constant. I think this might be confusing.\nMaybe just unconditionally set `wk`.\n\nThis also makes it easier to share a stable link that points to the current week.\n\nOn the UI side, we can have an explicit option to select \"current week\". (i.e. Users can either pin the page URL to the current week, or they can make the page URL obtain the latest week whenever visited). But this is for another CL.",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 58
       },
       "revId": "dc1a20db6d313ee763938c9e83bffa0000889b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
