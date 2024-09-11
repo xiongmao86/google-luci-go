@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79d4f02_610e3bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T23:12:23Z",
+      "side": 1,
+      "message": "PTAL. This is a bit messy but will significantly simplify once we confirm its safe to switch to `authenticateBot`.",
+      "revId": "9f7e48b08c4759755357cce4d61c8baffe42a5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
