@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d07516_bb7a05f3",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-11T07:55:04Z",
+      "side": 1,
+      "message": "Is there a way to redirect here without visiting the actual page?",
+      "revId": "be22ab249df2cfc38cad14e7233d63da4b83197f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
