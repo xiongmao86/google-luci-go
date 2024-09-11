@@ -16,6 +16,24 @@
       "message": "Is there a way to redirect here without visiting the actual page?",
       "revId": "be22ab249df2cfc38cad14e7233d63da4b83197f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a428db_679d7756",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-11T21:17:33Z",
+      "side": 1,
+      "message": "We can add a redirection rule in the service worker.\nIn `@/sw/root_sw` or `@/sw/ui_sw`.\n\nBut the benefit will be very marginal. \n* It only works for the initial navigation. so this redirection rule is still needed.\n* react-router based redirection is pretty fast. Comparing to landing on the page directly, we only need to load one more tiny module and do a JS based URL rewrite.\n\nI think the current solution is good enough, especially that the redirection is temporary and we plan to drop it entirely soon.",
+      "parentUuid": "87d07516_bb7a05f3",
+      "revId": "be22ab249df2cfc38cad14e7233d63da4b83197f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
