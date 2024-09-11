@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34041c0_7845252f",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-11T07:52:02Z",
+      "side": 1,
+      "message": "Won\u0027t this have the problem of being misaligned from the actual regression if changepoint analysis hasn\u0027t created a new segment?",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 32
+      },
+      "revId": "043fc7573e5139aa996b4d8d71185795863a823e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
