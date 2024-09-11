@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26781b04_bf49d494",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-11T04:45:39Z",
+      "side": 1,
+      "message": "Is it better to use tracing here ?  \neg. \n\n```\nctx, s :\u003d tracing.Start(ctx, \"go.chromium.org/luci/bisection/server.BatchGetTestAnalyses\",\n\t\tattribute.String(\"test_id\", testID),\n\t\t...\n\t)\n\n```",
+      "revId": "8b8c743dc998c83da1be944090cd7c06744c1a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
