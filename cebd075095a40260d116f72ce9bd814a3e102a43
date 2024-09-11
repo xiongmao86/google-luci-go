@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0cb645d_2afe8320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T19:23:56Z",
+      "side": 1,
+      "message": "PTAL. This is translation of logic in https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/server/bot_auth.py;l\u003d33?q\u003dbot_auth.py\u0026ss\u003dchromium",
+      "revId": "cebd075095a40260d116f72ce9bd814a3e102a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
