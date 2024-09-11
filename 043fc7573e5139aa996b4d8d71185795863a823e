@@ -22,6 +22,30 @@
       },
       "revId": "043fc7573e5139aa996b4d8d71185795863a823e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4fb01d_7fbb7e64",
+        "filename": "milo/ui/src/monitoring/components/reason_section/reason_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-11T21:25:56Z",
+      "side": 1,
+      "message": "Do you mean when `test.regression_end_position \u003d\u003d\u003d test.regression_start_position`?\n\nThe `blamelistUrl` is not displayed in that case.\nBut I updated the URL computation for the sake of correctness.",
+      "parentUuid": "e34041c0_7845252f",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 32
+      },
+      "revId": "043fc7573e5139aa996b4d8d71185795863a823e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
