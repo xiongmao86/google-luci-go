@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34db343c_59776c05",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d89e853_9b8d910c",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e44dd77_0bb7fe8b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-11T20:53:33Z",
       "side": 1,
       "message": "Related to my comment about checking Killing below. These should be updated only if something really happened. Repeatedly calling Cancel for already canceling task should not modify anything.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c36ec47_db0b060c",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e44dd77_0bb7fe8b",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17279268_2fd4fa2e",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4a1ba5_4c50a2c6",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 40
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dedaa67f_85d95653",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-11T20:53:33Z",
       "side": 1,
       "message": "`*model.TaskResultSummary`",
+      "range": {
+        "startLine": 273,
+        "startChar": 17,
+        "endLine": 273,
+        "endChar": 20
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "014aef57_00c91c54",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dedaa67f_85d95653",
       "range": {
         "startLine": 273,
         "startChar": 17,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2223fb_ae6bcd98",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ad4705_1108da80",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 41
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "163335bc_a8fa4ffe",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-09-11T20:53:33Z",
       "side": 1,
       "message": "We should eventually just put this into TaskResultSummary and use a normal query...",
+      "range": {
+        "startLine": 306,
+        "startChar": 44,
+        "endLine": 306,
+        "endChar": 58
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d011e3_26e1fccb",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Add a TODO for now.",
+      "parentUuid": "163335bc_a8fa4ffe",
       "range": {
         "startLine": 306,
         "startChar": 44,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4dffbc_ad53ce5a",
+        "filename": "swarming/server/tasks/cancel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954d095d_2363cefb",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed414cc_43fbd7a2",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92657533_22110dc1",
+        "filename": "swarming/server/tasks/defs/gen.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a bit weird... But I\u0027ll follow the pattern.",
+      "parentUuid": "aed414cc_43fbd7a2",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7859552a_c9ff8515",
@@ -198,6 +390,30 @@
       "writtenOn": "2024-09-11T20:53:33Z",
       "side": 1,
       "message": "it isn\u0027t",
+      "range": {
+        "startLine": 45,
+        "startChar": 16,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdb4448_bee66da0",
+        "filename": "swarming/server/tasks/tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-11T21:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7859552a_c9ff8515",
       "range": {
         "startLine": 45,
         "startChar": 16,
