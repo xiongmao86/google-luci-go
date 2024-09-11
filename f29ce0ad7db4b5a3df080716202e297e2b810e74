@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d89e853_9b8d910c",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "\"get\" is most often meaningless prefix, just \"batchSize\"\nsee also https://google.github.io/styleguide/go/decisions.html#getters",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e44dd77_0bb7fe8b",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "Related to my comment about checking Killing below. These should be updated only if something really happened. Repeatedly calling Cancel for already canceling task should not modify anything.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4a1ba5_4c50a2c6",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "I think this should be skipped if `trr.Killing` was already true. Otherwise repeatedly calling Cancel will produce duplicate TQ tasks.",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 40
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dedaa67f_85d95653",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "`*model.TaskResultSummary`",
+      "range": {
+        "startLine": 273,
+        "startChar": 17,
+        "endLine": 273,
+        "endChar": 20
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ad4705_1108da80",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "IMO this is errorprone and it is clearer to do something like:\n\n```\nfor len(toGet) !\u003d 0 {\n  var batch []...\n  size :\u003d min(batchSize, len(toGet))\n  batch, toGet \u003d toGet[:size], toGet[size:]\n  ...\n}\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 41
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163335bc_a8fa4ffe",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "We should eventually just put this into TaskResultSummary and use a normal query...",
+      "range": {
+        "startLine": 306,
+        "startChar": 44,
+        "endLine": 306,
+        "endChar": 58
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954d095d_2363cefb",
+        "filename": "swarming/server/tasks/cancel_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "This has danger to cause flakiness since it mutates the global variable in a parallel test. Instead make batch size be a field of `cc`.",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed414cc_43fbd7a2",
+        "filename": "swarming/server/tasks/defs/gen.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "The existing pattern would be to to call this Go package \"taskspb\" and call the proto package \"swarming.tasks.tasks\" (which is kind of odd...):\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/bq/taskspb/bq.proto\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/notifications/taskspb/notifications.proto",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7859552a_c9ff8515",
+        "filename": "swarming/server/tasks/tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-11T20:53:33Z",
+      "side": 1,
+      "message": "it isn\u0027t",
+      "range": {
+        "startLine": 45,
+        "startChar": 16,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "f29ce0ad7db4b5a3df080716202e297e2b810e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
