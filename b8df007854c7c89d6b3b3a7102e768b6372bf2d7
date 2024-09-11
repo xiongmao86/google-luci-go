@@ -16,6 +16,24 @@
       "message": "DEMO:https://16670-bacbc45-tainted-beining-pageregre-dot-luci-milo-dev.appspot.com/ui/labs/p/chromium/regressions",
       "revId": "b8df007854c7c89d6b3b3a7102e768b6372bf2d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124dcc53_25ae177c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-11T00:17:04Z",
+      "side": 1,
+      "message": "Looks really nice!",
+      "parentUuid": "31a2ce43_f1ab7ce1",
+      "revId": "b8df007854c7c89d6b3b3a7102e768b6372bf2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

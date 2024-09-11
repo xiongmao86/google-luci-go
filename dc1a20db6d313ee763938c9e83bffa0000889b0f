@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8752d91e_77da1a6e",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_pager/regression_pager.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-11T00:17:04Z",
+      "side": 1,
+      "message": "nit: optional: maybe `local`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "dc1a20db6d313ee763938c9e83bffa0000889b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862241d2_f3553f60",
+        "filename": "milo/ui/src/test_verdict/pages/recent_regressions_page/regression_pager/regression_pager_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-11T00:17:04Z",
+      "side": 1,
+      "message": "nit: Do not export outside of regression_pager.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "dc1a20db6d313ee763938c9e83bffa0000889b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
