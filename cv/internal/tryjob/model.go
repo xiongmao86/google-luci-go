@@ -310,3 +310,23 @@ func (cp CLPatchset) Parse() (common.CLID, int32, error) {
 		return 0, 0, errors.Reason("unsupported version %d", ver).Err()
 	}
 }
+
+// LaunchResult models the result for launching a Tryjob.
+type LaunchResult struct {
+	// Err is the error encountered when launching a Tryjob.
+	//
+	// The rest of the field in this struct should NOT be populated when
+	// Err is set.
+	Err error
+
+	// ExternalID is the ID in the external system when the Tryjob is successfully
+	// launched.
+	ExternalID ExternalID
+	// Status is the Tryjob status when the Tryjob is successfully launched.
+	Status Status
+	// Result is the Tryjob result when the Tryjob is successfully launched.
+	//
+	// Note that only a small portion of fields would be populated in the Result
+	// when the Tryjob is just launched.
+	Result *Result
+}
