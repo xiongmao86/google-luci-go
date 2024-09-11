@@ -16,6 +16,24 @@
       "message": "Is it better to use tracing here ?  \neg. \n\n```\nctx, s :\u003d tracing.Start(ctx, \"go.chromium.org/luci/bisection/server.BatchGetTestAnalyses\",\n\t\tattribute.String(\"test_id\", testID),\n\t\t...\n\t)\n\n```",
       "revId": "8b8c743dc998c83da1be944090cd7c06744c1a76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3690522_67bc81a0",
+        "filename": "bisection/server/analyses.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-11T05:02:29Z",
+      "side": 1,
+      "message": "Yeah, the reason I added log instead of tracing is that tracing does not capture all the requests (it just capture some sample - I think around 0.1 QPS). In fact, we have traces of some BatchGetTestAnalyses requests, but none of them are high latency.",
+      "parentUuid": "26781b04_bf49d494",
+      "revId": "8b8c743dc998c83da1be944090cd7c06744c1a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
