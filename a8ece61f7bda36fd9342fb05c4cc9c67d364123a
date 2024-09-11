@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc1595e_ac38939b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-11T23:16:00Z",
+      "side": 1,
+      "message": "PTAL. Chatted w/ gregory re: concurrency model so hoping he can take an extra look at the concurrency test too.",
+      "revId": "a8ece61f7bda36fd9342fb05c4cc9c67d364123a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c97b43_4a252337",
+        "filename": "luciexe/build/properties/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-11T23:16:00Z",
+      "side": 1,
+      "message": "note: I ran this quite a few times (e.g. `go test -run TestConcurrentManipulation -count 10 -race`) but it\u0027s (expectedly) slow under the race detector (~20s per run). Seems to be pretty happy. N and M were picked so that this only takes ~2s on my machine in non-race mode.",
+      "revId": "a8ece61f7bda36fd9342fb05c4cc9c67d364123a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
