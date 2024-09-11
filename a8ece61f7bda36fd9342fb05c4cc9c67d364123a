@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f0c1daa_7a9119bd",
+        "filename": "luciexe/build/properties/registry_example_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-11T23:33:02Z",
+      "side": 1,
+      "message": "tip prediction robot... this is a freaking test, come on...",
+      "revId": "a8ece61f7bda36fd9342fb05c4cc9c67d364123a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95c97b43_4a252337",
         "filename": "luciexe/build/properties/state_test.go",
         "patchSetId": 2
