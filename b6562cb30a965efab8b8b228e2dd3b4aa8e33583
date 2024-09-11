@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e9a67f_049f33bd",
+        "filename": "cv/internal/buildbucket/facade/launch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-11T19:14:41Z",
+      "side": 1,
+      "message": "would you update this block?\n\nf.schedule() returns non-nil if it the input is wrong and couldn\u0027t even make the BB RPC call. In the case, those errors won\u0027t be put into LaunchResult.Err. If schedule() is able to make the RPC call, schedule() always returns nil whether the batch call succeeded or failed. (instead, it put the batch error into result.Err)\n\nThis is what I would do.\n\n1. Pre-generate batch request requests (without callig) for all the tryjobs.\nIf any of them has invalid, don\u0027t even bother to launch any tryjobs, and return `nil` from `Launch()`.\n2. If `Launch()` could generate batch requests, then it calls parallel.FanOutIn() with the requests.\n\n\nThen, this doc string could explain\n- Launch() returns a non-nil error if the given `tryjobs` contains invalid entries.\n- Launch() returns nil error if the inputs are valid, and it was able to call the RPCs, whether the RPCs succeeded or not. Use LaunchResult.Err to determine the build was successfully scheduled.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "b6562cb30a965efab8b8b228e2dd3b4aa8e33583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b61673a_9ba3f2f2",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-11T19:14:41Z",
+      "side": 1,
+      "message": "Is there any chance that at least one Tryjob was successfully scheduled? Then, this should also check `launchResultByTryjobID` and save the result. For example, `Launch()` at L71 could return a non-retriable error while some of the Tryjob launches succeeded. Then, those results would be lost.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 64
+      },
+      "revId": "b6562cb30a965efab8b8b228e2dd3b4aa8e33583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
