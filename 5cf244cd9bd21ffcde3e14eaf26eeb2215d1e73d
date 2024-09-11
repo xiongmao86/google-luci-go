@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371d3c7a_4734daf1",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-11T22:44:13Z",
+      "side": 1,
+      "message": "Let\u0027s say that the context expires during the retry iteration, but after some builds were scheduled successfully. This should still save the status for the successfully launched Tryjob info.",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "5cf244cd9bd21ffcde3e14eaf26eeb2215d1e73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
