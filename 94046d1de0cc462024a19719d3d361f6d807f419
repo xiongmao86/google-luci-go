@@ -16,6 +16,24 @@
       "message": "Can you add some comment to explain what this focus target is controlling?",
       "revId": "94046d1de0cc462024a19719d3d361f6d807f419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bb5cb1_904ea52c",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/row_state_provider/context.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-12T04:25:38Z",
+      "side": 1,
+      "message": "Added comments to the enum.",
+      "parentUuid": "bf3365aa_cf1d9cf9",
+      "revId": "94046d1de0cc462024a19719d3d361f6d807f419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
