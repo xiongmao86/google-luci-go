@@ -22,6 +22,30 @@
       },
       "revId": "c316c220a4b9781f74d51c38412ca41672a40568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2269db2_dc20bf79",
+        "filename": "cv/internal/common/eventbox/box_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T18:56:00Z",
+      "side": 1,
+      "message": "I\u0027ll do that as a follow up.",
+      "parentUuid": "ea66bfaf_ac906bb2",
+      "range": {
+        "startLine": 588,
+        "startChar": 33,
+        "endLine": 588,
+        "endChar": 41
+      },
+      "revId": "c316c220a4b9781f74d51c38412ca41672a40568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
