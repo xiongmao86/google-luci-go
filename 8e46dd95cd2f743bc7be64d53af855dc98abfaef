@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045be00d_2711896b",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-12T06:18:37Z",
+      "side": 1,
+      "message": "You could define an `Item` type:\n```\ntype Item \u003d {\n  value: string;\n  include: bool;\n};\n```\nthen reference that type below.",
+      "revId": "8e46dd95cd2f743bc7be64d53af855dc98abfaef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae0e5ec_83190f9e",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-12T06:18:37Z",
+      "side": 1,
+      "message": "Just `items` would be fine.",
+      "revId": "8e46dd95cd2f743bc7be64d53af855dc98abfaef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
