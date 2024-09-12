@@ -181,3 +181,13 @@ message Backfill {
   // to denote the day of March 1st, 2024.
   google.protobuf.Timestamp day = 1;
 }
+
+// Payload of the GroupChangepoints task.
+message GroupChangepoints {
+  // A timestamp that select a particular week for grouping and exporting changepoints.
+  // Eg. 2024-09-08 00:00:00 UTC to denote the day of September 8th, 2024.
+  //
+  // A week is defined as Sunday midnight (inclusive) to next Saturday midnight (exclusive) in UTC.
+  // Week MUST be a timestamp at Sunday midnight (00:00 AM) UTC, otherwise a error will be returned.
+  google.protobuf.Timestamp week = 1;
+}
