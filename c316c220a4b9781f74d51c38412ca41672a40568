@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea66bfaf_ac906bb2",
+        "filename": "cv/internal/common/eventbox/box_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-12T18:54:42Z",
+      "side": 1,
+      "message": "can this use should.Match()?",
+      "range": {
+        "startLine": 588,
+        "startChar": 33,
+        "endLine": 588,
+        "endChar": 41
+      },
+      "revId": "c316c220a4b9781f74d51c38412ca41672a40568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
