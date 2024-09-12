@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad14f74_15d36dc5",
+        "filename": "luciexe/build/properties.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T20:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec01451_391eb0d4",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "390381052a449940dec5e16a58b19d271c01c65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93662d1a_6f55a1c1",
@@ -119,6 +143,30 @@
           ]
         }
       ],
+      "revId": "390381052a449940dec5e16a58b19d271c01c65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdf7e78_67b44a32",
+        "filename": "luciexe/build/properties.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T20:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93662d1a_6f55a1c1",
+      "range": {
+        "startLine": 32,
+        "startChar": 44,
+        "endLine": 32,
+        "endChar": 49
+      },
       "revId": "390381052a449940dec5e16a58b19d271c01c65b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
