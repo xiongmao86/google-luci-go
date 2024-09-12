@@ -14,7 +14,11 @@
 
 package truth
 
-import "go.chromium.org/luci/common/testing/truth/failure"
+import (
+	"fmt"
+
+	"go.chromium.org/luci/common/testing/truth/failure"
+)
 
 // summaryModifier is the implementation of ModifySummary - this arrangement is
 // so that ModifySummary shows up next to Option in godocs.
@@ -27,7 +31,7 @@ func (summaryModifier) truthOption() {}
 //
 // Example:
 //
-//	truth.Assert(t, 100, should.Equal(1), truth.ModifySummary(func(s *failure.Summary) {
+//	assert.That(t, 100, should.Equal(1), truth.ModifySummary(func(s *failure.Summary) {
 //	  s = append(s.Findings, &failure.Finding{Name: "Extra finding!"})
 //	})
 //
@@ -37,4 +41,21 @@ func (summaryModifier) truthOption() {}
 // This will never be invoked with a nil *Summary.
 func ModifySummary(cb func(*failure.Summary)) Option {
 	return summaryModifier(cb)
+}
+
+// Msg is a short function to add an arbitrary message to any finding:
+//
+// Example:
+//
+//	assert.That(t, 100, should.Equal(20), truth.Msg("Extra info!"))
+//
+// In this example, if 100 != 20 (which, usually, it doesn't) the failure.Result
+// will contain an extra finding "Message" with the text "Extra info!".
+func Msg(fmtStr string, args ...any) Option {
+	return ModifySummary(func(s *failure.Summary) {
+		s.Findings = append(s.Findings, &failure.Finding{
+			Name:  "Message",
+			Value: []string{fmt.Sprintf(fmtStr, args...)},
+		})
+	})
 }
