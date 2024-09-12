@@ -181,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ea3d6a_dcb37342",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T18:54:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ded3cd65_c74c87f1",
+      "range": {
+        "startLine": 131,
+        "startChar": 37,
+        "endLine": 131,
+        "endChar": 49
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa11abcb_8bc4fa2e",
