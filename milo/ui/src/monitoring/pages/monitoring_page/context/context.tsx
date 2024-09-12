@@ -14,9 +14,9 @@
 
 import { useQuery, useQueries } from '@tanstack/react-query';
 import { uniq, chunk } from 'lodash-es';
-import { createContext, ReactNode } from 'react';
+import { createContext, ReactNode, useEffect, useMemo } from 'react';
 
-import { useIssueListQuery } from '@/common/hooks/gapi_query/corp_issuetracker';
+import { useInfiniteIssueListQuery } from '@/common/hooks/gapi_query/corp_issuetracker';
 import {
   useNotifyAlertsClient,
   useSoMAlertsClient,
@@ -116,12 +116,13 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
       .filter((b) => b && b !== '0'),
   );
 
-  const bugsQuery = useIssueListQuery(
+  const bugsQuery = useInfiniteIssueListQuery(
     {
       query: `(status:open AND hotlistid:${tree?.hotlistId})${
         linkedBugs.length > 0 ? ' OR ' : ''
       }${linkedBugs.map((b) => 'id:' + b).join(' OR ')}`,
       orderBy: 'priority',
+      pageSize: 50,
     },
     {
       refetchInterval: 60000,
@@ -130,6 +131,12 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
     },
   );
 
+  useEffect(() => {
+    if (bugsQuery.hasNextPage) {
+      bugsQuery.fetchNextPage();
+    }
+  }, [bugsQuery]);
+
   if (alertsQuery.isError) {
     throw alertsQuery.error;
   }
@@ -137,7 +144,11 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
     throw extendedAlertsQuery.find((q) => q.isError && q.error);
   }
 
-  const bugs = bugsQuery.data?.issues?.map((i) => bugFromJson(i));
+  const bugs = useMemo(
+    () =>
+      bugsQuery.data?.pages.flatMap((p) => p.issues).map((i) => bugFromJson(i)),
+    [bugsQuery.data?.pages],
+  );
 
   const alerts = alertsQuery.data?.alerts.map((a) => {
     const extended = extendedAlertsData[`alerts/${encodeURIComponent(a.key)}`];
