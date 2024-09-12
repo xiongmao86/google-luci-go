@@ -1,0 +1,58 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package luci.analysis.bq;
+
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/analysis/proto/v1/sources.proto";
+import "go.chromium.org/luci/common/bq/pb/options.proto";
+
+option go_package = "go.chromium.org/luci/analysis/proto/bq;bqpb";
+
+message GroupedChangepointRow {
+  string project = 1;
+  string test_id = 2;
+  string variant_hash = 3;
+  string ref_hash = 4;
+  string variant = 5 [(bqschema.options).bq_type = "JSON"];;
+  luci.analysis.v1.SourceRef ref = 6;
+  // Unexpected verdict rate after this changepoint.
+  double unexpected_verdict_rate = 7;
+  // Unexpected verdict rate of the segment before this changepoint.
+  double previous_unexpected_verdict_rate = 8;
+  // This nomial end position of the segment before this changepoint.
+  int64 previous_nominal_end_position = 9;
+  // The nominal commit position of this changepoint.
+  int64 start_position = 10;
+  // The lower bound of the changepoint position in a 99% two-tailed
+  // confidence interval. Inclusive.
+  int64 start_position_lower_bound_99th = 11;
+  // The upper bound of the changepoint position in a 99% two-tailed
+  // confidence interval. Inclusive.
+  int64 start_position_upper_bound_99th = 12;
+  // Nominal start time of  this changepoint.
+  google.protobuf.Timestamp start_hour = 13;
+  // changepoint start_time truncated to whole week.
+  // Week starts from Sunday to Saturday.
+  google.protobuf.Timestamp start_hour_week = 14;
+  int64 test_id_num = 15;
+  // ID of the group, should be a uuid.
+  string group_id = 16;
+  // server time when the data was exported.
+  // All rows exported in the same task share the same version.
+  // This field is used to identify the latest changepoint group results.
+  google.protobuf.Timestamp version = 17;
+}
