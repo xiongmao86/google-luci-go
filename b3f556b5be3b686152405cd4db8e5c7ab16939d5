@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a176f1_4b739a5f",
+        "filename": "milo/ui/src/common/hooks/gapi_query/gapi_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-12T05:12:52Z",
+      "side": 1,
+      "message": "Optional:\n\nI fell into the same trap before...\nEventually you will need to create one hook for every React-query hook.\nIt\u0027s much easier if you just return the query options and let the callers calls react-query hooks themselves.\n\nThe benefits are\n1. the same function can be used with many react-query hooks (e.g. `useQueries`),\n2. overwriting or supplied new props is easy. You probably can even implement `getInfiniteGapiQueryOptions` with `getGapiQueryOptions`",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "b3f556b5be3b686152405cd4db8e5c7ab16939d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f34700d_d64bbce1",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-12T05:12:52Z",
+      "side": 1,
+      "message": "Could you verify if this works?\n\nWon\u0027t we just get a new instance of bugsQuery on every render loop?\n\nI haven\u0027t tested myself. I believe this is the case for `useQueries` but I\u0027m not sure about `useInfiniteQuery`.",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "b3f556b5be3b686152405cd4db8e5c7ab16939d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88ed4ae_9be00266",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-12T05:12:52Z",
+      "side": 1,
+      "message": "likewise, could you verify that the pages list is referentially stable across rerenders (when there\u0027s no new pages)?",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b3f556b5be3b686152405cd4db8e5c7ab16939d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
