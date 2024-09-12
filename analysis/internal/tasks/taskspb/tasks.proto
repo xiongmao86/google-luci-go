@@ -181,3 +181,9 @@ message Backfill {
   // to denote the day of March 1st, 2024.
   google.protobuf.Timestamp day = 1;
 }
+
+// Payload of the GroupChangepoints task.
+message GroupChangepoints {
+  // The week
+  google.protobuf.Timestamp week = 1;
+}
