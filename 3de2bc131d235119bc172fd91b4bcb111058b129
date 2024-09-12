@@ -16,6 +16,24 @@
       "message": "The comment is a bit confusing. \n\nFor the `testVerdict` option, should it be used when the user clicks on the test verdict status icon expend test verdict status?",
       "revId": "3de2bc131d235119bc172fd91b4bcb111058b129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21db866e_80a4e076",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/row_state_provider/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-12T04:33:46Z",
+      "side": 1,
+      "message": "Oops. The comments are inverted. They should swap places...",
+      "parentUuid": "8f851ed9_d798f1b3",
+      "revId": "3de2bc131d235119bc172fd91b4bcb111058b129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
