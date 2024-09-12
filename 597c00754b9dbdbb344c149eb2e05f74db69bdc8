@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97761f71_d43cd89f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T19:07:58Z",
+      "side": 1,
+      "message": "Looks like we need to special case for multi error.",
+      "revId": "597c00754b9dbdbb344c149eb2e05f74db69bdc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b9653f_ddc031d3",
+        "filename": "common/testing/truth/option_modify_summary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T19:07:58Z",
+      "side": 1,
+      "message": "❤️",
+      "revId": "597c00754b9dbdbb344c149eb2e05f74db69bdc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
