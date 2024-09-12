@@ -1,0 +1,284 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc18f719_482cabb0",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:45:52Z",
+      "side": 1,
+      "message": "shouldEqual? eid is just a string.",
+      "range": {
+        "startLine": 82,
+        "startChar": 37,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f9419679_7f1a66dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, cl.ExternalID, should.Equal(eid))\n"
+            },
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, cl.ExternalID, should.Equal(eid))\n"
+            },
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, cl.ExternalID, should.Equal(eid))\n"
+            },
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, cl.ExternalID, should.Equal(eid))\n"
+            },
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, cl.ExternalID, should.Equal(eid))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6863c46d_3b8174eb",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:45:52Z",
+      "side": 1,
+      "message": "shoud.Match",
+      "range": {
+        "startLine": 131,
+        "startChar": 37,
+        "endLine": 131,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b66e5e99_66dbee38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, cl.UpdateTime, should.Match(ct.Clock.Now().UTC()))\n"
+            },
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.Loosely(t, cl.UpdateTime, should.Match(ct.Clock.Now().UTC()))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa11abcb_8bc4fa2e",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:45:52Z",
+      "side": 1,
+      "message": "nit I think `assert.That(t, err, should.ErrLikeError(datastore.ErrNoSuchEntity))` would be better",
+      "fixSuggestions": [
+        {
+          "fixId": "ba18f898_d0fb698e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tassert.That(t, err, should.ErrLikeError(datastore.ErrNoSuchEntity))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890e9f27_b4468e60",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:45:52Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.PanicLike is deprecated: use PanicLikeString or PanicLikeError depending on the type. \n\nPlease fix.",
+      "parentUuid": "8285b560_1fc67a33",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df392929_9f96817b",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:45:52Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.PanicLike is deprecated: use PanicLikeString or PanicLikeError depending on the type. \n\nPlease fix.",
+      "parentUuid": "fc10c3e5_3f2c496a",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4796c6d5_79fcb775",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:45:52Z",
+      "side": 1,
+      "message": "\u003e SA1019: should.PanicLike is deprecated: use PanicLikeString or PanicLikeError depending on the type. \n\nPlease fix.",
+      "parentUuid": "f70c6e4f_38f4b453",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 0
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfd0047_69a788d7",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:45:52Z",
+      "side": 1,
+      "message": "ditto, should.Match",
+      "range": {
+        "startLine": 371,
+        "startChar": 44,
+        "endLine": 371,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e6e3598_ad167d03",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/changelist/mutator_test.go",
+              "range": {
+                "startLine": 371,
+                "startChar": 0,
+                "endLine": 372,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tassert.Loosely(t, dsCLs[i].UpdateTime, should.Match(resCLs[i].UpdateTime))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
