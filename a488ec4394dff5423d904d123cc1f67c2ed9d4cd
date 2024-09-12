@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "140143e8_27ebb7ba",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T18:04:07Z",
+      "side": 1,
+      "message": "Done (note that in general, MOST of these CLs are auto-converted - I just manually touched the bits which didn\u0027t work correctly w/ auto conversion)",
+      "parentUuid": "bc18f719_482cabb0",
+      "range": {
+        "startLine": 82,
+        "startChar": 37,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6863c46d_3b8174eb",
@@ -135,6 +159,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ded3cd65_c74c87f1",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T18:04:07Z",
+      "side": 1,
+      "message": "I will fix this more generally in a followup CL",
+      "parentUuid": "6863c46d_3b8174eb",
+      "range": {
+        "startLine": 131,
+        "startChar": 37,
+        "endLine": 131,
+        "endChar": 49
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa11abcb_8bc4fa2e",
         "filename": "cv/internal/changelist/mutator_test.go",
         "patchSetId": 2
@@ -168,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03923036_ed18090f",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T18:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa11abcb_8bc4fa2e",
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "890e9f27_b4468e60",
@@ -182,6 +248,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.PanicLike is deprecated: use PanicLikeString or PanicLikeError depending on the type. \n\nPlease fix.",
       "parentUuid": "8285b560_1fc67a33",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c93708_d0c33129",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T18:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890e9f27_b4468e60",
       "range": {
         "startLine": 280,
         "startChar": 0,
@@ -216,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fc0031_65571b89",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T18:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df392929_9f96817b",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4796c6d5_79fcb775",
@@ -230,6 +344,30 @@
       "side": 1,
       "message": "\u003e SA1019: should.PanicLike is deprecated: use PanicLikeString or PanicLikeError depending on the type. \n\nPlease fix.",
       "parentUuid": "f70c6e4f_38f4b453",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 0
+      },
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e900c72_3695f055",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T18:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4796c6d5_79fcb775",
       "range": {
         "startLine": 282,
         "startChar": 0,
@@ -277,6 +415,30 @@
           ]
         }
       ],
+      "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e2f82e_82b2a9e8",
+        "filename": "cv/internal/changelist/mutator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-12T18:04:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6cfd0047_69a788d7",
+      "range": {
+        "startLine": 371,
+        "startChar": 44,
+        "endLine": 371,
+        "endChar": 56
+      },
       "revId": "a488ec4394dff5423d904d123cc1f67c2ed9d4cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
