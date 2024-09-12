@@ -35,6 +35,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "25bbdc92_bc9d3e52",
+        "filename": "luciexe/build/properties/registry_example_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-12T01:48:03Z",
+      "side": 1,
+      "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#dont-panic](http://go/go-style/decisions#dont-panic) - it may improve this code:\n\nDo not use `panic` for normal error handling. Instead, use `error` and multiple return values. See the Effective Go section on errors.\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F5854152%2F2) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F5854152%2F2)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Fluci%2Fluci-go%2F%2B%2F5854152%2F2)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "a8ece61f7bda36fd9342fb05c4cc9c67d364123a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "95c97b43_4a252337",
