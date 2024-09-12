@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a1bf55_a3bd5551",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-12T21:56:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is relevant to this code. For instance, I don\u0027t think we alternate the Tryjob execution pipeline by whether the CV instance is prod or dev. I\u0027d rather remove this phrase.",
+      "range": {
+        "startLine": 34,
+        "startChar": 27,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e91d07_d9bf2cdf",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-12T21:56:22Z",
+      "side": 1,
+      "message": "I\u0027d remove this paragraph, or keep the following sentence.\n`All Tryjob entities must be modified via the Mutator.`.\n\n1. I\u0027m not sure `production code` is relevant to this function. I imagine that both dev and prod instances would use Mutator to update Tryjob entities.\n\n2. both `Update` and `Upsert` are Mutator functions. Whether a given Tryjob is associated with an external ID or not, other CV parts need to use Mutator.Update() or Mutator.Upsert() as needed. However, I think \"use Update() for update, but use Upsert() if you need creation\" is just a common sense, and no need to be documented.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f5071b_87c53b82",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-12T21:56:22Z",
+      "side": 1,
+      "message": "\u003e comparing with \u003d\u003d will fail on wrapped errors. Use errors.Is to check for a specific error\n\nPlease fix.",
+      "parentUuid": "4e156eb6_133d2deb",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ad891f_22080c28",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-12T21:56:22Z",
+      "side": 1,
+      "message": "nit; m.Begin() also performs datastore.Get() and returns `ErrNoSuchEntity` if the entity doesn\u0027t exist.\n\nhow about the below, which could reduce one Get() call in case the entity exists? It\u0027d be rare, though.\n\n```\nswitch err :\u003d m.Begin(ctx, mapEntity.InternalID);{\n  case errors.Is(err, datastore.ErrNoSuchEntity):\n      tjMutation, err \u003d m.beginInsert(...)\n      ...\n  case err !\u003d nil:\n      return errors.Annotate(err, \"failed ...\")\n  \n  default:\n      result \u003d tjMutation.Tryjob\n  }\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 49
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
