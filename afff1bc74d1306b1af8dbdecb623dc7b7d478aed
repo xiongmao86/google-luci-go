@@ -33,6 +33,24 @@
       "message": "1. Can we use IgnoreUnexported instead as none of the immediate unexported fields can be meaningfully compared? IIUC, the unexported fields in proto message would be handled by proto comparer.\n1. Can this be moved to `ct.SetUp` so that it applies to every tests in LUCI CV rather than needing to declare it in each test file.",
       "revId": "afff1bc74d1306b1af8dbdecb623dc7b7d478aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bccd78d_14a0355d",
+        "filename": "cv/internal/buildbucket/facade/search_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T18:56:51Z",
+      "side": 1,
+      "message": "I\u0027ll move it as a follow up.",
+      "parentUuid": "31bba239_640adfa6",
+      "revId": "afff1bc74d1306b1af8dbdecb623dc7b7d478aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
