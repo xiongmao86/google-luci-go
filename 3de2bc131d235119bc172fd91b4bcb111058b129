@@ -34,6 +34,24 @@
       "parentUuid": "8f851ed9_d798f1b3",
       "revId": "3de2bc131d235119bc172fd91b4bcb111058b129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25380f67_51c47b86",
+        "filename": "milo/ui/src/test_verdict/components/blamelist_table/row_state_provider/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-12T04:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21db866e_80a4e076",
+      "revId": "3de2bc131d235119bc172fd91b4bcb111058b129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
