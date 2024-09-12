@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5806cee9_9e3226ed",
+        "filename": "milo/ui/src/common/hooks/gapi_query/gapi_query.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-12T06:48:33Z",
+      "side": 1,
+      "message": "well we will only need 2 functions from React query for most of our cases, I think the current state is fine as the only thing left would be to just call the useQuery which we can also wrap.",
+      "parentUuid": "e1a176f1_4b739a5f",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "b3f556b5be3b686152405cd4db8e5c7ab16939d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f34700d_d64bbce1",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "884f5ee5_f77d4c46",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-12T06:48:33Z",
+      "side": 1,
+      "message": "fixed, the objects themselves are not referentially stable but the internals should be stable.",
+      "parentUuid": "5f34700d_d64bbce1",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "b3f556b5be3b686152405cd4db8e5c7ab16939d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88ed4ae_9be00266",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-12T05:12:52Z",
       "side": 1,
       "message": "likewise, could you verify that the pages list is referentially stable across rerenders (when there\u0027s no new pages)?",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b3f556b5be3b686152405cd4db8e5c7ab16939d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496d9960_2bb2633e",
+        "filename": "milo/ui/src/monitoring/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-12T06:48:33Z",
+      "side": 1,
+      "message": "replied to in another comment.",
+      "parentUuid": "e88ed4ae_9be00266",
       "range": {
         "startLine": 150,
         "startChar": 21,
