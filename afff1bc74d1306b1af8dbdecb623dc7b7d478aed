@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b67d64_c0eb58b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:37:41Z",
+      "side": 1,
+      "message": "Thank you! I\u0027m glad you\u0027ve sent out this CL. I was about to convert launch_test as I discovered in my earlier change that it hasn\u0027t been converted yet.",
+      "revId": "afff1bc74d1306b1af8dbdecb623dc7b7d478aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31bba239_640adfa6",
+        "filename": "cv/internal/buildbucket/facade/search_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-12T16:37:41Z",
+      "side": 1,
+      "message": "1. Can we use IgnoreUnexported instead as none of the immediate unexported fields can be meaningfully compared? IIUC, the unexported fields in proto message would be handled by proto comparer.\n1. Can this be moved to `ct.SetUp` so that it applies to every tests in LUCI CV rather than needing to declare it in each test file.",
+      "revId": "afff1bc74d1306b1af8dbdecb623dc7b7d478aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
