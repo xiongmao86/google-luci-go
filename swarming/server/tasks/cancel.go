@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
@@ -29,6 +30,13 @@ import (
 	"go.chromium.org/luci/swarming/server/rbe"
 	"go.chromium.org/luci/swarming/server/tasks/taskspb"
 )
+
+type testCancellationTQTasks struct {
+	// test functions for tq tasks. Should only be used in tests.
+	testEnqueueRBECancel         func(context.Context, *model.TaskRequest, *model.TaskToRun) error
+	testSendOnTaskUpdate         func(context.Context, *model.TaskRequest, *model.TaskResultSummary) error
+	testEnqueueChildCancellation func(context.Context, string) error
+}
 
 // Cancellation contains information to cancel a task.
 type Cancellation struct {
@@ -44,10 +52,7 @@ type Cancellation struct {
 	// KillRunning is true.
 	BotID string
 
-	// test functions for tq tasks. Should only be used in tests.
-	testEnqueueRBECancel         func(context.Context, *model.TaskRequest, *model.TaskToRun) error
-	testSendOnTaskUpdate         func(context.Context, *model.TaskRequest, *model.TaskResultSummary) error
-	testEnqueueChildCancellation func(context.Context, string) error
+	testCancellationTQTasks
 }
 
 func (c *Cancellation) validate() error {
@@ -238,6 +243,17 @@ func (c *Cancellation) enqueueChildCancellation(ctx context.Context) error {
 	return tq.AddTask(ctx, &tq.Task{Payload: &taskspb.CancelChildrenTask{TaskId: c.TaskID}})
 }
 
+type testBatchCancelTQTasks struct {
+	testEnqueueBatchCancel func(context.Context, []string, bool) error
+}
+
+func (e testBatchCancelTQTasks) enqueueBatchCancel(ctx context.Context, batch []string, killRunning bool) error {
+	if e.testEnqueueBatchCancel != nil {
+		return e.testEnqueueBatchCancel(ctx, batch, killRunning)
+	}
+	return tq.AddTask(ctx, &tq.Task{Payload: &taskspb.BatchCancelTask{Tasks: batch, KillRunning: killRunning}})
+}
+
 type childCancellation struct {
 	parentID string
 
@@ -246,7 +262,7 @@ type childCancellation struct {
 	batchSize int
 
 	// test functions for tq tasks. Should only be used in tests.
-	testEnqueueBatchCancel func(context.Context, []string) error
+	testBatchCancelTQTasks
 }
 
 func (cc *childCancellation) validate() error {
@@ -278,7 +294,7 @@ func (cc *childCancellation) queryToCancel(ctx context.Context) error {
 			return nil
 		}
 
-		return cc.enqueueBatchCancel(ctx, toCancel)
+		return cc.enqueueBatchCancel(ctx, toCancel, true)
 	})
 }
 
@@ -326,9 +342,57 @@ func (cc *childCancellation) getChildTaskRequestKeys(ctx context.Context) ([]*da
 	return children, err
 }
 
-func (cc *childCancellation) enqueueBatchCancel(ctx context.Context, toCancel []string) error {
-	if cc.testEnqueueBatchCancel != nil {
-		return cc.testEnqueueBatchCancel(ctx, toCancel)
+type batchCancellation struct {
+	tasks       []string
+	killRunning bool
+
+	workers int
+
+	// test functions for tq tasks. Should only be used in tests.
+	testCancellationTQTasks
+	testBatchCancelTQTasks
+}
+
+func (bc *batchCancellation) run(ctx context.Context) error {
+	if len(bc.tasks) == 0 {
+		return errors.New("no tasks specified for cancellation")
 	}
-	return tq.AddTask(ctx, &tq.Task{Payload: &taskspb.BatchCancelTask{Tasks: toCancel, KillRunning: true}})
+
+	merr := make(errors.MultiError, len(bc.tasks))
+
+	// We use merr to catch the cancellation errors.
+	_ = parallel.WorkPool(bc.workers, func(workC chan<- func() error) {
+		for i, t := range bc.tasks {
+			i := i
+			t := t
+			workC <- func() error {
+				c := &Cancellation{
+					TaskID:                  t,
+					KillRunning:             bc.killRunning,
+					testCancellationTQTasks: bc.testCancellationTQTasks,
+				}
+				wasRunning, err := c.Run(ctx)
+				if err == nil {
+					logging.Infof(ctx, "task %s canceled: was running: %s", t, wasRunning)
+				} else {
+					merr[i] = err
+				}
+				return nil
+			}
+		}
+	})
+
+	// Enqueue a new task to retry the failed ones.
+	toRetry := make([]string, 0, len(bc.tasks))
+	for i, err := range merr {
+		if err == nil {
+			continue
+		}
+		toRetry = append(toRetry, bc.tasks[i])
+	}
+
+	if len(toRetry) == 0 {
+		return nil
+	}
+	return bc.enqueueBatchCancel(ctx, toRetry, bc.killRunning)
 }
