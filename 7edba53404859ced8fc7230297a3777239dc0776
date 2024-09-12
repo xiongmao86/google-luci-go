@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbad732_2e27702b",
+        "filename": "common/testing/truth/should/equal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-12T19:51:17Z",
+      "side": 1,
+      "message": "👍\n\nI\u0027m surprised that this CL only changes Swarming and CV tests, which implies that they are the only services having tests with time equal comparisons. (:\n\nLGTM-ing, assuming that the test failures will be fixed.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "7edba53404859ced8fc7230297a3777239dc0776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
