@@ -1,5 +1,47 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b6c7ca_c7788e94",
+        "filename": "luciexe/build/properties/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-13T22:14:49Z",
+      "side": 1,
+      "message": "nit: synthesize",
+      "range": {
+        "startLine": 180,
+        "startChar": 43,
+        "endLine": 180,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2c432d25_39193768",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/doc.go",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "//     with other programs (e.g. that will synthesize inputs or parse outputs from\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ca3e76cd65e5c3c7b721d744536631cfa904e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
