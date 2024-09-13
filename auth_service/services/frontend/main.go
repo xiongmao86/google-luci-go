@@ -153,21 +153,28 @@ func main() {
 		}
 
 		srv.Routes.GET("/", mw, func(ctx *router.Context) {
-			http.Redirect(ctx.Writer, ctx.Request, "/groups", http.StatusFound)
+			http.Redirect(ctx.Writer, ctx.Request, "/v2/groups", http.StatusFound)
 		})
-		srv.Routes.GET("/groups", mw, servePage("pages/groups.html"))
+		srv.Routes.GET("/v2", mw, func(ctx *router.Context) {
+			http.Redirect(ctx.Writer, ctx.Request, "/v2/groups", http.StatusFound)
+		})
+		srv.Routes.GET("/v2/groups", mw, servePage("pages/groups.html"))
 		// Note that external groups have "/" in their names.
-		srv.Routes.GET("/groups/*groupName", mw, servePage("pages/groups.html"))
-		srv.Routes.GET("/listing", mw, servePage("pages/listing.html"))
-		srv.Routes.GET("/change_log", mw, servePage("pages/change_log.html"))
-		srv.Routes.GET("/ip_allowlists", mw, servePage("pages/ip_allowlists.html"))
-		srv.Routes.GET("/lookup", mw, servePage("pages/lookup.html"))
-		srv.Routes.GET("/services", mw, servePage("pages/services.html"))
+		srv.Routes.GET("/v2/groups/*groupName", mw, servePage("pages/groups.html"))
+		srv.Routes.GET("/v2/listing", mw, servePage("pages/listing.html"))
+		srv.Routes.GET("/v2/change_log", mw, servePage("pages/change_log.html"))
+		srv.Routes.GET("/v2/ip_allowlists", mw, servePage("pages/ip_allowlists.html"))
+		srv.Routes.GET("/v2/lookup", mw, servePage("pages/lookup.html"))
+		srv.Routes.GET("/v2/services", mw, servePage("pages/services.html"))
 
 		// Redirect legacy UI paths to their corresponding v2 UI paths.
 		toV2UI := func(ctx *router.Context) {
-			target := strings.TrimPrefix(ctx.Request.URL.RequestURI(), "/auth")
-			http.Redirect(ctx.Writer, ctx.Request, target, http.StatusMovedPermanently)
+			page := strings.TrimPrefix(ctx.Request.URL.RequestURI(), "/auth")
+			v2Target := fmt.Sprintf("/v2%s", page)
+			// TODO: Change to http.StatusMovedPermanently only once the UI
+			// migration is complete, otherwise browsers may cache the new
+			// location and render rollbacks useless.
+			http.Redirect(ctx.Writer, ctx.Request, v2Target, http.StatusFound)
 		}
 		srv.Routes.GET("/auth/groups", mw, toV2UI)
 		srv.Routes.GET("/auth/groups/*groupName", mw, toV2UI)
