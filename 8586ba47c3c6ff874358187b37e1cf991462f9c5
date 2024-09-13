@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da637fd_c163229d",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55b04fc_2ded2a87",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b3a8f02_ccdb60c6",
@@ -116,6 +140,30 @@
           ]
         }
       ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7065293_7ac47436",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b3a8f02_ccdb60c6",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 27
+      },
       "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +219,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c84f321_ca734189",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c505d8b6_0eea0567",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c392ced0_5c372fc2",
@@ -208,6 +280,30 @@
           ]
         }
       ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33510bb9_75e5c598",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c392ced0_5c372fc2",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 21
+      },
       "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -294,6 +390,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb17b32_4424167f",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50c2d6f_57d70c45",
+      "range": {
+        "startLine": 80,
+        "startChar": 33,
+        "endLine": 80,
+        "endChar": 54
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d2fdae_8e8da9bb",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc987bc7_24b69df7",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 15
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "130f5760_a05d1794",
@@ -376,6 +520,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa80b62_f0c68f40",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1042d50_5379d551",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf4c62a_37baa4b5",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130f5760_a05d1794",
+      "range": {
+        "startLine": 81,
+        "startChar": 46,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c436e5_97ca5e6f",
@@ -417,6 +609,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdf0d87_8b42c3d1",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c436e5_97ca5e6f",
+      "range": {
+        "startLine": 84,
+        "startChar": 83,
+        "endLine": 84,
+        "endChar": 87
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20be7982_86cb2348",
@@ -442,6 +658,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8730d56c_ef1da25a",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "For now, the group id is only used in `GROUP BY` to aggregate changepoints in the same group. So I think the length doesn\u0027t matter. Not hashing it provides a bit extra information, if we want to explore group changes across different version.",
+      "parentUuid": "20be7982_86cb2348",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 79
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46f2c926_e6cbd6fb",
         "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
         "patchSetId": 4
@@ -453,6 +693,30 @@
       "writtenOn": "2024-09-13T00:34:22Z",
       "side": 1,
       "message": "maybe: `Server timestamp for the version of grouping used.`\n\ntime of export suggests rows may have subtly different timestamps",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0358aa_46de5bbe",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T01:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f2c926_e6cbd6fb",
       "range": {
         "startLine": 93,
         "startChar": 5,
