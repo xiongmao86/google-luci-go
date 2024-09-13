@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7053c64a_9f871857",
+        "filename": "analysis/internal/services/changepointgrouper/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T03:16:25Z",
+      "side": 1,
+      "message": "I think you need to call this register from somewhere, unless that is for later...",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea329b45_bf22d3c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/changepointgrouper/task.go",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/internal/services/changepointgrouper/task.go",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3717120d4ecf32636f9e27105a2543748ef640bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
