@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ef9934_279f8d64",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-13T17:43:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8a412a37_c4d40684",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f5071b_87c53b82",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d2e4a4_a31898c6",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-13T17:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f5071b_87c53b82",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69ad891f_22080c28",
@@ -132,6 +180,30 @@
       "writtenOn": "2024-09-12T21:56:22Z",
       "side": 1,
       "message": "nit; m.Begin() also performs datastore.Get() and returns `ErrNoSuchEntity` if the entity doesn\u0027t exist.\n\nhow about the below, which could reduce one Get() call in case the entity exists? It\u0027d be rare, though.\n\n```\nswitch err :\u003d m.Begin(ctx, mapEntity.InternalID);{\n  case errors.Is(err, datastore.ErrNoSuchEntity):\n      tjMutation, err \u003d m.beginInsert(...)\n      ...\n  case err !\u003d nil:\n      return errors.Annotate(err, \"failed ...\")\n  \n  default:\n      result \u003d tjMutation.Tryjob\n  }\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 49
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2e5445_aeb80880",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-13T17:43:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we can make this change because we don\u0027t have mapEntity.InternalID at the beginning. Note that mapEntity is keyed by externalID and internalID is a value field in the entity. Therefore, we would need to load the map entity first to decide whether we need to update an existing Tryjob entity by loading via the mapped internal ID or creating a new Tryjob entity.",
+      "parentUuid": "69ad891f_22080c28",
       "range": {
         "startLine": 131,
         "startChar": 2,
