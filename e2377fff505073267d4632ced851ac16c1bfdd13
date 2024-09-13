@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a158a86c_52183ede",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-13T07:24:41Z",
+      "side": 1,
+      "message": "\u003e S1008: should use \u0027return s.sentPropertyVersion \u003c version\u0027 instead of \u0027if s.sentPropertyVersion \u003c version { return true }; return false\u0027\n\nPlease fix.",
+      "parentUuid": "de1800ba_2d4925ba",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 0
+      },
+      "revId": "e2377fff505073267d4632ced851ac16c1bfdd13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
