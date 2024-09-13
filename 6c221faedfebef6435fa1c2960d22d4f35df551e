@@ -3,6 +3,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d83219f5_393838bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-13T21:26:54Z",
+      "side": 1,
+      "message": "lgtm w/ a question",
+      "revId": "6c221faedfebef6435fa1c2960d22d4f35df551e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3610c4_19cc097c",
+        "filename": "swarming/server/botapi/botcode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-13T21:26:54Z",
+      "side": 1,
+      "message": "I don\u0027t remember, why don\u0027t we need to checkBotCodeAccess here?",
+      "revId": "6c221faedfebef6435fa1c2960d22d4f35df551e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fd9418a7_c6c77693",
         "filename": "swarming/server/cmd/dispatch.yaml",
         "patchSetId": 5
