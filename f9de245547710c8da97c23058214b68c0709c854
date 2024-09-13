@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477431b0_0b0dde93",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-13T08:22:47Z",
+      "side": 1,
+      "message": "Not a `const` - `let` instead?\n\nIf possible, avoid putting type hints in variable names because this is redundant info.",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6048c4cd_1aac750b",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-13T08:22:47Z",
+      "side": 1,
+      "message": "Same comment about type in variable names.",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507ad66f_e3b97f19",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-13T08:22:47Z",
+      "side": 1,
+      "message": "Just return after setting the error message?",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8966286f_15a0f71f",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-13T08:22:47Z",
+      "side": 1,
+      "message": "This is simple enough that putting on one line is still clear. No need for the intermediate variable.\n```\nsetItems([...items, {value: currentItem, include: true}];\n```",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
