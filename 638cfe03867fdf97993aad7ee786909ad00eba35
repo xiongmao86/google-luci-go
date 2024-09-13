@@ -224,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfdcd35_208b0b59",
+        "filename": "recipe/bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-13T07:21:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ddf7df3_62e0f013",
+      "range": {
+        "startLine": 53,
+        "startChar": 59,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23d47cac_b11fee74",
@@ -325,6 +349,24 @@
       "side": 1,
       "message": "yep. will add that in a follow up CL.",
       "parentUuid": "d35ccc18_077d4d2e",
+      "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f52b9a7_63a42cfb",
+        "filename": "recipe/proto/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-13T07:21:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f2839c93_a4f556f3",
       "revId": "638cfe03867fdf97993aad7ee786909ad00eba35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
