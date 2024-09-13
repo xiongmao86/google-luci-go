@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4ccadf_01ec9576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-13T23:43:14Z",
+      "side": 1,
+      "message": "PTAL - this came up because vadim and I were remarking that the deprecated `fields` FieldMask in Buildbucket still exists. I was going to add some targeted logging just for this field, but I realized that:\n  * there are many messages in buildbucket which have deprecated fields\n  * there is no real reason to scope this just to buildbucket\n  \nThe intent here is that once a field is marked deprecated on the service, it should immediately show up in logs if the field is still in use.",
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
