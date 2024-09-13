@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9418a7_c6c77693",
+        "filename": "swarming/server/cmd/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T01:02:09Z",
+      "side": 1,
+      "message": "We need to handle \".../bot_code\" as well as \".../bot_code/stuff\". I believe \"/bot_code/*\" will not work in that case.\n\nE.g. \"https://chromium-swarm-dev.appspot.com/prpc/swarming.v2.Bots\" is actually served by python, despite \"*/prpc/swarming.v2.Bots/*\" rule above.\n\n The doc has an example that uses such tailing star: https://screenshot.googleplex.com/fYrVJoEZWUNBko4",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "6c221faedfebef6435fa1c2960d22d4f35df551e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
