@@ -23,6 +23,30 @@
       },
       "revId": "10eff440f87bdf87f0c0bba3c1ed6c59932aa5f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731ab087_d1c4a877",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-13T18:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03352eb_b153e49b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "10eff440f87bdf87f0c0bba3c1ed6c59932aa5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
