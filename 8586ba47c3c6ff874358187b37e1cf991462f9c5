@@ -1,0 +1,466 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141f2be7_af8de755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "LGTM, just a few nits on the documentation",
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55b04fc_2ded2a87",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "Is this an unexpected \u003esource verdict\u003c rate?\nI don\u0027t think we compute verdict rates anymore, only result, run and source verdict rates.",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8d83fa2_c5171cb2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  // Unexpected source verdict rate after this changepoint.\n  double unexpected_source_verdict_rate \u003d 7;\n"
+            },
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  // Unexpected source verdict rate of the segment before this changepoint.\n  double previous_unexpected_source_verdict_rate \u003d 8;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3a8f02_ccdb60c6",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "insert: source_ ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d873d59e_bdad2f89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  double source_unexpected_verdict_rate \u003d 7;\n"
+            },
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  double source_previous_unexpected_verdict_rate \u003d 8;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c505d8b6_0eea0567",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "In other words,",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "07715c8d_327f2c86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  // In other words, the nominal position of this changepoint.\n"
+            },
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "  // In other words, the nominal hour of this changepoint.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c392ced0_5c372fc2",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "In other words,",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4772bc45_9e02f953",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "  // In other words, the nominal hour of this changepoint.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50c2d6f_57d70c45",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "start of a week",
+      "range": {
+        "startLine": 80,
+        "startChar": 33,
+        "endLine": 80,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1678995a_ed069b8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  // start_time truncated to the start of a week.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc987bc7_24b69df7",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "start_hour",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f9e4a7c_4d7a416e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  // start_hour truncated to the begining of its week.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130f5760_a05d1794",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "insert: a",
+      "range": {
+        "startLine": 81,
+        "startChar": 46,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2627546_c830240f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  // Week starts from Sunday midnight and has duration of 7 days.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1042d50_5379d551",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "Weeks start at",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c0ec5354_2df27189",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  // Weeks start at Sunday midnight and have duration of 7 days.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c436e5_97ca5e6f",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "nit: ID?",
+      "range": {
+        "startLine": 84,
+        "startChar": 83,
+        "endLine": 84,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec96f54c_1d79a39b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/bq/grouped_changepoint_row.proto",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  // Ranking of the test ID within the LUCI project, sorted alphabetically by test ID.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20be7982_86cb2348",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "depending on what you want to use this ID for, you could chuck all these components through a hashing function (e.g. sha256) and hex-encode them to get a shorter group ID.",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 79
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f2c926_e6cbd6fb",
+        "filename": "analysis/proto/bq/grouped_changepoint_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-13T00:34:22Z",
+      "side": 1,
+      "message": "maybe: `Server timestamp for the version of grouping used.`\n\ntime of export suggests rows may have subtly different timestamps",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 44
+      },
+      "revId": "8586ba47c3c6ff874358187b37e1cf991462f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
