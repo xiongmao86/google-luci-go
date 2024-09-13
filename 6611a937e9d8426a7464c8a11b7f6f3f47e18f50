@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ceb11f_16e9be2a",
+        "filename": "milo/ui/src/common/layouts/side_bar/sidebar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-13T07:21:18Z",
+      "side": 1,
+      "message": "nit: maybe log the error and add a comment that we don\u0027t want to break the page when the query failed.",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "6611a937e9d8426a7464c8a11b7f6f3f47e18f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
