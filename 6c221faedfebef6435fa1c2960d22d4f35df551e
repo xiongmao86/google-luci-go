@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c8dbbea7_2e9af158",
+        "filename": "swarming/server/botapi/botcode.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T21:38:56Z",
+      "side": 1,
+      "message": "This is because of the attempt to use the GAE edge cache.\n\nAt this point the request doesn\u0027t have enough information to authenticate it (the redirect strips bot_id and tok, to make the URL deterministic so the response can be cached). Also because the response is cached in the public cache, whoever hits this URL will get the response from the GAE edge cache, without hitting our code at all. \n\nThe original code assumes the bot version is some kind of a secret and only protected access to this secret (happens in the \"/bot_code\" \u003d\u003e \"/bot_code/\u003cversion\u003e\" redirect). This is all not very good and will need to be changed, see b/362324087",
+      "parentUuid": "2a3610c4_19cc097c",
+      "revId": "6c221faedfebef6435fa1c2960d22d4f35df551e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fd9418a7_c6c77693",
         "filename": "swarming/server/cmd/dispatch.yaml",
         "patchSetId": 5
