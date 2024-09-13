@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f12efcd_fc9a16e4",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T00:48:59Z",
+      "side": 1,
+      "message": "eh, I\u0027m not a fan of this. This predates https://pkg.go.dev/golang.org/x/sync/errgroup. I think we should use https://pkg.go.dev/golang.org/x/sync/errgroup (with SetLimit in this case) in new code.\n\nJust return nil error (after storing it into merr) and it will be functionally indentical to WorkPool.",
+      "range": {
+        "startLine": 364,
+        "startChar": 1,
+        "endLine": 364,
+        "endChar": 34
+      },
+      "revId": "28986e3025e62fee00e752da2b6bae7a0871d2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a421da_d65b7857",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T00:48:59Z",
+      "side": 1,
+      "message": "nit: logging messages should be capitalized",
+      "range": {
+        "startLine": 376,
+        "startChar": 25,
+        "endLine": 376,
+        "endChar": 26
+      },
+      "revId": "28986e3025e62fee00e752da2b6bae7a0871d2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e26465_b28f2a5c",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T00:48:59Z",
+      "side": 1,
+      "message": "IIUC this doesn\u0027t work with booleans, use %v",
+      "range": {
+        "startLine": 376,
+        "startChar": 56,
+        "endLine": 376,
+        "endChar": 58
+      },
+      "revId": "28986e3025e62fee00e752da2b6bae7a0871d2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7487844_72c81d20",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T00:48:59Z",
+      "side": 1,
+      "message": "can we add a retry attempt number into taskspb.BatchCancelTask and log it if it is higher than 0? Otherwise we will not know at all if we have some batches stuck.",
+      "range": {
+        "startLine": 385,
+        "startChar": 26,
+        "endLine": 385,
+        "endChar": 47
+      },
+      "revId": "28986e3025e62fee00e752da2b6bae7a0871d2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7171e4f0_d0277102",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T00:48:59Z",
+      "side": 1,
+      "message": "please make sure that if some task is deleted from the datastore, it won\u0027t be stuck forever in the canceling loop\n\n(e.g. make Cancellation.Run return a special error for unknown tasks and recognize it here)\n\nThis is just for general robustness sake.",
+      "range": {
+        "startLine": 388,
+        "startChar": 5,
+        "endLine": 388,
+        "endChar": 15
+      },
+      "revId": "28986e3025e62fee00e752da2b6bae7a0871d2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
