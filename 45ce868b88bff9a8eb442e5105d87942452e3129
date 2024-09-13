@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9e0978_8afb8e5a",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-13T03:09:26Z",
+      "side": 1,
+      "message": "will address this in the other comment: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5856020/comment/d1e91d07_d9bf2cdf/",
+      "parentUuid": "51a1bf55_a3bd5551",
+      "range": {
+        "startLine": 34,
+        "startChar": 27,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e91d07_d9bf2cdf",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-12T21:56:22Z",
       "side": 1,
       "message": "I\u0027d remove this paragraph, or keep the following sentence.\n`All Tryjob entities must be modified via the Mutator.`.\n\n1. I\u0027m not sure `production code` is relevant to this function. I imagine that both dev and prod instances would use Mutator to update Tryjob entities.\n\n2. both `Update` and `Upsert` are Mutator functions. Whether a given Tryjob is associated with an external ID or not, other CV parts need to use Mutator.Update() or Mutator.Upsert() as needed. However, I think \"use Update() for update, but use Upsert() if you need creation\" is just a common sense, and no need to be documented.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "45ce868b88bff9a8eb442e5105d87942452e3129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a412a37_c4d40684",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-13T03:09:26Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure production code is relevant to this function. I imagine that both dev and prod instances would use Mutator to update Tryjob entities.\n\nAh, I think the word \"production\" is confusion, it doesn\u0027t mean prod and dev. I think it means non-test code. So one should only modify the Tryjob entity without using Mutator in the test code. I will update the comment.\n \n\u003e both Update and Upsert are Mutator functions. Whether a given Tryjob is associated with an external ID or not, other CV parts need to use Mutator.Update() or Mutator.Upsert() as needed. However, I think \"use Update() for update, but use Upsert() if you need creation\" is just a common sense, and no need to be documented.\n\nEh. I think I miss a NOT. It should be `it\u0027s NOT necessary to create a Tryjob using the mutator unless the Tryjob needs to be created with an external ID associated`. I want to make sure if a tryjob is created with externalID associated, one should use `Upsert` method because that handles putting the index entity (i.e. tryjobmap).",
+      "parentUuid": "d1e91d07_d9bf2cdf",
       "range": {
         "startLine": 34,
         "startChar": 0,
