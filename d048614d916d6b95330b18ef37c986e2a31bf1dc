@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13fcbffb_baea555e",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T05:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d9612c_cdd204e9",
+      "range": {
+        "startLine": 85,
+        "startChar": 86,
+        "endLine": 85,
+        "endChar": 95
+      },
+      "revId": "d048614d916d6b95330b18ef37c986e2a31bf1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "560950ee_cb3f2def",
@@ -133,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d191bb_fd40d266",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T05:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560950ee_cb3f2def",
+      "range": {
+        "startLine": 140,
+        "startChar": 63,
+        "endLine": 140,
+        "endChar": 67
+      },
+      "revId": "d048614d916d6b95330b18ef37c986e2a31bf1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b15248e4_d75a304d",
@@ -174,6 +222,24 @@
           ]
         }
       ],
+      "revId": "d048614d916d6b95330b18ef37c986e2a31bf1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086e4247_9614a603",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T05:07:54Z",
+      "side": 1,
+      "message": "oh, right. \n\nI think this also suggests that caching the flattened test variant branches is more needed if query for beyond the last 90 days is required (last 52 weeks). As it might consume more slot to scan the (has_recent_unexpected_results\u003d 0) partition.",
+      "parentUuid": "b15248e4_d75a304d",
       "revId": "d048614d916d6b95330b18ef37c986e2a31bf1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -261,6 +327,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3abd9dc_97c4da77",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T05:07:54Z",
+      "side": 1,
+      "message": "let me do the clean up in a separate CL. Leave this open to remind myself.",
+      "parentUuid": "84a6d144_402cec95",
+      "range": {
+        "startLine": 182,
+        "startChar": 42,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "d048614d916d6b95330b18ef37c986e2a31bf1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99241daa_54055a89",
         "filename": "analysis/internal/changepoints/groupexporter/export.go",
         "patchSetId": 6
@@ -272,6 +362,30 @@
       "writtenOn": "2024-09-13T03:15:33Z",
       "side": 1,
       "message": "Truncate(24 * time.Hour) should work equivalently.",
+      "range": {
+        "startLine": 126,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 2
+      },
+      "revId": "d048614d916d6b95330b18ef37c986e2a31bf1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04d771e_2060062f",
+        "filename": "analysis/internal/changepoints/groupexporter/export.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-13T05:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99241daa_54055a89",
       "range": {
         "startLine": 126,
         "startChar": 20,
