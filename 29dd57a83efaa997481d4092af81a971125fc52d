@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6d23f7_839ebe8b",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-13T18:54:08Z",
+      "side": 1,
+      "message": "Are 10 retries sufficient?",
+      "fixSuggestions": [
+        {
+          "fixId": "37e24c9c_28932967",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/tasks/cancel.go",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "const maxBatchCancellationRetries \u003d 20\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29dd57a83efaa997481d4092af81a971125fc52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
