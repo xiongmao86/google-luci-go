@@ -34,6 +34,47 @@
       ],
       "revId": "29dd57a83efaa997481d4092af81a971125fc52d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f6291b_6accc38f",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T19:00:18Z",
+      "side": 1,
+      "message": "Probably.",
+      "parentUuid": "7f6d23f7_839ebe8b",
+      "revId": "29dd57a83efaa997481d4092af81a971125fc52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45847793_bb0c309d",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-13T19:00:18Z",
+      "side": 1,
+      "message": "lets log this",
+      "range": {
+        "startLine": 402,
+        "startChar": 14,
+        "endLine": 402,
+        "endChar": 17
+      },
+      "revId": "29dd57a83efaa997481d4092af81a971125fc52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
