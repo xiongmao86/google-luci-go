@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "886cddc4_d454c865",
+        "filename": "server/protolog/interceptor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-14T00:07:57Z",
+      "side": 1,
+      "message": "I think this should be in https://pkg.go.dev/go.chromium.org/luci/grpc somewhere instead of \"server\".",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a5e0f3_727d4a43",
+        "filename": "server/protolog/interceptor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-14T00:07:57Z",
+      "side": 1,
+      "message": "please prefix with something more unique so it is possible to search logs by prefix for this, e.g. \"protobuf-deprecation: ...\" or something",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b5b66bc_6da2f316",
         "filename": "server/protolog/interceptor.go",
         "patchSetId": 1
@@ -31,6 +77,24 @@
       "writtenOn": "2024-09-13T23:44:57Z",
       "side": 1,
       "message": "I\u0027m fairly sure I did this correctly, but I haven\u0027t written a StreamServerInterceptor before.",
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ff71de_9f0e3738",
+        "filename": "server/protolog/interceptor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-14T00:07:57Z",
+      "side": 1,
+      "message": "Looks fine...",
+      "parentUuid": "8b5b66bc_6da2f316",
       "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +112,24 @@
       "writtenOn": "2024-09-13T23:44:57Z",
       "side": 1,
       "message": "should this actually come after the auth interceptor?",
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b5eac9_5d0f21aa",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-14T00:07:57Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter, probably no. authInterceptor does only authentication, it doesn\u0027t do authorization. For most services authentication doesn\u0027t mean much (e.g. any client can send garbage protobufs, attaching some correct authentication headers).",
+      "parentUuid": "806d1fdc_e08cbf42",
       "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
