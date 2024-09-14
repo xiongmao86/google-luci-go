@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44c5fd3_ddf5eb35",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-14T02:10:57Z",
+      "side": 1,
+      "message": "I suppose it\u0027s OK for a 1.5 client getting UNAVAILABLE from a 1.4 server - it will just potentially retry the error (i.e. no worse than today)?",
+      "range": {
+        "startLine": 108,
+        "startChar": 50,
+        "endLine": 108,
+        "endChar": 57
+      },
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fac27c_72f8c67d",
+        "filename": "grpc/prpc/encoding.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-14T02:10:57Z",
+      "side": 1,
+      "message": "IIUC this also includes the change to gzip encode the message rather than relying on appengine to do it - if so, should mention this in the CL message?",
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7c7820_e418b1c7",
+        "filename": "grpc/prpc/encoding.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-14T02:10:57Z",
+      "side": 1,
+      "message": "unexpected error",
+      "range": {
+        "startLine": 251,
+        "startChar": 48,
+        "endLine": 251,
+        "endChar": 53
+      },
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9421c916_ffa3945a",
+        "filename": "grpc/prpc/error.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-14T02:10:57Z",
+      "side": 1,
+      "message": "I assume this means \u0027unknown\u0027?",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
