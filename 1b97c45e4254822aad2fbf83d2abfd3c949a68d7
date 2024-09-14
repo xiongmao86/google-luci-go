@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "183abf3d_f30cb8c1",
+        "filename": "grpc/prpc/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-14T00:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab2d965_d2652390",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "1b97c45e4254822aad2fbf83d2abfd3c949a68d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db335bbe_56530ab3",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a26d2f_9141a5af",
+        "filename": "grpc/prpc/prpcpb/details.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-14T00:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db335bbe_56530ab3",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "1b97c45e4254822aad2fbf83d2abfd3c949a68d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea69e6cf_a98f2f7b",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-13T21:56:43Z",
       "side": 1,
       "message": "grpc code?",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "1b97c45e4254822aad2fbf83d2abfd3c949a68d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51954a3_39a1c6be",
+        "filename": "grpc/prpc/prpcpb/details.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-14T00:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea69e6cf_a98f2f7b",
       "range": {
         "startLine": 31,
         "startChar": 30,
