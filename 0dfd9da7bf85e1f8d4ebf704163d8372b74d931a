@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93119e3d_de19cf4d",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-16T22:22:36Z",
+      "side": 0,
+      "message": "```\nswitch iid, err :\u003d eid.Resolve(ctx); {\ncase err !\u003d nil:\n    return ...\ncase iid \u003d\u003d 0: // doesn\u0027t exist?\n    // OK,proceed to slow path below.\ndefault:\n    return m.Update(ctx, iid, clbk)\n}\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "0dfd9da7bf85e1f8d4ebf704163d8372b74d931a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a0c944_6849f658",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-16T22:22:36Z",
+      "side": 0,
+      "message": "ditto; could this use eid.Resolve()",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "0dfd9da7bf85e1f8d4ebf704163d8372b74d931a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
