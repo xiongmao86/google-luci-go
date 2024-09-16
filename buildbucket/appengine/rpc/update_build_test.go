@@ -1155,7 +1155,7 @@ func TestUpdateBuild(t *testing.T) {
 
 				// TQ tasks for pubsub-notification, bq-export, and invocation-finalization.
 				tasks := sch.Tasks()
-				So(tasks, ShouldHaveLength, 4)
+				So(tasks, ShouldHaveLength, 5)
 				sum := 0
 				for _, task := range tasks {
 					switch v := task.Payload.(type) {
@@ -1171,11 +1171,14 @@ func TestUpdateBuild(t *testing.T) {
 					case *taskdefs.NotifyPubSubGoProxy:
 						sum += 8
 						So(v.GetBuildId(), ShouldEqual, req.Build.Id)
+					case *taskdefs.PopPendingBuildTask:
+						sum += 16
+						So(v.GetBuildId(), ShouldEqual, req.Build.Id)
 					default:
 						panic("invalid task payload")
 					}
 				}
-				So(sum, ShouldEqual, 15)
+				So(sum, ShouldEqual, 31)
 
 				// BuildCompleted metric should be set to 1 with SUCCESS.
 				fvs := fv(model.Success.String(), "", "", false)
@@ -1360,7 +1363,7 @@ func TestUpdateBuild(t *testing.T) {
 					So(build.CancelTime, ShouldBeNil)
 
 					tasks := sch.Tasks()
-					So(tasks, ShouldHaveLength, 4)
+					So(tasks, ShouldHaveLength, 5)
 					sum := 0
 					for _, task := range tasks {
 						switch v := task.Payload.(type) {
@@ -1376,11 +1379,14 @@ func TestUpdateBuild(t *testing.T) {
 						case *taskdefs.NotifyPubSubGoProxy:
 							sum += 8
 							So(v.GetBuildId(), ShouldEqual, req.Build.Id)
+						case *taskdefs.PopPendingBuildTask:
+							sum += 16
+							So(v.GetBuildId(), ShouldEqual, req.Build.Id)
 						default:
 							panic("invalid task payload")
 						}
 					}
-					So(sum, ShouldEqual, 15)
+					So(sum, ShouldEqual, 31)
 
 					// BuildCompleted metric should be set to 1 with SUCCESS.
 					fvs := fv(model.Success.String(), "", "", false)

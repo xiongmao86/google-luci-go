@@ -98,7 +98,8 @@ func TestCancelBuild(t *testing.T) {
 			// finalize-resultdb-go
 			// notify-pubsub
 			// notify-pubsub-go-proxy
-			So(sch.Tasks(), ShouldHaveLength, 4)
+			// pop-pending-builds
+			So(sch.Tasks(), ShouldHaveLength, 5)
 			bs = &model.BuildStatus{
 				Build: datastore.MakeKey(ctx, "Build", 1),
 			}
@@ -177,7 +178,8 @@ func TestCancelBuild(t *testing.T) {
 			// export-bigquery
 			// notify-pubsub
 			// notify-pubsub-go-proxy
-			So(sch.Tasks(), ShouldHaveLength, 4)
+			// pop-pending-builds
+			So(sch.Tasks(), ShouldHaveLength, 5)
 			bs := &model.BuildStatus{
 				Build: datastore.MakeKey(ctx, "Build", 1),
 			}
@@ -232,7 +234,8 @@ func TestCancelBuild(t *testing.T) {
 			// export-bigquery
 			// notify-pubsub
 			// notify-pubsub-go-proxy
-			So(sch.Tasks(), ShouldHaveLength, 4)
+			// pop-pending-builds
+			So(sch.Tasks(), ShouldHaveLength, 5)
 			bs := &model.BuildStatus{
 				Build: datastore.MakeKey(ctx, "Build", 1),
 			}
@@ -277,7 +280,7 @@ func TestCancelBuild(t *testing.T) {
 				EndTime:    timestamppb.New(now),
 				Status:     pb.Status_CANCELED,
 			})
-			So(sch.Tasks(), ShouldHaveLength, 4)
+			So(sch.Tasks(), ShouldHaveLength, 5)
 			bs := &model.BuildStatus{
 				Build: datastore.MakeKey(ctx, "Build", 1),
 			}

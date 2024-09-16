@@ -223,6 +223,7 @@ func TestTimeoutExpiredBuilds(t *testing.T) {
 				rdbIDs := []int64{}
 				expected := []int64{b1.ID, b2.ID}
 				notifyGoIDs := []int64{}
+				popPendingIDs := []int64{}
 
 				for _, task := range tasks {
 					switch v := task.Payload.(type) {
@@ -234,6 +235,8 @@ func TestTimeoutExpiredBuilds(t *testing.T) {
 						rdbIDs = append(rdbIDs, v.GetBuildId())
 					case *taskdefs.NotifyPubSubGoProxy:
 						notifyGoIDs = append(notifyGoIDs, v.GetBuildId())
+					case *taskdefs.PopPendingBuildTask:
+						popPendingIDs = append(popPendingIDs, v.GetBuildId())
 
 					default:
 						panic("invalid task payload")
@@ -248,6 +251,7 @@ func TestTimeoutExpiredBuilds(t *testing.T) {
 				sortIDs(rdbIDs)
 				sortIDs(expected)
 				sortIDs(notifyGoIDs)
+				sortIDs(popPendingIDs)
 
 				So(notifyIDs, ShouldHaveLength, 2)
 				So(notifyIDs, ShouldResemble, expected)
@@ -257,6 +261,8 @@ func TestTimeoutExpiredBuilds(t *testing.T) {
 				So(rdbIDs, ShouldResemble, expected)
 				So(notifyGoIDs, ShouldHaveLength, 2)
 				So(notifyGoIDs, ShouldResemble, expected)
+				So(popPendingIDs, ShouldHaveLength, 2)
+				So(popPendingIDs, ShouldResemble, expected)
 			})
 		})
 	})

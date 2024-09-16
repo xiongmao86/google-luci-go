@@ -49,6 +49,12 @@ func sendOnBuildCompletion(ctx context.Context, bld *model.Build, inf *model.Bui
 			return errors.Annotate(ExportBigQuery(ctx, bld.ID), "failed to enqueue bigquery export task: %d", bld.ID).Err()
 		}
 		tks <- func() error {
+			return errors.Annotate(CreatePopPendingBuildTask(ctx, &taskdefs.PopPendingBuildTask{
+				BuildId:   bld.ID,
+				BuilderId: bld.Proto.Builder,
+			}), "failed to enqueue pop pending build task: %d", bld.ID).Err()
+		}
+		tks <- func() error {
 			if inf == nil {
 				inf = &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
 				if err := datastore.Get(ctx, inf); err != nil {

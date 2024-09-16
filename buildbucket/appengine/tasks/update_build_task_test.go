@@ -537,7 +537,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 				},
 			})
 
-			So(sch.Tasks(), ShouldHaveLength, 3)
+			So(sch.Tasks(), ShouldHaveLength, 4)
 			So(bs.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 			So(buildModel.Proto.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 			stp, err := steps.ToProto(ctx)
@@ -590,7 +590,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 				},
 			})
 
-			So(sch.Tasks(), ShouldHaveLength, 3)
+			So(sch.Tasks(), ShouldHaveLength, 4)
 			So(bs.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 			So(buildModel.Proto.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 			So(buildModel.Proto.StatusDetails, ShouldResembleProto, statusDetails)
