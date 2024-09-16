@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9e9052_6d1c6aef",
+        "filename": "buildbucket/appengine/frontend/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-16T21:50:30Z",
+      "side": 1,
+      "message": "nit: add newline",
+      "revId": "859158c71963b74bd12ea38a10a05420569cc09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28eb1d0b_306b537e",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-16T21:50:30Z",
+      "side": 1,
+      "message": "nit: ended",
+      "range": {
+        "startLine": 148,
+        "startChar": 26,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "543074f0_a96946c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/defs/tasks.proto",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "  // ID of the build just ended.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "859158c71963b74bd12ea38a10a05420569cc09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a11864_3a574067",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-16T21:50:30Z",
+      "side": 1,
+      "message": "nit: to trigger pending builds.",
+      "range": {
+        "startLine": 151,
+        "startChar": 23,
+        "endLine": 151,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae082ab0_e021bf35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/defs/tasks.proto",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "  // ID of the builder to trigger pending builds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "859158c71963b74bd12ea38a10a05420569cc09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ee93e2_16a81e91",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-16T21:50:30Z",
+      "side": 1,
+      "message": "nit: add newline",
+      "revId": "859158c71963b74bd12ea38a10a05420569cc09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
