@@ -17,6 +17,9 @@ import ListItemButton from '@mui/material/ListItemButton';
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import LockIcon from '@mui/icons-material/Lock';
 import IconButton from '@mui/material/IconButton';
+import { Link as RouterLink } from 'react-router-dom';
+import { Link } from '@mui/material';
+import { getAuthGroupURLPath } from '@/common/tools/url_utils';
 
 interface GroupsItemProps {
     readonly group: AuthGroup;
@@ -39,6 +42,7 @@ export function GroupsListItem({ group, setSelected, selected } :GroupsItemProps
       <ListItemButton
        onClick={setSelected}
        selected={selected}
+       component={RouterLink} to={getAuthGroupURLPath(group.name)}
         >
         <ListItemText
             primary={group.name}

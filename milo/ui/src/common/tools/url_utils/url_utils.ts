@@ -17,6 +17,10 @@ import { urlSetSearchQueryParam } from '@/generic_libs/tools/utils';
 import { Variant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
 import { TestLocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_metadata.pb';
 
+export function getAuthGroupURLPath(groupName: string): string {
+  return `/ui/labs/authdb/${groupName}`;
+}
+
 export function getBuildURLPathFromBuildData(
   build: Pick<Build, 'builder' | 'number' | 'id'>,
 ): string {
