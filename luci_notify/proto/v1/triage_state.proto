@@ -1,0 +1,139 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package luci.notify.v1;
+
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "go.chromium.org/luci/luci_notify/proto/v1;notifypb";
+
+// TriageState is the user-editable triage state.
+message TriageState {
+  // The resource name of the monitored builder step triage state.
+  // Format: project/{PROJECT}/buckets/{BUCKET}/builder/{BUILDER}/monitoring/steps/{STEP_ID}/triage.
+  string name = 1;
+
+  // The associated issue tracker Bug ID.
+  int64 bug_id = 2;
+
+  // The regression ID this bug was current at. Should be set
+  // to the current regression ID whenever setting bug_id.
+  // Should be empty if no bug_id set.
+  //
+  // If this differs from the current regression sequence number, it indicates
+  // the bug may be stale and in the (keep|ignore) buttons should be
+  // displayed next to the bug in the UI.
+  //
+  // This is a client owner field (see https://google.aip.dev/129).
+  string bug_regression_id = 3;
+
+  // Indicates the time the regression the bug associated with
+  // (bug_regression_sequence) was resolved. Unset if
+  // bug_regression_sequence is unset or the regression is not yet resolved.
+  // Useful for hiding bugs completely once they become sufficiently stale
+  // and/or showing how stale they are in the UI.
+  google.protobuf.Timestamp bug_regression_resolved_time = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // The requested alert snooze mode.
+  // This is a client-controlled field and will not be reset once the snooze
+  // expires, see snooze_expired.
+  SnoozeMode snooze_mode = 5;
+
+  // The build number being snoozed. Use in conjunction with the ONCE
+  // snooze mode to record the build that was snoozed.
+  int64 snoozed_build_id = 6;
+
+  // Controls verification for hypothesised fixes.
+  // Use in conjunction with the FIXED_PENDING_VERIFICATION snooze mode.
+  FixVerificationState fix_verification_state = 7;
+
+  // This checksum is computed by the server based on the value of other
+  // fields, and may be sent on update requests to ensure the client has
+  // an up-to-date value before proceeding.
+  // See https://google.aip.dev/154.
+  string etag = 8;
+}
+
+// The alert snooze status.
+enum SnoozeMode {
+   SNOOZE_MODE_UNSPECIFIED = 0;
+
+   // The alert is not snoozed.
+   SNOOZE_MODE_NONE = 1;
+
+   // Snoozes until the next build result. When setting this option,
+   // also populate the snoozed_build_id option to the most recent
+   // failing build (not necessarily the most recent build, as that may
+   // be running).
+   SNOOZE_MODE_ONCE = 2;
+
+   // Snoozes until the fix hypothesis in the fix_verification_state is
+   // either verified or falsified.
+   // When this mode is set, the alert will remain snoozed until one of:
+   // - The fix hypothesis is cleared.
+   // - The fix hypothesis is falsified.
+   // - The fix hypothesis is a changelist, but the changelist is not landed.
+   //   (In this case, snoozing never commences.)
+   SNOOZE_MODE_FIXED_PENDING_VERIFICATION = 3;
+}
+
+// FixVerificationState captures the state of verifying the fix for this alert.
+// Only one of the time-based or changelist-based verification options may be
+// set at a time.
+message FixVerificationState {
+  // Timestamp-based verification.
+
+  // The timestamp at which the user expects the fix to have already landed.
+  // A failing build which started after this time will lead to 
+  // time_falsified being set.
+  // Setting this field to zero means no expectation.
+  // Changing this field resets the corresponding _falsified field.
+  google.protobuf.Timestamp timestamp = 1;
+
+  // Set if the issue failed to be resolved by a source change that happened
+  // at or before `time`. Output only.
+  // Can be dismissed by clearing `time`.
+  bool timestamp_falsified = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Changelist-based verification.
+ 
+  // The changelist that the user expects to fix the issue.
+  // Changing this field resets the corresponding _falsified field.
+  Changelist changelist = 3;
+
+  // Set if the issue failed to be resolved by the specified changelist.
+  // Output only.
+  // Can be dismissed by clearing `changelist`.
+  bool changelist_falsified = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Set if the changelist is not yet landed and therefore could not
+  // have fixed the issue.
+  // Output only.
+  bool changelist_not_landed = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// A gerrit changelist.
+message Changelist {
+  // Gerrit hostname, e.g. "chromium-review.googlesource.com".
+  string host = 1;
+
+  // Change number, e.g. 12345.
+  int64 change = 2;
+
+  // Patch set number, e.g. 1.
+  int32 patchset = 3;
+}
