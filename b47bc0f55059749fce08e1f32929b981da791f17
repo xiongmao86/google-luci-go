@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ce2b41_e5e97b41",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-16T16:36:26Z",
+      "side": 1,
+      "message": "Yeah.",
+      "parentUuid": "b44c5fd3_ddf5eb35",
+      "range": {
+        "startLine": 108,
+        "startChar": 50,
+        "endLine": 108,
+        "endChar": 57
+      },
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16fac27c_72f8c67d",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-09-14T02:10:57Z",
       "side": 1,
       "message": "IIUC this also includes the change to gzip encode the message rather than relying on appengine to do it - if so, should mention this in the CL message?",
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ab23e2_e0f16acf",
+        "filename": "grpc/prpc/encoding.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-16T16:36:26Z",
+      "side": 1,
+      "message": "No, there are no changes to compression in this CL. It will be in a separate CL.",
+      "parentUuid": "16fac27c_72f8c67d",
       "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5be7f56_88ba9c8e",
+        "filename": "grpc/prpc/encoding.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-16T16:36:26Z",
+      "side": 1,
+      "message": "Removed \"unexpected\" from the comment. At this layer we don\u0027t really know if they are expected or not. We just know that errors that generate HTTP status \u003e\u003d 500 are \"more severe\" than ones that results in HTTP status \u003c 500.",
+      "parentUuid": "de7c7820_e418b1c7",
+      "range": {
+        "startLine": 251,
+        "startChar": 48,
+        "endLine": 251,
+        "endChar": 53
+      },
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9421c916_ffa3945a",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-09-14T02:10:57Z",
       "side": 1,
       "message": "I assume this means \u0027unknown\u0027?",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "b47bc0f55059749fce08e1f32929b981da791f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ec6991_9eac3ebd",
+        "filename": "grpc/prpc/error.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-16T16:36:26Z",
+      "side": 1,
+      "message": "Yes. This happens if the client hits an older pRPC service, and the response is big enough to trigger HTTP\u0027s chunked transfer encoding. In that case the client doesn\u0027t know the full response size. It gives up after reading up to the configured limit.",
+      "parentUuid": "9421c916_ffa3945a",
       "range": {
         "startLine": 83,
         "startChar": 15,
