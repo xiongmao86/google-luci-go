@@ -22,6 +22,30 @@
       },
       "revId": "efc245735d091ec9c00cfbcf560929edf372d5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd90d59_7131e93f",
+        "filename": "cv/internal/tryjob/update/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-16T04:05:52Z",
+      "side": 0,
+      "message": "\u003e Is this to avoid possible race conditions such that the tryjob entity returned from tryjob.ExternalID(task.ExternalId).Load(ctx) might have been changed before conditionallyUpdate()?\n\nThis is not the intention. But it is an extra benefit to convert everything to use the tryjob.Mutator. There is indeed a slight chance that the race condition you\u0027ve mentioned could happen.",
+      "parentUuid": "815bd1d8_e1fc6eb7",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 2
+      },
+      "revId": "efc245735d091ec9c00cfbcf560929edf372d5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
