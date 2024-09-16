@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5281eada_eb8d11bb",
+        "filename": "milo/service-ui/service-ui.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-16T23:48:34Z",
+      "side": 1,
+      "message": "The service does not serve the config.js, right?",
+      "revId": "8cef17b2cac13dda833f40696c5635cf9907fcf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
