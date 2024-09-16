@@ -30,8 +30,12 @@ import { GroupsForm } from '@/authdb/components/groups_form';
 import { GroupsFormNew } from '@/authdb/components/groups_form_new';
 import Grid from '@mui/material/Grid';
 
-export function GroupsList() {
-  const [selectedGroup, setSelectedGroup] = useState<string>("");
+interface GroupsListProps {
+  selected: string
+}
+
+export function GroupsList({ selected }: GroupsListProps) {
+  const [selectedGroup, setSelectedGroup] = useState<string>(selected);
   const [filteredGroups, setFilteredGroups] = useState<AuthGroup[]>();
   const [showCreateForm, setShowCreateForm] = useState<boolean>();
 
