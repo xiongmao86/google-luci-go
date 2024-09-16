@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7843f6e_dff9f830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-16T03:31:51Z",
+      "side": 1,
+      "message": "I don\u0027t plan to deploy this to prod.\nThis is only building a tarball.\nSince it has a different name (`luci-go/luci-milo-ui` instead of `luci-go/milo`), the assets will be placed in a different GCS directory. It should have no effect on the existing milo staging services.\n\nAlso when deployed to GAE, the files are then copied to GAE managed GCS buckets. If we don\u0027t deploy to prod, it doesn\u0027t change anything. We will not configure milo prod to use this tarball during deployment.\n\nWe will configure milo staging to use this tarball. If anything goes wrong, we can always roll it back.",
+      "parentUuid": "d9dd1576_8444309e",
+      "revId": "f8763980350dc32177ea46e898134aea08e1d454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "353be43d_a14f5009",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-16T03:21:01Z",
       "side": 1,
       "message": "the other one is called simply \u0027milo\u0027, should we call this \u0027milo-ui\u0027?",
+      "range": {
+        "startLine": 3,
+        "startChar": 14,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "f8763980350dc32177ea46e898134aea08e1d454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2052bbef_0265eece",
+        "filename": "build/gae/luci-milo-ui.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-16T03:31:51Z",
+      "side": 1,
+      "message": "I\u0027m more in favor of building renaming the other one to `luci-milo` at some point.\nJust to be consistent with the other services we own.\n\nIn any case, this is not important at this stage.",
+      "parentUuid": "353be43d_a14f5009",
       "range": {
         "startLine": 3,
         "startChar": 14,
