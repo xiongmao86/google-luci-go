@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "227e5d73_8bbd6626",
+        "filename": "server/protolog/interceptor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-16T19:16:15Z",
+      "side": 1,
+      "message": "Done (moved to .../grpc/logging/protolog)",
+      "parentUuid": "886cddc4_d454c865",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a5e0f3_727d4a43",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-09-14T00:07:57Z",
       "side": 1,
       "message": "please prefix with something more unique so it is possible to search logs by prefix for this, e.g. \"protobuf-deprecation: ...\" or something",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba2ab1f_6429b99b",
+        "filename": "server/protolog/interceptor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-16T19:16:15Z",
+      "side": 1,
+      "message": "added \u0027grpc/protolog\u0027 which is unique",
+      "parentUuid": "96a5e0f3_727d4a43",
       "range": {
         "startLine": 41,
         "startChar": 26,
@@ -147,6 +195,24 @@
       "side": 1,
       "message": "Doesn\u0027t matter, probably no. authInterceptor does only authentication, it doesn\u0027t do authorization. For most services authentication doesn\u0027t mean much (e.g. any client can send garbage protobufs, attaching some correct authentication headers).",
       "parentUuid": "806d1fdc_e08cbf42",
+      "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f41a22_75cb110c",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-16T19:16:15Z",
+      "side": 1,
+      "message": "New patchset does throttling based on user identity, so I did end up moving this, which I think is correct.",
+      "parentUuid": "b9b5eac9_5d0f21aa",
       "revId": "12cd70b241f12601bfb6a8edaf1648e833a8c105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
