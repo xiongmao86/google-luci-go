@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f207d0bd_f09d0881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-16T06:30:28Z",
+      "side": 1,
+      "message": "LGTM. But could you land it after https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5860662 ?\n\nOtherwise you code may not be rolled into staging until the next CL lands.",
+      "revId": "1f49a83492829f877e4f52bc2528bfdf80f475fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
