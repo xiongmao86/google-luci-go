@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1212ae1_f2f4e1c2",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-16T03:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477431b0_0b0dde93",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6048c4cd_1aac750b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-13T08:22:47Z",
       "side": 1,
       "message": "Same comment about type in variable names.",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebe57e4_08c81dd2",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-16T03:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6048c4cd_1aac750b",
       "revId": "f9de245547710c8da97c23058214b68c0709c854",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c2bb1a_941a0886",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-16T03:37:16Z",
+      "side": 1,
+      "message": "oh I think I did this because for each doesn\u0027t break out of the entire function. changed to for of loop instead",
+      "parentUuid": "507ad66f_e3b97f19",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8966286f_15a0f71f",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-09-13T08:22:47Z",
       "side": 1,
       "message": "This is simple enough that putting on one line is still clear. No need for the intermediate variable.\n```\nsetItems([...items, {value: currentItem, include: true}];\n```",
+      "revId": "f9de245547710c8da97c23058214b68c0709c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c7cc06_427a7133",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-16T03:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8966286f_15a0f71f",
       "revId": "f9de245547710c8da97c23058214b68c0709c854",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
