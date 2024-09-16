@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9dd1576_8444309e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-16T03:21:01Z",
+      "side": 1,
+      "message": "I really don\u0027t know what will happen if we do this... usually when we add new services they go through the same build file instead of a new one. Maybe take care creating any configs that deploy this new build to prod as worst case it nukes all the other already deployed services?",
+      "revId": "f8763980350dc32177ea46e898134aea08e1d454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353be43d_a14f5009",
+        "filename": "build/gae/luci-milo-ui.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-16T03:21:01Z",
+      "side": 1,
+      "message": "the other one is called simply \u0027milo\u0027, should we call this \u0027milo-ui\u0027?",
+      "range": {
+        "startLine": 3,
+        "startChar": 14,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "f8763980350dc32177ea46e898134aea08e1d454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
