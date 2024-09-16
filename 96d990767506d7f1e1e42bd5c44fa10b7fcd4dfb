@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7396f566_c21a35ad",
+        "filename": "auth_service/impl/model/caller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-16T21:29:50Z",
+      "side": 1,
+      "message": "update function name here too",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d89add8_26f50f66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "auth_service/impl/model/caller.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// CanCallerViewMembers returns whether the current identity can view the\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96d990767506d7f1e1e42bd5c44fa10b7fcd4dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
