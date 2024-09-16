@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3739ec_6bb9776f",
+        "filename": "milo/ui/.npmrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-16T21:53:32Z",
+      "side": 1,
+      "message": "uncomment",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae80ee50_20b54eee",
+        "filename": "milo/ui/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 14261,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-16T21:53:32Z",
+      "side": 1,
+      "message": "search \u0026 replace with our private registry",
+      "range": {
+        "startLine": 14261,
+        "startChar": 27,
+        "endLine": 14261,
+        "endChar": 45
+      },
+      "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ae67bd_61baef4b",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-16T21:53:32Z",
+      "side": 1,
+      "message": "Q: what sets this search param?",
+      "range": {
+        "startLine": 118,
+        "startChar": 41,
+        "endLine": 118,
+        "endChar": 57
+      },
+      "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fcd598_18ed21dc",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-16T21:53:32Z",
+      "side": 1,
+      "message": "this means whenever the search query is updated, we will scroll the page to the first matching entry. Is this intentional?\n\nIf yes, please add a comment to document this.\n\nIf no, maybe we should use `initialTopMostItemIndex` instead.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 11
+      },
+      "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
