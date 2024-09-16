@@ -17,3 +17,7 @@ build:
   - go_gae_bundle: ${inputsdir}/service-api/service-api.yaml
     go_gae_bundle_as_module: True
     dest: ${contextdir}/service-api
+  # Experimental setup for push-on-green. See b/367097786.
+  - go_gae_bundle: ${inputsdir}/ui/service-ui.yaml
+    go_gae_bundle_as_module: True
+    dest: ${contextdir}/ui
