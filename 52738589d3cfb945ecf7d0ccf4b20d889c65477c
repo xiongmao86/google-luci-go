@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6465b968_da6d7fc1",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-16T17:56:59Z",
+      "side": 0,
+      "message": "apparently we don\u0027t support proto text encoding in the pRPC (see also line 242)",
+      "range": {
+        "startLine": 263,
+        "startChar": 1,
+        "endLine": 265,
+        "endChar": 2
+      },
+      "revId": "52738589d3cfb945ecf7d0ccf4b20d889c65477c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
