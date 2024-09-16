@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf063994_159c5545",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-16T05:20:44Z",
+      "side": 1,
+      "message": "normally we use a verb for a method not a noun. E.g. group-changepoints or schedule-group-changepoints",
+      "range": {
+        "startLine": 163,
+        "startChar": 23,
+        "endLine": 163,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c145f38_5dd3e2d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/server/server.go",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "\tcron.RegisterHandler(\"schedule-group-changepoints\", groupscheduler.CronHandler)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e58d9a9598078a47b6a1737903572ff9587a7f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
