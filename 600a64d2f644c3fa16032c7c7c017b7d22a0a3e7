@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fccb7273_085725ea",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-16T22:30:23Z",
+      "side": 1,
+      "message": "nit: TaskBackend (or task backend)",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b757bb4_b5a1435f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/pop_pending_build.go",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "// A popped build is sent to TaskBackend and moved to the BuilderQueue triggered_builds set.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "600a64d2f644c3fa16032c7c7c017b7d22a0a3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b757028_b3983ed8",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-16T22:30:23Z",
+      "side": 1,
+      "message": "maybe also log `mcb` here?\n\nI think we accept this instead of treating it as an error because we could delete BuilderQueue when the builder resets its MaxConcurrentBuilds. So it may be helpful to confirm with the log",
+      "fixSuggestions": [
+        {
+          "fixId": "ad46d301_fa30df4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/pop_pending_build.go",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlogging.Infof(ctx, \"build: %d was not tracked for builder: %s; BuilderQueue does not exist; max_concurrent_builds: %d\", bID, bldrQID, mcb)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "600a64d2f644c3fa16032c7c7c017b7d22a0a3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
