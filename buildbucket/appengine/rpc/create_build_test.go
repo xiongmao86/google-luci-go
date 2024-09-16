@@ -857,7 +857,7 @@ func TestCreateBuild(t *testing.T) {
 						Pools:           []string{"example.pool"},
 						ServiceAccounts: []string{"example@account.com"},
 					}})
-				testutil.PutBuilder(ctx, "project", "bucket", "parent", "")
+				testutil.PutBuilder(ctx, "project", "bucket", "builder", "")
 				pBld := &model.Build{
 					ID: 97654321,
 					Proto: &pb.Build{
@@ -865,7 +865,7 @@ func TestCreateBuild(t *testing.T) {
 						Builder: &pb.BuilderID{
 							Project: "project",
 							Bucket:  "bucket",
-							Builder: "parent",
+							Builder: "builder",
 						},
 						Status: pb.Status_STARTED,
 					},
@@ -956,6 +956,41 @@ func TestCreateBuild(t *testing.T) {
 			// Check datastore.
 			bld := &model.Build{ID: b.Id}
 			So(datastore.Get(ctx, bld), ShouldBeNil)
+		})
+
+		Convey("max_concurrent_builds enabled", func() {
+			ctx = auth.WithState(ctx, &authtest.FakeState{
+				Identity: "user:someone@example.com",
+				IdentityPermissions: []authtest.RealmPermission{
+					{Realm: "project:bucket", Permission: bbperms.BuildsCreate},
+				},
+			})
+			testutil.PutBucket(ctx, "project", "bucket", &pb.Bucket{
+				Constraints: &pb.Bucket_Constraints{
+					Pools:           []string{"example.pool"},
+					ServiceAccounts: []string{"example@account.com"},
+				}})
+			bldr := &model.Builder{
+				ID:     "builder",
+				Parent: model.BucketKey(ctx, "project", "bucket"),
+				Config: &pb.BuilderConfig{
+					Name:                "builder",
+					MaxConcurrentBuilds: 2,
+				},
+			}
+			So(datastore.Put(ctx, bldr), ShouldBeNil)
+
+			b, err := srv.CreateBuild(ctx, req)
+			So(err, ShouldBeNil)
+			So(b, ShouldNotBeNil)
+			So(sch.Tasks(), ShouldHaveLength, 3)
+
+			// Check datastore.
+			bld := &model.Build{ID: b.Id}
+			bs := &model.BuildStatus{Build: datastore.KeyForObj(ctx, &model.Build{ID: b.Id})}
+			So(datastore.Get(ctx, bld, bs), ShouldBeNil)
+			So(bs.Status, ShouldEqual, pb.Status_SCHEDULED)
+			So(bs.BuildAddress, ShouldEqual, fmt.Sprintf("project/bucket/builder/b%d", b.Id))
 		})
 
 		Convey("fails", func() {
