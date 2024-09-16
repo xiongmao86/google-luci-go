@@ -1,0 +1,18 @@
+name: luci-go/luci-milo-ui
+extends: ../gae.yaml
+
+# Experimental setup for push-on-green. See b/367097786.
+
+inputsdir: ../../milo
+
+build:
+  # This builds the frontend code updating ${inputsdir}/ui/out.
+  - run: ['make', 'release']
+    cwd: ${inputsdir}/ui
+
+  # This packages all Go code with its dependencies into _gopath/src/... 
+  # It picks up the built frontend code from frontend/ui/out (which
+  # is symlinked to /ui/out).
+  - go_gae_bundle: ${inputsdir}/ui/service-ui.yaml
+    go_gae_bundle_as_module: True
+    dest: ${contextdir}/ui
