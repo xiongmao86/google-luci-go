@@ -29,6 +29,8 @@
 //     register warmup callbacks that run before the server starts handling
 //     requests.
 //   - go.chromium.org/luci/server/experiments: simple feature flags support.
+//   - go.chromium.org/luci/grpc/logging/protolog: automatic
+//     field-annotation-driven logging of requests.
 //   - go.chromium.org/luci/grpc/prpc: pRPC server and RPC Explorer UI.
 //   - Error reporting via Google Cloud Error Reporting.
 //   - Continuous profiling via Google Cloud Profiler.
@@ -227,6 +229,7 @@ import (
 	"go.chromium.org/luci/grpc/discovery"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/grpc/logging/protolog"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra" // should be used ONLY in Main()
 	"go.chromium.org/luci/web/rpcexplorer"
@@ -1576,11 +1579,13 @@ func (s *Server) Serve() error {
 		grpcmon.UnaryServerInterceptor,
 		grpcutil.UnaryServerPanicCatcherInterceptor,
 		authInterceptor.Unary(),
+		protolog.UnaryDeprecatedFieldLogInterceptor,
 	}, s.unaryInterceptors...)
 	streamInterceptors := append([]grpc.StreamServerInterceptor{
 		grpcmon.StreamServerInterceptor,
 		grpcutil.StreamServerPanicCatcherInterceptor,
 		authInterceptor.Stream(),
+		protolog.StreamDeprecatedFieldLogInterceptor,
 	}, s.streamInterceptors...)
 
 	// Finish setting the pRPC server. It supports only unary RPCs. The root
