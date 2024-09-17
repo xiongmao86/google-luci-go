@@ -93,6 +93,30 @@
       },
       "revId": "bf03ae1756a10476b7ec6f627ba94cb84e61102d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3800f765_de504246",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-17T16:43:07Z",
+      "side": 1,
+      "message": "\u003e the status change should be impossible as the tryjobMap entity should be immutable once created\n\nI see. Then, could you add inline comments with the assumption?\n\n```\nif given eid maps to a Tryjob:\n  // tryjobMap entity is immutable once created.\n  return Update(corresponding Tryjob ID):\n\nIn a transaction:\n  // check tryjobMap entity again in case another task for the same external ID\n  // is processed at the same time.\n  if iid, err :\u003d e.Resolve():\n    ...\n```",
+      "parentUuid": "1900d622_1323a8e0",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "bf03ae1756a10476b7ec6f627ba94cb84e61102d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
