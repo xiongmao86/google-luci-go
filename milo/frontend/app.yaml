@@ -67,7 +67,7 @@ handlers:
   static_dir: ui/out/immutable
   # All files have content hash in their filenames.
   # So they can be cached longer.
-  expiration: 7d
+  expiration: 0s
 
 # Host root_sw.js at root so it can have root scope.
 - url: /(root_sw\.js(\.map)?)$
