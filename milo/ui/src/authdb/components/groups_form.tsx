@@ -140,6 +140,7 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
   } = useQuery({
     ...client.GetGroup.query({ "name": name }),
     onSuccess: (response) => {
+      console.log('get group');
       setReadonlyMode();
       setIsExternal(isExternalGroupName(response?.name!));
     },
