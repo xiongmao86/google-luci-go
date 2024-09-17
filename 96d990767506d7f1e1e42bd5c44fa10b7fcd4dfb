@@ -40,6 +40,30 @@
       ],
       "revId": "96d990767506d7f1e1e42bd5c44fa10b7fcd4dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce0747b_84f0a46a",
+        "filename": "auth_service/impl/model/caller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-17T00:08:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7396f566_c21a35ad",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "96d990767506d7f1e1e42bd5c44fa10b7fcd4dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
