@@ -187,6 +187,30 @@
       },
       "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a394d35_e1a06b94",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-17T01:55:13Z",
+      "side": 1,
+      "message": "\u003e initialTopMostItemIndex does not work if we want to also disable virtualization by setting the initialItemNumber,\n\nSorry what do you mean?\n\n\u003e initialItemNumber\n\nWhat\u0027s this option?\n\nSince we don\u0027t provide a way to specify the search string via the UI, it\u0027s probably fine.\n\nWith this approach, if we do add an input box to update the search string in the future, the virtual list will be scrolled automatically as the user update the search string. Which is not necessarily wrong, I just think it\u0027s probably better to document this if it\u0027s intentional.",
+      "parentUuid": "f7a2779d_d05d96b5",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 11
+      },
+      "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
