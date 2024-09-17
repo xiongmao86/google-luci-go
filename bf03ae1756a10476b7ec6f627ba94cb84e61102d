@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec28ccba_fcdde752",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-17T01:07:28Z",
+      "side": 1,
+      "message": "s/doesn\u0027t exist/already exists/",
+      "range": {
+        "startLine": 136,
+        "startChar": 26,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "bf03ae1756a10476b7ec6f627ba94cb84e61102d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c08c215_3d08c965",
+        "filename": "cv/internal/tryjob/mutator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-17T01:07:28Z",
+      "side": 1,
+      "message": "The following blocks are performing quite the same operations in the case there is an existing entry.\n1. from L133 to L138\n2. from L142 to L173\n\nIt\u0027s because m.Update() essentially performs the following operations.\n- m.Begin()\n- clbk()\n- tj.Finalize()\n\nA noticeable difference is that (2) calls eid.Resolve() at L146 to ensure that the tryjobMap entity found at L133 still exists. If it could assume that the entity would exist, then we could save on Get(), as follows.\n\n```\nfunc Upsert(..) {\n  internalID, err :\u003d eid.Resolve(ctx)\n  if err !\u003d nil {\n     return nil, err\n  }\n  \n  var result *Tryjob\n  var innerErr error\n  err :\u003d datastore.RunInTransaction(ctx, ... {\n      // reuse the internalID fetched above, assuming that\n      // it\u0027s not changed.\n      switch { \n      case internalID \u003d\u003d 0:\n        ... // m.BeginInsert()\n      default:\n        ... // m.Begin()\n      }\n      ...\n  })\n```\n\nIn other words, we don\u0027t need m.Update() in this function.\nIn contrast, if it\u0027s necessary to call eid.Resolve() again within the transaction to ensure that it stays with the same status, then L137 should perform the same.\ni.e.,\nm.Update() should perform eid.Resolve() within the transaction to ensure that there exists a tryjobMap entity for the internal Tryjob ID.\n\nOr, this function should remove the whole block from L133 to L137. There isn\u0027t any performance benefit if L137 also performs eid.Resolve() within its transaction.\n\nIn summary, I think it\u0027s OK to keep the existing code as it is with the assumption that it\u0027s not a big problem to perform eid.Resolve() within m.Update(). If so, then I\u0027d argue that it\u0027d be the same risk as skipping L146.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "bf03ae1756a10476b7ec6f627ba94cb84e61102d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
