@@ -16,6 +16,24 @@
       "message": "I thought we already use those?",
       "revId": "b267dfbd9cf2a72a09a337fc1e25171479dfa849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c46fb5_86bf980c",
+        "filename": "milo/ui/src/sw/init_sw.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-17T03:05:04Z",
+      "side": 1,
+      "message": "No. The CL was never landed and it\u0027s now out-of-date.\nThere were some small issues that I didn\u0027t get to fix.",
+      "parentUuid": "d199368b_f579df5c",
+      "revId": "b267dfbd9cf2a72a09a337fc1e25171479dfa849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
