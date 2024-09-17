@@ -19,7 +19,9 @@ import (
 	"fmt"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
+	"google.golang.org/appengine/log"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -98,6 +100,9 @@ func (s *State) categorizeCLs(ctx context.Context) *categorizedCLs {
 	// First, compute all active CLs and if any of them are unloaded.
 	for _, r := range s.PB.GetCreatedPruns() {
 		for _, id := range r.GetClids() {
+			if rootCLID := r.GetRootClid(); rootCLID != 0 && id != rootCLID {
+				continue
+			}
 			res.active.AddI64(id)
 			if !s.pclIndex.hasI64(id) {
 				res.unloaded.AddI64(id)
@@ -107,7 +112,9 @@ func (s *State) categorizeCLs(ctx context.Context) *categorizedCLs {
 	for _, c := range s.PB.GetComponents() {
 		for _, r := range c.GetPruns() {
 			for _, id := range r.GetClids() {
-				res.active.AddI64(id)
+				if rootCLID := r.GetRootClid(); rootCLID == 0 || id == rootCLID {
+					res.active.AddI64(id)
+				}
 			}
 		}
 	}
@@ -120,18 +127,11 @@ func (s *State) categorizeCLs(ctx context.Context) *categorizedCLs {
 
 	// Second, compute `deps` and if any of them are unloaded.
 	for _, pcl := range pcls {
-		if res.active.HasI64(pcl.GetClid()) {
-			for _, dep := range pcl.GetDeps() {
-				id := dep.GetClid()
-				if !res.active.HasI64(id) {
-					res.deps.AddI64(id)
-					if !s.pclIndex.hasI64(id) {
-						res.unloaded.AddI64(id)
-					}
-				}
-			}
+		if res.active.HasI64(pcl.Clid) {
+			s.recursivelyAddDep(common.CLIDsSet{}, res, pcl, pcls)
 		}
 	}
+
 	// Third, compute `unused` as all unreferenced CLs in PCLs.
 	for _, pcl := range s.PB.GetPcls() {
 		id := pcl.GetClid()
@@ -140,6 +140,60 @@ func (s *State) categorizeCLs(ctx context.Context) *categorizedCLs {
 		}
 	}
 	return res
+}
+
+func (s *State) findAllMissingDep(visited common.CLIDsSet, pcl *prjpb.PCL) (missing common.CLIDs) {
+	if visited.HasI64(pcl.GetClid()) {
+		return nil
+	}
+	visited.AddI64(pcl.GetClid())
+	for _, dep := range pcl.GetDeps() {
+		depCLID := common.CLID(dep.GetClid())
+		depPCLIdx, ok := s.pclIndex[depCLID]
+		if !ok {
+			missing = append(missing, depCLID)
+		} else {
+			missing = append(missing, s.findAllMissingDep(visited, s.PB.GetPcls()[depPCLIdx])...)
+		}
+	}
+	return missing
+}
+
+func (s *State) instantTriggerCandidate(ctx context.Context, pcl *prjpb.PCL) bool {
+	switch {
+	case len(pcl.GetConfigGroupIndexes()) != 1:
+		return false
+	case s.configGroups[pcl.GetConfigGroupIndexes()[0]].Content.GetCombineCls() == nil:
+		return false
+	case pcl.GetTriggers().GetCqVoteTrigger() == nil:
+		return false
+	case pcl.GetTriggers().GetCqVoteTrigger().GetEmail() == "":
+		return false
+	default:
+		id, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, pcl.Triggers.GetCqVoteTrigger().GetEmail()))
+		if err != nil {
+			log.Errorf(ctx, "failed to construct user identity: %s", err)
+		}
+		return common.IsInstantTriggerDogfooder(ctx, id)
+	}
+}
+
+func (s *State) recursivelyAddDep(visited common.CLIDsSet, cat *categorizedCLs, pcl *prjpb.PCL, pcls []*prjpb.PCL) {
+	if visited.HasI64(pcl.GetClid()) {
+		return
+	}
+	for _, dep := range pcl.GetDeps() {
+		depID := dep.GetClid()
+		if !cat.active.HasI64(depID) && !cat.deps.HasI64(depID) {
+			cat.deps.AddI64(depID)
+			if s.pclIndex.hasI64(depID) {
+				depPCL := pcls[s.pclIndex[common.CLID(depID)]]
+				s.recursivelyAddDep(visited, cat, depPCL, pcls)
+			} else {
+				cat.unloaded.AddI64(depID)
+			}
+		}
+	}
 }
 
 // loadActiveIntoPCLs ensures PCLs contain all active CLs and modifies

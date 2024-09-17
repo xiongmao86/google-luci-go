@@ -68,17 +68,28 @@ func (s *State) planPartition(cat *categorizedCLs) disjointset.DisjointSet {
 		return
 	})
 	// Active deps of an active CL must be in the same set as the CL.
-	for i, pcl := range s.PB.GetPcls() {
+	for _, pcl := range s.PB.GetPcls() {
 		if cat.active.HasI64(pcl.GetClid()) {
-			for _, dep := range pcl.GetDeps() {
-				id := dep.GetClid()
-				if j, exists := s.pclIndex[common.CLID(id)]; exists && cat.active.HasI64(id) {
-					d.Merge(i, j)
-				}
-			}
+			s.mergeDeps(pcl, common.CLIDsSet{}, &d)
 		}
 	}
 	return d
+}
+
+// mergeDeps recursively merge the dep of pcl.
+func (s *State) mergeDeps(pcl *prjpb.PCL, visited common.CLIDsSet, d *disjointset.DisjointSet) {
+	clid := common.CLID(pcl.GetClid())
+	if visited.Has(clid) {
+		return
+	}
+	visited.Add(clid)
+	for _, dep := range pcl.GetDeps() {
+		depCLID := dep.GetClid()
+		if depIdx, exists := s.pclIndex[common.CLID(depCLID)]; exists {
+			d.Merge(s.pclIndex[clid], depIdx)
+			s.mergeDeps(s.PB.GetPCL(depCLID), visited, d)
+		}
+	}
 }
 
 // execPartition returns components according to partition plan.
@@ -142,9 +153,9 @@ func (s *State) execPartition(cat *categorizedCLs, d disjointset.DisjointSet) []
 	created := make(map[int]*prjpb.Component, d.Count()-len(reused))
 	for index, pcl := range s.PB.GetPcls() {
 		id := pcl.GetClid()
-		if !cat.active.HasI64(id) {
+		if !cat.active.HasI64(id) && !cat.deps.HasI64(id) {
 			if size := d.SizeOf(index); size != 1 {
-				panic(fmt.Errorf("inactive CLs must end up in a disjoint set of their own: %d => %d", id, size))
+				panic(fmt.Errorf("inactive CLs or CL not in deps must end up in a disjoint set of their own: %d => %d", id, size))
 			}
 			continue // no component for inactive CLs.
 		}

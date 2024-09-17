@@ -359,6 +359,26 @@ func (h *Handler) ExecDeferred(ctx context.Context, s *State) (_ *State, __ Side
 		return s, nil, nil
 	}
 
+	// load all deps
+	s.ensurePCLIndex()
+	var cloned bool
+	for _, pcl := range s.PB.GetPcls() {
+		if isActiveStandalonePCL(pcl, clock.Now(ctx)) && s.instantTriggerCandidate(ctx, pcl) {
+			missing := s.findAllMissingDep(common.CLIDsSet{}, pcl)
+			for len(missing) > 0 {
+				if !cloned {
+					s = s.cloneShallow()
+					cloned = true
+				}
+				if err := s.evalCLs(ctx, common.CLIDsAsInt64s(missing)); err != nil {
+					return nil, nil, err
+				}
+				s.ensurePCLIndex()
+				missing = s.findAllMissingDep(common.CLIDsSet{}, pcl)
+			}
+		}
+	}
+
 	mutated := false
 	if s.PB.GetRepartitionRequired() || len(s.PB.GetCreatedPruns()) > 0 {
 		s = s.cloneShallow()
