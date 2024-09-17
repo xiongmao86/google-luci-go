@@ -25,10 +25,6 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/filter/featureBreaker"
 	"go.chromium.org/luci/gae/filter/featureBreaker/flaky"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -41,6 +37,8 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
+
+	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestGobMapUpdateAndLookup(t *testing.T) {
@@ -108,83 +106,83 @@ func TestGobMapUpdateAndLookup(t *testing.T) {
 		return Update(ctx, &meta, cgs)
 	}
 
-	ftt.Run("Update with nonexistent project stores nothing", t, func(t *ftt.Test) {
-		assert.Loosely(t, Update(ctx, &prjcfg.Meta{Project: "bogus", Status: prjcfg.StatusNotExists}, nil), should.BeNil)
+	Convey("Update with nonexistent project stores nothing", t, func() {
+		So(Update(ctx, &prjcfg.Meta{Project: "bogus", Status: prjcfg.StatusNotExists}, nil), ShouldBeNil)
 		mps := []*mapPart{}
 		q := datastore.NewQuery(mapKind)
-		assert.Loosely(t, datastore.GetAll(ctx, q, &mps), should.BeNil)
-		assert.Loosely(t, mps, should.BeEmpty)
+		So(datastore.GetAll(ctx, q, &mps), ShouldBeNil)
+		So(mps, ShouldBeEmpty)
 	})
 
-	ftt.Run("Lookup nonexistent project returns empty result", t, func(t *ftt.Test) {
-		assert.Loosely(t,
-			lookup(t, ctx, "foo-review.gs.com", "repo", "refs/heads/main"),
-			should.BeEmpty)
+	Convey("Lookup nonexistent project returns empty result", t, func() {
+		So(
+			lookup(ctx, "foo-review.gs.com", "repo", "refs/heads/main"),
+			ShouldBeEmpty)
 	})
 
-	ftt.Run("Basic behavior with one project", t, func(t *ftt.Test) {
-		assert.Loosely(t, update("chromium"), should.BeNil)
+	Convey("Basic behavior with one project", t, func() {
+		So(update("chromium"), ShouldBeNil)
 
-		t.Run("Lookup with main ref returns main group", func(t *ftt.Test) {
+		Convey("Lookup with main ref returns main group", func() {
 			// Note that even though the other config group also matches,
 			// only the main config group is applicable since the other one
 			// is the fallback config group.
-			assert.Loosely(t,
-				lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
-				should.Resemble(
-					map[string][]string{
-						"chromium": {"group_main"},
-					}))
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
+				ShouldResemble,
+				map[string][]string{
+					"chromium": {"group_main"},
+				})
 		})
 
-		t.Run("Lookup with other ref returns other group", func(t *ftt.Test) {
+		Convey("Lookup with other ref returns other group", func() {
 			// refs/heads/something matches other group, but not main group.
-			assert.Loosely(t,
-				lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/something"),
-				should.Resemble(
-					map[string][]string{
-						"chromium": {"group_other"},
-					}))
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/something"),
+				ShouldResemble,
+				map[string][]string{
+					"chromium": {"group_other"},
+				})
 		})
 
-		t.Run("Lookup excluded ref returns nothing", func(t *ftt.Test) {
+		Convey("Lookup excluded ref returns nothing", func() {
 			// refs/heads/123 is specifically excluded from the "other" group,
 			// and also not included in main group.
-			assert.Loosely(t,
-				lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/123"),
-				should.BeEmpty)
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/123"),
+				ShouldBeEmpty)
 		})
 
-		t.Run("For a ref with no matching groups the result is empty", func(t *ftt.Test) {
+		Convey("For a ref with no matching groups the result is empty", func() {
 			// If a ref doesn't match any include patterns then no groups
 			// match.
-			assert.Loosely(t,
-				lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/branch-heads/beta"),
-				should.BeEmpty)
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/branch-heads/beta"),
+				ShouldBeEmpty)
 		})
 
-		t.Run("LookupProjects with the matched repo", func(t *ftt.Test) {
+		Convey("LookupProjects with the matched repo", func() {
 			prjs, err := LookupProjects(ctx, "cr-review.gs.com", "cr/src")
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, prjs, should.Resemble([]string{"chromium"}))
+			So(err, ShouldBeNil)
+			So(prjs, ShouldResemble, []string{"chromium"})
 		})
 
-		t.Run("LookupProjects with an unmated repo", func(t *ftt.Test) {
+		Convey("LookupProjects with an unmated repo", func() {
 			prjs, err := LookupProjects(ctx, "cr-review.gs.com", "cr2/src")
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, prjs, should.BeEmpty)
+			So(err, ShouldBeNil)
+			So(prjs, ShouldBeEmpty)
 		})
 	})
 
-	ftt.Run("Lookup again returns nothing for disabled project", t, func(t *ftt.Test) {
+	Convey("Lookup again returns nothing for disabled project", t, func() {
 		// Simulate deleting project. Projects that are deleted are first disabled
 		// in practice.
 		prjcfgtest.Disable(ctx, "chromium")
-		assert.Loosely(t, update("chromium"), should.BeNil)
-		assert.Loosely(t, lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"), should.BeEmpty)
+		So(update("chromium"), ShouldBeNil)
+		So(lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"), ShouldBeEmpty)
 	})
 
-	ftt.Run("With two matches and no fallback...", t, func(t *ftt.Test) {
+	Convey("With two matches and no fallback...", t, func() {
 		// Simulate the project being updated so that the "other" group is no
 		// longer a fallback group. Now some refs will match both groups.
 		prjcfgtest.Enable(ctx, "chromium")
@@ -223,17 +221,17 @@ func TestGobMapUpdateAndLookup(t *testing.T) {
 			},
 		})
 
-		t.Run("Lookup main ref matching two refs", func(t *ftt.Test) {
+		Convey("Lookup main ref matching two refs", func() {
 			// This adds coverage for matching two groups.
-			assert.Loosely(t, update("chromium"), should.BeNil)
-			assert.Loosely(t,
-				lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
-				should.Resemble(
-					map[string][]string{"chromium": {"group_main", "group_other"}}))
+			So(update("chromium"), ShouldBeNil)
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
+				ShouldResemble,
+				map[string][]string{"chromium": {"group_main", "group_other"}})
 		})
 	})
 
-	ftt.Run("With two repos in main group and no other group...", t, func(t *ftt.Test) {
+	Convey("With two repos in main group and no other group...", t, func() {
 		// This update includes both additions and removals,
 		// and also tests multiple hosts.
 		prjcfgtest.Update(ctx, "chromium", &cfgpb.Config{
@@ -263,28 +261,28 @@ func TestGobMapUpdateAndLookup(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, update("chromium"), should.BeNil)
+		So(update("chromium"), ShouldBeNil)
 
-		t.Run("main group matches two different hosts", func(t *ftt.Test) {
+		Convey("main group matches two different hosts", func() {
 
-			assert.Loosely(t,
-				lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
-				should.Resemble(
-					map[string][]string{"chromium": {"group_main"}}))
-			assert.Loosely(t,
-				lookup(t, ctx, "cr2-review.gs.com", "cr2/src", "refs/heads/main"),
-				should.Resemble(
-					map[string][]string{"chromium": {"group_main"}}))
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
+				ShouldResemble,
+				map[string][]string{"chromium": {"group_main"}})
+			So(
+				lookup(ctx, "cr2-review.gs.com", "cr2/src", "refs/heads/main"),
+				ShouldResemble,
+				map[string][]string{"chromium": {"group_main"}})
 		})
 
-		t.Run("other group no longer exists", func(t *ftt.Test) {
-			assert.Loosely(t,
-				lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/something"),
-				should.BeEmpty)
+		Convey("other group no longer exists", func() {
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/something"),
+				ShouldBeEmpty)
 		})
 	})
 
-	ftt.Run("With another project matching the same ref...", t, func(t *ftt.Test) {
+	Convey("With another project matching the same ref...", t, func() {
 		// Below another project is created that watches the same repo and ref.
 		// This tests multiple projects matching for one Lookup.
 		prjcfgtest.Create(ctx, "foo", &cfgpb.Config{
@@ -305,35 +303,37 @@ func TestGobMapUpdateAndLookup(t *testing.T) {
 				},
 			},
 		})
+		So(update("foo"), ShouldBeNil)
 
-		assert.Loosely(t, update("foo"), should.BeNil)
-		assert.Loosely(t,
-			lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
-			should.Resemble(
+		Convey("main group matches two different projects", func() {
+			So(
+				lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
+				ShouldResemble,
 				map[string][]string{
 					"chromium": {"group_main"},
 					"foo":      {"group_foo"},
-				}))
+				})
+		})
 	})
 
-	ftt.Run("Lookup again after correcting the config mistake by deleting the second project", t, func(t *ftt.Test) {
+	Convey("Lookup again after correcting the config mistake by deleting the second project", t, func() {
 		prjcfgtest.Delete(ctx, "foo")
 		meta, err := prjcfg.GetLatestMeta(ctx, "foo")
-		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, Update(ctx, &meta, nil), should.BeNil)
-		assert.Loosely(t,
-			lookup(t, ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
-			should.Resemble(
-				map[string][]string{
-					"chromium": {"group_main"},
-				}))
+		So(err, ShouldBeNil)
+		So(Update(ctx, &meta, nil), ShouldBeNil)
+		So(
+			lookup(ctx, "cr-review.gs.com", "cr/src", "refs/heads/main"),
+			ShouldResemble,
+			map[string][]string{
+				"chromium": {"group_main"},
+			})
 	})
 }
 
 func TestGobMapConcurrentUpdates(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("Update() works under flaky Datastore and lots of concurrent tries", t, func(t *ftt.Test) {
+	Convey("Update() works under flaky Datastore and lots of concurrent tries", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
@@ -434,7 +434,7 @@ func TestGobMapConcurrentUpdates(t *testing.T) {
 				return nil
 			})
 		}
-		assert.Loosely(t, eg.Wait(), should.BeNil)
+		So(eg.Wait(), ShouldBeNil)
 
 		// If individual retries exceed 1K, it's probably a good idea to tweak
 		// parameters s.t. test runs faster.
@@ -452,41 +452,39 @@ func TestGobMapConcurrentUpdates(t *testing.T) {
 			expectedRepos := stringset.Set{}
 			meta := prjcfgtest.MustExist(ctx, project)
 			cgs, err := meta.GetConfigGroups(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			for _, pr := range cgs[0].Content.GetGerrit()[0].GetProjects() {
 				expectedRepos.Add(pr.GetName())
 			}
 
 			// Ensure the map contains these repos and only them.
 			// NOTE: this test reproducibly fails because gobmap.Update is not really
-			// safe to call concurrently, so asserts are commented out.
+			// safe to call concurrently, so asserted are marked with SkipSo.
 			// TODO(crbug/1179286): fix the code and the test.
 			var mps []*mapPart
-			assert.Loosely(t, datastore.GetAll(ctx, datastore.NewQuery(mapKind).Eq("Project", project), &mps), should.BeNil)
+			So(datastore.GetAll(ctx, datastore.NewQuery(mapKind).Eq("Project", project), &mps), ShouldBeNil)
 			for _, mp := range mps {
-				// assert.That(t, mp.ConfigHash, should.Resemble(meta.Hash()))
+				SkipSo(mp.ConfigHash, ShouldResemble, meta.Hash())
 				hostAndRepo := strings.SplitN(mp.Parent.StringID(), "/", 2)
-				assert.Loosely(t, hostAndRepo[0], should.Resemble(gHost))
-				// assert.That(t, expectedRepos.Del(hostAndRepo[1]), should.BeTrue)
+				So(hostAndRepo[0], ShouldResemble, gHost)
+				SkipSo(expectedRepos.Del(hostAndRepo[1]), ShouldBeTrue)
 			}
-			// assert.Loosely(t, expectedRepos, should.BeEmpty)
+			SkipSo(expectedRepos, ShouldBeEmpty)
 		}
 	})
 }
 
 // lookup is a test helper function to return just the projects and config
 // group names returned by Lookup.
-func lookup(t testing.TB, ctx context.Context, host, repo, ref string) map[string][]string {
-	t.Helper()
-
+func lookup(ctx context.Context, host, repo, ref string) map[string][]string {
 	ret := map[string][]string{}
 	ac, err := Lookup(ctx, host, repo, ref)
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	So(err, ShouldBeNil)
 	for _, p := range ac.Projects {
 		var names []string
 		for _, id := range p.ConfigGroupIds {
 			parts := strings.Split(id, "/")
-			assert.Loosely(t, len(parts), should.Equal(2), truth.LineContext())
+			So(len(parts), ShouldEqual, 2)
 			names = append(names, parts[1])
 		}
 		ret[p.Name] = names

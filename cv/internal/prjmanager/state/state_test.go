@@ -28,10 +28,6 @@ import (
 
 	"go.chromium.org/luci/common/clock/testclock"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
@@ -51,6 +47,9 @@ import (
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 type ctest struct {
@@ -75,16 +74,16 @@ func (ct ctest) runCLUpdater(ctx context.Context, change int64) *changelist.CL {
 }
 
 func (ct ctest) runCLUpdaterAs(ctx context.Context, change int64, lProject string) *changelist.CL {
-	assert.Loosely(ct.TB, ct.clUpdater.TestingForceUpdate(ctx, &changelist.UpdateCLTask{
+	So(ct.clUpdater.TestingForceUpdate(ctx, &changelist.UpdateCLTask{
 		LuciProject: lProject,
 		ExternalId:  string(changelist.MustGobID(ct.gHost, change)),
 		Requester:   changelist.UpdateCLTask_RUN_POKE,
-	}), should.BeNil)
+	}), ShouldBeNil)
 	eid, err := changelist.GobID(ct.gHost, change)
-	assert.Loosely(ct.TB, err, should.BeNil)
+	So(err, ShouldBeNil)
 	cl, err := eid.Load(ctx)
-	assert.Loosely(ct.TB, err, should.BeNil)
-	assert.Loosely(ct.TB, cl, should.NotBeNil)
+	So(err, ShouldBeNil)
+	So(cl, ShouldNotBeNil)
 	return cl
 }
 
@@ -96,7 +95,7 @@ func (ct ctest) submitCL(ctx context.Context, change int64) *changelist.CL {
 	cl := ct.runCLUpdater(ctx, change)
 
 	// If this fails, you forgot to change fake time.
-	assert.Loosely(ct.TB, cl.Snapshot.GetGerrit().GetInfo().GetStatus(), should.Equal(gerritpb.ChangeStatus_MERGED))
+	So(cl.Snapshot.GetGerrit().GetInfo().GetStatus(), ShouldEqual, gerritpb.ChangeStatus_MERGED)
 	return cl
 }
 
@@ -125,20 +124,18 @@ const cfgText1 = `
 `
 
 func updateConfigToNoFallabck(ctx context.Context, ct *ctest) prjcfg.Meta {
-	ct.TB.Helper()
 	cfgText2 := strings.ReplaceAll(cfgText1, "fallback: YES", "fallback: NO")
 	cfg2 := &cfgpb.Config{}
-	assert.Loosely(ct.TB, prototext.Unmarshal([]byte(cfgText2), cfg2), should.BeNil, truth.LineContext())
+	So(prototext.Unmarshal([]byte(cfgText2), cfg2), ShouldBeNil)
 	prjcfgtest.Update(ctx, ct.lProject, cfg2)
 	gobmaptest.Update(ctx, ct.lProject)
 	return prjcfgtest.MustExist(ctx, ct.lProject)
 }
 
 func updateConfigRenameG1toG11(ctx context.Context, ct *ctest) prjcfg.Meta {
-	ct.TB.Helper()
 	cfgText2 := strings.ReplaceAll(cfgText1, `"g1"`, `"g11"`)
 	cfg2 := &cfgpb.Config{}
-	assert.Loosely(ct.TB, prototext.Unmarshal([]byte(cfgText2), cfg2), should.BeNil, truth.LineContext())
+	So(prototext.Unmarshal([]byte(cfgText2), cfg2), ShouldBeNil)
 	prjcfgtest.Update(ctx, ct.lProject, cfg2)
 	gobmaptest.Update(ctx, ct.lProject)
 	return prjcfgtest.MustExist(ctx, ct.lProject)
@@ -147,7 +144,7 @@ func updateConfigRenameG1toG11(ctx context.Context, ct *ctest) prjcfg.Meta {
 func TestUpdateConfig(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("updateConfig works", t, func(t *ftt.Test) {
+	Convey("updateConfig works", t, func() {
 		ct := ctest{
 			lProject: "test",
 			gHost:    "c-review.example.com",
@@ -156,7 +153,7 @@ func TestUpdateConfig(t *testing.T) {
 		ctx := ct.SetUp(t)
 
 		cfg1 := &cfgpb.Config{}
-		assert.Loosely(t, prototext.Unmarshal([]byte(cfgText1), cfg1), should.BeNil)
+		So(prototext.Unmarshal([]byte(cfgText1), cfg1), ShouldBeNil)
 
 		prjcfgtest.Create(ctx, ct.lProject, cfg1)
 		meta := prjcfgtest.MustExist(ctx, ct.lProject)
@@ -165,20 +162,20 @@ func TestUpdateConfig(t *testing.T) {
 		clPoller := poller.New(ct.TQDispatcher, nil, nil, nil)
 		h := Handler{CLPoller: clPoller}
 
-		t.Run("initializes newly started project", func(t *ftt.Test) {
+		Convey("initializes newly started project", func() {
 			// Newly started project doesn't have any CLs, yet, regardless of what CL
 			// snapshots are stored in Datastore.
 			s0 := &State{PB: &prjpb.PState{LuciProject: ct.lProject}}
 			pb0 := backupPB(s0)
 			s1, sideEffect, err := h.UpdateConfig(ctx, s0)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, s0.PB, should.Resemble(pb0)) // s0 must not change.
-			assert.Loosely(t, sideEffect, should.Resemble(&UpdateIncompleteRunsConfig{
+			So(err, ShouldBeNil)
+			So(s0.PB, ShouldResembleProto, pb0) // s0 must not change.
+			So(sideEffect, ShouldResemble, &UpdateIncompleteRunsConfig{
 				Hash:     meta.Hash(),
 				EVersion: meta.EVersion,
 				RunIDs:   nil,
-			}))
-			assert.Loosely(t, s1.PB, should.Resemble(&prjpb.PState{
+			})
+			So(s1.PB, ShouldResembleProto, &prjpb.PState{
 				LuciProject:         ct.lProject,
 				Status:              prjpb.Status_STARTED,
 				ConfigHash:          meta.Hash(),
@@ -186,8 +183,8 @@ func TestUpdateConfig(t *testing.T) {
 				Components:          nil,
 				Pcls:                nil,
 				RepartitionRequired: false,
-			}))
-			assert.Loosely(t, s1.LogReasons, should.Resemble([]prjpb.LogReason{prjpb.LogReason_CONFIG_CHANGED, prjpb.LogReason_STATUS_CHANGED}))
+			})
+			So(s1.LogReasons, ShouldResemble, []prjpb.LogReason{prjpb.LogReason_CONFIG_CHANGED, prjpb.LogReason_STATUS_CHANGED})
 		})
 
 		// Add 3 CLs: 101 standalone and 202<-203 as a stack.
@@ -275,25 +272,25 @@ func TestUpdateConfig(t *testing.T) {
 		}
 		pb1 := backupPB(s1)
 
-		t.Run("noop update is quick", func(t *ftt.Test) {
+		Convey("noop update is quick", func() {
 			s2, sideEffect, err := h.UpdateConfig(ctx, s1)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, s2, should.Equal(s1)) // pointer comparison only.
-			assert.Loosely(t, sideEffect, should.BeNil)
+			So(err, ShouldBeNil)
+			So(s2, ShouldEqual, s1) // pointer comparison only.
+			So(sideEffect, ShouldBeNil)
 		})
 
-		t.Run("existing project", func(t *ftt.Test) {
-			t.Run("updated without touching components", func(t *ftt.Test) {
+		Convey("existing project", func() {
+			Convey("updated without touching components", func() {
 				meta2 := updateConfigToNoFallabck(ctx, &ct)
 				s2, sideEffect, err := h.UpdateConfig(ctx, s1)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, s1.PB, should.Resemble(pb1)) // s1 must not change.
-				assert.Loosely(t, sideEffect, should.Resemble(&UpdateIncompleteRunsConfig{
+				So(err, ShouldBeNil)
+				So(s1.PB, ShouldResembleProto, pb1) // s1 must not change.
+				So(sideEffect, ShouldResemble, &UpdateIncompleteRunsConfig{
 					Hash:     meta2.Hash(),
 					EVersion: meta2.EVersion,
 					RunIDs:   common.MakeRunIDs(ct.lProject + "/" + "1111-v1-beef"),
-				}))
-				assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+				})
+				So(s2.PB, ShouldResembleProto, &prjpb.PState{
 					LuciProject:      ct.lProject,
 					Status:           prjpb.Status_STARTED,
 					ConfigHash:       meta2.Hash(), // changed
@@ -316,21 +313,21 @@ func TestUpdateConfig(t *testing.T) {
 					},
 					Components:          markForTriage(pb1.Components),
 					RepartitionRequired: true,
-				}))
-				assert.Loosely(t, s2.LogReasons, should.Resemble([]prjpb.LogReason{prjpb.LogReason_CONFIG_CHANGED}))
+				})
+				So(s2.LogReasons, ShouldResemble, []prjpb.LogReason{prjpb.LogReason_CONFIG_CHANGED})
 			})
 
-			t.Run("If PCLs stay same, RepartitionRequired must be false", func(t *ftt.Test) {
+			Convey("If PCLs stay same, RepartitionRequired must be false", func() {
 				meta2 := updateConfigRenameG1toG11(ctx, &ct)
 				s2, sideEffect, err := h.UpdateConfig(ctx, s1)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, s1.PB, should.Resemble(pb1)) // s1 must not change.
-				assert.Loosely(t, sideEffect, should.Resemble(&UpdateIncompleteRunsConfig{
+				So(err, ShouldBeNil)
+				So(s1.PB, ShouldResembleProto, pb1) // s1 must not change.
+				So(sideEffect, ShouldResemble, &UpdateIncompleteRunsConfig{
 					Hash:     meta2.Hash(),
 					EVersion: meta2.EVersion,
 					RunIDs:   common.MakeRunIDs(ct.lProject + "/" + "1111-v1-beef"),
-				}))
-				assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+				})
+				So(s2.PB, ShouldResembleProto, &prjpb.PState{
 					LuciProject:         ct.lProject,
 					Status:              prjpb.Status_STARTED,
 					ConfigHash:          meta2.Hash(),
@@ -338,11 +335,11 @@ func TestUpdateConfig(t *testing.T) {
 					Pcls:                pb1.GetPcls(),
 					Components:          markForTriage(pb1.Components),
 					RepartitionRequired: false,
-				}))
+				})
 			})
 		})
 
-		t.Run("disabled project updated with long ago deleted CL", func(t *ftt.Test) {
+		Convey("disabled project updated with long ago deleted CL", func() {
 			s1.PB.Status = prjpb.Status_STOPPED
 			for _, c := range s1.PB.GetComponents() {
 				c.Pruns = nil // disabled projects don't have incomplete runs.
@@ -352,14 +349,14 @@ func TestUpdateConfig(t *testing.T) {
 
 			meta2 := updateConfigToNoFallabck(ctx, &ct)
 			s2, sideEffect, err := h.UpdateConfig(ctx, s1)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, s1.PB, should.Resemble(pb1)) // s1 must not change.
-			assert.Loosely(t, sideEffect, should.Resemble(&UpdateIncompleteRunsConfig{
+			So(err, ShouldBeNil)
+			So(s1.PB, ShouldResembleProto, pb1) // s1 must not change.
+			So(sideEffect, ShouldResemble, &UpdateIncompleteRunsConfig{
 				Hash:     meta2.Hash(),
 				EVersion: meta2.EVersion,
 				// No runs to notify.
-			}))
-			assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+			})
+			So(s2.PB, ShouldResembleProto, &prjpb.PState{
 				LuciProject:      ct.lProject,
 				Status:           prjpb.Status_STARTED,
 				ConfigHash:       meta2.Hash(), // changed
@@ -375,47 +372,47 @@ func TestUpdateConfig(t *testing.T) {
 				},
 				Components:          markForTriage(pb1.Components),
 				RepartitionRequired: true,
-			}))
-			assert.Loosely(t, s2.LogReasons, should.Resemble([]prjpb.LogReason{prjpb.LogReason_CONFIG_CHANGED, prjpb.LogReason_STATUS_CHANGED}))
+			})
+			So(s2.LogReasons, ShouldResemble, []prjpb.LogReason{prjpb.LogReason_CONFIG_CHANGED, prjpb.LogReason_STATUS_CHANGED})
 		})
 
-		t.Run("disabled project waits for incomplete Runs", func(t *ftt.Test) {
+		Convey("disabled project waits for incomplete Runs", func() {
 			prjcfgtest.Disable(ctx, ct.lProject)
 			s2, sideEffect, err := h.UpdateConfig(ctx, s1)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			pb := backupPB(s1)
 			pb.Status = prjpb.Status_STOPPING
-			assert.Loosely(t, s2.PB, should.Resemble(pb))
-			assert.Loosely(t, sideEffect, should.Resemble(&CancelIncompleteRuns{
+			So(s2.PB, ShouldResembleProto, pb)
+			So(sideEffect, ShouldResemble, &CancelIncompleteRuns{
 				RunIDs: common.MakeRunIDs(ct.lProject + "/" + "1111-v1-beef"),
-			}))
-			assert.Loosely(t, s2.LogReasons, should.Resemble([]prjpb.LogReason{prjpb.LogReason_STATUS_CHANGED}))
+			})
+			So(s2.LogReasons, ShouldResemble, []prjpb.LogReason{prjpb.LogReason_STATUS_CHANGED})
 		})
 
-		t.Run("disabled project stops iff there are no incomplete Runs", func(t *ftt.Test) {
+		Convey("disabled project stops iff there are no incomplete Runs", func() {
 			for _, c := range s1.PB.GetComponents() {
 				c.Pruns = nil
 			}
 			prjcfgtest.Disable(ctx, ct.lProject)
 			s2, sideEffect, err := h.UpdateConfig(ctx, s1)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, sideEffect, should.BeNil)
+			So(err, ShouldBeNil)
+			So(sideEffect, ShouldBeNil)
 			pb := backupPB(s1)
 			pb.Status = prjpb.Status_STOPPED
-			assert.Loosely(t, s2.PB, should.Resemble(pb))
-			assert.Loosely(t, prjpb.SortAndDedupeLogReasons(s2.LogReasons), should.Resemble([]prjpb.LogReason{prjpb.LogReason_STATUS_CHANGED}))
+			So(s2.PB, ShouldResembleProto, pb)
+			So(prjpb.SortAndDedupeLogReasons(s2.LogReasons), ShouldResemble, []prjpb.LogReason{prjpb.LogReason_STATUS_CHANGED})
 		})
 
 		// The rest of the test coverage of UpdateConfig is achieved by testing code
 		// of makePCL.
 
-		t.Run("makePCL with full snapshot works", func(t *ftt.Test) {
+		Convey("makePCL with full snapshot works", func() {
 			var err error
 			s1.configGroups, err = meta.GetConfigGroups(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			s1.cfgMatcher = cfgmatcher.LoadMatcherFromConfigGroups(ctx, s1.configGroups, &meta)
 
-			t.Run("Status == OK", func(t *ftt.Test) {
+			Convey("Status == OK", func() {
 				expected := &prjpb.PCL{
 					Clid:               int64(cl101.ID),
 					Eversion:           cl101.EVersion,
@@ -427,72 +424,72 @@ func TestUpdateConfig(t *testing.T) {
 						GerritAccountId: gf.U("user-1").GetAccountId(),
 					}},
 				}
-				t.Run("CL snapshotted with current config", func(t *ftt.Test) {
-					assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(expected))
+				Convey("CL snapshotted with current config", func() {
+					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
-				t.Run("CL snapshotted with an older config", func(t *ftt.Test) {
+				Convey("CL snapshotted with an older config", func() {
 					cl101.ApplicableConfig.GetProjects()[0].ConfigGroupIds = []string{"oldhash/g0"}
-					assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(expected))
+					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
-				t.Run("not triggered CL", func(t *ftt.Test) {
+				Convey("not triggered CL", func() {
 					delete(cl101.Snapshot.GetGerrit().GetInfo().GetLabels(), trigger.CQLabelName)
 					expected.Triggers = nil
-					assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(expected))
+					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
-				t.Run("abandoned CL is not triggered even if it has CQ vote", func(t *ftt.Test) {
+				Convey("abandoned CL is not triggered even if it has CQ vote", func() {
 					cl101.Snapshot.GetGerrit().GetInfo().Status = gerritpb.ChangeStatus_ABANDONED
 					expected.Triggers = nil
-					assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(expected))
+					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
-				t.Run("Submitted CL is also not triggered even if it has CQ vote", func(t *ftt.Test) {
+				Convey("Submitted CL is also not triggered even if it has CQ vote", func() {
 					cl101.Snapshot.GetGerrit().GetInfo().Status = gerritpb.ChangeStatus_MERGED
 					expected.Triggers = nil
 					expected.Submitted = true
-					assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(expected))
+					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
-				t.Run("Submittable if the snapshot is", func(t *ftt.Test) {
+				Convey("Submittable if the snapshot is", func() {
 					cl101.Snapshot.GetGerrit().GetInfo().Submittable = true
 					expected.Submittable = true
-					assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(expected))
+					So(s1.makePCL(ctx, cl101), ShouldResembleProto, expected)
 				})
 			})
 
-			t.Run("outdated snapshot requires waiting", func(t *ftt.Test) {
+			Convey("outdated snapshot requires waiting", func() {
 				cl101.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
-				assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(&prjpb.PCL{
+				So(s1.makePCL(ctx, cl101), ShouldResembleProto, &prjpb.PCL{
 					Clid:     int64(cl101.ID),
 					Eversion: cl101.EVersion,
 					Status:   prjpb.PCL_UNKNOWN,
 					Outdated: &changelist.Snapshot_Outdated{},
-				}))
+				})
 			})
 
-			t.Run("snapshot from diff project requires waiting", func(t *ftt.Test) {
+			Convey("snapshot from diff project requires waiting", func() {
 				cl101.Snapshot.LuciProject = "another"
-				assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(&prjpb.PCL{
+				So(s1.makePCL(ctx, cl101), ShouldResembleProto, &prjpb.PCL{
 					Clid:     int64(cl101.ID),
 					Eversion: cl101.EVersion,
 					Status:   prjpb.PCL_UNKNOWN,
-				}))
+				})
 			})
 
-			t.Run("CL from diff project is unwatched", func(t *ftt.Test) {
+			Convey("CL from diff project is unwatched", func() {
 				s1.PB.LuciProject = "another"
-				assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(&prjpb.PCL{
+				So(s1.makePCL(ctx, cl101), ShouldResembleProto, &prjpb.PCL{
 					Clid:     int64(cl101.ID),
 					Eversion: cl101.EVersion,
 					Status:   prjpb.PCL_UNWATCHED,
-				}))
+				})
 			})
 
-			t.Run("CL watched by several projects is unwatched but with an error", func(t *ftt.Test) {
+			Convey("CL watched by several projects is unwatched but with an error", func() {
 				cl101.ApplicableConfig.Projects = append(
 					cl101.ApplicableConfig.GetProjects(),
 					&changelist.ApplicableConfig_Project{
 						ConfigGroupIds: []string{"g"},
 						Name:           "another",
 					})
-				assert.Loosely(t, s1.makePCL(ctx, cl101), should.Resemble(&prjpb.PCL{
+				So(s1.makePCL(ctx, cl101), ShouldResembleProto, &prjpb.PCL{
 					Clid:               int64(cl101.ID),
 					Eversion:           cl101.EVersion,
 					Status:             prjpb.PCL_OK,
@@ -518,12 +515,12 @@ func TestUpdateConfig(t *testing.T) {
 							Projects: []string{s1.PB.GetLuciProject(), "another"},
 						},
 					}}},
-				}))
+				})
 			})
 
-			t.Run("CL with Commit: false footer has an error", func(t *ftt.Test) {
+			Convey("CL with Commit: false footer has an error", func() {
 				cl101.Snapshot.Metadata = []*changelist.StringPair{{Key: "Commit", Value: "false"}}
-				assert.Loosely(t, s1.makePCL(ctx, cl101).GetPurgeReasons(), should.Resemble([]*prjpb.PurgeReason{
+				So(s1.makePCL(ctx, cl101).GetPurgeReasons(), ShouldResembleProto, []*prjpb.PurgeReason{
 					{
 						ClError: &changelist.CLError{
 							Kind: &changelist.CLError_CommitBlocked{CommitBlocked: true},
@@ -537,12 +534,12 @@ func TestUpdateConfig(t *testing.T) {
 							},
 						}},
 					},
-				}))
+				})
 			})
 
-			t.Run("'Commit: false' footer works with different capitalization", func(t *ftt.Test) {
+			Convey("'Commit: false' footer works with different capitalization", func() {
 				cl101.Snapshot.Metadata = []*changelist.StringPair{{Key: "COMMIT", Value: "FALSE"}}
-				assert.Loosely(t, s1.makePCL(ctx, cl101).GetPurgeReasons(), should.Resemble([]*prjpb.PurgeReason{{
+				So(s1.makePCL(ctx, cl101).GetPurgeReasons(), ShouldResembleProto, []*prjpb.PurgeReason{{
 					ClError: &changelist.CLError{
 						Kind: &changelist.CLError_CommitBlocked{CommitBlocked: true},
 					},
@@ -554,13 +551,13 @@ func TestUpdateConfig(t *testing.T) {
 							GerritAccountId: gf.U("user-1").GetAccountId(),
 						},
 					}},
-				}}))
+				}})
 			})
 
-			t.Run("'Commit: false' has no effect for dry run CL", func(t *ftt.Test) {
+			Convey("'Commit: false' has no effect for dry run CL", func() {
 				// cl202 is set up for dry run, unlike cl101.
 				cl202.Snapshot.Metadata = []*changelist.StringPair{{Key: "Commit", Value: "false"}}
-				assert.Loosely(t, s1.makePCL(ctx, cl202).GetPurgeReasons(), should.BeEmpty)
+				So(s1.makePCL(ctx, cl202).GetPurgeReasons(), ShouldBeEmpty)
 			})
 		})
 	})
@@ -569,7 +566,7 @@ func TestUpdateConfig(t *testing.T) {
 func TestOnCLsUpdated(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("OnCLsUpdated works", t, func(t *ftt.Test) {
+	Convey("OnCLsUpdated works", t, func() {
 		ct := ctest{
 			lProject: "test",
 			gHost:    "c-review.example.com",
@@ -577,7 +574,7 @@ func TestOnCLsUpdated(t *testing.T) {
 		ctx := ct.SetUp(t)
 
 		cfg1 := &cfgpb.Config{}
-		assert.Loosely(t, prototext.Unmarshal([]byte(cfgText1), cfg1), should.BeNil)
+		So(prototext.Unmarshal([]byte(cfgText1), cfg1), ShouldBeNil)
 
 		prjcfgtest.Create(ctx, ct.lProject, cfg1)
 		meta := prjcfgtest.MustExist(ctx, ct.lProject)
@@ -616,14 +613,14 @@ func TestOnCLsUpdated(t *testing.T) {
 
 		// NOTE: conversion of individual CL to PCL is in TestUpdateConfig.
 
-		t.Run("One simple CL", func(t *ftt.Test) {
+		Convey("One simple CL", func() {
 			s1, sideEffect, err := h.OnCLsUpdated(ctx, s0, map[int64]int64{
 				int64(cl101.ID): cl101.EVersion,
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, s0.PB, should.Resemble(pb0))
-			assert.Loosely(t, sideEffect, should.BeNil)
-			assert.Loosely(t, s1.PB.Pcls, should.Resemble([]*prjpb.PCL{
+			So(err, ShouldBeNil)
+			So(s0.PB, ShouldResembleProto, pb0)
+			So(sideEffect, ShouldBeNil)
+			So(s1.PB.Pcls, ShouldResembleProto, []*prjpb.PCL{
 				{
 					Clid:               int64(cl101.ID),
 					Eversion:           1,
@@ -636,21 +633,21 @@ func TestOnCLsUpdated(t *testing.T) {
 						GerritAccountId: gf.U("user-1").GetAccountId(),
 					}},
 				},
-			}))
-			assert.Loosely(t, s1.PB.RepartitionRequired, should.BeTrue)
+			})
+			So(s1.PB.RepartitionRequired, ShouldBeTrue)
 
-			t.Run("Noop based on EVersion", func(t *ftt.Test) {
+			Convey("Noop based on EVersion", func() {
 				s2, sideEffect, err := h.OnCLsUpdated(ctx, s1, map[int64]int64{
 					int64(cl101.ID): 1, // already known
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s1.PB.GetPcls(), should.Match(s2.PB.GetPcls())) // pointer comparison only.
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s1.PB.GetPcls(), ShouldEqual, s2.PB.GetPcls()) // pointer comparison only.
 			})
 
-			t.Run("Marks affected components for triage", func(t *ftt.Test) {
+			Convey("Marks affected components for triage", func() {
 				cl101.EVersion++
-				assert.Loosely(t, datastore.Put(ctx, cl101), should.BeNil)
+				So(datastore.Put(ctx, cl101), ShouldBeNil)
 				// Add 2 components, one of which references cl101.
 				s1.PB.Components = []*prjpb.Component{
 					{Clids: []int64{int64(cl101.ID)}},
@@ -660,24 +657,24 @@ func TestOnCLsUpdated(t *testing.T) {
 				s2, sideEffect, err := h.OnCLsUpdated(ctx, s1, map[int64]int64{
 					int64(cl101.ID): cl101.EVersion,
 				})
-				assert.Loosely(t, s1.PB, should.Resemble(pb))
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(s1.PB, ShouldResembleProto, pb)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				// The only expected changes are:
 				pb.Components[0].TriageRequired = true
 				pb.Pcls[0].Eversion = cl101.EVersion
-				assert.Loosely(t, s2.PB, should.Resemble(pb))
+				So(s2.PB, ShouldResembleProto, pb)
 			})
 		})
 
-		t.Run("One CL with a yet unknown dep", func(t *ftt.Test) {
+		Convey("One CL with a yet unknown dep", func() {
 			s1, sideEffect, err := h.OnCLsUpdated(ctx, s0, map[int64]int64{
 				int64(cl203.ID): 1,
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, s0.PB, should.Resemble(pb0))
-			assert.Loosely(t, sideEffect, should.BeNil)
-			assert.Loosely(t, s1.PB, should.Resemble(&prjpb.PState{
+			So(err, ShouldBeNil)
+			So(s0.PB, ShouldResembleProto, pb0)
+			So(sideEffect, ShouldBeNil)
+			So(s1.PB, ShouldResembleProto, &prjpb.PState{
 				LuciProject:      ct.lProject,
 				Status:           prjpb.Status_STARTED,
 				ConfigHash:       meta.Hash(),
@@ -698,8 +695,8 @@ func TestOnCLsUpdated(t *testing.T) {
 					},
 				},
 				RepartitionRequired: true,
-			}))
-			t.Run("unknown dep becomes known and marks a component for triage", func(t *ftt.Test) {
+			})
+			Convey("unknown dep becomes known and marks a component for triage", func() {
 				// Add a component which has only 203.
 				s1.PB.Components = []*prjpb.Component{
 					{Clids: []int64{int64(cl203.ID)}},
@@ -708,14 +705,14 @@ func TestOnCLsUpdated(t *testing.T) {
 				s2, sideEffect, err := h.OnCLsUpdated(ctx, s1, map[int64]int64{
 					int64(cl202.ID): cl202.EVersion,
 				})
-				assert.Loosely(t, s1.PB, should.Resemble(pb))
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s2.PB.Components[0].TriageRequired, should.BeTrue)
+				So(s1.PB, ShouldResembleProto, pb)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s2.PB.Components[0].TriageRequired, ShouldBeTrue)
 			})
 		})
 
-		t.Run("PCLs must remain sorted", func(t *ftt.Test) {
+		Convey("PCLs must remain sorted", func() {
 			pcl101 := &prjpb.PCL{
 				Clid:               int64(cl101.ID),
 				Eversion:           1,
@@ -747,17 +744,17 @@ func TestOnCLsUpdated(t *testing.T) {
 				}),
 			}}
 			pb1 := backupPB(s1)
-			bumpEVersion(t, ctx, cl203, 3)
+			bumpEVersion(ctx, cl203, 3)
 			s2, sideEffect, err := h.OnCLsUpdated(ctx, s1, map[int64]int64{
 				404:             404,            // doesn't even exist
 				int64(cl202.ID): cl202.EVersion, // new
 				int64(cl101.ID): cl101.EVersion, // unchanged
 				int64(cl203.ID): 3,              // updated
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, s1.PB, should.Resemble(pb1))
-			assert.Loosely(t, sideEffect, should.BeNil)
-			assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+			So(err, ShouldBeNil)
+			So(s1.PB, ShouldResembleProto, pb1)
+			So(sideEffect, ShouldBeNil)
+			So(s2.PB, ShouldResembleProto, &prjpb.PState{
 				LuciProject:      ct.lProject,
 				Status:           prjpb.Status_STARTED,
 				ConfigHash:       meta.Hash(),
@@ -796,10 +793,10 @@ func TestOnCLsUpdated(t *testing.T) {
 					},
 				}),
 				RepartitionRequired: true,
-			}))
+			})
 		})
 
-		t.Run("Invalid dep of some other CL must be marked as unwatched", func(t *ftt.Test) {
+		Convey("Invalid dep of some other CL must be marked as unwatched", func() {
 			// For example, if user made a typo in `CQ-Depend`, e.g.:
 			//    `CQ-Depend: chromiAm:123`
 			// then CL Updater will create an entity for such CL anyway,
@@ -808,15 +805,15 @@ func TestOnCLsUpdated(t *testing.T) {
 			// Note that such typos may be malicious, so PM must treat such CLs as not
 			// found regardless of whether they actually exist in Gerrit.
 			cl404 := ct.runCLUpdater(ctx, 404)
-			assert.Loosely(t, cl404.Snapshot, should.BeNil)
-			assert.Loosely(t, cl404.ApplicableConfig, should.BeNil)
-			assert.Loosely(t, cl404.Access.GetByProject(), should.ContainKey(ct.lProject))
+			So(cl404.Snapshot, ShouldBeNil)
+			So(cl404.ApplicableConfig, ShouldBeNil)
+			So(cl404.Access.GetByProject(), ShouldContainKey, ct.lProject)
 			s1, sideEffect, err := h.OnCLsUpdated(ctx, s0, map[int64]int64{
 				int64(cl404.ID): 1,
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, s0.PB, should.Resemble(pb0))
-			assert.Loosely(t, sideEffect, should.BeNil)
+			So(err, ShouldBeNil)
+			So(s0.PB, ShouldResembleProto, pb0)
+			So(sideEffect, ShouldBeNil)
 			pb1 := proto.Clone(pb0).(*prjpb.PState)
 			pb1.Pcls = append(pb0.Pcls, &prjpb.PCL{
 				Clid:               int64(cl404.ID),
@@ -825,17 +822,17 @@ func TestOnCLsUpdated(t *testing.T) {
 				Status:             prjpb.PCL_UNWATCHED,
 			})
 			pb1.RepartitionRequired = true
-			assert.Loosely(t, s1.PB, should.Resemble(pb1))
+			So(s1.PB, ShouldResembleProto, pb1)
 		})
 
-		t.Run("non-STARTED project ignores all CL events", func(t *ftt.Test) {
+		Convey("non-STARTED project ignores all CL events", func() {
 			s0.PB.Status = prjpb.Status_STOPPING
 			s1, sideEffect, err := h.OnCLsUpdated(ctx, s0, map[int64]int64{
 				int64(cl101.ID): cl101.EVersion,
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, sideEffect, should.BeNil)
-			assert.Loosely(t, s0, should.Equal(s1)) // pointer comparison only.
+			So(err, ShouldBeNil)
+			So(sideEffect, ShouldBeNil)
+			So(s0, ShouldEqual, s1) // pointer comparison only.
 		})
 	})
 }
@@ -843,7 +840,7 @@ func TestOnCLsUpdated(t *testing.T) {
 func TestRunsCreatedAndFinished(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("OnRunsCreated and OnRunsFinished works", t, func(t *ftt.Test) {
+	Convey("OnRunsCreated and OnRunsFinished works", t, func() {
 		ct := ctest{
 			lProject: "test",
 			gHost:    "c-review.example.com",
@@ -851,15 +848,15 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 		ctx := ct.SetUp(t)
 
 		cfg1 := &cfgpb.Config{}
-		assert.Loosely(t, prototext.Unmarshal([]byte(cfgText1), cfg1), should.BeNil)
+		So(prototext.Unmarshal([]byte(cfgText1), cfg1), ShouldBeNil)
 		prjcfgtest.Create(ctx, ct.lProject, cfg1)
 		meta := prjcfgtest.MustExist(ctx, ct.lProject)
 
 		run1 := &run.Run{ID: common.RunID(ct.lProject + "/101-new"), CLs: common.CLIDs{101}}
 		run789 := &run.Run{ID: common.RunID(ct.lProject + "/789-efg"), CLs: common.CLIDs{709, 707, 708}}
 		run1finished := &run.Run{ID: common.RunID(ct.lProject + "/101-done"), CLs: common.CLIDs{101}, Status: run.Status_FAILED}
-		assert.Loosely(t, datastore.Put(ctx, run1finished, run1, run789), should.BeNil)
-		assert.Loosely(t, run.IsEnded(run1finished.Status), should.BeTrue)
+		So(datastore.Put(ctx, run1finished, run1, run789), ShouldBeNil)
+		So(run.IsEnded(run1finished.Status), ShouldBeTrue)
 
 		h := Handler{}
 		s1 := &State{PB: &prjpb.PState{
@@ -886,44 +883,44 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 		}}
 		var err error
 		s1.configGroups, err = meta.GetConfigGroups(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 		pb1 := backupPB(s1)
 
-		t.Run("Noops", func(t *ftt.Test) {
+		Convey("Noops", func() {
 			finished := make(map[common.RunID]run.Status)
-			t.Run("OnRunsFinished on not tracked Run", func(t *ftt.Test) {
+			Convey("OnRunsFinished on not tracked Run", func() {
 				finished[run1finished.ID] = run.Status_SUCCEEDED
 				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, finished)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				// although s2 is cloned, it must be exact same as s1.
-				assert.Loosely(t, s2.PB, should.Resemble(pb1))
+				So(s2.PB, ShouldResembleProto, pb1)
 			})
-			t.Run("OnRunsCreated on already finished run", func(t *ftt.Test) {
+			Convey("OnRunsCreated on already finished run", func() {
 				s2, sideEffect, err := h.OnRunsCreated(ctx, s1, common.RunIDs{run1finished.ID})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				// although s2 is cloned, it must be exact same as s1.
-				assert.Loosely(t, s2.PB, should.Resemble(pb1))
+				So(s2.PB, ShouldResembleProto, pb1)
 			})
-			t.Run("OnRunsCreated on already tracked Run", func(t *ftt.Test) {
+			Convey("OnRunsCreated on already tracked Run", func() {
 				s2, sideEffect, err := h.OnRunsCreated(ctx, s1, common.MakeRunIDs(ct.lProject+"/101-aaa"))
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s2, should.Equal(s1))
-				assert.Loosely(t, pb1, should.Resemble(s1.PB))
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s2, ShouldEqual, s1)
+				So(pb1, ShouldResembleProto, s1.PB)
 			})
-			t.Run("OnRunsCreated on somehow already deleted run", func(t *ftt.Test) {
+			Convey("OnRunsCreated on somehow already deleted run", func() {
 				s2, sideEffect, err := h.OnRunsCreated(ctx, s1, common.MakeRunIDs(ct.lProject+"/404-nnn"))
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				// although s2 is cloned, it must be exact same as s1.
-				assert.Loosely(t, s2.PB, should.Resemble(pb1))
+				So(s2.PB, ShouldResembleProto, pb1)
 			})
 		})
 
-		t.Run("OnRunsCreated", func(t *ftt.Test) {
-			t.Run("when PM is started", func(t *ftt.Test) {
+		Convey("OnRunsCreated", func() {
+			Convey("when PM is started", func() {
 				runX := &run.Run{ // Run involving all of CLs and more.
 					ID: common.RunID(ct.lProject + "/000-xxx"),
 					// The order doesn't have to and is intentionally not sorted here.
@@ -933,17 +930,17 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 				run3 := &run.Run{ID: common.RunID(ct.lProject + "/203-ccc"), CLs: common.CLIDs{203}}
 				run23 := &run.Run{ID: common.RunID(ct.lProject + "/232-bcb"), CLs: common.CLIDs{203, 202}}
 				run234 := &run.Run{ID: common.RunID(ct.lProject + "/234-bcd"), CLs: common.CLIDs{203, 204, 202}}
-				assert.Loosely(t, datastore.Put(ctx, run2, run3, run23, run234, runX), should.BeNil)
+				So(datastore.Put(ctx, run2, run3, run23, run234, runX), ShouldBeNil)
 
 				s2, sideEffect, err := h.OnRunsCreated(ctx, s1, common.RunIDs{
 					run2.ID, run3.ID, run23.ID, run234.ID, runX.ID,
 					// non-existing Run shouldn't derail others.
 					common.RunID(ct.lProject + "/404-nnn"),
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, pb1, should.Resemble(s1.PB))
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+				So(err, ShouldBeNil)
+				So(pb1, ShouldResembleProto, s1.PB)
+				So(sideEffect, ShouldBeNil)
+				So(s2.PB, ShouldResembleProto, &prjpb.PState{
 					LuciProject:      ct.lProject,
 					Status:           prjpb.Status_STARTED,
 					ConfigHash:       meta.Hash(),
@@ -967,37 +964,37 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 						{Id: string(runX.ID), Clids: []int64{101, 202, 203, 204, 404}},
 						{Id: ct.lProject + "/789-efg", Clids: []int64{707, 708, 709}}, // unchanged
 					},
-				}))
+				})
 			})
-			t.Run("when PM is stopping", func(t *ftt.Test) {
+			Convey("when PM is stopping", func() {
 				s1.PB.Status = prjpb.Status_STOPPING
 				pb1 := backupPB(s1)
-				t.Run("cancels incomplete Runs", func(t *ftt.Test) {
+				Convey("cancels incomplete Runs", func() {
 					s2, sideEffect, err := h.OnRunsCreated(ctx, s1, common.RunIDs{run1.ID, run1finished.ID})
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, pb1, should.Resemble(s1.PB))
-					assert.Loosely(t, sideEffect, should.Resemble(&CancelIncompleteRuns{
+					So(err, ShouldBeNil)
+					So(pb1, ShouldResembleProto, s1.PB)
+					So(sideEffect, ShouldResemble, &CancelIncompleteRuns{
 						RunIDs: common.RunIDs{run1.ID},
-					}))
-					assert.Loosely(t, s2, should.Equal(s1))
+					})
+					So(s2, ShouldEqual, s1)
 				})
 			})
 		})
 
-		t.Run("OnRunsFinished", func(t *ftt.Test) {
+		Convey("OnRunsFinished", func() {
 			s1.PB.Status = prjpb.Status_STOPPING
 			pb1 := backupPB(s1)
 			finished := make(map[common.RunID]run.Status)
 
-			t.Run("deletes from Components", func(t *ftt.Test) {
+			Convey("deletes from Components", func() {
 				pb1 := backupPB(s1)
 				runIDs := common.MakeRunIDs(ct.lProject + "/101-aaa")
 				finished[runIDs[0]] = run.Status_CANCELLED
 				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, finished)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, pb1, should.Resemble(s1.PB))
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+				So(err, ShouldBeNil)
+				So(pb1, ShouldResembleProto, s1.PB)
+				So(sideEffect, ShouldBeNil)
+				So(s2.PB, ShouldResembleProto, &prjpb.PState{
 					LuciProject:      ct.lProject,
 					Status:           prjpb.Status_STOPPING,
 					ConfigHash:       meta.Hash(),
@@ -1012,27 +1009,27 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 					},
 					CreatedPruns:        s1.PB.GetCreatedPruns(), // unchanged
 					RepartitionRequired: true,
-				}))
+				})
 			})
 
-			t.Run("deletes from CreatedPruns", func(t *ftt.Test) {
+			Convey("deletes from CreatedPruns", func() {
 				runIDs := common.MakeRunIDs(ct.lProject + "/789-efg")
 				finished[runIDs[0]] = run.Status_CANCELLED
 				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, finished)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, pb1, should.Resemble(s1.PB))
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+				So(err, ShouldBeNil)
+				So(pb1, ShouldResembleProto, s1.PB)
+				So(sideEffect, ShouldBeNil)
+				So(s2.PB, ShouldResembleProto, &prjpb.PState{
 					LuciProject:      ct.lProject,
 					Status:           prjpb.Status_STOPPING,
 					ConfigHash:       meta.Hash(),
 					ConfigGroupNames: []string{"g0", "g1"},
 					Components:       s1.PB.Components, // unchanged
 					CreatedPruns:     nil,              // removed
-				}))
+				})
 			})
 
-			t.Run("stops PM iff all runs finished", func(t *ftt.Test) {
+			Convey("stops PM iff all runs finished", func() {
 				runIDs := common.MakeRunIDs(
 					ct.lProject+"/101-aaa",
 					ct.lProject+"/789-efg",
@@ -1040,10 +1037,10 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 				finished[runIDs[0]] = run.Status_SUCCEEDED
 				finished[runIDs[1]] = run.Status_SUCCEEDED
 				s2, sideEffect, err := h.OnRunsFinished(ctx, s1, finished)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, pb1, should.Resemble(s1.PB))
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s2.PB, should.Resemble(&prjpb.PState{
+				So(err, ShouldBeNil)
+				So(pb1, ShouldResembleProto, s1.PB)
+				So(sideEffect, ShouldBeNil)
+				So(s2.PB, ShouldResembleProto, &prjpb.PState{
 					LuciProject:      ct.lProject,
 					Status:           prjpb.Status_STOPPED,
 					ConfigHash:       meta.Hash(),
@@ -1055,11 +1052,11 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 					},
 					CreatedPruns:        nil, // removed
 					RepartitionRequired: true,
-				}))
-				assert.Loosely(t, s2.LogReasons, should.Resemble([]prjpb.LogReason{prjpb.LogReason_STATUS_CHANGED}))
+				})
+				So(s2.LogReasons, ShouldResemble, []prjpb.LogReason{prjpb.LogReason_STATUS_CHANGED})
 			})
 
-			t.Run("purges triggers of the child CLs", func(t *ftt.Test) {
+			Convey("purges triggers of the child CLs", func() {
 				// Emulate an MCE run.
 				now := testclock.TestRecentTimeUTC
 				mceRun := &prjpb.PRun{
@@ -1109,8 +1106,8 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 					},
 				}
 				checkPurgeTask := func(task *prjpb.PurgeCLTask, clToPurge, depRunCL int64) {
-					assert.Loosely(t, task.PurgingCl.Clid, should.Equal(clToPurge))
-					assert.Loosely(t, task.PurgeReasons, should.Resemble([]*prjpb.PurgeReason{
+					So(task.PurgingCl.Clid, ShouldEqual, clToPurge)
+					So(task.PurgeReasons, ShouldResembleProto, []*prjpb.PurgeReason{
 						{
 							ClError: &changelist.CLError{
 								Kind: &changelist.CLError_DepRunFailed{
@@ -1126,32 +1123,32 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 								},
 							},
 						},
-					}))
+					})
 				}
 
-				t.Run("if they have CQ votes", func(t *ftt.Test) {
+				Convey("if they have CQ votes", func() {
 					finished[common.RunID(mceRun.Id)] = run.Status_FAILED
 					_, sideEffect, err := h.OnRunsFinished(ctx, s1, finished)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, sideEffect, should.NotBeNil)
+					So(err, ShouldBeNil)
+					So(sideEffect, ShouldNotBeNil)
 					tasks := sideEffect.(*TriggerPurgeCLTasks)
 
 					// Should purge the vote on both 203 and 204.
-					assert.Loosely(t, tasks.payloads, should.HaveLength(2))
+					So(tasks.payloads, ShouldHaveLength, 2)
 					checkPurgeTask(tasks.payloads[0], 203, 202)
 					checkPurgeTask(tasks.payloads[1], 204, 202)
 
 					// Only the top CL should be configured to send an email.
-					assert.Loosely(t, tasks.payloads[0].PurgingCl.Notification, should.Resemble(clpurger.NoNotification))
-					assert.Loosely(t, tasks.payloads[1].PurgingCl.Notification, should.BeNil)
+					So(tasks.payloads[0].PurgingCl.Notification, ShouldResembleProto, clpurger.NoNotification)
+					So(tasks.payloads[1].PurgingCl.Notification, ShouldBeNil)
 				})
-				t.Run("unless the finished Run is failed", func(t *ftt.Test) {
+				Convey("unless the finished Run is failed", func() {
 					finished[common.RunID(mceRun.Id)] = run.Status_SUCCEEDED
 					_, sideEffect, err := h.OnRunsFinished(ctx, s1, finished)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, sideEffect, should.BeNil)
+					So(err, ShouldBeNil)
+					So(sideEffect, ShouldBeNil)
 				})
-				t.Run("unless they have ongoing Runs", func(t *ftt.Test) {
+				Convey("unless they have ongoing Runs", func() {
 					finished[common.RunID(mceRun.Id)] = run.Status_FAILED
 					// create a run for the middle CL, not the top CL.
 					middleRun := &prjpb.PRun{
@@ -1161,14 +1158,14 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 					}
 					s1.PB.Components[0].Pruns = append(s1.PB.Components[0].Pruns, middleRun)
 					_, sideEffect, err := h.OnRunsFinished(ctx, s1, finished)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, sideEffect, should.NotBeNil)
+					So(err, ShouldBeNil)
+					So(sideEffect, ShouldNotBeNil)
 					tasks := sideEffect.(*TriggerPurgeCLTasks)
 
 					// Should purge the vote on 204 only
-					assert.Loosely(t, tasks.payloads, should.HaveLength(1))
+					So(tasks.payloads, ShouldHaveLength, 1)
 					checkPurgeTask(tasks.payloads[0], 204, 202)
-					assert.Loosely(t, tasks.payloads[0].PurgingCl.Notification, should.BeNil)
+					So(tasks.payloads[0].PurgingCl.Notification, ShouldBeNil)
 				})
 			})
 		})
@@ -1178,7 +1175,7 @@ func TestRunsCreatedAndFinished(t *testing.T) {
 func TestOnPurgesCompleted(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("OnPurgesCompleted works", t, func(t *ftt.Test) {
+	Convey("OnPurgesCompleted works", t, func() {
 		ct := ctest{
 			lProject: "test",
 			gHost:    "c-review.example.com",
@@ -1187,7 +1184,7 @@ func TestOnPurgesCompleted(t *testing.T) {
 		ctx := ct.SetUp(t)
 
 		cfg1 := &cfgpb.Config{}
-		assert.Loosely(t, prototext.Unmarshal([]byte(cfgText1), cfg1), should.BeNil)
+		So(prototext.Unmarshal([]byte(cfgText1), cfg1), ShouldBeNil)
 
 		prjcfgtest.Create(ctx, ct.lProject, cfg1)
 		meta := prjcfgtest.MustExist(ctx, ct.lProject)
@@ -1221,16 +1218,16 @@ func TestOnPurgesCompleted(t *testing.T) {
 		cl203 := ct.runCLUpdater(ctx, 203)
 		cl209 := ct.runCLUpdater(ctx, 209)
 
-		t.Run("Empty", func(t *ftt.Test) {
+		Convey("Empty", func() {
 			s1 := &State{PB: &prjpb.PState{}}
 			s2, sideEffect, evsToConsume, err := h.OnPurgesCompleted(ctx, s1, nil)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, sideEffect, should.BeNil)
-			assert.Loosely(t, s1, should.Equal(s2))
-			assert.Loosely(t, evsToConsume, should.HaveLength(0))
+			So(err, ShouldBeNil)
+			So(sideEffect, ShouldBeNil)
+			So(s1, ShouldEqual, s2)
+			So(evsToConsume, ShouldHaveLength, 0)
 		})
 
-		t.Run("With existing", func(t *ftt.Test) {
+		Convey("With existing", func() {
 			now := testclock.TestRecentTimeUTC
 			ctx, _ := testclock.UseTime(ctx, now)
 			s1 := &State{PB: &prjpb.PState{
@@ -1321,12 +1318,12 @@ func TestOnPurgesCompleted(t *testing.T) {
 			}}
 			pb := backupPB(s1)
 
-			t.Run("Expires and removed", func(t *ftt.Test) {
+			Convey("Expires and removed", func() {
 				s2, sideEffect, evsToConsume, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{{OperationId: "1", Clid: int64(cl101.ID)}})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s1.PB, should.Resemble(pb))
-				assert.Loosely(t, evsToConsume, should.Resemble([]int{0}))
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s1.PB, ShouldResembleProto, pb)
+				So(evsToConsume, ShouldEqual, []int{0})
 
 				pb.PurgingCls = []*prjpb.PurgingCL{
 					{
@@ -1340,20 +1337,20 @@ func TestOnPurgesCompleted(t *testing.T) {
 					pb.Components[2],
 					{Clids: []int64{int64(cl203.ID)}, TriageRequired: true},
 				}
-				assert.Loosely(t, s2.PB, should.Resemble(pb))
+				So(s2.PB, ShouldResembleProto, pb)
 			})
 
-			t.Run("All removed", func(t *ftt.Test) {
+			Convey("All removed", func() {
 				s2, sideEffect, evsToConsume, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
 					{OperationId: "3", Clid: int64(cl203.ID)},
 					{OperationId: "1", Clid: int64(cl101.ID)},
 					{OperationId: "5", Clid: int64(cl209.ID)},
 					{OperationId: "2", Clid: int64(cl202.ID)},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s1.PB, should.Resemble(pb))
-				assert.Loosely(t, evsToConsume, should.Resemble([]int{0, 1, 2, 3}))
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s1.PB, ShouldResembleProto, pb)
+				So(evsToConsume, ShouldEqual, []int{0, 1, 2, 3})
 				pb.PurgingCls = nil
 				pb.Components = []*prjpb.Component{
 					pb.Components[0],
@@ -1361,22 +1358,22 @@ func TestOnPurgesCompleted(t *testing.T) {
 					pb.Components[2], // it was waiting for triage already
 					{Clids: []int64{int64(cl203.ID)}, TriageRequired: true},
 				}
-				assert.Loosely(t, s2.PB, should.Resemble(pb))
+				So(s2.PB, ShouldResembleProto, pb)
 			})
 
-			t.Run("Outdated", func(t *ftt.Test) {
+			Convey("Outdated", func() {
 				cl101.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
-				assert.Loosely(t, datastore.Put(ctx, cl101), should.BeNil)
+				So(datastore.Put(ctx, cl101), ShouldBeNil)
 				s2, sideEffect, evsToConsume, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
 					{OperationId: "1", Clid: int64(cl101.ID)},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s2.PB.GetPurgingCL(int64(cl101.ID)), should.NotBeNil)
-				assert.Loosely(t, evsToConsume, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s2.PB.GetPurgingCL(int64(cl101.ID)), ShouldNotBeNil)
+				So(evsToConsume, ShouldBeNil)
 			})
 
-			t.Run("Doesn't modify components if they are due re-repartition anyway", func(t *ftt.Test) {
+			Convey("Doesn't modify components if they are due re-repartition anyway", func() {
 				s1.PB.RepartitionRequired = true
 				pb := backupPB(s1)
 				s2, sideEffect, evsToConsume, err := h.OnPurgesCompleted(ctx, s1, []*prjpb.PurgeCompleted{
@@ -1384,13 +1381,13 @@ func TestOnPurgesCompleted(t *testing.T) {
 					{OperationId: "2", Clid: int64(cl202.ID)},
 					{OperationId: "3", Clid: int64(cl203.ID)},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, s1.PB, should.Resemble(pb))
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(s1.PB, ShouldResembleProto, pb)
 
 				pb.PurgingCls = nil
-				assert.Loosely(t, s2.PB, should.Resemble(pb))
-				assert.Loosely(t, evsToConsume, should.Resemble([]int{0, 1, 2}))
+				So(s2.PB, ShouldResembleProto, pb)
+				So(evsToConsume, ShouldEqual, []int{0, 1, 2})
 			})
 		})
 	})
@@ -1399,7 +1396,7 @@ func TestOnPurgesCompleted(t *testing.T) {
 func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("OnTriggeringCLDepsCompleted", t, func(t *ftt.Test) {
+	Convey("OnTriggeringCLDepsCompleted", t, func() {
 		ct := ctest{
 			lProject: "test",
 			gHost:    "c-review.example.com",
@@ -1408,7 +1405,7 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 		ctx := ct.SetUp(t)
 
 		cfg1 := &cfgpb.Config{}
-		assert.Loosely(t, prototext.Unmarshal([]byte(cfgText1), cfg1), should.BeNil)
+		So(prototext.Unmarshal([]byte(cfgText1), cfg1), ShouldBeNil)
 
 		prjcfgtest.Create(ctx, ct.lProject, cfg1)
 		meta := prjcfgtest.MustExist(ctx, ct.lProject)
@@ -1497,25 +1494,25 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 			return s.PB.GetTriggeringCLDeps(int64(cl.ID))
 		}
 
-		t.Run("effectively noop if empty", func(t *ftt.Test) {
+		Convey("effectively noop if empty", func() {
 			s2, se, evIndexes, err := h.OnTriggeringCLDepsCompleted(ctx, s1, nil)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, se, should.BeNil)
-			assert.Loosely(t, evIndexes, should.BeNil)
+			So(err, ShouldBeNil)
+			So(se, ShouldBeNil)
+			So(evIndexes, ShouldBeNil)
 			// OnTriggeringCLDepsCompleted() always makes a shallow clone for
 			// PCL evaluations. There shouldn't be any changes other than that.
 			s2.alreadyCloned = true
-			assert.Loosely(t, s1, should.Match(s2))
+			So(s1, ShouldEqual, s2)
 		})
-		t.Run("removes an expired op", func(t *ftt.Test) {
+		Convey("removes an expired op", func() {
 			addTriggeringCLDeps(s1, now.Add(-time.Hour), cl103, cl101, cl102)
 			s2, se, evIndexes, err := h.OnTriggeringCLDepsCompleted(ctx, s1, nil)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, TriggeringCLDeps(s2, cl103), should.BeNil)
-			assert.Loosely(t, se, should.BeNil)
-			assert.Loosely(t, evIndexes, should.BeNil)
+			So(err, ShouldBeNil)
+			So(TriggeringCLDeps(s2, cl103), ShouldBeNil)
+			So(se, ShouldBeNil)
+			So(evIndexes, ShouldBeNil)
 		})
-		t.Run("with succeeeded ops", func(t *ftt.Test) {
+		Convey("with succeeeded ops", func() {
 			op := addTriggeringCLDeps(s1, now.Add(time.Minute), cl103, cl101, cl102)
 			events := []*prjpb.TriggeringCLDepsCompleted{
 				{
@@ -1524,24 +1521,24 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 					Succeeded:   []int64{int64(cl101.ID), int64(cl102.ID)},
 				},
 			}
-			t.Run("removes the op", func(t *ftt.Test) {
+			Convey("removes the op", func() {
 				s2, se, evIndexes, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, TriggeringCLDeps(s2, cl103), should.BeNil)
-				assert.Loosely(t, se, should.BeNil)
-				assert.Loosely(t, evIndexes, should.Resemble([]int{0}))
+				So(err, ShouldBeNil)
+				So(TriggeringCLDeps(s2, cl103), ShouldBeNil)
+				So(se, ShouldBeNil)
+				So(evIndexes, ShouldEqual, []int{0})
 			})
-			t.Run("keeps the op, if any dep PCL is outdated", func(t *ftt.Test) {
+			Convey("keeps the op, if any dep PCL is outdated", func() {
 				cl102.Snapshot.Outdated = &changelist.Snapshot_Outdated{}
-				assert.Loosely(t, datastore.Put(ctx, cl102 /* dep */), should.BeNil)
+				So(datastore.Put(ctx, cl102 /* dep */), ShouldBeNil)
 				s2, se, evIndexes, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, TriggeringCLDeps(s2, cl103 /* origin */), should.NotBeNil)
-				assert.Loosely(t, se, should.BeNil)
-				assert.Loosely(t, evIndexes, should.BeNil)
+				So(err, ShouldBeNil)
+				So(TriggeringCLDeps(s2, cl103 /* origin */), ShouldNotBeNil)
+				So(se, ShouldBeNil)
+				So(evIndexes, ShouldBeNil)
 			})
 		})
-		t.Run("enqueues PurgeCLTasks for the origin and dep CLs, if an Op has fails", func(t *ftt.Test) {
+		Convey("enqueues PurgeCLTasks for the origin and dep CLs, if an Op has fails", func() {
 			op := addTriggeringCLDeps(s1, now.Add(time.Minute), cl103, cl101, cl102)
 			events := []*prjpb.TriggeringCLDepsCompleted{
 				{
@@ -1557,19 +1554,19 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 				},
 			}
 			s2, se, evIndexes, err := h.OnTriggeringCLDepsCompleted(ctx, s1, events)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, evIndexes, should.Resemble([]int{0}))
+			So(err, ShouldBeNil)
+			So(evIndexes, ShouldEqual, []int{0})
 
 			// remove the TriggeringCLDeps, but schedule PurgingCL(s).
-			assert.Loosely(t, TriggeringCLDeps(s2, cl103), should.BeNil)
-			assert.Loosely(t, s2.PB.GetPurgingCL(int64(cl101.ID)), should.NotBeNil)
-			assert.Loosely(t, s2.PB.GetPurgingCL(int64(cl102.ID)), should.BeNil)
+			So(TriggeringCLDeps(s2, cl103), ShouldBeNil)
+			So(s2.PB.GetPurgingCL(int64(cl101.ID)), ShouldNotBeNil)
+			So(s2.PB.GetPurgingCL(int64(cl102.ID)), ShouldBeNil)
 
 			// verify the PurginCL payload.
 			tasks := se.(*TriggerPurgeCLTasks)
 			dl := timestamppb.New(now.Add(maxPurgingCLDuration))
 			opID := dl.AsTime().Unix()
-			assert.Loosely(t, tasks.payloads, should.HaveLength(2))
+			So(tasks.payloads, ShouldHaveLength, 2)
 			tr := &run.Triggers{
 				CqVoteTrigger: &run.Trigger{
 					Mode: string(run.FullRun),
@@ -1594,23 +1591,23 @@ func TestOnTriggeringCLDepsCompleted(t *testing.T) {
 					ApplyTo: &prjpb.PurgeReason_Triggers{Triggers: tr},
 				},
 			}
-			assert.Loosely(t, oriPT.GetPurgeReasons(), should.Resemble(expectedPurgeReasons))
-			assert.Loosely(t, oriPT.GetPurgingCl(), should.Resemble(&prjpb.PurgingCL{
+			So(oriPT.GetPurgeReasons(), ShouldResembleProto, expectedPurgeReasons)
+			So(oriPT.GetPurgingCl(), ShouldResembleProto, &prjpb.PurgingCL{
 				Clid:     int64(cl103.ID),
 				Deadline: dl,
 				// Must be nil for the default notifications.
 				Notification: nil,
 				OperationId:  fmt.Sprintf("%d-%d", opID, cl103.ID),
 				ApplyTo:      &prjpb.PurgingCL_Triggers{Triggers: tr},
-			}))
-			assert.Loosely(t, depPT.GetPurgeReasons(), should.Resemble(expectedPurgeReasons))
-			assert.Loosely(t, depPT.GetPurgingCl(), should.Resemble(&prjpb.PurgingCL{
+			})
+			So(depPT.GetPurgeReasons(), ShouldResembleProto, expectedPurgeReasons)
+			So(depPT.GetPurgingCl(), ShouldResembleProto, &prjpb.PurgingCL{
 				Clid:         int64(cl101.ID),
 				Deadline:     dl,
 				Notification: clpurger.NoNotification,
 				OperationId:  fmt.Sprintf("%d-%d", opID, cl101.ID),
 				ApplyTo:      &prjpb.PurgingCL_Triggers{Triggers: tr},
-			}))
+			})
 		})
 	})
 }
@@ -1623,13 +1620,12 @@ func backupPB(s *State) *prjpb.PState {
 	return ret
 }
 
-func bumpEVersion(t testing.TB, ctx context.Context, cl *changelist.CL, desired int64) {
-	t.Helper()
+func bumpEVersion(ctx context.Context, cl *changelist.CL, desired int64) {
 	if cl.EVersion >= desired {
 		panic(fmt.Errorf("can't go %d to %d", cl.EVersion, desired))
 	}
 	cl.EVersion = desired
-	assert.Loosely(t, datastore.Put(ctx, cl), should.BeNil, truth.LineContext())
+	So(datastore.Put(ctx, cl), ShouldBeNil)
 }
 
 func defaultPCL(cl *changelist.CL) *prjpb.PCL {

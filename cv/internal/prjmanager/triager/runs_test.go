@@ -19,9 +19,6 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -30,12 +27,15 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestFindImmediateHardDeps(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("findImmediateHardDeps", t, func(t *ftt.Test) {
+	Convey("findImmediateHardDeps", t, func() {
 		ct := cvtesting.Test{}
 		_ = ct.SetUp(t)
 
@@ -67,64 +67,64 @@ func TestFindImmediateHardDeps(t *testing.T) {
 			return ret
 		}
 
-		t.Run("without deps", func(t *ftt.Test) {
+		Convey("without deps", func() {
 			cl1 := newCL()
 			cl2 := newCL()
-			assert.Loosely(t, rs.findImmediateHardDeps(cl1.pcl), should.Match(CLIDs()))
-			assert.Loosely(t, rs.findImmediateHardDeps(cl2.pcl), should.Match(CLIDs()))
+			So(rs.findImmediateHardDeps(cl1.pcl), ShouldEqual, CLIDs())
+			So(rs.findImmediateHardDeps(cl2.pcl), ShouldEqual, CLIDs())
 		})
 
-		t.Run("with HARD deps", func(t *ftt.Test) {
-			t.Run("one immediate parent", func(t *ftt.Test) {
+		Convey("with HARD deps", func() {
+			Convey("one immediate parent", func() {
 				cl1 := newCL()
 				cl2 := newCL().Deps(cl1)
 				cl3 := newCL().Deps(cl1, cl2)
 
-				assert.Loosely(t, rs.findImmediateHardDeps(cl1.pcl), should.Match(CLIDs()))
-				assert.Loosely(t, rs.findImmediateHardDeps(cl2.pcl), should.Match(CLIDs(cl1.pcl)))
-				assert.Loosely(t, rs.findImmediateHardDeps(cl3.pcl), should.Match(CLIDs(cl2.pcl)))
+				So(rs.findImmediateHardDeps(cl1.pcl), ShouldEqual, CLIDs())
+				So(rs.findImmediateHardDeps(cl2.pcl), ShouldEqual, CLIDs(cl1.pcl))
+				So(rs.findImmediateHardDeps(cl3.pcl), ShouldEqual, CLIDs(cl2.pcl))
 			})
 
-			t.Run("more than one immediate parents", func(t *ftt.Test) {
+			Convey("more than one immediate parents", func() {
 				// stack 1
 				s1cl1 := newCL()
 				s1cl2 := newCL().Deps(s1cl1)
-				assert.Loosely(t, rs.findImmediateHardDeps(s1cl1.pcl), should.Match(CLIDs()))
-				assert.Loosely(t, rs.findImmediateHardDeps(s1cl2.pcl), should.Match(CLIDs(s1cl1.pcl)))
+				So(rs.findImmediateHardDeps(s1cl1.pcl), ShouldEqual, CLIDs())
+				So(rs.findImmediateHardDeps(s1cl2.pcl), ShouldEqual, CLIDs(s1cl1.pcl))
 				// stack 2
 				s2cl1 := newCL()
 				s2cl2 := newCL().Deps(s2cl1)
-				assert.Loosely(t, rs.findImmediateHardDeps(s2cl1.pcl), should.Match(CLIDs()))
-				assert.Loosely(t, rs.findImmediateHardDeps(s2cl2.pcl), should.Match(CLIDs(s2cl1.pcl)))
+				So(rs.findImmediateHardDeps(s2cl1.pcl), ShouldEqual, CLIDs())
+				So(rs.findImmediateHardDeps(s2cl2.pcl), ShouldEqual, CLIDs(s2cl1.pcl))
 
 				// cl3 belongs to both stack 1 and 2.
 				// both s1cl2 and s2cl2 should be its immediate parents.
 				cl3 := newCL().Deps(s1cl1, s1cl2, s2cl1, s2cl2)
-				assert.Loosely(t, rs.findImmediateHardDeps(cl3.pcl), should.Match(CLIDs(s1cl2.pcl, s2cl2.pcl)))
+				So(rs.findImmediateHardDeps(cl3.pcl), ShouldEqual, CLIDs(s1cl2.pcl, s2cl2.pcl))
 			})
 		})
 
-		t.Run("with SOFT deps", func(t *ftt.Test) {
+		Convey("with SOFT deps", func() {
 			cl1 := newCL()
 			cl2 := newCL().SoftDeps(cl1)
 			cl3 := newCL().SoftDeps(cl1, cl2)
 
-			assert.Loosely(t, rs.findImmediateHardDeps(cl1.pcl), should.Match(CLIDs()))
-			assert.Loosely(t, rs.findImmediateHardDeps(cl2.pcl), should.Match(CLIDs()))
-			assert.Loosely(t, rs.findImmediateHardDeps(cl3.pcl), should.Match(CLIDs()))
+			So(rs.findImmediateHardDeps(cl1.pcl), ShouldEqual, CLIDs())
+			So(rs.findImmediateHardDeps(cl2.pcl), ShouldEqual, CLIDs())
+			So(rs.findImmediateHardDeps(cl3.pcl), ShouldEqual, CLIDs())
 		})
 
-		t.Run("with a mix of HARD and SOFT deps", func(t *ftt.Test) {
+		Convey("with a mix of HARD and SOFT deps", func() {
 			cl1 := newCL()
 			clA := newCL()
 			cl2 := newCL().Deps(cl1)
 			cl3 := newCL().Deps(cl1, cl2).SoftDeps(clA)
 			cl4 := newCL().Deps(cl1, cl2, cl3)
 
-			assert.Loosely(t, rs.findImmediateHardDeps(cl1.pcl), should.Match(CLIDs()))
-			assert.Loosely(t, rs.findImmediateHardDeps(cl2.pcl), should.Match(CLIDs(cl1.pcl)))
-			assert.Loosely(t, rs.findImmediateHardDeps(cl3.pcl), should.Match(CLIDs(cl2.pcl)))
-			assert.Loosely(t, rs.findImmediateHardDeps(cl4.pcl), should.Match(CLIDs(cl3.pcl)))
+			So(rs.findImmediateHardDeps(cl1.pcl), ShouldEqual, CLIDs())
+			So(rs.findImmediateHardDeps(cl2.pcl), ShouldEqual, CLIDs(cl1.pcl))
+			So(rs.findImmediateHardDeps(cl3.pcl), ShouldEqual, CLIDs(cl2.pcl))
+			So(rs.findImmediateHardDeps(cl4.pcl), ShouldEqual, CLIDs(cl3.pcl))
 		})
 	})
 }
@@ -132,7 +132,7 @@ func TestFindImmediateHardDeps(t *testing.T) {
 func TestQuotaPayer(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("quotaPayer", t, func(t *ftt.Test) {
+	Convey("quotaPayer", t, func() {
 		cl := &changelist.CL{
 			ID: 1234,
 			Snapshot: &changelist.Snapshot{
@@ -163,41 +163,41 @@ func TestQuotaPayer(t *testing.T) {
 			}
 		}
 
-		t.Run("panics", func(t *ftt.Test) {
-			t.Run("if owner is empty", func(t *ftt.Test) {
-				assert.Loosely(t, func() {
-					quotaPayer(cl, "", trigg, tr)
-				}, should.PanicLike("empty owner"))
+		Convey("panics", func() {
+			var expected string
+			Convey("if owner is empty", func() {
+				owner = ""
+				expected = "empty owner"
 			})
-			t.Run("if owner is annoymous", func(t *ftt.Test) {
-				assert.Loosely(t, func() {
-					quotaPayer(cl, identity.AnonymousIdentity, trigg, tr)
-				}, should.PanicLike("the CL owner is anonymous"))
+			Convey("if owner is annoymous", func() {
+				owner = identity.AnonymousIdentity
+				expected = "the CL owner is anonymous"
 			})
+			So(func() { quotaPayer(cl, owner, trigg, tr) }, ShouldPanicLike, expected)
 		})
 
-		t.Run("with NewPatchsetRun", func(t *ftt.Test) {
+		Convey("with NewPatchsetRun", func() {
 			// must be the owner always.
 			tr.Mode = string(run.NewPatchsetRun)
 			// the owner is the triggerer in NPR.
 			trigg = owner
 
 			setAutoSubmit(cl, true)
-			assert.Loosely(t, quotaPayer(cl, owner, trigg, tr), should.Equal(trigg))
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, trigg)
 			setAutoSubmit(cl, false)
-			assert.Loosely(t, quotaPayer(cl, owner, trigg, tr), should.Equal(trigg))
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, trigg)
 		})
 
-		t.Run("with Dry-Run", func(t *ftt.Test) {
-			t.Run("by the StandardMode with AS", func(t *ftt.Test) {
+		Convey("with Dry-Run", func() {
+			Convey("by the StandardMode with AS", func() {
 				tr.Mode = string(run.DryRun)
 				setAutoSubmit(cl, true)
 			})
-			t.Run("by the StandardMode without AS", func(t *ftt.Test) {
+			Convey("by the StandardMode without AS", func() {
 				tr.Mode = string(run.DryRun)
 				setAutoSubmit(cl, false)
 			})
-			t.Run("by the CustomMode with AS", func(t *ftt.Test) {
+			Convey("by the CustomMode with AS", func() {
 				tr.Mode = "custom-mode"
 				tr.ModeDefinition = &cfgpb.Mode{
 					Name:            "custom-mode",
@@ -206,7 +206,7 @@ func TestQuotaPayer(t *testing.T) {
 				}
 				setAutoSubmit(cl, true)
 			})
-			t.Run("by the CustomMode without AS", func(t *ftt.Test) {
+			Convey("by the CustomMode without AS", func() {
 				tr.Mode = "custom-mode"
 				tr.ModeDefinition = &cfgpb.Mode{
 					Name:            "custom-mode",
@@ -216,28 +216,21 @@ func TestQuotaPayer(t *testing.T) {
 				setAutoSubmit(cl, false)
 			})
 			// Must be the triggerer always.
-			assert.Loosely(t, quotaPayer(cl, owner, trigg, tr), should.Equal(trigg))
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, trigg)
 		})
-		t.Run("with Full-Run", func(t *ftt.Test) {
+		Convey("with Full-Run", func() {
 			var expected identity.Identity
-			check := func(t testing.TB) {
-				t.Helper()
-				assert.Loosely(t, quotaPayer(cl, owner, trigg, tr), should.Equal(expected))
-			}
-
-			t.Run("by the StandardMode with AS", func(t *ftt.Test) {
+			Convey("by the StandardMode with AS", func() {
 				tr.Mode = string(run.FullRun)
 				setAutoSubmit(cl, true)
 				expected = owner
-				check(t)
 			})
-			t.Run("by the StandardMode without AS", func(t *ftt.Test) {
+			Convey("by the StandardMode without AS", func() {
 				tr.Mode = string(run.FullRun)
 				setAutoSubmit(cl, false)
 				expected = trigg
-				check(t)
 			})
-			t.Run("by the CustomMode with AS", func(t *ftt.Test) {
+			Convey("by the CustomMode with AS", func() {
 				tr.Mode = "custom-mode"
 				tr.ModeDefinition = &cfgpb.Mode{
 					Name:            "custom-mode",
@@ -246,9 +239,8 @@ func TestQuotaPayer(t *testing.T) {
 				}
 				setAutoSubmit(cl, true)
 				expected = owner
-				check(t)
 			})
-			t.Run("by the CustomMode without AS", func(t *ftt.Test) {
+			Convey("by the CustomMode without AS", func() {
 				tr.Mode = "custom-mode"
 				tr.ModeDefinition = &cfgpb.Mode{
 					Name:            "custom-mode",
@@ -257,8 +249,8 @@ func TestQuotaPayer(t *testing.T) {
 				}
 				setAutoSubmit(cl, false)
 				expected = trigg
-				check(t)
 			})
+			So(quotaPayer(cl, owner, trigg, tr), ShouldEqual, expected)
 		})
 	})
 }

@@ -18,20 +18,16 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/gerrit/gobmap"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
+
+	. "github.com/smartystreets/goconvey/convey"
 )
 
-func createTestLUCIProject(t testing.TB, ctx context.Context, prj, url, repo string) {
-	t.Helper()
-
+func createTestLUCIProject(ctx context.Context, prj, url, repo string) {
 	prjcfgtest.Create(ctx, prj, &cfgpb.Config{
 		ConfigGroups: []*cfgpb.ConfigGroup{
 			{
@@ -52,14 +48,14 @@ func createTestLUCIProject(t testing.TB, ctx context.Context, prj, url, repo str
 	})
 	meta := prjcfgtest.MustExist(ctx, prj)
 	cgs, err := meta.GetConfigGroups(ctx)
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
-	assert.Loosely(t, gobmap.Update(ctx, &meta, cgs), should.BeNil, truth.LineContext())
+	So(err, ShouldBeNil)
+	So(gobmap.Update(ctx, &meta, cgs), ShouldBeNil)
 }
 
 func TestProjectFinder(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("ProjectFinder", t, func(t *ftt.Test) {
+	Convey("ProjectFinder", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		finder := &projectFinder{
@@ -67,11 +63,11 @@ func TestProjectFinder(t *testing.T) {
 		}
 		check := func(host, repo string) []string {
 			prjs, err := finder.lookup(ctx, host, repo)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			return prjs
 		}
-		createTestLUCIProject(t, ctx, "chromium", "https://cr-review.gs.com/", "cr/src")
-		createTestLUCIProject(t, ctx, "chromium-m123", "https://cr-review.gs.com", "cr/src")
+		createTestLUCIProject(ctx, "chromium", "https://cr-review.gs.com/", "cr/src")
+		createTestLUCIProject(ctx, "chromium-m123", "https://cr-review.gs.com", "cr/src")
 
 		lCfg := &listenerpb.Settings{
 			GerritSubscriptions: []*listenerpb.Settings_GerritSubscription{
@@ -79,15 +75,15 @@ func TestProjectFinder(t *testing.T) {
 			},
 		}
 
-		t.Run("with no disabled projects", func(t *ftt.Test) {
-			assert.Loosely(t, finder.reload(lCfg), should.BeNil)
-			assert.Loosely(t, check("cr-review.gs.com", "cr/src"), should.Resemble([]string{"chromium", "chromium-m123"}))
+		Convey("with no disabled projects", func() {
+			So(finder.reload(lCfg), ShouldBeNil)
+			So(check("cr-review.gs.com", "cr/src"), ShouldResemble, []string{"chromium", "chromium-m123"})
 		})
 
-		t.Run("with a disabled project", func(t *ftt.Test) {
+		Convey("with a disabled project", func() {
 			lCfg.DisabledProjectRegexps = []string{"chromium"}
-			assert.Loosely(t, finder.reload(lCfg), should.BeNil)
-			assert.Loosely(t, check("cr-review.gs.com", "cr/src"), should.Resemble([]string{"chromium-m123"}))
+			So(finder.reload(lCfg), ShouldBeNil)
+			So(check("cr-review.gs.com", "cr/src"), ShouldResemble, []string{"chromium-m123"})
 		})
 	})
 }

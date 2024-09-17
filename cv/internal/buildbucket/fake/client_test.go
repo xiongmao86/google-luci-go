@@ -39,16 +39,12 @@ import (
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/cv/internal/buildbucket"
 
+	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/convey"
-	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestGetBuild(t *testing.T) {
-	ftt.Run("GetBuild", t, func(t *ftt.Test) {
+	Convey("GetBuild", t, func() {
 		fake := &Fake{}
 		ctx := context.Background()
 		const (
@@ -67,18 +63,18 @@ func TestGetBuild(t *testing.T) {
 		build, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 			Builder: builderID,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 
-		t.Run("Can get", func(t *ftt.Test) {
-			t.Run("Without mask", func(t *ftt.Test) {
+		Convey("Can get", func() {
+			Convey("Without mask", func() {
 				expected := proto.Clone(build).(*bbpb.Build)
 				res, err := client.GetBuild(ctx, &bbpb.GetBuildRequest{
 					Id: build.GetId(),
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(trimmedBuildWithDefaultMask(t, expected)))
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, trimmedBuildWithDefaultMask(expected))
 			})
-			t.Run("With mask", func(t *ftt.Test) {
+			Convey("With mask", func() {
 				res, err := client.GetBuild(ctx, &bbpb.GetBuildRequest{
 					Id: build.GetId(),
 					Mask: &bbpb.BuildMask{
@@ -87,52 +83,52 @@ func TestGetBuild(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(&bbpb.Build{
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, &bbpb.Build{
 					Id:      build.GetId(),
 					Builder: builderID,
-				}))
+				})
 			})
 		})
 
-		t.Run("No ACL", func(t *ftt.Test) {
+		Convey("No ACL", func() {
 			client := fake.MustNewClient(ctx, bbHost, "anotherProj")
 			res, err := client.GetBuild(ctx, &bbpb.GetBuildRequest{
 				Id: build.GetId(),
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
-			assert.Loosely(t, res, should.BeNil)
+			So(err, ShouldBeRPCNotFound)
+			So(res, ShouldBeNil)
 		})
-		t.Run("Build not exist", func(t *ftt.Test) {
+		Convey("Build not exist", func() {
 			res, err := client.GetBuild(ctx, &bbpb.GetBuildRequest{
 				Id: 777,
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
-			assert.Loosely(t, res, should.BeNil)
+			So(err, ShouldBeRPCNotFound)
+			So(res, ShouldBeNil)
 		})
 
-		t.Run("Invalid input", func(t *ftt.Test) {
-			t.Run("Zero build id", func(t *ftt.Test) {
+		Convey("Invalid input", func() {
+			Convey("Zero build id", func() {
 				res, err := client.GetBuild(ctx, &bbpb.GetBuildRequest{
 					Id: 0,
 				})
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
-				assert.Loosely(t, res, should.BeNil)
+				So(err, ShouldBeRPCInvalidArgument)
+				So(res, ShouldBeNil)
 			})
-			t.Run("Builder + build number", func(t *ftt.Test) {
+			Convey("Builder + build number", func() {
 				res, err := client.GetBuild(ctx, &bbpb.GetBuildRequest{
 					Id:      build.GetId(),
 					Builder: builderID,
 				})
-				assert.Loosely(t, err, convey.Adapt(ShouldHaveRPCCode)(codes.Unimplemented))
-				assert.Loosely(t, res, should.BeNil)
+				So(err, ShouldHaveRPCCode, codes.Unimplemented)
+				So(res, ShouldBeNil)
 			})
 		})
 	})
 }
 
 func TestSearchBuild(t *testing.T) {
-	ftt.Run("Search", t, func(t *ftt.Test) {
+	Convey("Search", t, func() {
 		fake := &Fake{}
 		ctx := context.Background()
 		const (
@@ -165,38 +161,38 @@ func TestSearchBuild(t *testing.T) {
 			Builder:       builderID,
 			GerritChanges: []*bbpb.GerritChange{gc},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 
-		t.Run("Empty Predicate", func(t *ftt.Test) {
+		Convey("Empty Predicate", func() {
 			res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res, should.Resemble(&bbpb.SearchBuildsResponse{
-				Builds: []*bbpb.Build{trimmedBuildWithDefaultMask(t, build)},
-			}))
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, &bbpb.SearchBuildsResponse{
+				Builds: []*bbpb.Build{trimmedBuildWithDefaultMask(build)},
+			})
 		})
 
-		t.Run("Error on not allowed predicate", func(t *ftt.Test) {
+		Convey("Error on not allowed predicate", func() {
 			_, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{
 				Predicate: &bbpb.BuildPredicate{
 					CreatedBy: "foo",
 				},
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
+			So(err, ShouldBeRPCInvalidArgument)
 		})
 
-		t.Run("Can apply Gerrit Change predicate", func(t *ftt.Test) {
-			t.Run("Match", func(t *ftt.Test) {
+		Convey("Can apply Gerrit Change predicate", func() {
+			Convey("Match", func() {
 				res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{
 					Predicate: &bbpb.BuildPredicate{
 						GerritChanges: []*bbpb.GerritChange{gc},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(&bbpb.SearchBuildsResponse{
-					Builds: []*bbpb.Build{trimmedBuildWithDefaultMask(t, build)},
-				}))
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, &bbpb.SearchBuildsResponse{
+					Builds: []*bbpb.Build{trimmedBuildWithDefaultMask(build)},
+				})
 			})
-			t.Run("Mismatch change", func(t *ftt.Test) {
+			Convey("Mismatch change", func() {
 				gc := proto.Clone(gc).(*bbpb.GerritChange)
 				gc.Change += 2
 				res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{
@@ -204,11 +200,11 @@ func TestSearchBuild(t *testing.T) {
 						GerritChanges: []*bbpb.GerritChange{gc},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.GetBuilds(), should.BeEmpty)
-				assert.Loosely(t, res.GetNextPageToken(), should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(res.GetBuilds(), ShouldBeEmpty)
+				So(res.GetNextPageToken(), ShouldBeEmpty)
 			})
-			t.Run("Extra change", func(t *ftt.Test) {
+			Convey("Extra change", func() {
 				anotherGC := proto.Clone(gc).(*bbpb.GerritChange)
 				anotherGC.Change += 2
 				res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{
@@ -216,13 +212,13 @@ func TestSearchBuild(t *testing.T) {
 						GerritChanges: []*bbpb.GerritChange{gc, anotherGC},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.GetBuilds(), should.BeEmpty)
-				assert.Loosely(t, res.GetNextPageToken(), should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(res.GetBuilds(), ShouldBeEmpty)
+				So(res.GetNextPageToken(), ShouldBeEmpty)
 			})
 		})
 
-		t.Run("Can apply experimental predicate", func(t *ftt.Test) {
+		Convey("Can apply experimental predicate", func() {
 			build = fake.MutateBuild(ctx, bbHost, build.GetId(), func(b *bbpb.Build) {
 				if b.Input == nil {
 					b.Input = &bbpb.Build_Input{}
@@ -231,36 +227,36 @@ func TestSearchBuild(t *testing.T) {
 				b.Input.Experiments = append(b.Input.Experiments, "luci.non_production")
 			})
 
-			t.Run("Include experimental", func(t *ftt.Test) {
+			Convey("Include experimental", func() {
 				res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{
 					Predicate: &bbpb.BuildPredicate{
 						IncludeExperimental: true,
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(&bbpb.SearchBuildsResponse{
-					Builds: []*bbpb.Build{trimmedBuildWithDefaultMask(t, build)},
-				}))
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, &bbpb.SearchBuildsResponse{
+					Builds: []*bbpb.Build{trimmedBuildWithDefaultMask(build)},
+				})
 			})
-			t.Run("Not include experimental", func(t *ftt.Test) {
+			Convey("Not include experimental", func() {
 				res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{
 					Predicate: &bbpb.BuildPredicate{},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.GetBuilds(), should.BeEmpty)
-				assert.Loosely(t, res.GetNextPageToken(), should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(res.GetBuilds(), ShouldBeEmpty)
+				So(res.GetNextPageToken(), ShouldBeEmpty)
 			})
 		})
 
-		t.Run("Different host", func(t *ftt.Test) {
+		Convey("Different host", func() {
 			client = fake.MustNewClient(ctx, "another-bb.example.com", lProject)
 			res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.GetBuilds(), should.BeEmpty)
-			assert.Loosely(t, res.GetNextPageToken(), should.BeEmpty)
+			So(err, ShouldBeNil)
+			So(res.GetBuilds(), ShouldBeEmpty)
+			So(res.GetNextPageToken(), ShouldBeEmpty)
 		})
 
-		t.Run("Different project", func(t *ftt.Test) {
+		Convey("Different project", func() {
 			anotherBuilder := &bbpb.BuilderID{
 				Project: "anotherProj",
 				Bucket:  "someBucket",
@@ -271,29 +267,29 @@ func TestSearchBuild(t *testing.T) {
 				Builder:       anotherBuilder,
 				GerritChanges: []*bbpb.GerritChange{gc},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 
 			res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.GetBuilds(), should.HaveLength(1))
-			assert.Loosely(t, res.GetNextPageToken(), should.BeEmpty)
+			So(err, ShouldBeNil)
+			So(res.GetBuilds(), ShouldHaveLength, 1)
+			So(res.GetNextPageToken(), ShouldBeEmpty)
 		})
 
-		t.Run("Apply customized mask", func(t *ftt.Test) {
+		Convey("Apply customized mask", func() {
 			fields, err := fieldmaskpb.New(build, "id")
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			res, err := client.SearchBuilds(ctx, &bbpb.SearchBuildsRequest{
 				Mask: &bbpb.BuildMask{
 					Fields: fields,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res, should.Resemble(&bbpb.SearchBuildsResponse{
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, &bbpb.SearchBuildsResponse{
 				Builds: []*bbpb.Build{{Id: build.GetId()}},
-			}))
+			})
 		})
 
-		t.Run("Paging", func(t *ftt.Test) {
+		Convey("Paging", func() {
 			const totalBuilds = 50
 			// there's already one build in the store.
 			for i := 1; i < totalBuilds; i++ {
@@ -301,12 +297,12 @@ func TestSearchBuild(t *testing.T) {
 					Builder:       builderID,
 					GerritChanges: []*bbpb.GerritChange{gc},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 			}
 
 			for _, pageSize := range []int{0, 20} { // 0 means  default size
 				buildCnt := 0
-				t.Run(fmt.Sprintf("With size %d", pageSize), func(t *ftt.Test) {
+				Convey(fmt.Sprintf("With size %d", pageSize), func() {
 					actualPageSize := pageSize
 					if actualPageSize == 0 {
 						actualPageSize = defaultSearchPageSize
@@ -316,15 +312,15 @@ func TestSearchBuild(t *testing.T) {
 					}
 					for {
 						res, err := client.SearchBuilds(ctx, req)
-						assert.Loosely(t, err, should.BeNil)
-						assert.Loosely(t, len(res.GetBuilds()), should.BeLessThanOrEqual(actualPageSize))
+						So(err, ShouldBeNil)
+						So(len(res.GetBuilds()), ShouldBeLessThanOrEqualTo, actualPageSize)
 						buildCnt += len(res.GetBuilds())
 						if res.NextPageToken == "" {
 							break
 						}
 						req.PageToken = res.NextPageToken
 					}
-					assert.Loosely(t, buildCnt, should.Equal(totalBuilds))
+					So(buildCnt, ShouldEqual, totalBuilds)
 				})
 			}
 		})
@@ -332,7 +328,7 @@ func TestSearchBuild(t *testing.T) {
 }
 
 func TestCancelBuild(t *testing.T) {
-	ftt.Run("CancelBuild", t, func(t *ftt.Test) {
+	Convey("CancelBuild", t, func() {
 		fake := &Fake{}
 		ctx, tc := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
 		const (
@@ -347,9 +343,9 @@ func TestCancelBuild(t *testing.T) {
 			option.WithGRPCDialOption(grpc.WithTransportCredentials(insecure.NewCredentials())),
 		)
 		defer func() { _ = pubsubClient.Close() }()
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 		topic, err := pubsubClient.CreateTopic(ctx, "test-topic")
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 		fake.RegisterPubsubTopic(bbHost, topic)
 
 		client := fake.MustNewClient(ctx, bbHost, lProject)
@@ -364,16 +360,16 @@ func TestCancelBuild(t *testing.T) {
 		build, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 			Builder: builderID,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 
-		t.Run("Can cancel", func(t *ftt.Test) {
-			t.Run("Without mask", func(t *ftt.Test) {
+		Convey("Can cancel", func() {
+			Convey("Without mask", func() {
 				res, err := client.CancelBuild(ctx, &bbpb.CancelBuildRequest{
 					Id:              build.GetId(),
 					SummaryMarkdown: "no longer needed",
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(trimmedBuildWithDefaultMask(t, NewBuildConstructor().
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, trimmedBuildWithDefaultMask(NewBuildConstructor().
 					WithID(build.GetId()).
 					WithHost(bbHost).
 					WithBuilderID(builderID).
@@ -383,15 +379,15 @@ func TestCancelBuild(t *testing.T) {
 					WithEndTime(tc.Now()).
 					WithUpdateTime(tc.Now()).
 					WithSummaryMarkdown("no longer needed").
-					Construct())))
-				assert.Loosely(t, pubsubSrv.Messages(), should.HaveLength(1))
+					Construct()))
+				So(pubsubSrv.Messages(), ShouldHaveLength, 1)
 				pubsubMsg := &buildbucket.PubsubMessage{}
 				err = json.Unmarshal(pubsubSrv.Messages()[0].Data, pubsubMsg)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, pubsubMsg.Hostname, should.Equal(bbHost))
-				assert.Loosely(t, pubsubMsg.Build.ID, should.Equal(build.GetId()))
+				So(err, ShouldBeNil)
+				So(pubsubMsg.Hostname, ShouldEqual, bbHost)
+				So(pubsubMsg.Build.ID, ShouldEqual, build.GetId())
 			})
-			t.Run("With mask", func(t *ftt.Test) {
+			Convey("With mask", func() {
 				res, err := client.CancelBuild(ctx, &bbpb.CancelBuildRequest{
 					Id:              build.GetId(),
 					SummaryMarkdown: "no longer needed",
@@ -401,40 +397,40 @@ func TestCancelBuild(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(&bbpb.Build{
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, &bbpb.Build{
 					Id:     build.GetId(),
 					Status: bbpb.Status_CANCELED,
-				}))
+				})
 			})
 		})
 
-		t.Run("No ACL", func(t *ftt.Test) {
+		Convey("No ACL", func() {
 			client := fake.MustNewClient(ctx, bbHost, "anotherProj")
 			res, err := client.CancelBuild(ctx, &bbpb.CancelBuildRequest{
 				Id:              build.GetId(),
 				SummaryMarkdown: "no longer needed",
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
-			assert.Loosely(t, res, should.BeNil)
+			So(err, ShouldBeRPCNotFound)
+			So(res, ShouldBeNil)
 		})
 
-		t.Run("Build not exist", func(t *ftt.Test) {
+		Convey("Build not exist", func() {
 			res, err := client.CancelBuild(ctx, &bbpb.CancelBuildRequest{
 				Id: 777,
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
-			assert.Loosely(t, res, should.BeNil)
+			So(err, ShouldBeRPCNotFound)
+			So(res, ShouldBeNil)
 		})
 
-		t.Run("Noop for build end with", func(t *ftt.Test) {
+		Convey("Noop for build end with", func() {
 			for _, status := range []bbpb.Status{
 				bbpb.Status_SUCCESS,
 				bbpb.Status_FAILURE,
 				bbpb.Status_INFRA_FAILURE,
 				bbpb.Status_CANCELED,
 			} {
-				t.Run(status.String(), func(t *ftt.Test) {
+				Convey(status.String(), func() {
 					epoch := tc.Now()
 					tc.Add(3 * time.Minute)
 					fake.MutateBuild(ctx, bbHost, build.GetId(), func(b *bbpb.Build) {
@@ -453,13 +449,13 @@ func TestCancelBuild(t *testing.T) {
 							},
 						},
 					})
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res, should.Resemble(&bbpb.Build{
+					So(err, ShouldBeNil)
+					So(res, ShouldResembleProto, &bbpb.Build{
 						Id:              build.GetId(),
 						Status:          status,
 						EndTime:         timestamppb.New(epoch.Add(2 * time.Minute)),
 						SummaryMarkdown: "ended already",
-					}))
+					})
 				})
 			}
 		})
@@ -467,7 +463,7 @@ func TestCancelBuild(t *testing.T) {
 }
 
 func TestScheduleBuild(t *testing.T) {
-	ftt.Run("ScheduleBuild", t, func(t *ftt.Test) {
+	Convey("ScheduleBuild", t, func() {
 		fake := &Fake{}
 		ctx, tc := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
 		const (
@@ -490,13 +486,13 @@ func TestScheduleBuild(t *testing.T) {
 		)
 
 		client := fake.MustNewClient(ctx, bbHost, lProject)
-		t.Run("Can schedule", func(t *ftt.Test) {
-			t.Run("Simple", func(t *ftt.Test) {
+		Convey("Can schedule", func() {
+			Convey("Simple", func() {
 				res, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 					Builder: builderNoProp,
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(trimmedBuildWithDefaultMask(t, &bbpb.Build{
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, trimmedBuildWithDefaultMask(&bbpb.Build{
 					Id:         res.Id,
 					Builder:    builderNoProp,
 					Status:     bbpb.Status_SCHEDULED,
@@ -508,13 +504,13 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: bbHost,
 						},
 					},
-				})))
+				}))
 			})
-			t.Run("With additional args", func(t *ftt.Test) {
+			Convey("With additional args", func() {
 				props, err := structpb.NewStruct(map[string]any{
 					"coolKey": "coolVal",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				gc := &bbpb.GerritChange{
 					Host:     "example-review.com",
 					Project:  "testProj",
@@ -529,8 +525,8 @@ func TestScheduleBuild(t *testing.T) {
 						{Key: "tagKey", Value: "tagValue"},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(trimmedBuildWithDefaultMask(t, &bbpb.Build{
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, trimmedBuildWithDefaultMask(&bbpb.Build{
 					Id:         res.Id,
 					Builder:    builderNoProp,
 					Status:     bbpb.Status_SCHEDULED,
@@ -549,20 +545,20 @@ func TestScheduleBuild(t *testing.T) {
 					Tags: []*bbpb.StringPair{
 						{Key: "tagKey", Value: "tagValue"},
 					},
-				})))
+				}))
 			})
-			t.Run("Override builder properties", func(t *ftt.Test) {
+			Convey("Override builder properties", func() {
 				props, err := structpb.NewStruct(map[string]any{
 					"foo":  "not_bar",
 					"cool": "awesome",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				res, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 					Builder:    builderWithProp,
 					Properties: props,
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(trimmedBuildWithDefaultMask(t, &bbpb.Build{
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, trimmedBuildWithDefaultMask(&bbpb.Build{
 					Id:         res.Id,
 					Builder:    builderWithProp,
 					Status:     bbpb.Status_SCHEDULED,
@@ -577,9 +573,9 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname:            bbHost,
 						},
 					},
-				})))
+				}))
 			})
-			t.Run("With mask", func(t *ftt.Test) {
+			Convey("With mask", func() {
 				res, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 					Builder: builderNoProp,
 					Mask: &bbpb.BuildMask{
@@ -588,13 +584,13 @@ func TestScheduleBuild(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res, should.Resemble(&bbpb.Build{
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, &bbpb.Build{
 					Id:     res.Id,
 					Status: bbpb.Status_SCHEDULED,
-				}))
+				})
 			})
-			t.Run("Decreasing build ID", func(t *ftt.Test) {
+			Convey("Decreasing build ID", func() {
 				const N = 10
 				var prevBuildID int64 = math.MaxInt64
 				for i := 0; i < N; i++ {
@@ -605,36 +601,36 @@ func TestScheduleBuild(t *testing.T) {
 					res, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 						Builder: builder,
 					})
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.Id, should.BeLessThan(prevBuildID))
+					So(err, ShouldBeNil)
+					So(res.Id, ShouldBeLessThan, prevBuildID)
 					prevBuildID = res.Id
 				}
 			})
-			t.Run("Use requestID for deduplication", func(t *ftt.Test) {
+			Convey("Use requestID for deduplication", func() {
 				first, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 					RequestId: "foo",
 					Builder:   builderNoProp,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				tc.Add(requestDeduplicationWindow / 2)
 				dup, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 					RequestId: "foo",
 					Builder:   builderNoProp,
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, dup.Id, should.Equal(first.Id))
+				So(err, ShouldBeNil)
+				So(dup.Id, ShouldEqual, first.Id)
 				// Passes the deduplication window, should generate new build.
 				tc.Add(requestDeduplicationWindow)
 				newBuild, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 					RequestId: "foo",
 					Builder:   builderNoProp,
 				})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, newBuild.Id, should.NotEqual(first.Id))
+				So(err, ShouldBeNil)
+				So(newBuild.Id, ShouldNotEqual, first.Id)
 			})
 		})
 
-		t.Run("Builder not found", func(t *ftt.Test) {
+		Convey("Builder not found", func() {
 			res, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 				Builder: &bbpb.BuilderID{
 					Project: lProject,
@@ -642,14 +638,14 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "non-existent-builder",
 				},
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
-			assert.Loosely(t, res, should.BeNil)
+			So(err, ShouldBeRPCNotFound)
+			So(res, ShouldBeNil)
 		})
 	})
 }
 
 func TestBatch(t *testing.T) {
-	ftt.Run("Batch", t, func(t *ftt.Test) {
+	Convey("Batch", t, func() {
 		fake := &Fake{}
 		ctx, tc := testclock.UseTime(context.Background(), testclock.TestRecentTimeUTC)
 		const (
@@ -680,11 +676,11 @@ func TestBatch(t *testing.T) {
 		buildFoo, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 			Builder: builderFoo,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 		buildBar, err := client.ScheduleBuild(ctx, &bbpb.ScheduleBuildRequest{
 			Builder: builderBar,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 		tc.Add(1 * time.Minute)
 		buildBar = fake.MutateBuild(ctx, bbHost, buildBar.GetId(), func(b *bbpb.Build) {
 			b.Status = bbpb.Status_SUCCESS
@@ -692,7 +688,7 @@ func TestBatch(t *testing.T) {
 			b.EndTime = timestamppb.New(tc.Now())
 		})
 
-		t.Run("Batch succeeds", func(t *ftt.Test) {
+		Convey("Batch succeeds", func() {
 			res, err := client.Batch(ctx, &bbpb.BatchRequest{
 				Requests: []*bbpb.BatchRequest_Request{
 					{
@@ -729,8 +725,8 @@ func TestBatch(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res, should.Resemble(&bbpb.BatchResponse{
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, &bbpb.BatchResponse{
 				Responses: []*bbpb.BatchResponse_Response{
 					{
 						Response: &bbpb.BatchResponse_Response_CancelBuild{
@@ -743,7 +739,7 @@ func TestBatch(t *testing.T) {
 					},
 					{
 						Response: &bbpb.BatchResponse_Response_GetBuild{
-							GetBuild: trimmedBuildWithDefaultMask(t, buildBar),
+							GetBuild: trimmedBuildWithDefaultMask(buildBar),
 						},
 					},
 					{
@@ -755,10 +751,10 @@ func TestBatch(t *testing.T) {
 						},
 					},
 				},
-			}))
+			})
 		})
 
-		t.Run("Batch fails", func(t *ftt.Test) {
+		Convey("Batch fails", func() {
 			// ScheduleBuild in fake buildbucket will start from math.MaxInt - 1, so
 			// there will never be a build in the fake with ID 12345 unless we
 			// schedule numerous number of builds.
@@ -787,8 +783,8 @@ func TestBatch(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res, should.Resemble(&bbpb.BatchResponse{
+			So(err, ShouldBeNil)
+			So(res, ShouldResembleProto, &bbpb.BatchResponse{
 				Responses: []*bbpb.BatchResponse_Response{
 					{
 						Response: &bbpb.BatchResponse_Response_CancelBuild{
@@ -805,17 +801,15 @@ func TestBatch(t *testing.T) {
 						},
 					},
 				},
-			}))
+			})
 		})
 	})
 }
 
-func trimmedBuildWithDefaultMask(t testing.TB, b *bbpb.Build) *bbpb.Build {
-	t.Helper()
-
+func trimmedBuildWithDefaultMask(b *bbpb.Build) *bbpb.Build {
 	mask, err := model.NewBuildMask("", nil, nil)
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	So(err, ShouldBeNil)
 	ret := proto.Clone(b).(*bbpb.Build)
-	assert.Loosely(t, mask.Trim(ret), should.BeNil, truth.LineContext())
+	So(mask.Trim(ret), ShouldBeNil)
 	return ret
 }

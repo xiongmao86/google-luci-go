@@ -44,15 +44,14 @@ import (
 	"go.chromium.org/luci/cv/internal/run/runquery"
 	"go.chromium.org/luci/cv/internal/tryjob"
 
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestEarliestDecisionTime(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("earliestDecisionTime works", t, func(t *ftt.Test) {
+	Convey("earliestDecisionTime works", t, func() {
 		now := testclock.TestRecentTimeUTC
 		t0 := now.Add(time.Hour)
 
@@ -62,9 +61,9 @@ func TestEarliestDecisionTime(t *testing.T) {
 				return now
 			}
 			if ts.IsZero() {
-				assert.Loosely(t, tsPB, should.BeNil)
+				So(tsPB, ShouldBeNil)
 			} else {
-				assert.Loosely(t, tsPB.AsTime(), should.Resemble(ts))
+				So(tsPB.AsTime(), ShouldResemble, ts)
 			}
 			return ts
 		}
@@ -72,33 +71,33 @@ func TestEarliestDecisionTime(t *testing.T) {
 		cs := []*prjpb.Component{
 			{DecisionTime: nil},
 		}
-		assert.Loosely(t, earliest(cs), should.Resemble(time.Time{}))
+		So(earliest(cs), ShouldResemble, time.Time{})
 
 		cs = append(cs, &prjpb.Component{DecisionTime: timestamppb.New(t0.Add(time.Second))})
-		assert.Loosely(t, earliest(cs), should.Resemble(t0.Add(time.Second)))
+		So(earliest(cs), ShouldResemble, t0.Add(time.Second))
 
 		cs = append(cs, &prjpb.Component{})
-		assert.Loosely(t, earliest(cs), should.Resemble(t0.Add(time.Second)))
+		So(earliest(cs), ShouldResemble, t0.Add(time.Second))
 
 		cs = append(cs, &prjpb.Component{DecisionTime: timestamppb.New(t0.Add(time.Hour))})
-		assert.Loosely(t, earliest(cs), should.Resemble(t0.Add(time.Second)))
+		So(earliest(cs), ShouldResemble, t0.Add(time.Second))
 
 		cs = append(cs, &prjpb.Component{DecisionTime: timestamppb.New(t0)})
-		assert.Loosely(t, earliest(cs), should.Resemble(t0))
+		So(earliest(cs), ShouldResemble, t0)
 
 		cs = append(cs, &prjpb.Component{
 			TriageRequired: true,
 			// DecisionTime in this case doesn't matter.
 			DecisionTime: timestamppb.New(t0.Add(10 * time.Hour)),
 		})
-		assert.Loosely(t, earliest(cs), should.Resemble(now))
+		So(earliest(cs), ShouldResemble, now)
 	})
 }
 
 func TestComponentsActions(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("Component actions logic work in the abstract", t, func(t *ftt.Test) {
+	Convey("Component actions logic work in the abstract", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		now := ct.Clock.Now()
@@ -170,30 +169,30 @@ func TestComponentsActions(t *testing.T) {
 			return out
 		}
 
-		t.Run("noop at triage", func(t *ftt.Test) {
+		Convey("noop at triage", func() {
 			h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 				calledOn <- c
 				return itriager.Result{}, nil
 			}
 			actions, saveForDebug, err := h.triageComponents(ctx, state)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, saveForDebug, should.BeFalse)
-			assert.Loosely(t, actions, should.BeNil)
-			assert.Loosely(t, state.PB, should.Resemble(pb))
-			assert.Loosely(t, collectCalledOn(), should.BeEmpty)
+			So(err, ShouldBeNil)
+			So(saveForDebug, ShouldBeFalse)
+			So(actions, ShouldBeNil)
+			So(state.PB, ShouldResembleProto, pb)
+			So(collectCalledOn(), ShouldBeEmpty)
 
-			t.Run("ExecDeferred", func(t *ftt.Test) {
+			Convey("ExecDeferred", func() {
 				state2, sideEffect, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, state.PB, should.Resemble(pb))
-				assert.Loosely(t, state2, should.Equal(state)) // pointer comparison
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(state.PB, ShouldResembleProto, pb)
+				So(state2, ShouldEqual, state) // pointer comparison
+				So(sideEffect, ShouldBeNil)
 				// Always creates new task iff there is NextEvalTime.
-				assert.Loosely(t, pmtest.ETAsOF(ct.TQ.Tasks(), lProject), should.NotBeEmpty)
+				So(pmtest.ETAsOF(ct.TQ.Tasks(), lProject), ShouldNotBeEmpty)
 			})
 		})
 
-		t.Run("triage called on TriageRequired components or when decision time is <= now", func(t *ftt.Test) {
+		Convey("triage called on TriageRequired components or when decision time is <= now", func() {
 			ct.Clock.Set(state.PB.Components[1].DecisionTime.AsTime())
 			c1next := state.PB.Components[1].DecisionTime.AsTime().Add(time.Hour)
 			markComponentsForTriage(3)
@@ -210,24 +209,24 @@ func TestComponentsActions(t *testing.T) {
 				panic("unreachable")
 			}
 			actions, saveForDebug, err := h.triageComponents(ctx, state)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, saveForDebug, should.BeFalse)
-			assert.Loosely(t, actions, should.HaveLength(2))
-			assert.Loosely(t, collectCalledOn(), should.Resemble([]int{1, 3}))
+			So(err, ShouldBeNil)
+			So(saveForDebug, ShouldBeFalse)
+			So(actions, ShouldHaveLength, 2)
+			So(collectCalledOn(), ShouldResemble, []int{1, 3})
 
-			t.Run("ExecDeferred", func(t *ftt.Test) {
+			Convey("ExecDeferred", func() {
 				state2, sideEffect, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				pb.NextEvalTime = timestamppb.New(now.Add(2 * time.Minute))
 				pb.Components[1].DecisionTime = timestamppb.New(c1next)
 				pb.Components[3].TriageRequired = false
-				assert.Loosely(t, state2.PB, should.Resemble(pb))
-				assert.Loosely(t, pmtest.ETAsWithin(ct.TQ.Tasks(), lProject, time.Second, now.Add(2*time.Minute)), should.NotBeEmpty)
+				So(state2.PB, ShouldResembleProto, pb)
+				So(pmtest.ETAsWithin(ct.TQ.Tasks(), lProject, time.Second, now.Add(2*time.Minute)), ShouldNotBeEmpty)
 			})
 		})
 
-		t.Run("purges CLs", func(t *ftt.Test) {
+		Convey("purges CLs", func() {
 			markComponentsForTriage(1, 2, 3)
 			h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 				switch clid := c.GetClids()[0]; clid {
@@ -251,37 +250,37 @@ func TestComponentsActions(t *testing.T) {
 				panic("unreachable")
 			}
 			actions, saveForDebug, err := h.triageComponents(ctx, state)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, saveForDebug, should.BeFalse)
-			assert.Loosely(t, actions, should.HaveLength(3))
-			assert.Loosely(t, state.PB, should.Resemble(pb))
+			So(err, ShouldBeNil)
+			So(saveForDebug, ShouldBeFalse)
+			So(actions, ShouldHaveLength, 3)
+			So(state.PB, ShouldResembleProto, pb)
 
-			t.Run("ExecDeferred", func(t *ftt.Test) {
+			Convey("ExecDeferred", func() {
 				state2, sideEffects, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				expectedDeadline := timestamppb.New(now.Add(maxPurgingCLDuration))
-				assert.Loosely(t, state2.PB.GetPurgingCls(), should.Resemble([]*prjpb.PurgingCL{
+				So(state2.PB.GetPurgingCls(), ShouldResembleProto, []*prjpb.PurgingCL{
 					{Clid: 1, OperationId: "1580640000-1", Deadline: expectedDeadline,
 						ApplyTo: &prjpb.PurgingCL_AllActiveTriggers{AllActiveTriggers: true},
 					},
 					{Clid: 3, OperationId: "1580640000-3", Deadline: expectedDeadline,
 						ApplyTo: &prjpb.PurgingCL_AllActiveTriggers{AllActiveTriggers: true},
 					},
-				}))
+				})
 
 				sideEffect := sideEffects.(*SideEffects).items[0]
-				assert.Loosely(t, sideEffect, should.HaveType[*TriggerPurgeCLTasks])
+				So(sideEffect, ShouldHaveSameTypeAs, &TriggerPurgeCLTasks{})
 				ps := sideEffect.(*TriggerPurgeCLTasks).payloads
-				assert.Loosely(t, ps, should.HaveLength(2))
+				So(ps, ShouldHaveLength, 2)
 				// Unlike PB.PurgingCls, the tasks aren't necessarily sorted.
 				sort.Slice(ps, func(i, j int) bool { return ps[i].GetPurgingCl().GetClid() < ps[j].GetPurgingCl().GetClid() })
-				assert.Loosely(t, ps[0].GetPurgingCl(), should.Resemble(state2.PB.GetPurgingCls()[0])) // CL#1
-				assert.Loosely(t, ps[0].GetLuciProject(), should.Equal(lProject))
-				assert.Loosely(t, ps[1].GetPurgingCl(), should.Resemble(state2.PB.GetPurgingCls()[1])) // CL#3
+				So(ps[0].GetPurgingCl(), ShouldResembleProto, state2.PB.GetPurgingCls()[0]) // CL#1
+				So(ps[0].GetLuciProject(), ShouldEqual, lProject)
+				So(ps[1].GetPurgingCl(), ShouldResembleProto, state2.PB.GetPurgingCls()[1]) // CL#3
 			})
 		})
 
-		t.Run("trigger CL Deps", func(t *ftt.Test) {
+		Convey("trigger CL Deps", func() {
 			markComponentsForTriage(1, 2, 3)
 			h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 				switch clid := c.GetClids()[0]; clid {
@@ -296,41 +295,41 @@ func TestComponentsActions(t *testing.T) {
 				panic("unreachable")
 			}
 			actions, saveForDebug, err := h.triageComponents(ctx, state)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, saveForDebug, should.BeFalse)
-			assert.Loosely(t, actions, should.HaveLength(3))
-			assert.Loosely(t, state.PB, should.Resemble(pb))
+			So(err, ShouldBeNil)
+			So(saveForDebug, ShouldBeFalse)
+			So(actions, ShouldHaveLength, 3)
+			So(state.PB, ShouldResembleProto, pb)
 
-			t.Run("ExecDeferred", func(t *ftt.Test) {
+			Convey("ExecDeferred", func() {
 				state2, sideEffects, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				expectedDeadline := timestamppb.New(now.Add(prjpb.MaxTriggeringCLDepsDuration))
-				assert.Loosely(t, state2.PB.GetTriggeringClDeps(), should.HaveLength(1))
-				assert.Loosely(t, state2.PB.GetTriggeringClDeps()[0], should.Resemble(&prjpb.TriggeringCLDeps{
+				So(state2.PB.GetTriggeringClDeps(), ShouldHaveLength, 1)
+				So(state2.PB.GetTriggeringClDeps()[0], ShouldResembleProto, &prjpb.TriggeringCLDeps{
 					OriginClid:  3,
 					DepClids:    []int64{1, 2},
 					OperationId: fmt.Sprintf("%d-3", expectedDeadline.AsTime().Unix()),
 					Deadline:    expectedDeadline,
-				}))
+				})
 
 				sideEffect := sideEffects.(*SideEffects).items[0]
-				assert.Loosely(t, sideEffect, should.HaveType[*ScheduleTriggeringCLDepsTasks])
+				So(sideEffect, ShouldHaveSameTypeAs, &ScheduleTriggeringCLDepsTasks{})
 				ts := sideEffect.(*ScheduleTriggeringCLDepsTasks).payloads
-				assert.Loosely(t, ts, should.HaveLength(1))
+				So(ts, ShouldHaveLength, 1)
 				// Sort tasks. Tasks aren't necessarily sorted.
 				sort.Slice(ts, func(i, j int) bool {
 					lhs := ts[i].GetTriggeringClDeps().GetOriginClid()
 					rhs := ts[j].GetTriggeringClDeps().GetOriginClid()
 					return lhs < rhs
 				})
-				assert.Loosely(t, ts, should.HaveLength(1))
-				assert.Loosely(t, ts[0].GetLuciProject(), should.Equal(lProject))
-				assert.Loosely(t, ts[0].GetTriggeringClDeps(), should.Resemble(
-					state2.PB.GetTriggeringClDeps()[0]))
+				So(ts, ShouldHaveLength, 1)
+				So(ts[0].GetLuciProject(), ShouldEqual, lProject)
+				So(ts[0].GetTriggeringClDeps(), ShouldResembleProto,
+					state2.PB.GetTriggeringClDeps()[0])
 			})
 		})
 
-		t.Run("partial failure in triage", func(t *ftt.Test) {
+		Convey("partial failure in triage", func() {
 			markComponentsForTriage(1, 2, 3)
 			h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 				switch c.GetClids()[0] {
@@ -342,27 +341,27 @@ func TestComponentsActions(t *testing.T) {
 				panic("unreachable")
 			}
 			actions, saveForDebug, err := h.triageComponents(ctx, state)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, saveForDebug, should.BeFalse)
-			assert.Loosely(t, actions, should.HaveLength(2))
-			assert.Loosely(t, state.PB, should.Resemble(pb))
+			So(err, ShouldBeNil)
+			So(saveForDebug, ShouldBeFalse)
+			So(actions, ShouldHaveLength, 2)
+			So(state.PB, ShouldResembleProto, pb)
 
-			t.Run("ExecDeferred", func(t *ftt.Test) {
+			Convey("ExecDeferred", func() {
 				// Execute slightly after #1 component decision time.
 				ct.Clock.Set(pb.Components[1].DecisionTime.AsTime().Add(time.Microsecond))
 				state2, sideEffect, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				pb.Components[2].TriageRequired = false
 				pb.Components[3].TriageRequired = false
 				pb.NextEvalTime = timestamppb.New(ct.Clock.Now()) // re-triage ASAP.
-				assert.Loosely(t, state2.PB, should.Resemble(pb))
+				So(state2.PB, ShouldResembleProto, pb)
 				// Self-poke task must be scheduled for earliest possible from now.
-				assert.Loosely(t, pmtest.ETAsWithin(ct.TQ.Tasks(), lProject, time.Second, ct.Clock.Now().Add(prjpb.PMTaskInterval)), should.NotBeEmpty)
+				So(pmtest.ETAsWithin(ct.TQ.Tasks(), lProject, time.Second, ct.Clock.Now().Add(prjpb.PMTaskInterval)), ShouldNotBeEmpty)
 			})
 		})
 
-		t.Run("outdated PMState detected during triage", func(t *ftt.Test) {
+		Convey("outdated PMState detected during triage", func() {
 			markComponentsForTriage(1, 2, 3)
 			h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 				switch c.GetClids()[0] {
@@ -374,58 +373,58 @@ func TestComponentsActions(t *testing.T) {
 				panic("unreachable")
 			}
 			actions, saveForDebug, err := h.triageComponents(ctx, state)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, saveForDebug, should.BeFalse)
-			assert.Loosely(t, actions, should.HaveLength(2))
-			assert.Loosely(t, state.PB, should.Resemble(pb))
+			So(err, ShouldBeNil)
+			So(saveForDebug, ShouldBeFalse)
+			So(actions, ShouldHaveLength, 2)
+			So(state.PB, ShouldResembleProto, pb)
 
-			t.Run("ExecDeferred", func(t *ftt.Test) {
+			Convey("ExecDeferred", func() {
 				state2, sideEffect, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				pb.Components[2].TriageRequired = false
 				pb.Components[3].TriageRequired = false
 				pb.NextEvalTime = timestamppb.New(ct.Clock.Now()) // re-triage ASAP.
-				assert.Loosely(t, state2.PB, should.Resemble(pb))
+				So(state2.PB, ShouldResembleProto, pb)
 				// Self-poke task must be scheduled for earliest possible from now.
-				assert.Loosely(t, pmtest.ETAsWithin(ct.TQ.Tasks(), lProject, time.Second, ct.Clock.Now().Add(prjpb.PMTaskInterval)), should.NotBeEmpty)
+				So(pmtest.ETAsWithin(ct.TQ.Tasks(), lProject, time.Second, ct.Clock.Now().Add(prjpb.PMTaskInterval)), ShouldNotBeEmpty)
 			})
 		})
 
-		t.Run("100% failure in triage", func(t *ftt.Test) {
+		Convey("100% failure in triage", func() {
 			markComponentsForTriage(1, 2)
 			h.ComponentTriage = func(_ context.Context, _ *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 				return itriager.Result{}, errors.New("oops")
 			}
 			_, _, err := h.triageComponents(ctx, state)
-			assert.Loosely(t, err, should.ErrLike("failed to triage 2 components"))
-			assert.Loosely(t, state.PB, should.Resemble(pb))
+			So(err, ShouldErrLike, "failed to triage 2 components")
+			So(state.PB, ShouldResembleProto, pb)
 
-			t.Run("ExecDeferred", func(t *ftt.Test) {
+			Convey("ExecDeferred", func() {
 				state2, sideEffect, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.NotBeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, state2, should.BeNil)
+				So(err, ShouldNotBeNil)
+				So(sideEffect, ShouldBeNil)
+				So(state2, ShouldBeNil)
 			})
 		})
 
-		t.Run("Catches panic in triage", func(t *ftt.Test) {
+		Convey("Catches panic in triage", func() {
 			markComponentsForTriage(1)
 			h.ComponentTriage = func(_ context.Context, _ *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 				panic(errors.New("oops"))
 			}
 			_, _, err := h.ExecDeferred(ctx, state)
-			assert.Loosely(t, err, should.ErrLike(errCaughtPanic))
-			assert.Loosely(t, state.PB, should.Resemble(pb))
+			So(err, ShouldErrLike, errCaughtPanic)
+			So(state.PB, ShouldResembleProto, pb)
 		})
 
-		t.Run("With Run Creation", func(t *ftt.Test) {
+		Convey("With Run Creation", func() {
 			// Run creation requires ProjectStateOffload entity to exist.
-			assert.Loosely(t, datastore.Put(ctx, &prjmanager.ProjectStateOffload{
+			So(datastore.Put(ctx, &prjmanager.ProjectStateOffload{
 				ConfigHash: prjcfgtest.MustExist(ctx, lProject).ConfigGroupIDs[0].Hash(),
 				Project:    datastore.MakeKey(ctx, prjmanager.ProjectKind, lProject),
 				Status:     prjpb.Status_STARTED,
-			}), should.BeNil)
+			}), ShouldBeNil)
 
 			makeRunCreator := func(clid int64, fail bool) *runcreator.Creator {
 				cfgGroups, err := prjcfgtest.MustExist(ctx, lProject).GetConfigGroups(ctx)
@@ -484,7 +483,7 @@ func TestComponentsActions(t *testing.T) {
 				}
 			}
 
-			t.Run("100% success", func(t *ftt.Test) {
+			Convey("100% success", func() {
 				markComponentsForTriage(1)
 				h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 					rc := makeRunCreator(1, false /* succeed */)
@@ -492,14 +491,14 @@ func TestComponentsActions(t *testing.T) {
 				}
 
 				state2, sideEffect, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, sideEffect, should.BeNil)
+				So(err, ShouldBeNil)
+				So(sideEffect, ShouldBeNil)
 				pb.Components[1].TriageRequired = false // must be saved, since Run Creation succeeded.
-				assert.Loosely(t, state2.PB, should.Resemble(pb))
-				assert.Loosely(t, findRunOf(1), should.NotBeNil)
+				So(state2.PB, ShouldResembleProto, pb)
+				So(findRunOf(1), ShouldNotBeNil)
 			})
 
-			t.Run("100% failure", func(t *ftt.Test) {
+			Convey("100% failure", func() {
 				markComponentsForTriage(1)
 				h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 					rc := makeRunCreator(1, true /* fail */)
@@ -507,12 +506,12 @@ func TestComponentsActions(t *testing.T) {
 				}
 
 				_, sideEffect, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.ErrLike("failed to actOnComponents"))
-				assert.Loosely(t, sideEffect, should.BeNil)
-				assert.Loosely(t, findRunOf(1), should.BeNil)
+				So(err, ShouldErrLike, "failed to actOnComponents")
+				So(sideEffect, ShouldBeNil)
+				So(findRunOf(1), ShouldBeNil)
 			})
 
-			t.Run("Partial failure", func(t *ftt.Test) {
+			Convey("Partial failure", func() {
 				markComponentsForTriage(1, 2, 3)
 				h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 					clid := c.GetClids()[0]
@@ -545,18 +544,18 @@ func TestComponentsActions(t *testing.T) {
 				}
 
 				state2, sideEffects, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				// Only #3 component purge must be a SideEffect.
 				sideEffect := sideEffects.(*SideEffects).items[0]
-				assert.Loosely(t, sideEffect, should.HaveType[*TriggerPurgeCLTasks])
+				So(sideEffect, ShouldHaveSameTypeAs, &TriggerPurgeCLTasks{})
 				ps := sideEffect.(*TriggerPurgeCLTasks).payloads
-				assert.Loosely(t, ps, should.HaveLength(1))
-				assert.Loosely(t, ps[0].GetPurgingCl().GetClid(), should.Equal(3))
+				So(ps, ShouldHaveLength, 1)
+				So(ps[0].GetPurgingCl().GetClid(), ShouldEqual, 3)
 
-				assert.Loosely(t, findRunOf(1), should.NotBeNil)
+				So(findRunOf(1), ShouldNotBeNil)
 				pb.Components[1].TriageRequired = false
 				// Component #2 must remain unchanged.
-				assert.Loosely(t, findRunOf(3), should.NotBeNil)
+				So(findRunOf(3), ShouldNotBeNil)
 				pb.Components[3].TriageRequired = false
 				pb.PurgingCls = []*prjpb.PurgingCL{
 					{
@@ -566,10 +565,10 @@ func TestComponentsActions(t *testing.T) {
 					},
 				}
 				pb.NextEvalTime = timestamppb.New(ct.Clock.Now()) // re-triage ASAP.
-				assert.Loosely(t, state2.PB, should.Resemble(pb))
+				So(state2.PB, ShouldResembleProto, pb)
 			})
 
-			t.Run("Catches panic", func(t *ftt.Test) {
+			Convey("Catches panic", func() {
 				markComponentsForTriage(1)
 				h.ComponentTriage = func(_ context.Context, c *prjpb.Component, _ itriager.PMState) (itriager.Result, error) {
 					rc := makeRunCreator(1, false)
@@ -578,8 +577,8 @@ func TestComponentsActions(t *testing.T) {
 				}
 
 				_, _, err := h.ExecDeferred(ctx, state)
-				assert.Loosely(t, err, should.ErrLike(errCaughtPanic))
-				assert.Loosely(t, state.PB, should.Resemble(pb))
+				So(err, ShouldErrLike, errCaughtPanic)
+				So(state.PB, ShouldResembleProto, pb)
 			})
 		})
 	})

@@ -18,18 +18,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/buildbucket/bbperms"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/registry"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/realms"
@@ -41,25 +35,24 @@ import (
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-func init() {
-	registry.RegisterCmpOption(cmp.AllowUnexported(incompatibleTryjobOptions{}))
-}
-
 func TestIsModeAllowed(t *testing.T) {
-	ftt.Run("isModeAllowed works", t, func(t *ftt.Test) {
-		t.Run("when the mode is allowed", func(t *ftt.Test) {
-			assert.Loosely(t, isModeAllowed(run.DryRun, []string{string(run.FullRun), string(run.DryRun)}), should.BeTrue)
+	Convey("isModeAllowed works", t, func() {
+		Convey("when the mode is allowed", func() {
+			So(isModeAllowed(run.DryRun, []string{string(run.FullRun), string(run.DryRun)}), ShouldBeTrue)
 		})
-		t.Run("when the mode is not allowed", func(t *ftt.Test) {
-			assert.Loosely(t, isModeAllowed(run.DryRun, []string{string(run.FullRun)}), should.BeFalse)
+		Convey("when the mode is not allowed", func() {
+			So(isModeAllowed(run.DryRun, []string{string(run.FullRun)}), ShouldBeFalse)
 		})
 	})
 }
 
 func TestDefinitionMaker(t *testing.T) {
-	ftt.Run("definition maker works", t, func(t *ftt.Test) {
+	Convey("definition maker works", t, func() {
 		valid := "a/b/c"
 		alternateValid := "a/b/x"
 		invalidShort := "d/e"
@@ -73,14 +66,14 @@ func TestDefinitionMaker(t *testing.T) {
 			ResultVisibility: cfgpb.CommentLevel_COMMENT_LEVEL_UNSET,
 		}
 
-		t.Run("main only", func(t *ftt.Test) {
-			t.Run("flags off", func(t *ftt.Test) {
+		Convey("main only", func() {
+			Convey("flags off", func() {
 				def := (&definitionMaker{
 					builder:     b,
 					equivalence: mainOnly,
 					criticality: nonCritical,
 				}).make()
-				assert.Loosely(t, def, should.Resemble(&tryjob.Definition{
+				So(def, ShouldResembleProto, &tryjob.Definition{
 					Backend: &tryjob.Definition_Buildbucket_{
 						Buildbucket: &tryjob.Definition_Buildbucket{
 							Host: "cr-buildbucket.appspot.com",
@@ -91,9 +84,9 @@ func TestDefinitionMaker(t *testing.T) {
 							},
 						},
 					},
-				}))
+				})
 			})
-			t.Run("flags on", func(t *ftt.Test) {
+			Convey("flags on", func() {
 				b.ResultVisibility = cfgpb.CommentLevel_COMMENT_LEVEL_RESTRICTED
 				b.ExperimentPercentage = 49.9
 				b.DisableReuse = true
@@ -102,7 +95,7 @@ func TestDefinitionMaker(t *testing.T) {
 					equivalence: mainOnly,
 					criticality: critical,
 				}).make()
-				assert.Loosely(t, def, should.Resemble(&tryjob.Definition{
+				So(def, ShouldResembleProto, &tryjob.Definition{
 					DisableReuse:     true,
 					Critical:         true,
 					Optional:         true,
@@ -117,16 +110,16 @@ func TestDefinitionMaker(t *testing.T) {
 							},
 						},
 					},
-				}))
+				})
 			})
 		})
-		t.Run("equivalent only", func(t *ftt.Test) {
+		Convey("equivalent only", func() {
 			def := (&definitionMaker{
 				builder:     b,
 				equivalence: equivalentOnly,
 				criticality: nonCritical,
 			}).make()
-			assert.Loosely(t, def, should.Resemble(&tryjob.Definition{
+			So(def, ShouldResembleProto, &tryjob.Definition{
 				Backend: &tryjob.Definition_Buildbucket_{
 					Buildbucket: &tryjob.Definition_Buildbucket{
 						Host: "cr-buildbucket.appspot.com",
@@ -137,15 +130,15 @@ func TestDefinitionMaker(t *testing.T) {
 						},
 					},
 				},
-			}))
+			})
 		})
-		t.Run("both", func(t *ftt.Test) {
+		Convey("both", func() {
 			def := (&definitionMaker{
 				builder:     b,
 				equivalence: bothMainAndEquivalent,
 				criticality: nonCritical,
 			}).make()
-			assert.Loosely(t, def, should.Resemble(&tryjob.Definition{
+			So(def, ShouldResembleProto, &tryjob.Definition{
 				Backend: &tryjob.Definition_Buildbucket_{
 					Buildbucket: &tryjob.Definition_Buildbucket{
 						Host: "cr-buildbucket.appspot.com",
@@ -168,15 +161,15 @@ func TestDefinitionMaker(t *testing.T) {
 						},
 					},
 				},
-			}))
+			})
 		})
-		t.Run("flipped", func(t *ftt.Test) {
+		Convey("flipped", func() {
 			def := (&definitionMaker{
 				builder:     b,
 				equivalence: flipMainAndEquivalent,
 				criticality: nonCritical,
 			}).make()
-			assert.Loosely(t, def, should.Resemble(&tryjob.Definition{
+			So(def, ShouldResembleProto, &tryjob.Definition{
 				Backend: &tryjob.Definition_Buildbucket_{
 					Buildbucket: &tryjob.Definition_Buildbucket{
 						Host: "cr-buildbucket.appspot.com",
@@ -199,31 +192,31 @@ func TestDefinitionMaker(t *testing.T) {
 						},
 					},
 				},
-			}))
+			})
 		})
-		t.Run("empty buildername in main", func(t *ftt.Test) {
+		Convey("empty buildername in main", func() {
 			b.Name = ""
 			dm := &definitionMaker{
 				builder:     b,
 				equivalence: mainOnly,
 				criticality: critical,
 			}
-			assert.Loosely(t, func() { dm.make() }, should.PanicLike("unexpectedly empty"))
+			So(func() { dm.make() }, ShouldPanicLike, "unexpectedly empty")
 		})
-		t.Run("empty buildername in equivalent", func(t *ftt.Test) {
+		Convey("empty buildername in equivalent", func() {
 			b.EquivalentTo.Name = ""
 			dm := &definitionMaker{
 				builder:     b,
 				equivalence: equivalentOnly,
 				criticality: critical,
 			}
-			assert.Loosely(t, func() { dm.make() }, should.PanicLike("unexpectedly empty"))
+			So(func() { dm.make() }, ShouldPanicLike, "unexpectedly empty")
 		})
-		t.Run("short buildername", func(t *ftt.Test) {
-			assert.Loosely(t, func() { makeBuildbucketDefinition(invalidShort) }, should.PanicLike("unexpected format"))
+		Convey("short buildername", func() {
+			So(func() { makeBuildbucketDefinition(invalidShort) }, ShouldPanicLike, "unexpected format")
 		})
-		t.Run("long buildername", func(t *ftt.Test) {
-			assert.Loosely(t, func() { makeBuildbucketDefinition(invalidLong) }, should.PanicLike("unexpected format"))
+		Convey("long buildername", func() {
+			So(func() { makeBuildbucketDefinition(invalidLong) }, ShouldPanicLike, "unexpected format")
 		})
 	})
 }
@@ -237,7 +230,7 @@ var (
 )
 
 func TestGetDisallowedOwners(t *testing.T) {
-	ftt.Run("getDisallowedOwners", t, func(t *ftt.Test) {
+	Convey("getDisallowedOwners", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		ctx = auth.WithState(ctx, &authtest.FakeState{
@@ -264,26 +257,26 @@ func TestGetDisallowedOwners(t *testing.T) {
 			&gerritpb.EmailInfo{Email: userA.Email()},
 		})
 
-		t.Run("works", func(t *ftt.Test) {
-			t.Run("with no allowlists", func(t *ftt.Test) {
+		Convey("works", func() {
+			Convey("with no allowlists", func() {
 				disallowed, err := getDisallowedOwners(ctx, input, []string{userA.Email()})
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, disallowed, should.HaveLength(0))
+				So(err, ShouldBeNil)
+				So(disallowed, ShouldHaveLength, 0)
 			})
 		})
-		t.Run("panics", func(t *ftt.Test) {
-			t.Run("with nil users", func(t *ftt.Test) {
-				assert.Loosely(t, func() { _, _ = getDisallowedOwners(ctx, input, nil, group1) }, should.PanicLike("nil user"))
+		Convey("panics", func() {
+			Convey("with nil users", func() {
+				So(func() { _, _ = getDisallowedOwners(ctx, input, nil, group1) }, ShouldPanicLike, "nil user")
 			})
-			t.Run("with zero users", func(t *ftt.Test) {
-				assert.Loosely(t, func() { _, _ = getDisallowedOwners(ctx, input, []string{}, group1) }, should.PanicLike("nil user"))
+			Convey("with zero users", func() {
+				So(func() { _, _ = getDisallowedOwners(ctx, input, []string{}, group1) }, ShouldPanicLike, "nil user")
 			})
 		})
 	})
 }
 
 func TestCompute(t *testing.T) {
-	ftt.Run("Compute works", t, func(t *ftt.Test) {
+	Convey("Compute works", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		ct.AddMember(userA.Email(), group1)
@@ -302,31 +295,31 @@ func TestCompute(t *testing.T) {
 			&gerritpb.EmailInfo{Email: userD.Email()},
 		})
 
-		t.Run("fail if IncludedTryjobs and OverriddenTryjobs are both provided", func(t *ftt.Test) {
+		Convey("fail if IncludedTryjobs and OverriddenTryjobs are both provided", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{Name: "test-proj/test/builder1"}.generate()})
 			in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test:builder1")
 			in.RunOptions.OverriddenTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test:builder1")
 
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.OK(), should.BeFalse)
-			assert.Loosely(t, res, should.Resemble(&ComputationResult{
+			So(err, ShouldBeNil)
+			So(res.OK(), ShouldBeFalse)
+			So(res, ShouldResemble, &ComputationResult{
 				ComputationFailure: &incompatibleTryjobOptions{
 					hasIncludedTryjobs:   true,
 					hasOverriddenTryjobs: true,
 				},
-			}))
+			})
 		})
 
-		t.Run("with a minimal test case", func(t *ftt.Test) {
+		Convey("with a minimal test case", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{Name: "test-proj/test/builder1"}.generate()})
-			t.Run("with a single CL", func(t *ftt.Test) {})
-			t.Run("with multiple CLs", func(t *ftt.Test) { in.addCL(userB.Email()) })
+			Convey("with a single CL", func() {})
+			Convey("with multiple CLs", func() { in.addCL(userB.Email()) })
 			res, err := Compute(ctx, *in)
 
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.ComputationFailure, should.BeNil)
-			assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+			So(err, ShouldBeNil)
+			So(res.ComputationFailure, ShouldBeNil)
+			So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 				RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 					SingleQuota: 2,
 					GlobalQuota: 8,
@@ -344,23 +337,23 @@ func TestCompute(t *testing.T) {
 					},
 					Critical: true,
 				}},
-			}))
+			})
 		})
-		t.Run("includes undefined builder", func(t *ftt.Test) {
+		Convey("includes undefined builder", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{Name: "test-proj/test/builder1"}.generate()})
 			in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test:unlisted")
 
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.OK(), should.BeFalse)
-			assert.Loosely(t, res, should.Resemble(&ComputationResult{
+			So(err, ShouldBeNil)
+			So(res.OK(), ShouldBeFalse)
+			So(res, ShouldResemble, &ComputationResult{
 				ComputationFailure: &buildersNotDefined{
 					Builders: []string{"test-proj/test/unlisted"},
 				},
-			}))
+			})
 		})
-		t.Run("includes unauthorized builder", func(t *ftt.Test) {
-			t.Run("with single unauthorized user", func(t *ftt.Test) {
+		Convey("includes unauthorized builder", func() {
+			Convey("with single unauthorized user", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 					builderConfigGenerator{
 						Name:      "test-proj/test/builder1",
@@ -369,16 +362,16 @@ func TestCompute(t *testing.T) {
 				in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test:builder1")
 
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.OK(), should.BeFalse)
-				assert.Loosely(t, res, should.Resemble(&ComputationResult{
+				So(err, ShouldBeNil)
+				So(res.OK(), ShouldBeFalse)
+				So(res, ShouldResemble, &ComputationResult{
 					ComputationFailure: &unauthorizedIncludedTryjob{
 						Users:   []string{userA.Email()},
 						Builder: "test-proj/test/builder1",
 					},
-				}))
+				})
 			})
-			t.Run("with multiple users, one of which is unauthorized", func(t *ftt.Test) {
+			Convey("with multiple users, one of which is unauthorized", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 					builderConfigGenerator{
 						Name:      "test-proj/test/builder1",
@@ -389,16 +382,16 @@ func TestCompute(t *testing.T) {
 				in.addCL(userD.Email())
 
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.OK(), should.BeFalse)
-				assert.Loosely(t, res, should.Resemble(&ComputationResult{
+				So(err, ShouldBeNil)
+				So(res.OK(), ShouldBeFalse)
+				So(res, ShouldResemble, &ComputationResult{
 					ComputationFailure: &unauthorizedIncludedTryjob{
 						Users:   []string{userD.Email()},
 						Builder: "test-proj/test/builder1",
 					},
-				}))
+				})
 			})
-			t.Run("but can trigger if owners have bb schedule permission", func(t *ftt.Test) {
+			Convey("but can trigger if owners have bb schedule permission", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 					builderConfigGenerator{
 						Name:      "test-proj/test/builder1",
@@ -413,21 +406,21 @@ func TestCompute(t *testing.T) {
 				}
 
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.OK(), should.BeTrue)
+				So(err, ShouldBeNil)
+				So(res.OK(), ShouldBeTrue)
 			})
 		})
-		t.Run("with includable-only builder", func(t *ftt.Test) {
+		Convey("with includable-only builder", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 				builderConfigGenerator{Name: "test-proj/test/builder1"}.generate(),
 				builderConfigGenerator{Name: "test-proj/test.bucket/builder2", IncludableOnly: true}.generate(),
 			})
 
-			t.Run("skips by default", func(t *ftt.Test) {
+			Convey("skips by default", func() {
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.ComputationFailure, should.BeNil)
-				assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 						SingleQuota: 2,
 						GlobalQuota: 8,
@@ -445,67 +438,57 @@ func TestCompute(t *testing.T) {
 						},
 						Critical: true,
 					}},
-				}))
+				})
 			})
 
-			t.Run("included", func(t *ftt.Test) {
-				check := func(t testing.TB) {
-					t.Helper()
-
-					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil, truth.LineContext())
-					assert.Loosely(t, res.ComputationFailure, should.BeNil, truth.LineContext())
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
-						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
-							SingleQuota: 2,
-							GlobalQuota: 8,
-						},
-						Definitions: []*tryjob.Definition{
-							{
-								Backend: &tryjob.Definition_Buildbucket_{
-									Buildbucket: &tryjob.Definition_Buildbucket{
-										Host: "cr-buildbucket.appspot.com",
-										Builder: &buildbucketpb.BuilderID{
-											Project: "test-proj",
-											Bucket:  "test",
-											Builder: "builder1",
-										},
-									},
-								},
-								Critical: true,
-							},
-							{
-								Backend: &tryjob.Definition_Buildbucket_{
-									Buildbucket: &tryjob.Definition_Buildbucket{
-										Host: "cr-buildbucket.appspot.com",
-										Builder: &buildbucketpb.BuilderID{
-											Project: "test-proj",
-											Bucket:  "test.bucket",
-											Builder: "builder2",
-										},
-									},
-								},
-								Critical: true,
-							},
-						},
-					}), truth.LineContext())
-				}
-
-				t.Run("modern style", func(t *ftt.Test) {
+			Convey("included", func() {
+				Convey("modern style", func() {
 					in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test.bucket:builder2")
-					check(t)
 				})
-
-				t.Run("legacy style", func(t *ftt.Test) {
+				Convey("legacy style", func() {
 					in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "luci.test-proj.test.bucket:builder2")
-					check(t)
 				})
-
+				res, err := Compute(ctx, *in)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
+						SingleQuota: 2,
+						GlobalQuota: 8,
+					},
+					Definitions: []*tryjob.Definition{
+						{
+							Backend: &tryjob.Definition_Buildbucket_{
+								Buildbucket: &tryjob.Definition_Buildbucket{
+									Host: "cr-buildbucket.appspot.com",
+									Builder: &buildbucketpb.BuilderID{
+										Project: "test-proj",
+										Bucket:  "test",
+										Builder: "builder1",
+									},
+								},
+							},
+							Critical: true,
+						},
+						{
+							Backend: &tryjob.Definition_Buildbucket_{
+								Buildbucket: &tryjob.Definition_Buildbucket{
+									Host: "cr-buildbucket.appspot.com",
+									Builder: &buildbucketpb.BuilderID{
+										Project: "test-proj",
+										Bucket:  "test.bucket",
+										Builder: "builder2",
+									},
+								},
+							},
+							Critical: true,
+						},
+					},
+				})
 			})
 		})
-
-		t.Run("includes equivalent builder explicitly", func(t *ftt.Test) {
-			t.Run("unauthorized", func(t *ftt.Test) {
+		Convey("includes equivalent builder explicitly", func() {
+			Convey("unauthorized", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 					Name:          "test-proj/test/builder1",
 					Allowlist:     "secret-group",
@@ -515,60 +498,27 @@ func TestCompute(t *testing.T) {
 				in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test:equibuilder")
 
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.OK(), should.BeFalse)
-				assert.Loosely(t, res, should.Resemble(&ComputationResult{
+				So(err, ShouldBeNil)
+				So(res.OK(), ShouldBeFalse)
+				So(res, ShouldResemble, &ComputationResult{
 					ComputationFailure: &unauthorizedIncludedTryjob{
 						Users:   []string{userA.Email()},
 						Builder: "test-proj/test/equibuilder",
 					},
-				}))
+				})
 			})
 
-			t.Run("authorized", func(t *ftt.Test) {
+			Convey("authorized", func() {
 				var in *Input
-
-				check := func(t testing.TB) {
-					t.Helper()
-
-					in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test:equibuilder")
-
-					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil, truth.LineContext())
-					assert.Loosely(t, res.ComputationFailure, should.BeNil, truth.LineContext())
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
-						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
-							SingleQuota: 2,
-							GlobalQuota: 8,
-						},
-						Definitions: []*tryjob.Definition{{
-							Backend: &tryjob.Definition_Buildbucket_{
-								Buildbucket: &tryjob.Definition_Buildbucket{
-									Host: "cr-buildbucket.appspot.com",
-									Builder: &buildbucketpb.BuilderID{
-										Project: "test-proj",
-										Bucket:  "test",
-										Builder: "equibuilder",
-									},
-								},
-							},
-							Critical: true,
-						}},
-					}), truth.LineContext())
-				}
-
-				t.Run("through allowlist group", func(t *ftt.Test) {
+				Convey("through allowlist group", func() {
 					in = makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 						Name:          "test-proj/test/builder1",
 						Allowlist:     "secret-group",
 						EquiName:      "test-proj/test/equibuilder",
 						EquiAllowlist: "", // Allow everyone
 					}.generate()})
-
-					check(t)
 				})
-
-				t.Run("through buildbucket schedule permission", func(t *ftt.Test) {
+				Convey("through buildbucket schedule permission", func() {
 					in = makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 						Name:          "test-proj/test/builder1",
 						Allowlist:     "secret-group",
@@ -578,27 +528,49 @@ func TestCompute(t *testing.T) {
 					for _, owner := range in.allCLOwnersSorted() {
 						ct.AddPermission(owner, bbperms.BuildsAdd, realms.Join("test-proj", "test"))
 					}
-					check(t)
 				})
 
+				in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test:equibuilder")
+
+				res, err := Compute(ctx, *in)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
+					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
+						SingleQuota: 2,
+						GlobalQuota: 8,
+					},
+					Definitions: []*tryjob.Definition{{
+						Backend: &tryjob.Definition_Buildbucket_{
+							Buildbucket: &tryjob.Definition_Buildbucket{
+								Host: "cr-buildbucket.appspot.com",
+								Builder: &buildbucketpb.BuilderID{
+									Project: "test-proj",
+									Bucket:  "test",
+									Builder: "equibuilder",
+								},
+							},
+						},
+						Critical: true,
+					}},
+				})
 			})
 		})
-
-		t.Run("owner allowlist denied", func(t *ftt.Test) {
-			t.Run("without equivalent builder", func(t *ftt.Test) {
+		Convey("owner allowlist denied", func() {
+			Convey("without equivalent builder", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 					Name:      "test-proj/test/builder1",
 					Allowlist: "secret-group",
 				}.generate()})
 
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.OK(), should.BeTrue)
-				assert.Loosely(t, res.Requirement.GetDefinitions(), should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(res.OK(), ShouldBeTrue)
+				So(res.Requirement.GetDefinitions(), ShouldBeEmpty)
 			})
 
-			t.Run("with equivalent builder", func(t *ftt.Test) {
-				t.Run("equivalent builder allowed", func(t *ftt.Test) {
+			Convey("with equivalent builder", func() {
+				Convey("equivalent builder allowed", func() {
 					in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 						Name:          "test-proj/test/builder1",
 						Allowlist:     "secret-group",
@@ -606,9 +578,9 @@ func TestCompute(t *testing.T) {
 						EquiAllowlist: "", // allow everyone
 					}.generate()})
 					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.OK(), should.BeTrue)
-					assert.Loosely(t, res.Requirement.Definitions, should.Resemble([]*tryjob.Definition{
+					So(err, ShouldBeNil)
+					So(res.OK(), ShouldBeTrue)
+					So(res.Requirement.Definitions, ShouldResembleProto, []*tryjob.Definition{
 						{
 							Backend: &tryjob.Definition_Buildbucket_{
 								Buildbucket: &tryjob.Definition_Buildbucket{
@@ -622,10 +594,10 @@ func TestCompute(t *testing.T) {
 							},
 							Critical: true,
 						},
-					}))
+					})
 				})
 
-				t.Run("equivalent builder denied", func(t *ftt.Test) {
+				Convey("equivalent builder denied", func() {
 					in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 						Name:          "test-proj/test/builder1",
 						Allowlist:     "secret-group",
@@ -633,14 +605,14 @@ func TestCompute(t *testing.T) {
 						EquiAllowlist: "another-secret-group",
 					}.generate()})
 					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.OK(), should.BeTrue)
-					assert.Loosely(t, res.Requirement.GetDefinitions(), should.BeEmpty)
+					So(err, ShouldBeNil)
+					So(res.OK(), ShouldBeTrue)
+					So(res.Requirement.GetDefinitions(), ShouldBeEmpty)
 				})
 
 			})
 		})
-		t.Run("optional", func(t *ftt.Test) {
+		Convey("optional", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 				builderConfigGenerator{Name: "test-proj/test/optional-builder", ExperimentPercentage: 20}.generate(),
 			})
@@ -651,19 +623,19 @@ func TestCompute(t *testing.T) {
 			for i := 0; i < 1000; i++ {
 				in.CLs[0].ID = common.CLID(baseCLID + i)
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				if len(res.Requirement.GetDefinitions()) > 0 {
-					assert.Loosely(t, res.Requirement.GetDefinitions(), should.HaveLength(1))
+					So(res.Requirement.GetDefinitions(), ShouldHaveLength, 1)
 					def := res.Requirement.GetDefinitions()[0]
-					assert.Loosely(t, def.GetCritical(), should.BeFalse)
-					assert.Loosely(t, def.GetOptional(), should.BeTrue)
+					So(def.GetCritical(), ShouldBeFalse)
+					So(def.GetOptional(), ShouldBeTrue)
 					selected++
 				}
 			}
-			assert.Loosely(t, selected, should.BeBetween(150, 250)) // expecting 1000*20%=200
+			So(selected, ShouldBeBetween, 150, 250) // expecting 1000*20%=200
 		})
 
-		t.Run("optional but explicitly included ", func(t *ftt.Test) {
+		Convey("optional but explicitly included ", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 				builderConfigGenerator{Name: "test-proj/test/optional-builder", ExperimentPercentage: 0.001}.generate(),
 			})
@@ -673,16 +645,16 @@ func TestCompute(t *testing.T) {
 			for i := 0; i < 10; i++ { // should include the definition all the time.
 				in.CLs[0].ID = common.CLID(baseCLID + i)
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.Requirement.GetDefinitions(), should.HaveLength(1))
+				So(err, ShouldBeNil)
+				So(res.Requirement.GetDefinitions(), ShouldHaveLength, 1)
 				def := res.Requirement.GetDefinitions()[0]
-				assert.Loosely(t, def.GetCritical(), should.BeTrue)
-				assert.Loosely(t, def.GetOptional(), should.BeTrue)
+				So(def.GetCritical(), ShouldBeTrue)
+				So(def.GetOptional(), ShouldBeTrue)
 			}
 		})
 
-		t.Run("with location matching", func(t *ftt.Test) {
-			t.Run("empty change after location exclusions skips builder", func(t *ftt.Test) {
+		Convey("with location matching", func() {
+			Convey("empty change after location exclusions skips builder", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 					Name: "test-proj/test/builder1",
 					LocationFilters: []*cfgpb.Verifiers_Tryjob_Builder_LocationFilter{
@@ -699,16 +671,16 @@ func TestCompute(t *testing.T) {
 					"some/directory/contains/some/file",
 				}
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.ComputationFailure, should.BeNil)
-				assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 						SingleQuota: 2,
 						GlobalQuota: 8,
 					},
-				}))
+				})
 			})
-			t.Run("with location filters", func(t *ftt.Test) {
+			Convey("with location filters", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 					Name: "test-proj/test/builder1",
 					LocationFilters: []*cfgpb.Verifiers_Tryjob_Builder_LocationFilter{
@@ -720,16 +692,16 @@ func TestCompute(t *testing.T) {
 					},
 				}.generate()})
 
-				t.Run("matching CL", func(t *ftt.Test) {
+				Convey("matching CL", func() {
 					in.CLs[0].Detail.GetGerrit().Files = []string{
 						"some/directory/contains/some/file",
 					}
 					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.ComputationFailure, should.BeNil)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
 					// If the builder is not skipped, it will be in
 					// res.Requirement.Definitions.
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 							SingleQuota: 2,
 							GlobalQuota: 8,
@@ -746,31 +718,31 @@ func TestCompute(t *testing.T) {
 								},
 							}, Critical: true,
 						}},
-					}))
+					})
 				})
-				t.Run("non-matching CL", func(t *ftt.Test) {
+				Convey("non-matching CL", func() {
 					in.CLs[0].Detail.GetGerrit().Files = []string{
 						"other/directory/contains/some/file",
 					}
 					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.ComputationFailure, should.BeNil)
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 							SingleQuota: 2,
 							GlobalQuota: 8,
 						},
-					}))
+					})
 				})
-				t.Run("CL with merge commit", func(t *ftt.Test) {
+				Convey("CL with merge commit", func() {
 					// No files changed, and two parents of the commit of the current revision.
 					// This simulates a merge commit. See crbug/1006534.
 					in.CLs[0].Detail.GetGerrit().Files = []string{}
 					in.CLs[0].Detail.GetGerrit().Info = gf.CI(10, gf.ParentCommits([]string{"one", "two"}), gf.Project("repo"))
 					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.ComputationFailure, should.BeNil)
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 							SingleQuota: 2,
 							GlobalQuota: 8,
@@ -788,10 +760,10 @@ func TestCompute(t *testing.T) {
 							},
 							Critical: true,
 						}},
-					}))
+					})
 				})
 			})
-			t.Run("multi-CL, one CL with empty filediff, with location_filters", func(t *ftt.Test) {
+			Convey("multi-CL, one CL with empty filediff, with location_filters", func() {
 				// This test case is the same as the above, but using
 				// location_filters, to test that the behavior is the same for
 				// both.
@@ -813,10 +785,10 @@ func TestCompute(t *testing.T) {
 				multiCLIn.CLs[1].Detail.GetGerrit().Host = "example.com"
 				multiCLIn.CLs[1].Detail.GetGerrit().Info = gf.CI(10, gf.ParentCommits([]string{"one", "two"}), gf.Project("repo"))
 				res, err := Compute(ctx, *multiCLIn)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.ComputationFailure, should.BeNil)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
 				// Builder is triggered because there is a merge commit.
-				assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+				So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 					RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 						SingleQuota: 2,
 						GlobalQuota: 8,
@@ -834,9 +806,9 @@ func TestCompute(t *testing.T) {
 						},
 						Critical: true,
 					}},
-				}))
+				})
 			})
-			t.Run("with location filters and exclusion", func(t *ftt.Test) {
+			Convey("with location filters and exclusion", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 					builderConfigGenerator{
 						Name: "test-proj/test/builder1",
@@ -856,48 +828,48 @@ func TestCompute(t *testing.T) {
 						},
 					}.generate()},
 				)
-				t.Run("matching CL skipping builder", func(t *ftt.Test) {
+				Convey("matching CL skipping builder", func() {
 					in.CLs[0].Detail.GetGerrit().Files = []string{
 						"some/excluded/file",
 					}
 					res, err := Compute(ctx, *in)
 
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.ComputationFailure, should.BeNil)
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 							SingleQuota: 2,
 							GlobalQuota: 8,
 						},
-					}))
+					})
 				})
-				t.Run("partially matching CL skipping builder", func(t *ftt.Test) {
+				Convey("partially matching CL skipping builder", func() {
 					in.CLs[0].Detail.GetGerrit().Files = []string{
 						"some/excluded/file",
 						"unknown/path",
 					}
 					res, err := Compute(ctx, *in)
 
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.ComputationFailure, should.BeNil)
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 							SingleQuota: 2,
 							GlobalQuota: 8,
 						},
-					}))
+					})
 				})
-				t.Run("matching CL not skipping builder", func(t *ftt.Test) {
+				Convey("matching CL not skipping builder", func() {
 					in.CLs[0].Detail.GetGerrit().Files = []string{
 						"some/excluded/file",
 						"some/readme.md",
 					}
 					res, err := Compute(ctx, *in)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.ComputationFailure, should.BeNil)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.ComputationFailure, should.BeNil)
-					assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(err, ShouldBeNil)
+					So(res.ComputationFailure, ShouldBeNil)
+					So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 						RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 							SingleQuota: 2,
 							GlobalQuota: 8,
@@ -915,13 +887,13 @@ func TestCompute(t *testing.T) {
 							},
 							Critical: true,
 						}},
-					}))
+					})
 				})
 			})
 		})
 
-		t.Run("stale check", func(t *ftt.Test) {
-			t.Run("from config", func(t *ftt.Test) {
+		Convey("stale check", func() {
+			Convey("from config", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 					builderConfigGenerator{
 						Name: "test-proj/test/stale-default",
@@ -937,15 +909,15 @@ func TestCompute(t *testing.T) {
 				})
 
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.ComputationFailure, should.BeNil)
-				assert.Loosely(t, res.Requirement.GetDefinitions(), should.HaveLength(3))
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
+				So(res.Requirement.GetDefinitions(), ShouldHaveLength, 3)
 				expectedSkipStaleCheck := []bool{false, true, false}
 				for i, def := range res.Requirement.GetDefinitions() {
-					assert.Loosely(t, def.GetSkipStaleCheck(), should.Equal(expectedSkipStaleCheck[i]))
+					So(def.GetSkipStaleCheck(), ShouldEqual, expectedSkipStaleCheck[i])
 				}
 			})
-			t.Run("overridden by run option", func(t *ftt.Test) {
+			Convey("overridden by run option", func() {
 				in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 					builderConfigGenerator{
 						Name:        "test-proj/test/stale-no",
@@ -961,14 +933,14 @@ func TestCompute(t *testing.T) {
 				}
 
 				res, err := Compute(ctx, *in)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.ComputationFailure, should.BeNil)
+				So(err, ShouldBeNil)
+				So(res.ComputationFailure, ShouldBeNil)
 				for _, def := range res.Requirement.GetDefinitions() {
-					assert.Loosely(t, def.GetSkipStaleCheck(), should.BeTrue)
+					So(def.GetSkipStaleCheck(), ShouldBeTrue)
 				}
 			})
 		})
-		t.Run("ignores included builders if in NPR mode", func(t *ftt.Test) {
+		Convey("ignores included builders if in NPR mode", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 				builderConfigGenerator{
 					Name:  "test-proj/test/builder1",
@@ -983,9 +955,9 @@ func TestCompute(t *testing.T) {
 			in.RunMode = run.NewPatchsetRun
 			in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test.bucket:builder2")
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.ComputationFailure, should.BeNil)
-			assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+			So(err, ShouldBeNil)
+			So(res.ComputationFailure, ShouldBeNil)
+			So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 				RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 					SingleQuota: 2,
 					GlobalQuota: 8,
@@ -1003,10 +975,10 @@ func TestCompute(t *testing.T) {
 					},
 					Critical: true,
 				}},
-			}))
+			})
 		})
 
-		t.Run("Experiments", func(t *ftt.Test) {
+		Convey("Experiments", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{Name: "test-proj/test/builder1"}.generate()})
 			in.ConfigGroup.TryjobExperiments = []*cfgpb.ConfigGroup_TryjobExperiment{
 				{Name: "experiment.a"}, // unconditional
@@ -1031,9 +1003,9 @@ func TestCompute(t *testing.T) {
 			}
 			res, err := Compute(ctx, *in)
 
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.ComputationFailure, should.BeNil)
-			assert.Loosely(t, res.Requirement, should.Resemble(&tryjob.Requirement{
+			So(err, ShouldBeNil)
+			So(res.ComputationFailure, ShouldBeNil)
+			So(res.Requirement, ShouldResembleProto, &tryjob.Requirement{
 				RetryConfig: &cfgpb.Verifiers_Tryjob_RetryConfig{
 					SingleQuota: 2,
 					GlobalQuota: 8,
@@ -1052,35 +1024,35 @@ func TestCompute(t *testing.T) {
 					Critical:    true,
 					Experiments: []string{"experiment.a", "experiment.b", "experiment.c"},
 				}},
-			}))
+			})
 		})
 
-		t.Run("override has undefined builder", func(t *ftt.Test) {
+		Convey("override has undefined builder", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{Name: "test-proj/test/builder1"}.generate()})
 			in.RunOptions.OverriddenTryjobs = append(in.RunOptions.OverriddenTryjobs, "test-proj/test:unlisted")
 
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.OK(), should.BeFalse)
-			assert.Loosely(t, res, should.Resemble(&ComputationResult{
+			So(err, ShouldBeNil)
+			So(res.OK(), ShouldBeFalse)
+			So(res, ShouldResemble, &ComputationResult{
 				ComputationFailure: &buildersNotDefined{
 					Builders: []string{"test-proj/test/unlisted"},
 				},
-			}))
+			})
 		})
 
-		t.Run("override honors SkipTryjobs option", func(t *ftt.Test) {
+		Convey("override honors SkipTryjobs option", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{Name: "test-proj/test/builder1"}.generate()})
 			in.RunOptions.OverriddenTryjobs = append(in.RunOptions.OverriddenTryjobs, "test-proj/test:builder1")
 			in.RunOptions.SkipTryjobs = true
 
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.OK(), should.BeTrue)
-			assert.Loosely(t, res.Requirement.GetDefinitions(), should.BeEmpty)
+			So(err, ShouldBeNil)
+			So(res.OK(), ShouldBeTrue)
+			So(res.Requirement.GetDefinitions(), ShouldBeEmpty)
 		})
 
-		t.Run("override has unauthorized Tryjob", func(t *ftt.Test) {
+		Convey("override has unauthorized Tryjob", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{builderConfigGenerator{
 				Name:      "test-proj/test/builder1",
 				Allowlist: "secret-group",
@@ -1088,17 +1060,17 @@ func TestCompute(t *testing.T) {
 			in.RunOptions.OverriddenTryjobs = append(in.RunOptions.OverriddenTryjobs, "test-proj/test:builder1")
 
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.OK(), should.BeFalse)
-			assert.Loosely(t, res, should.Resemble(&ComputationResult{
+			So(err, ShouldBeNil)
+			So(res.OK(), ShouldBeFalse)
+			So(res, ShouldResemble, &ComputationResult{
 				ComputationFailure: &unauthorizedIncludedTryjob{
 					Users:   []string{userA.Email()},
 					Builder: "test-proj/test/builder1",
 				},
-			}))
+			})
 		})
 
-		t.Run("override works", func(t *ftt.Test) {
+		Convey("override works", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 				builderConfigGenerator{
 					Name: "test-proj/test/builder1",
@@ -1110,9 +1082,9 @@ func TestCompute(t *testing.T) {
 			in.RunOptions.OverriddenTryjobs = append(in.RunOptions.OverriddenTryjobs, "test-proj/test:builder1")
 
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.OK(), should.BeTrue)
-			assert.Loosely(t, res.Requirement.Definitions, should.Resemble([]*tryjob.Definition{
+			So(err, ShouldBeNil)
+			So(res.OK(), ShouldBeTrue)
+			So(res.Requirement.Definitions, ShouldResembleProto, []*tryjob.Definition{
 				{
 					Backend: &tryjob.Definition_Buildbucket_{
 						Buildbucket: &tryjob.Definition_Buildbucket{
@@ -1126,10 +1098,10 @@ func TestCompute(t *testing.T) {
 					},
 					Critical: true,
 				},
-			}))
+			})
 		})
 
-		t.Run("override works for equivalent builder", func(t *ftt.Test) {
+		Convey("override works for equivalent builder", func() {
 			in := makeInput(ctx, &ct, []*cfgpb.Verifiers_Tryjob_Builder{
 				builderConfigGenerator{
 					Name:     "test-proj/test/builder1",
@@ -1142,10 +1114,10 @@ func TestCompute(t *testing.T) {
 			in.RunOptions.OverriddenTryjobs = append(in.RunOptions.OverriddenTryjobs, "test-proj/test:builder2")
 
 			res, err := Compute(ctx, *in)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.OK(), should.BeTrue)
-			assert.Loosely(t, res.Requirement.Definitions, should.HaveLength(1))
-			assert.Loosely(t, res.Requirement.Definitions[0].GetBuildbucket().GetBuilder().GetBuilder(), should.Equal("builder2"))
+			So(err, ShouldBeNil)
+			So(res.OK(), ShouldBeTrue)
+			So(res.Requirement.Definitions, ShouldHaveLength, 1)
+			So(res.Requirement.Definitions[0].GetBuildbucket().GetBuilder().GetBuilder(), ShouldEqual, "builder2")
 		})
 	})
 }

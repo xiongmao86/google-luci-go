@@ -25,20 +25,18 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/config/validation"
 
 	"go.chromium.org/luci/cv/api/recipe/v1"
 	bbfake "go.chromium.org/luci/cv/internal/buildbucket/fake"
 	"go.chromium.org/luci/cv/internal/tryjob"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/clock/testclock"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestParseStatusAndResult(t *testing.T) {
-	ftt.Run("Parse Status and Result", t, func(t *ftt.Test) {
+	Convey("Parse Status and Result", t, func() {
 		const buildID = 12345
 		const buildSummary = "foo"
 		builder := &bbpb.BuilderID{
@@ -59,15 +57,15 @@ func TestParseStatusAndResult(t *testing.T) {
 			Construct()
 		ctx := context.Background()
 
-		t.Run("Returns an error", func(t *ftt.Test) {
-			t.Run("On an invalid build status", func(t *ftt.Test) {
+		Convey("Returns an error", func() {
+			Convey("On an invalid build status", func() {
 				b.Status = bbpb.Status_ENDED_MASK
 				_, _, err := parseStatusAndResult(ctx, b)
-				assert.Loosely(t, err, should.ErrLike("unexpected buildbucket status"))
+				So(err, ShouldErrLike, "unexpected buildbucket status")
 			})
 		})
-		t.Run("Parses a valid build proto", func(t *ftt.Test) {
-			t.Run("For an ended build", func(t *ftt.Test) {
+		Convey("Parses a valid build proto", func() {
+			Convey("For an ended build", func() {
 				startTime := createTime.Add(1 * time.Minute)
 				endTime := createTime.Add(2 * time.Minute)
 				b = bbfake.NewConstructorFromBuild(b).
@@ -75,13 +73,13 @@ func TestParseStatusAndResult(t *testing.T) {
 					WithEndTime(endTime).
 					WithUpdateTime(endTime).
 					Construct()
-				t.Run("That succeeded", func(t *ftt.Test) {
+				Convey("That succeeded", func() {
 					b = bbfake.NewConstructorFromBuild(b).WithStatus(bbpb.Status_SUCCESS).Construct()
 					status, result, err := parseStatusAndResult(ctx, b)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, status, should.Equal(tryjob.Status_ENDED))
-					assert.Loosely(t, result.Status, should.Equal(tryjob.Result_SUCCEEDED))
-					assert.Loosely(t, result, should.Resemble(&tryjob.Result{
+					So(err, ShouldBeNil)
+					So(status, ShouldEqual, tryjob.Status_ENDED)
+					So(result.Status, ShouldEqual, tryjob.Result_SUCCEEDED)
+					So(result, ShouldResembleProto, &tryjob.Result{
 						Status:     tryjob.Result_SUCCEEDED,
 						CreateTime: timestamppb.New(createTime),
 						UpdateTime: timestamppb.New(endTime),
@@ -99,58 +97,58 @@ func TestParseStatusAndResult(t *testing.T) {
 								},
 							},
 						},
-					}))
+					})
 				})
-				t.Run("That timed out", func(t *ftt.Test) {
+				Convey("That timed out", func() {
 					b = bbfake.NewConstructorFromBuild(b).
 						WithStatus(bbpb.Status_FAILURE).
 						WithTimeout(true).
 						Construct()
 					status, result, err := parseStatusAndResult(ctx, b)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, status, should.Equal(tryjob.Status_ENDED))
-					assert.Loosely(t, result.GetStatus(), should.Equal(tryjob.Result_TIMEOUT))
+					So(err, ShouldBeNil)
+					So(status, ShouldEqual, tryjob.Status_ENDED)
+					So(result.GetStatus(), ShouldEqual, tryjob.Result_TIMEOUT)
 				})
-				t.Run("That failed", func(t *ftt.Test) {
-					t.Run("Transiently", func(t *ftt.Test) {
+				Convey("That failed", func() {
+					Convey("Transiently", func() {
 						b = bbfake.NewConstructorFromBuild(b).WithStatus(bbpb.Status_INFRA_FAILURE).Construct()
 						status, result, err := parseStatusAndResult(ctx, b)
-						assert.Loosely(t, err, should.BeNil)
-						assert.Loosely(t, status, should.Equal(tryjob.Status_ENDED))
-						assert.Loosely(t, result.GetStatus(), should.Equal(tryjob.Result_FAILED_TRANSIENTLY))
+						So(err, ShouldBeNil)
+						So(status, ShouldEqual, tryjob.Status_ENDED)
+						So(result.GetStatus(), ShouldEqual, tryjob.Result_FAILED_TRANSIENTLY)
 					})
-					t.Run("Permanently", func(t *ftt.Test) {
+					Convey("Permanently", func() {
 						b.Status = bbpb.Status_FAILURE
 						status, result, err := parseStatusAndResult(ctx, b)
-						assert.Loosely(t, status, should.Equal(tryjob.Status_ENDED))
-						assert.Loosely(t, err, should.BeNil)
-						assert.Loosely(t, result.GetStatus(), should.Equal(tryjob.Result_FAILED_PERMANENTLY))
+						So(status, ShouldEqual, tryjob.Status_ENDED)
+						So(err, ShouldBeNil)
+						So(result.GetStatus(), ShouldEqual, tryjob.Result_FAILED_PERMANENTLY)
 					})
 				})
-				t.Run("That cancelled", func(t *ftt.Test) {
+				Convey("That cancelled", func() {
 					b = bbfake.NewConstructorFromBuild(b).WithStatus(bbpb.Status_INFRA_FAILURE).Construct()
 					status, result, err := parseStatusAndResult(ctx, b)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, status, should.Equal(tryjob.Status_ENDED))
-					assert.Loosely(t, result.GetStatus(), should.Equal(tryjob.Result_FAILED_TRANSIENTLY))
+					So(err, ShouldBeNil)
+					So(status, ShouldEqual, tryjob.Status_ENDED)
+					So(result.GetStatus(), ShouldEqual, tryjob.Result_FAILED_TRANSIENTLY)
 				})
 			})
-			t.Run("For a pending build", func(t *ftt.Test) {
-				t.Run("That is still scheduled", func(t *ftt.Test) {
+			Convey("For a pending build", func() {
+				Convey("That is still scheduled", func() {
 					status, result, err := parseStatusAndResult(ctx, b)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, status, should.Equal(tryjob.Status_TRIGGERED))
-					assert.Loosely(t, result.Status, should.Equal(tryjob.Result_UNKNOWN))
+					So(err, ShouldBeNil)
+					So(status, ShouldEqual, tryjob.Status_TRIGGERED)
+					So(result.Status, ShouldEqual, tryjob.Result_UNKNOWN)
 				})
-				t.Run("That is already running", func(t *ftt.Test) {
+				Convey("That is already running", func() {
 					b = bbfake.NewConstructorFromBuild(b).
 						WithStatus(bbpb.Status_STARTED).
 						WithStartTime(createTime.Add(1 * time.Minute)).
 						Construct()
 					status, result, err := parseStatusAndResult(ctx, b)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, status, should.Equal(tryjob.Status_TRIGGERED))
-					assert.Loosely(t, result.Status, should.Equal(tryjob.Result_UNKNOWN))
+					So(err, ShouldBeNil)
+					So(status, ShouldEqual, tryjob.Status_TRIGGERED)
+					So(result.Status, ShouldEqual, tryjob.Result_UNKNOWN)
 				})
 			})
 		})
@@ -159,65 +157,65 @@ func TestParseStatusAndResult(t *testing.T) {
 
 func TestParseOutput(t *testing.T) {
 	ctx := context.Background()
-	ftt.Run("parseOutput", t, func(t *ftt.Test) {
-		t.Run("Allow reuse", func(t *ftt.Test) {
-			t.Run("For full runs", func(t *ftt.Test) {
+	Convey("parseOutput", t, func() {
+		Convey("Allow reuse", func() {
+			Convey("For full runs", func() {
 				result := parseBuildResult(ctx, loadTestBuild("reuse_full"))
-				assert.Loosely(t, result.output, should.Resemble(&recipe.Output{
+				So(result.output, ShouldResembleProto, &recipe.Output{
 					Reuse: []*recipe.Output_Reuse{{ModeRegexp: "FULL_RUN"}},
-				}))
-				assert.Loosely(t, result.isTransFailure, should.BeFalse)
-				assert.That(t, result.err, should.Equal[*validation.Error](nil))
+				})
+				So(result.isTransFailure, ShouldBeFalse)
+				So(result.err, ShouldBeNil)
 			})
-			t.Run("For dry runs", func(t *ftt.Test) {
+			Convey("For dry runs", func() {
 				result := parseBuildResult(ctx, loadTestBuild("reuse_dry"))
-				assert.Loosely(t, result.output, should.Resemble(&recipe.Output{
+				So(result.output, ShouldResembleProto, &recipe.Output{
 					Reuse: []*recipe.Output_Reuse{{ModeRegexp: "DRY_RUN"}},
-				}))
-				assert.Loosely(t, result.isTransFailure, should.BeFalse)
-				assert.That(t, result.err, should.Equal[*validation.Error](nil))
+				})
+				So(result.isTransFailure, ShouldBeFalse)
+				So(result.err, ShouldBeNil)
 			})
 		})
-		t.Run("Do not retry", func(t *ftt.Test) {
-			t.Run("Legacy property only", func(t *ftt.Test) {
+		Convey("Do not retry", func() {
+			Convey("Legacy property only", func() {
 				result := parseBuildResult(ctx, loadTestBuild("retry_denied_legacy"))
-				assert.Loosely(t, result.output, should.Resemble(&recipe.Output{Retry: recipe.Output_OUTPUT_RETRY_DENIED}))
-				assert.Loosely(t, result.isTransFailure, should.BeFalse)
-				assert.That(t, result.err, should.Equal[*validation.Error](nil))
+				So(result.output, ShouldResembleProto, &recipe.Output{Retry: recipe.Output_OUTPUT_RETRY_DENIED})
+				So(result.isTransFailure, ShouldBeFalse)
+				So(result.err, ShouldBeNil)
 			})
-			t.Run("Proto property only", func(t *ftt.Test) {
+			Convey("Proto property only", func() {
 				result := parseBuildResult(ctx, loadTestBuild("retry_denied_new"))
-				assert.Loosely(t, result.output, should.Resemble(&recipe.Output{Retry: recipe.Output_OUTPUT_RETRY_DENIED}))
-				assert.Loosely(t, result.isTransFailure, should.BeFalse)
-				assert.That(t, result.err, should.Equal[*validation.Error](nil))
+				So(result.output, ShouldResembleProto, &recipe.Output{Retry: recipe.Output_OUTPUT_RETRY_DENIED})
+				So(result.isTransFailure, ShouldBeFalse)
+				So(result.err, ShouldBeNil)
 			})
-			t.Run("Proto overrides legacy", func(t *ftt.Test) {
+			Convey("Proto overrides legacy", func() {
 				// In this test, the protobuf-based property allows retry and
 				// the legacy property denies it.
 				// Test that the protobuf property overrides the legacy one.
 				result := parseBuildResult(ctx, loadTestBuild("retry_denied_conflict"))
-				assert.Loosely(t, result.output, should.Resemble(&recipe.Output{Retry: recipe.Output_OUTPUT_RETRY_ALLOWED}))
-				assert.Loosely(t, result.isTransFailure, should.BeFalse)
-				assert.That(t, result.err, should.Equal[*validation.Error](nil))
+				So(result.output, ShouldResembleProto, &recipe.Output{Retry: recipe.Output_OUTPUT_RETRY_ALLOWED})
+				So(result.isTransFailure, ShouldBeFalse)
+				So(result.err, ShouldBeNil)
 			})
 		})
-		t.Run("Transient failure", func(t *ftt.Test) {
+		Convey("Transient failure", func() {
 			result := parseBuildResult(ctx, loadTestBuild("transient_failure"))
-			assert.Loosely(t, result.output, should.Resemble(&recipe.Output{}))
-			assert.Loosely(t, result.isTransFailure, should.BeTrue)
-			assert.That(t, result.err, should.Equal[*validation.Error](nil))
+			So(result.output, ShouldResembleProto, &recipe.Output{})
+			So(result.isTransFailure, ShouldBeTrue)
+			So(result.err, ShouldBeNil)
 		})
-		t.Run("No properties", func(t *ftt.Test) {
+		Convey("No properties", func() {
 			result := parseBuildResult(ctx, loadTestBuild("no_props"))
-			assert.Loosely(t, result.output, should.BeNil)
-			assert.Loosely(t, result.isTransFailure, should.BeFalse)
-			assert.That(t, result.err, should.Equal[*validation.Error](nil))
+			So(result.output, ShouldBeNil)
+			So(result.isTransFailure, ShouldBeFalse)
+			So(result.err, ShouldBeNil)
 		})
-		t.Run("Bad data", func(t *ftt.Test) {
+		Convey("Bad data", func() {
 			result := parseBuildResult(ctx, loadTestBuild("bad_data"))
-			assert.Loosely(t, result.output, should.Resemble(&recipe.Output{}))
-			assert.Loosely(t, result.isTransFailure, should.BeFalse)
-			assert.Loosely(t, result.err.Errors, should.HaveLength(2))
+			So(result.output, ShouldResembleProto, &recipe.Output{})
+			So(result.isTransFailure, ShouldBeFalse)
+			So(result.err.Errors, ShouldHaveLength, 2)
 		})
 	})
 }

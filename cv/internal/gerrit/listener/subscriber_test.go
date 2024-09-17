@@ -26,11 +26,10 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 type testProcessor struct {
@@ -41,40 +40,36 @@ func (p *testProcessor) process(ctx context.Context, m *pubsub.Message) error {
 	return p.handler(ctx, m)
 }
 
-func mockPubSub(t testing.TB, ctx context.Context) (*pubsub.Client, func()) {
-	t.Helper()
-
+func mockPubSub(ctx context.Context) (*pubsub.Client, func()) {
 	srv := pstest.NewServer()
 	client, err := pubsub.NewClient(ctx, "luci-change-verifier",
 		option.WithEndpoint(srv.Addr),
 		option.WithoutAuthentication(),
 		option.WithGRPCDialOption(grpc.WithTransportCredentials(insecure.NewCredentials())),
 	)
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	So(err, ShouldBeNil)
 	return client, func() {
 		_ = client.Close()
 		_ = srv.Close()
 	}
 }
 
-func mockTopicSub(t testing.TB, ctx context.Context, client *pubsub.Client, topicID, subID string) *pubsub.Topic {
-	t.Helper()
-
+func mockTopicSub(ctx context.Context, client *pubsub.Client, topicID, subID string) *pubsub.Topic {
 	topic, err := client.CreateTopic(ctx, topicID)
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	So(err, ShouldBeNil)
 	_, err = client.CreateSubscription(ctx, subID, pubsub.SubscriptionConfig{Topic: topic})
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	So(err, ShouldBeNil)
 	return topic
 }
 
 func TestSubscriber(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("Subscriber", t, func(t *ftt.Test) {
+	Convey("Subscriber", t, func() {
 		ctx := context.Background()
-		client, closeFn := mockPubSub(t, ctx)
+		client, closeFn := mockPubSub(ctx)
 		defer closeFn()
-		topic := mockTopicSub(t, ctx, client, "topic_1", "sub_id_1")
+		topic := mockTopicSub(ctx, client, "topic_1", "sub_id_1")
 		ch := make(chan struct{})
 		sber := &subscriber{
 			sub: client.Subscription("sub_id_1"),
@@ -84,14 +79,14 @@ func TestSubscriber(t *testing.T) {
 			}},
 		}
 
-		t.Run("starts", func(t *ftt.Test) {
-			assert.Loosely(t, sber.isStopped(), should.BeTrue)
-			assert.Loosely(t, sber.start(ctx), should.BeNil)
-			assert.Loosely(t, sber.isStopped(), should.BeFalse)
+		Convey("starts", func() {
+			So(sber.isStopped(), ShouldBeTrue)
+			So(sber.start(ctx), ShouldBeNil)
+			So(sber.isStopped(), ShouldBeFalse)
 
 			// publish a sample message and wait until it gets processed.
 			_, err := topic.Publish(ctx, &pubsub.Message{}).Get(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			select {
 			case <-ch:
 			case <-time.After(10 * time.Second):
@@ -99,27 +94,27 @@ func TestSubscriber(t *testing.T) {
 			}
 		})
 
-		t.Run("fails", func(t *ftt.Test) {
-			t.Run("if subscription doesn't exist", func(t *ftt.Test) {
+		Convey("fails", func() {
+			Convey("if subscription doesn't exist", func() {
 				sber.sub = client.Subscription("sub_does_not_exist")
-				assert.Loosely(t, sber.start(ctx), should.ErrLike("doesn't exist"))
-				assert.Loosely(t, sber.isStopped(), should.BeTrue)
+				So(sber.start(ctx), ShouldErrLike, "doesn't exist")
+				So(sber.isStopped(), ShouldBeTrue)
 			})
 
-			t.Run("if called multiple times simultaneously", func(t *ftt.Test) {
-				assert.Loosely(t, sber.start(ctx), should.BeNil)
-				assert.Loosely(t, sber.start(ctx), should.ErrLike(
-					"cannot start again, while the subscriber is running"))
+			Convey("if called multiple times simultaneously", func() {
+				So(sber.start(ctx), ShouldBeNil)
+				So(sber.start(ctx), ShouldErrLike,
+					"cannot start again, while the subscriber is running")
 			})
 		})
 
-		t.Run("stops", func(t *ftt.Test) {
-			assert.Loosely(t, sber.isStopped(), should.BeTrue)
+		Convey("stops", func() {
+			So(sber.isStopped(), ShouldBeTrue)
 			sber.stop(ctx)
-			assert.Loosely(t, sber.start(ctx), should.BeNil)
-			assert.Loosely(t, sber.isStopped(), should.BeFalse)
+			So(sber.start(ctx), ShouldBeNil)
+			So(sber.isStopped(), ShouldBeFalse)
 			sber.stop(ctx)
-			assert.Loosely(t, sber.isStopped(), should.BeTrue)
+			So(sber.isStopped(), ShouldBeTrue)
 		})
 	})
 }
@@ -127,35 +122,35 @@ func TestSubscriber(t *testing.T) {
 func TestSameReceiveSettings(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("sameReceiveSettings", t, func(t *ftt.Test) {
+	Convey("sameReceiveSettings", t, func() {
 		ctx := context.Background()
-		client, closeFn := mockPubSub(t, ctx)
+		client, closeFn := mockPubSub(ctx)
 		defer closeFn()
 		cfgs := &listenerpb.Settings_ReceiveSettings{}
 		sber := &subscriber{sub: client.Subscription("sub_id_1")}
 		sber.sub.ReceiveSettings.NumGoroutines = defaultNumGoroutines
 		sber.sub.ReceiveSettings.MaxOutstandingMessages = defaultMaxOutstandingMessages
 
-		t.Run("NumGoroutines", func(t *ftt.Test) {
-			t.Run("if 0, should be the default", func(t *ftt.Test) {
+		Convey("NumGoroutines", func() {
+			Convey("if 0, should be the default", func() {
 				cfgs.NumGoroutines = 0
-				assert.Loosely(t, sber.sameReceiveSettings(ctx, cfgs), should.BeTrue)
+				So(sber.sameReceiveSettings(ctx, cfgs), ShouldBeTrue)
 
 			})
-			t.Run("if != 0, should be different", func(t *ftt.Test) {
+			Convey("if != 0, should be different", func() {
 				cfgs.NumGoroutines = 1
-				assert.Loosely(t, sber.sameReceiveSettings(ctx, cfgs), should.BeFalse)
+				So(sber.sameReceiveSettings(ctx, cfgs), ShouldBeFalse)
 			})
 		})
-		t.Run("MaxOutstandingMessages", func(t *ftt.Test) {
-			t.Run("if 0, should be the default", func(t *ftt.Test) {
+		Convey("MaxOutstandingMessages", func() {
+			Convey("if 0, should be the default", func() {
 				cfgs.MaxOutstandingMessages = 0
-				assert.Loosely(t, sber.sameReceiveSettings(ctx, cfgs), should.BeTrue)
+				So(sber.sameReceiveSettings(ctx, cfgs), ShouldBeTrue)
 
 			})
-			t.Run("if != 0, should be different", func(t *ftt.Test) {
+			Convey("if != 0, should be different", func() {
 				cfgs.MaxOutstandingMessages = 1
-				assert.Loosely(t, sber.sameReceiveSettings(ctx, cfgs), should.BeFalse)
+				So(sber.sameReceiveSettings(ctx, cfgs), ShouldBeFalse)
 			})
 		})
 	})

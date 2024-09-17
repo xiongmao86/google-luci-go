@@ -22,7 +22,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/common/clock"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -45,22 +44,14 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/submit"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/registry"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/check"
-	"go.chromium.org/luci/common/testing/truth/should"
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
-
-func init() {
-	registry.RegisterCmpOption(cmp.AllowUnexported(state.RunState{}))
-	registry.RegisterCmpOption(cmp.AllowUnexported(run.Run{}))
-}
 
 func TestOnReadyForSubmission(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("OnReadyForSubmission", t, func(t *ftt.Test) {
+	Convey("OnReadyForSubmission", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
@@ -90,8 +81,8 @@ func TestOnReadyForSubmission(t *testing.T) {
 		}
 		prjcfgtest.Create(ctx, rid.LUCIProject(), cg)
 		meta, err := prjcfg.GetLatestMeta(ctx, rid.LUCIProject())
-		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, meta.ConfigGroupIDs, should.HaveLength(1))
+		So(err, ShouldBeNil)
+		So(meta.ConfigGroupIDs, ShouldHaveLength, 1)
 		r.ConfigGroupID = meta.ConfigGroupIDs[0]
 
 		// 1 depends on 2
@@ -103,7 +94,7 @@ func TestOnReadyForSubmission(t *testing.T) {
 			2222, gf.PS(3),
 			gf.CQ(2, ct.Clock.Now().Add(-2*time.Minute), gf.U("user-100")),
 			gf.Updated(clock.Now(ctx).Add(-1*time.Minute)))
-		assert.Loosely(t, datastore.Put(ctx,
+		So(datastore.Put(ctx,
 			&run.RunCL{
 				ID:         1,
 				Run:        datastore.MakeKey(ctx, common.RunKind, string(rid)),
@@ -133,7 +124,7 @@ func TestOnReadyForSubmission(t *testing.T) {
 					},
 				},
 			},
-		), should.BeNil)
+		), ShouldBeNil)
 
 		rs := &state.RunState{Run: r}
 
@@ -145,15 +136,15 @@ func TestOnReadyForSubmission(t *testing.T) {
 			run.Status_CANCELLED,
 		}
 		for _, status := range statuses {
-			t.Run(fmt.Sprintf("Release submit queue when Run is %s", status), func(t *ftt.Test) {
-				assert.Loosely(t, datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+			Convey(fmt.Sprintf("Release submit queue when Run is %s", status), func() {
+				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 					waitlisted, err := submit.TryAcquire(ctx, deps.rm.NotifyReadyForSubmission, rs.ID, nil)
-					assert.Loosely(t, waitlisted, should.BeFalse)
+					So(waitlisted, ShouldBeFalse)
 					return err
-				}, nil), should.BeNil)
+				}, nil), ShouldBeNil)
 				rs.Status = status
 				res, err := h.OnReadyForSubmission(ctx, rs)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				expectedState := &state.RunState{
 					Run: rs.Run,
 					LogEntries: []*run.LogEntry{
@@ -165,30 +156,30 @@ func TestOnReadyForSubmission(t *testing.T) {
 						},
 					},
 				}
-				assert.Loosely(t, res.State, should.Match(expectedState))
-				assert.Loosely(t, res.SideEffectFn, should.BeNil)
-				assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-				assert.Loosely(t, res.PostProcessFn, should.BeNil)
+				So(res.State, cvtesting.SafeShouldResemble, expectedState)
+				So(res.SideEffectFn, ShouldBeNil)
+				So(res.PreserveEvents, ShouldBeFalse)
+				So(res.PostProcessFn, ShouldBeNil)
 				current, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, rs.ID)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, current, should.BeEmpty)
-				assert.Loosely(t, waitlist, should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(current, ShouldBeEmpty)
+				So(waitlist, ShouldBeEmpty)
 			})
 		}
 
-		t.Run("No-Op when status is SUBMITTING", func(t *ftt.Test) {
+		Convey("No-Op when status is SUBMITTING", func() {
 			rs.Status = run.Status_SUBMITTING
 			res, err := h.OnReadyForSubmission(ctx, rs)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State, should.Equal(rs))
-			assert.Loosely(t, res.SideEffectFn, should.BeNil)
-			assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-			assert.Loosely(t, res.PostProcessFn, should.BeNil)
+			So(err, ShouldBeNil)
+			So(res.State, ShouldEqual, rs)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+			So(res.PostProcessFn, ShouldBeNil)
 		})
 
-		t.Run("Do not submit if parent Run is not done yet.", func(t *ftt.Test) {
+		Convey("Do not submit if parent Run is not done yet.", func() {
 			const parentRun = common.RunID("parent/1-cow")
-			assert.Loosely(t, datastore.Put(ctx,
+			So(datastore.Put(ctx,
 				&run.Run{
 					ID:     parentRun,
 					Status: run.Status_RUNNING,
@@ -199,109 +190,109 @@ func TestOnReadyForSubmission(t *testing.T) {
 					Run:        datastore.MakeKey(ctx, common.RunKind, string(parentRun)),
 					ExternalID: "gerrit/foo-review.googlesource.com/111",
 				},
-			), should.BeNil)
+			), ShouldBeNil)
 			rs.Status = run.Status_WAITING_FOR_SUBMISSION
 			rs.DepRuns = common.RunIDs{parentRun}
 			res, err := h.OnReadyForSubmission(ctx, rs)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.LogEntries, should.HaveLength(1))
-			assert.Loosely(t, res.SideEffectFn, should.BeNil)
-			assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-			assert.Loosely(t, res.PostProcessFn, should.BeNil)
+			So(err, ShouldBeNil)
+			So(res.State.LogEntries, ShouldHaveLength, 1)
+			So(res.SideEffectFn, ShouldBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+			So(res.PostProcessFn, ShouldBeNil)
 		})
 
 		for _, status := range []run.Status{run.Status_RUNNING, run.Status_WAITING_FOR_SUBMISSION} {
 			now := ct.Clock.Now().UTC()
 			ctx = context.WithValue(ctx, &fakeTaskIDKey, "task-foo")
-			t.Run(fmt.Sprintf("When status is %s", status), func(t *ftt.Test) {
+			Convey(fmt.Sprintf("When status is %s", status), func() {
 				rs.Status = status
-				t.Run("Mark submitting if Submit Queue is acquired and tree is open", func(t *ftt.Test) {
+				Convey("Mark submitting if Submit Queue is acquired and tree is open", func() {
 					res, err := h.OnReadyForSubmission(ctx, rs)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.State.Status, should.Equal(run.Status_SUBMITTING))
-					assert.Loosely(t, res.State.Submission, should.Resemble(&run.Submission{
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_SUBMITTING)
+					So(res.State.Submission, ShouldResembleProto, &run.Submission{
 						Deadline:          timestamppb.New(now.Add(defaultSubmissionDuration)),
 						Cls:               []int64{2, 1}, // in submission order
 						TaskId:            "task-foo",
 						TreeOpen:          true,
 						LastTreeCheckTime: timestamppb.New(now),
-					}))
-					assert.Loosely(t, res.State.SubmissionScheduled, should.BeTrue)
-					assert.Loosely(t, res.SideEffectFn, should.BeNil)
-					assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-					assert.Loosely(t, res.PostProcessFn, should.NotBeNil)
-					assert.Loosely(t, submit.MustCurrentRun(ctx, lProject), should.Equal(rid))
-					runtest.AssertReceivedReadyForSubmission(t, ctx, rid, now.Add(10*time.Second))
-					assert.Loosely(t, res.State.LogEntries, should.HaveLength(2))
-					assert.Loosely(t, res.State.LogEntries[0].Kind, should.HaveType[*run.LogEntry_AcquiredSubmitQueue_])
-					assert.Loosely(t, res.State.LogEntries[1].Kind.(*run.LogEntry_TreeChecked_).TreeChecked.Open, should.BeTrue)
+					})
+					So(res.State.SubmissionScheduled, ShouldBeTrue)
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+					So(res.PostProcessFn, ShouldNotBeNil)
+					So(submit.MustCurrentRun(ctx, lProject), ShouldEqual, rid)
+					runtest.AssertReceivedReadyForSubmission(ctx, rid, now.Add(10*time.Second))
+					So(res.State.LogEntries, ShouldHaveLength, 2)
+					So(res.State.LogEntries[0].Kind, ShouldHaveSameTypeAs, &run.LogEntry_AcquiredSubmitQueue_{})
+					So(res.State.LogEntries[1].Kind.(*run.LogEntry_TreeChecked_).TreeChecked.Open, ShouldBeTrue)
 					// SubmitQueue not yet released.
 				})
 
-				t.Run("Add Run to waitlist when Submit Queue is occupied", func(t *ftt.Test) {
+				Convey("Add Run to waitlist when Submit Queue is occupied", func() {
 					// another run has taken the current slot
 					anotherRunID := common.MakeRunID(lProject, now, 1, []byte("cafecafe"))
-					assert.Loosely(t, datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+					So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 						_, err := submit.TryAcquire(ctx, deps.rm.NotifyReadyForSubmission, anotherRunID, nil)
-						assert.Loosely(t, err, should.BeNil)
+						So(err, ShouldBeNil)
 						return nil
-					}, nil), should.BeNil)
-					assert.Loosely(t, submit.MustCurrentRun(ctx, lProject), should.Equal(anotherRunID))
+					}, nil), ShouldBeNil)
+					So(submit.MustCurrentRun(ctx, lProject), ShouldEqual, anotherRunID)
 					res, err := h.OnReadyForSubmission(ctx, rs)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.State.Status, should.Equal(run.Status_WAITING_FOR_SUBMISSION))
-					assert.Loosely(t, res.SideEffectFn, should.BeNil)
-					assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-					assert.Loosely(t, res.PostProcessFn, should.BeNil)
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_WAITING_FOR_SUBMISSION)
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+					So(res.PostProcessFn, ShouldBeNil)
 					_, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, rid)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, waitlist.Index(rid), should.BeZero)
-					assert.Loosely(t, res.State.LogEntries, should.HaveLength(1))
-					assert.Loosely(t, res.State.LogEntries[0].Kind, should.HaveType[*run.LogEntry_Waitlisted_])
+					So(err, ShouldBeNil)
+					So(waitlist.Index(rid), ShouldEqual, 0)
+					So(res.State.LogEntries, ShouldHaveLength, 1)
+					So(res.State.LogEntries[0].Kind, ShouldHaveSameTypeAs, &run.LogEntry_Waitlisted_{})
 				})
 
-				t.Run("Revisit after 1 mintues if tree is closed", func(t *ftt.Test) {
+				Convey("Revisit after 1 mintues if tree is closed", func() {
 					ct.TreeFake.ModifyState(ctx, tree.Closed)
 					res, err := h.OnReadyForSubmission(ctx, rs)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.State.Status, should.Equal(run.Status_WAITING_FOR_SUBMISSION))
-					assert.Loosely(t, res.State.Submission, should.Resemble(&run.Submission{
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_WAITING_FOR_SUBMISSION)
+					So(res.State.Submission, ShouldResembleProto, &run.Submission{
 						TreeOpen:          false,
 						LastTreeCheckTime: timestamppb.New(now),
-					}))
-					assert.Loosely(t, res.SideEffectFn, should.BeNil)
-					assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-					assert.Loosely(t, res.PostProcessFn, should.BeNil)
-					runtest.AssertReceivedPoke(t, ctx, rid, now.Add(1*time.Minute))
+					})
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+					So(res.PostProcessFn, ShouldBeNil)
+					runtest.AssertReceivedPoke(ctx, rid, now.Add(1*time.Minute))
 					// The Run must not occupy the Submit Queue
-					assert.Loosely(t, submit.MustCurrentRun(ctx, lProject), should.NotEqual(rid))
-					assert.Loosely(t, res.State.LogEntries, should.HaveLength(3))
-					assert.Loosely(t, res.State.LogEntries[0].Kind, should.HaveType[*run.LogEntry_AcquiredSubmitQueue_])
-					assert.Loosely(t, res.State.LogEntries[1].Kind, should.HaveType[*run.LogEntry_TreeChecked_])
-					assert.Loosely(t, res.State.LogEntries[2].Kind, should.HaveType[*run.LogEntry_ReleasedSubmitQueue_])
-					assert.Loosely(t, res.State.LogEntries[1].Kind.(*run.LogEntry_TreeChecked_).TreeChecked.Open, should.BeFalse)
+					So(submit.MustCurrentRun(ctx, lProject), ShouldNotEqual, rid)
+					So(res.State.LogEntries, ShouldHaveLength, 3)
+					So(res.State.LogEntries[0].Kind, ShouldHaveSameTypeAs, &run.LogEntry_AcquiredSubmitQueue_{})
+					So(res.State.LogEntries[1].Kind, ShouldHaveSameTypeAs, &run.LogEntry_TreeChecked_{})
+					So(res.State.LogEntries[2].Kind, ShouldHaveSameTypeAs, &run.LogEntry_ReleasedSubmitQueue_{})
+					So(res.State.LogEntries[1].Kind.(*run.LogEntry_TreeChecked_).TreeChecked.Open, ShouldBeFalse)
 				})
 
-				t.Run("Set TreeErrorSince on first failure", func(t *ftt.Test) {
+				Convey("Set TreeErrorSince on first failure", func() {
 					ct.TreeFake.ModifyState(ctx, tree.StateUnknown)
 					ct.TreeFake.InjectErr(fmt.Errorf("error while fetching tree status"))
 					res, err := h.OnReadyForSubmission(ctx, rs)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.State.Status, should.Equal(run.Status_WAITING_FOR_SUBMISSION))
-					assert.Loosely(t, res.State.Submission, should.Resemble(&run.Submission{
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_WAITING_FOR_SUBMISSION)
+					So(res.State.Submission, ShouldResembleProto, &run.Submission{
 						TreeOpen:          false,
 						LastTreeCheckTime: timestamppb.New(now),
 						TreeErrorSince:    timestamppb.New(now),
-					}))
-					assert.Loosely(t, res.SideEffectFn, should.BeNil)
-					assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-					assert.Loosely(t, res.PostProcessFn, should.BeNil)
-					runtest.AssertReceivedPoke(t, ctx, rid, now.Add(1*time.Minute))
+					})
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+					So(res.PostProcessFn, ShouldBeNil)
+					runtest.AssertReceivedPoke(ctx, rid, now.Add(1*time.Minute))
 					// The Run must not occupy the Submit Queue
-					assert.Loosely(t, submit.MustCurrentRun(ctx, lProject), should.NotEqual(rid))
-					assert.Loosely(t, res.State.LogEntries, should.HaveLength(2))
-					assert.Loosely(t, res.State.LogEntries[0].Kind, should.HaveType[*run.LogEntry_AcquiredSubmitQueue_])
-					assert.Loosely(t, res.State.LogEntries[1].Kind, should.HaveType[*run.LogEntry_ReleasedSubmitQueue_])
+					So(submit.MustCurrentRun(ctx, lProject), ShouldNotEqual, rid)
+					So(res.State.LogEntries, ShouldHaveLength, 2)
+					So(res.State.LogEntries[0].Kind, ShouldHaveSameTypeAs, &run.LogEntry_AcquiredSubmitQueue_{})
+					So(res.State.LogEntries[1].Kind, ShouldHaveSameTypeAs, &run.LogEntry_ReleasedSubmitQueue_{})
 				})
 			})
 		}
@@ -311,7 +302,7 @@ func TestOnReadyForSubmission(t *testing.T) {
 func TestOnSubmissionCompleted(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("OnSubmissionCompleted", t, func(t *ftt.Test) {
+	Convey("OnSubmissionCompleted", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
@@ -327,7 +318,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 			StartTime:  ct.Clock.Now().UTC().Add(-1 * time.Minute),
 			CLs:        runCLs,
 		}
-		assert.Loosely(t, datastore.Put(ctx, &r), should.BeNil)
+		So(datastore.Put(ctx, &r), ShouldBeNil)
 		cg := &cfgpb.Config{
 			ConfigGroups: []*cfgpb.ConfigGroup{
 				{Name: "main"},
@@ -335,8 +326,8 @@ func TestOnSubmissionCompleted(t *testing.T) {
 		}
 		prjcfgtest.Create(ctx, rid.LUCIProject(), cg)
 		meta, err := prjcfg.GetLatestMeta(ctx, rid.LUCIProject())
-		assert.Loosely(t, err, should.BeNil)
-		assert.Loosely(t, meta.ConfigGroupIDs, should.HaveLength(1))
+		So(err, ShouldBeNil)
+		So(meta.ConfigGroupIDs, ShouldHaveLength, 1)
 		r.ConfigGroupID = meta.ConfigGroupIDs[0]
 
 		genCL := func(clid common.CLID, change int, deps ...common.CLID) (*gerritpb.ChangeInfo, *changelist.CL, *run.RunCL) {
@@ -347,12 +338,12 @@ func TestOnSubmissionCompleted(t *testing.T) {
 				gf.CQ(2, ct.Clock.Now().Add(-2*time.Minute), gf.U("user-100")),
 				gf.Updated(clock.Now(ctx).Add(-1*time.Minute)))
 			triggers := trigger.Find(&trigger.FindInput{ChangeInfo: ci, ConfigGroup: cg.ConfigGroups[0]})
-			assert.Loosely(t, triggers.GetCqVoteTrigger(), should.Resemble(&run.Trigger{
+			So(triggers.GetCqVoteTrigger(), ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(ct.Clock.Now().Add(-2 * time.Minute)),
 				Mode:            string(run.FullRun),
 				Email:           "user-100@example.com",
 				GerritAccountId: 100,
-			}))
+			})
 			cl := &changelist.CL{
 				ID:         clid,
 				ExternalID: changelist.MustGobID(gHost, ci.GetNumber()),
@@ -403,7 +394,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 
 		ci1, cl1, runCL1 := genCL(1, 1111, 2)
 		ci2, cl2, runCL2 := genCL(2, 2222)
-		assert.Loosely(t, datastore.Put(ctx, cl1, cl2, runCL1, runCL2), should.BeNil)
+		So(datastore.Put(ctx, cl1, cl2, runCL1, runCL2), ShouldBeNil)
 
 		ct.GFake.CreateChange(&gf.Change{
 			Host: gHost,
@@ -426,15 +417,15 @@ func TestOnSubmissionCompleted(t *testing.T) {
 			run.Status_CANCELLED,
 		}
 		for _, status := range statuses {
-			t.Run(fmt.Sprintf("Release submit queue when Run is %s", status), func(t *ftt.Test) {
-				assert.Loosely(t, datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+			Convey(fmt.Sprintf("Release submit queue when Run is %s", status), func() {
+				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 					waitlisted, err := submit.TryAcquire(ctx, deps.rm.NotifyReadyForSubmission, rs.ID, nil)
-					assert.Loosely(t, waitlisted, should.BeFalse)
+					So(waitlisted, ShouldBeFalse)
 					return err
-				}, nil), should.BeNil)
+				}, nil), ShouldBeNil)
 				rs.Status = status
 				res, err := h.OnSubmissionCompleted(ctx, rs, nil)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				expectedState := &state.RunState{
 					Run: rs.Run,
 					LogEntries: []*run.LogEntry{
@@ -446,29 +437,29 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						},
 					},
 				}
-				assert.Loosely(t, res.State, should.Match(expectedState))
-				assert.Loosely(t, res.SideEffectFn, should.BeNil)
-				assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-				assert.Loosely(t, res.PostProcessFn, should.BeNil)
+				So(res.State, cvtesting.SafeShouldResemble, expectedState)
+				So(res.SideEffectFn, ShouldBeNil)
+				So(res.PreserveEvents, ShouldBeFalse)
+				So(res.PostProcessFn, ShouldBeNil)
 				current, waitlist, err := submit.LoadCurrentAndWaitlist(ctx, rs.ID)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, current, should.BeEmpty)
-				assert.Loosely(t, waitlist, should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(current, ShouldBeEmpty)
+				So(waitlist, ShouldBeEmpty)
 			})
 		}
 
 		ctx = context.WithValue(ctx, &fakeTaskIDKey, "task-foo")
-		t.Run("Succeeded", func(t *ftt.Test) {
+		Convey("Succeeded", func() {
 			sc := &eventpb.SubmissionCompleted{
 				Result: eventpb.SubmissionResult_SUCCEEDED,
 			}
 			res, err := h.OnSubmissionCompleted(ctx, rs, sc)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Status, should.Equal(run.Status_SUCCEEDED))
-			assert.Loosely(t, res.State.EndTime, should.Match(ct.Clock.Now().UTC()))
-			assert.Loosely(t, res.SideEffectFn, should.NotBeNil)
-			assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-			assert.Loosely(t, res.PostProcessFn, should.BeNil)
+			So(err, ShouldBeNil)
+			So(res.State.Status, ShouldEqual, run.Status_SUCCEEDED)
+			So(res.State.EndTime, ShouldEqual, ct.Clock.Now().UTC())
+			So(res.SideEffectFn, ShouldNotBeNil)
+			So(res.PreserveEvents, ShouldBeFalse)
+			So(res.PostProcessFn, ShouldBeNil)
 		})
 
 		selfSetReviewRequests := func() (ret []*gerritpb.SetReviewRequest) {
@@ -486,9 +477,9 @@ func TestOnSubmissionCompleted(t *testing.T) {
 			return
 		}
 		assertNotify := func(req *gerritpb.SetReviewRequest, accts ...int64) {
-			assert.Loosely(t, req, should.NotBeNil)
-			assert.Loosely(t, req.GetNotify(), should.Equal(gerritpb.Notify_NOTIFY_NONE))
-			assert.Loosely(t, req.GetNotifyDetails(), should.Resemble(&gerritpb.NotifyDetails{
+			So(req, ShouldNotBeNil)
+			So(req.GetNotify(), ShouldEqual, gerritpb.Notify_NOTIFY_NONE)
+			So(req.GetNotifyDetails(), ShouldResembleProto, &gerritpb.NotifyDetails{
 				Recipients: []*gerritpb.NotifyDetails_Recipient{
 					{
 						RecipientType: gerritpb.NotifyDetails_RECIPIENT_TYPE_TO,
@@ -497,10 +488,10 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						},
 					},
 				},
-			}))
+			})
 		}
 		assertAttentionSet := func(req *gerritpb.SetReviewRequest, reason string, accs ...int64) {
-			assert.Loosely(t, req, should.NotBeNil)
+			So(req, ShouldNotBeNil)
 			expected := []*gerritpb.AttentionSetInput{}
 			for _, a := range accs {
 				expected = append(
@@ -517,38 +508,38 @@ func TestOnSubmissionCompleted(t *testing.T) {
 				rhs, _ := strconv.Atoi(actual[j].User)
 				return lhs < rhs
 			})
-			assert.Loosely(t, actual, should.Resemble(expected))
+			So(actual, ShouldResembleProto, expected)
 		}
 
-		t.Run("Transient failure", func(t *ftt.Test) {
+		Convey("Transient failure", func() {
 			sc := &eventpb.SubmissionCompleted{
 				Result: eventpb.SubmissionResult_FAILED_TRANSIENT,
 			}
-			t.Run("When deadline is not exceeded", func(t *ftt.Test) {
+			Convey("When deadline is not exceeded", func() {
 				rs.Submission = &run.Submission{
 					Deadline: timestamppb.New(ct.Clock.Now().UTC().Add(10 * time.Minute)),
 				}
 
-				t.Run("Resume submission if TaskID matches", func(t *ftt.Test) {
+				Convey("Resume submission if TaskID matches", func() {
 					rs.Submission.TaskId = "task-foo" // same task ID as the current task
 					res, err := h.OnSubmissionCompleted(ctx, rs, sc)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.State.Status, should.Equal(run.Status_SUBMITTING))
-					assert.Loosely(t, res.State.Submission, should.Resemble(&run.Submission{
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_SUBMITTING)
+					So(res.State.Submission, ShouldResembleProto, &run.Submission{
 						Deadline: timestamppb.New(ct.Clock.Now().UTC().Add(10 * time.Minute)),
 						TaskId:   "task-foo",
-					})) // unchanged
-					assert.Loosely(t, res.State.SubmissionScheduled, should.BeTrue)
-					assert.Loosely(t, res.SideEffectFn, should.BeNil)
-					assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-					assert.Loosely(t, res.PostProcessFn, should.NotBeNil)
+					}) // unchanged
+					So(res.State.SubmissionScheduled, ShouldBeTrue)
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+					So(res.PostProcessFn, ShouldNotBeNil)
 				})
 
-				t.Run("Invoke RM at deadline if TaskID doesn't match", func(t *ftt.Test) {
+				Convey("Invoke RM at deadline if TaskID doesn't match", func() {
 					ctx, rmDispatcher := runtest.MockDispatch(ctx)
 					rs.Submission.TaskId = "another-task"
 					res, err := h.OnSubmissionCompleted(ctx, rs, sc)
-					assert.Loosely(t, err, should.BeNil)
+					So(err, ShouldBeNil)
 					expectedState := &state.RunState{
 						Run: rs.Run,
 						LogEntries: []*run.LogEntry{
@@ -562,43 +553,43 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							},
 						},
 					}
-					assert.Loosely(t, res.State, should.Match(expectedState))
-					assert.Loosely(t, res.SideEffectFn, should.BeNil)
-					assert.Loosely(t, res.PreserveEvents, should.BeTrue)
-					assert.Loosely(t, res.PostProcessFn, should.BeNil)
-					assert.Loosely(t, rmDispatcher.LatestETAof(string(rid)), should.HappenOnOrAfter(rs.Submission.Deadline.AsTime()))
+					So(res.State, cvtesting.SafeShouldResemble, expectedState)
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeTrue)
+					So(res.PostProcessFn, ShouldBeNil)
+					So(rmDispatcher.LatestETAof(string(rid)), ShouldHappenOnOrAfter, rs.Submission.Deadline.AsTime())
 				})
 			})
 
-			t.Run("When deadline is exceeded", func(t *ftt.Test) {
+			Convey("When deadline is exceeded", func() {
 				rs.Submission = &run.Submission{
 					Deadline: timestamppb.New(ct.Clock.Now().UTC().Add(-10 * time.Minute)),
 					TaskId:   "task-foo",
 				}
-				assert.Loosely(t, datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 					waitlisted, err := submit.TryAcquire(ctx, deps.rm.NotifyReadyForSubmission, rid, nil)
-					assert.Loosely(t, waitlisted, should.BeFalse)
+					So(waitlisted, ShouldBeFalse)
 					return err
-				}, nil), should.BeNil)
+				}, nil), ShouldBeNil)
 				runAndVerify := func(expectedMsgs []struct {
 					clid int64
 					msg  string
 				}) {
 					res, err := h.OnSubmissionCompleted(ctx, rs, sc)
-					assert.Loosely(t, err, should.BeNil)
-					assert.Loosely(t, res.State.Status, should.Equal(run.Status_SUBMITTING))
+					So(err, ShouldBeNil)
+					So(res.State.Status, ShouldEqual, run.Status_SUBMITTING)
 					for i, f := range sc.GetClFailures().GetFailures() {
-						assert.Loosely(t, res.State.Submission.GetFailedCls()[i], should.Equal(f.GetClid()))
+						So(res.State.Submission.GetFailedCls()[i], ShouldEqual, f.GetClid())
 					}
-					assert.Loosely(t, res.SideEffectFn, should.BeNil)
-					assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-					assert.Loosely(t, res.PostProcessFn, should.BeNil)
-					assert.Loosely(t, res.State.OngoingLongOps.GetOps(), should.HaveLength(1))
+					So(res.SideEffectFn, ShouldBeNil)
+					So(res.PreserveEvents, ShouldBeFalse)
+					So(res.PostProcessFn, ShouldBeNil)
+					So(res.State.OngoingLongOps.GetOps(), ShouldHaveLength, 1)
 					for i, f := range sc.GetClFailures().GetFailures() {
-						assert.Loosely(t, res.State.Submission.GetFailedCls()[i], should.Equal(f.GetClid()))
+						So(res.State.Submission.GetFailedCls()[i], ShouldEqual, f.GetClid())
 					}
 					for _, op := range res.State.OngoingLongOps.GetOps() {
-						assert.Loosely(t, op.GetResetTriggers(), should.NotBeNil)
+						So(op.GetResetTriggers(), ShouldNotBeNil)
 						expectedRequests := make([]*run.OngoingLongOps_Op_ResetTriggers_Request, len(expectedMsgs))
 						for i, expectedMsg := range expectedMsgs {
 							expectedRequests[i] = &run.OngoingLongOps_Op_ResetTriggers_Request{
@@ -615,16 +606,16 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								AddToAttentionReason: submissionFailureAttentionReason,
 							}
 						}
-						assert.Loosely(t, op.GetResetTriggers().GetRequests(), should.Resemble(expectedRequests))
-						assert.Loosely(t, op.GetResetTriggers().GetRunStatusIfSucceeded(), should.Equal(run.Status_FAILED))
+						So(op.GetResetTriggers().GetRequests(), ShouldResembleProto, expectedRequests)
+						So(op.GetResetTriggers().GetRunStatusIfSucceeded(), ShouldEqual, run.Status_FAILED)
 					}
-					assert.Loosely(t, submit.MustCurrentRun(ctx, lProject), should.NotEqual(rs.ID))
+					So(submit.MustCurrentRun(ctx, lProject), ShouldNotEqual, rs.ID)
 				}
 
-				t.Run("Single CL Run", func(t *ftt.Test) {
+				Convey("Single CL Run", func() {
 					rs.Submission.Cls = []int64{2}
-					t.Run("Not submitted", func(t *ftt.Test) {
-						t.Run("CL failure", func(t *ftt.Test) {
+					Convey("Not submitted", func() {
+						Convey("CL failure", func() {
 							sc.FailureReason = &eventpb.SubmissionCompleted_ClFailures{
 								ClFailures: &eventpb.SubmissionCompleted_CLSubmissionFailures{
 									Failures: []*eventpb.SubmissionCompleted_CLSubmissionFailure{
@@ -642,7 +633,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								},
 							})
 						})
-						t.Run("Unclassified failure", func(t *ftt.Test) {
+						Convey("Unclassified failure", func() {
 							runAndVerify([]struct {
 								clid int64
 								msg  string
@@ -654,31 +645,29 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							})
 						})
 					})
-					t.Run("Submitted", func(t *ftt.Test) {
+					Convey("Submitted", func() {
 						rs.Submission.SubmittedCls = []int64{2}
 						res, err := h.OnSubmissionCompleted(ctx, rs, sc)
-						assert.Loosely(t, err, should.BeNil)
-						assert.Loosely(t, res.State.Status, should.Equal(run.Status_SUCCEEDED))
-						assert.Loosely(t, res.State.EndTime, should.Match(ct.Clock.Now()))
+						So(err, ShouldBeNil)
+						So(res.State.Status, ShouldEqual, run.Status_SUCCEEDED)
+						So(res.State.EndTime, ShouldEqual, ct.Clock.Now())
 						for _, op := range res.State.OngoingLongOps.GetOps() {
 							if op.GetExecutePostAction() == nil {
-								if !check.Loosely(t, op.GetWork(), should.BeNil) {
-									t.Fatal("should not contain any long op other than post action")
-								}
+								SoMsg("should not contain any long op other than post action", op.GetWork(), ShouldBeNil)
 							}
 						}
-						assert.Loosely(t, res.SideEffectFn, should.NotBeNil)
-						assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-						assert.Loosely(t, res.PostProcessFn, should.BeNil)
-						assert.Loosely(t, ct.GFake.GetChange(gHost, int(ci2.GetNumber())).Info, should.Resemble(ci2)) // unchanged
-						assert.Loosely(t, submit.MustCurrentRun(ctx, lProject), should.NotEqual(rs.ID))
+						So(res.SideEffectFn, ShouldNotBeNil)
+						So(res.PreserveEvents, ShouldBeFalse)
+						So(res.PostProcessFn, ShouldBeNil)
+						So(ct.GFake.GetChange(gHost, int(ci2.GetNumber())).Info, ShouldResembleProto, ci2) // unchanged
+						So(submit.MustCurrentRun(ctx, lProject), ShouldNotEqual, rs.ID)
 					})
 				})
 
-				t.Run("Multi CLs Run", func(t *ftt.Test) {
+				Convey("Multi CLs Run", func() {
 					rs.Submission.Cls = []int64{2, 1}
-					t.Run("None of the CLs are submitted", func(t *ftt.Test) {
-						t.Run("CL failure", func(t *ftt.Test) {
+					Convey("None of the CLs are submitted", func() {
+						Convey("CL failure", func() {
 							sc.FailureReason = &eventpb.SubmissionCompleted_ClFailures{
 								ClFailures: &eventpb.SubmissionCompleted_CLSubmissionFailures{
 									Failures: []*eventpb.SubmissionCompleted_CLSubmissionFailure{
@@ -686,7 +675,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 									},
 								},
 							}
-							t.Run("With root CL", func(t *ftt.Test) {
+							Convey("With root CL", func() {
 								rs.RootCL = 1
 								runAndVerify([]struct {
 									clid int64
@@ -698,7 +687,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 									},
 								})
 							})
-							t.Run("Without root CL", func(t *ftt.Test) {
+							Convey("Without root CL", func() {
 								runAndVerify([]struct {
 									clid int64
 									msg  string
@@ -714,8 +703,8 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								})
 							})
 						})
-						t.Run("Unclassified failure", func(t *ftt.Test) {
-							t.Run("With root CL", func(t *ftt.Test) {
+						Convey("Unclassified failure", func() {
+							Convey("With root CL", func() {
 								rs.RootCL = 1
 								runAndVerify([]struct {
 									clid int64
@@ -727,7 +716,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 									},
 								})
 							})
-							t.Run("Without root CL", func(t *ftt.Test) {
+							Convey("Without root CL", func() {
 								runAndVerify([]struct {
 									clid int64
 									msg  string
@@ -745,14 +734,14 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						})
 					})
 
-					t.Run("CLs partially submitted", func(t *ftt.Test) {
+					Convey("CLs partially submitted", func() {
 						rs.Submission.SubmittedCls = []int64{2}
 						ct.GFake.MutateChange(gHost, int(ci2.GetNumber()), func(c *gf.Change) {
 							gf.PS(int(ci2.GetRevisions()[ci2.GetCurrentRevision()].GetNumber()) + 1)(c.Info)
 							gf.Status(gerritpb.ChangeStatus_MERGED)(c.Info)
 						})
 
-						t.Run("CL failure", func(t *ftt.Test) {
+						Convey("CL failure", func() {
 							sc.FailureReason = &eventpb.SubmissionCompleted_ClFailures{
 								ClFailures: &eventpb.SubmissionCompleted_CLSubmissionFailures{
 									Failures: []*eventpb.SubmissionCompleted_CLSubmissionFailure{
@@ -760,7 +749,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 									},
 								},
 							}
-							t.Run("With root CL", func(t *ftt.Test) {
+							Convey("With root CL", func() {
 								rs.RootCL = 1
 								runAndVerify([]struct {
 									clid int64
@@ -773,9 +762,9 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								})
 								// Not posting message to any other CLs at all.
 								reqs := selfSetReviewRequests()
-								assert.Loosely(t, reqs, should.BeEmpty)
+								So(reqs, ShouldBeEmpty)
 							})
-							t.Run("Without root CL", func(t *ftt.Test) {
+							Convey("Without root CL", func() {
 								runAndVerify([]struct {
 									clid int64
 									msg  string
@@ -788,15 +777,15 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								// Verify posting message to the submitted CL about the failure
 								// on the dependent CLs
 								reqs := selfSetReviewRequests()
-								assert.Loosely(t, reqs, should.HaveLength(1))
-								assert.Loosely(t, reqs[0].GetNumber(), should.Equal(ci2.GetNumber()))
+								So(reqs, ShouldHaveLength, 1)
+								So(reqs[0].GetNumber(), ShouldEqual, ci2.GetNumber())
 								assertNotify(reqs[0], 99, 100, 101)
 								assertAttentionSet(reqs[0], "failed to submit dependent CLs", 99, 100, 101)
-								assert.Loosely(t, reqs[0].Message, should.ContainSubstring("This CL is submitted. However, submission has failed for the following CL(s) which depend on this CL."))
+								So(reqs[0].Message, ShouldContainSubstring, "This CL is submitted. However, submission has failed for the following CL(s) which depend on this CL.")
 							})
 						})
-						t.Run("Unclassified failure", func(t *ftt.Test) {
-							t.Run("With root CL", func(t *ftt.Test) {
+						Convey("Unclassified failure", func() {
+							Convey("With root CL", func() {
 								rs.RootCL = 1
 								runAndVerify([]struct {
 									clid int64
@@ -808,7 +797,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 									},
 								})
 							})
-							t.Run("Without root CL", func(t *ftt.Test) {
+							Convey("Without root CL", func() {
 								runAndVerify([]struct {
 									clid int64
 									msg  string
@@ -823,22 +812,22 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						})
 					})
 
-					t.Run("CLs fully submitted", func(t *ftt.Test) {
+					Convey("CLs fully submitted", func() {
 						rs.Submission.SubmittedCls = []int64{2, 1}
 						res, err := h.OnSubmissionCompleted(ctx, rs, sc)
-						assert.Loosely(t, err, should.BeNil)
-						assert.Loosely(t, res.State.Status, should.Equal(run.Status_SUCCEEDED))
-						assert.Loosely(t, res.State.EndTime, should.Match(ct.Clock.Now()))
-						assert.Loosely(t, res.SideEffectFn, should.NotBeNil)
-						assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-						assert.Loosely(t, res.PostProcessFn, should.BeNil)
-						assert.Loosely(t, submit.MustCurrentRun(ctx, lProject), should.NotEqual(rs.ID))
+						So(err, ShouldBeNil)
+						So(res.State.Status, ShouldEqual, run.Status_SUCCEEDED)
+						So(res.State.EndTime, ShouldEqual, ct.Clock.Now())
+						So(res.SideEffectFn, ShouldNotBeNil)
+						So(res.PreserveEvents, ShouldBeFalse)
+						So(res.PostProcessFn, ShouldBeNil)
+						So(submit.MustCurrentRun(ctx, lProject), ShouldNotEqual, rs.ID)
 					})
 				})
 			})
 		})
 
-		t.Run("Permanent failure", func(t *ftt.Test) {
+		Convey("Permanent failure", func() {
 			sc := &eventpb.SubmissionCompleted{
 				Result: eventpb.SubmissionResult_FAILED_PERMANENT,
 			}
@@ -851,20 +840,20 @@ func TestOnSubmissionCompleted(t *testing.T) {
 				msg  string
 			}) {
 				res, err := h.OnSubmissionCompleted(ctx, rs, sc)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, res.State.Status, should.Equal(run.Status_SUBMITTING))
+				So(err, ShouldBeNil)
+				So(res.State.Status, ShouldEqual, run.Status_SUBMITTING)
 				for i, f := range sc.GetClFailures().GetFailures() {
-					assert.Loosely(t, res.State.Submission.GetFailedCls()[i], should.Equal(f.GetClid()))
+					So(res.State.Submission.GetFailedCls()[i], ShouldEqual, f.GetClid())
 				}
-				assert.Loosely(t, res.SideEffectFn, should.BeNil)
-				assert.Loosely(t, res.PreserveEvents, should.BeFalse)
-				assert.Loosely(t, res.PostProcessFn, should.BeNil)
-				assert.Loosely(t, res.State.OngoingLongOps.GetOps(), should.HaveLength(1))
+				So(res.SideEffectFn, ShouldBeNil)
+				So(res.PreserveEvents, ShouldBeFalse)
+				So(res.PostProcessFn, ShouldBeNil)
+				So(res.State.OngoingLongOps.GetOps(), ShouldHaveLength, 1)
 				for i, f := range sc.GetClFailures().GetFailures() {
-					assert.Loosely(t, res.State.Submission.GetFailedCls()[i], should.Equal(f.GetClid()))
+					So(res.State.Submission.GetFailedCls()[i], ShouldEqual, f.GetClid())
 				}
 				for _, op := range res.State.OngoingLongOps.GetOps() {
-					assert.Loosely(t, op.GetResetTriggers(), should.NotBeNil)
+					So(op.GetResetTriggers(), ShouldNotBeNil)
 					expectedRequests := make([]*run.OngoingLongOps_Op_ResetTriggers_Request, len(expectedMsgs))
 					for i, expectedMsg := range expectedMsgs {
 						expectedRequests[i] = &run.OngoingLongOps_Op_ResetTriggers_Request{
@@ -881,14 +870,14 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							AddToAttentionReason: submissionFailureAttentionReason,
 						}
 					}
-					assert.Loosely(t, op.GetResetTriggers().GetRequests(), should.Resemble(expectedRequests))
-					assert.Loosely(t, op.GetResetTriggers().GetRunStatusIfSucceeded(), should.Equal(run.Status_FAILED))
+					So(op.GetResetTriggers().GetRequests(), ShouldResembleProto, expectedRequests)
+					So(op.GetResetTriggers().GetRunStatusIfSucceeded(), ShouldEqual, run.Status_FAILED)
 				}
 			}
 
-			t.Run("Single CL Run", func(t *ftt.Test) {
+			Convey("Single CL Run", func() {
 				rs.Submission.Cls = []int64{2}
-				t.Run("CL Submission failure", func(t *ftt.Test) {
+				Convey("CL Submission failure", func() {
 					sc.FailureReason = &eventpb.SubmissionCompleted_ClFailures{
 						ClFailures: &eventpb.SubmissionCompleted_CLSubmissionFailures{
 							Failures: []*eventpb.SubmissionCompleted_CLSubmissionFailure{
@@ -910,7 +899,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 					})
 				})
 
-				t.Run("Unclassified failure", func(t *ftt.Test) {
+				Convey("Unclassified failure", func() {
 					runAndVerify([]struct {
 						clid int64
 						msg  string
@@ -923,10 +912,10 @@ func TestOnSubmissionCompleted(t *testing.T) {
 				})
 			})
 
-			t.Run("Multi CLs Run", func(t *ftt.Test) {
+			Convey("Multi CLs Run", func() {
 				rs.Submission.Cls = []int64{2, 1}
-				t.Run("None of the CLs are submitted", func(t *ftt.Test) {
-					t.Run("CL Submission failure", func(t *ftt.Test) {
+				Convey("None of the CLs are submitted", func() {
+					Convey("CL Submission failure", func() {
 						sc.FailureReason = &eventpb.SubmissionCompleted_ClFailures{
 							ClFailures: &eventpb.SubmissionCompleted_CLSubmissionFailures{
 								Failures: []*eventpb.SubmissionCompleted_CLSubmissionFailure{
@@ -937,7 +926,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								},
 							},
 						}
-						t.Run("With root CL", func(t *ftt.Test) {
+						Convey("With root CL", func() {
 							rs.RootCL = 1
 							runAndVerify([]struct {
 								clid int64
@@ -949,7 +938,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								},
 							})
 						})
-						t.Run("Without root CL", func(t *ftt.Test) {
+						Convey("Without root CL", func() {
 							runAndVerify([]struct {
 								clid int64
 								msg  string
@@ -966,8 +955,8 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						})
 					})
 
-					t.Run("Unclassified failure", func(t *ftt.Test) {
-						t.Run("With root CL", func(t *ftt.Test) {
+					Convey("Unclassified failure", func() {
+						Convey("With root CL", func() {
 							rs.RootCL = 1
 							runAndVerify([]struct {
 								clid int64
@@ -979,7 +968,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 								},
 							})
 						})
-						t.Run("Without root CL", func(t *ftt.Test) {
+						Convey("Without root CL", func() {
 							runAndVerify([]struct {
 								clid int64
 								msg  string
@@ -997,14 +986,14 @@ func TestOnSubmissionCompleted(t *testing.T) {
 					})
 				})
 
-				t.Run("CLs partially submitted", func(t *ftt.Test) {
+				Convey("CLs partially submitted", func() {
 					rs.Submission.SubmittedCls = []int64{2}
 					ct.GFake.MutateChange(gHost, int(ci2.GetNumber()), func(c *gf.Change) {
 						gf.PS(int(ci2.GetRevisions()[ci2.GetCurrentRevision()].GetNumber()) + 1)(c.Info)
 						gf.Status(gerritpb.ChangeStatus_MERGED)(c.Info)
 					})
 
-					t.Run("CL Submission failure", func(t *ftt.Test) {
+					Convey("CL Submission failure", func() {
 						sc.FailureReason = &eventpb.SubmissionCompleted_ClFailures{
 							ClFailures: &eventpb.SubmissionCompleted_CLSubmissionFailures{
 								Failures: []*eventpb.SubmissionCompleted_CLSubmissionFailure{
@@ -1028,14 +1017,14 @@ func TestOnSubmissionCompleted(t *testing.T) {
 						// Verify posting message to the submitted CL about the failure
 						// on the dependent CLs
 						reqs := selfSetReviewRequests()
-						assert.Loosely(t, reqs, should.HaveLength(1))
-						assert.Loosely(t, reqs[0].GetNumber(), should.Equal(ci2.GetNumber()))
+						So(reqs, ShouldHaveLength, 1)
+						So(reqs[0].GetNumber(), ShouldEqual, ci2.GetNumber())
 						assertNotify(reqs[0], 99, 100, 101)
 						assertAttentionSet(reqs[0], "failed to submit dependent CLs", 99, 100, 101)
-						assert.Loosely(t, reqs[0].Message, should.ContainSubstring("This CL is submitted. However, submission has failed for the following CL(s) which depend on this CL."))
+						So(reqs[0].Message, ShouldContainSubstring, "This CL is submitted. However, submission has failed for the following CL(s) which depend on this CL.")
 					})
 
-					t.Run("don't attempt posting dependent failure message if posted already", func(t *ftt.Test) {
+					Convey("don't attempt posting dependent failure message if posted already", func() {
 						ct.GFake.MutateChange(gHost, int(ci2.GetNumber()), func(c *gf.Change) {
 							msgs := c.Info.GetMessages()
 							msgs = append(msgs, &gerritpb.ChangeMessageInfo{
@@ -1053,10 +1042,10 @@ func TestOnSubmissionCompleted(t *testing.T) {
 							},
 						})
 						reqs := selfSetReviewRequests()
-						assert.Loosely(t, reqs, should.BeEmpty) // no request to ci2
+						So(reqs, ShouldBeEmpty) // no request to ci2
 					})
 
-					t.Run("Unclassified failure", func(t *ftt.Test) {
+					Convey("Unclassified failure", func() {
 						runAndVerify([]struct {
 							clid int64
 							msg  string
@@ -1076,7 +1065,7 @@ func TestOnSubmissionCompleted(t *testing.T) {
 func TestOnCLsSubmitted(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("OnCLsSubmitted", t, func(t *ftt.Test) {
+	Convey("OnCLsSubmitted", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		rid := common.MakeRunID("infra", ct.Clock.Now(), 1, []byte("deadbeef"))
@@ -1092,46 +1081,46 @@ func TestOnCLsSubmitted(t *testing.T) {
 		}}
 
 		h, _ := makeTestHandler(&ct)
-		t.Run("Single", func(t *ftt.Test) {
+		Convey("Single", func() {
 			res, err := h.OnCLsSubmitted(ctx, rs, common.CLIDs{3})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Submission.SubmittedCls, should.Resemble([]int64{3}))
+			So(err, ShouldBeNil)
+			So(res.State.Submission.SubmittedCls, ShouldResemble, []int64{3})
 
 		})
-		t.Run("Duplicate", func(t *ftt.Test) {
+		Convey("Duplicate", func() {
 			res, err := h.OnCLsSubmitted(ctx, rs, common.CLIDs{3, 3, 3, 3, 1, 1, 1})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Submission.SubmittedCls, should.Resemble([]int64{3, 1}))
+			So(err, ShouldBeNil)
+			So(res.State.Submission.SubmittedCls, ShouldResemble, []int64{3, 1})
 		})
-		t.Run("Obey Submission order", func(t *ftt.Test) {
+		Convey("Obey Submission order", func() {
 			res, err := h.OnCLsSubmitted(ctx, rs, common.CLIDs{1, 3, 5, 7})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Submission.SubmittedCls, should.Resemble([]int64{3, 1, 7, 5}))
+			So(err, ShouldBeNil)
+			So(res.State.Submission.SubmittedCls, ShouldResemble, []int64{3, 1, 7, 5})
 		})
-		t.Run("Merge to existing", func(t *ftt.Test) {
+		Convey("Merge to existing", func() {
 			rs.Submission.SubmittedCls = []int64{3, 1}
 			// 1 should be deduped
 			res, err := h.OnCLsSubmitted(ctx, rs, common.CLIDs{1, 7})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Submission.SubmittedCls, should.Resemble([]int64{3, 1, 7}))
+			So(err, ShouldBeNil)
+			So(res.State.Submission.SubmittedCls, ShouldResemble, []int64{3, 1, 7})
 		})
-		t.Run("Last cl arrives first", func(t *ftt.Test) {
+		Convey("Last cl arrives first", func() {
 			res, err := h.OnCLsSubmitted(ctx, rs, common.CLIDs{5})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Submission.SubmittedCls, should.Resemble([]int64{5}))
+			So(err, ShouldBeNil)
+			So(res.State.Submission.SubmittedCls, ShouldResemble, []int64{5})
 			rs = res.State
 			res, err = h.OnCLsSubmitted(ctx, rs, common.CLIDs{1, 3})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Submission.SubmittedCls, should.Resemble([]int64{3, 1, 5}))
+			So(err, ShouldBeNil)
+			So(res.State.Submission.SubmittedCls, ShouldResemble, []int64{3, 1, 5})
 			rs = res.State
 			res, err = h.OnCLsSubmitted(ctx, rs, common.CLIDs{7})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, res.State.Submission.SubmittedCls, should.Resemble([]int64{3, 1, 7, 5}))
+			So(err, ShouldBeNil)
+			So(res.State.Submission.SubmittedCls, ShouldResemble, []int64{3, 1, 7, 5})
 		})
-		t.Run("Error for unknown CLs", func(t *ftt.Test) {
+		Convey("Error for unknown CLs", func() {
 			res, err := h.OnCLsSubmitted(ctx, rs, common.CLIDs{1, 3, 5, 7, 9, 11})
-			assert.Loosely(t, err, should.ErrLike("received CLsSubmitted event for cls not belonging to this Run: [9 11]"))
-			assert.Loosely(t, res, should.BeNil)
+			So(err, ShouldErrLike, "received CLsSubmitted event for cls not belonging to this Run: [9 11]")
+			So(res, ShouldBeNil)
 		})
 	})
 }

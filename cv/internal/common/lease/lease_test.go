@@ -24,17 +24,17 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/luci/cv/internal/cvtesting"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestLease(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("Apply", t, func(t *ftt.Test) {
+	Convey("Apply", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		ctx = mathrand.Set(ctx, rand.New(rand.NewSource(1)))
@@ -47,9 +47,9 @@ func TestLease(t *testing.T) {
 			Payload:    []byte("Hey!"),
 			ExpireTime: now.Add(1 * time.Minute),
 		}
-		t.Run("Works for new lease", func(t *ftt.Test) {
+		Convey("Works for new lease", func() {
 			actual, err := Apply(ctx, application)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			expected := &Lease{
 				ResourceID: rid,
 				Holder:     "holder",
@@ -57,20 +57,20 @@ func TestLease(t *testing.T) {
 				ExpireTime: now.Add(1 * time.Minute),
 				Token:      []byte{82, 253, 252, 7, 33, 130, 101, 79},
 			}
-			assert.Loosely(t, actual, should.Resemble(expected))
-			assert.Loosely(t, mustLoadLease(ctx, rid), should.Resemble(expected))
+			So(actual, ShouldResemble, expected)
+			So(mustLoadLease(ctx, rid), ShouldResemble, expected)
 
-			t.Run("Returns AlreadyInLeaseErr if existing lease is still active", func(t *ftt.Test) {
+			Convey("Returns AlreadyInLeaseErr if existing lease is still active", func() {
 				ct.Clock.Add(30 * time.Second) // lease expires after 1 minute
 				_, err := Apply(ctx, application)
-				assert.Loosely(t, err, should.Match(&AlreadyInLeaseErr{
+				So(err, ShouldErrLike, &AlreadyInLeaseErr{
 					ExpireTime: now.Add(1 * time.Minute), // original lease expiry time
 					Holder:     "holder",
 					ResourceID: rid,
-				}))
+				})
 			})
 
-			t.Run("Succeed if existing lease has expired", func(t *ftt.Test) {
+			Convey("Succeed if existing lease has expired", func() {
 				ct.Clock.Add(2 * time.Minute) // lease expires after 1 minute
 				now := clock.Now(ctx).UTC().Truncate(time.Second)
 				application := Application{
@@ -80,7 +80,7 @@ func TestLease(t *testing.T) {
 					ExpireTime: now.Add(1 * time.Minute),
 				}
 				actual, err := Apply(ctx, application)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				expected := &Lease{
 					ResourceID: rid,
 					Holder:     "holder2",
@@ -88,15 +88,15 @@ func TestLease(t *testing.T) {
 					ExpireTime: now.Add(1 * time.Minute),
 					Token:      []byte{22, 63, 95, 15, 154, 98, 29, 114},
 				}
-				assert.Loosely(t, actual, should.Resemble(expected))
-				assert.Loosely(t, mustLoadLease(ctx, rid), should.Resemble(expected))
+				So(actual, ShouldResemble, expected)
+				So(mustLoadLease(ctx, rid), ShouldResemble, expected)
 			})
 		})
 
-		t.Run("Truncates to millisecond", func(t *ftt.Test) {
+		Convey("Truncates to millisecond", func() {
 			application.ExpireTime = now.Add(1 * time.Minute).Add(3141593 * time.Nanosecond) // 3.141593 ms
 			actual, err := Apply(ctx, application)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			expected := &Lease{
 				ResourceID: rid,
 				Holder:     "holder",
@@ -104,11 +104,11 @@ func TestLease(t *testing.T) {
 				ExpireTime: now.Add(1 * time.Minute).Add(3 * time.Millisecond),
 				Token:      []byte{82, 253, 252, 7, 33, 130, 101, 79},
 			}
-			assert.Loosely(t, actual, should.Resemble(expected))
+			So(actual, ShouldResemble, expected)
 		})
 	})
 
-	ftt.Run("Terminate", t, func(t *ftt.Test) {
+	Convey("Terminate", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
@@ -119,21 +119,21 @@ func TestLease(t *testing.T) {
 			Holder:     "holder",
 			ExpireTime: now.Add(1 * time.Minute),
 		})
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 
-		t.Run("Works", func(t *ftt.Test) {
+		Convey("Works", func() {
 			err := l.Terminate(ctx)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, mustLoadLease(ctx, rid), should.BeNil)
+			So(err, ShouldBeNil)
+			So(mustLoadLease(ctx, rid), ShouldBeNil)
 
-			t.Run("No-op if lease is already terminated", func(t *ftt.Test) {
+			Convey("No-op if lease is already terminated", func() {
 				err := l.Terminate(ctx)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, mustLoadLease(ctx, rid), should.BeNil)
+				So(err, ShouldBeNil)
+				So(mustLoadLease(ctx, rid), ShouldBeNil)
 			})
 		})
 
-		t.Run("Errors if lease is not current", func(t *ftt.Test) {
+		Convey("Errors if lease is not current", func() {
 			ct.Clock.Add(2 * time.Minute)
 			now := clock.Now(ctx).UTC().Truncate(time.Second)
 			_, err := Apply(ctx, Application{
@@ -141,16 +141,16 @@ func TestLease(t *testing.T) {
 				Holder:     "holder2",
 				ExpireTime: now.Add(1 * time.Minute),
 			})
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, l.Terminate(ctx), should.Match(&AlreadyInLeaseErr{
+			So(err, ShouldBeNil)
+			So(l.Terminate(ctx), ShouldResemble, &AlreadyInLeaseErr{
 				ExpireTime: now.Add(1 * time.Minute), // original lease expiry time
 				Holder:     "holder2",
 				ResourceID: rid,
-			}))
+			})
 		})
 	})
 
-	ftt.Run("Extend", t, func(t *ftt.Test) {
+	Convey("Extend", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		ctx = mathrand.Set(ctx, rand.New(rand.NewSource(1)))
@@ -163,11 +163,11 @@ func TestLease(t *testing.T) {
 			ExpireTime: now.Add(1 * time.Minute),
 			Payload:    []byte("stuff"),
 		})
-		assert.Loosely(t, err, should.BeNil)
+		So(err, ShouldBeNil)
 
-		t.Run("Works", func(t *ftt.Test) {
+		Convey("Works", func() {
 			err := l.Extend(ctx, 1*time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			expected := &Lease{
 				ResourceID: rid,
 				Holder:     "holder",
@@ -175,13 +175,13 @@ func TestLease(t *testing.T) {
 				Token:      []byte{22, 63, 95, 15, 154, 98, 29, 114},
 				Payload:    []byte("stuff"),
 			}
-			assert.Loosely(t, l, should.Resemble(expected))
-			assert.Loosely(t, mustLoadLease(ctx, rid), should.Resemble(expected))
+			So(l, ShouldResemble, expected)
+			So(mustLoadLease(ctx, rid), ShouldResemble, expected)
 		})
 
-		t.Run("Truncates to millisecond", func(t *ftt.Test) {
+		Convey("Truncates to millisecond", func() {
 			err := l.Extend(ctx, 3141593*time.Nanosecond) // 3.141593 ms
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			expected := &Lease{
 				ResourceID: rid,
 				Holder:     "holder",
@@ -189,37 +189,37 @@ func TestLease(t *testing.T) {
 				Token:      []byte{22, 63, 95, 15, 154, 98, 29, 114},
 				Payload:    []byte("stuff"),
 			}
-			assert.Loosely(t, l, should.Resemble(expected))
+			So(l, ShouldResemble, expected)
 		})
 
-		t.Run("Errors if lease has expired", func(t *ftt.Test) {
+		Convey("Errors if lease has expired", func() {
 			ct.Clock.Add(2 * time.Minute)
 			err := l.Extend(ctx, 1*time.Minute)
-			assert.Loosely(t, err, should.ErrLike("can't extend an expired lease"))
+			So(err, ShouldErrLike, "can't extend an expired lease")
 		})
 
-		t.Run("Errors if lease doesn't exist in Datastore", func(t *ftt.Test) {
+		Convey("Errors if lease doesn't exist in Datastore", func() {
 			ct.Clock.Add(30 * time.Second)
-			assert.Loosely(t, l.Terminate(ctx), should.BeNil)
+			So(l.Terminate(ctx), ShouldBeNil)
 			err := l.Extend(ctx, 1*time.Minute)
-			assert.Loosely(t, err, should.ErrLike("target lease doesn't exist in datastore"))
+			So(err, ShouldErrLike, "target lease doesn't exist in datastore")
 		})
 
-		t.Run("Errors if lease is not current in Datastore", func(t *ftt.Test) {
+		Convey("Errors if lease is not current in Datastore", func() {
 			ct.Clock.Add(30 * time.Second)
-			assert.Loosely(t, l.Terminate(ctx), should.BeNil)
+			So(l.Terminate(ctx), ShouldBeNil)
 			_, err := Apply(ctx, Application{
 				ResourceID: rid,
 				Holder:     "holder2",
 				ExpireTime: now.UTC().Add(1 * time.Minute),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			So(err, ShouldBeNil)
 			err = l.Extend(ctx, 1*time.Minute)
-			assert.Loosely(t, err, should.Match(&AlreadyInLeaseErr{
+			So(err, ShouldResemble, &AlreadyInLeaseErr{
 				ExpireTime: now.Add(1 * time.Minute),
 				Holder:     "holder2",
 				ResourceID: rid,
-			}))
+			})
 		})
 	})
 }
@@ -235,7 +235,7 @@ func mustLoadLease(ctx context.Context, rid ResourceID) *Lease {
 func TestRetryIfLeased(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("RetryIfLeased", t, func(t *ftt.Test) {
+	Convey("RetryIfLeased", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
@@ -250,35 +250,35 @@ func TestRetryIfLeased(t *testing.T) {
 		leaseErr := &AlreadyInLeaseErr{ExpireTime: expire}
 		notLeaseErr := errors.New("successful error")
 
-		t.Run("with nil inner", func(t *ftt.Test) {
+		Convey("with nil inner", func() {
 			it := RetryIfLeased(nil)()
 
-			t.Run("returns stop, if not AlreadyInLeaseErr", func(t *ftt.Test) {
-				assert.Loosely(t, it.Next(ctx, notLeaseErr), should.Equal(retry.Stop))
+			Convey("returns stop, if not AlreadyInLeaseErr", func() {
+				So(it.Next(ctx, notLeaseErr), ShouldEqual, retry.Stop)
 			})
-			t.Run("returns the lease expiration, if AlreadyInLeaseErr", func(t *ftt.Test) {
-				assert.Loosely(t, it.Next(ctx, leaseErr).Truncate(time.Second), should.Equal(leaseDur))
+			Convey("returns the lease expiration, if AlreadyInLeaseErr", func() {
+				So(it.Next(ctx, leaseErr).Truncate(time.Second), ShouldEqual, leaseDur)
 			})
 		})
 
-		t.Run("with limited inner", func(t *ftt.Test) {
+		Convey("with limited inner", func() {
 			it := RetryIfLeased(innerPolicy)()
 
-			t.Run("returns inner.next(), if not AlreadyInLeaseErr", func(t *ftt.Test) {
-				assert.Loosely(t, it.Next(ctx, notLeaseErr), should.Equal(innerDelay))
-				assert.Loosely(t, it.Next(ctx, notLeaseErr), should.Equal(retry.Stop))
+			Convey("returns inner.next(), if not AlreadyInLeaseErr", func() {
+				So(it.Next(ctx, notLeaseErr), ShouldEqual, innerDelay)
+				So(it.Next(ctx, notLeaseErr), ShouldEqual, retry.Stop)
 			})
-			t.Run("returns whichever comes earlier", func(t *ftt.Test) {
-				t.Run("inner.Delay < expiration", func(t *ftt.Test) {
-					assert.Loosely(t, it.Next(ctx, leaseErr), should.Equal(innerDelay))
+			Convey("returns whichever comes earlier", func() {
+				Convey("inner.Delay < expiration", func() {
+					So(it.Next(ctx, leaseErr), ShouldEqual, innerDelay)
 				})
-				t.Run("inner.Delay > expiration", func(t *ftt.Test) {
+				Convey("inner.Delay > expiration", func() {
 					it.(*retryIfLeasedIterator).inner.(*retry.Limited).Delay *= 2
-					assert.Loosely(t, it.Next(ctx, leaseErr), should.Equal(leaseDur))
+					So(it.Next(ctx, leaseErr), ShouldEqual, leaseDur)
 				})
-				t.Run("inner.Delay > 0 but inner returns stop", func(t *ftt.Test) {
-					assert.Loosely(t, it.Next(ctx, notLeaseErr), should.Equal(innerDelay))
-					assert.Loosely(t, it.Next(ctx, leaseErr), should.Equal(retry.Stop))
+				Convey("inner.Delay > 0 but inner returns stop", func() {
+					So(it.Next(ctx, notLeaseErr), ShouldEqual, innerDelay)
+					So(it.Next(ctx, leaseErr), ShouldEqual, retry.Stop)
 				})
 			})
 		})

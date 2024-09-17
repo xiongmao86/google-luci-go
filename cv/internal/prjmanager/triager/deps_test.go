@@ -15,6 +15,7 @@
 package triager
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -22,42 +23,32 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
-	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestDepsTriage(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("Component's PCL deps triage", t, func(t *ftt.Test) {
+	Convey("Component's PCL deps triage", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
-		voterEmail := "test@example.org"
 		dryRun := func(ts time.Time) *run.Triggers {
-			return &run.Triggers{CqVoteTrigger: &run.Trigger{
-				Mode:  string(run.DryRun),
-				Time:  timestamppb.New(ts),
-				Email: voterEmail,
-			}}
+			return &run.Triggers{CqVoteTrigger: &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(ts)}}
 		}
 		fullRun := func(ts time.Time) *run.Triggers {
-			return &run.Triggers{CqVoteTrigger: &run.Trigger{
-				Mode:  string(run.FullRun),
-				Time:  timestamppb.New(ts),
-				Email: voterEmail,
-			}}
+			return &run.Triggers{CqVoteTrigger: &run.Trigger{Mode: string(run.FullRun), Time: timestamppb.New(ts)}}
 		}
 
 		sup := &simplePMState{
@@ -76,23 +67,23 @@ func TestDepsTriage(t *testing.T) {
 
 			// Actual component doesn't matter in this test.
 			td := triageDeps(ctx, pcl, cgIdx, pmState{sup})
-			assert.Loosely(t, sup.pb, should.Resemble(&backup)) // must not be modified
+			So(sup.pb, ShouldResembleProto, &backup) // must not be modified
 			return td
 		}
 
-		t.Run("Singluar and Combinable behave the same", func(t *ftt.Test) {
+		Convey("Singluar and Combinable behave the same", func() {
 			sameTests := func(name string, cgIdx int32) {
-				t.Run(name, func(t *ftt.Test) {
-					t.Run("no deps", func(t *ftt.Test) {
+				Convey(name, func() {
+					Convey("no deps", func() {
 						sup.pb.Pcls = []*prjpb.PCL{
 							{Clid: 33, ConfigGroupIndexes: []int32{cgIdx}},
 						}
 						td := do(sup.pb.Pcls[0], cgIdx)
-						assert.Loosely(t, td, should.Match(&triagedDeps{}))
-						assert.Loosely(t, td.OK(), should.BeTrue)
+						So(td, cvtesting.SafeShouldResemble, &triagedDeps{})
+						So(td.OK(), ShouldBeTrue)
 					})
 
-					t.Run("Valid CL stack CQ+1", func(t *ftt.Test) {
+					Convey("Valid CL stack CQ+1", func() {
 						sup.pb.Pcls = []*prjpb.PCL{
 							{Clid: 31, ConfigGroupIndexes: []int32{cgIdx}, Triggers: dryRun(epoch.Add(3 * time.Second))},
 							{Clid: 32, ConfigGroupIndexes: []int32{cgIdx}, Triggers: dryRun(epoch.Add(2 * time.Second))},
@@ -103,13 +94,13 @@ func TestDepsTriage(t *testing.T) {
 								}},
 						}
 						td := do(sup.PCL(33), cgIdx)
-						assert.Loosely(t, td, should.Match(&triagedDeps{
+						So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 							lastCQVoteTriggered: epoch.Add(3 * time.Second),
-						}))
-						assert.Loosely(t, td.OK(), should.BeTrue)
+						})
+						So(td.OK(), ShouldBeTrue)
 					})
 
-					t.Run("Not yet loaded deps", func(t *ftt.Test) {
+					Convey("Not yet loaded deps", func() {
 						sup.pb.Pcls = []*prjpb.PCL{
 							// 31 isn't in PCLs yet
 							{Clid: 32, Status: prjpb.PCL_UNKNOWN},
@@ -121,11 +112,11 @@ func TestDepsTriage(t *testing.T) {
 						}
 						pcl33 := sup.PCL(33)
 						td := do(pcl33, cgIdx)
-						assert.Loosely(t, td, should.Match(&triagedDeps{notYetLoaded: pcl33.GetDeps()}))
-						assert.Loosely(t, td.OK(), should.BeTrue)
+						So(td, cvtesting.SafeShouldResemble, &triagedDeps{notYetLoaded: pcl33.GetDeps()})
+						So(td.OK(), ShouldBeTrue)
 					})
 
-					t.Run("Unwatched", func(t *ftt.Test) {
+					Convey("Unwatched", func() {
 						sup.pb.Pcls = []*prjpb.PCL{
 							{Clid: 31, Status: prjpb.PCL_UNWATCHED},
 							{Clid: 32, Status: prjpb.PCL_DELETED},
@@ -137,15 +128,15 @@ func TestDepsTriage(t *testing.T) {
 						}
 						pcl33 := sup.PCL(33)
 						td := do(pcl33, cgIdx)
-						assert.Loosely(t, td, should.Match(&triagedDeps{
+						So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 							invalidDeps: &changelist.CLError_InvalidDeps{
 								Unwatched: pcl33.GetDeps(),
 							},
-						}))
-						assert.Loosely(t, td.OK(), should.BeFalse)
+						})
+						So(td.OK(), ShouldBeFalse)
 					})
 
-					t.Run("Submitted can be in any config group and they are OK deps", func(t *ftt.Test) {
+					Convey("Submitted can be in any config group and they are OK deps", func() {
 						sup.pb.Pcls = []*prjpb.PCL{
 							{Clid: 32, ConfigGroupIndexes: []int32{anotherIdx}, Submitted: true},
 							{Clid: 33, ConfigGroupIndexes: []int32{cgIdx}, Triggers: dryRun(epoch.Add(1 * time.Second)),
@@ -153,11 +144,11 @@ func TestDepsTriage(t *testing.T) {
 						}
 						pcl33 := sup.PCL(33)
 						td := do(pcl33, cgIdx)
-						assert.Loosely(t, td, should.Match(&triagedDeps{submitted: pcl33.GetDeps()}))
-						assert.Loosely(t, td.OK(), should.BeTrue)
+						So(td, cvtesting.SafeShouldResemble, &triagedDeps{submitted: pcl33.GetDeps()})
+						So(td.OK(), ShouldBeTrue)
 					})
 
-					t.Run("Wrong config group", func(t *ftt.Test) {
+					Convey("Wrong config group", func() {
 						sup.pb.Pcls = []*prjpb.PCL{
 							{Clid: 31, Triggers: dryRun(epoch.Add(3 * time.Second)), ConfigGroupIndexes: []int32{anotherIdx}},
 							{Clid: 32, Triggers: dryRun(epoch.Add(2 * time.Second)), ConfigGroupIndexes: []int32{anotherIdx, cgIdx}},
@@ -169,16 +160,16 @@ func TestDepsTriage(t *testing.T) {
 						}
 						pcl33 := sup.PCL(33)
 						td := do(pcl33, cgIdx)
-						assert.Loosely(t, td, should.Match(&triagedDeps{
+						So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 							lastCQVoteTriggered: epoch.Add(3 * time.Second),
 							invalidDeps: &changelist.CLError_InvalidDeps{
 								WrongConfigGroup: pcl33.GetDeps(),
 							},
-						}))
-						assert.Loosely(t, td.OK(), should.BeFalse)
+						})
+						So(td.OK(), ShouldBeFalse)
 					})
 
-					t.Run("Too many deps", func(t *ftt.Test) {
+					Convey("Too many deps", func() {
 						// Create maxAllowedDeps+1 deps.
 						sup.pb.Pcls = make([]*prjpb.PCL, 0, maxAllowedDeps+2)
 						deps := make([]*changelist.Dep, 0, maxAllowedDeps+1)
@@ -198,7 +189,7 @@ func TestDepsTriage(t *testing.T) {
 							Deps:               deps,
 						})
 						td := do(sup.PCL(2000), cgIdx)
-						assert.Loosely(t, td, should.Match(&triagedDeps{
+						So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 							lastCQVoteTriggered: epoch.Add(time.Second),
 							invalidDeps: &changelist.CLError_InvalidDeps{
 								TooMany: &changelist.CLError_InvalidDeps_TooMany{
@@ -206,8 +197,8 @@ func TestDepsTriage(t *testing.T) {
 									MaxAllowed: maxAllowedDeps,
 								},
 							},
-						}))
-						assert.Loosely(t, td.OK(), should.BeFalse)
+						})
+						So(td.OK(), ShouldBeFalse)
 					})
 				})
 			}
@@ -215,7 +206,7 @@ func TestDepsTriage(t *testing.T) {
 			sameTests("combinable", combIdx)
 		})
 
-		t.Run("Singular speciality", func(t *ftt.Test) {
+		Convey("Singular speciality", func() {
 			sup.pb.Pcls = []*prjpb.PCL{
 				{
 					Clid: 31, ConfigGroupIndexes: []int32{singIdx},
@@ -235,38 +226,38 @@ func TestDepsTriage(t *testing.T) {
 					},
 				},
 			}
-			t.Run("dry run doesn't care about deps' triggers", func(t *ftt.Test) {
+			Convey("dry run doesn't care about deps' triggers", func() {
 				pcl33 := sup.PCL(33)
 				td := do(pcl33, singIdx)
-				assert.Loosely(t, td, should.Match(&triagedDeps{
+				So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 					lastCQVoteTriggered: epoch.Add(3 * time.Second),
-				}))
+				})
 			})
-			t.Run("full run with open-deps", func(t *ftt.Test) {
+			Convey("full run with open-deps", func() {
 				pcl32 := sup.PCL(32)
 
-				t.Run("allowed if the deps are hard", func(t *ftt.Test) {
+				Convey("allowed if the deps are hard", func() {
 					td := do(pcl32, singIdx)
-					assert.Loosely(t, td.OK(), should.BeTrue)
+					So(td.OK(), ShouldBeTrue)
 				})
 
-				t.Run("not allowed if the deps are soft", func(t *ftt.Test) {
+				Convey("not allowed if the deps are soft", func() {
 					// Soft dependency (ie via Cq-Depend) won't be submitted as part a
 					// single Submit gerrit RPC, so it can't be allowed.
 					pcl32.GetDeps()[0].Kind = changelist.DepKind_SOFT
 					td := do(pcl32, singIdx)
-					assert.Loosely(t, td, should.Match(&triagedDeps{
+					So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 						lastCQVoteTriggered: epoch.Add(3 * time.Second),
 						invalidDeps: &changelist.CLError_InvalidDeps{
 							SingleFullDeps: pcl32.GetDeps(),
 						},
-					}))
-					assert.Loosely(t, td.OK(), should.BeFalse)
+					})
+					So(td.OK(), ShouldBeFalse)
 				})
 			})
 		})
 
-		t.Run("Full run with chained CQ votes", func(t *ftt.Test) {
+		Convey("Full run with chained CQ votes", func() {
 			voter := "test@example.org"
 			sup.pb.Pcls = []*prjpb.PCL{
 				{
@@ -287,7 +278,7 @@ func TestDepsTriage(t *testing.T) {
 				},
 			}
 
-			t.Run("Single vote on the topmost CL", func(t *ftt.Test) {
+			Convey("Single vote on the topmost CL", func() {
 				pcl33 := sup.PCL(33)
 				pcl33.Triggers = fullRun(epoch)
 				pcl33.Triggers.CqVoteTrigger.Email = voter
@@ -295,13 +286,13 @@ func TestDepsTriage(t *testing.T) {
 
 				// The triage dep result should be OK(), but have
 				// the not-yet-voted deps in needToTrigger
-				assert.Loosely(t, td.OK(), should.BeTrue)
-				assert.Loosely(t, td.needToTrigger, should.Resemble([]*changelist.Dep{
+				So(td.OK(), ShouldBeTrue)
+				So(td.needToTrigger, ShouldResembleProto, []*changelist.Dep{
 					{Clid: 31, Kind: changelist.DepKind_HARD},
 					{Clid: 32, Kind: changelist.DepKind_HARD},
-				}))
+				})
 			})
-			t.Run("a dep already has CQ+2", func(t *ftt.Test) {
+			Convey("a dep already has CQ+2", func() {
 				pcl31 := sup.PCL(31)
 				pcl31.Triggers = fullRun(epoch)
 				pcl31.Triggers.CqVoteTrigger.Email = voter
@@ -310,12 +301,12 @@ func TestDepsTriage(t *testing.T) {
 				pcl33.Triggers.CqVoteTrigger.Email = voter
 				td := do(pcl33, singIdx)
 
-				assert.Loosely(t, td.OK(), should.BeTrue)
-				assert.Loosely(t, td.needToTrigger, should.Resemble([]*changelist.Dep{
+				So(td.OK(), ShouldBeTrue)
+				So(td.needToTrigger, ShouldResembleProto, []*changelist.Dep{
 					{Clid: 32, Kind: changelist.DepKind_HARD},
-				}))
+				})
 			})
-			t.Run("a dep has CQ+1", func(t *ftt.Test) {
+			Convey("a dep has CQ+1", func() {
 				pcl31 := sup.PCL(31)
 				pcl31.Triggers = dryRun(epoch)
 				pcl31.Triggers.CqVoteTrigger.Email = voter
@@ -327,14 +318,14 @@ func TestDepsTriage(t *testing.T) {
 				// needToTrigger, so that PM will schedule a TQ task to override
 				// the CQ vote with CQ+2.
 				td := do(pcl33, singIdx)
-				assert.Loosely(t, td.OK(), should.BeTrue)
-				assert.Loosely(t, td.needToTrigger, should.Resemble([]*changelist.Dep{
+				So(td.OK(), ShouldBeTrue)
+				So(td.needToTrigger, ShouldResembleProto, []*changelist.Dep{
 					{Clid: 31, Kind: changelist.DepKind_HARD},
 					{Clid: 32, Kind: changelist.DepKind_HARD},
-				}))
+				})
 			})
 		})
-		t.Run("Combinable speciality", func(t *ftt.Test) {
+		Convey("Combinable speciality", func() {
 			// Setup valid deps; sub-tests wll mutate this to become invalid.
 			sup.pb.Pcls = []*prjpb.PCL{
 				{
@@ -355,76 +346,49 @@ func TestDepsTriage(t *testing.T) {
 					},
 				},
 			}
-			t.Run("dry run expects all deps to be dry", func(t *ftt.Test) {
+			Convey("dry run expects all deps to be dry", func() {
 				pcl32 := sup.PCL(32)
-				t.Run("ok", func(t *ftt.Test) {
+				Convey("ok", func() {
 					td := do(pcl32, combIdx)
-					assert.Loosely(t, td, should.Match(&triagedDeps{lastCQVoteTriggered: epoch.Add(3 * time.Second)}))
+					So(td, cvtesting.SafeShouldResemble, &triagedDeps{lastCQVoteTriggered: epoch.Add(3 * time.Second)})
 				})
 
-				t.Run("... not full runs", func(t *ftt.Test) {
+				Convey("... not full runs", func() {
 					// TODO(tandrii): this can and should be supported.
 					sup.PCL(31).Triggers.CqVoteTrigger.Mode = string(run.FullRun)
 					td := do(pcl32, combIdx)
-					assert.Loosely(t, td, should.Match(&triagedDeps{
+					So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 						lastCQVoteTriggered: epoch.Add(3 * time.Second),
 						invalidDeps: &changelist.CLError_InvalidDeps{
 							CombinableMismatchedMode: pcl32.GetDeps(),
 						},
-					}))
+					})
 				})
 			})
-			t.Run("full run considers any dep incompatible", func(t *ftt.Test) {
+			Convey("full run considers any dep incompatible", func() {
 				pcl33 := sup.PCL(33)
-				t.Run("ok", func(t *ftt.Test) {
+				Convey("ok", func() {
 					for _, pcl := range sup.pb.GetPcls() {
 						pcl.Triggers.CqVoteTrigger.Mode = string(run.FullRun)
 					}
 					td := do(pcl33, combIdx)
-					assert.Loosely(t, td, should.Match(&triagedDeps{lastCQVoteTriggered: epoch.Add(3 * time.Second)}))
+					So(td, cvtesting.SafeShouldResemble, &triagedDeps{lastCQVoteTriggered: epoch.Add(3 * time.Second)})
 				})
-				t.Run("... not dry runs", func(t *ftt.Test) {
+				Convey("... not dry runs", func() {
 					sup.PCL(32).Triggers.CqVoteTrigger.Mode = string(run.FullRun)
 					td := do(pcl33, combIdx)
-					assert.Loosely(t, td, should.Match(&triagedDeps{
+					So(td, cvtesting.SafeShouldResemble, &triagedDeps{
 						lastCQVoteTriggered: epoch.Add(3 * time.Second),
 						invalidDeps: &changelist.CLError_InvalidDeps{
 							CombinableMismatchedMode: []*changelist.Dep{{Clid: 32, Kind: changelist.DepKind_HARD}},
 						},
-					}))
-					assert.Loosely(t, td.OK(), should.BeFalse)
-				})
-			})
-		})
-		t.Run("Combinable Instant Trigger", func(t *ftt.Test) {
-			// 32 depends on 31
-			sup.pb.Pcls = []*prjpb.PCL{
-				{
-					Clid: 31, ConfigGroupIndexes: []int32{combIdx},
-				},
-				{
-					Clid: 32, ConfigGroupIndexes: []int32{combIdx},
-					Triggers: dryRun(epoch.Add(2 * time.Second)),
-					Deps:     []*changelist.Dep{{Clid: 31, Kind: changelist.DepKind_HARD}},
-				},
-			}
-			t.Run("dep is invalid if triggerer does not participate in dogfood", func(t *ftt.Test) {
-				td := do(sup.PCL(32), combIdx)
-				assert.That(t, td.OK(), should.BeFalse)
-			})
-			ct.AddMember(voterEmail, common.InstantTriggerDogfooderGroup)
-			t.Run("dep is valid even if dep doesn't have the same trigger", func(t *ftt.Test) {
-				td := do(sup.PCL(32), combIdx)
-				assert.That(t, td.OK(), should.BeTrue)
-				t.Run("dep has a full run trigger", func(t *ftt.Test) {
-					sup.pb.Pcls[0].Triggers = fullRun(epoch.Add(1 * time.Second))
-					td := do(sup.PCL(32), combIdx)
-					assert.That(t, td.OK(), should.BeTrue)
+					})
+					So(td.OK(), ShouldBeFalse)
 				})
 			})
 		})
 
-		t.Run("iterateNotSubmitted works", func(t *ftt.Test) {
+		Convey("iterateNotSubmitted works", func() {
 			d1 := &changelist.Dep{Clid: 1}
 			d2 := &changelist.Dep{Clid: 2}
 			d3 := &changelist.Dep{Clid: 3}
@@ -436,38 +400,38 @@ func TestDepsTriage(t *testing.T) {
 				return
 			}
 
-			t.Run("no deps", func(t *ftt.Test) {
-				assert.Loosely(t, iterate(), should.BeEmpty)
+			Convey("no deps", func() {
+				So(iterate(), ShouldBeEmpty)
 			})
-			t.Run("only submitted", func(t *ftt.Test) {
+			Convey("only submitted", func() {
 				td.submitted = []*changelist.Dep{d3, d1, d2}
 				pcl.Deps = []*changelist.Dep{d3, d1, d2} // order must be the same
-				assert.Loosely(t, iterate(), should.BeEmpty)
+				So(iterate(), ShouldBeEmpty)
 			})
-			t.Run("some submitted", func(t *ftt.Test) {
+			Convey("some submitted", func() {
 				pcl.Deps = []*changelist.Dep{d3, d1, d2}
 				td.submitted = []*changelist.Dep{d3}
-				assert.Loosely(t, iterate(), should.Resemble([]*changelist.Dep{d1, d2}))
+				So(iterate(), ShouldResembleProto, []*changelist.Dep{d1, d2})
 				td.submitted = []*changelist.Dep{d1}
-				assert.Loosely(t, iterate(), should.Resemble([]*changelist.Dep{d3, d2}))
+				So(iterate(), ShouldResembleProto, []*changelist.Dep{d3, d2})
 				td.submitted = []*changelist.Dep{d2}
-				assert.Loosely(t, iterate(), should.Resemble([]*changelist.Dep{d3, d1}))
+				So(iterate(), ShouldResembleProto, []*changelist.Dep{d3, d1})
 			})
-			t.Run("none submitted", func(t *ftt.Test) {
+			Convey("none submitted", func() {
 				pcl.Deps = []*changelist.Dep{d3, d1, d2}
-				assert.Loosely(t, iterate(), should.Resemble([]*changelist.Dep{d3, d1, d2}))
+				So(iterate(), ShouldResembleProto, []*changelist.Dep{d3, d1, d2})
 			})
-			t.Run("notYetLoaded deps are iterated over, too", func(t *ftt.Test) {
+			Convey("notYetLoaded deps are iterated over, too", func() {
 				pcl.Deps = []*changelist.Dep{d3, d1, d2}
 				td.notYetLoaded = []*changelist.Dep{d3}
 				td.submitted = []*changelist.Dep{d2}
-				assert.Loosely(t, iterate(), should.Resemble([]*changelist.Dep{d3, d1}))
+				So(iterate(), ShouldResembleProto, []*changelist.Dep{d3, d1})
 			})
-			t.Run("panic on invalid usage", func(t *ftt.Test) {
-				t.Run("wrong PCL", func(t *ftt.Test) {
+			Convey("panic on invalid usage", func() {
+				Convey("wrong PCL", func() {
 					pcl.Deps = []*changelist.Dep{d3, d1, d2}
 					td.submitted = []*changelist.Dep{d1, d2, d3} // wrong order
-					assert.Loosely(t, func() { iterate() }, should.PanicLike("(wrong PCL?)"))
+					So(func() { iterate() }, ShouldPanicLike, fmt.Errorf("(wrong PCL?)"))
 				})
 			})
 		})

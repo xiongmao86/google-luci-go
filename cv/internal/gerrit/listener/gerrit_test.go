@@ -24,13 +24,13 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 type testScheduler struct {
@@ -45,10 +45,10 @@ func (sch *testScheduler) Schedule(_ context.Context, tsk *changelist.UpdateCLTa
 func TestGerrit(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("gerritSubscriber", t, func(t *ftt.Test) {
+	Convey("gerritSubscriber", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
-		client, closeFn := mockPubSub(t, ctx)
+		client, closeFn := mockPubSub(ctx)
 		defer closeFn()
 		finder := &projectFinder{
 			isListenerEnabled: func(string) bool { return true },
@@ -58,24 +58,24 @@ func TestGerrit(t *testing.T) {
 			MessageFormat: listenerpb.Settings_GerritSubscription_JSON,
 		}
 
-		t.Run("create a reference to subscription", func(t *ftt.Test) {
+		Convey("create a reference to subscription", func() {
 			sber := newGerritSubscriber(client, &testScheduler{}, finder, settings)
-			assert.Loosely(t, sber.sub.ID(), should.Equal("example.org"))
+			So(sber.sub.ID(), ShouldEqual, "example.org")
 			settings.SubscriptionId = "my-sub"
 			sber = newGerritSubscriber(client, &testScheduler{}, finder, settings)
-			assert.Loosely(t, sber.sub.ID(), should.Equal("my-sub"))
+			So(sber.sub.ID(), ShouldEqual, "my-sub")
 
-			t.Run("with receive settings", func(t *ftt.Test) {
+			Convey("with receive settings", func() {
 				settings.ReceiveSettings = &listenerpb.Settings_ReceiveSettings{
 					NumGoroutines:          defaultNumGoroutines + 1,
 					MaxOutstandingMessages: defaultMaxOutstandingMessages + 1,
 				}
 				sber = newGerritSubscriber(client, &testScheduler{}, finder, settings)
-				assert.Loosely(t, sber.sameReceiveSettings(ctx, settings.ReceiveSettings), should.BeTrue)
+				So(sber.sameReceiveSettings(ctx, settings.ReceiveSettings), ShouldBeTrue)
 			})
 		})
 
-		t.Run("sameGerritSubscriberSettings", func(t *ftt.Test) {
+		Convey("sameGerritSubscriberSettings", func() {
 			settings.ReceiveSettings = &listenerpb.Settings_ReceiveSettings{
 				NumGoroutines:          1,
 				MaxOutstandingMessages: 2,
@@ -84,36 +84,36 @@ func TestGerrit(t *testing.T) {
 			check := func() bool {
 				return sameGerritSubscriberSettings(ctx, sber, settings)
 			}
-			assert.Loosely(t, check(), should.BeTrue)
+			So(check(), ShouldBeTrue)
 
-			t.Run("with different receiver settings", func(t *ftt.Test) {
+			Convey("with different receiver settings", func() {
 				settings.ReceiveSettings.NumGoroutines++
-				assert.Loosely(t, check(), should.BeFalse)
+				So(check(), ShouldBeFalse)
 				settings.ReceiveSettings.NumGoroutines--
 				settings.ReceiveSettings.MaxOutstandingMessages++
-				assert.Loosely(t, check(), should.BeFalse)
+				So(check(), ShouldBeFalse)
 				settings.ReceiveSettings.MaxOutstandingMessages--
-				assert.Loosely(t, check(), should.BeTrue)
+				So(check(), ShouldBeTrue)
 			})
-			t.Run("with different subscription ID", func(t *ftt.Test) {
+			Convey("with different subscription ID", func() {
 				settings.SubscriptionId = "new-sub"
-				assert.Loosely(t, check(), should.BeFalse)
+				So(check(), ShouldBeFalse)
 			})
-			t.Run("with different host", func(t *ftt.Test) {
+			Convey("with different host", func() {
 				settings.Host = "example.org"
 				settings.SubscriptionId = "example-sub"
 				sber := newGerritSubscriber(client, &testScheduler{}, finder, settings)
 
 				// same subscription ID, but different host.
 				settings.Host = "example-2.org"
-				assert.Loosely(t, sameGerritSubscriberSettings(ctx, sber, settings), should.BeFalse)
+				So(sameGerritSubscriberSettings(ctx, sber, settings), ShouldBeFalse)
 			})
 		})
 
-		t.Run("processes", func(t *ftt.Test) {
+		Convey("processes", func() {
 			sch := &testScheduler{}
 			msg := &pubsub.Message{}
-			createTestLUCIProject(t, ctx, "chromium", "https://example.org/", "abc/foo")
+			createTestLUCIProject(ctx, "chromium", "https://example.org/", "abc/foo")
 			payload := []byte(`{
 				"name": "projects/project/repos/abc/foo",
 				"url": "https://example.org/p/project/r/abc/foo",
@@ -132,53 +132,48 @@ func TestGerrit(t *testing.T) {
 			}`)
 			process := func() *subscriber {
 				sber := newGerritSubscriber(client, sch, finder, settings)
-				assert.Loosely(t, sber.proc.process(ctx, msg), should.BeNil)
+				So(sber.proc.process(ctx, msg), ShouldBeNil)
 				return sber
 			}
 
-			t.Run("empty", func(t *ftt.Test) {
+			Convey("empty", func() {
 				process()
-				assert.Loosely(t, sch.tasks, should.HaveLength(0))
+				So(sch.tasks, ShouldHaveLength, 0)
 			})
-			t.Run("message from an unwatched repo", func(t *ftt.Test) {
+			Convey("message from an unwatched repo", func() {
 				cfg := &listenerpb.Settings{
 					DisabledProjectRegexps: []string{"chromium"},
 					GerritSubscriptions:    []*listenerpb.Settings_GerritSubscription{settings},
 				}
-				assert.Loosely(t, finder.reload(cfg), should.BeNil)
+				So(finder.reload(cfg), ShouldBeNil)
 				msg.Data = payload
 				process()
-				assert.Loosely(t, sch.tasks, should.HaveLength(0))
+				So(sch.tasks, ShouldHaveLength, 0)
 			})
-			t.Run("message from a watched repo", func(t *ftt.Test) {
-				check := func(t testing.TB) {
-					process()
-					assert.Loosely(t, sch.tasks, should.Resemble([]*changelist.UpdateCLTask{
-						{
-							LuciProject: "chromium",
-							ExternalId:  "gerrit/example.org/123",
-							Requester:   changelist.UpdateCLTask_PUBSUB_POLL,
-							Hint:        &changelist.UpdateCLTask_Hint{MetaRevId: "feas"},
-						},
-					}))
-				}
-
-				t.Run("in json", func(t *ftt.Test) {
+			Convey("message from a watched repo", func() {
+				Convey("in json", func() {
 					msg.Data = payload
-					check(t)
 				})
-				t.Run("in binary", func(t *ftt.Test) {
+				Convey("in binary", func() {
 					event := &gerritpb.SourceRepoEvent{}
-					assert.Loosely(t, protojson.Unmarshal(payload, event), should.BeNil)
+					So(protojson.Unmarshal(payload, event), ShouldBeNil)
 					bin, err := proto.Marshal(event)
-					assert.Loosely(t, err, should.BeNil)
+					So(err, ShouldBeNil)
 					msg.Data = bin
 					settings.MessageFormat = listenerpb.Settings_GerritSubscription_PROTO_BINARY
-					check(t)
+				})
+				process()
+				So(sch.tasks, ShouldResembleProto, []*changelist.UpdateCLTask{
+					{
+						LuciProject: "chromium",
+						ExternalId:  "gerrit/example.org/123",
+						Requester:   changelist.UpdateCLTask_PUBSUB_POLL,
+						Hint:        &changelist.UpdateCLTask_Hint{MetaRevId: "feas"},
+					},
 				})
 			})
 
-			t.Run("panic for an unknown enum", func(t *ftt.Test) {
+			Convey("panic for an unknown enum", func() {
 				// This test is to ensure that gerritProcessor.process() handles
 				// all the enums defined for gerrit_subscription.message_format.
 				//

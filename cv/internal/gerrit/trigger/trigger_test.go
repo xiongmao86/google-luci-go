@@ -29,15 +29,14 @@ import (
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
 	"go.chromium.org/luci/cv/internal/run"
 
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
+	c "github.com/smartystreets/goconvey/convey"
+	la "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestHasAutoSubmit(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("HasAutoSubmit", t, func(t *ftt.Test) {
+	c.Convey("HasAutoSubmit", t, func() {
 		now := testclock.TestRecentTimeUTC
 		ci := &gerritpb.ChangeInfo{
 			Status:          gerritpb.ChangeStatus_NEW,
@@ -58,13 +57,13 @@ func TestHasAutoSubmit(t *testing.T) {
 				},
 			},
 		}
-		assert.Loosely(t, HasAutoSubmit(ci), should.BeFalse)
+		c.So(HasAutoSubmit(ci), c.ShouldBeFalse)
 		ci.Labels[AutoSubmitLabelName].All = []*gerritpb.ApprovalInfo{{
 			User:  gf.U("u-1"),
 			Value: modeToVote[run.FullRun],
 			Date:  timestamppb.New(now.Add(-15 * time.Minute)),
 		}}
-		assert.Loosely(t, HasAutoSubmit(ci), should.BeTrue)
+		c.So(HasAutoSubmit(ci), c.ShouldBeTrue)
 	})
 }
 
@@ -78,7 +77,7 @@ func TestFindCQTrigger(t *testing.T) {
 	const dryRunVote = 1
 	const fullRunVote = 2
 	cg := &cfgpb.ConfigGroup{}
-	ftt.Run("findCQTrigger", t, func(t *ftt.Test) {
+	c.Convey("findCQTrigger", t, func() {
 		now := testclock.TestRecentTimeUTC
 		ci := &gerritpb.ChangeInfo{
 			Status:          gerritpb.ChangeStatus_NEW,
@@ -100,50 +99,50 @@ func TestFindCQTrigger(t *testing.T) {
 			},
 		}
 
-		t.Run("Abandoned CL", func(t *ftt.Test) {
+		c.Convey("Abandoned CL", func() {
 			ci.Status = gerritpb.ChangeStatus_ABANDONED
-			assert.Loosely(t, findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), should.BeNil)
+			c.So(findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), c.ShouldBeNil)
 		})
-		t.Run("Merged CL", func(t *ftt.Test) {
+		c.Convey("Merged CL", func() {
 			ci.Status = gerritpb.ChangeStatus_MERGED
-			assert.Loosely(t, findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), should.BeNil)
+			c.So(findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), c.ShouldBeNil)
 		})
-		t.Run("No votes", func(t *ftt.Test) {
-			assert.Loosely(t, findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), should.BeNil)
+		c.Convey("No votes", func() {
+			c.So(findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), c.ShouldBeNil)
 		})
-		t.Run("No Commit-Queue label info", func(t *ftt.Test) {
+		c.Convey("No Commit-Queue label info", func() {
 			ci.Labels = nil
-			assert.Loosely(t, findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), should.BeNil)
+			c.So(findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg}), c.ShouldBeNil)
 		})
-		t.Run("Single vote", func(t *ftt.Test) {
+		c.Convey("Single vote", func() {
 			ci.Labels[CQLabelName].All = []*gerritpb.ApprovalInfo{{
 				User:  user1,
 				Value: dryRunVote,
 				Date:  timestamppb.New(now.Add(-15 * time.Minute)),
 			}}
 			trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-			assert.Loosely(t, trig, should.Resemble(&run.Trigger{
+			c.So(trig, la.ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 				Mode:            string(run.DryRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
-			}))
+			})
 		})
-		t.Run(">CQ+2 is clamped to CQ+2", func(t *ftt.Test) {
+		c.Convey(">CQ+2 is clamped to CQ+2", func() {
 			ci.Labels[CQLabelName].All = []*gerritpb.ApprovalInfo{{
 				User:  user1,
 				Value: 3,
 				Date:  timestamppb.New(now.Add(-15 * time.Minute)),
 			}}
 			trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-			assert.Loosely(t, trig, should.Resemble(&run.Trigger{
+			c.So(trig, la.ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 				Mode:            string(run.FullRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
-			}))
+			})
 		})
-		t.Run("Earliest votes wins", func(t *ftt.Test) {
+		c.Convey("Earliest votes wins", func() {
 			ci.Labels[CQLabelName].All = []*gerritpb.ApprovalInfo{
 				{
 					User:  user1,
@@ -157,30 +156,30 @@ func TestFindCQTrigger(t *testing.T) {
 				},
 			}
 			trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-			assert.Loosely(t, trig, should.Resemble(&run.Trigger{
+			c.So(trig, la.ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 				Mode:            string(run.DryRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
-			}))
-			t.Run("except when some later run was canceled via botdata message", func(t *ftt.Test) {
+			})
+			c.Convey("except when some later run was canceled via botdata message", func() {
 				cancelMsg, err := botdata.Append("", botdata.BotData{
 					Action:      botdata.Cancel,
 					TriggeredAt: now.Add(-15 * time.Minute),
 					Revision:    ci.GetCurrentRevision(),
 				})
-				assert.Loosely(t, err, should.BeNil)
+				c.So(err, c.ShouldBeNil)
 				ci.Messages = append(ci.Messages, &gerritpb.ChangeMessageInfo{Message: cancelMsg})
 				trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-				assert.Loosely(t, trig, should.Resemble(&run.Trigger{
+				c.So(trig, la.ShouldResembleProto, &run.Trigger{
 					Time:            timestamppb.New(now.Add(-5 * time.Minute)),
 					Mode:            string(run.DryRun),
 					GerritAccountId: user2.GetAccountId(),
 					Email:           user2.GetEmail(),
-				}))
+				})
 			})
 		})
-		t.Run("Earliest CQ+2 vote wins against even earlier CQ+1", func(t *ftt.Test) {
+		c.Convey("Earliest CQ+2 vote wins against even earlier CQ+1", func() {
 			ci.Labels[CQLabelName].All = []*gerritpb.ApprovalInfo{
 				{
 					User:  user1,
@@ -204,14 +203,14 @@ func TestFindCQTrigger(t *testing.T) {
 				},
 			}
 			trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-			assert.Loosely(t, trig, should.Resemble(&run.Trigger{
+			c.So(trig, la.ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
 				Mode:            string(run.FullRun),
 				GerritAccountId: user2.GetAccountId(),
 				Email:           user2.GetEmail(),
-			}))
+			})
 		})
-		t.Run("Sticky Vote bumps trigger time to cur revision creation time", func(t *ftt.Test) {
+		c.Convey("Sticky Vote bumps trigger time to cur revision creation time", func() {
 			ci.Labels[CQLabelName].All = []*gerritpb.ApprovalInfo{{
 				User:  user1,
 				Value: fullRunVote,
@@ -223,14 +222,14 @@ func TestFindCQTrigger(t *testing.T) {
 				Created: timestamppb.New(now.Add(-10 * time.Minute)),
 			}
 			trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-			assert.Loosely(t, trig, should.Resemble(&run.Trigger{
+			c.So(trig, la.ShouldResembleProto, &run.Trigger{
 				Time:            timestamppb.New(now.Add(-10 * time.Minute)),
 				Mode:            string(run.FullRun),
 				GerritAccountId: user1.GetAccountId(),
 				Email:           user1.GetEmail(),
-			}))
+			})
 		})
-		t.Run("Additional modes", func(t *ftt.Test) {
+		c.Convey("Additional modes", func() {
 			const customLabel = "Custom"
 			const customRunMode = "CUSTOM_RUN"
 			cg.AdditionalModes = []*cfgpb.Mode{
@@ -255,17 +254,17 @@ func TestFindCQTrigger(t *testing.T) {
 					Date:  timestamppb.New(now.Add(-15 * time.Minute)),
 				},
 			}}
-			t.Run("Simplest possible custom run", func(t *ftt.Test) {
+			c.Convey("Simplest possible custom run", func() {
 				trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-				assert.Loosely(t, trig, should.Resemble(&run.Trigger{
+				c.So(trig, la.ShouldResembleProto, &run.Trigger{
 					Time:            timestamppb.New(now.Add(-15 * time.Minute)),
 					Mode:            customRunMode,
 					ModeDefinition:  cg.AdditionalModes[0],
 					GerritAccountId: user1.GetAccountId(),
 					Email:           user1.GetEmail(),
-				}))
+				})
 			})
-			t.Run("Custom run despite other users' votes", func(t *ftt.Test) {
+			c.Convey("Custom run despite other users' votes", func() {
 				ci.Labels[CQLabelName].All = []*gerritpb.ApprovalInfo{
 					{
 						User:  user1,
@@ -291,41 +290,41 @@ func TestFindCQTrigger(t *testing.T) {
 					},
 				}}
 				trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-				assert.Loosely(t, trig.GetMode(), should.Equal(customRunMode))
+				c.So(trig.GetMode(), c.ShouldEqual, customRunMode)
 			})
-			t.Run("Not applicable cases", func(t *ftt.Test) {
-				t.Run("Additional vote must have the same timestamp", func(t *ftt.Test) {
-					t.Run("before", func(t *ftt.Test) {
+			c.Convey("Not applicable cases", func() {
+				c.Convey("Additional vote must have the same timestamp", func() {
+					c.Convey("before", func() {
 						ci.Labels[customLabel].GetAll()[0].Date.Seconds++
 						trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-						assert.Loosely(t, trig.GetMode(), should.Equal(string(run.DryRun)))
+						c.So(trig.GetMode(), c.ShouldEqual, string(run.DryRun))
 					})
-					t.Run("after", func(t *ftt.Test) {
+					c.Convey("after", func() {
 						ci.Labels[customLabel].GetAll()[0].Date.Seconds--
 						trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-						assert.Loosely(t, trig.GetMode(), should.Equal(string(run.DryRun)))
+						c.So(trig.GetMode(), c.ShouldEqual, string(run.DryRun))
 					})
 				})
-				t.Run("Additional vote be from the same account", func(t *ftt.Test) {
+				c.Convey("Additional vote be from the same account", func() {
 					ci.Labels[customLabel].GetAll()[0].User = user2
 					trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-					assert.Loosely(t, trig.GetMode(), should.Equal(string(run.DryRun)))
+					c.So(trig.GetMode(), c.ShouldEqual, string(run.DryRun))
 				})
-				t.Run("Additional vote must have expected value", func(t *ftt.Test) {
+				c.Convey("Additional vote must have expected value", func() {
 					ci.Labels[customLabel].GetAll()[0].Value = 100
 					trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-					assert.Loosely(t, trig.GetMode(), should.Equal(string(run.DryRun)))
+					c.So(trig.GetMode(), c.ShouldEqual, string(run.DryRun))
 				})
-				t.Run("Additional vote must be for the correct label", func(t *ftt.Test) {
+				c.Convey("Additional vote must be for the correct label", func() {
 					ci.Labels[customLabel+"-Other"] = ci.Labels[customLabel]
 					delete(ci.Labels, customLabel)
 					trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-					assert.Loosely(t, trig.GetMode(), should.Equal(string(run.DryRun)))
+					c.So(trig.GetMode(), c.ShouldEqual, string(run.DryRun))
 				})
-				t.Run("CQ vote must have correct value", func(t *ftt.Test) {
+				c.Convey("CQ vote must have correct value", func() {
 					ci.Labels[CQLabelName].GetAll()[0].Value = fullRunVote
 					trig := findCQTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg})
-					assert.Loosely(t, trig.GetMode(), should.Equal(string(run.FullRun)))
+					c.So(trig.GetMode(), c.ShouldEqual, string(run.FullRun))
 				})
 			})
 		})
@@ -366,13 +365,14 @@ func TestFindNewPatchsetRunTrigger(t *testing.T) {
 		TriggerNewPatchsetRunAfterPS: 1,
 	}
 
-	ftt.Run("findNewPatchsetRun", t, func(t *ftt.Test) {
-		t.Run("Not configured to trigger new patchset runs", func(t *ftt.Test) {
-			assert.Loosely(t,
+	c.Convey("findNewPatchsetRun", t, func() {
+		c.Convey("Not configured to trigger new patchset runs", func() {
+			c.So(
 				findNewPatchsetRunTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg, TriggerNewPatchsetRunAfterPS: cle.TriggerNewPatchsetRunAfterPS}),
-				should.BeNil)
+				c.ShouldBeNil,
+			)
 		})
-		t.Run("Configured", func(t *ftt.Test) {
+		c.Convey("Configured", func() {
 			// Add npr builder to config.
 			cg.Verifiers = &cfgpb.Verifiers{
 				Tryjob: &cfgpb.Verifiers_Tryjob{
@@ -384,24 +384,25 @@ func TestFindNewPatchsetRunTrigger(t *testing.T) {
 					},
 				},
 			}
-			t.Run("Current patchset not ended", func(t *ftt.Test) {
-				assert.Loosely(t,
+			c.Convey("Current patchset not ended", func() {
+				c.So(
 					findNewPatchsetRunTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg, TriggerNewPatchsetRunAfterPS: cle.TriggerNewPatchsetRunAfterPS}),
-					should.Resemble(
-						&run.Trigger{
-							Mode:            string(run.NewPatchsetRun),
-							Time:            timestamppb.New(ts2),
-							Email:           owner.GetEmail(),
-							GerritAccountId: owner.GetAccountId(),
-						},
-					))
+					la.ShouldResembleProto,
+					&run.Trigger{
+						Mode:            string(run.NewPatchsetRun),
+						Time:            timestamppb.New(ts2),
+						Email:           owner.GetEmail(),
+						GerritAccountId: owner.GetAccountId(),
+					},
+				)
 			})
-			t.Run("Current patchset already ended", func(t *ftt.Test) {
+			c.Convey("Current patchset already ended", func() {
 				// Set CLEntity NewPatchsetUploaded
 				cle.TriggerNewPatchsetRunAfterPS = 2
-				assert.Loosely(t,
+				c.So(
 					findNewPatchsetRunTrigger(&FindInput{ChangeInfo: ci, ConfigGroup: cg, TriggerNewPatchsetRunAfterPS: cle.TriggerNewPatchsetRunAfterPS}),
-					should.BeNil)
+					c.ShouldBeNil,
+				)
 			})
 		})
 	})

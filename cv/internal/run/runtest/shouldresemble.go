@@ -1,4 +1,4 @@
-// Copyright 2024 The LUCI Authors.
+// Copyright 2021 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,20 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package botapi
+package runtest
 
 import (
-	"context"
-
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
-
-	"go.chromium.org/luci/swarming/server/botsrv"
+	"go.chromium.org/luci/cv/internal/cvtesting"
 )
 
-// Event implements the handler that collect events from the bot.
+// ShouldResembleRun compares 2 Runs.
 //
-// TODO: Doc, implement.
-func (srv *BotAPIServer) Event(ctx context.Context, body *UnimplementedRequest, r *botsrv.Request) (botsrv.Response, error) {
-	return nil, status.Errorf(codes.Unimplemented, "not implemented yet")
+// Deprecated. Use cvtesting.SafeShouldResemble directly.
+func ShouldResembleRun(actual any, expected ...any) string {
+	return cvtesting.SafeShouldResemble(actual, expected...)
 }

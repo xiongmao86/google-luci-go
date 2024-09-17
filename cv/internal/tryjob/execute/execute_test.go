@@ -27,10 +27,6 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
@@ -43,11 +39,14 @@ import (
 	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestPrepExecutionPlan(t *testing.T) {
 	t.Parallel()
-	ftt.Run("PrepExecutionPlan", t, func(t *ftt.Test) {
+	Convey("PrepExecutionPlan", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
@@ -55,17 +54,17 @@ func TestPrepExecutionPlan(t *testing.T) {
 			Env: ct.Env,
 		}
 
-		t.Run("Tryjobs Updated", func(t *ftt.Test) {
+		Convey("Tryjobs Updated", func() {
 			const builderFoo = "foo"
 			r := &run.Run{
 				Mode: run.FullRun,
 			}
 			prepPlan := func(execState *tryjob.ExecutionState, updatedTryjobs ...int64) *plan {
 				_, p, err := executor.prepExecutionPlan(ctx, execState, r, updatedTryjobs, false)
-				assert.Loosely(t, err, should.BeNil)
+				So(err, ShouldBeNil)
 				return p
 			}
-			t.Run("Updates", func(t *ftt.Test) {
+			Convey("Updates", func() {
 				const prevTryjobID = 101
 				const curTryjobID = 102
 				builderFooDef := makeDefinition(builderFoo, true)
@@ -74,28 +73,28 @@ func TestPrepExecutionPlan(t *testing.T) {
 					appendAttempt(builderFoo, makeAttempt(prevTryjobID, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)).
 					appendAttempt(builderFoo, makeAttempt(curTryjobID, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)).
 					build()
-				t.Run("Updates previous attempts", func(t *ftt.Test) {
-					ensureTryjob(t, ctx, prevTryjobID, builderFooDef, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
+				Convey("Updates previous attempts", func() {
+					ensureTryjob(ctx, prevTryjobID, builderFooDef, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
 					plan := prepPlan(execState, prevTryjobID)
-					assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-					assert.Loosely(t, execState, should.Resemble(newExecStateBuilder().
+					So(plan.isEmpty(), ShouldBeTrue)
+					So(execState, ShouldResembleProto, newExecStateBuilder().
 						appendDefinition(builderFooDef).
 						appendAttempt(builderFoo, makeAttempt(prevTryjobID, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)).
 						appendAttempt(builderFoo, makeAttempt(curTryjobID, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)).
-						build()))
+						build())
 				})
-				t.Run("Ignore For not relevant Tryjob", func(t *ftt.Test) {
+				Convey("Ignore For not relevant Tryjob", func() {
 					original := proto.Clone(execState).(*tryjob.ExecutionState)
 					const randomTryjob int64 = 567
-					ensureTryjob(t, ctx, randomTryjob, builderFooDef, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
+					ensureTryjob(ctx, randomTryjob, builderFooDef, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
 					plan := prepPlan(execState, randomTryjob)
-					assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-					assert.Loosely(t, execState, should.Resemble(original))
+					So(plan.isEmpty(), ShouldBeTrue)
+					So(execState, ShouldResembleProto, original)
 				})
-				assert.Loosely(t, executor.logEntries, should.BeEmpty)
+				So(executor.logEntries, ShouldBeEmpty)
 			})
 
-			t.Run("Single Tryjob", func(t *ftt.Test) {
+			Convey("Single Tryjob", func() {
 				const tjID = 101
 				def := makeDefinition(builderFoo, true)
 				execState := newExecStateBuilder().
@@ -109,15 +108,15 @@ func TestPrepExecutionPlan(t *testing.T) {
 					}).
 					build()
 
-				t.Run("Succeeded", func(t *ftt.Test) {
-					tj := ensureTryjob(t, ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
+				Convey("Succeeded", func() {
+					tj := ensureTryjob(ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
 					plan := prepPlan(execState, tjID)
-					assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-					assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{
+					So(plan.isEmpty(), ShouldBeTrue)
+					So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{
 						makeAttempt(tjID, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED),
-					}))
-					assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_SUCCEEDED))
-					assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+					})
+					So(execState.Status, ShouldEqual, tryjob.ExecutionState_SUCCEEDED)
+					So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 						{
 							Time: timestamppb.New(ct.Clock.Now().UTC()),
 							Kind: &tryjob.ExecutionLogEntry_TryjobsEnded_{
@@ -128,30 +127,30 @@ func TestPrepExecutionPlan(t *testing.T) {
 								},
 							},
 						},
-					}))
+					})
 				})
 
-				t.Run("Succeeded but not reusable", func(t *ftt.Test) {
+				Convey("Succeeded but not reusable", func() {
 					ro := &recipe.Output{
 						Reusability: &recipe.Output_Reusability{
 							ModeAllowlist: []string{string(run.DryRun)},
 						},
 					}
-					assert.Loosely(t, isModeAllowed(r.Mode, ro.GetReusability().GetModeAllowlist()), should.BeFalse)
-					tj := ensureTryjob(t, ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
+					So(isModeAllowed(r.Mode, ro.GetReusability().GetModeAllowlist()), ShouldBeFalse)
+					tj := ensureTryjob(ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
 					tj.Result.Output = ro
-					assert.Loosely(t, datastore.Put(ctx, tj), should.BeNil)
+					So(datastore.Put(ctx, tj), ShouldBeNil)
 					tryjob.LatestAttempt(execState.GetExecutions()[0]).Reused = true
 					plan := prepPlan(execState, tjID)
-					assert.Loosely(t, plan.isEmpty(), should.BeFalse)
-					assert.Loosely(t, plan.triggerNewAttempt, should.HaveLength(1))
-					assert.Loosely(t, plan.triggerNewAttempt[0].definition, should.Resemble(def))
+					So(plan.isEmpty(), ShouldBeFalse)
+					So(plan.triggerNewAttempt, ShouldHaveLength, 1)
+					So(plan.triggerNewAttempt[0].definition, ShouldResembleProto, def)
 					attempt := makeAttempt(tjID, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
 					attempt.Reused = true
 					attempt.Result.Output = ro
-					assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{attempt}))
-					assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_RUNNING))
-					assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+					So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{attempt})
+					So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
+					So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 						{
 							Time: timestamppb.New(ct.Clock.Now().UTC()),
 							Kind: &tryjob.ExecutionLogEntry_TryjobsEnded_{
@@ -162,65 +161,65 @@ func TestPrepExecutionPlan(t *testing.T) {
 								},
 							},
 						},
-					}))
+					})
 				})
 
-				t.Run("Still Running", func(t *ftt.Test) {
-					tj := ensureTryjob(t, ctx, tjID, def, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)
-					t.Run("Tryjob is critical", func(t *ftt.Test) {
+				Convey("Still Running", func() {
+					tj := ensureTryjob(ctx, tjID, def, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)
+					Convey("Tryjob is critical", func() {
 						plan := prepPlan(execState, tjID)
-						assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-						assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_RUNNING))
-						assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{
+						So(plan.isEmpty(), ShouldBeTrue)
+						So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
+						So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{
 							makeAttempt(tjID, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN),
-						}))
-						t.Run("but no longer reusable", func(t *ftt.Test) {
+						})
+						Convey("but no longer reusable", func() {
 							ro := &recipe.Output{
 								Reusability: &recipe.Output_Reusability{
 									ModeAllowlist: []string{string(run.DryRun)},
 								},
 							}
-							assert.Loosely(t, isModeAllowed(r.Mode, ro.GetReusability().GetModeAllowlist()), should.BeFalse)
+							So(isModeAllowed(r.Mode, ro.GetReusability().GetModeAllowlist()), ShouldBeFalse)
 							tj.Result.Output = ro
-							assert.Loosely(t, datastore.Put(ctx, tj), should.BeNil)
+							So(datastore.Put(ctx, tj), ShouldBeNil)
 							tryjob.LatestAttempt(execState.GetExecutions()[0]).Reused = true
 							plan := prepPlan(execState, tjID)
-							assert.Loosely(t, plan.isEmpty(), should.BeFalse)
-							assert.Loosely(t, plan.triggerNewAttempt, should.HaveLength(1))
-							assert.Loosely(t, plan.triggerNewAttempt[0].definition, should.Resemble(def))
+							So(plan.isEmpty(), ShouldBeFalse)
+							So(plan.triggerNewAttempt, ShouldHaveLength, 1)
+							So(plan.triggerNewAttempt[0].definition, ShouldResembleProto, def)
 							attempt := makeAttempt(tjID, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)
 							attempt.Reused = true
 							attempt.Result.Output = ro
-							assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{attempt}))
-							assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_RUNNING))
+							So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{attempt})
+							So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
 						})
 					})
-					t.Run("Tryjob is not critical", func(t *ftt.Test) {
+					Convey("Tryjob is not critical", func() {
 						execState.GetRequirement().GetDefinitions()[0].Critical = false
 						plan := prepPlan(execState, tjID)
-						assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-						assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_SUCCEEDED))
-						assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{
+						So(plan.isEmpty(), ShouldBeTrue)
+						So(execState.Status, ShouldEqual, tryjob.ExecutionState_SUCCEEDED)
+						So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{
 							makeAttempt(tjID, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN),
-						}))
+						})
 					})
-					assert.Loosely(t, executor.logEntries, should.BeEmpty)
+					So(executor.logEntries, ShouldBeEmpty)
 				})
 
-				t.Run("Failed", func(t *ftt.Test) {
+				Convey("Failed", func() {
 					var tj *tryjob.Tryjob
-					t.Run("Critical and can retry", func(t *ftt.Test) {
+					Convey("Critical and can retry", func() {
 						// Quota allows retrying transient failure.
-						tj = ensureTryjob(t, ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
+						tj = ensureTryjob(ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
 						plan := prepPlan(execState, tjID)
-						assert.Loosely(t, plan.isEmpty(), should.BeFalse)
-						assert.Loosely(t, plan.triggerNewAttempt, should.HaveLength(1))
-						assert.Loosely(t, plan.triggerNewAttempt[0].definition, should.Resemble(execState.GetRequirement().GetDefinitions()[0]))
-						assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{
+						So(plan.isEmpty(), ShouldBeFalse)
+						So(plan.triggerNewAttempt, ShouldHaveLength, 1)
+						So(plan.triggerNewAttempt[0].definition, ShouldResembleProto, execState.GetRequirement().GetDefinitions()[0])
+						So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{
 							makeAttempt(tjID, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY),
-						}))
-						assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_RUNNING))
-						assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+						})
+						So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
+						So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 							{
 								Time: timestamppb.New(ct.Clock.Now().UTC()),
 								Kind: &tryjob.ExecutionLogEntry_TryjobsEnded_{
@@ -231,23 +230,23 @@ func TestPrepExecutionPlan(t *testing.T) {
 									},
 								},
 							},
-						}))
+						})
 					})
-					t.Run("Critical and can NOT retry", func(t *ftt.Test) {
+					Convey("Critical and can NOT retry", func() {
 						// Quota doesn't allow retrying permanent failure.
-						tj = ensureTryjob(t, ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)
+						tj = ensureTryjob(ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)
 						plan := prepPlan(execState, tjID)
-						assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-						assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{
+						So(plan.isEmpty(), ShouldBeTrue)
+						So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{
 							makeAttempt(tjID, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY),
-						}))
-						assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_FAILED))
-						assert.Loosely(t, execState.Failures, should.Resemble(&tryjob.ExecutionState_Failures{
+						})
+						So(execState.Status, ShouldEqual, tryjob.ExecutionState_FAILED)
+						So(execState.Failures, ShouldResembleProto, &tryjob.ExecutionState_Failures{
 							UnsuccessfulResults: []*tryjob.ExecutionState_Failures_UnsuccessfulResult{
 								{TryjobId: tjID},
 							},
-						}))
-						assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+						})
+						So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 							{
 								Time: timestamppb.New(ct.Clock.Now().UTC()),
 								Kind: &tryjob.ExecutionLogEntry_TryjobsEnded_{
@@ -269,20 +268,20 @@ func TestPrepExecutionPlan(t *testing.T) {
 									},
 								},
 							},
-						}))
+						})
 					})
-					t.Run("Tryjob is not critical", func(t *ftt.Test) {
-						tj = ensureTryjob(t, ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)
+					Convey("Tryjob is not critical", func() {
+						tj = ensureTryjob(ctx, tjID, def, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)
 						execState.GetRequirement().GetDefinitions()[0].Critical = false
 						plan := prepPlan(execState, tjID)
-						assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-						assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{
+						So(plan.isEmpty(), ShouldBeTrue)
+						So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{
 							makeAttempt(tjID, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY),
-						}))
+						})
 						// Still consider execution as succeeded even though non-critical
 						// tryjob has failed.
-						assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_SUCCEEDED))
-						assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+						So(execState.Status, ShouldEqual, tryjob.ExecutionState_SUCCEEDED)
+						So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 							{
 								Time: timestamppb.New(ct.Clock.Now().UTC()),
 								Kind: &tryjob.ExecutionLogEntry_TryjobsEnded_{
@@ -293,33 +292,33 @@ func TestPrepExecutionPlan(t *testing.T) {
 									},
 								},
 							},
-						}))
+						})
 					})
 				})
 
-				t.Run("Untriggered", func(t *ftt.Test) {
-					ensureTryjob(t, ctx, tjID, def, tryjob.Status_UNTRIGGERED, tryjob.Result_UNKNOWN)
-					t.Run("Reused", func(t *ftt.Test) {
+				Convey("Untriggered", func() {
+					ensureTryjob(ctx, tjID, def, tryjob.Status_UNTRIGGERED, tryjob.Result_UNKNOWN)
+					Convey("Reused", func() {
 						tryjob.LatestAttempt(execState.GetExecutions()[0]).Reused = true
 						plan := prepPlan(execState, tjID)
-						assert.Loosely(t, plan.isEmpty(), should.BeFalse)
-						assert.Loosely(t, plan.triggerNewAttempt, should.HaveLength(1))
-						assert.Loosely(t, plan.triggerNewAttempt[0].definition, should.Resemble(execState.GetRequirement().GetDefinitions()[0]))
+						So(plan.isEmpty(), ShouldBeFalse)
+						So(plan.triggerNewAttempt, ShouldHaveLength, 1)
+						So(plan.triggerNewAttempt[0].definition, ShouldResembleProto, execState.GetRequirement().GetDefinitions()[0])
 						attempt := makeAttempt(tjID, tryjob.Status_UNTRIGGERED, tryjob.Result_UNKNOWN)
 						attempt.Reused = true
-						assert.Loosely(t, execState.Executions[0].Attempts, should.Resemble([]*tryjob.ExecutionState_Execution_Attempt{attempt}))
-						assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_RUNNING))
+						So(execState.Executions[0].Attempts, ShouldResembleProto, []*tryjob.ExecutionState_Execution_Attempt{attempt})
+						So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
 					})
-					t.Run("Not critical", func(t *ftt.Test) {
+					Convey("Not critical", func() {
 						execState.GetRequirement().GetDefinitions()[0].Critical = false
 						plan := prepPlan(execState, tjID)
-						assert.Loosely(t, plan.isEmpty(), should.BeTrue)
+						So(plan.isEmpty(), ShouldBeTrue)
 					})
-					assert.Loosely(t, executor.logEntries, should.BeEmpty)
+					So(executor.logEntries, ShouldBeEmpty)
 				})
 			})
 
-			t.Run("Multiple Tryjobs", func(t *ftt.Test) {
+			Convey("Multiple Tryjobs", func() {
 				builder1Def := makeDefinition("builder1", true)
 				builder2Def := makeDefinition("builder2", false)
 				builder3Def := makeDefinition("builder3", true)
@@ -338,48 +337,48 @@ func TestPrepExecutionPlan(t *testing.T) {
 					}).
 					build()
 
-				t.Run("Has non-ended critical Tryjobs", func(t *ftt.Test) {
-					ensureTryjob(t, ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
-					ensureTryjob(t, ctx, 201, builder2Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
+				Convey("Has non-ended critical Tryjobs", func() {
+					ensureTryjob(ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
+					ensureTryjob(ctx, 201, builder2Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
 					// 301 has not completed.
 					plan := prepPlan(execState, 101, 201)
-					assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-					assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_RUNNING))
+					So(plan.isEmpty(), ShouldBeTrue)
+					So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
 				})
-				t.Run("Execution ends when all critical tryjob ended", func(t *ftt.Test) {
-					ensureTryjob(t, ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
+				Convey("Execution ends when all critical tryjob ended", func() {
+					ensureTryjob(ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
 					// 201 (non-critical) has not completed.
-					ensureTryjob(t, ctx, 301, builder3Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
+					ensureTryjob(ctx, 301, builder3Def, tryjob.Status_ENDED, tryjob.Result_SUCCEEDED)
 					plan := prepPlan(execState, 101, 301)
-					assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-					assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_SUCCEEDED))
+					So(plan.isEmpty(), ShouldBeTrue)
+					So(execState.Status, ShouldEqual, tryjob.ExecutionState_SUCCEEDED)
 				})
-				t.Run("Failed critical Tryjob fails the execution", func(t *ftt.Test) {
-					ensureTryjob(t, ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)
+				Convey("Failed critical Tryjob fails the execution", func() {
+					ensureTryjob(ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_FAILED_PERMANENTLY)
 					// One critical tryjob is still running.
-					ensureTryjob(t, ctx, 301, builder3Def, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)
+					ensureTryjob(ctx, 301, builder3Def, tryjob.Status_TRIGGERED, tryjob.Result_UNKNOWN)
 					plan := prepPlan(execState, 101, 301)
-					assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-					assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_FAILED))
-					assert.Loosely(t, execState.Failures, should.Resemble(&tryjob.ExecutionState_Failures{
+					So(plan.isEmpty(), ShouldBeTrue)
+					So(execState.Status, ShouldEqual, tryjob.ExecutionState_FAILED)
+					So(execState.Failures, ShouldResembleProto, &tryjob.ExecutionState_Failures{
 						UnsuccessfulResults: []*tryjob.ExecutionState_Failures_UnsuccessfulResult{
 							{TryjobId: 101},
 						},
-					}))
+					})
 				})
-				t.Run("Can retry multiple", func(t *ftt.Test) {
-					ensureTryjob(t, ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
+				Convey("Can retry multiple", func() {
+					ensureTryjob(ctx, 101, builder1Def, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
 					// 201 has not completed.
-					ensureTryjob(t, ctx, 301, builder3Def, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
+					ensureTryjob(ctx, 301, builder3Def, tryjob.Status_ENDED, tryjob.Result_FAILED_TRANSIENTLY)
 					plan := prepPlan(execState, 101, 301)
-					assert.Loosely(t, plan.isEmpty(), should.BeFalse)
-					assert.Loosely(t, plan.triggerNewAttempt, should.HaveLength(2))
-					assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_RUNNING))
+					So(plan.isEmpty(), ShouldBeFalse)
+					So(plan.triggerNewAttempt, ShouldHaveLength, 2)
+					So(execState.Status, ShouldEqual, tryjob.ExecutionState_RUNNING)
 				})
 			})
 		})
 
-		t.Run("Requirement Changed", func(t *ftt.Test) {
+		Convey("Requirement Changed", func() {
 			var builderFooDef = makeDefinition("builderFoo", true)
 			latestReqmt := &tryjob.Requirement{
 				Definitions: []*tryjob.Definition{
@@ -394,71 +393,71 @@ func TestPrepExecutionPlan(t *testing.T) {
 				},
 			}
 
-			t.Run("No-op if current version newer than target version", func(t *ftt.Test) {
+			Convey("No-op if current version newer than target version", func() {
 				execState := newExecStateBuilder().
 					withRequirementVersion(int(r.Tryjobs.GetRequirementVersion()) + 1).
 					build()
 				_, plan, err := executor.prepExecutionPlan(ctx, execState, r, nil, true)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-				assert.Loosely(t, executor.logEntries, should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(plan.isEmpty(), ShouldBeTrue)
+				So(executor.logEntries, ShouldBeEmpty)
 			})
 
-			t.Run("New Requirement", func(t *ftt.Test) {
+			Convey("New Requirement", func() {
 				execState := newExecStateBuilder().build()
 				execState, plan, err := executor.prepExecutionPlan(ctx, execState, r, nil, true)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.Requirement, should.Resemble(latestReqmt))
-				assert.Loosely(t, plan.triggerNewAttempt, should.HaveLength(1))
-				assert.Loosely(t, plan.triggerNewAttempt[0].definition, should.Resemble(builderFooDef))
-				assert.Loosely(t, executor.logEntries, should.BeEmpty)
+				So(err, ShouldBeNil)
+				So(execState.Requirement, ShouldResembleProto, latestReqmt)
+				So(plan.triggerNewAttempt, ShouldHaveLength, 1)
+				So(plan.triggerNewAttempt[0].definition, ShouldResembleProto, builderFooDef)
+				So(executor.logEntries, ShouldBeEmpty)
 			})
 
-			t.Run("Removed Tryjob", func(t *ftt.Test) {
+			Convey("Removed Tryjob", func() {
 				removedDef := makeDefinition("removed", true)
 				execState := newExecStateBuilder().
 					appendDefinition(removedDef).
 					appendDefinition(builderFooDef).
 					build()
 				execState, plan, err := executor.prepExecutionPlan(ctx, execState, r, nil, true)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.Requirement, should.Resemble(latestReqmt))
-				assert.Loosely(t, plan.triggerNewAttempt, should.BeEmpty)
-				assert.Loosely(t, plan.discard, should.HaveLength(1))
-				assert.Loosely(t, plan.discard[0].definition, should.Resemble(removedDef))
-				assert.Loosely(t, execState.Executions, should.HaveLength(1))
-				assert.Loosely(t, plan.discard[0].discardReason, should.Equal(noLongerRequiredInConfig))
-				assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+				So(err, ShouldBeNil)
+				So(execState.Requirement, ShouldResembleProto, latestReqmt)
+				So(plan.triggerNewAttempt, ShouldBeEmpty)
+				So(plan.discard, ShouldHaveLength, 1)
+				So(plan.discard[0].definition, ShouldResembleProto, removedDef)
+				So(execState.Executions, ShouldHaveLength, 1)
+				So(plan.discard[0].discardReason, ShouldEqual, noLongerRequiredInConfig)
+				So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 					{
 						Time: timestamppb.New(ct.Clock.Now().UTC()),
 						Kind: &tryjob.ExecutionLogEntry_RequirementChanged_{
 							RequirementChanged: &tryjob.ExecutionLogEntry_RequirementChanged{},
 						},
 					},
-				}))
+				})
 			})
 
-			t.Run("Changed Tryjob", func(t *ftt.Test) {
+			Convey("Changed Tryjob", func() {
 				builderFooOriginal := proto.Clone(builderFooDef).(*tryjob.Definition)
 				builderFooOriginal.DisableReuse = !builderFooDef.DisableReuse
 				execState := newExecStateBuilder().
 					appendDefinition(builderFooOriginal).
 					build()
 				execState, plan, err := executor.prepExecutionPlan(ctx, execState, r, nil, true)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.Requirement, should.Resemble(latestReqmt))
-				assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-				assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+				So(err, ShouldBeNil)
+				So(execState.Requirement, ShouldResembleProto, latestReqmt)
+				So(plan.isEmpty(), ShouldBeTrue)
+				So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 					{
 						Time: timestamppb.New(ct.Clock.Now().UTC()),
 						Kind: &tryjob.ExecutionLogEntry_RequirementChanged_{
 							RequirementChanged: &tryjob.ExecutionLogEntry_RequirementChanged{},
 						},
 					},
-				}))
+				})
 			})
 
-			t.Run("Change in retry config", func(t *ftt.Test) {
+			Convey("Change in retry config", func() {
 				execState := newExecStateBuilder().
 					appendDefinition(builderFooDef).
 					withRetryConfig(&cfgpb.Verifiers_Tryjob_RetryConfig{
@@ -467,29 +466,29 @@ func TestPrepExecutionPlan(t *testing.T) {
 					}).
 					build()
 				execState, plan, err := executor.prepExecutionPlan(ctx, execState, r, nil, true)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.Requirement, should.Resemble(latestReqmt))
-				assert.Loosely(t, plan.isEmpty(), should.BeTrue)
-				assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+				So(err, ShouldBeNil)
+				So(execState.Requirement, ShouldResembleProto, latestReqmt)
+				So(plan.isEmpty(), ShouldBeTrue)
+				So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 					{
 						Time: timestamppb.New(ct.Clock.Now().UTC()),
 						Kind: &tryjob.ExecutionLogEntry_RequirementChanged_{
 							RequirementChanged: &tryjob.ExecutionLogEntry_RequirementChanged{},
 						},
 					},
-				}))
+				})
 			})
 
-			t.Run("Empty definitions", func(t *ftt.Test) {
+			Convey("Empty definitions", func() {
 				latestReqmt.Definitions = nil
 				execState := newExecStateBuilder().
 					appendDefinition(builderFooDef).
 					build()
 				execState, plan, err := executor.prepExecutionPlan(ctx, execState, r, nil, true)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.Requirement, should.Resemble(latestReqmt))
-				assert.Loosely(t, plan.discard, should.HaveLength(1))
-				assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_SUCCEEDED))
+				So(err, ShouldBeNil)
+				So(execState.Requirement, ShouldResembleProto, latestReqmt)
+				So(plan.discard, ShouldHaveLength, 1)
+				So(execState.Status, ShouldEqual, tryjob.ExecutionState_SUCCEEDED)
 			})
 		})
 	})
@@ -497,11 +496,11 @@ func TestPrepExecutionPlan(t *testing.T) {
 
 func TestExecutePlan(t *testing.T) {
 	t.Parallel()
-	ftt.Run("ExecutePlan", t, func(t *ftt.Test) {
+	Convey("ExecutePlan", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 
-		t.Run("Discard tryjobs", func(t *ftt.Test) {
+		Convey("Discard tryjobs", func() {
 			executor := &Executor{
 				Env: ct.Env,
 			}
@@ -538,8 +537,8 @@ func TestExecutePlan(t *testing.T) {
 					},
 				},
 			}, nil, nil)
-			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, executor.logEntries, should.Resemble([]*tryjob.ExecutionLogEntry{
+			So(err, ShouldBeNil)
+			So(executor.logEntries, ShouldResembleProto, []*tryjob.ExecutionLogEntry{
 				{
 					Time: timestamppb.New(ct.Clock.Now().UTC()),
 					Kind: &tryjob.ExecutionLogEntry_TryjobDiscarded_{
@@ -553,10 +552,10 @@ func TestExecutePlan(t *testing.T) {
 						},
 					},
 				},
-			}))
+			})
 		})
 
-		t.Run("Trigger new attempt", func(t *ftt.Test) {
+		Convey("Trigger new attempt", func() {
 			const (
 				lProject        = "test_proj"
 				configGroupName = "test_config_group"
@@ -602,7 +601,7 @@ func TestExecutePlan(t *testing.T) {
 					Email: "triggerer@example.com",
 				},
 			}
-			assert.Loosely(t, datastore.Put(ctx, runCL), should.BeNil)
+			So(datastore.Put(ctx, runCL), ShouldBeNil)
 			builder := &bbpb.BuilderID{
 				Project: lProject,
 				Bucket:  "some_bucket",
@@ -634,7 +633,7 @@ func TestExecutePlan(t *testing.T) {
 				Status: tryjob.ExecutionState_RUNNING,
 			}
 
-			t.Run("New Tryjob is not launched when tryjob can be reused", func(t *ftt.Test) {
+			Convey("New Tryjob is not launched when tryjob can be reused", func() {
 				result := &tryjob.Result{
 					CreateTime: timestamppb.New(now.Add(-staleTryjobAge / 2)),
 					Backend: &tryjob.Result_Buildbucket_{
@@ -657,9 +656,9 @@ func TestExecutePlan(t *testing.T) {
 					LaunchedBy:       common.MakeRunID(lProject, now.Add(-2*time.Hour), 1, []byte("efgh")),
 					Result:           result,
 				}
-				assert.Loosely(t, datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+				So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 					return tryjob.SaveTryjobs(ctx, []*tryjob.Tryjob{reuseTryjob}, nil)
-				}, nil), should.BeNil)
+				}, nil), ShouldBeNil)
 				execState, err := executor.executePlan(ctx, &plan{
 					triggerNewAttempt: []planItem{
 						{
@@ -668,9 +667,9 @@ func TestExecutePlan(t *testing.T) {
 						},
 					},
 				}, r, execState)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.GetStatus(), should.Equal(tryjob.ExecutionState_RUNNING))
-				assert.Loosely(t, execState.GetExecutions()[0].GetAttempts(), should.Resemble(
+				So(err, ShouldBeNil)
+				So(execState.GetStatus(), ShouldEqual, tryjob.ExecutionState_RUNNING)
+				So(execState.GetExecutions()[0].GetAttempts(), ShouldResembleProto,
 					[]*tryjob.ExecutionState_Execution_Attempt{
 						{
 							TryjobId:   int64(reuseTryjob.ID),
@@ -679,11 +678,11 @@ func TestExecutePlan(t *testing.T) {
 							Result:     result,
 							Reused:     true,
 						},
-					}))
-				assert.Loosely(t, executor.stagedMetricReportFns, should.BeEmpty)
+					})
+				So(executor.stagedMetricReportFns, ShouldBeEmpty)
 			})
 
-			t.Run("When Tryjob can't be reused, thus launch a new Tryjob", func(t *ftt.Test) {
+			Convey("When Tryjob can't be reused, thus launch a new Tryjob", func() {
 				execState, err := executor.executePlan(ctx, &plan{
 					triggerNewAttempt: []planItem{
 						{
@@ -692,22 +691,22 @@ func TestExecutePlan(t *testing.T) {
 						},
 					},
 				}, r, execState)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.GetStatus(), should.Equal(tryjob.ExecutionState_RUNNING))
-				assert.Loosely(t, execState.GetExecutions()[0].GetAttempts(), should.HaveLength(1))
+				So(err, ShouldBeNil)
+				So(execState.GetStatus(), ShouldEqual, tryjob.ExecutionState_RUNNING)
+				So(execState.GetExecutions()[0].GetAttempts(), ShouldHaveLength, 1)
 				attempt := execState.GetExecutions()[0].GetAttempts()[0]
-				assert.Loosely(t, attempt.GetTryjobId(), should.NotEqual(0))
-				assert.Loosely(t, attempt.GetExternalId(), should.NotBeEmpty)
-				assert.Loosely(t, attempt.GetStatus(), should.Equal(tryjob.Status_TRIGGERED))
-				assert.Loosely(t, attempt.GetReused(), should.BeFalse)
-				assert.Loosely(t, executor.stagedMetricReportFns, should.HaveLength(1))
+				So(attempt.GetTryjobId(), ShouldNotEqual, 0)
+				So(attempt.GetExternalId(), ShouldNotBeEmpty)
+				So(attempt.GetStatus(), ShouldEqual, tryjob.Status_TRIGGERED)
+				So(attempt.GetReused(), ShouldBeFalse)
+				So(executor.stagedMetricReportFns, ShouldHaveLength, 1)
 				executor.stagedMetricReportFns[0](ctx)
 				tryjob.RunWithBuilderMetricsTarget(ctx, ct.Env, def, func(ctx context.Context) {
-					assert.Loosely(t, ct.TSMonSentValue(ctx, metrics.Public.TryjobLaunched, lProject, configGroupName, true, false), should.Equal(1))
+					So(ct.TSMonSentValue(ctx, metrics.Public.TryjobLaunched, lProject, configGroupName, true, false), ShouldEqual, 1)
 				})
 			})
 
-			t.Run("Fail the execution if encounter launch failure", func(t *ftt.Test) {
+			Convey("Fail the execution if encounter launch failure", func() {
 				def.GetBuildbucket().GetBuilder().Project = "another_proj"
 				execState, err := executor.executePlan(ctx, &plan{
 					triggerNewAttempt: []planItem{
@@ -717,22 +716,22 @@ func TestExecutePlan(t *testing.T) {
 						},
 					},
 				}, r, execState)
-				assert.Loosely(t, err, should.BeNil)
-				assert.Loosely(t, execState.GetExecutions()[0].GetAttempts(), should.HaveLength(1))
+				So(err, ShouldBeNil)
+				So(execState.GetExecutions()[0].GetAttempts(), ShouldHaveLength, 1)
 				attempt := execState.GetExecutions()[0].GetAttempts()[0]
-				assert.Loosely(t, attempt.GetTryjobId(), should.NotEqual(0))
-				assert.Loosely(t, attempt.GetExternalId(), should.BeEmpty)
-				assert.Loosely(t, attempt.GetStatus(), should.Equal(tryjob.Status_UNTRIGGERED))
-				assert.Loosely(t, execState.Status, should.Equal(tryjob.ExecutionState_FAILED))
-				assert.Loosely(t, execState.Failures, should.Resemble(&tryjob.ExecutionState_Failures{
+				So(attempt.GetTryjobId(), ShouldNotEqual, 0)
+				So(attempt.GetExternalId(), ShouldBeEmpty)
+				So(attempt.GetStatus(), ShouldEqual, tryjob.Status_UNTRIGGERED)
+				So(execState.Status, ShouldEqual, tryjob.ExecutionState_FAILED)
+				So(execState.Failures, ShouldResembleProto, &tryjob.ExecutionState_Failures{
 					LaunchFailures: []*tryjob.ExecutionState_Failures_LaunchFailure{
 						{
 							Definition: def,
 							Reason:     "received NotFound from buildbucket. message: builder another_proj/some_bucket/some_builder not found",
 						},
 					},
-				}))
-				assert.Loosely(t, executor.stagedMetricReportFns, should.BeEmpty)
+				})
+				So(executor.stagedMetricReportFns, ShouldBeEmpty)
 			})
 		})
 	})
@@ -828,9 +827,7 @@ func makeAttempt(tjID int64, status tryjob.Status, resultStatus tryjob.Result_St
 	}
 }
 
-func ensureTryjob(t testing.TB, ctx context.Context, id int64, def *tryjob.Definition, status tryjob.Status, resultStatus tryjob.Result_Status) *tryjob.Tryjob {
-	t.Helper()
-
+func ensureTryjob(ctx context.Context, id int64, def *tryjob.Definition, status tryjob.Status, resultStatus tryjob.Result_Status) *tryjob.Tryjob {
 	now := datastore.RoundTime(clock.Now(ctx).UTC())
 	tj := &tryjob.Tryjob{
 		ID:               common.TryjobID(id),
@@ -843,6 +840,6 @@ func ensureTryjob(t testing.TB, ctx context.Context, id int64, def *tryjob.Defin
 			Status: resultStatus,
 		},
 	}
-	assert.Loosely(t, datastore.Put(ctx, tj), should.BeNil, truth.LineContext())
+	So(datastore.Put(ctx, tj), ShouldBeNil)
 	return tj
 }

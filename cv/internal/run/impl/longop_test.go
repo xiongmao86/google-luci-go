@@ -24,9 +24,6 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/testing/ftt"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
@@ -38,26 +35,28 @@ import (
 	"go.chromium.org/luci/cv/internal/run/impl/state"
 	"go.chromium.org/luci/cv/internal/run/runtest"
 
+	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/retry/transient"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestLongOps(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("Manager handles long ops", t, func(t *ftt.Test) {
+	Convey("Manager handles long ops", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		const runID = "chromium/222-1-deadbeef"
 		const initialEVersion = 10
-		assert.Loosely(t, datastore.Put(ctx, &run.Run{
+		So(datastore.Put(ctx, &run.Run{
 			ID:       runID,
 			Status:   run.Status_RUNNING,
 			EVersion: initialEVersion,
-		}), should.BeNil)
+		}), ShouldBeNil)
 
 		loadRun := func(ctx context.Context) *run.Run {
 			ret := &run.Run{ID: runID}
-			assert.Loosely(t, datastore.Get(ctx, ret), should.BeNil)
+			So(datastore.Get(ctx, ret), ShouldBeNil)
 			return ret
 		}
 
@@ -76,73 +75,73 @@ func TestLongOps(t *testing.T) {
 				PostStartMessage: true,
 			},
 		})
-		assert.Loosely(t, rs.OngoingLongOps.GetOps(), should.HaveLength(1))
+		So(rs.OngoingLongOps.GetOps(), ShouldHaveLength, 1)
 
 		// Simulate what happens when Run state is transactionally updated.
-		assert.Loosely(t, datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		So(datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 			return proc.SaveState(ctx, eventbox.State(rs), eventbox.EVersion(rs.EVersion+1))
-		}, nil), should.BeNil)
+		}, nil), ShouldBeNil)
 
 		// Verify that Run's state records new Long operation.
 		r := loadRun(ctx)
-		assert.Loosely(t, r.OngoingLongOps.GetOps(), should.HaveLength(1))
+		So(r.OngoingLongOps.GetOps(), ShouldHaveLength, 1)
 		op := r.OngoingLongOps.GetOps()[opID]
-		assert.Loosely(t, op, should.Resemble(&run.OngoingLongOps_Op{
+		So(op, ShouldResembleProto, &run.OngoingLongOps_Op{
 			CancelRequested: false,
 			Deadline:        timestamppb.New(ct.Clock.Now().Add(time.Minute)),
 			Work: &run.OngoingLongOps_Op_PostStartMessage{
 				PostStartMessage: true,
 			},
-		}))
+		})
 		// Verify that long op task was enqueued.
-		assert.Loosely(t, ct.TQ.Tasks().Payloads(), should.Resemble([]proto.Message{
+		So(ct.TQ.Tasks().Payloads(), ShouldResembleProto, []proto.Message{
 			&eventpb.ManageRunLongOpTask{
 				OperationId: opID,
 				RunId:       runID,
 			},
-		}))
+		})
 
-		t.Run("manager handles Long Operation TQ task", func(t *ftt.Test) {
+		Convey("manager handles Long Operation TQ task", func() {
 			manager := New(notifier, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, ct.Env)
 
-			t.Run("OK", func(t *ftt.Test) {
+			Convey("OK", func() {
 				called := false
 				manager.testDoLongOperationWithDeadline = func(ctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
 					called = true
 					d, ok := ctx.Deadline()
-					assert.Loosely(t, ok, should.BeTrue)
-					assert.Loosely(t, d.UTC(), should.Resemble(op.GetDeadline().AsTime()))
+					So(ok, ShouldBeTrue)
+					So(d.UTC(), ShouldResemble, op.GetDeadline().AsTime())
 					return &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_SUCCEEDED}, nil
 				}
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-				assert.Loosely(t, called, should.BeTrue)
-				runtest.AssertReceivedLongOpCompleted(t, ctx, runID, &eventpb.LongOpCompleted{
+				So(called, ShouldBeTrue)
+				runtest.AssertReceivedLongOpCompleted(ctx, runID, &eventpb.LongOpCompleted{
 					OperationId: opID,
 					Status:      eventpb.LongOpCompleted_SUCCEEDED,
 				})
 			})
 
-			t.Run("CancelRequested handling", func(t *ftt.Test) {
+			Convey("CancelRequested handling", func() {
 				rs := &state.RunState{Run: *loadRun(ctx)}
 				rs.RequestLongOpCancellation(opID)
 				rs.EVersion++
-				assert.Loosely(t, datastore.Put(ctx, &rs.Run), should.BeNil)
+				So(datastore.Put(ctx, &rs.Run), ShouldBeNil)
 
 				called := false
 				manager.testDoLongOperationWithDeadline = func(ctx context.Context, opBase *longops.Base) (*eventpb.LongOpCompleted, error) {
 					called = true
-					assert.Loosely(t, opBase.IsCancelRequested(), should.BeTrue)
+					So(opBase.IsCancelRequested(), ShouldBeTrue)
 					return &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_CANCELLED}, nil
 				}
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-				assert.Loosely(t, called, should.BeTrue)
-				runtest.AssertReceivedLongOpCompleted(t, ctx, runID, &eventpb.LongOpCompleted{
+				So(called, ShouldBeTrue)
+				runtest.AssertReceivedLongOpCompleted(ctx, runID, &eventpb.LongOpCompleted{
 					OperationId: opID,
 					Status:      eventpb.LongOpCompleted_CANCELLED,
 				})
 			})
 
-			t.Run("Expired long op must not be executed, but Run Manager should be notified", func(t *ftt.Test) {
+			Convey("Expired long op must not be executed, but Run Manager should be notified", func() {
 				ct.Clock.Add(time.Hour)
 				called := false
 				manager.testDoLongOperationWithDeadline = func(ctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
@@ -150,14 +149,14 @@ func TestLongOps(t *testing.T) {
 					return &eventpb.LongOpCompleted{}, nil
 				}
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-				assert.Loosely(t, called, should.BeFalse)
-				runtest.AssertReceivedLongOpCompleted(t, ctx, runID, &eventpb.LongOpCompleted{
+				So(called, ShouldBeFalse)
+				runtest.AssertReceivedLongOpCompleted(ctx, runID, &eventpb.LongOpCompleted{
 					OperationId: opID,
 					Status:      eventpb.LongOpCompleted_EXPIRED,
 				})
 			})
 
-			t.Run("Expired while executing", func(t *ftt.Test) {
+			Convey("Expired while executing", func() {
 				called := false
 				manager.testDoLongOperationWithDeadline = func(dctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
 					called = true
@@ -166,18 +165,18 @@ func TestLongOps(t *testing.T) {
 					for dctx.Err() == nil {
 						clock.Sleep(dctx, time.Second)
 					}
-					assert.Loosely(t, dctx.Err(), should.ErrLike(context.DeadlineExceeded))
+					So(dctx.Err(), ShouldNotBeNil)
 					return nil, errors.Annotate(dctx.Err(), "somehow treating as permanent failure").Err()
 				}
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-				assert.Loosely(t, called, should.BeTrue)
-				runtest.AssertReceivedLongOpCompleted(t, ctx, runID, &eventpb.LongOpCompleted{
+				So(called, ShouldBeTrue)
+				runtest.AssertReceivedLongOpCompleted(ctx, runID, &eventpb.LongOpCompleted{
 					OperationId: opID,
 					Status:      eventpb.LongOpCompleted_EXPIRED,
 				})
 			})
 
-			t.Run("Transient failure is retried", func(t *ftt.Test) {
+			Convey("Transient failure is retried", func() {
 				called := 0
 				manager.testDoLongOperationWithDeadline = func(ctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
 					called++
@@ -187,14 +186,14 @@ func TestLongOps(t *testing.T) {
 					return &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_SUCCEEDED}, nil
 				}
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-				assert.Loosely(t, called, should.Equal(2))
-				runtest.AssertReceivedLongOpCompleted(t, ctx, runID, &eventpb.LongOpCompleted{
+				So(called, ShouldEqual, 2)
+				runtest.AssertReceivedLongOpCompleted(ctx, runID, &eventpb.LongOpCompleted{
 					OperationId: opID,
 					Status:      eventpb.LongOpCompleted_SUCCEEDED,
 				})
 			})
 
-			t.Run("Non-transient failure is fatal", func(t *ftt.Test) {
+			Convey("Non-transient failure is fatal", func() {
 				called := 0
 				manager.testDoLongOperationWithDeadline = func(ctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
 					called++
@@ -204,37 +203,37 @@ func TestLongOps(t *testing.T) {
 					return &eventpb.LongOpCompleted{}, nil
 				}
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-				assert.Loosely(t, called, should.Equal(1))
-				runtest.AssertReceivedLongOpCompleted(t, ctx, runID, &eventpb.LongOpCompleted{
+				So(called, ShouldEqual, 1)
+				runtest.AssertReceivedLongOpCompleted(ctx, runID, &eventpb.LongOpCompleted{
 					OperationId: opID,
 					Status:      eventpb.LongOpCompleted_FAILED,
 				})
 			})
 
-			t.Run("Doesn't execute in weird cases", func(t *ftt.Test) {
-				t.Run("Run deleted", func(t *ftt.Test) {
-					assert.Loosely(t, datastore.Delete(ctx, &run.Run{ID: runID}), should.BeNil)
+			Convey("Doesn't execute in weird cases", func() {
+				Convey("Run deleted", func() {
+					So(datastore.Delete(ctx, &run.Run{ID: runID}), ShouldBeNil)
 					called := false
 					manager.testDoLongOperationWithDeadline = func(ctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
 						called = true
 						return &eventpb.LongOpCompleted{}, nil
 					}
 					ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-					assert.Loosely(t, called, should.BeFalse)
-					runtest.AssertEventboxEmpty(t, ctx, runID)
+					So(called, ShouldBeFalse)
+					runtest.AssertEventboxEmpty(ctx, runID)
 				})
-				t.Run("Long op is no longer known", func(t *ftt.Test) {
+				Convey("Long op is no longer known", func() {
 					r := loadRun(ctx)
 					r.OngoingLongOps = nil
-					assert.Loosely(t, datastore.Put(ctx, r), should.BeNil)
+					So(datastore.Put(ctx, r), ShouldBeNil)
 					called := false
 					manager.testDoLongOperationWithDeadline = func(ctx context.Context, _ *longops.Base) (*eventpb.LongOpCompleted, error) {
 						called = true
 						return &eventpb.LongOpCompleted{}, nil
 					}
 					ct.TQ.Run(ctx, tqtesting.StopAfterTask(eventpb.ManageRunLongOpTaskClass))
-					assert.Loosely(t, called, should.BeFalse)
-					runtest.AssertEventboxEmpty(t, ctx, runID)
+					So(called, ShouldBeFalse)
+					runtest.AssertEventboxEmpty(ctx, runID)
 				})
 			})
 		})
@@ -244,13 +243,13 @@ func TestLongOps(t *testing.T) {
 func TestLongOpCancellationChecker(t *testing.T) {
 	t.Parallel()
 
-	ftt.Run("longOpCancellationChecker works", t, func(t *ftt.Test) {
+	Convey("longOpCancellationChecker works", t, func() {
 		ct := cvtesting.Test{}
 		ctx := ct.SetUp(t)
 		const runID = "chromium/222-1-deadbeef"
 		const opID = "op-1"
 
-		assert.Loosely(t, datastore.Put(ctx, &run.Run{
+		So(datastore.Put(ctx, &run.Run{
 			ID:       runID,
 			Status:   run.Status_RUNNING,
 			EVersion: 1,
@@ -262,11 +261,11 @@ func TestLongOpCancellationChecker(t *testing.T) {
 					},
 				},
 			},
-		}), should.BeNil)
+		}), ShouldBeNil)
 
 		loadRun := func() *run.Run {
 			ret := &run.Run{ID: runID}
-			assert.Loosely(t, datastore.Get(ctx, ret), should.BeNil)
+			So(datastore.Get(ctx, ret), ShouldBeNil)
 			return ret
 		}
 
@@ -281,13 +280,13 @@ func TestLongOpCancellationChecker(t *testing.T) {
 			select {
 			case <-done:
 			case <-ctx.Done():
-				assert.Loosely(t, "context expired before background goroutine was done", should.BeFalse)
+				So("context expired before background goroutine was done", ShouldBeFalse)
 			}
 		}
 		assertNotDone := func() {
 			select {
 			case <-done:
-				assert.Loosely(t, "background goroutine is done", should.BeFalse)
+				So("background goroutine is done", ShouldBeFalse)
 			default:
 			}
 		}
@@ -297,102 +296,102 @@ func TestLongOpCancellationChecker(t *testing.T) {
 			testChan: done,
 		}
 
-		t.Run("Normal operation without long op cancellation", func(t *ftt.Test) {
+		Convey("Normal operation without long op cancellation", func() {
 			stop := l.start(ctx, loadRun(), opID)
 			defer stop()
-			assert.Loosely(t, l.check(), should.BeFalse)
+			So(l.check(), ShouldBeFalse)
 			ct.Clock.Add(time.Minute)
-			assert.Loosely(t, l.check(), should.BeFalse)
+			So(l.check(), ShouldBeFalse)
 			assertNotDone()
 		})
 
-		t.Run("Initial Run state with cancellation request is noticed immediately", func(t *ftt.Test) {
+		Convey("Initial Run state with cancellation request is noticed immediately", func() {
 			r := loadRun()
 			r.OngoingLongOps.GetOps()[opID].CancelRequested = true
-			assert.Loosely(t, datastore.Put(ctx, r), should.BeNil)
+			So(datastore.Put(ctx, r), ShouldBeNil)
 
 			stop := l.start(ctx, loadRun(), opID)
 			defer stop()
 
-			assert.Loosely(t, l.check(), should.BeTrue)
+			So(l.check(), ShouldBeTrue)
 			// Background goroutine shouldn't even be started, hence the `done`
 			// channel should remain open.
 			assertNotDone()
 		})
 
-		t.Run("Notices cancellation request eventually", func(t *ftt.Test) {
+		Convey("Notices cancellation request eventually", func() {
 			stop := l.start(ctx, loadRun(), opID)
 			defer stop()
 
 			// Store request to cancel.
 			r := loadRun()
 			r.OngoingLongOps.GetOps()[opID].CancelRequested = true
-			assert.Loosely(t, datastore.Put(ctx, r), should.BeNil)
+			So(datastore.Put(ctx, r), ShouldBeNil)
 
 			ct.Clock.Add(time.Minute)
 			// Must be done soon.
 			assertDone()
 			// Now, the cancellation request must be noticed.
-			assert.Loosely(t, l.check(), should.BeTrue)
+			So(l.check(), ShouldBeTrue)
 		})
 
-		t.Run("Robust in case of edge cases which should not happen in practice", func(t *ftt.Test) {
-			t.Run("Notices Run losing track of this long operation", func(t *ftt.Test) {
+		Convey("Robust in case of edge cases which should not happen in practice", func() {
+			Convey("Notices Run losing track of this long operation", func() {
 				stop := l.start(ctx, loadRun(), opID)
 				defer stop()
 
 				r := loadRun()
 				r.OngoingLongOps = nil
-				assert.Loosely(t, datastore.Put(ctx, r), should.BeNil)
+				So(datastore.Put(ctx, r), ShouldBeNil)
 
 				ct.Clock.Add(time.Minute)
 				// Must be done soon.
 				assertDone()
 				// Treat it as if the long op was requested to be cancelled.
-				assert.Loosely(t, l.check(), should.BeTrue)
+				So(l.check(), ShouldBeTrue)
 			})
 
-			t.Run("Notices Run deletion", func(t *ftt.Test) {
+			Convey("Notices Run deletion", func() {
 				stop := l.start(ctx, loadRun(), opID)
 				defer stop()
 
-				assert.Loosely(t, datastore.Delete(ctx, loadRun()), should.BeNil)
+				So(datastore.Delete(ctx, loadRun()), ShouldBeNil)
 
 				ct.Clock.Add(time.Minute)
 				// Must be done soon.
 				assertDone()
 				// Treat it as if the long op was requested to be cancelled.
-				assert.Loosely(t, l.check(), should.BeTrue)
+				So(l.check(), ShouldBeTrue)
 			})
 		})
 
-		t.Run("Background goroutine lifetime is bounded", func(t *ftt.Test) {
-			t.Run("by calling stop()", func(t *ftt.Test) {
+		Convey("Background goroutine lifetime is bounded", func() {
+			Convey("by calling stop()", func() {
 				stop := l.start(ctx, loadRun(), opID)
 				assertNotDone()
 				stop()
 				assertDone()
-				assert.Loosely(t, l.check(), should.BeFalse) // the long op is still not cancelled
+				So(l.check(), ShouldBeFalse) // the long op is still not cancelled
 			})
 
-			t.Run("by context", func(t *ftt.Test) {
-				t.Run("when context expires", func(t *ftt.Test) {
+			Convey("by context", func() {
+				Convey("when context expires", func() {
 					innerCtx, ctxCancel := clock.WithTimeout(ctx, time.Minute)
 					defer ctxCancel() // to cleanup test resources, not actually relevant to the test
 					stop := l.start(innerCtx, loadRun(), opID)
 					defer stop()
 					ct.Clock.Add(time.Hour) // expire the innerCtx
 					assertDone()
-					assert.Loosely(t, l.check(), should.BeFalse) // the long op is still not cancelled
+					So(l.check(), ShouldBeFalse) // the long op is still not cancelled
 				})
 
-				t.Run("context is cancelled", func(t *ftt.Test) {
+				Convey("context is cancelled", func() {
 					innerCtx, ctxCancel := clock.WithTimeout(ctx, time.Minute)
 					stop := l.start(innerCtx, loadRun(), opID)
 					defer stop()
 					ctxCancel()
 					assertDone()
-					assert.Loosely(t, l.check(), should.BeFalse) // the long op is still not cancelled
+					So(l.check(), ShouldBeFalse) // the long op is still not cancelled
 				})
 			})
 		})

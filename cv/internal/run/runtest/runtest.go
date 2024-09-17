@@ -18,16 +18,12 @@ import (
 	"context"
 	"fmt"
 	"sort"
-	"testing"
 	"time"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/testing/truth"
-	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"go.chromium.org/luci/cv/internal/common"
@@ -35,6 +31,8 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
+
+	. "github.com/smartystreets/goconvey/convey"
 )
 
 // Runs returns list of runs from tasks for Run Manager.
@@ -69,24 +67,20 @@ func Tasks(in tqtesting.TaskList) tqtesting.TaskList {
 	return ret
 }
 
-func iterEventBox(t testing.TB, ctx context.Context, runID common.RunID, cb func(*eventpb.Event)) {
-	t.Helper()
-
+func iterEventBox(ctx context.Context, runID common.RunID, cb func(*eventpb.Event)) {
 	events, err := eventbox.List(ctx, run.EventboxRecipient(ctx, runID))
-	assert.Loosely(t, err, should.BeNil, truth.LineContext())
+	So(err, ShouldBeNil)
 	for _, item := range events {
 		evt := &eventpb.Event{}
-		assert.Loosely(t, proto.Unmarshal(item.Value, evt), should.BeNil, truth.LineContext())
+		So(proto.Unmarshal(item.Value, evt), ShouldBeNil)
 		cb(evt)
 	}
 }
 
-func matchEventBox(t testing.TB, ctx context.Context, runID common.RunID, targets []*eventpb.Event) (matched, remaining []*eventpb.Event) {
-	t.Helper()
-
+func matchEventBox(ctx context.Context, runID common.RunID, targets []*eventpb.Event) (matched, remaining []*eventpb.Event) {
 	remaining = make([]*eventpb.Event, len(targets))
 	copy(remaining, targets)
-	iterEventBox(t, ctx, runID, func(evt *eventpb.Event) {
+	iterEventBox(ctx, runID, func(evt *eventpb.Event) {
 		for i, r := range remaining {
 			if proto.Equal(evt, r) {
 				matched = append(matched, r)
@@ -101,39 +95,32 @@ func matchEventBox(t testing.TB, ctx context.Context, runID common.RunID, target
 }
 
 // AssertEventboxEmpty asserts the eventbox of the provided Run is empty.
-func AssertEventboxEmpty(t testing.TB, ctx context.Context, runID common.RunID) {
-	t.Helper()
-
-	iterEventBox(t, ctx, runID, func(evt *eventpb.Event) {
-		assert.Loosely(t, fmt.Sprintf("%s eventbox received event %s", runID, evt), should.BeEmpty, truth.LineContext())
+func AssertEventboxEmpty(ctx context.Context, runID common.RunID) {
+	iterEventBox(ctx, runID, func(evt *eventpb.Event) {
+		So(fmt.Sprintf("%s eventbox received event %s", runID, evt), ShouldBeEmpty)
 	})
 }
 
 // AssertNotInEventbox asserts none of the target events exists in the Eventbox.
-func AssertNotInEventbox(t testing.TB, ctx context.Context, runID common.RunID, targets ...*eventpb.Event) {
-	t.Helper()
-
-	matched, _ := matchEventBox(t, ctx, runID, targets)
-	assert.Loosely(t, matched, should.BeEmpty, truth.LineContext())
+func AssertNotInEventbox(ctx context.Context, runID common.RunID, targets ...*eventpb.Event) {
+	matched, _ := matchEventBox(ctx, runID, targets)
+	So(matched, ShouldBeEmpty)
 }
 
 // AssertInEventbox asserts all target events exist in the Eventbox.
-func AssertInEventbox(t testing.TB, ctx context.Context, runID common.RunID, targets ...*eventpb.Event) {
-	t.Helper()
-
-	_, remaining := matchEventBox(t, ctx, runID, targets)
-	assert.Loosely(t, remaining, should.BeEmpty, truth.LineContext())
+func AssertInEventbox(ctx context.Context, runID common.RunID, targets ...*eventpb.Event) {
+	_, remaining := matchEventBox(ctx, runID, targets)
+	So(remaining, ShouldBeEmpty)
 }
 
 // AssertReceivedStart asserts Run has received Start event.
-func AssertReceivedStart(t testing.TB, ctx context.Context, runID common.RunID) {
-	t.Helper()
+func AssertReceivedStart(ctx context.Context, runID common.RunID) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_Start{
 			Start: &eventpb.Start{},
 		},
 	}
-	AssertInEventbox(t, ctx, runID, target)
+	AssertInEventbox(ctx, runID, target)
 }
 
 // AssertReceivedPoke asserts Run has received Poke event that should be
@@ -141,7 +128,7 @@ func AssertReceivedStart(t testing.TB, ctx context.Context, runID common.RunID) 
 //
 // If `eta` is not later than now, assert that Poke event should be processed
 // immediately.
-func AssertReceivedPoke(t testing.TB, ctx context.Context, runID common.RunID, eta time.Time) {
+func AssertReceivedPoke(ctx context.Context, runID common.RunID, eta time.Time) {
 	expect := &eventpb.Event{
 		Event: &eventpb.Event_Poke{
 			Poke: &eventpb.Poke{},
@@ -150,12 +137,12 @@ func AssertReceivedPoke(t testing.TB, ctx context.Context, runID common.RunID, e
 	if eta.After(clock.Now(ctx)) {
 		expect.ProcessAfter = timestamppb.New(eta)
 	}
-	AssertInEventbox(t, ctx, runID, expect)
+	AssertInEventbox(ctx, runID, expect)
 }
 
 // AssertReceivedReadyForSubmission asserts Run has received ReadyForSubmission
 // event.
-func AssertReceivedReadyForSubmission(t testing.TB, ctx context.Context, runID common.RunID, eta time.Time) {
+func AssertReceivedReadyForSubmission(ctx context.Context, runID common.RunID, eta time.Time) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_ReadyForSubmission{
 			ReadyForSubmission: &eventpb.ReadyForSubmission{},
@@ -164,13 +151,12 @@ func AssertReceivedReadyForSubmission(t testing.TB, ctx context.Context, runID c
 	if !eta.IsZero() {
 		target.ProcessAfter = timestamppb.New(eta)
 	}
-	AssertInEventbox(t, ctx, runID, target)
+	AssertInEventbox(ctx, runID, target)
 }
 
 // AssertReceivedCLsSubmitted asserts Run has received CLsSubmitted event for
 // the provided CL.
-func AssertReceivedCLsSubmitted(t testing.TB, ctx context.Context, runID common.RunID, clids ...common.CLID) {
-	t.Helper()
+func AssertReceivedCLsSubmitted(ctx context.Context, runID common.RunID, clids ...common.CLID) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_ClsSubmitted{
 			ClsSubmitted: &eventpb.CLsSubmitted{
@@ -178,13 +164,12 @@ func AssertReceivedCLsSubmitted(t testing.TB, ctx context.Context, runID common.
 			},
 		},
 	}
-	AssertInEventbox(t, ctx, runID, target)
+	AssertInEventbox(ctx, runID, target)
 }
 
 // AssertNotReceivedCLsSubmitted asserts Run has NOT received CLsSubmitted event
 // for the provided CL.
-func AssertNotReceivedCLsSubmitted(t testing.TB, ctx context.Context, runID common.RunID, clids ...common.CLID) {
-	t.Helper()
+func AssertNotReceivedCLsSubmitted(ctx context.Context, runID common.RunID, clids ...common.CLID) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_ClsSubmitted{
 			ClsSubmitted: &eventpb.CLsSubmitted{
@@ -192,52 +177,48 @@ func AssertNotReceivedCLsSubmitted(t testing.TB, ctx context.Context, runID comm
 			},
 		},
 	}
-	AssertNotInEventbox(t, ctx, runID, target)
+	AssertNotInEventbox(ctx, runID, target)
 }
 
 // AssertReceivedSubmissionCompleted asserts Run has received the provided
 // SubmissionCompleted event.
-func AssertReceivedSubmissionCompleted(t testing.TB, ctx context.Context, runID common.RunID, sc *eventpb.SubmissionCompleted) {
-	t.Helper()
+func AssertReceivedSubmissionCompleted(ctx context.Context, runID common.RunID, sc *eventpb.SubmissionCompleted) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_SubmissionCompleted{
 			SubmissionCompleted: sc,
 		},
 	}
-	AssertInEventbox(t, ctx, runID, target)
+	AssertInEventbox(ctx, runID, target)
 }
 
 // AssertReceivedLongOpCompleted asserts Run has received LongOpCompleted event.
-func AssertReceivedLongOpCompleted(t testing.TB, ctx context.Context, runID common.RunID, result *eventpb.LongOpCompleted) {
-	t.Helper()
+func AssertReceivedLongOpCompleted(ctx context.Context, runID common.RunID, result *eventpb.LongOpCompleted) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_LongOpCompleted{
 			LongOpCompleted: result,
 		},
 	}
-	AssertInEventbox(t, ctx, runID, target)
+	AssertInEventbox(ctx, runID, target)
 }
 
 // AssertReceivedParentRunCompleted asserts Run has received ParentRunCompleted event.
-func AssertReceivedParentRunCompleted(t testing.TB, ctx context.Context, runID common.RunID) {
-	t.Helper()
+func AssertReceivedParentRunCompleted(ctx context.Context, runID common.RunID) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_ParentRunCompleted{
 			ParentRunCompleted: &eventpb.ParentRunCompleted{},
 		},
 	}
-	AssertInEventbox(t, ctx, runID, target)
+	AssertInEventbox(ctx, runID, target)
 }
 
 // AssertNotReceivedParentRunCompleted asserts Run has not received ParentRunCompleted event.
-func AssertNotReceivedParentRunCompleted(t testing.TB, ctx context.Context, runID common.RunID) {
-	t.Helper()
+func AssertNotReceivedParentRunCompleted(ctx context.Context, runID common.RunID) {
 	target := &eventpb.Event{
 		Event: &eventpb.Event_ParentRunCompleted{
 			ParentRunCompleted: &eventpb.ParentRunCompleted{},
 		},
 	}
-	AssertNotInEventbox(t, ctx, runID, target)
+	AssertNotInEventbox(ctx, runID, target)
 }
 
 // MockDispatch installs and returns MockDispatcher for Run Manager.
