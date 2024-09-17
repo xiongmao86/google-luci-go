@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ea480c_923d13f7",
+        "filename": "swarming/server/rpcs/tasks_cancel_task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-17T17:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb02787d_e3eebb6b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "89daed6f91be3b6c243ffbec9b4a022fa18b3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de23381_f7ac289e",
@@ -38,6 +62,30 @@
       "writtenOn": "2024-09-17T01:08:02Z",
       "side": 1,
       "message": "Better to do the other way: convert c.TaskID to datastore.Key and use Equal(...) method to compare them, basically `c.TaskRequest.Key.Equal(trKey)`\n\nThis matters because as written CancelTask RPC accepts both \".....0\" and \"......1\" IDs, and this check will fail if \"......1\" ID is used because it uses \"model.AsRequest\" which produces \"......0\" (yes, this is all horrible crap, but converging on a single sort of ID will require to do yet another client migration).",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "89daed6f91be3b6c243ffbec9b4a022fa18b3120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e848a761_dae1d81b",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-17T17:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de23381_f7ac289e",
       "range": {
         "startLine": 108,
         "startChar": 2,
