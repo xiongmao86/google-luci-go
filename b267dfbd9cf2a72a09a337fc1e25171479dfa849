@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d199368b_f579df5c",
+        "filename": "milo/ui/src/sw/init_sw.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-17T03:00:21Z",
+      "side": 1,
+      "message": "I thought we already use those?",
+      "revId": "b267dfbd9cf2a72a09a337fc1e25171479dfa849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
