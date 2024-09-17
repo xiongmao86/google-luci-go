@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5e0914_204c0e97",
+        "filename": "swarming/server/rpcs/tasks_cancel_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-17T00:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ed41ff_268dbd1b",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 85
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c48b1589_6dcc79f6",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-17T00:01:16Z",
       "side": 1,
       "message": "This needs to be converted into gRPC error. Does Run fail only in \"unexpected\" way? Then something like this, similar to other RPC handlers:\n\n```\nlogging.Errorf(ctx, \"Error canceling task %s: %s\", req.TaskId, err)\nreturn nil, status.Errorf(codes.Internal, \"internal error canceling the task\")\n```\n\n(notably, we do not return details of internal errors to callers, just log them)",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fbc0a3_7bf34c04",
+        "filename": "swarming/server/rpcs/tasks_cancel_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-17T00:48:45Z",
+      "side": 1,
+      "message": "Done - I vaguely remember the directly returned err will have Internal code attached...\n\nAh it was because we use `GRPCifyAndLog` in Buildbucket as a postlude",
+      "parentUuid": "c48b1589_6dcc79f6",
       "range": {
         "startLine": 48,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3342da_03c03a2e",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-17T00:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabac8d8_1da134c4",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 30
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62a15dc7_74d5b96e",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5a9996_b48f44d0",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-17T00:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a15dc7_74d5b96e",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24a5098e_11522534",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-09-17T00:01:16Z",
       "side": 1,
       "message": "please add a doc comment explaining what this is or name the value `(canceled bool, err error)`",
+      "range": {
+        "startLine": 148,
+        "startChar": 54,
+        "endLine": 148,
+        "endChar": 58
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0d5a63_e5204e9a",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-17T00:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a5098e_11522534",
       "range": {
         "startLine": 148,
         "startChar": 54,
