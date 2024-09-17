@@ -28,6 +28,7 @@ import (
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/changelist"
+	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
@@ -43,11 +44,20 @@ func TestDepsTriage(t *testing.T) {
 
 		// Truncate start time point s.t. easy to see diff in test failures.
 		epoch := testclock.TestRecentTimeUTC.Truncate(10000 * time.Second)
+		voterEmail := "test@example.org"
 		dryRun := func(ts time.Time) *run.Triggers {
-			return &run.Triggers{CqVoteTrigger: &run.Trigger{Mode: string(run.DryRun), Time: timestamppb.New(ts)}}
+			return &run.Triggers{CqVoteTrigger: &run.Trigger{
+				Mode:  string(run.DryRun),
+				Time:  timestamppb.New(ts),
+				Email: voterEmail,
+			}}
 		}
 		fullRun := func(ts time.Time) *run.Triggers {
-			return &run.Triggers{CqVoteTrigger: &run.Trigger{Mode: string(run.FullRun), Time: timestamppb.New(ts)}}
+			return &run.Triggers{CqVoteTrigger: &run.Trigger{
+				Mode:  string(run.FullRun),
+				Time:  timestamppb.New(ts),
+				Email: voterEmail,
+			}}
 		}
 
 		sup := &simplePMState{
@@ -383,6 +393,33 @@ func TestDepsTriage(t *testing.T) {
 						},
 					}))
 					assert.Loosely(t, td.OK(), should.BeFalse)
+				})
+			})
+		})
+		t.Run("Combinable Instant Trigger", func(t *ftt.Test) {
+			// 32 depends on 31
+			sup.pb.Pcls = []*prjpb.PCL{
+				{
+					Clid: 31, ConfigGroupIndexes: []int32{combIdx},
+				},
+				{
+					Clid: 32, ConfigGroupIndexes: []int32{combIdx},
+					Triggers: dryRun(epoch.Add(2 * time.Second)),
+					Deps:     []*changelist.Dep{{Clid: 31, Kind: changelist.DepKind_HARD}},
+				},
+			}
+			t.Run("dep is invalid if triggerer does not participate in dogfood", func(t *ftt.Test) {
+				td := do(sup.PCL(32), combIdx)
+				assert.That(t, td.OK(), should.BeFalse)
+			})
+			ct.AddMember(voterEmail, common.InstantTriggerDogfooderGroup)
+			t.Run("dep is valid even if dep doesn't have the same trigger", func(t *ftt.Test) {
+				td := do(sup.PCL(32), combIdx)
+				assert.That(t, td.OK(), should.BeTrue)
+				t.Run("dep has a full run trigger", func(t *ftt.Test) {
+					sup.pb.Pcls[0].Triggers = fullRun(epoch.Add(1 * time.Second))
+					td := do(sup.PCL(32), combIdx)
+					assert.That(t, td.OK(), should.BeTrue)
 				})
 			})
 		})
