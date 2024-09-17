@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834b50fb_89f1386b",
+        "filename": "milo/service-ui/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T00:16:15Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "9f9b6cc67dd0a59f31e6b0ad8b841c5a4c70820b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
