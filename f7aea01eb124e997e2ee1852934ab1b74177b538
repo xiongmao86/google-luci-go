@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e221fb4_d8343ab5",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T18:55:05Z",
+      "side": 1,
+      "message": "nit:\n\n```\n\n// Handlers for TQ tasks involved in task lifecycle.\ntasks.RegisterTQTasks(\u0026tq.Default)\n```\n\nsince otherwise it looks like part of the PubSub implementation, which it isn\u0027t",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 36
+      },
+      "revId": "f7aea01eb124e997e2ee1852934ab1b74177b538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
