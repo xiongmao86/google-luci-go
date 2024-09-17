@@ -211,6 +211,30 @@
       },
       "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74376585_90827d86",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/log_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-17T01:58:04Z",
+      "side": 1,
+      "message": "If we do add a search box this will behave a quite differently, this is just to support the logs search page.\n\nThe full search feature will require a next and a previous buttons and will only execute on enter. Very similar to how VS Code or a browser search would work.\n\nUpdating the search term in the URL should of course update the table scroll. I will add a small part of documentation here.",
+      "parentUuid": "2a394d35_e1a06b94",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 11
+      },
+      "revId": "3047486e9eb28bef644435615b2e863e8267d0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
