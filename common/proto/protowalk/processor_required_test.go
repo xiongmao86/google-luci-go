@@ -15,10 +15,11 @@
 package protowalk
 
 import (
+	"testing"
+
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-	"testing"
 )
 
 func TestRequired(t *testing.T) {
@@ -41,8 +42,9 @@ func TestRequired(t *testing.T) {
 			},
 		}
 
-		res := Fields(msg, &RequiredProcessor{})
-		assert.Loosely(t, res.Strings(), should.Resemble([]string{
+		walker := MakeWalker[*Outer](&RequiredProcessor{})
+		res := walker.Execute(msg)
+		assert.That(t, res.Strings(), should.Match([]string{
 			`.req: required`,
 			`.single_inner.req: required`,
 			`.map_inner["schwoot"].req: required`,

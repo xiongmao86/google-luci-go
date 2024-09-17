@@ -15,51 +15,47 @@
 package protowalk
 
 import (
-	"fmt"
-	"reflect"
-
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 
 	"go.chromium.org/luci/common/proto/reflectutil"
 )
 
-// fieldsImpl actually implements the Fields function, using `path` as context
+// fieldsImpl actually implements the Fields method, using `path` as context
 // for the overall path through the proto message.
-func fieldsImpl(path reflectutil.Path, msg protoreflect.Message, processors []*procBundle) Results {
-	ret := make(Results, len(processors))
-	plan := makePlan(msg.Descriptor(), processors)
+func (l DynamicWalker) fieldsImpl(path reflectutil.Path, msg protoreflect.Message, processors []FieldProcessor) map[FieldProcessor][]Result {
+	ret := make(map[FieldProcessor][]Result, len(processors))
+	plan := l.makePlan(msg.Descriptor(), processors)
+	mergeResults := func(additional map[FieldProcessor][]Result) {
+		for key, val := range additional {
+			ret[key] = append(ret[key], val...)
+		}
+	}
 
 	type accumulation struct {
 		recurseAttr
-		procs    []*procBundle
-		procIdxs []int
+		procs []FieldProcessor
 	}
 
 	plan.each(func(field protoreflect.FieldDescriptor, items []planItem) {
 		acc := accumulation{
-			procs:    make([]*procBundle, 0, len(processors)),
-			procIdxs: make([]int, 0, len(processors)),
+			procs: make([]FieldProcessor, 0, len(processors)),
 		}
 
 		var copiedFieldPath reflectutil.Path
 
 		for _, item := range items {
-			proc := processors[item.processorIdx]
-
 			if acc.recurseAttr.set(item.recurseAttr) {
-				acc.procs = append(acc.procs, processors[item.processorIdx])
-				acc.procIdxs = append(acc.procIdxs, item.processorIdx)
+				acc.procs = append(acc.procs, item.processor)
 			}
 
 			if item.applies(msg.Has(field)) {
-				if data, applied := proc.fp.Process(field, msg); applied {
+				if data, applied := item.processor.Process(field, msg); applied {
 					if copiedFieldPath == nil {
 						copiedFieldPath = make(reflectutil.Path, len(path)+1)
 						copy(copiedFieldPath, path)
 						copiedFieldPath[len(path)] = reflectutil.MustMakePathItem(field)
 					}
-					ret[item.processorIdx] = append(ret[item.processorIdx], Result{copiedFieldPath, data})
+					ret[item.processor] = append(ret[item.processor], Result{copiedFieldPath, data})
 				}
 			}
 		}
@@ -71,18 +67,12 @@ func fieldsImpl(path reflectutil.Path, msg protoreflect.Message, processors []*p
 			case recurseRepeated:
 				lst := msg.Get(field).List()
 				for i := 0; i < lst.Len(); i++ {
-					for procInnerIdx, rslts := range fieldsImpl(append(recursePath, reflectutil.MustMakePathItem(i)), lst.Get(i).Message(), acc.procs) {
-						procIdx := acc.procIdxs[procInnerIdx]
-						ret[procIdx] = append(ret[procIdx], rslts...)
-					}
+					mergeResults(l.fieldsImpl(append(recursePath, reflectutil.MustMakePathItem(i)), lst.Get(i).Message(), acc.procs))
 				}
 
 			case recurseOne:
 				if msg.Has(field) {
-					for procInnerIdx, rslts := range fieldsImpl(recursePath, msg.Get(field).Message(), acc.procs) {
-						procIdx := acc.procIdxs[procInnerIdx]
-						ret[procIdx] = append(ret[procIdx], rslts...)
-					}
+					mergeResults(l.fieldsImpl(recursePath, msg.Get(field).Message(), acc.procs))
 				}
 
 			default:
@@ -91,10 +81,7 @@ func fieldsImpl(path reflectutil.Path, msg protoreflect.Message, processors []*p
 				}
 
 				reflectutil.MapRangeSorted(msg.Get(field).Map(), acc.recurseAttr.mapKeyKind(), func(mk protoreflect.MapKey, v protoreflect.Value) bool {
-					for procInnerIdx, rslts := range fieldsImpl(append(recursePath, reflectutil.MustMakePathItem(mk)), v.Message(), acc.procs) {
-						procIdx := acc.procIdxs[procInnerIdx]
-						ret[procIdx] = append(ret[procIdx], rslts...)
-					}
+					mergeResults(l.fieldsImpl(append(recursePath, reflectutil.MustMakePathItem(mk)), v.Message(), acc.procs))
 					return true
 				})
 			}
@@ -102,35 +89,4 @@ func fieldsImpl(path reflectutil.Path, msg protoreflect.Message, processors []*p
 	})
 
 	return ret
-}
-
-// lookupProcBundles prepares a procBundle for each registered FieldProcessor.
-//
-// If a FieldProcessor is no registered, this panics.
-func lookupProcBundles(processors ...FieldProcessor) []*procBundle {
-	procs := make([]*procBundle, len(processors))
-	fieldProcessorSelectorsMu.RLock()
-	defer fieldProcessorSelectorsMu.RUnlock()
-	for i, p := range processors {
-		t := reflect.TypeOf(p)
-		sel, ok := fieldProcessorSelectors[t]
-		if !ok {
-			panic(fmt.Sprintf("unknown FieldProcessor %T (did you forget to call RegisterFieldProcessor?)", p))
-		}
-		procs[i] = &procBundle{t, sel, p}
-	}
-	return procs
-}
-
-// Fields recursively processes the fields of `msg` with the given sequence of
-// FieldProcessors.
-func Fields(msg proto.Message, processors ...FieldProcessor) Results {
-	if len(processors) == 0 {
-		return nil
-	}
-	// 32 is a guess at how deep the Path could get.
-	//
-	// There's really no way to know ahead of time (since proto messages could
-	// have a recursive structure, allowing the expression of trees, etc.)
-	return fieldsImpl(make(reflectutil.Path, 0, 32), msg.ProtoReflect(), lookupProcBundles(processors...))
 }
