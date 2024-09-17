@@ -21,8 +21,12 @@ import (
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/cv/internal/changelist"
-	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
+	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
+
+	"go.chromium.org/luci/cv/internal/prjmanager/pmcommon"
+	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 )
 
 // triageCLs decides whether individual CLs ought to be acted upon.
@@ -74,6 +78,14 @@ func triageCLs(ctx context.Context, c *prjpb.Component, pm pmState) map[int64]*c
 			if di, ok := cls[depCLID]; ok {
 				di.cqReady = false
 			}
+		}
+	}
+	for _, info := range cls {
+		canInstantlyTriggerCL := pmcommon.CanInstantlyTriggerCL(ctx, info.pcl, func(pcl *prjpb.PCL) *prjcfg.ConfigGroup {
+			return pm.ConfigGroup(pcl.GetConfigGroupIndexes()[0])
+		})
+		if info.cqReady && canInstantlyTriggerCL {
+			info.triageInstantlyTriggeredCL(ctx, pm, cls)
 		}
 	}
 	return cls
@@ -375,4 +387,61 @@ func (info *clInfo) triageNewTriggers(ctx context.Context, pm pmState, triageCQT
 
 func (info *clInfo) hasIncompleteRun(m run.Mode) bool {
 	return info.runCountByMode[m] > 0
+}
+
+// triageInstantlyTriggeredCL walks through the deps and triages the dep
+// CLs if they have not been triaged yet. If any of the dep CL is invalid,
+// set the cqReady to false and purge this CL.
+func (info *clInfo) triageInstantlyTriggeredCL(ctx context.Context, pm pmState, clInfoByID map[int64]*clInfo) {
+	// TODO: crbug/41486285 - purge the CL if CL's has a full run trigger and
+	// it is already involved in the full run where the CL is not the root CL.
+	// Also, purge the CL if its dep CL has a full run trigger.
+	if len(info.pcl.GetConfigGroupIndexes()) != 1 {
+		panic(fmt.Errorf("impossible; pcl %d has more than 1 config group", info.pcl.Clid))
+	}
+	cgIdx := info.pcl.GetConfigGroupIndexes()[0]
+	var depCLErrs []*changelist.CLError
+	info.traverseDeps(clInfoByID, func(info *clInfo) {
+		if info.deps != nil {
+			return // already triaged
+		}
+		info.deps = triageDeps(ctx, info.pcl, cgIdx, pm)
+		if !info.deps.OK() {
+			depCLErrs = append(depCLErrs, info.deps.makePurgeReason())
+		}
+	})
+
+	if len(depCLErrs) > 0 {
+		info.cqReady = false
+		for _, depCLErr := range depCLErrs {
+			info.addPurgeReason(info.pcl.GetTriggers().GetCqVoteTrigger(), depCLErr)
+		}
+	}
+}
+
+// traverseDeps traverses all transitive not submitted deps of the cl and
+// invoke cb on each cl.
+//
+// skip the deps if it is not in `clInfoByID`.
+func (info *clInfo) traverseDeps(clInfoByID map[int64]*clInfo, cb func(*clInfo)) {
+	visited := common.CLIDsSet{}
+	info.traverseDepsRecurse(visited, clInfoByID, cb)
+}
+
+func (info *clInfo) traverseDepsRecurse(visited common.CLIDsSet, clInfoByID map[int64]*clInfo, cb func(*clInfo)) {
+	switch {
+	case info == nil:
+		return
+	case visited.HasI64(info.pcl.GetClid()):
+		return
+	}
+	visited.AddI64(info.pcl.GetClid())
+	cb(info)
+	if info.deps != nil {
+		info.deps.iterateNotSubmitted(info.pcl, func(dep *changelist.Dep) {
+			if depInfo, ok := clInfoByID[dep.GetClid()]; ok {
+				depInfo.traverseDepsRecurse(visited, clInfoByID, cb)
+			}
+		})
+	}
 }

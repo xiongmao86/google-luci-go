@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/prjmanager/itriager"
+	"go.chromium.org/luci/cv/internal/prjmanager/pmcommon"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/runcreator"
@@ -41,9 +42,6 @@ import (
 
 // stageNewRuns returns Run Creators for immediate Run creation or the earliest
 // time for the next Run to be created.
-//
-// Guarantees that returned Run Creators are CL-wise disjoint, and thus can be
-// created totally independently.
 //
 // In exceptional cases, also marks some CLs for purging if their trigger
 // matches the existing finalized Run.
@@ -105,7 +103,17 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 	}
 	var runs []*runcreator.Creator
 	var retTime time.Time
-	if info.cqReady {
+	canInstantlyTriggerCL := pmcommon.CanInstantlyTriggerCL(ctx, info.pcl, func(pcl *prjpb.PCL) *prjcfg.ConfigGroup {
+		return rs.pm.ConfigGroup(pcl.GetConfigGroupIndexes()[0])
+	})
+	if info.cqReady && canInstantlyTriggerCL {
+		switch creator, err := rs.stageInstantTriggerRun(ctx, common.CLID(clid), info); {
+		case err != nil:
+			return nil, time.Time{}, err
+		case creator != nil:
+			runs = append(runs, creator)
+		}
+	} else if info.cqReady {
 		switch cqRuns, t, err := rs.stageNewCQVoteRunsFrom(ctx, clid, info); {
 		case err != nil:
 			return nil, time.Time{}, err
@@ -124,6 +132,94 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 		}
 	}
 	return runs, retTime, nil
+}
+
+func (rs *runStage) stageInstantTriggerRun(ctx context.Context, rootCLID common.CLID, rootInfo *clInfo) (*runcreator.Creator, error) {
+	// Check whether there is a Run has been created using this CL as root CL
+	// already and the Run is not NEW_PATCHSET_RUN. If so, do not create new run.
+	for _, runIdx := range rootInfo.runIndexes {
+		r := rs.c.Pruns[runIdx]
+		if r.RootClid == int64(rootCLID) && r.Mode != string(run.NewPatchsetRun) {
+			return nil, nil
+		}
+	}
+
+	// traverse all the not submitted deps to derive all CLs involved in the run.
+	// Do not create new run if any deps are not yet loaded. These dep will likely
+	// be loaded soon by PM.
+	var hasNotYetLoadedDep bool
+	var cls []*changelist.CL
+	var incompleteRuns common.RunIDs
+	rootInfo.traverseDeps(rs.cls, func(ci *clInfo) {
+		if ci.deps != nil && len(ci.deps.notYetLoaded) > 0 {
+			hasNotYetLoadedDep = true
+			return
+		}
+		cls = append(cls, &changelist.CL{ID: common.CLID(ci.pcl.GetClid())})
+		for _, ri := range ci.runIndexes {
+			incompleteRuns = append(incompleteRuns, common.RunID(rs.c.Pruns[ri].Id))
+		}
+	})
+	if hasNotYetLoadedDep {
+		return nil, nil // wait until all deps have been loaded
+	}
+
+	// start creating runs
+	if err := changelist.LoadCLs(ctx, cls); err != nil {
+		// Even if one of errors is ErrEntityNotFound, this is a temporary situation
+		// as such CL(s) should be removed from PM state soon.
+		return nil, errors.Annotate(err, "failed to load CLs").Tag(transient.Tag).Err()
+	}
+
+	rcls := make([]runcreator.CL, len(cls))
+	var opts *run.Options
+	for i, cl := range cls {
+		pcl := rs.cls[int64(cl.ID)].pcl
+		if exp, act := pcl.GetEversion(), cl.EVersion; exp != act {
+			return nil, errors.Annotate(itriager.ErrOutdatedPMState, "CL %d EVersion changed %d => %d", cl.ID, exp, act).Err()
+		}
+		opts = run.MergeOptions(opts, run.ExtractOptions(cl.Snapshot))
+		rcls[i] = runcreator.CL{
+			ID:               common.CLID(pcl.GetClid()),
+			ExpectedEVersion: pcl.GetEversion(),
+			Snapshot:         cl.Snapshot,
+		}
+		if cl.ID == rootCLID {
+			rcls[i].TriggerInfo = pcl.GetTriggers().GetCqVoteTrigger()
+		}
+	}
+
+	// The first CL must be the root because the first one added to the slice
+	// during the traversal is the root.
+	rootCL, rootRunCL := cls[0], rcls[0]
+	owner, err := rootCL.Snapshot.OwnerIdentity()
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get OwnerIdentity of %d", rootCLID).Err()
+	}
+	trigger := rootInfo.pcl.GetTriggers().GetCqVoteTrigger()
+	triggererIdentity, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, trigger.GetEmail()))
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to construct triggerer identity of %s", trigger.GetEmail()).Err()
+	}
+	sort.Sort(incompleteRuns)
+	payer := quotaPayer(rootCL, owner, triggererIdentity, trigger)
+	cgIndex := rootInfo.pcl.GetConfigGroupIndexes()[0]
+	cg := rs.pm.ConfigGroup(cgIndex)
+	return &runcreator.Creator{
+		ConfigGroupID:            cg.ID,
+		LUCIProject:              cg.ProjectString(),
+		Mode:                     run.Mode(trigger.GetMode()),
+		ModeDefinition:           trigger.GetModeDefinition(),
+		CreateTime:               trigger.GetTime().AsTime(),
+		Owner:                    owner,
+		CreatedBy:                triggererIdentity,
+		BilledTo:                 payer,
+		Options:                  opts,
+		OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
+		ExpectedIncompleteRunIDs: incompleteRuns,
+		InputCLs:                 rcls,
+		RootCL:                   rootRunCL,
+	}, nil
 }
 
 func (rs *runStage) stageNewPatchsetRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
