@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6e76df_b78d957e",
+        "filename": "swarming/server/rpcs/tasks_cancel_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T01:08:02Z",
+      "side": 1,
+      "message": "They will have Unknown code. Better not to rely on this.",
+      "parentUuid": "40fbc0a3_7bf34c04",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eabac8d8_1da134c4",
