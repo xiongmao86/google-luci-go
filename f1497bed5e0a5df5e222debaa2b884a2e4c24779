@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ed41ff_268dbd1b",
+        "filename": "swarming/server/rpcs/tasks_cancel_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T00:01:16Z",
+      "side": 1,
+      "message": "please add a private field to TasksServer instead",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 85
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48b1589_6dcc79f6",
+        "filename": "swarming/server/rpcs/tasks_cancel_task.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T00:01:16Z",
+      "side": 1,
+      "message": "This needs to be converted into gRPC error. Does Run fail only in \"unexpected\" way? Then something like this, similar to other RPC handlers:\n\n```\nlogging.Errorf(ctx, \"Error canceling task %s: %s\", req.TaskId, err)\nreturn nil, status.Errorf(codes.Internal, \"internal error canceling the task\")\n```\n\n(notably, we do not return details of internal errors to callers, just log them)",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabac8d8_1da134c4",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T00:01:16Z",
+      "side": 1,
+      "message": "nit: either \n\n```\nstateChanged :\u003d false\ncanceled :\u003d false\nwasRunning :\u003d false\n```\n\nor \n\n```\nvar stateChanged, canceled, wasRunning bool\n```\n\nmixing both is weird",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 30
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a15dc7_74d5b96e",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T00:01:16Z",
+      "side": 1,
+      "message": "else compare trKey matches c.TaskRequest",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a5098e_11522534",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-17T00:01:16Z",
+      "side": 1,
+      "message": "please add a doc comment explaining what this is or name the value `(canceled bool, err error)`",
+      "range": {
+        "startLine": 148,
+        "startChar": 54,
+        "endLine": 148,
+        "endChar": 58
+      },
+      "revId": "f1497bed5e0a5df5e222debaa2b884a2e4c24779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
