@@ -20,14 +20,16 @@ import {
   SetStateAction,
   useEffect,
   useMemo,
-  useState,
 } from 'react';
 
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { Artifact } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/artifact.pb';
 import { ListArtifactsRequest } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb';
 import { TestResult } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_result.pb';
 import { useResultDbClient } from '@/test_verdict/hooks/prpc_clients';
 import { parseTestResultName } from '@/test_verdict/tools/utils';
+
+const TOP_PANEL_EXPANDED_PARAM = 'topPanelExpanded';
 
 interface ResultDataContext {
   readonly result: TestResult;
@@ -51,7 +53,6 @@ export function ResultDataProvider({
   result,
   children,
 }: ResultDataProviderProps) {
-  const [topPanelExpanded, setTopPanelExpanded] = useState(true);
   const client = useResultDbClient();
 
   const {
@@ -98,6 +99,8 @@ export function ResultDataProvider({
       invArtifactsFetchNextPage();
     }
   }, [invArtifactsFetchNextPage, invArtifactsHasNextPage, invArtifactsLoading]);
+
+  const [searchParams] = useSyncedSearchParams();
 
   if (resultArtifactsError) {
     throw resultArtifactsError;
