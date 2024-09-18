@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6771af4a_39eda4bd",
+        "filename": "grpc/logging/protolog/interceptor.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f52a898_9d6675e8",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "7d7cc583e2a7f7b0cac940a824c1bfa76654d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebf4daf1_ccf0e46f",
@@ -87,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fb9b8d_526d39a0",
+        "filename": "grpc/logging/protolog/interceptor.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01f113d_0f781a8e",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "7d7cc583e2a7f7b0cac940a824c1bfa76654d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85d3e0b_f3dc19ec",
+        "filename": "grpc/logging/protolog/interceptor.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf4daf1_ccf0e46f",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "7d7cc583e2a7f7b0cac940a824c1bfa76654d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e976424_6ea98e51",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-09-16T21:37:40Z",
       "side": 1,
       "message": "can this be one big happy logging line?\n\nIn Cloud Logging BQ dumps, logs are stored per line. Having everything in a single line will simplify collecting all errors.",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "7d7cc583e2a7f7b0cac940a824c1bfa76654d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8509b4c0_ace67046",
+        "filename": "grpc/logging/protolog/interceptor.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e976424_6ea98e51",
       "range": {
         "startLine": 127,
         "startChar": 1,
