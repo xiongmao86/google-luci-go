@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d87ea2_0ee6c0e0",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-18T00:25:31Z",
+      "side": 1,
+      "message": "maybe for a separate CL instead of this one: instead of authdb can we make this `auth/groups` (or actually maybe `admin/groups` to match my suggestion for the UI in your other CL?)",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 21
+      },
+      "revId": "36adf660551758b82cb3216a279697d5eee63af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
