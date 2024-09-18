@@ -16,6 +16,24 @@
       "message": "LGTM, but not sure of query cost/expense",
       "revId": "8e93af7d8c96094c6ee4cf860a10c0d897520fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fce2256_da6f2265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-18T05:20:37Z",
+      "side": 1,
+      "message": "326 milli slot days per query (~8 slot hour) * 4.72e-7 SWEh milli slot days *  52 weeks * 6 runs * 2 deployments \u003d 9.61e-2 SWEh",
+      "parentUuid": "d9b5fe6d_74c3edcb",
+      "revId": "8e93af7d8c96094c6ee4cf860a10c0d897520fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
