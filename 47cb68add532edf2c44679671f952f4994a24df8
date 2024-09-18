@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb78bad0_3aa5c5b2",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 0,
+      "message": "no pre-registration, no need for \u0027procBundle\u0027s now; we just directly use the FieldProcessor interface as the key in the cache.",
+      "revId": "47cb68add532edf2c44679671f952f4994a24df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5512727_2622ef03",
+        "filename": "common/proto/protowalk/fields_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 0,
+      "message": "pointer was unnecessary",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "47cb68add532edf2c44679671f952f4994a24df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e145d5ca_ccd490db",
+        "filename": "common/proto/protowalk/fields_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 0,
+      "message": "no more global cache",
+      "revId": "47cb68add532edf2c44679671f952f4994a24df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe5f867_bb779670",
+        "filename": "common/proto/protowalk/plan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 0,
+      "message": "I switched the return type to be slicey to mappy - this reduces the number of \u0027index\u0027 integers needed to keep track of. In addition, it means that when we iterate over the plan, we have the appropriate field processor directly available to us without having to go pull it out of another slice.",
+      "revId": "47cb68add532edf2c44679671f952f4994a24df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

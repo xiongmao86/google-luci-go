@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9792cbfc_a6458873",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 1,
+      "message": "for a given message in a DynamicWalker, we have already precomputed the plan, which includes all relevant processors which may apply to this message.",
+      "revId": "fd95937515f9fc66789ebbad7b67c38937382331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725a3bff_f94f2aff",
+        "filename": "common/proto/protowalk/fields.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 1,
+      "message": "note: these ai tip predictions are useless - I already filed a bug about this one specifically.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "fd95937515f9fc66789ebbad7b67c38937382331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e622e25_c17dd66f",
+        "filename": "common/proto/protowalk/fields_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 1,
+      "message": "this checker doesn\u0027t process any fields - this is to illustrate what happens when you use e.g. the deprecated processor on a message which contains no deprecated fields",
+      "revId": "fd95937515f9fc66789ebbad7b67c38937382331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f865728_9baa753d",
+        "filename": "common/proto/protowalk/fields_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 1,
+      "message": "this ensures that the custom check actually found something.",
+      "range": {
+        "startLine": 357,
+        "startChar": 38,
+        "endLine": 357,
+        "endChar": 39
+      },
+      "revId": "fd95937515f9fc66789ebbad7b67c38937382331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84579e64_4970613d",
+        "filename": "common/proto/protowalk/plan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T06:33:16Z",
+      "side": 1,
+      "message": "this helps us pick a good allocation size later - for a given walker and a given message, even if we have 5 processors, only 1 may actually apply to this particular message.",
+      "revId": "fd95937515f9fc66789ebbad7b67c38937382331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
