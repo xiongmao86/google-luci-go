@@ -15,6 +15,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { act } from 'react';
 
+import { MonitoringCtxForTest } from '@/monitoring/pages/monitoring_page/context';
 import { configuredTrees } from '@/monitoring/util/config';
 import { FakeContextProvider } from '@/testing_tools/fakes/fake_context_provider';
 
@@ -26,7 +27,14 @@ describe('<AlertTable />', () => {
   it('displays an alert', async () => {
     render(
       <FakeContextProvider>
-        <AlertTable tree={configuredTrees[0]} alerts={[testAlert]} bugs={[]} />
+        <MonitoringCtxForTest.Provider
+          value={{
+            tree: configuredTrees[0],
+            bugs: [],
+          }}
+        >
+          <AlertTable alerts={[testAlert]} />
+        </MonitoringCtxForTest.Provider>
       </FakeContextProvider>,
     );
     expect(screen.getByText('linux-rel')).toBeInTheDocument();
@@ -36,7 +44,14 @@ describe('<AlertTable />', () => {
   it('expands an alert on click', async () => {
     render(
       <FakeContextProvider>
-        <AlertTable tree={configuredTrees[0]} alerts={[testAlert]} bugs={[]} />
+        <MonitoringCtxForTest.Provider
+          value={{
+            tree: configuredTrees[0],
+            bugs: [],
+          }}
+        >
+          <AlertTable alerts={[testAlert]} />
+        </MonitoringCtxForTest.Provider>
       </FakeContextProvider>,
     );
     expect(screen.getByText('compile')).toBeInTheDocument();
@@ -48,11 +63,14 @@ describe('<AlertTable />', () => {
   it('sorts alerts on header click', async () => {
     render(
       <FakeContextProvider>
-        <AlertTable
-          tree={configuredTrees[0]}
-          alerts={[testAlert, testAlert2]}
-          bugs={[]}
-        />
+        <MonitoringCtxForTest.Provider
+          value={{
+            tree: configuredTrees[0],
+            bugs: [],
+          }}
+        >
+          <AlertTable alerts={[testAlert, testAlert2]} />
+        </MonitoringCtxForTest.Provider>
       </FakeContextProvider>,
     );
     expect(screen.getByText('linux-rel')).toBeInTheDocument();

@@ -173,7 +173,10 @@ export function MonitoringProvider({ children, treeName, tree }: Props) {
         tree,
         alerts,
         alertsLoading:
-          alertsQuery.isLoading || extendedAlertsQuery.some((q) => q.isLoading),
+          alertsQuery.isLoading ||
+          extendedAlertsQuery.some((q) => q.isLoading) ||
+          alertsQuery.isRefetching ||
+          extendedAlertsQuery.some((q) => q.isRefetching),
         bugs,
         bugsError:
           bugsQueryError !== null

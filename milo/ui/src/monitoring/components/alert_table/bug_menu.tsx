@@ -18,7 +18,8 @@ import { useState } from 'react';
 
 import { FileBugDialog } from '@/monitoring/components/file_bug_dialog/file_bug_dialog';
 import { useNotifyAlertsClient } from '@/monitoring/hooks/prpc_clients';
-import { AlertJson, Bug, TreeJson } from '@/monitoring/util/server_json';
+import { useBugs } from '@/monitoring/pages/monitoring_page/context';
+import { AlertJson } from '@/monitoring/util/server_json';
 import {
   BatchUpdateAlertsRequest,
   UpdateAlertRequest,
@@ -27,19 +28,12 @@ import {
 interface BugMenuProps {
   anchorEl: HTMLElement | null;
   onClose: () => void;
-  tree: TreeJson;
   alerts: AlertJson[];
-  bugs: Bug[];
 }
 // TODO(b/319315200): Dialog to confirm multiple alert bug linking
 // TODO(b/319315200): Unlink before linking to another bug + dialog to confirm it
-export const BugMenu = ({
-  anchorEl,
-  onClose,
-  alerts,
-  tree,
-  bugs,
-}: BugMenuProps) => {
+export const BugMenu = ({ anchorEl, onClose, alerts }: BugMenuProps) => {
+  const { bugs } = useBugs();
   const [linkBugOpen, setLinkBugOpen] = useState(false);
   const open = Boolean(anchorEl) && !linkBugOpen;
   const queryClient = useQueryClient();
@@ -84,20 +78,21 @@ export const BugMenu = ({
           // complain that it does not support taking React fragment as a child.
           isLinkedToBugs ? <Divider /> : null
         }
-        {bugs.map((bug) => (
-          <MenuItem
-            key={bug.link}
-            onClick={(e) => {
-              e.stopPropagation();
-              linkBugMutation
-                .mutateAsync(`${bug.number}`)
-                .finally(() => onClose());
-            }}
-          >
-            {bug.summary}
-          </MenuItem>
-        ))}
-        {bugs.length > 0 ? <Divider /> : null}
+        {bugs &&
+          bugs.map((bug) => (
+            <MenuItem
+              key={bug.link}
+              onClick={(e) => {
+                e.stopPropagation();
+                linkBugMutation
+                  .mutateAsync(`${bug.number}`)
+                  .finally(() => onClose());
+              }}
+            >
+              {bug.summary}
+            </MenuItem>
+          ))}
+        {bugs && bugs.length > 0 ? <Divider /> : null}
         <MenuItem
           onClick={(e) => {
             e.stopPropagation();
@@ -109,7 +104,6 @@ export const BugMenu = ({
       </Menu>
       <FileBugDialog
         alerts={alerts}
-        tree={tree}
         open={linkBugOpen}
         onClose={() => {
           setLinkBugOpen(false);
