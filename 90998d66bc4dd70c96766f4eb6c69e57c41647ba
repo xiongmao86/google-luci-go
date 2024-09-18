@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811b9c16_3a310dad",
+        "filename": "common/proto/protowalk/attributes_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T03:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc9d150f_09797cbd",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "90998d66bc4dd70c96766f4eb6c69e57c41647ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7525c14e_e3c62c09",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix common/proto/protowalk` to fix this.\n\nPlease fix.",
       "parentUuid": "d11d5a29_68168f16",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "90998d66bc4dd70c96766f4eb6c69e57c41647ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfcbee3_8d521688",
+        "filename": "common/proto/protowalk/attributes_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T03:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7525c14e_e3c62c09",
       "range": {
         "startLine": 21,
         "startChar": 0,
