@@ -96,6 +96,24 @@
       "message": "this helps us pick a good allocation size later - for a given walker and a given message, even if we have 5 processors, only 1 may actually apply to this particular message.",
       "revId": "fd95937515f9fc66789ebbad7b67c38937382331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ec4b7e_71720622",
+        "filename": "common/proto/protowalk/plan.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T18:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84579e64_4970613d",
+      "revId": "fd95937515f9fc66789ebbad7b67c38937382331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
