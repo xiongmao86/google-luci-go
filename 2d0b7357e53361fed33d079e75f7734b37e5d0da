@@ -16,6 +16,24 @@
       "message": "clar: What is this required for? Some legacy clients using the current domain?\nWhy is it broken now?",
       "revId": "2d0b7357e53361fed33d079e75f7734b37e5d0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9bc1630_f6f2e4a3",
+        "filename": "milo/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-18T05:17:53Z",
+      "side": 1,
+      "message": "It\u0027s not broken. Just adding this for completeness.\nThis also allow us to remove the API handlers from the default service.\n\nAnd with the LUCI UI push-on-green work, we intend to split the /ui/ routes to a separate service so we can deploy it separately.",
+      "parentUuid": "0da413c9_1654eb22",
+      "revId": "2d0b7357e53361fed33d079e75f7734b37e5d0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
