@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f974966f_d6be82d1",
+        "filename": "common/proto/protowalk/doc.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d87ec36b_b519aa48",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a81e8dcc_b3be3aaf",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-18T22:05:32Z",
       "side": 1,
       "message": "nit: preallocate capacity?",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd65a4d4_bb25fadf",
+        "filename": "common/proto/protowalk/dynamic_walker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "oops, I tried to do this everywhere - fixed",
+      "parentUuid": "a81e8dcc_b3be3aaf",
       "range": {
         "startLine": 60,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "169b1201_8e707429",
+        "filename": "common/proto/protowalk/dynamic_walker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "Done (originally the struct only had one member)",
+      "parentUuid": "452d05bb_9b1dad9a",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 7
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6b5b43f_fc61601a",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1ea2aa_63bbc248",
+        "filename": "common/proto/protowalk/dynamic_walker_set_cache.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "ah, I thought I got these all, fixed",
+      "parentUuid": "e6b5b43f_fc61601a",
+      "range": {
+        "startLine": 25,
+        "startChar": 56,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc7a606_f333938d",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-09-18T22:05:32Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 30,
+        "startChar": 49,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027d8487_de2ff2be",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc7a606_f333938d",
       "range": {
         "startLine": 30,
         "startChar": 49,
@@ -141,6 +261,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7fd0033d_4621722f",
+        "filename": "common/proto/protowalk/field_processor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f642003_2d14f459",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8caf163_53300660",
         "filename": "common/proto/protowalk/walker.go",
         "patchSetId": 8
@@ -152,6 +296,30 @@
       "writtenOn": "2024-09-18T22:05:32Z",
       "side": 1,
       "message": "I\u0027m surprised this works... If M is `*Msg`, `new(M)` produces `**Msg`. `*new(M)` is typed nil `*M(nil)`. So IIUC this works because `ProtoReflect()` doesn\u0027t mind nil receiver.",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588dae5a_4d70d0d6",
+        "filename": "common/proto/protowalk/walker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "\u003e So IIUC this works because ProtoReflect() doesn\u0027t mind nil receiver.\nCorrect",
+      "parentUuid": "c8caf163_53300660",
       "range": {
         "startLine": 39,
         "startChar": 21,
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa175e3d_8a4754c3",
+        "filename": "common/proto/protowalk/walker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e736e29_6103198e",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b94bf00_db751cfa",
@@ -198,6 +390,30 @@
       "writtenOn": "2024-09-18T22:05:32Z",
       "side": 1,
       "message": "DynamicWalker has a bunch of stuff in it, making it pretty big object. I think this should be a pointer receiver to avoid copying this stuff all the time.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "2933a19553da3d66b8a1889bbfa5b384e790cc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68310248_18832647",
+        "filename": "common/proto/protowalk/walker.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T23:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b94bf00_db751cfa",
       "range": {
         "startLine": 53,
         "startChar": 6,
