@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f6377f_0023fe87",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-18T20:37:07Z",
+      "side": 1,
+      "message": "There\u0027s actually an issue with led builds: they are using a shadow builder which means there\u0027s no builder entity in datastore in this case.\n\nSee https://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci.shadow/linux-rel-jammy-dev/15/infra - I have to manually cancel the build since it failed to end when the backend task completed.\n\nWe\u0027ll need to get the shadowed builder (replace `bld.Proto.Builder.Bucket` with `bld.Infra.Led.ShadowedBucket`) and use its MaxConcurrentBuilds for led builds",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b377dc71_9a43288c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/build_status.go",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif err :\u003d datastore.Get(ctx, bldr); err !\u003d nil \u0026\u0026 err !\u003d datastore.ErrNoSuchEntity {\n\t\t\t\treturn errors.Annotate(err, \"failed to fetch builder entity: %s\", bldr.ID).Err()\n"
+            },
+            {
+              "path": "buildbucket/appengine/tasks/build_status.go",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif bldr.Config !\u003d nil \u0026\u0026 bldr.Config.GetMaxConcurrentBuilds() \u003e 0 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7cabc98edffd131e416e872212086dca63fd578d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
