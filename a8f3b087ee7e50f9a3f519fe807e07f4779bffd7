@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e501961_f5091c15",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-18T00:20:25Z",
+      "side": 1,
+      "message": "Let\u0027s not call this \"Auth Service\" since that\u0027s just the name of the backend. From a user standpoint what we\u0027ve built is an admin page - how about just calling this section \"Admin\", and the link underneath can be called \"Groups\"?\n\nThis section could also be a nice place in future to put things like the LUCI Config UI and any other administrative bits and pieces.",
+      "range": {
+        "startLine": 44,
+        "startChar": 68,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "a8f3b087ee7e50f9a3f519fe807e07f4779bffd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3ae1f9_7ad77d08",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-18T00:20:25Z",
+      "side": 1,
+      "message": "since this is a regex, you need to escape this period (otherwise it will match any char)\n\n```suggestion\n  const showAuthService \u003d /@google\\.com$/.test(identity.email || \u0027\u0027);\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 34,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "a8f3b087ee7e50f9a3f519fe807e07f4779bffd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
