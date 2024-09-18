@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b5fe6d_74c3edcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-18T04:05:00Z",
+      "side": 1,
+      "message": "LGTM, but not sure of query cost/expense",
+      "revId": "8e93af7d8c96094c6ee4cf860a10c0d897520fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
