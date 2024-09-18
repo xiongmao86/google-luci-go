@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ebe0ec_6c970482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-18T03:59:29Z",
+      "side": 1,
+      "message": "OK, PTAL - I managed to cut the runtime and allocations in half in the hot case.\n\nHere are the benchmarks running on my crummy laptop while playing music with a billion browser tabs open:\n\n```\ngoos: darwin\ngoarch: amd64\npkg: go.chromium.org/luci/common/proto/protowalk\ncpu: Intel(R) Core(TM) i9-9980HK CPU @ 2.40GHz\nBenchmarkMakeWalker-16               \t   63807\t     19347 ns/op\t    9829 B/op\t      90 allocs/op\nBenchmarkWalkerExecute_Complex-16    \t   25639\t     47892 ns/op\t   18551 B/op\t     274 allocs/op\nBenchmarkNoop-16                     \t129389515\t         9.288 ns/op\t       0 B/op\t       0 allocs/op\nBenchmarkOne-16                      \t  523585\t      2203 ns/op\t    1288 B/op\t      19 allocs/op\n```\n\nMakeWalker is where all the heavy lifting is - the newest patchset just retains the \u0027plan\u0027 objects, which are the real meat of the codec.\n\nExecute_Complex is really actually absurdly complex, and the checkers that are running are non-trivial (e.g. they call fmt.Sprintf). Still the walk, including evaluation of all checks and rendering of all strings is 47892ns (~0.04ms). \n\nBenchmarkOne and BenchmarkNoop are the more realistic ones though, coming in at 2203ns (0.002ms) and 9ns, respectively.\n\nI also managed to get allocations per operation down quite a bit from the previous patchset as well.",
+      "revId": "b3a9211ef247199d9c372e89dd213e19ffadf26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
