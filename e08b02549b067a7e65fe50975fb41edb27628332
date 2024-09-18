@@ -1,0 +1,223 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353a466b_6e52b229",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-18T01:25:58Z",
+      "side": 1,
+      "message": "nit: bldr.Config.GetMaxConcurrentBuilds()",
+      "range": {
+        "startLine": 698,
+        "startChar": 10,
+        "endLine": 698,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cfad6314_21cd8dff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/create_build.go",
+              "range": {
+                "startLine": 698,
+                "startChar": 0,
+                "endLine": 699,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tcase bldr.Config !\u003d nil \u0026\u0026 bldr.Config.GetMaxConcurrentBuilds() \u003e 0:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e08b02549b067a7e65fe50975fb41edb27628332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee37c9c4_b6802a2a",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-18T01:25:58Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we need to log the bID here, the failure would fail the transaction so the build would not be saved",
+      "range": {
+        "startLine": 704,
+        "startChar": 76,
+        "endLine": 704,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c78e4e4_9171936d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/create_build.go",
+              "range": {
+                "startLine": 704,
+                "startChar": 0,
+                "endLine": 705,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\treturn errors.Annotate(err, \"failed to enqueue PushPendingBuildTask\").Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e08b02549b067a7e65fe50975fb41edb27628332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e692db_e657f273",
+        "filename": "buildbucket/appengine/rpc/create_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-18T01:25:58Z",
+      "side": 1,
+      "message": "We don\u0027t need the constraints for the test, right?",
+      "range": {
+        "startLine": 968,
+        "startChar": 48,
+        "endLine": 972,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a606444c_f61278fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/create_build_test.go",
+              "range": {
+                "startLine": 935,
+                "startChar": 0,
+                "endLine": 940,
+                "endChar": 0
+              },
+              "replacement": "\t\t\ttestutil.PutBucket(ctx, \"project\", \"bucket\", \u0026pb.Bucket{})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e08b02549b067a7e65fe50975fb41edb27628332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812c2878_ef904dd7",
+        "filename": "buildbucket/appengine/rpc/create_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-18T01:25:58Z",
+      "side": 1,
+      "message": "We should check the enqueued tasks here to confirm a PushPendingBuildTask is enqueued",
+      "fixSuggestions": [
+        {
+          "fixId": "b9fde6c8_b76e42ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/create_build_test.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/clock\"\n"
+            },
+            {
+              "path": "buildbucket/appengine/rpc/create_build_test.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/buildbucket/appengine/rpc\"\n"
+            },
+            {
+              "path": "buildbucket/appengine/rpc/create_build_test.go",
+              "range": {
+                "startLine": 955,
+                "startChar": 0,
+                "endLine": 955,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tSo(sch.Tasks().Payloads()[0], ShouldResembleProto, \u0026rpc.PushPendingBuildTask{\n\t\t\t\tBuildId: b.Id,\n\t\t\t\tBuild:   b,\n\t\t\t\tNow:     clock.Now(ctx).UnixNano() / 1000,\n\t\t\t})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e08b02549b067a7e65fe50975fb41edb27628332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e98b10_7e52513b",
+        "filename": "buildbucket/appengine/rpc/create_build_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-18T01:25:58Z",
+      "side": 1,
+      "message": "I think these checks can be omitted, since they are duplicated from other tests",
+      "range": {
+        "startLine": 988,
+        "startChar": 0,
+        "endLine": 993,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4501def1_6cf15813",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/create_build_test.go",
+              "range": {
+                "startLine": 987,
+                "startChar": 0,
+                "endLine": 994,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e08b02549b067a7e65fe50975fb41edb27628332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
