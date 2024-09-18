@@ -29,6 +29,8 @@
 //     register warmup callbacks that run before the server starts handling
 //     requests.
 //   - go.chromium.org/luci/server/experiments: simple feature flags support.
+//   - go.chromium.org/luci/grpc/logging/protolog: automatic
+//     field-annotation-driven logging of requests.
 //   - go.chromium.org/luci/grpc/prpc: pRPC server and RPC Explorer UI.
 //   - Error reporting via Google Cloud Error Reporting.
 //   - Continuous profiling via Google Cloud Profiler.
@@ -227,6 +229,7 @@ import (
 	"go.chromium.org/luci/grpc/discovery"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/grpc/logging/protolog"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra" // should be used ONLY in Main()
 	"go.chromium.org/luci/web/rpcexplorer"
@@ -906,6 +909,9 @@ type Server struct {
 	grpcPort  *grpcPort    // non-nil when exposing a gRPC port
 	prpc      *prpc.Server // pRPC server implementation exposed on the main port
 
+	// List of all successfully registered service descriptors.
+	registeredServiceDesc []*grpc.ServiceDesc
+
 	mu      sync.Mutex    // protects fields below
 	ports   []servingPort // all non-dummy ports (each one bound to a TCP socket)
 	started bool          // true inside and after Serve
@@ -1409,6 +1415,7 @@ func (s *Server) RegisterService(desc *grpc.ServiceDesc, impl any) {
 	if s.grpcPort != nil {
 		s.grpcPort.registerService(desc, impl)
 	}
+	s.registeredServiceDesc = append(s.registeredServiceDesc, desc)
 }
 
 // RegisterUnaryServerInterceptors registers grpc.UnaryServerInterceptor's
@@ -1572,15 +1579,21 @@ func (s *Server) Serve() error {
 	// before the panic catcher to make sure panics are actually reported to
 	// the monitoring. grpcmon is also before the authentication to make sure
 	// auth errors are reported as well.
+
+	protologUnary, protologStream := protolog.MakeDeprecationLoggerInterceptors(
+		s.registeredServiceDesc)
+
 	unaryInterceptors := append([]grpc.UnaryServerInterceptor{
 		grpcmon.UnaryServerInterceptor,
 		grpcutil.UnaryServerPanicCatcherInterceptor,
 		authInterceptor.Unary(),
+		protologUnary,
 	}, s.unaryInterceptors...)
 	streamInterceptors := append([]grpc.StreamServerInterceptor{
 		grpcmon.StreamServerInterceptor,
 		grpcutil.StreamServerPanicCatcherInterceptor,
 		authInterceptor.Stream(),
+		protologStream,
 	}, s.streamInterceptors...)
 
 	// Finish setting the pRPC server. It supports only unary RPCs. The root
