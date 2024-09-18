@@ -16,6 +16,24 @@
       "message": "You could save unnecessary calls to `selectionChanged` by first checking if `selectedGroup \u003d\u003d\u003d name` and returning early if it\u0027s the same group.\n\nOtherwise LGTM.",
       "revId": "81930be3c5fb9a4233d3ff505a8430697e96fb4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7bb41a_8d45ea87",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-18T09:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e51625_4517bd33",
+      "revId": "81930be3c5fb9a4233d3ff505a8430697e96fb4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
