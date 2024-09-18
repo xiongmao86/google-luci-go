@@ -280,11 +280,11 @@ func (c *Cancellation) enqueueChildCancellation(ctx context.Context) error {
 	return tq.AddTask(ctx, &tq.Task{Payload: &taskspb.CancelChildrenTask{TaskId: c.TaskID}})
 }
 
-type testBatchCancelTQTasks struct {
+type TestBatchCancelTQTasks struct {
 	testEnqueueBatchCancel func(context.Context, []string, bool, string, int32) error
 }
 
-func (e testBatchCancelTQTasks) enqueueBatchCancel(ctx context.Context, batch []string, killRunning bool, purpose string, retries int32) error {
+func (e TestBatchCancelTQTasks) EnqueueBatchCancel(ctx context.Context, batch []string, killRunning bool, purpose string, retries int32) error {
 	if e.testEnqueueBatchCancel != nil {
 		return e.testEnqueueBatchCancel(ctx, batch, killRunning, purpose, retries)
 	}
@@ -299,7 +299,7 @@ type childCancellation struct {
 	batchSize int
 
 	// test functions for tq tasks. Should only be used in tests.
-	testBatchCancelTQTasks
+	TestBatchCancelTQTasks
 }
 
 func (cc *childCancellation) validate() error {
@@ -331,7 +331,7 @@ func (cc *childCancellation) queryToCancel(ctx context.Context) error {
 			return nil
 		}
 
-		return cc.enqueueBatchCancel(ctx, toCancel, true, fmt.Sprintf("cancel children for %s batch %d", cc.parentID, batchNum), 0)
+		return cc.EnqueueBatchCancel(ctx, toCancel, true, fmt.Sprintf("cancel children for %s batch %d", cc.parentID, batchNum), 0)
 	})
 }
 
@@ -391,7 +391,7 @@ type batchCancellation struct {
 
 	// test functions for tq tasks. Should only be used in tests.
 	TestCancellationTQTasks
-	testBatchCancelTQTasks
+	TestBatchCancelTQTasks
 }
 
 func (bc *batchCancellation) run(ctx context.Context) error {
@@ -450,7 +450,7 @@ func (bc *batchCancellation) run(ctx context.Context) error {
 		logging.Errorf(ctx, "%s has retried %d times, give up", bc.purpose, bc.retries)
 		return nil
 	}
-	return bc.enqueueBatchCancel(ctx, toRetry, bc.killRunning, bc.purpose, bc.retries+1)
+	return bc.EnqueueBatchCancel(ctx, toRetry, bc.killRunning, bc.purpose, bc.retries+1)
 }
 
 // MockTaskCancellationTQTasks returns TestCancellationTQTasks with mocked tq functions for cancelling a task.
@@ -490,14 +490,15 @@ func MockTaskCancellationTQTasks(fakeTaskQueue map[string][]string, mu *sync.Mut
 	return mocks
 }
 
-// MockBatchCancelTQTasks returns testBatchCancelTQTasks with mocked tq functions for cancelling a batch of tasks.
-func MockBatchCancelTQTasks(fakeTaskQueue map[string][]string, mu *sync.Mutex) testBatchCancelTQTasks {
-	return testBatchCancelTQTasks{
+// MockBatchCancelTQTasks returns TestBatchCancelTQTasks with mocked tq functions for cancelling a batch of tasks.
+func MockBatchCancelTQTasks(fakeTaskQueue map[string][]string, mu *sync.Mutex) TestBatchCancelTQTasks {
+	return TestBatchCancelTQTasks{
 		testEnqueueBatchCancel: func(_ context.Context, tasks []string, killRunning bool, purpose string, retries int32) error {
 			sort.Strings(tasks)
 
 			mu.Lock()
 			defer mu.Unlock()
+			sort.Strings(tasks)
 			fakeTaskQueue["cancel-tasks-go"] = append(fakeTaskQueue["cancel-tasks-go"], fmt.Sprintf("%q, purpose: %s, retry # %d", tasks, purpose, retries))
 			return nil
 		},
