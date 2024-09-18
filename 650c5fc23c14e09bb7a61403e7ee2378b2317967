@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371ae661_6b702acd",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-18T05:50:26Z",
+      "side": 1,
+      "message": "Maybe `selectionChanged`?",
+      "revId": "650c5fc23c14e09bb7a61403e7ee2378b2317967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12d9c89_8d1c2d58",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-18T05:50:26Z",
+      "side": 1,
+      "message": "And `handleSelection`, to make it a bit easier to read the code.",
+      "revId": "650c5fc23c14e09bb7a61403e7ee2378b2317967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd9fe81_e756d171",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-18T05:50:26Z",
+      "side": 1,
+      "message": "Debugging log? If yes, this should be removed.",
+      "revId": "650c5fc23c14e09bb7a61403e7ee2378b2317967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
