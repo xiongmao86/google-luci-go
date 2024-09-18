@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df885e74_0ba43d19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-18T22:34:12Z",
+      "side": 1,
+      "message": "Thanks for the CL :D",
+      "revId": "ca4ca6f9edc1d6d3ebe1287908c7e82269b3885b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
