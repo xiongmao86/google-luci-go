@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adc6f11_ad78d62b",
+        "filename": "tree_status/internal/perms/perm_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-18T00:09:05Z",
+      "side": 1,
+      "message": "Can you link to a specific section?  That is a fairly large doc.",
+      "range": {
+        "startLine": 94,
+        "startChar": 71,
+        "endLine": 94,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fddbfac0_c0e16305",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/internal/perms/perm_check.go",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn false, \"tree has not been configured, see go/luci-guide-tree-status#configuring-tree-status for more information\", nil\n"
+            }
+          ]
+        }
+      ],
+      "revId": "869d9e07dbe916713db4e1c654f3baa638234a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
