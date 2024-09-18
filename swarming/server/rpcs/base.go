@@ -90,6 +90,9 @@ type TasksServer struct {
 	// testCancellationTQTasks mocks tq tasks for canceling a task, only used for
 	// tests.
 	testCancellationTQTasks tasks.TestCancellationTQTasks
+
+	// mocks tq tasks for canceling a batch of tasks, only used for tests.
+	tasks.TestBatchCancelTQTasks
 }
 
 // TaskBackend implements bbpb.TaskBackendServer.

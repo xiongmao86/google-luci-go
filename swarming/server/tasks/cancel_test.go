@@ -241,7 +241,7 @@ func TestCancelChildren(t *testing.T) {
 		cc := &childCancellation{
 			parentID:               pID,
 			batchSize:              300,
-			testBatchCancelTQTasks: MockBatchCancelTQTasks(fakeTaskQueue, &mu),
+			TestBatchCancelTQTasks: MockBatchCancelTQTasks(fakeTaskQueue, &mu),
 		}
 
 		t.Run("task has no children", func(t *ftt.Test) {
@@ -321,7 +321,7 @@ func TestBatchCancellation(t *testing.T) {
 		bc := &batchCancellation{
 			killRunning:             true,
 			TestCancellationTQTasks: MockTaskCancellationTQTasks(fakeTaskQueue, &mu),
-			testBatchCancelTQTasks:  MockBatchCancelTQTasks(fakeTaskQueue, &mu),
+			TestBatchCancelTQTasks:  MockBatchCancelTQTasks(fakeTaskQueue, &mu),
 			workers:                 10,
 			purpose:                 "CancelTasks request",
 		}
