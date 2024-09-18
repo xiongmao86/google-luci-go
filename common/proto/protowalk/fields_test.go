@@ -16,6 +16,7 @@ package protowalk
 
 import (
 	"fmt"
+	"runtime"
 	"sort"
 	"testing"
 
@@ -23,7 +24,6 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -42,86 +42,87 @@ func (*CustomChecker) Process(field protoreflect.FieldDescriptor, msg protorefle
 	return
 }
 
-func init() {
-	RegisterFieldProcessor(&CustomChecker{}, func(field protoreflect.FieldDescriptor) ProcessAttr {
-		if fo := field.Options().(*descriptorpb.FieldOptions); fo != nil {
-			if proto.GetExtension(fo, E_Custom).(*CustomExt) != nil {
-				return ProcessAlways
-			}
+func (*CustomChecker) ShouldProcess(field protoreflect.FieldDescriptor) ProcessAttr {
+	if fo := field.Options().(*descriptorpb.FieldOptions); fo != nil {
+		if proto.GetExtension(fo, E_Custom).(*CustomExt) != nil {
+			return ProcessAlways
 		}
-		return ProcessNever
-	})
+	}
+	return ProcessNever
 }
 
 func TestFields(t *testing.T) {
-	// These tests interact with globalFieldProcessorCache
-	// Hence, no t.Parallel()
+	t.Parallel()
 
 	ftt.Run(`Fields`, t, func(t *ftt.Test) {
-		// Reset the cache
-		resetGlobalFieldProcessorCache()
 
-		t.Run(`works with no FieldProcessors`, func(t *ftt.Test) {
+		t.Run(`fails when constructed without MakeWalker`, func(t *ftt.Test) {
+			var walker Walker[*Outer]
 			msg := &Outer{}
-			assert.Loosely(t, Fields(msg), should.BeEmpty)
-			assert.Loosely(t, globalFieldProcessorCache, should.BeEmpty)
+			assert.Loosely(t, walker.Execute(msg), should.BeNil)
 		})
 
-		t.Run(`works with one processor on empty message`, func(t *ftt.Test) {
-			msg := &Outer{}
-			assert.Loosely(t, Fields(msg, &DeprecatedProcessor{}), should.Resemble(Results{nil}))
-			keys := make([]string, 0, len(globalFieldProcessorCache))
-			for k := range globalFieldProcessorCache {
-				keys = append(keys, fmt.Sprintf("%s+%s", k.message, k.processorT))
-			}
-			sort.Strings(keys)
-			assert.Loosely(t, keys, should.Resemble([]string{
-				"protowalk.Inner+*protowalk.DeprecatedProcessor",
-				"protowalk.Inner.Embedded+*protowalk.DeprecatedProcessor",
-				"protowalk.Outer+*protowalk.DeprecatedProcessor",
-			}))
-		})
+		t.Run(`for Outer x DeprecatedProcessor`, func(t *ftt.Test) {
+			walker := MakeWalker[*Outer](&DeprecatedProcessor{})
 
-		t.Run(`works on populated messages`, func(t *ftt.Test) {
-			msg := &Outer{Deprecated: "extra"}
-			assert.Loosely(t, Fields(msg, &DeprecatedProcessor{}).Strings(), should.Resemble([]string{
-				".deprecated: deprecated",
-			}))
-		})
+			t.Run(`works with one processor on empty message`, func(t *ftt.Test) {
+				assert.That(t, walker.Execute(&Outer{}), should.Match(Results{nil}))
+				keys := make([]string, 0, len(walker.dw.cache))
+				for msg, procMap := range walker.dw.cache {
+					for processor := range procMap {
+						keys = append(keys, fmt.Sprintf("%s+%T", msg.FullName(), processor))
+					}
+				}
+				sort.Strings(keys)
+				assert.That(t, keys, should.Match([]string{
+					"protowalk.Inner+*protowalk.DeprecatedProcessor",
+					"protowalk.Inner.Embedded+*protowalk.DeprecatedProcessor",
+					"protowalk.Outer+*protowalk.DeprecatedProcessor",
+				}))
+			})
 
-		t.Run(`works on nested populated messages`, func(t *ftt.Test) {
-			msg := &Outer{SingleInner: &Inner{Deprecated: "extra"}}
-			assert.Loosely(t, Fields(msg, &DeprecatedProcessor{}).Strings(), should.Resemble([]string{
-				".single_inner.deprecated: deprecated",
-			}))
-		})
+			t.Run(`works on populated messages`, func(t *ftt.Test) {
+				msg := &Outer{Deprecated: "extra"}
+				assert.Loosely(t, walker.Execute(msg).Strings(), should.Match([]string{
+					".deprecated: deprecated",
+				}))
+			})
 
-		t.Run(`works on maps`, func(t *ftt.Test) {
-			msg := &Outer{
-				MapInner: map[string]*Inner{
-					"something": {Deprecated: "yo"},
-				},
-				IntMapInner: map[int32]*Inner{
-					20: {Deprecated: "hay"},
-				},
-			}
-			assert.Loosely(t, Fields(msg, &DeprecatedProcessor{}).Strings(), should.Resemble([]string{
-				".map_inner[\"something\"].deprecated: deprecated",
-				".int_map_inner[20].deprecated: deprecated",
-			}))
-		})
+			t.Run(`works on nested populated messages`, func(t *ftt.Test) {
+				msg := &Outer{SingleInner: &Inner{Deprecated: "extra"}}
+				assert.Loosely(t, walker.Execute(msg).Strings(), should.Match([]string{
+					".single_inner.deprecated: deprecated",
+				}))
+			})
 
-		t.Run(`works on lists`, func(t *ftt.Test) {
-			msg := &Outer{
-				MultiInner: []*Inner{
-					{},
-					{},
-					{Deprecated: "hay"},
-				},
-			}
-			assert.Loosely(t, Fields(msg, &DeprecatedProcessor{}).Strings(), should.Resemble([]string{
-				".multi_inner[2].deprecated: deprecated",
-			}))
+			t.Run(`works on maps`, func(t *ftt.Test) {
+				msg := &Outer{
+					MapInner: map[string]*Inner{
+						"something": {Deprecated: "yo"},
+					},
+					IntMapInner: map[int32]*Inner{
+						20: {Deprecated: "hay"},
+					},
+				}
+				assert.Loosely(t, walker.Execute(msg).Strings(), should.Match([]string{
+					".map_inner[\"something\"].deprecated: deprecated",
+					".int_map_inner[20].deprecated: deprecated",
+				}))
+			})
+
+			t.Run(`works on lists`, func(t *ftt.Test) {
+				msg := &Outer{
+					MultiInner: []*Inner{
+						{},
+						{},
+						{Deprecated: "hay"},
+					},
+				}
+				assert.Loosely(t, walker.Execute(msg).Strings(), should.Match([]string{
+					".multi_inner[2].deprecated: deprecated",
+				}))
+			})
+
 		})
 
 		t.Run(`works with custom check`, func(t *ftt.Test) {
@@ -133,7 +134,8 @@ func TestFields(t *testing.T) {
 					{},
 				},
 			}
-			assert.Loosely(t, Fields(msg, &CustomChecker{}).Strings(), should.Resemble([]string{
+			walker := MakeWalker[*Outer](&CustomChecker{})
+			assert.Loosely(t, walker.Execute(msg).Strings(), should.Match([]string{
 				`.custom: "" doesn't equal "hello"`,
 				`.multi_inner[0].custom: "neat" doesn't equal "hello"`,
 				`.multi_inner[1].custom: "" doesn't equal "hello"`,
@@ -145,14 +147,16 @@ func TestFields(t *testing.T) {
 	})
 }
 
-func BenchmarkCache(b *testing.B) {
+func BenchmarkCacheAdd(b *testing.B) {
 	b.ReportAllocs()
-	desc := (&Outer{}).ProtoReflect().Descriptor()
 	checker := &CustomChecker{}
+	b.StopTimer()
 	b.ResetTimer()
 
 	for i := 0; i < b.N; i++ {
-		generateCacheEntry(desc, lookupProcBundles(checker)[0], stringset.New(0), map[string]*cacheEntryBuilder{})
+		b.StopTimer()
+		runtime.KeepAlive(MakeWalker[*Outer](checker))
+		b.StartTimer()
 	}
 }
 
@@ -199,9 +203,7 @@ func BenchmarkFields(b *testing.B) {
 		&RequiredProcessor{},
 		&CustomChecker{},
 	}
-	for _, chk := range checkers {
-		setCacheEntry(msg.ProtoReflect().Descriptor(), lookupProcBundles(chk)[0], stringset.New(0), map[string]*cacheEntryBuilder{})
-	}
+	cache := MakeWalker[*Outer](checkers...)
 	expect := []string{
 		`.deprecated: deprecated`,
 		`.single_inner.deprecated: deprecated`,
@@ -241,16 +243,17 @@ func BenchmarkFields(b *testing.B) {
 		`.multi_deprecated[0].custom: "" doesn't equal "hello"`,
 		`.multi_deprecated[1].custom: "" doesn't equal "hello"`,
 	}
+	b.StopTimer()
 	b.ResetTimer()
 
 	for i := 0; i < b.N; i++ {
-		reports := Fields(msg, checkers...)
+		b.StartTimer()
+		reports := cache.Execute(msg)
 		b.StopTimer()
 		for ridx, report := range reports.Strings() {
 			if report != expect[ridx] {
 				b.Errorf("iter[%d]: report[%d]: %q != %q", i, ridx, report, expect[ridx])
 			}
 		}
-		b.StartTimer()
 	}
 }
