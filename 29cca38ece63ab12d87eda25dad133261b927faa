@@ -16,6 +16,98 @@
       "message": "PTAL\n\nCurrently Buildbucket always uses this RPC to cancel one task at a time, so practically it should be fine without the change, but I think this change would make the RPC more correct.",
       "revId": "29cca38ece63ab12d87eda25dad133261b927faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70be27a2_edebde83",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-19T20:58:33Z",
+      "side": 1,
+      "message": "This is impossible, pRPC clients do not return googleapi.Error. They return gRPC errors only.\n\nEither check the status code (https://pkg.go.dev/google.golang.org/grpc/status#Code) or treat all errors here as transient (since I assume real fatal error will now be reported via `responses`).",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 67
+      },
+      "revId": "29cca38ece63ab12d87eda25dad133261b927faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dc89c2_92bd4ad2",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-19T20:58:33Z",
+      "side": 1,
+      "message": "add a TODO to start **requiring** this once all backends are updated, since if this is false, the backend is misbehaving",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "29cca38ece63ab12d87eda25dad133261b927faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429fab1e_1065d9e5",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-19T20:58:33Z",
+      "side": 1,
+      "message": "500 is not a gRPC status code. gRPC status codes are https://github.com/grpc/grpc/blob/master/doc/statuscodes.md\n\nSomething like this:\n\n```\nswitch codes.Code(res.Responses[0].GetError().Code) {\n  case codes.Internal, codes.Unknown, codes.Unavailable, codes.DeadlineExceeded:\n    return ...Tag(transient.Tag).Err()\n  default:\n    return ...Tag(tq.Fatal).Err()\n}\n```\n\n(where `codes` is https://pkg.go.dev/google.golang.org/grpc@v1.66.2/codes)",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 82
+      },
+      "revId": "29cca38ece63ab12d87eda25dad133261b927faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885e4920_c3610b6e",
+        "filename": "buildbucket/appengine/tasks/cancel_backend_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-19T20:58:33Z",
+      "side": 1,
+      "message": "this is impossible\n\ninstead use https://pkg.go.dev/google.golang.org/grpc/status#Error to construct an error (e.g. with `codes.InvalidArgument` and `codes.Internal` statuses).",
+      "range": {
+        "startLine": 100,
+        "startChar": 76,
+        "endLine": 100,
+        "endChar": 103
+      },
+      "revId": "29cca38ece63ab12d87eda25dad133261b927faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
