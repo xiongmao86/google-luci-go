@@ -16,29 +16,40 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Collapse, Divider, IconButton } from '@mui/material';
 import Grid from '@mui/material/Grid';
+import { useEffect } from 'react';
 
-import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
+import {
+  searchParamUpdater,
+  useSyncedSearchParams,
+} from '@/generic_libs/hooks/synced_search_params';
 
 import { useResults } from '../context';
 import { getSelectedResultId } from '../utils';
 
-import {
-  ResultDataProvider,
-  useSetTopPanelExpanded,
-  useTopPanelExpanded,
-} from './context';
+import { TOP_PANEL_EXPANDED_PARAM } from './constants';
+import { ResultDataProvider } from './context';
 import { ResultArtifacts } from './result_artifacts';
 import { ResultBasicInfo } from './result_basic_info';
 import { ResultLogs } from './result_logs';
 import { ResultTags } from './result_tags';
 
 function TopPanel() {
-  const topPanelExpanded = useTopPanelExpanded();
-  const setTopPanelExpandendCtx = useSetTopPanelExpanded();
+  const [searchParams, setSearchParams] = useSyncedSearchParams();
+
+  const topPanelExpandedParam = searchParams.get(TOP_PANEL_EXPANDED_PARAM);
+
+  useEffect(() => {
+    if (topPanelExpandedParam === null) {
+      setSearchParams(searchParamUpdater(TOP_PANEL_EXPANDED_PARAM, '1'));
+    }
+  }, [setSearchParams, topPanelExpandedParam]);
 
   function handleToggleTopPanel() {
-    setTopPanelExpandendCtx(!topPanelExpanded);
+    const isOpen = topPanelExpandedParam === '1' ? '0' : '1';
+    setSearchParams(searchParamUpdater(TOP_PANEL_EXPANDED_PARAM, isOpen));
   }
+
+  const topPanelExpanded = topPanelExpandedParam === '1';
 
   return (
     <>
