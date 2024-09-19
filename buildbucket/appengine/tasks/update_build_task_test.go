@@ -35,7 +35,7 @@ import (
 	"go.chromium.org/luci/server/caching/cachingtest"
 	"go.chromium.org/luci/server/tq"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -764,7 +764,7 @@ func TestUpdateBuildTask(t *testing.T) {
 		ctx = cachingtest.WithGlobalCache(ctx, map[string]caching.BlobCache{
 			"update-build-task-pubsub-msg-id": cachingtest.NewBlobCache(),
 		})
-		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
+		So(common.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
 			Backends: []*pb.BackendSetting{
 				{
 					Target:   "swarming://chromium-swarm",

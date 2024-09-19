@@ -29,7 +29,7 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/appstatus"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
@@ -42,7 +42,7 @@ var tracer = otel.Tracer("go.chromium.org/luci/buildbucket")
 
 // Batch handles a batch request. Implements pb.BuildsServer.
 func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResponse, error) {
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching service config").Err()
 	}

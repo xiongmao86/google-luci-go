@@ -38,8 +38,8 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/appengine/rpc/testutil"
@@ -176,7 +176,7 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 			},
 		})
 
-		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
+		So(common.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
 			Backends: []*pb.BackendSetting{
 				{
 					Target:   "swarming://chromium-swarm",
@@ -786,7 +786,7 @@ func TestCreateBuild(t *testing.T) {
 		ctx = auth.WithState(ctx, &authtest.FakeState{
 			Identity: "user:caller@example.com",
 		})
-		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
+		So(common.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
 			Backends: []*pb.BackendSetting{
 				{
 					Target:   "swarming://chromium-swarm",

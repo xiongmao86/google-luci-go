@@ -15,7 +15,6 @@
 package config
 
 import (
-	"context"
 	"regexp"
 	"strings"
 
@@ -23,15 +22,13 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/tsmon/registry"
-	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/config/server/cfgcache"
+
 	"go.chromium.org/luci/config/validation"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
-
-const settingsCfgFilename = "settings.cfg"
 
 var bbInternalMetrics = stringset.NewFromSlice([]string{
 	// v1
@@ -56,15 +53,9 @@ var bbInternalMetrics = stringset.NewFromSlice([]string{
 	"/chrome/infra/buildbucket/v2/builds/consecutive_failure_count",
 }...)
 
-// Cached settings config.
-var cachedSettingsCfg = cfgcache.Register(&cfgcache.Entry{
-	Path: settingsCfgFilename,
-	Type: (*pb.SettingsCfg)(nil),
-})
-
 // init registers validation rules.
 func init() {
-	validation.Rules.Add("services/${appid}", settingsCfgFilename, validateSettingsCfg)
+	validation.Rules.Add("services/${appid}", common.SettingsCfgFilename, validateSettingsCfg)
 	validation.Rules.Add("regex:projects/.*", "${appid}.cfg", validateProjectCfg)
 }
 
@@ -250,24 +241,4 @@ func validateRegex(ctx *validation.Context, field string, patterns []string) {
 			ctx.Errorf("%s %q: invalid regex", field, p)
 		}
 	}
-}
-
-// UpdateSettingsCfg is called from a cron periodically to import settings.cfg into datastore.
-func UpdateSettingsCfg(ctx context.Context) error {
-	_, err := cachedSettingsCfg.Update(ctx, nil)
-	return err
-}
-
-// GetSettingsCfg fetches the settings.cfg from luci-config.
-func GetSettingsCfg(ctx context.Context) (*pb.SettingsCfg, error) {
-	cfg, err := cachedSettingsCfg.Get(ctx, nil)
-	if err != nil {
-		return nil, err
-	}
-	return cfg.(*pb.SettingsCfg), nil
-}
-
-// SetTestSettingsCfg is used in tests only.
-func SetTestSettingsCfg(ctx context.Context, cfg *pb.SettingsCfg) error {
-	return cachedSettingsCfg.Set(ctx, cfg, &config.Meta{Path: "settings.cfg"})
 }

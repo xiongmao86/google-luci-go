@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/impl/memory"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -32,8 +33,8 @@ func TestConfig(t *testing.T) {
 	Convey("get settings.cfg", t, func() {
 		settingsCfg := &pb.SettingsCfg{Resultdb: &pb.ResultDBSettings{Hostname: "testing.results.api.cr.dev"}}
 		ctx := memory.Use(context.Background())
-		SetTestSettingsCfg(ctx, settingsCfg)
-		cfg, err := GetSettingsCfg(ctx)
+		common.SetTestSettingsCfg(ctx, settingsCfg)
+		cfg, err := common.GetSettingsCfg(ctx)
 		So(err, ShouldBeNil)
 		So(cfg, ShouldResembleProto, settingsCfg)
 	})

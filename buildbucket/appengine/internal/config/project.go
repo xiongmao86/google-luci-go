@@ -43,6 +43,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/common/buildcel"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
@@ -268,7 +269,8 @@ func UpdateProjectCfg(ctx context.Context) error {
 				if err != nil {
 					return errors.Annotate(err, "while computing hash for builder:%s", cfgBldrName).Err()
 				}
-
+				// If builder exist remove it from map.
+				// if config has not changed we are done.
 				if bldr, ok := bldrMap[cfgBldrName]; ok {
 					delete(bldrMap, cfgBldrName)
 					if bldr.ConfigHash == cfgBuilderHash {
@@ -553,7 +555,7 @@ func validateProjectCfg(ctx *validation.Context, configSet, path string, content
 		return nil
 	}
 
-	globalCfg, err := GetSettingsCfg(ctx.Context)
+	globalCfg, err := common.GetSettingsCfg(ctx.Context)
 	if err != nil {
 		// This error is unrelated to the data being validated. So directly return
 		// to instruct config service to retry.
@@ -688,7 +690,7 @@ func ValidateTaskBackendTarget(globalCfg *pb.SettingsCfg, target string) error {
 // ValidateConfigs RPC. If there are errors with the config it propagates them
 // into the validation context.
 func validateTaskBackendConfigJson(ctx *validation.Context, backend *pb.BuilderConfig_Backend, project string) error {
-	globalCfg, err := GetSettingsCfg(ctx.Context)
+	globalCfg, err := common.GetSettingsCfg(ctx.Context)
 	if err != nil {
 		return err
 	}
@@ -722,7 +724,7 @@ func validateTaskBackendConfigJson(ctx *validation.Context, backend *pb.BuilderC
 }
 
 func validateTaskBackend(ctx *validation.Context, backend *pb.BuilderConfig_Backend, project string) {
-	globalCfg, err := GetSettingsCfg(ctx.Context)
+	globalCfg, err := common.GetSettingsCfg(ctx.Context)
 	if err != nil {
 		ctx.Errorf("could not get global settings config")
 	}
@@ -1169,7 +1171,7 @@ func isLiteBackend(target string, globalCfg *pb.SettingsCfg) bool {
 // metric names, and the value are a list of builder names (in the format of
 // "<project>.<bucket>.<builder>") that report to the metric.
 func mapBuilderMetricsToBuilders(ctx context.Context) (map[string]stringset.Set, error) {
-	globalCfg, err := GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching service config").Err()
 	}

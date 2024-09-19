@@ -18,13 +18,23 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/retry/transient"
-	"go.chromium.org/luci/gae/service/datastore"
-
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config/server/cfgcache"
+	"go.chromium.org/luci/gae/service/datastore"
 )
+
+const SettingsCfgFilename = "settings.cfg"
+
+// Cached settings config.
+var cachedSettingsCfg = cfgcache.Register(&cfgcache.Entry{
+	Path: SettingsCfgFilename,
+	Type: (*pb.SettingsCfg)(nil),
+})
 
 // GetBuild returns the build with the given ID or NotFound appstatus if it is
 // not found.
@@ -82,4 +92,24 @@ func GetBuildEntities(ctx context.Context, id int64, kinds ...string) ([]any, er
 	default:
 		return toGet, nil
 	}
+}
+
+// GetSettingsCfg fetches the settings.cfg from luci-config.
+func GetSettingsCfg(ctx context.Context) (*pb.SettingsCfg, error) {
+	cfg, err := cachedSettingsCfg.Get(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	return cfg.(*pb.SettingsCfg), nil
+}
+
+// SetTestSettingsCfg is used in tests only.
+func SetTestSettingsCfg(ctx context.Context, cfg *pb.SettingsCfg) error {
+	return cachedSettingsCfg.Set(ctx, cfg, &config.Meta{Path: "settings.cfg"})
+}
+
+// UpdateSettingsCfg is called from a cron periodically to import settings.cfg into datastore.
+func UpdateSettingsCfg(ctx context.Context) error {
+	_, err := cachedSettingsCfg.Update(ctx, nil)
+	return err
 }

@@ -27,8 +27,8 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/caching"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -62,7 +62,7 @@ func TestHandleCancelBackendTask(t *testing.T) {
 			},
 		}
 		settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
-		err := config.SetTestSettingsCfg(ctx, settingsCfg)
+		err := common.SetTestSettingsCfg(ctx, settingsCfg)
 		So(err, ShouldBeNil)
 
 		Convey("ok", func() {

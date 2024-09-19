@@ -53,9 +53,9 @@ import (
 	"go.chromium.org/luci/server/tq/tqtesting"
 
 	bb "go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/internal/resultdb"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -5815,7 +5815,7 @@ func TestScheduleBuild(t *testing.T) {
 			Identity: userID,
 		})
 
-		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
+		So(common.SetTestSettingsCfg(ctx, &pb.SettingsCfg{
 			Resultdb: &pb.ResultDBSettings{
 				Hostname: "rdbHost",
 			},
