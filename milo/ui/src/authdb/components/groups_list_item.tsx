@@ -17,11 +17,13 @@ import ListItemButton from '@mui/material/ListItemButton';
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import LockIcon from '@mui/icons-material/Lock';
 import IconButton from '@mui/material/IconButton';
+import React from 'react';
 
 interface GroupsItemProps {
     readonly group: AuthGroup;
     setSelected: () => void;
     selected: boolean;
+    style: React.CSSProperties;
 }
 
 // True if group name starts with '<something>/' prefix, where
@@ -30,12 +32,12 @@ function isExternalGroupName(name: string) {
     return name.indexOf('/') > 0;
 }
 
-export function GroupsListItem({ group, setSelected, selected } :GroupsItemProps) {
+export function GroupsListItem({ group, setSelected, selected, style } :GroupsItemProps) {
   const isExternal = isExternalGroupName(group.name);
   const description = isExternal ? 'External' : group.description;
 
   return (
-      <ListItem disablePadding sx={{maxWidth:'95vw'}} style={{backgroundColor: group.callerCanModify ? 'white': '#ECECEC'}}>
+      <ListItem disablePadding sx={{maxWidth:'95vw'}} style={{...style, ...{backgroundColor: group.callerCanModify ? 'white': '#ECECEC'}}}>
       <ListItemButton
        onClick={setSelected}
        selected={selected}
