@@ -24,7 +24,7 @@
     height: calc(100vh - 175px);
 }
 
-.groups-list-container, .groups-details-container {
+.groups-details-container {
     overflow:hidden;
     overflow-y:auto;
 }
