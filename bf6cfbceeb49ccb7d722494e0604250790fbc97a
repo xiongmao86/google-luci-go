@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad79686_d09d0f00",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_details.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-19T01:58:41Z",
+      "side": 1,
+      "message": "maybe extract this into a constant/enum/function as well.",
+      "range": {
+        "startLine": 48,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "bf6cfbceeb49ccb7d722494e0604250790fbc97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
