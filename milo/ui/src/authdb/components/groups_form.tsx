@@ -357,11 +357,11 @@ export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
               {callerCanModify ?
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormList name='Members' initialItems={members} ref={membersRef} itemsChanged={itemsChanged}/>
+                    ? <GroupsFormList name='Members' initialFormItems={members} ref={membersRef} itemsChanged={itemsChanged}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormList name='Globs' initialItems={globs} ref={globsRef} itemsChanged={itemsChanged}/>
-                  <GroupsFormList name='Subgroups' initialItems={subgroups} ref={subgroupsRef} itemsChanged={itemsChanged}/>
+                  <GroupsFormList name='Globs' initialFormItems={globs} ref={globsRef} itemsChanged={itemsChanged}/>
+                  <GroupsFormList name='Subgroups' initialFormItems={subgroups} ref={subgroupsRef} itemsChanged={itemsChanged}/>
                   {(changedState && !successEditedGroup) &&
                     <>
                       <Typography variant="subtitle1" sx={{ pl: 1.5 }}> You have unsaved changes! </Typography>

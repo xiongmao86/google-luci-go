@@ -31,7 +31,7 @@ import './groups_list.css';
 
 interface GroupsFormListProps {
     // Sets the starting items array. Used on initial GetGroup call from groups_form.
-    initialItems: string[];
+    initialFormItems: string[];
     // This will be either members, subgroups or globs. Used for header in form and to check validity of added items.
     name: string;
     // groups_form function called when items are added or removed in this array.
@@ -54,19 +54,26 @@ type Item = {
 
 export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
   (
-  {initialItems, name, itemsChanged}, ref
+  {initialFormItems, name, itemsChanged}, ref
   ) => {
+    // Converts string (of item names) array to Item array.
+    const convertToItemArray = (newItems: string[]) => {
+      let items: Item[] = [];
+      newItems.forEach((item) => {
+        items.push({
+          value: item,
+          include: true,
+        })
+      })
+      return items;
+    };
     const [addingItem, setAddingItem] = useState<boolean>();
     const [currentItem, setCurrentItem] = useState<string>();
     const [errorMessage, setErrorMessage] = useState<string>('');
-    let initial:Item[] = [];
-    initialItems.forEach((item) => {
-      initial.push({
-        value: item,
-        include: true,
-      })
-    })
-    const [items, setItems] = useState<Item[]>(initial);
+    // The initial form items which reflect the items currently in auth service backend.
+    const [initialItems, setInitialItems] = useState<string[]>(initialFormItems);
+    // The current edited item list, including removed & added items.
+    const [items, setItems] = useState<Item[]>(convertToItemArray(initialFormItems));
 
     useImperativeHandle(ref, () => ({
       getItems: () => {
@@ -76,15 +83,9 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         setAddingItem(false);
         setCurrentItem("");
       },
-      changeItems: (items: string[]) => {
-        let newItems:Item[] = [];
-        items.forEach((item) => {
-          newItems.push({
-            value: item,
-            include: true,
-          })
-        })
-        setItems(newItems);
+      changeItems: (newItems: string[]) => {
+        setItems(convertToItemArray(newItems));
+        setInitialItems(newItems);
       },
       isChanged: () => {
         return !(items.length === initialItems.length && items.every((val, index) => val.value === initialItems[index]) && items.every((item) => item.include === true));
