@@ -1,0 +1,163 @@
+// Copyright 2024 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package luci.notify.v1;
+
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "go.chromium.org/luci/luci_notify/proto/v1;notifypb";
+
+// TriageState is the user-editable triage state.
+message TriageState {
+  // The resource name of the monitored builder step triage state.
+  // Format: project/{PROJECT}/buckets/{BUCKET}/builder/{BUILDER}/gardening/steps/{URL_ENCODED_STEP_ID}/triage.
+  string name = 1;
+
+  // The associated bug.
+  Bug bug = 2;
+
+  // The regression ID this bug was current at. Should be set
+  // to the current regression ID whenever setting bug_id.
+  // Should be empty if no bug_id set.
+  //
+  // If this differs from the current regression sequence number, it indicates
+  // the bug may be stale and in the (keep|ignore) buttons should be
+  // displayed next to the bug in the UI.
+  //
+  // This is a client owner field (see https://google.aip.dev/129).
+  string bug_regression_id = 3;
+
+  // Indicates the time the regression the bug associated with
+  // (bug_regression_sequence) was resolved. Unset if
+  // bug_regression_sequence is unset or the regression is not yet resolved.
+  // Useful for hiding bugs completely once they become sufficiently stale
+  // and/or showing how stale they are in the UI.
+  google.protobuf.Timestamp bug_regression_resolved_time = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // The requested alert snooze mode.
+  // This is a client-controlled field and will not be reset once the snooze
+  // expires.
+  //
+  // Clients must monitor whether the snooze has expired by using the following logic:
+  // - If snooze mode is ONCE, compare snooze_build_id against
+  //  the latest_completed_build_id on the step.
+  // - If snooze mode is FIXED_PENDING_VERIFICATION, only treat
+  //   the snooze as active if fix_verification_state_regression_id matches
+  //   the current regression_id (as the snooze may have set at an earlier
+  //   regression that was fixed). The snooze shall remain active 
+  //   only until the fix can be validated using the steps documented on
+  //   fix_verification_state.
+  //   If the snooze was active but was invalidated using
+  //   fix_verification_state, then the UI may consider raising an alert
+  //   (i.e. fix failed to verify).
+  // 
+  SnoozeMode snooze_mode = 5;
+
+  // The build number being snoozed. Use in conjunction with the ONCE
+  // snooze mode to record the build that was snoozed.
+  int64 snoozed_build_id = 6;
+
+  // Controls verification for hypothesised fixes.
+  // Used in conjunction with the FIXED_PENDING_VERIFICATION snooze mode.
+  //
+  // Verification:
+  // - Compare fix_verification_state.timestamp against the
+  //   last_completed_step_build_start_time on the step. If the
+  //   fix timestamp is later than the build timestamp of the
+  //   last completed step or there is no such build, the
+  //   verification is pending.
+  //   If the fix timestamp is before last_completed_step_build_start_time,
+  //   and the step failed or infra-failed, the fix is invalidated. If the
+  //   timestamp is later, and the step passed, the fix is validated.
+  //
+  // In the event the step is not seen again (e.g. because the step
+  // is only in failing builds), verification will never occur and snooze
+  // will continue indefinitely. This is by design and represents a
+  // trade-off between erronously verifying fixes to test failures when a
+  // later compile failure occrs and leaving actual fixes in snoozed (
+  // not verified) state.
+  //
+  // See also fix_verification_state_regression_id.
+  FixVerificationState fix_verification_state = 7;
+
+  // The regression ID the fix_verification_state was set at. Should be set
+  // to the current regression ID whenever setting fix_verification_state.
+  // Should be empty if no fix_verification_state set.
+  //
+  // If this differs from the current regression ID, the fix verification
+  // pertains to an earlier regression and its apparent validation or
+  // invalidation (i.e. by the latest build failing) should be ignored.
+  string fix_verification_state_regression_id = 8;
+
+  // The timestamp the triage state was last updated.
+  google.protobuf.Timestamp last_updated = 9;
+
+  // This checksum is computed by the server based on the value of other
+  // fields, and may be sent on update requests to ensure the client has
+  // an up-to-date value before proceeding.
+  // See https://google.aip.dev/154.
+  string etag = 10;
+}
+
+// Represents a reference to a bug in a bug tracking system.
+message Bug {
+  oneof system {
+    // The Google Issue Tracker bug.
+    IssueTrackerBug issue_tracker = 1;
+  }
+}
+
+// A bug in Google Issue Tracker, sometimes known as Buganizer,
+// available at https://issuetracker.google.com.
+message IssueTrackerBug {
+  int64 id = 1;
+}
+
+// The alert snooze status.
+enum SnoozeMode {
+   SNOOZE_MODE_UNSPECIFIED = 0;
+
+   // The alert is not snoozed.
+   SNOOZE_MODE_NONE = 1;
+
+   // Snoozes until the next build result. When setting this option,
+   // also populate the snoozed_build_id option to the most recent
+   // failing build (not necessarily the most recent build, as that may
+   // be running).
+   SNOOZE_MODE_ONCE = 2;
+
+   // Snoozes until the fix hypothesis in the fix_verification_state is
+   // either verified or falsified.
+   // When this mode is set, the alert will remain snoozed until one of:
+   // - The fix hypothesis is cleared.
+   // - The fix hypothesis is falsified.
+   SNOOZE_MODE_FIXED_PENDING_VERIFICATION = 3;
+}
+
+// FixVerificationState captures the state of verifying the fix for this alert.
+// In future, changelist-based verification may be offered in addition to
+// timestamp-based verification.
+message FixVerificationState {
+  // Timestamp-based verification.
+
+  // The timestamp at which the user expects the fix to have already landed.
+  // A failing build which started after this time will lead to 
+  // time_falsified being set.
+  // Setting this field to zero means no expectation.
+  // Changing this field resets the corresponding _falsified field.
+  google.protobuf.Timestamp timestamp = 1;
+}
