@@ -40,6 +40,30 @@
       ],
       "revId": "31a34e69f2a223941f4e482094fb3d2458284dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42c43ee_3e83092b",
+        "filename": "analysis/internal/services/changepointgrouper/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-19T05:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd445782_fd9a5dda",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 61
+      },
+      "revId": "31a34e69f2a223941f4e482094fb3d2458284dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
