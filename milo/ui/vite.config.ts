@@ -27,6 +27,8 @@ import { localAuthPlugin } from './dev_utils/local_auth_plugin';
 import { regexpsForRoutes } from './src/generic_libs/tools/react_router_utils';
 import { routes } from './src/routes';
 
+import fixReactVirtualized from 'esbuild-plugin-react-virtualized'
+
 /**
  * Get a boolean from the envDir.
  *
@@ -262,6 +264,11 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           secure: false,
         },
+      },
+    },
+    optimizeDeps: {
+      esbuildOptions: {
+        plugins: [fixReactVirtualized],
       },
     },
   };

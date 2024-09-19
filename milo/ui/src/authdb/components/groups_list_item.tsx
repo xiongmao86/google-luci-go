@@ -18,7 +18,7 @@ import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/g
 import LockIcon from '@mui/icons-material/Lock';
 import IconButton from '@mui/material/IconButton';
 
-interface GroupsItemProps {
+export interface GroupsItemProps {
     readonly group: AuthGroup;
     setSelected: () => void;
     selected: boolean;
@@ -32,7 +32,7 @@ function isExternalGroupName(name: string) {
 
 export function GroupsListItem({ group, setSelected, selected } :GroupsItemProps) {
   const isExternal = isExternalGroupName(group.name);
-  let description = isExternal ? 'External' : group.description;
+  const description = isExternal ? 'External' : group.description;
 
   return (
       <ListItem disablePadding sx={{maxWidth:'95vw'}} style={{backgroundColor: group.callerCanModify ? 'white': '#ECECEC'}}>
