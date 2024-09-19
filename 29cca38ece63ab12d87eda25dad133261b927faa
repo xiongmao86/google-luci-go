@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ac23cb_4dd3d719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-19T18:44:59Z",
+      "side": 1,
+      "message": "PTAL\n\nCurrently Buildbucket always uses this RPC to cancel one task at a time, so practically it should be fine without the change, but I think this change would make the RPC more correct.",
+      "revId": "29cca38ece63ab12d87eda25dad133261b927faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
