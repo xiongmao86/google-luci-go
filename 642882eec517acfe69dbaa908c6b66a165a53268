@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626b731a_bd617d0e",
+        "filename": "tree_status/pbutil/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-19T05:56:16Z",
+      "side": 1,
+      "message": "instead of duplicating the pattern above, replace with (` + TreeIDExpression + `) ?",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d8987f7_9e298735",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/pbutil/common.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\tTreeNameExpression \u003d `trees/(` + TreeIDExpression + `)`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "642882eec517acfe69dbaa908c6b66a165a53268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7833a30d_bbb95fac",
+        "filename": "tree_status/proto/v1/trees.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-19T05:56:16Z",
+      "side": 1,
+      "message": "maybe: \"The LUCI projects that the tree applies to.\" ?\n\nNames suggests AIP resource names, and I think this is the varbatim project name not \"projects/chromium\".",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1e2a2ab_18d21784",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tree_status/proto/v1/trees.proto",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  // The LUCI projects that the tree applies to.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "642882eec517acfe69dbaa908c6b66a165a53268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
