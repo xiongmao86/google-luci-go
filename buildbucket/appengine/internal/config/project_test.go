@@ -35,6 +35,7 @@ import (
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
@@ -1535,6 +1536,7 @@ func TestUpdateProject(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx = txndefer.FilterRDS(ctx)
+		ctx, sch := tq.TestingContext(ctx, nil)
 		origChromiumCfg, origChromiumRev, origDartCfg, origDartRev, origV8Cfg, origV8Rev :=
 			chromiumBuildbucketCfg, chromiumRevision, dartBuildbucketCfg, dartRevision, v8BuildbucketCfg, v8Revision
 		restoreCfgVars := func() {
@@ -1803,6 +1805,76 @@ func TestUpdateProject(t *testing.T) {
 			})
 		})
 
+		Convey("max_concurent_builds", func() {
+			defer restoreCfgVars()
+
+			chromiumBuildbucketCfg = `
+			buckets {
+				name: "try"
+				swarming {
+					builders {
+						name: "linux"
+						max_concurrent_builds: 2
+					}
+				}
+			}
+			`
+			chromiumRevision = "new!"
+			So(UpdateProjectCfg(ctx), ShouldBeNil)
+			So(sch.Tasks(), ShouldHaveLength, 0)
+
+			Convey("increased", func() {
+				chromiumBuildbucketCfg = `
+				buckets {
+					name: "try"
+					swarming {
+						builders {
+							name: "linux"
+							max_concurrent_builds: 4
+						}
+					}
+				}
+				`
+				chromiumRevision = "new!!"
+				So(UpdateProjectCfg(ctx), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+
+			Convey("decreased", func() {
+				chromiumBuildbucketCfg = `
+				buckets {
+					name: "try"
+					swarming {
+						builders {
+							name: "linux"
+							max_concurrent_builds: 2
+						}
+					}
+				}
+				`
+				chromiumRevision = "new!!!"
+				So(UpdateProjectCfg(ctx), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 0)
+			})
+
+			Convey("reset", func() {
+				chromiumBuildbucketCfg = `
+				buckets {
+					name: "try"
+					swarming {
+						builders {
+							name: "linux"
+						}
+					}
+				}
+				`
+				chromiumRevision = "new!!!!"
+				So(UpdateProjectCfg(ctx), ShouldBeNil)
+				So(sch.Tasks(), ShouldHaveLength, 1)
+			})
+
+		})
+
 		Convey("test custom builder metrics", func() {
 			defer restoreCfgVars()
 
@@ -1823,32 +1895,32 @@ func TestUpdateProject(t *testing.T) {
 			// Delete master.tryserver.chromium.linux
 			// Delete master.tryserver.chromium.win
 			chromiumBuildbucketCfg = `
-			buckets {
-				name: "try"
-				swarming {
-					task_template_canary_percentage { value: 10 }
-					builders {
-						name: "linux"
-						swarming_host: "swarming.updated.example.com"
+				buckets {
+					name: "try"
+					swarming {
 						task_template_canary_percentage { value: 10 }
-						dimensions: "os:Linux"
-						exe {
-							cipd_version: "refs/heads/main"
-							cipd_package: "infra/recipe_bundle"
-							cmd: ["luciexe"]
-						}
-						custom_metric_definitions {
-							name: "chrome/infra/custom/builds/count"
-							predicates: "build.tags.get_value(\"os\")!=\"\""
-							extra_fields {
-								key: "os",
-								value: "build.tags.get_value(\"os\")",
+						builders {
+							name: "linux"
+							swarming_host: "swarming.updated.example.com"
+							task_template_canary_percentage { value: 10 }
+							dimensions: "os:Linux"
+							exe {
+								cipd_version: "refs/heads/main"
+								cipd_package: "infra/recipe_bundle"
+								cmd: ["luciexe"]
+							}
+							custom_metric_definitions {
+								name: "chrome/infra/custom/builds/count"
+								predicates: "build.tags.get_value(\"os\")!=\"\""
+								extra_fields {
+									key: "os",
+									value: "build.tags.get_value(\"os\")",
+								}
 							}
 						}
 					}
 				}
-			}
-			`
+				`
 			chromiumRevision = "new!"
 			// Delete the entire dart cfg
 			dartBuildbucketCfg = ""
@@ -1938,29 +2010,29 @@ func TestUpdateProject(t *testing.T) {
 
 			// Add shadow bucket try.shadow which shadows try
 			chromiumBuildbucketCfg = `
-			buckets {
-				name: "try"
-				swarming {
-					task_template_canary_percentage { value: 10 }
-					builders {
-						name: "linux"
-						swarming_host: "swarming.updated.example.com"
+				buckets {
+					name: "try"
+					swarming {
 						task_template_canary_percentage { value: 10 }
-						dimensions: "os:Linux"
-						exe {
-							cipd_version: "refs/heads/main"
-							cipd_package: "infra/recipe_bundle"
-							cmd: ["luciexe"]
+						builders {
+							name: "linux"
+							swarming_host: "swarming.updated.example.com"
+							task_template_canary_percentage { value: 10 }
+							dimensions: "os:Linux"
+							exe {
+								cipd_version: "refs/heads/main"
+								cipd_package: "infra/recipe_bundle"
+								cmd: ["luciexe"]
+							}
 						}
 					}
+					shadow: "try.shadow"
 				}
-				shadow: "try.shadow"
-			}
-			buckets {
-				name: "try.shadow"
-				dynamic_builder_template {}
-			}
-			`
+				buckets {
+					name: "try.shadow"
+					dynamic_builder_template {}
+				}
+				`
 			chromiumRevision = "new!"
 			// Delete the entire v8 cfg
 			v8BuildbucketCfg = ""
@@ -1969,33 +2041,33 @@ func TestUpdateProject(t *testing.T) {
 
 			// Add a new bucket also shadowed by try.shadow
 			chromiumBuildbucketCfg = `
-			buckets {
-				name: "try"
-				swarming {
-					task_template_canary_percentage { value: 10 }
-					builders {
-						name: "linux"
-						swarming_host: "swarming.updated.example.com"
+				buckets {
+					name: "try"
+					swarming {
 						task_template_canary_percentage { value: 10 }
-						dimensions: "os:Linux"
-						exe {
-							cipd_version: "refs/heads/main"
-							cipd_package: "infra/recipe_bundle"
-							cmd: ["luciexe"]
+						builders {
+							name: "linux"
+							swarming_host: "swarming.updated.example.com"
+							task_template_canary_percentage { value: 10 }
+							dimensions: "os:Linux"
+							exe {
+								cipd_version: "refs/heads/main"
+								cipd_package: "infra/recipe_bundle"
+								cmd: ["luciexe"]
+							}
 						}
 					}
+					shadow: "try.shadow"
 				}
-				shadow: "try.shadow"
-			}
-			buckets {
-				name: "try.shadow"
-				dynamic_builder_template {}
-			}
-			buckets {
-				name: "another"
-				shadow: "try.shadow"
-			}
-			`
+				buckets {
+					name: "try.shadow"
+					dynamic_builder_template {}
+				}
+				buckets {
+					name: "another"
+					shadow: "try.shadow"
+				}
+				`
 			// Delete the entire v8 cfg
 			v8BuildbucketCfg = ""
 
@@ -2370,14 +2442,14 @@ func TestUpdateProject(t *testing.T) {
 				})
 			}
 			dartBuildbucketCfg = origDartCfg + `
-	common_config {
-		builds_notification_topics {
-			name: "projects/dart/topics/my-dart-topic1"
-		}
-		builds_notification_topics {
-			name: "projects/dart/topics/my-dart-topic2"
-		}
-	}`
+		common_config {
+			builds_notification_topics {
+				name: "projects/dart/topics/my-dart-topic1"
+			}
+			builds_notification_topics {
+				name: "projects/dart/topics/my-dart-topic2"
+			}
+		}`
 			dartRevision = "dart_add_topics"
 
 			// before UpdateProjectCfg, no project entity.
@@ -2399,15 +2471,15 @@ func TestUpdateProject(t *testing.T) {
 
 			Convey("modify", func() {
 				dartBuildbucketCfg = origDartCfg + `
-	common_config {
-		builds_notification_topics {
-			name: "projects/dart/topics/my-dart-topic1"
-			compression: ZSTD
-		}
-		builds_notification_topics {
-			name: "projects/dart/topics/my-dart-topic2"
-		}
-	}`
+		common_config {
+			builds_notification_topics {
+				name: "projects/dart/topics/my-dart-topic1"
+				compression: ZSTD
+			}
+			builds_notification_topics {
+				name: "projects/dart/topics/my-dart-topic2"
+			}
+		}`
 				dartRevision = "dart_modify_topics"
 				So(UpdateProjectCfg(ctx), ShouldBeNil)
 				actualProj := &model.Project{ID: "dart"}
