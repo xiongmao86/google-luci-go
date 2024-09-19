@@ -18,13 +18,14 @@ import AlertTitle from '@mui/material/AlertTitle';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import List from '@mui/material/List';
 import TextField from '@mui/material/TextField';
 import { useQuery } from '@tanstack/react-query';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import { GroupsListItem } from '@/authdb/components/groups_list_item';
 import {useState, forwardRef, useImperativeHandle} from 'react';
+import { FixedSizeList, ListChildComponentProps } from 'react-window';
+import {AutoSizer} from 'react-virtualized';
 
 interface GroupsListProps {
   selectionChanged: (name: string) => void;
@@ -75,6 +76,16 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
     refetchOnWindowFocus: false,
   })
   const allGroups: readonly AuthGroup[] = response?.groups || [];
+
+  const renderRow = (props: ListChildComponentProps) => {
+    const { index, style } = props;
+    let group = groups[index];
+    let selected = (group.name == selectedGroup)
+    return (
+      <GroupsListItem group={group} selected={selected} setSelected={() => handleSelection(group.name)} style={style} key={index}></GroupsListItem>
+    );
+  }
+
   if (isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">
@@ -114,17 +125,20 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
         Create Group
       </Button>
     </Box>
-    <Box className="groups-list-container">
-      <List data-testid="groups-list" disablePadding>
-        {groups.map((group) => (
-          <GroupsListItem
-            key={group.name}
-            group={group}
-            setSelected={() => { handleSelection(group.name) }}
-            selected={group.name === selectedGroup}
-          />
-        ))}
-      </List>
+    <Box sx={{ display: 'flex', height: '100%', width: '100%'}}>
+      <AutoSizer>
+        {({ height, width }) => (
+          <FixedSizeList
+            height={height}
+            width={width}
+            itemSize={65}
+            itemCount={groups.length}
+            overscanCount={5}
+            >
+            {renderRow}
+          </FixedSizeList>
+        )}
+      </AutoSizer>
     </Box>
     </>
   );
