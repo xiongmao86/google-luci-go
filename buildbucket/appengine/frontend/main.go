@@ -52,6 +52,7 @@ import (
 	// Enable datastore transactional tasks support.
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildcron"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildercron"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
@@ -128,7 +129,7 @@ func main() {
 					return // the context is canceled
 				}
 
-				globalCfg, err := config.GetSettingsCfg(ctx)
+				globalCfg, err := common.GetSettingsCfg(ctx)
 				if err != nil {
 					logging.Errorf(ctx, "failed to get service config: %s", err)
 					continue
@@ -209,7 +210,7 @@ func main() {
 		cron.RegisterHandler("delete_builds", buildcron.DeleteOldBuilds)
 		cron.RegisterHandler("expire_builds", buildcron.TimeoutExpiredBuilds)
 		cron.RegisterHandler("sync_backend_tasks", buildcron.TriggerSyncBackendTasks)
-		cron.RegisterHandler("update_config", config.UpdateSettingsCfg)
+		cron.RegisterHandler("update_config", common.UpdateSettingsCfg)
 		cron.RegisterHandler("update_project_config", config.UpdateProjectCfg)
 		cron.RegisterHandler("remove_inactive_builder_stats", buildercron.RemoveInactiveBuilderStats)
 		redirect.InstallHandlers(srv.Routes, router.NewMiddlewareChain(auth.Authenticate(srv.CookieAuth)))

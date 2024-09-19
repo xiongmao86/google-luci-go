@@ -33,7 +33,6 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	"go.chromium.org/luci/buildbucket/appengine/common"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
@@ -176,7 +175,7 @@ func getBuildURL(ctx context.Context, bld *model.Build) (string, error) {
 		return bld.Proto.ViewUrl, nil
 	}
 
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return "", err
 	}
@@ -223,7 +222,7 @@ func handleViewBuilder(c *router.Context) {
 		return
 	}
 
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		replyError(c, err, "failed to generate the builder url", http.StatusInternalServerError)
 		return

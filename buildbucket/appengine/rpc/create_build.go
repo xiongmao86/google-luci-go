@@ -43,6 +43,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildid"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
@@ -328,7 +329,7 @@ func validateInfraBackend(ctx context.Context, ib *pb.BuildInfra_Backend) error 
 		return nil
 	}
 
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return errors.Annotate(err, "error fetching service config").Err()
 	}
@@ -813,7 +814,7 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 		return nil, err
 	}
 
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching service config").Err()
 	}

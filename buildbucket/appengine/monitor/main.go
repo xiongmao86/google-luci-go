@@ -36,7 +36,7 @@ import (
 	"go.chromium.org/luci/server/secrets"
 	tsmonsrv "go.chromium.org/luci/server/tsmon"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/internalcontext"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -110,7 +110,7 @@ func main() {
 			go func() {
 				defer wg.Done()
 				var globalCfg *pb.SettingsCfg
-				globalCfg, err2 = config.GetSettingsCfg(ctx)
+				globalCfg, err2 = common.GetSettingsCfg(ctx)
 				if err2 != nil {
 					return
 				}

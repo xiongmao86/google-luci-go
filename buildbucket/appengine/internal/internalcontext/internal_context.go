@@ -22,7 +22,7 @@ import (
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
@@ -37,7 +37,7 @@ func WithCustomMetrics(ctx context.Context) (context.Context, error) {
 	var globalCfg *pb.SettingsCfg
 	err := retry.Retry(ctx, transient.Only(retry.Default), func() error {
 		var err error
-		globalCfg, err = config.GetSettingsCfg(ctx)
+		globalCfg, err = common.GetSettingsCfg(ctx)
 		return err
 	}, nil)
 	if err != nil {

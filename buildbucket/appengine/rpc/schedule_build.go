@@ -1743,7 +1743,7 @@ func validateScheduleBuild(ctx context.Context, wellKnownExperiments stringset.S
 
 // ScheduleBuild handles a request to schedule a build. Implements pb.BuildsServer.
 func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) (*pb.Build, error) {
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching service config").Err()
 	}

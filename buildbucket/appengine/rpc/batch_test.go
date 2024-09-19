@@ -36,7 +36,7 @@ import (
 	"go.chromium.org/luci/server/bqlog"
 	"go.chromium.org/luci/server/tq"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -59,7 +59,7 @@ func TestBatch(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 
-		So(config.SetTestSettingsCfg(ctx, &pb.SettingsCfg{}), ShouldBeNil)
+		So(common.SetTestSettingsCfg(ctx, &pb.SettingsCfg{}), ShouldBeNil)
 
 		b := &bqlog.Bundler{
 			CloudProject: "project",

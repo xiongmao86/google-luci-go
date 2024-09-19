@@ -28,8 +28,8 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -284,7 +284,7 @@ func syncBuildsWithBackendTasks(ctx context.Context, mr parallel.MultiRunner, bc
 // on `backend` with their backend tasks if their next sync time have been
 // exceeded.
 func SyncBuildsWithBackendTasks(ctx context.Context, backend, project string) error {
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return errors.Annotate(err, "could not get global settings config").Err()
 	}

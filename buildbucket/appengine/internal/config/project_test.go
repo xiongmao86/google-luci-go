@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	modeldefs "go.chromium.org/luci/buildbucket/appengine/model/defs"
@@ -55,7 +56,7 @@ func TestValidateProject(t *testing.T) {
 		configSet := "projects/test"
 		path := "cr-buildbucket.cfg"
 		settingsCfg := &pb.SettingsCfg{}
-		So(SetTestSettingsCfg(vctx.Context, settingsCfg), ShouldBeNil)
+		So(common.SetTestSettingsCfg(vctx.Context, settingsCfg), ShouldBeNil)
 
 		Convey("OK", func() {
 			var okCfg = `
@@ -186,7 +187,7 @@ func TestValidateProject(t *testing.T) {
 					}
 				`
 				settingsCfg := &pb.SettingsCfg{Backends: []*pb.BackendSetting{}}
-				_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+				_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 
 				So(validateProjectCfg(vctx, configSet, path, []byte(badCfg)), ShouldBeNil)
 				ve, ok := vctx.Finalize().(*validation.Error)
@@ -204,7 +205,7 @@ func TestValidateProject(t *testing.T) {
 					}
 				`
 				settingsCfg := &pb.SettingsCfg{Backends: []*pb.BackendSetting{}}
-				_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+				_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 
 				So(validateProjectCfg(vctx, configSet, path, []byte(goodCfg)), ShouldBeNil)
 				So(vctx.Finalize(), ShouldBeNil)
@@ -229,7 +230,7 @@ func TestValidateProject(t *testing.T) {
 						Hostname: "foo_hostname",
 					},
 				}}
-				_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+				_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 
 				So(validateProjectCfg(vctx, configSet, path, []byte(goodCfg)), ShouldBeNil)
 				So(vctx.Finalize(), ShouldBeNil)
@@ -719,7 +720,7 @@ func TestValidateProject(t *testing.T) {
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 			content := `
 				builders {
 					name: "b1"
@@ -752,7 +753,7 @@ func TestValidateProject(t *testing.T) {
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 			content := `
 				builders {
 					name: "b1"
@@ -784,7 +785,7 @@ func TestValidateProject(t *testing.T) {
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 			content := `
 				builders {
 					name: "b1"
@@ -818,7 +819,7 @@ func TestValidateProject(t *testing.T) {
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 			content := `
 				builders {
 					name: "b1"
@@ -859,7 +860,7 @@ func TestValidateProject(t *testing.T) {
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 			content := `
 				builders {
 					name: "b1"
@@ -891,7 +892,7 @@ func TestValidateProject(t *testing.T) {
 				},
 			}
 			settingsCfg := &pb.SettingsCfg{Backends: backendSettings}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 			content := `
 				builders {
 					name: "b1"
@@ -932,7 +933,7 @@ func TestValidateProject(t *testing.T) {
 					},
 				},
 			}}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 
 			Convey("backend is TaskBackendLite", func() {
 				content := `
@@ -1109,7 +1110,7 @@ func TestValidateProject(t *testing.T) {
 					},
 				},
 			}
-			_ = SetTestSettingsCfg(vctx.Context, settingsCfg)
+			_ = common.SetTestSettingsCfg(vctx.Context, settingsCfg)
 
 			Convey("metric name empty", func() {
 				content := `
@@ -1542,7 +1543,7 @@ func TestUpdateProject(t *testing.T) {
 			v8BuildbucketCfg, v8Revision = origV8Cfg, origV8Rev
 		}
 		settingsCfg := &pb.SettingsCfg{}
-		So(SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
+		So(common.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
 
 		// Datastore is empty. Mimic the first time receiving configs and store all
 		// of them into Datastore.
@@ -1816,7 +1817,7 @@ func TestUpdateProject(t *testing.T) {
 					},
 				},
 			}
-			_ = SetTestSettingsCfg(ctx, settingsCfg)
+			_ = common.SetTestSettingsCfg(ctx, settingsCfg)
 
 			// Update luci.chromium.try
 			// Delete master.tryserver.chromium.linux

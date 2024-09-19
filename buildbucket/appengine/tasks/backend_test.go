@@ -50,8 +50,8 @@ import (
 	"go.chromium.org/luci/server/secrets/testsecrets"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
@@ -492,7 +492,7 @@ func TestCreateBackendTask(t *testing.T) {
 			},
 		})
 		settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
-		err := config.SetTestSettingsCfg(ctx, settingsCfg)
+		err := common.SetTestSettingsCfg(ctx, settingsCfg)
 		So(err, ShouldBeNil)
 		server := httptest.NewServer(describeBootstrapBundle(c, false))
 		defer server.Close()

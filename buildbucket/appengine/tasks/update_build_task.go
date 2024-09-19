@@ -40,7 +40,6 @@ import (
 
 	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildstatus"
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -265,7 +264,7 @@ func updateTaskEntity(ctx context.Context, req *pb.BuildTaskUpdate, buildID int6
 // updateBuildTask allows the Backend to preemptively update the
 // status of the task (e.g. if it knows that the task has crashed, etc.).
 func updateBuildTask(ctx context.Context, req buildTaskUpdate) error {
-	globalCfg, err := config.GetSettingsCfg(ctx)
+	globalCfg, err := common.GetSettingsCfg(ctx)
 	if err != nil {
 		return errors.Annotate(err, "error fetching service config").Tag(transient.Tag).Err()
 	}

@@ -30,7 +30,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
 
-	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -134,7 +134,7 @@ func TestHandleViewBuild(t *testing.T) {
 					MiloHostname: "milo.com",
 				},
 			}
-			So(config.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
+			So(common.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
 
 			rctx.Request = (&http.Request{}).WithContext(ctx)
 			rctx.Params = httprouter.Params{
@@ -159,7 +159,7 @@ func TestHandleViewBuild(t *testing.T) {
 					MiloHostname: "milo.com",
 				},
 			}
-			So(config.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
+			So(common.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
 			url := "https://another.com"
 			b := &model.Build{
 				ID: 300,
@@ -207,7 +207,7 @@ func TestHandleViewBuild(t *testing.T) {
 					},
 				},
 			}
-			So(config.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
+			So(common.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
 			bInfra := &model.BuildInfra{
 				Build: datastore.KeyForObj(ctx, build),
 				Proto: &pb.BuildInfra{
@@ -259,7 +259,7 @@ func TestHandleViewBuild(t *testing.T) {
 					MiloHostname: "milo.com",
 				},
 			}
-			So(config.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
+			So(common.SetTestSettingsCfg(ctx, settingsCfg), ShouldBeNil)
 			rctx.Request = (&http.Request{}).WithContext(ctx)
 
 			Convey("invalid parameters", func() {
