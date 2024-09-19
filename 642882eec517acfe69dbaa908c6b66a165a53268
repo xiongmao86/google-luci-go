@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cec50b5_ac1d4de3",
+        "filename": "tree_status/pbutil/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-19T07:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "626b731a_bd617d0e",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "642882eec517acfe69dbaa908c6b66a165a53268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7833a30d_bbb95fac",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "642882eec517acfe69dbaa908c6b66a165a53268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7305e38a_e04485cf",
+        "filename": "tree_status/proto/v1/trees.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2024-09-19T07:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7833a30d_bbb95fac",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 48
+      },
       "revId": "642882eec517acfe69dbaa908c6b66a165a53268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
