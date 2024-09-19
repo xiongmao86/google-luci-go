@@ -21,6 +21,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 	"google.golang.org/api/googleapi"
+	"google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/protobuf/types/known/durationpb"
 
 	"go.chromium.org/luci/common/clock/testclock"
@@ -78,16 +79,67 @@ func TestHandleCancelBackendTask(t *testing.T) {
 			So(HandleCancelBackendTask(ctx, "project:bucket", "swarming://chromium-swarm-dev", "a83908f94as40"), ShouldBeNil)
 		})
 
+		Convey("ok with responses", func() {
+			mockBackend.EXPECT().CancelTasks(gomock.Any(), gomock.Any()).Return(&pb.CancelTasksResponse{
+				Responses: []*pb.CancelTasksResponse_Response{
+					{
+						Response: &pb.CancelTasksResponse_Response_Task{
+							Task: &pb.Task{
+								Id:       &pb.TaskID{Id: "abc123", Target: "swarming://chromium-swarm"},
+								Link:     "this_is_a_url_link",
+								UpdateId: 1,
+							},
+						},
+					},
+				},
+			}, nil)
+			So(HandleCancelBackendTask(ctx, "project:bucket", "swarming://chromium-swarm-dev", "a83908f94as40"), ShouldBeNil)
+		})
+
 		Convey("failed CancelTasks RPC call 400", func() {
 			mockBackend.EXPECT().CancelTasks(gomock.Any(), gomock.Any()).Return(nil, &googleapi.Error{Code: 400})
 			err := HandleCancelBackendTask(ctx, "project:bucket", "swarming://chromium-swarm-dev", "a83908f94as40")
-			So(err, ShouldErrLike, "fatal error in cancelling task a83908f94as40 for target swarming://chromium-swarm-dev: googleapi: got HTTP response code 400")
+			So(err, ShouldErrLike, "fatal error in canceling task a83908f94as40 for target swarming://chromium-swarm-dev: googleapi: got HTTP response code 400")
 		})
 
 		Convey("failed CancelTasks RPC call 500", func() {
 			mockBackend.EXPECT().CancelTasks(gomock.Any(), gomock.Any()).Return(nil, &googleapi.Error{Code: 500})
 			err := HandleCancelBackendTask(ctx, "project:bucket", "swarming://chromium-swarm-dev", "a83908f94as40")
 			So(err, ShouldErrLike, "transient error in canceling task a83908f94as40 for target swarming://chromium-swarm-dev: googleapi: got HTTP response code 500")
+		})
+
+		Convey("failure in response 400", func() {
+			mockBackend.EXPECT().CancelTasks(gomock.Any(), gomock.Any()).Return(&pb.CancelTasksResponse{
+				Responses: []*pb.CancelTasksResponse_Response{
+					{
+						Response: &pb.CancelTasksResponse_Response_Error{
+							Error: &status.Status{
+								Code:    400,
+								Message: "fatal",
+							},
+						},
+					},
+				},
+			}, nil)
+			err := HandleCancelBackendTask(ctx, "project:bucket", "swarming://chromium-swarm-dev", "a83908f94as40")
+			So(err, ShouldErrLike, "fatal error in canceling task a83908f94as40 for target swarming://chromium-swarm-dev: fatal")
+		})
+
+		Convey("failure in response 500", func() {
+			mockBackend.EXPECT().CancelTasks(gomock.Any(), gomock.Any()).Return(&pb.CancelTasksResponse{
+				Responses: []*pb.CancelTasksResponse_Response{
+					{
+						Response: &pb.CancelTasksResponse_Response_Error{
+							Error: &status.Status{
+								Code:    500,
+								Message: "transient",
+							},
+						},
+					},
+				},
+			}, nil)
+			err := HandleCancelBackendTask(ctx, "project:bucket", "swarming://chromium-swarm-dev", "a83908f94as40")
+			So(err, ShouldErrLike, "transient error in canceling task a83908f94as40 for target swarming://chromium-swarm-dev: transient")
 		})
 	})
 }
