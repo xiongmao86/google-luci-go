@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ae51d5_4042192d",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-19T04:58:19Z",
+      "side": 1,
+      "message": "Need to add this fix because of a bug in react virtualized, want to check its OK to use.\nreact virtualized needed to use autosizer so list can expand with window instead of having a fixed width/height.",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "fa6fcba57566a495f37331d7a6c3573e3a6841e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
