@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2430eb2f_671a60ae",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-19T07:22:40Z",
+      "side": 1,
+      "message": "note: this needs to be added in order for react jest testing to work",
+      "range": {
+        "startLine": 121,
+        "startChar": 26,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "38fc730ca366ef582344c1f9afa1f4f1a9335262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
