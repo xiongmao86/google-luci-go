@@ -23,11 +23,17 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import { GroupsListElement } from '@/authdb/components/groups_list';
+import { useParams } from 'react-router-dom';
 
 export function GroupsPage() {
-  const [selectedGroup, setSelectedGroup] = useState<string>("");
   const [showCreateForm, setShowCreateForm] = useState<boolean>();
   const listRef = createRef<GroupsListElement>();
+  let { group } = useParams();
+  if (!group) {
+    group = 'administrators';
+    listRef.current?.selectFirstGroup();
+  }
+  const [selectedGroup, setSelectedGroup] = useState<string>(group);
 
   const selectionChanged = (name: string) => {
     setSelectedGroup(name)
@@ -41,7 +47,7 @@ export function GroupsPage() {
     <Paper className='groups-container-paper'>
       <Grid container className="groups-container">
         <Grid item xs={4} className="container-left" sx={{ display: 'flex', flexDirection: 'column' }}>
-          <GroupsList ref={listRef} selectionChanged={selectionChanged} createFormSelected={(selected) => setShowCreateForm(selected)}/>
+          <GroupsList ref={listRef} selected={selectedGroup} selectionChanged={selectionChanged} createFormSelected={(selected) => setShowCreateForm(selected)}/>
         </Grid>
         <Grid item xs={8} className="container-right" sx={{ display: 'flex', flexDirection: 'column' }}>
           <Box className='groups-details-container'>
