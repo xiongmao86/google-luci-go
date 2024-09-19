@@ -40,7 +40,7 @@ describe('<GroupsList />', () => {
       </FakeContextProvider>,
     );
 
-    await screen.findByTestId('groups-list');
+    await screen.findByTestId('virtuoso-item-list');
 
     mockGroups.forEach((mockGroup) => {
         expect(screen.getByText(mockGroup.name)).toBeInTheDocument();
