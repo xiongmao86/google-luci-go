@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd445782_fd9a5dda",
+        "filename": "analysis/internal/services/changepointgrouper/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-19T04:08:54Z",
+      "side": 1,
+      "message": "Does this need the appropriate tag (e.g. tq.Fatal) to suppress retries and get it to show up in the tasks permanently failed SLO?",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59ebe0b3_e5299485",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/services/changepointgrouper/task.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn tq.Fatal.Apply(errors.New(`drop task older than 10 minutes to prevent over-growing the queue depth,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "31a34e69f2a223941f4e482094fb3d2458284dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
