@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfc8d45_9a24de5d",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-19T05:02:19Z",
+      "side": 1,
+      "message": "We already have \"react-virtuoso\". Is there any reason you prefer \"react-virtualized\" over \"react-virtuoso\"?\n\nYou are free to make your own tech choices as long as they don\u0027t affect other areas of the UI. But the UI would be more maintainable if we can consolidate our tech stack as much as possible.\n\n(I have not reviewed the rest of the CL).",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 22
+      },
+      "revId": "6d3bbdf6a02ec837984588d932b573ef449e6784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
