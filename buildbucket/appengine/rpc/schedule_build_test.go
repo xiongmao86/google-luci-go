@@ -848,6 +848,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			}
 			testutil.PutBuilder(ctx, "project", "static bucket", "static builder", "")
+			testutil.PutBuilder(ctx, "project", "dynamic bucket", "dynamic builder", "")
 			testutil.PutBucket(ctx, "project", "static bucket", &pb.Bucket{Swarming: &pb.Swarming{}})
 			testutil.PutBucket(ctx, "project", "dynamic bucket", &pb.Bucket{DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{Template: &pb.BuilderConfig{SwarmingHost: "host"}}})
 
@@ -1651,6 +1652,7 @@ func TestScheduleBuild(t *testing.T) {
 					ShadowInput: &pb.ScheduleBuildRequest_ShadowInput{},
 				},
 			}
+			testutil.PutBuilder(ctx, "project", "bucket.shadow", "builder", "")
 			blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
 			So(err, ShouldNotBeNil)
 			So(err, ShouldErrLike, "scheduling a shadow build in the original bucket is not allowed")
@@ -5894,7 +5896,10 @@ func TestScheduleBuild(t *testing.T) {
 							Builder: "builder",
 						},
 					}
-
+					So(datastore.Put(ctx, &model.Builder{
+						Parent: model.BucketKey(ctx, "project", "bucket"),
+						ID:     "builder",
+					}), ShouldBeNil)
 					_, err := srv.ScheduleBuild(ctx, req)
 					So(err, ShouldErrLike, "failed to create build with missing backend info and swarming host")
 					So(sch.Tasks(), ShouldBeEmpty)
@@ -5921,6 +5926,10 @@ func TestScheduleBuild(t *testing.T) {
 						},
 					}
 
+					So(datastore.Put(ctx, &model.Builder{
+						Parent: model.BucketKey(ctx, "project", "bucket"),
+						ID:     "builder",
+					}), ShouldBeNil)
 					rsp, err := srv.ScheduleBuild(ctx, req)
 					So(err, ShouldBeNil)
 					So(rsp, ShouldResembleProto, &pb.Build{
@@ -7034,6 +7043,7 @@ func TestScheduleBuild(t *testing.T) {
 						ShadowInput: &pb.ScheduleBuildRequest_ShadowInput{},
 					},
 				}
+				testutil.PutBuilder(ctx, "project", "bucket.shadow", "builder", "")
 				blds, err := srv.scheduleBuilds(ctx, globalCfg, reqs)
 				So(err, ShouldNotBeNil)
 				So(err, ShouldErrLike, "scheduling a shadow build in the original bucket is not allowed")

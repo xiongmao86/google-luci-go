@@ -43,6 +43,7 @@ import (
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/appengine/rpc/testutil"
+	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 	"go.chromium.org/luci/buildbucket/bbperms"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
@@ -857,7 +858,7 @@ func TestCreateBuild(t *testing.T) {
 						Pools:           []string{"example.pool"},
 						ServiceAccounts: []string{"example@account.com"},
 					}})
-				testutil.PutBuilder(ctx, "project", "bucket", "parent", "")
+				testutil.PutBuilder(ctx, "project", "bucket", "builder", "")
 				pBld := &model.Build{
 					ID: 97654321,
 					Proto: &pb.Build{
@@ -865,7 +866,7 @@ func TestCreateBuild(t *testing.T) {
 						Builder: &pb.BuilderID{
 							Project: "project",
 							Bucket:  "bucket",
-							Builder: "parent",
+							Builder: "builder",
 						},
 						Status: pb.Status_STARTED,
 					},
@@ -956,6 +957,38 @@ func TestCreateBuild(t *testing.T) {
 			// Check datastore.
 			bld := &model.Build{ID: b.Id}
 			So(datastore.Get(ctx, bld), ShouldBeNil)
+		})
+
+		Convey("max_concurrent_builds enabled", func() {
+			ctx = auth.WithState(ctx, &authtest.FakeState{
+				Identity: "user:someone@example.com",
+				IdentityPermissions: []authtest.RealmPermission{
+					{Realm: "project:bucket", Permission: bbperms.BuildsCreate},
+				},
+			})
+			testutil.PutBucket(ctx, "project", "bucket", &pb.Bucket{
+				Constraints: &pb.Bucket_Constraints{
+					Pools:           []string{"example.pool"},
+					ServiceAccounts: []string{"example@account.com"},
+				}})
+			bldr := &model.Builder{
+				ID:     "builder",
+				Parent: model.BucketKey(ctx, "project", "bucket"),
+				Config: &pb.BuilderConfig{
+					Name:                "builder",
+					MaxConcurrentBuilds: 2,
+				},
+			}
+			So(datastore.Put(ctx, bldr), ShouldBeNil)
+
+			b, err := srv.CreateBuild(ctx, req)
+			So(err, ShouldBeNil)
+			So(b, ShouldNotBeNil)
+			tasks := sch.Tasks()
+			So(tasks, ShouldHaveLength, 3)
+			So(tasks[0].Payload.(*taskdefs.NotifyPubSub).GetBuildId(), ShouldEqual, b.Id)
+			So(tasks[1].Payload.(*taskdefs.NotifyPubSubGoProxy).GetBuildId(), ShouldEqual, b.Id)
+			So(tasks[2].Payload.(*taskdefs.PushPendingBuildTask).GetBuildId(), ShouldEqual, b.Id)
 		})
 
 		Convey("fails", func() {
