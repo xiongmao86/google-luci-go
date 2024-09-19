@@ -15,6 +15,7 @@
 package properties
 
 import (
+	"context"
 	"reflect"
 
 	"google.golang.org/protobuf/types/known/structpb"
@@ -49,7 +50,7 @@ import (
 // independently. This characteristic is especially useful in tests, because you
 // can create a single Registry with a single set of registered properties, and
 // then generate a new State for each test case.
-func (r *Registry) Instantiate(input *structpb.Struct, notify func(version int64)) (*State, error) {
+func (r *Registry) Instantiate(ctx context.Context, input *structpb.Struct, notify func(version int64)) (*State, error) {
 	r.mu.Lock()
 	r.final = true
 	r.mu.Unlock()
@@ -61,7 +62,7 @@ func (r *Registry) Instantiate(input *structpb.Struct, notify func(version int64
 	}
 
 	var err error
-	s.initialData, err = r.parseInitialState(input)
+	s.initialData, err = r.parseInitialState(ctx, input)
 	if err != nil {
 		return nil, err
 	}
@@ -80,7 +81,7 @@ func (r *Registry) Instantiate(input *structpb.Struct, notify func(version int64
 	return s, nil
 }
 
-func (r *Registry) parseInitialState(input *structpb.Struct) (map[string]any, error) {
+func (r *Registry) parseInitialState(ctx context.Context, input *structpb.Struct) (map[string]any, error) {
 	if input == nil {
 		return nil, nil
 	}
@@ -92,30 +93,22 @@ func (r *Registry) parseInitialState(input *structpb.Struct) (map[string]any, er
 			// We need to convert *Struct to the native type, allocate a new native
 			// type and then transform *Struct into this.
 
-			var err error
 			if reg.typIn.Kind() == reflect.Map {
 				// Map is tricky - parseInput requires *map, but we only want to retain
 				// the actual map, not a pointer to it.
 				mapPtr := reflect.New(reg.typIn)
 				mapPtr.Elem().Set(reflect.MakeMap(reg.typIn))
-				if err = reg.parseInput(sval, mapPtr.Interface()); err == nil {
-					ret[namespace] = mapPtr.Elem().Interface()
+				ret[namespace] = mapPtr.Elem().Interface()
+				if err := reg.parseInput(ctx, namespace, reg.unknown, sval, mapPtr.Interface()); err != nil {
+					return err
 				}
 			} else {
 				// For structs we just use *struct all the way through.
 				structPtr := reflect.New(reg.typIn.Elem()).Interface()
-				if err = reg.parseInput(sval, structPtr); err == nil {
-					ret[namespace] = structPtr
+				ret[namespace] = structPtr
+				if err := reg.parseInput(ctx, namespace, reg.unknown, sval, structPtr); err != nil {
+					return err
 				}
-			}
-			if err != nil {
-				fmtBit := "[%q]"
-				name := namespace
-				if name == "" {
-					fmtBit = "[%s]"
-					name = "top-level"
-				}
-				return errors.Annotate(err, "Registry.Initialize"+fmtBit, name).Err()
 			}
 		} else {
 			// The native type is *structpb.Struct, so pass it through directly.
@@ -129,6 +122,8 @@ func (r *Registry) parseInitialState(input *structpb.Struct) (map[string]any, er
 	for namespace, v := range input.Fields {
 		myStruct.Fields[namespace] = v
 	}
+
+	var merr errors.MultiError
 
 	var topLevelReg *registration
 	for namespace, reg := range r.regs {
@@ -152,7 +147,8 @@ func (r *Registry) parseInitialState(input *structpb.Struct) (map[string]any, er
 			// it into ret[namespace].
 			if sval := val.GetStructValue(); sval != nil {
 				if err := decode(reg, namespace, sval); err != nil {
-					return nil, err
+					merr = append(merr, errors.Annotate(
+						err, "properties.Registry.Instantiate - input[%q]", namespace).Err())
 				}
 			} else {
 				return nil, errors.Reason(
@@ -174,7 +170,8 @@ func (r *Registry) parseInitialState(input *structpb.Struct) (map[string]any, er
 	if len(myStruct.Fields) > 0 {
 		if topLevelReg != nil {
 			if err := decode(*topLevelReg, "", myStruct); err != nil {
-				return nil, err
+				merr = append(merr, errors.Annotate(
+					err, "properties.Registry.Instantiate - input[top-level]").Err())
 			}
 		} else {
 			leftovers := make([]string, 0, len(myStruct.Fields))
@@ -187,7 +184,7 @@ func (r *Registry) parseInitialState(input *structpb.Struct) (map[string]any, er
 		}
 	}
 
-	return ret, nil
+	return ret, merr.AsError()
 }
 
 func makeOutType(typ reflect.Type) any {

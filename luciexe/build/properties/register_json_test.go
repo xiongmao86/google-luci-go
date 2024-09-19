@@ -18,6 +18,8 @@ import (
 	"testing"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/memlogger"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 )
@@ -28,36 +30,41 @@ func TestStructFromStruct(t *testing.T) {
 	t.Run(`strict`, func(t *testing.T) {
 		t.Parallel()
 
-		fn := protoFromStruct(rejectUnknownFields)
-
 		target := &buildbucketpb.Build{}
+		ctx, ml := mctx()
 
-		assert.That(t, fn(mustStruct(map[string]any{
+		assert.That(t, protoFromStruct(ctx, "", rejectUnknownFields, mustStruct(map[string]any{
 			"id": 1234,
 		}), target), should.ErrLike(nil))
 		assert.That(t, target, should.Match(&buildbucketpb.Build{
 			Id: 1234,
 		}))
 
-		assert.That(t, fn(mustStruct(map[string]any{
+		assert.That(t, protoFromStruct(ctx, "", rejectUnknownFields, mustStruct(map[string]any{
 			"morple": 100,
 			"id":     1234,
-		}), target), should.ErrLike(`unknown field "morple"`))
+		}), target), should.ErrLike(`had leftover fields`))
+		assert.That(t, ml.Messages(), should.Match([]memlogger.LogEntry{
+			{Level: logging.Error, Msg: `Unknown fields while parsing property namespace "": {"morple":100}`, CallDepth: 2},
+		}))
 	})
 
 	t.Run(`ignore unknown`, func(t *testing.T) {
 		t.Parallel()
 
-		fn := protoFromStruct(ignoreUnknownFields)
-
 		target := &buildbucketpb.Build{}
 
-		assert.That(t, fn(mustStruct(map[string]any{
+		ctx, ml := mctx()
+
+		assert.That(t, protoFromStruct(ctx, "", logUnknownFields, mustStruct(map[string]any{
 			"morple": 100,
 			"id":     1234,
 		}), target), should.ErrLike(nil))
 		assert.That(t, target, should.Match(&buildbucketpb.Build{
 			Id: 1234,
+		}))
+		assert.That(t, ml.Messages(), should.Match([]memlogger.LogEntry{
+			{Level: logging.Warning, Msg: `Unknown fields while parsing property namespace "": {"morple":100}`, CallDepth: 2},
 		}))
 	})
 }
