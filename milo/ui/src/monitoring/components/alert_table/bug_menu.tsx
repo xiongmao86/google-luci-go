@@ -18,7 +18,7 @@ import { useState } from 'react';
 
 import { FileBugDialog } from '@/monitoring/components/file_bug_dialog/file_bug_dialog';
 import { useNotifyAlertsClient } from '@/monitoring/hooks/prpc_clients';
-import { AlertJson, Bug, TreeJson } from '@/monitoring/util/server_json';
+import { Bug, TreeJson } from '@/monitoring/util/server_json';
 import {
   BatchUpdateAlertsRequest,
   UpdateAlertRequest,
@@ -28,7 +28,7 @@ interface BugMenuProps {
   anchorEl: HTMLElement | null;
   onClose: () => void;
   tree: TreeJson;
-  alerts: AlertJson[];
+  alerts: string[];
   bugs: Bug[];
 }
 // TODO(b/319315200): Dialog to confirm multiple alert bug linking
@@ -44,7 +44,8 @@ export const BugMenu = ({
   const open = Boolean(anchorEl) && !linkBugOpen;
   const queryClient = useQueryClient();
 
-  const isLinkedToBugs = alerts.filter((a) => !!a.bug).length > 0;
+  // FIXME!
+  const isLinkedToBugs = false; // alerts.filter((a) => !!a.bug).length > 0;
 
   const client = useNotifyAlertsClient();
   const linkBugMutation = useMutation({
@@ -55,9 +56,10 @@ export const BugMenu = ({
           requests: alerts.map((a) => {
             return UpdateAlertRequest.fromPartial({
               alert: {
-                name: `alerts/${encodeURIComponent(a.key)}`,
+                name: `alerts/${encodeURIComponent(a)}`,
                 bug: bug,
-                silenceUntil: a.silenceUntil,
+                // FIXME!
+                silenceUntil: '0', // a.silenceUntil,
               },
             });
           }),

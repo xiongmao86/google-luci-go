@@ -24,13 +24,15 @@ import {
   Typography,
 } from '@mui/material';
 
-import { AlertJson, TreeJson, Bug } from '@/monitoring/util/server_json';
+import { TreeJson, Bug } from '@/monitoring/util/server_json';
 
 import { AlertTable } from '../../components/alert_table';
 
+import { StructuredAlert } from './alert_tabs';
+
 interface BugGroupProps {
   bug: Bug;
-  alerts: AlertJson[];
+  alerts: StructuredAlert[];
   tree: TreeJson;
   bugs: Bug[];
 }
