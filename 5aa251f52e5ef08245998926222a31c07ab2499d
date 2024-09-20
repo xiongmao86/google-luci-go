@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e122bd_fede1ebe",
+        "filename": "tokenserver/auth/machine/auth_method.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-20T22:13:51Z",
+      "side": 0,
+      "message": "eh, I\u0027m not a fan anymore\n\nwe end up putting dynamically generated message into the \"indexed\" field, it is weird",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 32
+      },
+      "revId": "5aa251f52e5ef08245998926222a31c07ab2499d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
