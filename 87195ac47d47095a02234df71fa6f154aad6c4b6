@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6bc6874_a8a66ce5",
+        "filename": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variants_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-20T07:13:28Z",
+      "side": 1,
+      "message": "tiny nit: Capital L?",
+      "fixSuggestions": [
+        {
+          "fixId": "f510b482_4eba7b2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/test_verdict/legacy/test_results_tab/test_variants_table/test_variants_table.ts",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "          ? html`Loading\n"
+            }
+          ]
+        }
+      ],
+      "revId": "87195ac47d47095a02234df71fa6f154aad6c4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
