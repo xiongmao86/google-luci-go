@@ -742,7 +742,7 @@ message CancelResponse {
 }
 
 
-// Result of canceling some subset of pending tasks.
+// Result of canceling some subset of pending/running tasks.
 message TasksCancelResponse {
   string cursor = 1;
   google.protobuf.Timestamp now = 2;

@@ -87,9 +87,8 @@ type TasksServer struct {
 	// TaskQuerySplitMode controls how "finely" to split TaskResultSummary queries.
 	TaskQuerySplitMode model.SplitMode
 
-	// testCancellationTQTasks mocks tq tasks for canceling a task, only used for
-	// tests.
-	testCancellationTQTasks tasks.TestCancellationTQTasks
+	// mocks tq tasks for task lifecycle management, only used for tests.
+	tasks.TestTQTasks
 }
 
 // TaskBackend implements bbpb.TaskBackendServer.
