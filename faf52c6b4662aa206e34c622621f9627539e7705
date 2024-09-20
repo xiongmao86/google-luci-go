@@ -16,6 +16,24 @@
       "message": "Why 3? Otherwise LGTM",
       "revId": "faf52c6b4662aa206e34c622621f9627539e7705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5ac864_d27fd4b5",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-20T04:52:15Z",
+      "side": 1,
+      "message": "from what i understand this is the number it\u0027ll render in the tests, have 3 mock groups in the test.",
+      "parentUuid": "952aad8e_cd7973ac",
+      "revId": "faf52c6b4662aa206e34c622621f9627539e7705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
