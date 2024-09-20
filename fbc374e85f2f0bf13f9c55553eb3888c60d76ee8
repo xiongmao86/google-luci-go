@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47c2791_f8453d96",
+        "filename": "luciexe/build/properties/instantiate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-20T17:35:39Z",
+      "side": 1,
+      "message": "I made this separate from `err` to make the flow easier to grok - Originally I embedded this in `err` but then it was really ugly to try to filter out the \u0027bad parse\u0027 vs \u0027real\u0027 errors.\n\nNote that when reg.unknown is logUnknownFields, parseInput will log and return `false` here.",
+      "revId": "fbc374e85f2f0bf13f9c55553eb3888c60d76ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
