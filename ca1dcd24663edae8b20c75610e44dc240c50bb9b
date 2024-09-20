@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d13dce_fe248309",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-20T06:58:09Z",
+      "side": 1,
+      "message": "You will also need to update the `etag`, or consecutive updates of the group will fail.",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e60a9bd_5da4ebfc",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-20T06:58:09Z",
+      "side": 1,
+      "message": "How about `initialValues`?",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dcd0b7_8d90e37d",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-20T06:58:09Z",
+      "side": 1,
+      "message": "You could define this as a separate function outside of the `GroupsFormList` component. Maybe `asItems(values: string[]): Item[]`?",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62c15a8_ccb85edf",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-20T06:58:09Z",
+      "side": 1,
+      "message": "`savedValues` for the string array.",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
