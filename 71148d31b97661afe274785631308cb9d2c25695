@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337e3ecf_045d784a",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-20T18:56:06Z",
+      "side": 1,
+      "message": "should this be `make([]any, 0, size)`?",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2b2cd82_7dc083eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\tpath :\u003d pathBuf{path: make([]any, 0, size)}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71148d31b97661afe274785631308cb9d2c25695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a46d79_dff00a2d",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-20T18:56:06Z",
+      "side": 1,
+      "message": "should here be `return true`?",
+      "fixSuggestions": [
+        {
+          "fixId": "8f6800fe_1aee2eee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71148d31b97661afe274785631308cb9d2c25695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a98d84a_f7e1b2f0",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-20T18:56:06Z",
+      "side": 1,
+      "message": "How\u0027s path used? I mean I see that with every walk we add to the path, but then what?",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "964811cd_ef492cb5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "// pathBuf is a buffer for a path to a field in a struct.\n//\n// It is used to track the path to a field in a struct, and is used to generate\n// a path to a field in a struct.\n//\n// The path is stored in a slice, and the buffer is stored in a pointer to a\n// slice.\n//\n// The path is used to generate a path to a field in a struct.\n//\n// The buffer is used to generate a path to a field in a struct.\n"
+            },
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "// add adds an item to the path and returns a new pathBuf.\n//\n// The path is used to generate a path to a field in a struct.\n//\n// The buffer is used to generate a path to a field in a struct.\n"
+            },
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "// makePathBuf creates a new pathBuf with a buffer of the given size.\n//\n// The path is used to generate a path to a field in a struct.\n//\n// The buffer is used to generate a path to a field in a struct.\n"
+            },
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "// null is a null value.\n"
+            },
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "// subtractList removes all items in `a` which are present in `b`, recursively.\n//\n// The path is used to generate a path to a field in a struct.\n//\n// The buffer is used to generate a path to a field in a struct.\n"
+            },
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "//\n// The path is used to generate a path to a field in a struct.\n//\n// The buffer is used to generate a path to a field in a struct.\n"
+            },
+            {
+              "path": "luciexe/build/properties/json_subtract.go",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "// handleInputLogging handles logging of unknown fields.\n//\n// The path is used to generate a path to a field in a struct.\n//\n// The buffer is used to generate a path to a field in a struct.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71148d31b97661afe274785631308cb9d2c25695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
