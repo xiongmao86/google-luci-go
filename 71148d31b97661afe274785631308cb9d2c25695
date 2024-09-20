@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1a3c75_09a134c3",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-20T19:45:15Z",
+      "side": 1,
+      "message": "Hm... you\u0027re right. This also suggests I\u0027m missing some tests.\n\nAnd then I realized that this pathBuf is strictly unnecessary in the current patch! Deleted.",
+      "parentUuid": "337e3ecf_045d784a",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "71148d31b97661afe274785631308cb9d2c25695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a46d79_dff00a2d",
@@ -73,6 +97,24 @@
           ]
         }
       ],
+      "revId": "71148d31b97661afe274785631308cb9d2c25695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdb2004_d3fd3674",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-20T19:45:15Z",
+      "side": 1,
+      "message": "Ah, yeah",
+      "parentUuid": "41a46d79_dff00a2d",
       "revId": "71148d31b97661afe274785631308cb9d2c25695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +216,30 @@
           ]
         }
       ],
+      "revId": "71148d31b97661afe274785631308cb9d2c25695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f8a535_c92a8401",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-20T19:45:15Z",
+      "side": 1,
+      "message": "Yep you\u0027re 100% right... it\u0027s a leftover from a previous patch",
+      "parentUuid": "0a98d84a_f7e1b2f0",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 33
+      },
       "revId": "71148d31b97661afe274785631308cb9d2c25695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
