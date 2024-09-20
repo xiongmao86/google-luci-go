@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858859a4_347524f9",
+        "filename": "luciexe/build/properties/register_json_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-20T17:42:36Z",
+      "side": 1,
+      "message": "these were testing the wrong function!",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "f8d3993806b3a871c1c185a55a7cb6bc3507af6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7494ce4_4e86a774",
+        "filename": "luciexe/build/properties/register_options.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-20T17:42:36Z",
+      "side": 1,
+      "message": "oops, this is wrong. Fixed.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 81
+      },
+      "revId": "f8d3993806b3a871c1c185a55a7cb6bc3507af6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
