@@ -2798,7 +2798,7 @@ func (x *CancelResponse) GetWasRunning() bool {
 	return false
 }
 
-// Result of canceling some subset of pending tasks.
+// Result of canceling some subset of pending/running tasks.
 type TasksCancelResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

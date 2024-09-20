@@ -109,7 +109,7 @@ func TestCancelTask(t *testing.T) {
 
 			fakeTaskQueue := make(map[string][]string, 4)
 			var mu sync.Mutex
-			srv.testCancellationTQTasks = tasks.MockTaskCancellationTQTasks(fakeTaskQueue, &mu)
+			srv.TestTQTasks = tasks.MockTQTasks(fakeTaskQueue, &mu)
 
 			t.Run("fail", func(t *ftt.Test) {
 				// No TaskResultSummary entity.
