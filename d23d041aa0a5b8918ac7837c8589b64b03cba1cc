@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d07100_d32d3e4d",
+        "filename": "swarming/proto/api_v2/swarming.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-21T00:34:59Z",
+      "side": 1,
+      "message": "This file is copied from luci-py and this change will be overwritten.",
+      "range": {
+        "startLine": 745,
+        "startChar": 45,
+        "endLine": 745,
+        "endChar": 53
+      },
+      "revId": "d23d041aa0a5b8918ac7837c8589b64b03cba1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a0134a_ff4de29b",
+        "filename": "swarming/server/rpcs/tasks_cancel_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-21T00:34:59Z",
+      "side": 1,
+      "message": "nit \"tags are required when cancelling multiple tasks\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 52,
+        "endLine": 44,
+        "endChar": 95
+      },
+      "revId": "d23d041aa0a5b8918ac7837c8589b64b03cba1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e1aad3_a4801e1b",
+        "filename": "swarming/server/rpcs/tasks_cancel_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-21T00:34:59Z",
+      "side": 1,
+      "message": "what happens if `len(toCancel) \u003d\u003d 0`? I think it will be slightly cleaner to do this check right here and don\u0027t even call EnqueueBatchCancel.",
+      "range": {
+        "startLine": 90,
+        "startChar": 38,
+        "endLine": 90,
+        "endChar": 46
+      },
+      "revId": "d23d041aa0a5b8918ac7837c8589b64b03cba1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ea6a3d_afb7d56e",
+        "filename": "swarming/server/tasks/test_util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-21T00:34:59Z",
+      "side": 1,
+      "message": "this is becoming messy: a production code hits a thing that resides in test_util.go \n\nPlease refactor it to be something like this:\n\n```\n// base.go\n\ntype TasksServer struct {\n\tapipb.UnimplementedTasksServer\n\n\t// TaskQuerySplitMode controls how \"finely\" to split TaskResultSummary queries.\n\tTaskQuerySplitMode model.SplitMode\n\n\t// TaskLifecycleTasks is used to emit TQ tasks related to \n\t// Swarming task lifecycle.\n\tTaskLifecycleTasks tasks.LifecycleTasks\n}\n\n// tasks/tasks.go\n\ntype LifecycleTasks interface {\n  EnqueueBatchCancel(ctx context.Context, batch []string, killRunning bool, purpose string, retries int32) error\n  ...\n}\n\ntype LifecycleTasksViaTQ struct {\n  Dispatcher *tq.Dispatcher\n}\n\nfunc (lt *LifecycleTasksViaTQ) EnqueueBatchCancel(...) ... {\n  return lt.Dispatcher.AddTask(...)\n}\n\n...\n\n// tasks/test_util.go\n\ntype LifecycleTasksForTests struct {\n  m sync.Mutex\n  fakeTaskQueue map[string][]string\n}\n\nfunc (lt *LifecycleTasksForTests) EnqueueBatchCancel(...) ... {\n  ...\n}\n\nfunc (lt *LifecycleTasksForTests) PeekTasks(queue string) []string {\n  lt.m.Lock()\n  defer lt.m.Unlock()\n  return append([]string(nil), lt.fakeTaskQueue[queue]...)\n}\n\nfunc (lt *LifecycleTasksForTests) PopTasks(queue string) []string {\n ...\n}\n\n// + any other helpers used in tests\n\n...\n\n// cmd/main.go\n\napipb.RegisterTasksServer(srv, \u0026rpcs.TasksServer{\n  TaskQuerySplitMode: model.SplitOptimally,\n  TaskLifecycleTasks: \u0026tasks.LifecycleTasksViaTQ{\n    Dispatcher: \u0026tq.Default,\n  }\n})\n...\n\n```\n\nThis will separate production and test code in a cleaner way.\n\nExplicit *tq.Dispatcher might be useful when we decide to write an end-to-end integration test (that will use https://go.chromium.org/luci/server/tq/tqtesting and actually execute TQ tasks for real).",
+      "revId": "d23d041aa0a5b8918ac7837c8589b64b03cba1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
