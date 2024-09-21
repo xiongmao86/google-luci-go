@@ -1,4 +1,4 @@
-// Copyright 2015 The LUCI Authors.
+// Copyright 2024 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
 package datastore
 
 import (
-	"container/heap"
 	"context"
 	"fmt"
 	"reflect"
@@ -27,6 +26,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	multicursor "go.chromium.org/luci/gae/service/datastore/internal/protos/multicursor"
+
+	"container/heap"
 )
 
 type resolvedRunCallback func(reflect.Value, CursorCB) error
@@ -667,6 +668,24 @@ func DecodeCursor(c context.Context, s string) (Cursor, error) {
 	return Raw(c).DecodeCursor(s)
 }
 
+type getAllOptions struct {
+	limit int
+}
+
+type getAllOption = func(*getAllOptions) error
+
+// Limit controls the behavior of GetAll. A positive limit indicates how many results
+// to return.
+func Limit(n int) getAllOption {
+	return func(o *getAllOptions) error {
+		if n < 0 {
+			return fmt.Errorf("n (%d) cannot be negative", n)
+		}
+		o.limit = n
+		return nil
+	}
+}
+
 // GetAll retrieves all of the Query results into dst.
 //
 // By default, datastore applies a short (~5s) timeout to queries. This can be
@@ -678,11 +697,20 @@ func DecodeCursor(c context.Context, s string) (Cursor, error) {
 //   - *[]P or *[]*P, where *P is a concrete type implementing
 //     PropertyLoadSaver
 //   - *[]*Key implies a keys-only query.
-func GetAll(c context.Context, q *Query, dst any) error {
-	return getAllRaw(Raw(c), q, dst)
+//
+// The options (o) control aspects of GetAll's behavior such as a limit on the
+// number of results returned.
+func GetAll(c context.Context, q *Query, dst any, o ...getAllOption) error {
+	return getAllRaw(Raw(c), q, dst, o)
 }
 
-func getAllRaw(raw RawInterface, q *Query, dst any) error {
+func getAllRaw(raw RawInterface, q *Query, dst any, o []getAllOption) error {
+	var cfg getAllOptions
+	for _, f := range o {
+		if err := f(&cfg); err != nil {
+			return err
+		}
+	}
 	v := reflect.ValueOf(dst)
 	if v.Kind() != reflect.Ptr {
 		panic(fmt.Errorf("invalid GetAll dst: must have a ptr-to-slice: %T", dst))
@@ -716,6 +744,9 @@ func getAllRaw(raw RawInterface, q *Query, dst any) error {
 	errs := map[int]error{}
 	i := 0
 	err = filterStop(raw.Run(fq, func(k *Key, pm PropertyMap, _ CursorCB) error {
+		if cfg.limit > 0 && i >= cfg.limit {
+			return LimitExceeded
+		}
 		slice.Set(reflect.Append(slice, mat.newElem()))
 		itm := slice.Index(i)
 		mat.setKey(itm, k)
@@ -726,7 +757,10 @@ func getAllRaw(raw RawInterface, q *Query, dst any) error {
 		i++
 		return nil
 	}))
-	if err == nil {
+	switch {
+	case IsLimitExceeded(err):
+		return err
+	case err == nil:
 		if len(errs) > 0 {
 			me := make(errors.MultiError, slice.Len())
 			for i, e := range errs {
