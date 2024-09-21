@@ -27,6 +27,15 @@ type stopErr struct{}
 
 func (stopErr) Error() string { return "stop iteration" }
 
+type limitExceeded struct{}
+
+func (limitExceeded) Error() string { return "limit exceeded" }
+
+// IsLimitExceeded checks whether an error is limit exceeded or not.
+func IsLimitExceeded(e error) bool {
+	return errors.Is(e, limitExceeded{})
+}
+
 // These errors are returned by various datastore.Interface methods.
 var (
 	ErrNoSuchEntity          = datastore.ErrNoSuchEntity
@@ -35,6 +44,9 @@ var (
 	// Stop is understood by various services to stop iterative processes. Examples
 	// include datastore.Interface.Run's callback.
 	Stop = stopErr{}
+
+	// LimitExceeded is used to indicate the iteration limit has been exceeded.
+	LimitExceeded = limitExceeded{}
 )
 
 // MakeErrInvalidKey returns an errors.Annotator instance that wraps an invalid
