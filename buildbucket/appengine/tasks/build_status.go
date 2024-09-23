@@ -49,9 +49,14 @@ func sendOnBuildCompletion(ctx context.Context, bld *model.Build, inf *model.Bui
 			return errors.Annotate(ExportBigQuery(ctx, bld.ID), "failed to enqueue bigquery export task: %d", bld.ID).Err()
 		}
 		tks <- func() error {
+			bucket := bld.Proto.Builder.Bucket
+			shadowedBkt := bld.Proto.Infra.GetLed().GetShadowedBucket()
+			if shadowedBkt != "" {
+				bucket = shadowedBkt
+			}
 			bldr := &model.Builder{
 				ID:     bld.Proto.Builder.Builder,
-				Parent: model.BucketKey(ctx, bld.Proto.Builder.Project, bld.Proto.Builder.Bucket),
+				Parent: model.BucketKey(ctx, bld.Proto.Builder.Project, bucket),
 			}
 			if err := datastore.Get(ctx, bldr); err != nil {
 				return err
