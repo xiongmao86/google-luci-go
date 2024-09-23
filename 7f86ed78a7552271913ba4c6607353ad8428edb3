@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e824e1b0_be5d0b18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-23T22:24:20Z",
+      "side": 1,
+      "message": "This is only for enqueuing a PopPendingBuildTask, right? Since that function is very simple, I think it should be fine to just call `tq.AddTask` in the config package, in that way we don\u0027t need to import tasks package",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 168
+      },
+      "revId": "7f86ed78a7552271913ba4c6607353ad8428edb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
