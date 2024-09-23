@@ -88,9 +88,9 @@ func TestCancel(t *testing.T) {
 		fakeTaskQueue := make(map[string][]string, 4)
 		var mu sync.Mutex
 		c := &Cancellation{
-			TaskID:                  tID,
-			KillRunning:             true,
-			TestCancellationTQTasks: MockTaskCancellationTQTasks(fakeTaskQueue, &mu),
+			TaskID:         tID,
+			KillRunning:    true,
+			LifecycleTasks: MockTQTasks(fakeTaskQueue, &mu),
 		}
 
 		t.Run("bot id and kill runing uncompitable", func(t *ftt.Test) {
@@ -239,9 +239,9 @@ func TestCancelChildren(t *testing.T) {
 		fakeTaskQueue := make(map[string][]string, 1)
 		var mu sync.Mutex
 		cc := &childCancellation{
-			parentID:               pID,
-			batchSize:              300,
-			testBatchCancelTQTasks: MockBatchCancelTQTasks(fakeTaskQueue, &mu),
+			parentID:       pID,
+			batchSize:      300,
+			LifecycleTasks: MockTQTasks(fakeTaskQueue, &mu),
 		}
 
 		t.Run("task has no children", func(t *ftt.Test) {
@@ -319,11 +319,10 @@ func TestBatchCancellation(t *testing.T) {
 		fakeTaskQueue := make(map[string][]string, 5)
 		var mu sync.Mutex
 		bc := &batchCancellation{
-			killRunning:             true,
-			TestCancellationTQTasks: MockTaskCancellationTQTasks(fakeTaskQueue, &mu),
-			testBatchCancelTQTasks:  MockBatchCancelTQTasks(fakeTaskQueue, &mu),
-			workers:                 10,
-			purpose:                 "CancelTasks request",
+			killRunning:    true,
+			LifecycleTasks: MockTQTasks(fakeTaskQueue, &mu),
+			workers:        10,
+			purpose:        "CancelTasks request",
 		}
 
 		t.Run("no tasks to cancel", func(t *ftt.Test) {
