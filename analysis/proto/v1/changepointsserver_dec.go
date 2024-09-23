@@ -40,6 +40,23 @@ func (s *DecoratedChangepoints) QueryChangepointGroupSummaries(ctx context.Conte
 	return
 }
 
+func (s *DecoratedChangepoints) QueryGroupSummaries(ctx context.Context, req *QueryGroupSummariesRequest) (rsp *QueryGroupSummariesResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryGroupSummaries", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryGroupSummaries(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryGroupSummaries", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedChangepoints) QueryChangepointsInGroup(ctx context.Context, req *QueryChangepointsInGroupRequest) (rsp *QueryChangepointsInGroupResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
