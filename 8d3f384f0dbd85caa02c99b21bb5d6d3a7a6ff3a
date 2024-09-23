@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60276976_3d8a2f38",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T05:36:11Z",
+      "side": 1,
+      "message": "Make sense.\nI thought you were going to take `/admin` instead of just `/admin/groups`.\nMaybe add a comment to explain this.\n\nPersonally I would prefer `/admin/auth-groups` or something similar. But `/admin/groups` SGTM.",
+      "parentUuid": "bf4bf05d_9b0fb849",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 20
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "accbf66f_0b09d6d3",
         "filename": "milo/ui/src/routes/routes.tsx",
         "patchSetId": 10
