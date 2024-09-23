@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcccff6_79e4fa20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T21:56:04Z",
+      "side": 1,
+      "message": "I only reviewed a few files. What\u0027s your plan for this CL? Do you intent to land it for demonstration purpose? Or just want to get an early round of feedback?\n\nIIRC, we decided that the lab pages should be as good as production pages. There might be missing features and mishandled edge cases but code quality should be on par with production pages.\n\nIf you want to land it in prod for demonstration purpose, maybe (at least in the long term) we need another mechanism for this. e.g. allow a demo deployment to talk to prod services (with prod logins, need to figure out how to limit the security risk).",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6bc282_17f4c7ec",
+        "filename": "milo/ui/src/common/components/html_tooltip.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T21:56:04Z",
+      "side": 1,
+      "message": "Is this to optimize rendering performance?\nHave you bench marked this?\n\nBecause `children` is moved to another place in the virtual DOM, I suspect this:\n1. may require a re-render of the virtual DOM nodes.\n2. may require a re-render of the real DOM nodes.\n3. may cause children to lose their internal states.\n\nBut I haven\u0027t tested any of the above so I could be wrong.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638f91f1_f1c69e98",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T21:56:04Z",
+      "side": 1,
+      "message": "nit: use JSDoc syntax for better IDE integration",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c290c3c_f4aa00af",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T21:56:04Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a742e5_1bf15573",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T21:56:04Z",
+      "side": 1,
+      "message": "nit: `useState\u003c{ [alert: string]: boolean }\u003e({})` or `useState({} satisfies { [alert: string]: boolean });`\n\nAlso it\u0027s probably not a good idea to store all the expansion state here. This means toggling any entry will cause the entire table to be rerendered.\nIt\u0027s a bit difficult to know what\u0027s going on when the state is far away from where it\u0027s used.\n\nAnother way is to store the `defaultExpanded` state in the parent (example [1]).\nThen let each individual child component keep their own expansion state and let them sync with the parent default expansion state (example [2])\n\n[1]: \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/components/build_table/build_table.tsx#34\n[2]: \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/components/build_table/build_table_row.tsx#41",
+      "range": {
+        "startLine": 56,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 79
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879a8faa_4be7410b",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T21:56:04Z",
+      "side": 1,
+      "message": "nit: remove the outer layer.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 6
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8445c277_3562001e",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T21:56:04Z",
+      "side": 1,
+      "message": "does `monitoringv2/:tree?` work here?",
+      "range": {
+        "startLine": 240,
+        "startChar": 15,
+        "endLine": 240,
+        "endChar": 27
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
