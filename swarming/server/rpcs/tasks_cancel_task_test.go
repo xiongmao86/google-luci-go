@@ -107,7 +107,7 @@ func TestCancelTask(t *testing.T) {
 			_ = datastore.Put(ctx, tr)
 
 			lt := tasks.MockTQTasks()
-			srv.TaskLifecycleTasks = lt
+			srv.TasksServerCommon = TasksServerCommon{LifecycleTasks: lt}
 
 			t.Run("fail", func(t *ftt.Test) {
 				// No TaskResultSummary entity.

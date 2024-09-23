@@ -77,6 +77,12 @@ type BotsServer struct {
 	BotsDimensionsCache model.BotsDimensionsCache
 }
 
+// TasksServerCommon contains the shared logic of TasksServer and TaskBackend
+// for manipulating a task.
+type TasksServerCommon struct {
+	tasks.LifecycleTasks
+}
+
 // TasksServer implements Tasks gRPC service.
 //
 // It exposes methods to view and manipulate state of Swarming tasks. Individual
@@ -87,8 +93,7 @@ type TasksServer struct {
 	// TaskQuerySplitMode controls how "finely" to split TaskResultSummary queries.
 	TaskQuerySplitMode model.SplitMode
 
-	// TaskLifecycleTasks is used to emit TQ tasks related to Swarming task lifecycle.
-	TaskLifecycleTasks tasks.LifecycleTasks
+	TasksServerCommon
 }
 
 // TaskBackend implements bbpb.TaskBackendServer.
@@ -101,6 +106,8 @@ type TaskBackend struct {
 	BuildbucketAccount string
 	// DisableBuildbucketCheck is true when running locally.
 	DisableBuildbucketCheck bool
+
+	TasksServerCommon
 }
 
 // CheckBuildbucket returns a gRPC error if the caller is not Buildbucket.
