@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 	"fmt"
+	"sort"
 	"testing"
 	"time"
 
@@ -445,4 +446,40 @@ type fakeChangepointClient struct {
 
 func (f *fakeChangepointClient) ReadChangepoints(ctx context.Context, project string, week time.Time) ([]*changepoints.ChangepointRow, error) {
 	return f.ReadChangepointsResult, nil
+}
+
+func (f *fakeChangepointClient) ReadChangepointGroupSummaries(ctx context.Context, opts changepoints.ReadChangepointGroupSummariesOptions) ([]*changepoints.GroupSummary, string, error) {
+	return nil, "", nil
+}
+
+func TestSort(t *testing.T) {
+	Convey("upper bound smaller than lower bound", t, func() {
+		groupSummaries := []*pb.ChangepointGroupSummary{
+			{
+				CanonicalChangepoint: &pb.Changepoint{TestId: "ninja://media:media_unittests/Clear/VideoDecoderStreamTest.ConfigChangeHwToSw/2", StartHour: timestamppb.New(time.Unix(1000, 0))},
+			},
+			{
+				CanonicalChangepoint: &pb.Changepoint{TestId: "ninja://chrome/test:telemetry_perf_unittests/benchmarks.benchmark_smoke_unittest.BenchmarkSmokeTest.blink_perf.webgpu_fast_call", StartHour: timestamppb.New(time.Unix(1000, 0))},
+			},
+		}
+		// Sort the groups in start_hour DESC order. This sort is deterministic given the uniqueness of
+		// (test_id, variant_hash, ref_hash, nominal_start_position) for all changepoints.
+		sort.Slice(groupSummaries, func(i, j int) bool {
+			ti, tj := groupSummaries[i].CanonicalChangepoint, groupSummaries[j].CanonicalChangepoint
+			switch {
+			case ti.StartHour.AsTime() != tj.StartHour.AsTime():
+				return ti.StartHour.AsTime().After(tj.StartHour.AsTime())
+			case ti.TestId != tj.TestId:
+				return ti.TestId < tj.TestId
+			case ti.VariantHash != tj.VariantHash:
+				return ti.VariantHash < tj.VariantHash
+			case ti.RefHash != tj.RefHash:
+				return ti.RefHash < tj.RefHash
+			default:
+				return ti.NominalStartPosition > tj.NominalStartPosition
+			}
+		})
+
+		So(groupSummaries, ShouldResemble, []*pb.ChangepointGroupSummary{})
+	})
 }

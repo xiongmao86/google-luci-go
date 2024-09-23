@@ -30,6 +30,7 @@ service Changepoints {
   // TODO: Add pagination to this RPC so that more changepoint history can be seen.
   rpc QueryChangepointGroupSummaries(QueryChangepointGroupSummariesRequest) returns (
     QueryChangepointGroupSummariesResponse) {};
+  rpc QueryGroupSummaries(QueryGroupSummariesRequest) returns (QueryGroupSummariesResponse) {};
   // Query the changepoints in a particular group.
   // TODO: Implement pagination, currently just return at most 1000 changepoints.
   rpc QueryChangepointsInGroup(QueryChangepointsInGroupRequest) returns (
@@ -51,6 +52,19 @@ message QueryChangepointGroupSummariesRequest {
   google.protobuf.Timestamp begin_of_week = 3;
 }
 
+
+message QueryGroupSummariesRequest {
+  // The LUCI project. Mandatory field.
+  string project = 1;
+  // A filter to be applied to each changepoint in the groups.
+  // If all changepoints in a group are filtered out, this group will not be returned.
+  ChangepointPredicate predicate = 2;
+
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+
 // Represent a function Changepoint -> bool
 message ChangepointPredicate {
   // The test id of this changepoint matches this prefix.
@@ -66,6 +80,13 @@ message ChangepointPredicate {
 message QueryChangepointGroupSummariesResponse {
   // A list of changepoint group summaries.
   repeated ChangepointGroupSummary group_summaries = 1;
+}
+
+message QueryGroupSummariesResponse {
+  // A list of changepoint group summaries.
+  repeated ChangepointGroupSummary group_summaries = 1;
+
+  string next_page_token = 2;
 }
 
 // Represent the summary of a changepoint group.
