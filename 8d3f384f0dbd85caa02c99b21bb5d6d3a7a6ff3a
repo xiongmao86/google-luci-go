@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1269770a_f8154542",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T05:48:16Z",
+      "side": 1,
+      "message": "Actually, there\u0027s another thing you may want to consider. If you use a special prefix owned by your team, we can give you more autonomy when it comes to updating routes.\n\n(we don\u0027t yet have a design/proposal doc for the routing scheme below. It\u0027s subject to change).\n\nBasically, we want to put everything from an area in to `/\u003carea\u003e/your-own-path`.\nFor example: `/build/p/:project/builders/:bucket/:builder` instead of `/p/:project/builders/:bucket/:builder`.\n\nThe main benefits are\n1. We can easily split the route definition into multiple files. Then LUCI UI area owners will be able to land changes to any route under `/\u003carea-they-own\u003e/` without requiring an approval from the LUCI UI maintainers (i.e. my team).\n2. This may make it easier to do incremental migration of fundamental dependencies (e.g. React upgrade) in the future. We can route traffic to different versions of the App depending on the path prefix.",
+      "parentUuid": "60276976_3d8a2f38",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 20
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "accbf66f_0b09d6d3",
         "filename": "milo/ui/src/routes/routes.tsx",
         "patchSetId": 10
