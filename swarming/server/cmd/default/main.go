@@ -273,6 +273,7 @@ func main() {
 			BuildbucketTarget:       fmt.Sprintf("swarming://%s", srv.Options.CloudProject),
 			BuildbucketAccount:      *buildbucketServiceAccount,
 			DisableBuildbucketCheck: !srv.Options.Prod,
+			TaskLifecycleTasks:      taskLifeCycle,
 		})
 
 		srv.ConfigurePRPC(func(prpcSrv *prpc.Server) {

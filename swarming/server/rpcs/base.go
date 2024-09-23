@@ -101,6 +101,9 @@ type TaskBackend struct {
 	BuildbucketAccount string
 	// DisableBuildbucketCheck is true when running locally.
 	DisableBuildbucketCheck bool
+
+	// TaskLifecycleTasks is used to emit TQ tasks related to Swarming task lifecycle.
+	TaskLifecycleTasks tasks.LifecycleTasks
 }
 
 // CheckBuildbucket returns a gRPC error if the caller is not Buildbucket.

@@ -29,26 +29,34 @@ import (
 
 // CancelTask implements the corresponding RPC method.
 func (srv *TasksServer) CancelTask(ctx context.Context, req *apipb.TaskCancelRequest) (*apipb.CancelResponse, error) {
-	taskRequest, err := FetchTaskRequest(ctx, req.TaskId)
+	canceled, wasRuning, err := cancelTask(ctx, req.TaskId, req.KillRunning, srv.TaskLifecycleTasks)
 	if err != nil {
 		return nil, err
 	}
+	return &apipb.CancelResponse{Canceled: canceled, WasRunning: wasRuning}, nil
+}
+
+func cancelTask(ctx context.Context, taskID string, killRunning bool, lt tasks.LifecycleTasks) (canceled, wasRuning bool, err error) {
+	taskRequest, err := FetchTaskRequest(ctx, taskID)
+	if err != nil {
+		return false, false, err
+	}
 	res := State(ctx).ACL.CheckTaskPerm(ctx, taskRequest, acls.PermTasksCancel)
 	if !res.Permitted {
-		return nil, res.ToGrpcErr()
+		return false, false, res.ToGrpcErr()
 	}
 
 	can := &tasks.Cancellation{
-		TaskID:         req.TaskId,
-		KillRunning:    req.KillRunning,
+		TaskID:         taskID,
+		KillRunning:    killRunning,
 		TaskRequest:    taskRequest,
-		LifecycleTasks: srv.TaskLifecycleTasks,
+		LifecycleTasks: lt,
 	}
 
-	canceled, wasRuning, err := can.Run(ctx)
+	canceled, wasRuning, err = can.Run(ctx)
 	if err != nil {
-		logging.Errorf(ctx, "Error canceling task %s: %s", req.TaskId, err)
-		return nil, status.Errorf(codes.Internal, "internal error canceling the task")
+		logging.Errorf(ctx, "Error canceling task %s: %s", taskID, err)
+		return false, false, status.Errorf(codes.Internal, "internal error canceling the task")
 	}
-	return &apipb.CancelResponse{Canceled: canceled, WasRunning: wasRuning}, nil
+	return canceled, wasRuning, nil
 }
