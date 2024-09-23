@@ -288,7 +288,11 @@ export const routes: RouteObject[] = [
         ],
       },
       {
-        path: 'authdb',
+        path: 'admin/groups',
+        lazy: () => import('@/authdb/pages/groups_page'),
+      },
+      {
+        path: 'admin/groups/:group',
         lazy: () => import('@/authdb/pages/groups_page'),
       },
     ],
