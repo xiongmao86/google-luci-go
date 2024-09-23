@@ -29,6 +29,7 @@ import { Virtuoso } from 'react-virtuoso'
 interface GroupsListProps {
   selectionChanged: (name: string) => void;
   createFormSelected: (selected: boolean) => void;
+  selected?: string;
 }
 
 export interface GroupsListElement {
@@ -37,16 +38,14 @@ export interface GroupsListElement {
 
 export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
   (
-  {selectionChanged, createFormSelected }, ref
+  {selectionChanged, createFormSelected, selected }, ref
   ) => {
   const [filteredGroups, setFilteredGroups] = useState<AuthGroup[]>();
-  const [selectedGroup, setSelectedGroup] = useState<string>("");
+  const [selectedGroup, setSelectedGroup] = useState<string>(selected || '');
 
   useImperativeHandle(ref, () => ({
     selectFirstGroup: () => {
-      if (allGroups[0]) {
-        handleSelection(allGroups[0].name);
-      }
+      selectFirstGroup();
     },
   }));
 
@@ -75,6 +74,16 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
     refetchOnWindowFocus: false,
   })
   const allGroups: readonly AuthGroup[] = response?.groups || [];
+  
+  const selectFirstGroup = () => {
+    if (allGroups[0]) {
+      handleSelection(allGroups[0].name);
+    }
+  }
+  if(!selected) {
+    selectFirstGroup();
+  }
+
   if (isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">
