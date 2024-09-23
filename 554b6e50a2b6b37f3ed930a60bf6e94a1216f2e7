@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcacb26f_603315a8",
+        "filename": "swarming/server/tasks/cancel.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T21:16:28Z",
+      "side": 1,
+      "message": "```\nLifecycleTasks LifecycleTasks\n\n...\n\nc.LifecycleTasks.\u003cmethod\u003e(...)\n\n```\n\nPlease use embedding only when it is actually necessary to \"wrap\" an object. Saving on typing a field name is not a good justification for using embedding. It is a maintenance hazard. It publicly exposes stuff that should not be exposed and it makes it hard to do refactorings later (there\u0027s no way simple way to find all places where this field is used, because it can be used implicitly without mentioning its name).",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "554b6e50a2b6b37f3ed930a60bf6e94a1216f2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
