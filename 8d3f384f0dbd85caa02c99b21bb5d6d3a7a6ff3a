@@ -202,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0005395d_d2367d8d",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-23T10:02:10Z",
+      "side": 1,
+      "message": "We need to decide one or the other - right now your code uses groups/${groupName} in some places and the URL query param in others. e.g. right now if I go to https://heidichan-dot-luci-milo-dev.appspot.com/ui/labs/admin/groups/random-group, it rewrites the URL to https://heidichan-dot-luci-milo-dev.appspot.com/ui/labs/admin/groups/random-group?name\u003dadministrators.\n\nFWIW I\u0027d definitely prefer to keep the same basic URL structure as CRIA\u0027s frontend, which is `groups/group-name`. I\u0027m not very familiar with React, but in plain Javascript this would just be a call to `window.history.pushState` (e.g. take a look at Anne\u0027s implementation: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/auth_service/services/frontend/static/js/groups.js;l\u003d91-96;drc\u003d930d11f9ebf5d09c11a98afd16369a2866b2fa3c",
+      "parentUuid": "b5cf7b10_9e74afe5",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae97388a_8ecfb555",
         "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
         "patchSetId": 10
@@ -332,6 +356,30 @@
       "side": 1,
       "message": "Actually, there\u0027s another thing you may want to consider. If you use a special prefix owned by your team, we can give you more autonomy when it comes to updating routes.\n\n(we don\u0027t yet have a design/proposal doc for the routing scheme below. It\u0027s subject to change).\n\nBasically, we want to put everything from an area in to `/\u003carea\u003e/your-own-path`.\nFor example: `/build/p/:project/builders/:bucket/:builder` instead of `/p/:project/builders/:bucket/:builder`.\n\nThe main benefits are\n1. We can easily split the route definition into multiple files. Then LUCI UI area owners will be able to land changes to any route under `/\u003carea-they-own\u003e/` without requiring an approval from the LUCI UI maintainers (i.e. my team).\n2. This may make it easier to do incremental migration of fundamental dependencies (e.g. React upgrade) in the future. We can route traffic to different versions of the App depending on the path prefix.",
       "parentUuid": "60276976_3d8a2f38",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 20
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503f2881_4830c77e",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-23T10:02:10Z",
+      "side": 1,
+      "message": "It could be `/auth/groups` instead if you think that\u0027s better. I was imagining having an \u0027Admin\u0027 section in the side panel, and having the URL structure match that structure. Maybe we should bikeshed what the UI looks like at the same time so we can have a sensible hierarchy in both places.",
+      "parentUuid": "1269770a_f8154542",
       "range": {
         "startLine": 291,
         "startChar": 15,
