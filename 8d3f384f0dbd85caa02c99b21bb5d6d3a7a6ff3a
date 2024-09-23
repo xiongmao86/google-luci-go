@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0914838e_35f10fc3",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T22:15:22Z",
+      "side": 1,
+      "message": "My main suggestion is that you should have a single source of truth for any state (i.e. only store the selected state in the URL) rather than storing the same state in multiple places (i.e. store the selected state both in the URL and in a React state). Storing the state in multiple places typically lead to higher code complexity. It also opens up the possibility for another class of bugs where the states go out of sync.\n\nYou can go with either URL path param (e.g. `groups/my-group`) or search param (e.g. `groups?group\u003dmy-group`). But as Joey suggested, don\u0027t use both at the same time.\n\nIf you use URL path param, you should update the selected group by performing a navigation (example [1]). You can navigate users to a default group (or a newly selected group) when one isn\u0027t provided via the URL.\n\nIf you use URL search param, You can also perform a navigation to update the state. This is useful when you need to render a link to another group on the page. Alternatively, you can use `setSearchParams` to update the selected group (example [2]). It\u0027s functionally the same as performing a navigation. But it provides a nice API to let you update it like a React state, instead of having to construct a link.\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/legacy/build_page/build_default_tab.tsx\n[2]: https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+      "parentUuid": "0005395d_d2367d8d",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae97388a_8ecfb555",
         "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
         "patchSetId": 10
