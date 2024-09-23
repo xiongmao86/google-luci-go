@@ -74,22 +74,10 @@ export default defineConfig(({ mode }) => {
   return {
     base: '/ui',
     build: {
-      outDir: 'out',
+      outDir: 'dist/ui',
       assetsDir: 'immutable',
       sourcemap: true,
       rollupOptions: {
-        input: {
-          index: 'index.html',
-          root_sw: './src/sw/root_sw.ts',
-        },
-        output: {
-          // 'root_sw' needs to be referenced by URL therefore cannot have a
-          // hash in its filename.
-          entryFileNames: (chunkInfo) =>
-            chunkInfo.name === 'root_sw'
-              ? '[name].js'
-              : 'immutable/[name]-[hash:8].js',
-        },
         // Silence source map generattion warning. This is a workaround for
         // https://github.com/vitejs/vite/issues/15012.
         onwarn: (warning, defaultHandler) =>
@@ -177,7 +165,7 @@ export default defineConfig(({ mode }) => {
       {
         name: 'dev-server',
         configureServer: (server) => {
-          // Serve `/root_sw.js`
+          // Serve `/root_sw.js` during local development.
           server.middlewares.use((req, _res, next) => {
             if (req.url === '/root_sw.js') {
               req.url = '/ui/src/sw/root_sw.ts';
@@ -185,7 +173,7 @@ export default defineConfig(({ mode }) => {
             return next();
           });
 
-          // Serve `/configs.js` during development.
+          // Serve `/configs.js` during local development.
           // We don't want to define `SETTINGS` directly because that would
           // prevent us from testing the service worker's `GET '/configs.js'`
           // handler.
@@ -223,7 +211,6 @@ export default defineConfig(({ mode }) => {
         strategies: 'injectManifest',
         srcDir: 'src/sw',
         filename: 'ui_sw.ts',
-        outDir: 'out',
         devOptions: {
           enabled: true,
           // During development, the service worker script can only be a JS
