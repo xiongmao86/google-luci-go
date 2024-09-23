@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b0222d_e9a6deee",
+        "filename": "milo/ui/.eslintrc.cjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T01:38:46Z",
+      "side": 1,
+      "message": "reworded and added links.",
+      "parentUuid": "c9c3e731_61b10d0e",
+      "revId": "21ac54486d7fd0f650266a68d2c0d719d6a70fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6d99a4a_77eedcd2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "212b32a3_eaaf59ec",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T01:38:46Z",
+      "side": 1,
+      "message": "It\u0027s used to install a PWA.\nIt\u0027s only here to silence a warning.\nWe don\u0027t expect our users to install it as a PWA. (although it will probably work just fine if they do).",
+      "parentUuid": "b6d99a4a_77eedcd2",
+      "revId": "21ac54486d7fd0f650266a68d2c0d719d6a70fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdcfe489_f0896380",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-09-23T01:23:50Z",
       "side": 1,
       "message": "it has been in that state for a long time and people have been just using it, does it break anything?",
+      "revId": "21ac54486d7fd0f650266a68d2c0d719d6a70fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2833af7c_6d247e24",
+        "filename": "milo/ui/rollup.utils.config.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T01:38:46Z",
+      "side": 1,
+      "message": "I didn\u0027t test the esm version.\nBut it\u0027s probably better to avoid the experimental version since we don\u0027t need it anyway.",
+      "parentUuid": "fdcfe489_f0896380",
       "revId": "21ac54486d7fd0f650266a68d2c0d719d6a70fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
