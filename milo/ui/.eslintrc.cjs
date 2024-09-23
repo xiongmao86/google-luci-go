@@ -12,6 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// While `.eslintrc.cjs` is deprecated, the new flat eslint config is still
+// lacking support in the plugin ecosystem. For example,
+// eslint-plugin-react-hooks does not support the new config format. Also, many
+// plugins' documentation for the legacy config format is much better than their
+// documentation for the new flat config format.
+
 // eslint-disable-next-line no-undef
 module.exports = {
   env: {
