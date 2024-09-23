@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5de8546_141a7c34",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-23T07:28:33Z",
+      "side": 1,
+      "message": "Yep, I realised I should probably set description and owners as well.",
+      "parentUuid": "31d13dce_fe248309",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e60a9bd_5da4ebfc",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-20T06:58:09Z",
       "side": 1,
       "message": "How about `initialValues`?",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a09f94_d73219af",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-23T07:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e60a9bd_5da4ebfc",
       "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "591234ef_4f3c0323",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-23T07:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5dcd0b7_8d90e37d",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62c15a8_ccb85edf",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-09-20T06:58:09Z",
       "side": 1,
       "message": "`savedValues` for the string array.",
+      "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b44b1bd_46021937",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-23T07:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b62c15a8_ccb85edf",
       "revId": "ca1dcd24663edae8b20c75610e44dc240c50bb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
