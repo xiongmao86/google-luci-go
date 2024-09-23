@@ -1242,6 +1242,64 @@ func TestUpdateBuild(t *testing.T) {
 				So(build.Proto.Status, ShouldEqual, pb.Status_STARTED)
 				So(build.Proto.Output.Status, ShouldEqual, pb.Status_STARTED)
 			})
+			Convey("Status_SUCCESSS w/ status change with max_concurrent_builds disabled", func() {
+				bldr := &model.Builder{
+					ID:     "builder",
+					Parent: model.BucketKey(ctx, "project", "bucket"),
+				}
+				So(datastore.Put(ctx, bldr), ShouldBeNil)
+				req.UpdateMask.Paths[0] = "build.status"
+				req.Build.Status = pb.Status_SUCCESS
+				So(updateBuild(ctx, req), ShouldBeRPCOK)
+				// TQ tasks for pubsub-notification, bq-export, and invocation-finalization.
+				tasks := sch.Tasks()
+				So(tasks, ShouldHaveLength, 4)
+			})
+			Convey("led build - Status_SUCCESSS w/ status change", func() {
+				tk, ctx := updateContextForNewBuildToken(ctx, 2)
+				build := &model.Build{
+					ID: 2,
+					Proto: &pb.Build{
+						Id: 2,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket.shadow",
+							Builder: "builder",
+						},
+						Infra: &pb.BuildInfra{Led: &pb.BuildInfra_Led{
+							ShadowedBucket: "bucket",
+						}},
+					},
+					UpdateToken: tk,
+				}
+				bk := datastore.KeyForObj(ctx, build)
+				infra := &model.BuildInfra{
+					Build: bk,
+					Proto: &pb.BuildInfra{
+						Resultdb: &pb.BuildInfra_ResultDB{
+							Hostname:   "rdbhost",
+							Invocation: "inv",
+						},
+						Led: &pb.BuildInfra_Led{
+							ShadowedBucket: "bucket",
+						},
+					},
+				}
+				bs := &model.BuildStatus{
+					Build:  bk,
+					Status: pb.Status_STARTED,
+				}
+				So(datastore.Put(ctx, build, infra, bs), ShouldBeNil)
+				req.Build = &pb.Build{Id: 2, SummaryMarkdown: "summary", Infra: &pb.BuildInfra{Led: &pb.BuildInfra_Led{
+					ShadowedBucket: "bucket",
+				}}}
+				req.UpdateMask.Paths[0] = "build.status"
+				req.Build.Status = pb.Status_SUCCESS
+				So(updateBuild(ctx, req), ShouldBeRPCOK)
+				// TQ tasks for pubsub-notification, bq-export, invocation-finalization, and pop-pending-build.
+				tasks := sch.Tasks()
+				So(tasks, ShouldHaveLength, 5)
+			})
 		})
 
 		Convey("read mask", func() {
