@@ -25,9 +25,11 @@ import { GroupsList } from '@/authdb/components/groups_list';
 import { GroupsListElement } from '@/authdb/components/groups_list';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
+import { useParams } from 'react-router-dom';
 
 export function GroupsPage() {
-  const [selectedGroup, setSelectedGroup] = useState<string>('');
+  let { group } = useParams();
+  const [selectedGroup, setSelectedGroup] = useState<string>(group || '');
   const [showCreateForm, setShowCreateForm] = useState<boolean>();
   const listRef = createRef<GroupsListElement>();
 
@@ -52,6 +54,7 @@ export function GroupsPage() {
             ref={listRef}
             selectionChanged={selectionChanged}
             createFormSelected={(selected) => setShowCreateForm(selected)}
+            selected={selectedGroup}
           />
         </Grid>
         <Grid
