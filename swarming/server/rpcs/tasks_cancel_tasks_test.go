@@ -60,7 +60,7 @@ func TestCancelTasks(t *testing.T) {
 		return (&TasksServer{
 			// memory.Use(...) datastore fake doesn't support IN queries currently.
 			TaskQuerySplitMode: model.SplitCompletely,
-			TaskLifecycleTasks: lt,
+			TasksServerCommon:        TasksServerCommon{TaskLifecycleTasks: lt},
 		}).CancelTasks(ctx, req)
 	}
 	call := func(req *apipb.TasksCancelRequest) (*apipb.TasksCancelResponse, error) {

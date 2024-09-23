@@ -264,7 +264,7 @@ func main() {
 		apipb.RegisterBotsServer(srv, &rpcs.BotsServer{BotQuerySplitMode: model.SplitOptimally})
 		apipb.RegisterTasksServer(srv, &rpcs.TasksServer{
 			TaskQuerySplitMode: model.SplitOptimally,
-			TaskLifecycleTasks: taskLifeCycle,
+			TasksServerCommon:  rpcs.TasksServerCommon{TaskLifecycleTasks: taskLifeCycle},
 		})
 		apipb.RegisterSwarmingServer(srv, &rpcs.SwarmingServer{
 			ServerVersion: srv.Options.ImageVersion(),
@@ -273,6 +273,7 @@ func main() {
 			BuildbucketTarget:       fmt.Sprintf("swarming://%s", srv.Options.CloudProject),
 			BuildbucketAccount:      *buildbucketServiceAccount,
 			DisableBuildbucketCheck: !srv.Options.Prod,
+			TasksServerCommon:       rpcs.TasksServerCommon{TaskLifecycleTasks: taskLifeCycle},
 		})
 
 		srv.ConfigurePRPC(func(prpcSrv *prpc.Server) {
