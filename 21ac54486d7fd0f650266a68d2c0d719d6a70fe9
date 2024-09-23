@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c3e731_61b10d0e",
+        "filename": "milo/ui/.eslintrc.cjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-23T01:23:50Z",
+      "side": 1,
+      "message": "This comment will quickly get outdated, especially because it mentions new and old. Perhaps change it to:\n\nWe are using `eslintrc.cjs` as we still require better support for plugin ecosystem. Once the flat format\u0027s support for plugins supports our use cases, then this file should be migrated. (mention what we need here).",
+      "revId": "21ac54486d7fd0f650266a68d2c0d719d6a70fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d99a4a_77eedcd2",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-23T01:23:50Z",
+      "side": 1,
+      "message": "q: what is this tag?",
+      "revId": "21ac54486d7fd0f650266a68d2c0d719d6a70fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcfe489_f0896380",
+        "filename": "milo/ui/rollup.utils.config.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-23T01:23:50Z",
+      "side": 1,
+      "message": "it has been in that state for a long time and people have been just using it, does it break anything?",
+      "revId": "21ac54486d7fd0f650266a68d2c0d719d6a70fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
