@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d559c1_b0519e66",
+        "filename": "swarming/server/rpcs/base_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "QueueNumber and RBEReservation can\u0027t be set together at the same time. \n\nFor RBE tasks, only RBEReservation is set.",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 15
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b0551d_2566329d",
+        "filename": "swarming/server/rpcs/taskbackend_cancel_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "The will be an observable difference from the batch variant in case the call fails with an internal error (e.g. datastore timeout). The batch variant will return it as an overall RPC error, but the non-batch variant will return success, but will put the error into Response.Error.\n\nI think it would be better to return an Internal error as an overall RPC error here as well.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284e0706_94979f27",
+        "filename": "swarming/server/rpcs/taskbackend_cancel_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "Make sure to deploy the buildbucket change first.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4505403_64b69365",
+        "filename": "swarming/server/rpcs/taskbackend_cancel_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "nit: move it into the block where it is used",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2316630f_03f1b9cb",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "them",
+      "range": {
+        "startLine": 96,
+        "startChar": 76,
+        "endLine": 96,
+        "endChar": 80
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee99496f_e73a87a1",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "I think the code will be simpler if this is\n\n```\ntype buildTask struct {\n  err error       // non-nil if failed to fetch\n  task *bbpb.Task // set only if err is nil\n  active bool\n}\n\n// If the call fails in some general way unrelated to tasks being fetched, \n// returns nil results and an error. Otherwise returns a list of buildTask\n// guaranteed to have the same length as taskIDs. Error related to a \n// particular task are represented by buildTask.err. All errors are gRPC \n// errors.\n...\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 105,
+        "endLine": 98,
+        "endChar": 124
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1420b61_35fad072",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "these should be return values of fetchBuildTaskEntities, not inputs. validTaskIDs (or a list of datastore.Key with TaskRequest) is sufficient to construct them and fetchBuildTaskEntities would be able to guarantee sizes are correct etc. It is always better to \"automatically\" satisfy constraints in a function implementation instead of expecting the caller to satisfy them before calling the function.",
+      "range": {
+        "startLine": 123,
+        "startChar": 50,
+        "endLine": 123,
+        "endChar": 77
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9522e9da_c29b53e8",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "nit: make it multiline, it is hard to read",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 142
+      },
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3fb747_7e2799cd",
+        "filename": "swarming/server/rpcs/tasks_cancel_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-23T23:43:44Z",
+      "side": 1,
+      "message": "Instead of TasksServerCommon and a separate function, I\u0027d suggest to just link rpcs.TasksServer and rpcs.TaskBackend (mostly because it will be less code that way, but also because TaskBackend essentially just calls CancelTask RPC as is anyway, might just as well express it directly):\n\n```\ntasksSrv :\u003d \u0026rpcs.TasksServer{\n  TaskQuerySplitMode: model.SplitOptimally,\n  TaskLifecycleTasks: taskLifeCycle,\n})\ntaskBackendSrv :\u003d \u0026rpcs.TaskBackend{\n  ...\n  TasksServer: tasksSrv,\n}\napipb.RegisterTasksServer(srv, tasksSrv)\nbbpb.RegisterTaskBackendServer(srv, taskBackendSrv)\n\n...\n\n// taskbackend_cancel_tasks.go\n\nresp, err :\u003d srv.TasksServer.CancelTask(ctx, \u0026apipb.CancelTaskRequest{\n  TaskId: req.TaskIds[0].Id, true,\n  KillRunning: true,\n})\n...\n\nsrv.TaskServer.LifecycleTasks.EnqueueBatchCancel(...)\n\n```",
+      "revId": "30817ef101e266a1ca9ab18fe94a684a7c64aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
