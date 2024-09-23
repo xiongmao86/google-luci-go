@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4bf05d_9b0fb849",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-23T04:44:58Z",
+      "side": 1,
+      "message": "Hey Weiwei, this one was my suggestion - we wouldn\u0027t take the root /admin route but I think it makes sense to have group configuration under admin. Thoughts? I can see other stuff like luci config ending up under /admin in the future too.",
+      "parentUuid": "52aac07a_24b6ecec",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 20
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "accbf66f_0b09d6d3",
         "filename": "milo/ui/src/routes/routes.tsx",
         "patchSetId": 10
