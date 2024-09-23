@@ -158,3 +158,7 @@ export function setSingleQueryParam(
   updatedSearchParams.set(paramKey, paramValue);
   return updatedSearchParams;
 }
+
+export function getAuthGroupURLPath(groupName: string): string {
+  return `/ui/labs/admin/groups/${encodeURIComponent(groupName)}`;
+}
