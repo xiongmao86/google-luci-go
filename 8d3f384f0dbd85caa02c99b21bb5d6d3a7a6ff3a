@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec4751d_a1a42470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-23T03:17:49Z",
+      "side": 1,
+      "message": "Would this handle whether the group exists? Like if I manually navigated to  `.../groups/not-a-group`, how is that handled?",
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff3bd5f_bb94ccf1",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-23T03:17:49Z",
+      "side": 1,
+      "message": "You could make this an optional prop with `selected?: string`, then keep the same behavior as before if it\u0027s not passed, i.e. select first group returned from the group list response.",
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
