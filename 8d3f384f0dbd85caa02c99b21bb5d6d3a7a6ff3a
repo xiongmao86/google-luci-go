@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b4fd5ba_bd70bdca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T04:18:05Z",
+      "side": 1,
+      "message": "Sorry for the merge conflict. Had to make some changes in some of your files to add GA tracking.\n\nESLint auto-fix generated a lot of diff therefore the merge conflict\n\nSetting up ESLint in your IDE can avoid this issue, and bring many other benefits.\nSee here for instruction: https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/vscode_setup_recommendation.md#eslint",
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ff3bd5f_bb94ccf1",
         "filename": "milo/ui/src/authdb/components/groups_list.tsx",
         "patchSetId": 10
@@ -31,6 +48,121 @@
       "writtenOn": "2024-09-23T03:17:49Z",
       "side": 1,
       "message": "You could make this an optional prop with `selected?: string`, then keep the same behavior as before if it\u0027s not passed, i.e. select first group returned from the group list response.",
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e22fd3_c56c7866",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T04:18:05Z",
+      "side": 1,
+      "message": "nit:\n\n`const {group \u003d \u0027administrators\u0027} \u003d useParams();`",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb54e1e_f3d71406",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T04:18:05Z",
+      "side": 1,
+      "message": "It\u0027s a bit odd that updating the selected group will not update the URL.\nIs this intentional?\n\nIf it doesn\u0027t make sense to have different `group` and `selectedGroup` value, then it might be better to store the selected group in the URL search param.\n\nCheck the following link if you need an example:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae97388a_8ecfb555",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T04:18:05Z",
+      "side": 1,
+      "message": "Can this contain special characters?\n\nDo you need to URL encode this?",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 163,
+        "endChar": 43
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52aac07a_24b6ecec",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T04:18:05Z",
+      "side": 1,
+      "message": "do you intent to take the /admin route once this is promoted out of lab?\nhow about `auth/admin/groups`?",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 20
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accbf66f_0b09d6d3",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-23T04:18:05Z",
+      "side": 1,
+      "message": "Since you are using the same page module anyway.\nDoes `auth/admin/groups/:group?` work for your use case?\nhttps://reactrouter.com/en/main/route/route#optional-segments\n\nI haven\u0027t tested this myself.",
+      "range": {
+        "startLine": 295,
+        "startChar": 14,
+        "endLine": 295,
+        "endChar": 35
+      },
       "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
