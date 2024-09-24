@@ -31,7 +31,7 @@ describe('<GroupsForm />', () => {
     render(
       <FakeContextProvider>
         <List>
-          <GroupsForm name='123' />
+          <GroupsForm />
         </List>
       </FakeContextProvider>,
     );
@@ -52,7 +52,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form-error');
@@ -68,7 +68,7 @@ describe('<GroupsForm />', () => {
     render(
       <FakeContextProvider>
         <List>
-          <GroupsForm name='external/123' />
+          <GroupsForm />
         </List>
       </FakeContextProvider>,
     );
@@ -93,7 +93,7 @@ describe('<GroupsForm />', () => {
     render(
       <FakeContextProvider>
         <List>
-          <GroupsForm name='123' />
+          <GroupsForm />
         </List>
       </FakeContextProvider>,
     );
@@ -125,7 +125,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -158,7 +158,7 @@ describe('<GroupsForm />', () => {
     render(
       <FakeContextProvider>
         <List>
-          <GroupsForm name='123' />
+          <GroupsForm />
         </List>
       </FakeContextProvider>,
     );
@@ -177,7 +177,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -197,7 +197,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -215,7 +215,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -251,7 +251,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -280,7 +280,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -309,7 +309,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -337,7 +337,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='123' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -356,7 +356,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='google/testGoogleGroup' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -370,7 +370,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='test-group' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
@@ -384,7 +384,7 @@ describe('<GroupsForm />', () => {
 
     render(
       <FakeContextProvider>
-        <GroupsForm name='test-group' />
+        <GroupsForm />
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form');
