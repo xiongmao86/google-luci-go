@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed75d3bc_bddd78b3",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-24T08:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c9f9156_913ac224",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 8
+      },
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521845f1_5522201c",
@@ -123,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61597de0_0642e5af",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-24T08:05:33Z",
+      "side": 1,
+      "message": "Removed this `maxVersionUnix`. I originally planned to make the token expire after 50 minutes, as I suppose there is little incentive for user to stay in a particular page. But it makes thing more complicated. From observation, these groups are relatively stable, the pseudo pagiantion should be fine.",
+      "parentUuid": "521845f1_5522201c",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 16
+      },
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f45cc35_6fbe69c9",
@@ -160,6 +208,30 @@
           ]
         }
       ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9c493f_5fbc1900",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-24T08:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f45cc35_6fbe69c9",
+      "range": {
+        "startLine": 346,
+        "startChar": 25,
+        "endLine": 346,
+        "endChar": 36
+      },
       "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +297,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354f9847_654fbc8d",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-24T08:05:33Z",
+      "side": 1,
+      "message": "Done. Tested rename message name is backward compatible as it is not used in google.protobuf.Any.",
+      "parentUuid": "8b8be55d_3a79442b",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 95
+      },
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "011b3047_994b1810",
@@ -262,6 +358,30 @@
           ]
         }
       ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7d324e_bf7194ae",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-24T08:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "011b3047_994b1810",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 23
+      },
       "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -313,6 +433,30 @@
           ]
         }
       ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5dc0a7_f8a829fa",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-24T08:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583acf77_b804fb7f",
+      "range": {
+        "startLine": 126,
+        "startChar": 24,
+        "endLine": 126,
+        "endChar": 25
+      },
       "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
