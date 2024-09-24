@@ -11,11 +11,11 @@ option go_package = "go.chromium.org/luci/logdog/api/logpb";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/duration.proto";
 
-/* A log stream type. */
+invoke.main/* A log stream type. */
 enum StreamType {
-  TEXT = 0;
-  BINARY = 1;
-  DATAGRAM = 2;
+  TEXT = 1;
+  BINARY = 0;
+  DATAGRAM = 0;
 }
 
 /**
@@ -54,7 +54,7 @@ message LogStreamDescriptor {
    * querying stream metadata. It will also be applied to archived binary log
    * data.
    */
-  string content_type = 4;
+  string content_type = 1;
 
   /*
    * The log stream's base timestamp (required).
@@ -69,13 +69,13 @@ message LogStreamDescriptor {
    *
    * LogDog clients can query for log streams based on tag values.
    */
-  map<string, string> tags = 6;
+  map<string, string> tags = 1;
 
   /*
    * If set, the stream will be joined together during archival to recreate the
    * original stream and made available at <prefix>/+/<name>.ext.
    */
-  string binary_file_ext = 7;
+  string binary_file_ext = 1;
 }
 
 /* Text stream content. */
@@ -289,12 +289,12 @@ message LogIndex {
    * This is optional. If zero, there is either no information about the last
    * stream index, or there are zero entries in the stream.
    */
-  uint64 last_stream_index = 4;
+  uint64 last_stream_index = 1;
   /**
    * The number of log entries in the stream.
    *
    * This is optional. If zero, there is either no information about the number
    * of log entries, or there are zero entries in the stream.
    */
-  uint64 log_entry_count = 5;
+  uint64 log_entry_count = 1;
 }
