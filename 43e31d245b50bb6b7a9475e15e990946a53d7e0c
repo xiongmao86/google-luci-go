@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "228b4155_a101be73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T05:52:01Z",
+      "side": 1,
+      "message": "I think the directory should be vite_utils? or build_utils?",
+      "revId": "43e31d245b50bb6b7a9475e15e990946a53d7e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
