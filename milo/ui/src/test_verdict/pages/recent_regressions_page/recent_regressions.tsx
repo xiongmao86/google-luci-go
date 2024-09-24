@@ -12,22 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { LoadingButton } from '@mui/lab';
 import { Box, CircularProgress } from '@mui/material';
-import { useQuery } from '@tanstack/react-query';
-import { DateTime } from 'luxon';
-import { useCallback, useRef } from 'react';
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { useCallback, useMemo } from 'react';
 
 import { useChangepointsClient } from '@/analysis/hooks/prpc_clients';
 import { OutputChangepointGroupSummary } from '@/analysis/types';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
   ChangepointPredicate,
-  QueryChangepointGroupSummariesRequest,
+  QueryGroupSummariesRequest,
 } from '@/proto/go.chromium.org/luci/analysis/proto/v1/changepoints.pb';
 import { getRegressionDetailsURLPath } from '@/test_verdict/tools/url_utils';
 
 import { RegressionFilters } from './regression_filters';
-import { getWeek, RegressionPager } from './regression_pager';
 import { RegressionTable } from './regression_table';
 
 function getPredicate(searchParams: URLSearchParams) {
@@ -57,23 +56,37 @@ export interface RecentRegressionsProps {
 export function RecentRegressions({ project }: RecentRegressionsProps) {
   const [searchParams, setSearchParams] = useSyncedSearchParams();
   const predicate = getPredicate(searchParams);
-  const now = useRef(DateTime.now());
-  const week = getWeek(searchParams, now.current);
   const client = useChangepointsClient();
-  const { data, isLoading, isError, error } = useQuery(
-    client.QueryChangepointGroupSummaries.query(
-      QueryChangepointGroupSummariesRequest.fromPartial({
+  const {
+    data,
+    isLoading,
+    error,
+    isError,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    ...client.QueryGroupSummaries.queryPaged(
+      QueryGroupSummariesRequest.fromPartial({
         project,
         predicate,
-        beginOfWeek: week.toISO(),
       }),
     ),
-  );
+    // Don't auto-refresh to avoid inconsistency in pagiantion.
+    // Requests that don’t include a pagination token will always retrieve the most recent data.
+    // However, additional pages are fetched based on the version of the data at the time the
+    // first page was retrieved, effectively "pinning" the table to that version.
+    // TODO(beining@): Use a warning to prompt user to refresh manually if latest data is wanted.
+    staleTime: Infinity,
+  });
 
   if (isError) {
     throw error;
   }
-
+  const groups = useMemo(
+    () => data?.pages.flatMap((p) => p.groupSummaries) || [],
+    [data],
+  );
   const getDetailsUrlPath = useCallback(
     (group: OutputChangepointGroupSummary) =>
       getRegressionDetailsURLPath({
@@ -96,18 +109,29 @@ export function RecentRegressions({ project }: RecentRegressionsProps) {
           onPredicateUpdate={(p) => setSearchParams(predicateUpdater(p))}
         />
       </Box>
-      <RegressionPager now={now.current} />
       {isLoading ? (
         <Box display="flex" justifyContent="center" alignItems="center">
           <CircularProgress />
         </Box>
       ) : (
-        <RegressionTable
-          regressions={
-            data.groupSummaries as readonly OutputChangepointGroupSummary[]
-          }
-          getDetailsUrlPath={getDetailsUrlPath}
-        />
+        <>
+          <RegressionTable
+            regressions={groups as readonly OutputChangepointGroupSummary[]}
+            getDetailsUrlPath={getDetailsUrlPath}
+          />
+          {/* Pagination token from QueryGroupSummaries expires after 50 minutes, so we should not set it in the URL. */}
+          {hasNextPage && (
+            <LoadingButton
+              sx={{ margin: '10px' }}
+              size="small"
+              onClick={() => fetchNextPage()}
+              variant="outlined"
+              loading={isFetchingNextPage}
+            >
+              Load more
+            </LoadingButton>
+          )}
+        </>
       )}
     </>
   );

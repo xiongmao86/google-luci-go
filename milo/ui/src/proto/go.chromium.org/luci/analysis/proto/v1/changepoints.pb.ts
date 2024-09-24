@@ -34,6 +34,18 @@ export interface QueryChangepointGroupSummariesRequest {
   readonly beginOfWeek: string | undefined;
 }
 
+export interface QueryGroupSummariesRequest {
+  /** The LUCI project. Mandatory field. */
+  readonly project: string;
+  /**
+   * A filter to be applied to each changepoint in the groups.
+   * If all changepoints in a group are filtered out, this group will not be returned.
+   */
+  readonly predicate: ChangepointPredicate | undefined;
+  readonly pageSize: number;
+  readonly pageToken: string;
+}
+
 /** Represent a function Changepoint -> bool */
 export interface ChangepointPredicate {
   /** The test id of this changepoint matches this prefix. */
@@ -50,6 +62,12 @@ export interface ChangepointPredicate {
 export interface QueryChangepointGroupSummariesResponse {
   /** A list of changepoint group summaries. */
   readonly groupSummaries: readonly ChangepointGroupSummary[];
+}
+
+export interface QueryGroupSummariesResponse {
+  /** A list of changepoint group summaries. */
+  readonly groupSummaries: readonly ChangepointGroupSummary[];
+  readonly nextPageToken: string;
 }
 
 /** Represent the summary of a changepoint group. */
@@ -292,6 +310,112 @@ export const QueryChangepointGroupSummariesRequest = {
   },
 };
 
+function createBaseQueryGroupSummariesRequest(): QueryGroupSummariesRequest {
+  return { project: "", predicate: undefined, pageSize: 0, pageToken: "" };
+}
+
+export const QueryGroupSummariesRequest = {
+  encode(message: QueryGroupSummariesRequest, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    if (message.project !== "") {
+      writer.uint32(10).string(message.project);
+    }
+    if (message.predicate !== undefined) {
+      ChangepointPredicate.encode(message.predicate, writer.uint32(18).fork()).ldelim();
+    }
+    if (message.pageSize !== 0) {
+      writer.uint32(24).int32(message.pageSize);
+    }
+    if (message.pageToken !== "") {
+      writer.uint32(34).string(message.pageToken);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupSummariesRequest {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryGroupSummariesRequest() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.project = reader.string();
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.predicate = ChangepointPredicate.decode(reader, reader.uint32());
+          continue;
+        case 3:
+          if (tag !== 24) {
+            break;
+          }
+
+          message.pageSize = reader.int32();
+          continue;
+        case 4:
+          if (tag !== 34) {
+            break;
+          }
+
+          message.pageToken = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryGroupSummariesRequest {
+    return {
+      project: isSet(object.project) ? globalThis.String(object.project) : "",
+      predicate: isSet(object.predicate) ? ChangepointPredicate.fromJSON(object.predicate) : undefined,
+      pageSize: isSet(object.pageSize) ? globalThis.Number(object.pageSize) : 0,
+      pageToken: isSet(object.pageToken) ? globalThis.String(object.pageToken) : "",
+    };
+  },
+
+  toJSON(message: QueryGroupSummariesRequest): unknown {
+    const obj: any = {};
+    if (message.project !== "") {
+      obj.project = message.project;
+    }
+    if (message.predicate !== undefined) {
+      obj.predicate = ChangepointPredicate.toJSON(message.predicate);
+    }
+    if (message.pageSize !== 0) {
+      obj.pageSize = Math.round(message.pageSize);
+    }
+    if (message.pageToken !== "") {
+      obj.pageToken = message.pageToken;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<QueryGroupSummariesRequest>): QueryGroupSummariesRequest {
+    return QueryGroupSummariesRequest.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<QueryGroupSummariesRequest>): QueryGroupSummariesRequest {
+    const message = createBaseQueryGroupSummariesRequest() as any;
+    message.project = object.project ?? "";
+    message.predicate = (object.predicate !== undefined && object.predicate !== null)
+      ? ChangepointPredicate.fromPartial(object.predicate)
+      : undefined;
+    message.pageSize = object.pageSize ?? 0;
+    message.pageToken = object.pageToken ?? "";
+    return message;
+  },
+};
+
 function createBaseChangepointPredicate(): ChangepointPredicate {
   return { testIdPrefix: "", unexpectedVerdictRateChangeRange: undefined };
 }
@@ -428,6 +552,82 @@ export const QueryChangepointGroupSummariesResponse = {
   fromPartial(object: DeepPartial<QueryChangepointGroupSummariesResponse>): QueryChangepointGroupSummariesResponse {
     const message = createBaseQueryChangepointGroupSummariesResponse() as any;
     message.groupSummaries = object.groupSummaries?.map((e) => ChangepointGroupSummary.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseQueryGroupSummariesResponse(): QueryGroupSummariesResponse {
+  return { groupSummaries: [], nextPageToken: "" };
+}
+
+export const QueryGroupSummariesResponse = {
+  encode(message: QueryGroupSummariesResponse, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
+    for (const v of message.groupSummaries) {
+      ChangepointGroupSummary.encode(v!, writer.uint32(10).fork()).ldelim();
+    }
+    if (message.nextPageToken !== "") {
+      writer.uint32(18).string(message.nextPageToken);
+    }
+    return writer;
+  },
+
+  decode(input: _m0.Reader | Uint8Array, length?: number): QueryGroupSummariesResponse {
+    const reader = input instanceof _m0.Reader ? input : _m0.Reader.create(input);
+    let end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseQueryGroupSummariesResponse() as any;
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1:
+          if (tag !== 10) {
+            break;
+          }
+
+          message.groupSummaries.push(ChangepointGroupSummary.decode(reader, reader.uint32()));
+          continue;
+        case 2:
+          if (tag !== 18) {
+            break;
+          }
+
+          message.nextPageToken = reader.string();
+          continue;
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skipType(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): QueryGroupSummariesResponse {
+    return {
+      groupSummaries: globalThis.Array.isArray(object?.groupSummaries)
+        ? object.groupSummaries.map((e: any) => ChangepointGroupSummary.fromJSON(e))
+        : [],
+      nextPageToken: isSet(object.nextPageToken) ? globalThis.String(object.nextPageToken) : "",
+    };
+  },
+
+  toJSON(message: QueryGroupSummariesResponse): unknown {
+    const obj: any = {};
+    if (message.groupSummaries?.length) {
+      obj.groupSummaries = message.groupSummaries.map((e) => ChangepointGroupSummary.toJSON(e));
+    }
+    if (message.nextPageToken !== "") {
+      obj.nextPageToken = message.nextPageToken;
+    }
+    return obj;
+  },
+
+  create(base?: DeepPartial<QueryGroupSummariesResponse>): QueryGroupSummariesResponse {
+    return QueryGroupSummariesResponse.fromPartial(base ?? {});
+  },
+  fromPartial(object: DeepPartial<QueryGroupSummariesResponse>): QueryGroupSummariesResponse {
+    const message = createBaseQueryGroupSummariesResponse() as any;
+    message.groupSummaries = object.groupSummaries?.map((e) => ChangepointGroupSummary.fromPartial(e)) || [];
+    message.nextPageToken = object.nextPageToken ?? "";
     return message;
   },
 };
@@ -1483,6 +1683,7 @@ export interface Changepoints {
   QueryChangepointGroupSummaries(
     request: QueryChangepointGroupSummariesRequest,
   ): Promise<QueryChangepointGroupSummariesResponse>;
+  QueryGroupSummaries(request: QueryGroupSummariesRequest): Promise<QueryGroupSummariesResponse>;
   /**
    * Query the changepoints in a particular group.
    * TODO: Implement pagination, currently just return at most 1000 changepoints.
@@ -1499,6 +1700,7 @@ export class ChangepointsClientImpl implements Changepoints {
     this.service = opts?.service || ChangepointsServiceName;
     this.rpc = rpc;
     this.QueryChangepointGroupSummaries = this.QueryChangepointGroupSummaries.bind(this);
+    this.QueryGroupSummaries = this.QueryGroupSummaries.bind(this);
     this.QueryChangepointsInGroup = this.QueryChangepointsInGroup.bind(this);
   }
   QueryChangepointGroupSummaries(
@@ -1507,6 +1709,12 @@ export class ChangepointsClientImpl implements Changepoints {
     const data = QueryChangepointGroupSummariesRequest.toJSON(request);
     const promise = this.rpc.request(this.service, "QueryChangepointGroupSummaries", data);
     return promise.then((data) => QueryChangepointGroupSummariesResponse.fromJSON(data));
+  }
+
+  QueryGroupSummaries(request: QueryGroupSummariesRequest): Promise<QueryGroupSummariesResponse> {
+    const data = QueryGroupSummariesRequest.toJSON(request);
+    const promise = this.rpc.request(this.service, "QueryGroupSummaries", data);
+    return promise.then((data) => QueryGroupSummariesResponse.fromJSON(data));
   }
 
   QueryChangepointsInGroup(request: QueryChangepointsInGroupRequest): Promise<QueryChangepointsInGroupResponse> {
