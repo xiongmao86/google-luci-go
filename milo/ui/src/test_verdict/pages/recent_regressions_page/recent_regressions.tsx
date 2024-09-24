@@ -12,17 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { LoadingButton } from '@mui/lab';
 import { Box, CircularProgress } from '@mui/material';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { DateTime } from 'luxon';
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useMemo } from 'react';
 
 import { useChangepointsClient } from '@/analysis/hooks/prpc_clients';
 import { OutputChangepointGroupSummary } from '@/analysis/types';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import {
   ChangepointPredicate,
-  QueryChangepointGroupSummariesRequest,
+  QueryGroupSummariesRequest,
 } from '@/proto/go.chromium.org/luci/analysis/proto/v1/changepoints.pb';
 import { getRegressionDetailsURLPath } from '@/test_verdict/tools/url_utils';
 
@@ -60,20 +61,32 @@ export function RecentRegressions({ project }: RecentRegressionsProps) {
   const now = useRef(DateTime.now());
   const week = getWeek(searchParams, now.current);
   const client = useChangepointsClient();
-  const { data, isLoading, isError, error } = useQuery(
-    client.QueryChangepointGroupSummaries.query(
-      QueryChangepointGroupSummariesRequest.fromPartial({
+  const {
+    data,
+    isLoading,
+    error,
+    isError,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    ...client.QueryGroupSummaries.queryPaged(
+      QueryGroupSummariesRequest.fromPartial({
         project,
         predicate,
-        beginOfWeek: week.toISO(),
+        // beginOfWeek: week.toISO(),
       }),
     ),
-  );
+    staleTime: Infinity,
+  });
 
   if (isError) {
     throw error;
   }
-
+  const groups = useMemo(
+    () => data?.pages.flatMap((p) => p.groupSummaries) || [],
+    [data],
+  );
   const getDetailsUrlPath = useCallback(
     (group: OutputChangepointGroupSummary) =>
       getRegressionDetailsURLPath({
@@ -96,18 +109,27 @@ export function RecentRegressions({ project }: RecentRegressionsProps) {
           onPredicateUpdate={(p) => setSearchParams(predicateUpdater(p))}
         />
       </Box>
-      <RegressionPager now={now.current} />
+      {/* <RegressionPager now={now.current} /> */}
       {isLoading ? (
         <Box display="flex" justifyContent="center" alignItems="center">
           <CircularProgress />
         </Box>
       ) : (
-        <RegressionTable
-          regressions={
-            data.groupSummaries as readonly OutputChangepointGroupSummary[]
-          }
-          getDetailsUrlPath={getDetailsUrlPath}
-        />
+        <>
+          <RegressionTable
+            regressions={groups as readonly OutputChangepointGroupSummary[]}
+            getDetailsUrlPath={getDetailsUrlPath}
+          />
+          {hasNextPage && (
+            <LoadingButton
+              onClick={() => fetchNextPage()}
+              variant="outlined"
+              loading={isFetchingNextPage}
+            >
+              Load more
+            </LoadingButton>
+          )}
+        </>
       )}
     </>
   );
