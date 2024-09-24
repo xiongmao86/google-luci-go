@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ae547e_71287996",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T02:04:00Z",
+      "side": 1,
+      "message": "I split out the root_sw.js build step. It uses rollup directly.\n\nI need to split it out because vite won\u0027t let me place a build output outside of `dist/ui`.\n\nOr if I used `dist/` as the output directory, vite won\u0027t let me move index.html to `dist/ui/index.html`.\n\nAdded some comments in the rollup config.",
+      "parentUuid": "553be978_5349e381",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd074227_0850e83f",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-24T00:21:27Z",
       "side": 1,
       "message": "can you add a link to the specific feature here? perhaps a caniuse link so that we can reference this in the future and remove it when the feature is better supported.",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27774785_9dcf68be",
+        "filename": "milo/ui/rollup.config.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T02:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd074227_0850e83f",
       "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e222e204_db141e22",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T02:04:00Z",
+      "side": 1,
+      "message": "This is intentionally designed such that we can put `root_sw.js` at `dist/root_sw.js` and other UI assets at `dist/ui/*`.\n\n`root_sw.js` needs to be served without the `/ui` prefix.\nall other assets will need the `/ui` prefix.\n\nThis makes the output structure closely align with how those files are served.\nWhich makes it easier to spin up a local server that matches the AppEngine.\n\nAdded some comments to explain this.",
+      "parentUuid": "44250ac4_ad2e75ea",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bddf048_3110fdd4",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-09-24T00:21:27Z",
       "side": 1,
       "message": "tiny nit: `in local development`",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c8ace1_985439c5",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T02:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bddf048_3110fdd4",
       "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
