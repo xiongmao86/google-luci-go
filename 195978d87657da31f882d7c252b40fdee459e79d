@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea25aab1_9856b80d",
+        "filename": "gae/service/datastore/errors.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T23:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38adf24c_2ae56321",
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa9a8767_79635dac",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a181558_83f0cfed",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T23:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa9a8767_79635dac",
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a0d53cc_60b7169c",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-09-24T22:34:43Z",
       "side": 1,
       "message": "Add `Deprecated - Use GetAllWithLimit instead. If the database happens to have many entities which match `q`, GetAll can easily exhaust the available memory before returning, leading to an OOM error. If you use GetAllWithLimit you can pick an \u0027impossible\u0027 limit, which will still be safer by default than GetAll.`.",
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0315584e_1293cd89",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T23:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a0d53cc_60b7169c",
       "revId": "195978d87657da31f882d7c252b40fdee459e79d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5fed87_c619902a",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T23:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "324d56ec_7582c298",
+      "range": {
+        "startLine": 706,
+        "startChar": 29,
+        "endLine": 706,
+        "endChar": 69
+      },
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c438ee23_62be88ac",
@@ -105,6 +183,30 @@
       "writtenOn": "2024-09-24T22:34:43Z",
       "side": 1,
       "message": "Should be documented as ErrLimitExceeded",
+      "range": {
+        "startLine": 707,
+        "startChar": 56,
+        "endLine": 707,
+        "endChar": 64
+      },
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a167e427_7df453b5",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T23:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c438ee23_62be88ac",
       "range": {
         "startLine": 707,
         "startChar": 56,
