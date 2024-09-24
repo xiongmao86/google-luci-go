@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac549ed_13e52dcc",
+        "filename": "milo/ui/dev_utils/preview_server.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T03:37:51Z",
+      "side": 1,
+      "message": "This is just to quote the string. Similar to `%q` in golang string template.",
+      "parentUuid": "09def94e_0d61ad76",
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24a86826_c5141b66",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e76ae5e_bce552f0",
+        "filename": "milo/ui/dev_utils/preview_server.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T03:37:51Z",
+      "side": 1,
+      "message": "Actually, we don\u0027t need this. We can just let the request hit the staging server.\nRemoved.",
+      "parentUuid": "24a86826_c5141b66",
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6126d82_82bc30d2",
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb6450d_db680811",
+        "filename": "milo/ui/dev_utils/preview_server.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T03:37:51Z",
+      "side": 1,
+      "message": "Yes for now.\nIt can serve other files too if we have them in the future.\nAdded root_sw.js as an example.",
+      "parentUuid": "a6126d82_82bc30d2",
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f1d6faf_6ab5a6d1",
@@ -83,6 +137,24 @@
       "writtenOn": "2024-09-24T02:54:36Z",
       "side": 1,
       "message": "tiny nit: \u0027should not\u0027",
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2977b007_9023cf38",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1d6faf_6ab5a6d1",
       "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
