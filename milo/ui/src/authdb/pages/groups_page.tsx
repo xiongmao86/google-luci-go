@@ -25,14 +25,17 @@ import { GroupsList } from '@/authdb/components/groups_list';
 import { GroupsListElement } from '@/authdb/components/groups_list';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
+import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
 export function GroupsPage() {
-  const [selectedGroup, setSelectedGroup] = useState<string>('');
   const [showCreateForm, setShowCreateForm] = useState<boolean>();
   const listRef = createRef<GroupsListElement>();
+  const [searchParams, setSearchParams] = useSyncedSearchParams();
 
   const selectionChanged = (name: string) => {
-    setSelectedGroup(name);
+    const searchParams = new URLSearchParams();
+    searchParams.set('name', name);
+    setSearchParams(searchParams);
   };
 
   const onDeletedGroup = () => {
@@ -52,6 +55,7 @@ export function GroupsPage() {
             ref={listRef}
             selectionChanged={selectionChanged}
             createFormSelected={(selected) => setShowCreateForm(selected)}
+            selected={searchParams.get('name') || ''}
           />
         </Grid>
         <Grid
@@ -65,10 +69,10 @@ export function GroupsPage() {
               <GroupsFormNew />
             ) : (
               <>
-                {selectedGroup && (
+                {searchParams && (
                   <GroupsForm
-                    key={selectedGroup}
-                    name={selectedGroup}
+                    key={searchParams.get('name')}
+                    name={searchParams.get('name') || ''}
                     onDelete={onDeletedGroup}
                   />
                 )}
