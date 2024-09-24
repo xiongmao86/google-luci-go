@@ -221,7 +221,6 @@ func main() {
 			"/swarming.v2.Bots/DeleteBot":             devAPIAccessGroup,
 			"/swarming.v2.Bots/TerminateBot":          devAPIAccessGroup,
 			"/swarming.v2.Tasks/NewTask":              devAPIAccessGroup,
-			"/swarming.v2.Tasks/CancelTasks":          devAPIAccessGroup,
 			"/buildbucket.v2.TaskBackend/RunTask":     devAPIAccessGroup,
 			"/buildbucket.v2.TaskBackend/CancelTasks": devAPIAccessGroup,
 
@@ -233,6 +232,7 @@ func main() {
 			"/swarming.v2.Bots/ListBots":                  rpcacl.All,
 			"/swarming.v2.Bots/ListBotTasks":              rpcacl.All,
 			"/swarming.v2.Tasks/CancelTask":               rpcacl.All,
+			"/swarming.v2.Tasks/CancelTasks":              rpcacl.All,
 			"/swarming.v2.Tasks/GetResult":                rpcacl.All,
 			"/swarming.v2.Tasks/BatchGetResult":           rpcacl.All,
 			"/swarming.v2.Tasks/GetRequest":               rpcacl.All,
