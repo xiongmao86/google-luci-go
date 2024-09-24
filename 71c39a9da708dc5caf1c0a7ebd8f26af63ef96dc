@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "455b2130_eb882230",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-24T00:21:36Z",
+      "side": 1,
+      "message": "I cannot make the entire UI offline in a single CL.  The goal here is to commit the in-progress work so that it can continue to be worked on by myself and anyone else who wants to contribute.  The goal is not demonstration, but to enable a normal development process for this view.\n\nThis is a separate view because we need the existing UI to keep working until this one can replace it (which cannot be before the backend is implemented).\n\nThe code here should be as good as a production page - please point out any areas where that is not the case.",
+      "parentUuid": "8bcccff6_79e4fa20",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b6bc282_17f4c7ec",
         "filename": "milo/ui/src/common/components/html_tooltip.tsx",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-23T21:56:04Z",
       "side": 1,
       "message": "Is this to optimize rendering performance?\nHave you bench marked this?\n\nBecause `children` is moved to another place in the virtual DOM, I suspect this:\n1. may require a re-render of the virtual DOM nodes.\n2. may require a re-render of the real DOM nodes.\n3. may cause children to lose their internal states.\n\nBut I haven\u0027t tested any of the above so I could be wrong.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68523397_120bd7a9",
+        "filename": "milo/ui/src/common/components/html_tooltip.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-24T00:21:36Z",
+      "side": 1,
+      "message": "Loading the sparklines was unbearably slow before this change.  With 100 sparklines on the screen (~1100 tooltips), Rendering was taking 1 minute+.  With this change rendering is less than 3 seconds.\n\nIf it causes the problems you list it may not be a viable approach, but we need something here, because the performance impact of a non-rendered tooltip is currently way too expensive.",
+      "parentUuid": "6b6bc282_17f4c7ec",
       "range": {
         "startLine": 18,
         "startChar": 13,
