@@ -57,6 +57,30 @@
       ],
       "revId": "4d7cfeb09496db90abd635d81dbe70789de54999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed03b9e7_41b3f126",
+        "filename": "swarming/server/tasks/cleanup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T00:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0a55aa_c48b466d",
+      "range": {
+        "startLine": 90,
+        "startChar": 49,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "4d7cfeb09496db90abd635d81dbe70789de54999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
