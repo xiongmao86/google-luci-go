@@ -16,6 +16,24 @@
       "message": "nit: to make it easier to type, can we use `test-e2e`? or just`e2e`",
       "revId": "faaf3e17b5f997db563bb4b93d785e93f01a1fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c12759_64a2a15f",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T03:37:58Z",
+      "side": 1,
+      "message": "Good idea. That\u0027s a much better name.",
+      "parentUuid": "f7531ddc_a2f36f19",
+      "revId": "faaf3e17b5f997db563bb4b93d785e93f01a1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
