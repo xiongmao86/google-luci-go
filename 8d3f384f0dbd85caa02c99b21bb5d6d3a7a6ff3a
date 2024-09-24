@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f207857_05fa1948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-24T06:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d6f752_02ffc39e",
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff3bd5f_bb94ccf1",
@@ -248,6 +266,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8652ff0_cf96cb10",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-24T06:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0914838e_35f10fc3",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae97388a_8ecfb555",
@@ -404,6 +446,30 @@
       "side": 1,
       "message": "It could be `/auth/groups` instead if you think that\u0027s better. I was imagining having an \u0027Admin\u0027 section in the side panel, and having the URL structure match that structure. Maybe we should bikeshed what the UI looks like at the same time so we can have a sensible hierarchy in both places.",
       "parentUuid": "1269770a_f8154542",
+      "range": {
+        "startLine": 291,
+        "startChar": 15,
+        "endLine": 291,
+        "endChar": 20
+      },
+      "revId": "8d3f384f0dbd85caa02c99b21bb5d6d3a7a6ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a1cf44_a795c18a",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-24T06:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503f2881_4830c77e",
       "range": {
         "startLine": 291,
         "startChar": 15,
