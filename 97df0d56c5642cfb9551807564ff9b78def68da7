@@ -16,6 +16,24 @@
       "message": "do we need this comma?",
       "revId": "97df0d56c5642cfb9551807564ff9b78def68da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7108012_40c3a051",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_snippet_row.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-09-24T05:10:45Z",
+      "side": 1,
+      "message": "No, not needed. fixed.",
+      "parentUuid": "0c6dbb36_c62ec171",
+      "revId": "97df0d56c5642cfb9551807564ff9b78def68da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
