@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7531ddc_a2f36f19",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T03:06:15Z",
+      "side": 1,
+      "message": "nit: to make it easier to type, can we use `test-e2e`? or just`e2e`",
+      "revId": "faaf3e17b5f997db563bb4b93d785e93f01a1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
