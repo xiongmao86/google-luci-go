@@ -16,6 +16,24 @@
       "message": "nit: maybe \"Vite doesn\u0027t support placing index.html ...\"",
       "revId": "e06cec00d87d7e107afe125189d209e05fc0cd72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203f083d_efaa518a",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T03:23:08Z",
+      "side": 1,
+      "message": "Technically, we can. It\u0027s just that a bunch of things either don\u0027t work or need non-trivial workarounds.\n\nLeaving this as is.",
+      "parentUuid": "dcb113a1_e999a363",
+      "revId": "e06cec00d87d7e107afe125189d209e05fc0cd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
