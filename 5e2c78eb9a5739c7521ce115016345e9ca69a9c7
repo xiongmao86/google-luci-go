@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8323659f_2f296b53",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T21:13:15Z",
+      "side": 1,
+      "message": "what about that one?",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 34
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8806a7d9_a9a4bb2e",
+        "filename": "swarming/server/rpcs/taskbackend_cancel_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T21:13:15Z",
+      "side": 1,
+      "message": "`for _, bt :\u003d range buildTasks`",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84b97ef_519dd690",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T21:13:15Z",
+      "side": 1,
+      "message": "`for _, bt :\u003d range buildTasks`",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5f62e8_1d8a236e",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T21:13:15Z",
+      "side": 1,
+      "message": "please wrap comment lines to be under 80 chars",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 104
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049235e2_a8920f9f",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T21:13:15Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a41a41d_236e7295",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T21:13:15Z",
+      "side": 1,
+      "message": "please make multiline, giant lines are hard to read e.g.\n\n```\n\u0026buildTask{\n\terr: status.Errorf(codes.InvalidArgument, \n\t\t\"wrong buildbucket target %s, while expecting %s\", \n\t\ttaskID.GetTarget(), srv.BuildbucketTarget,\n\t),\n}\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 161
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c9a56b_25b44a93",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-24T21:13:15Z",
+      "side": 1,
+      "message": "nit:\n\n```\nresultSummaries \u003d append(resultSummaries, \u0026model.TaskResultSummary{\n  Key: model.TaskResultSummaryKey(ctx, reqKey),\n})\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 115
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
