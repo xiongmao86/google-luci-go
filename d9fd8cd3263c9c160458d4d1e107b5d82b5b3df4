@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09def94e_0d61ad76",
+        "filename": "milo/ui/dev_utils/preview_server.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T02:54:36Z",
+      "side": 1,
+      "message": "why does the file name need to be stringified?",
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a86826_c5141b66",
+        "filename": "milo/ui/dev_utils/preview_server.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T02:54:36Z",
+      "side": 1,
+      "message": "does this just add a slash because it doesn\u0027t work locally? can we document this?",
+      "fixSuggestions": [
+        {
+          "fixId": "1e83a998_dccc9e79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/dev_utils/preview_server.ts",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "        // Add a slash to the URL so that the browser will load the index page.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6126d82_82bc30d2",
+        "filename": "milo/ui/dev_utils/preview_server.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T02:54:36Z",
+      "side": 1,
+      "message": "is this only to serve the service workers? if so please document this.",
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1d6faf_6ab5a6d1",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T02:54:36Z",
+      "side": 1,
+      "message": "tiny nit: \u0027should not\u0027",
+      "revId": "d9fd8cd3263c9c160458d4d1e107b5d82b5b3df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
