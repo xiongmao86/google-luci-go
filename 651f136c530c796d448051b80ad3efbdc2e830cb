@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9f9156_913ac224",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-24T05:33:17Z",
+      "side": 1,
+      "message": "nit: pick one of Mean, Median or Mode (Average is ambiguous)",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "714d353b_8dd03292",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/bqclient.go",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "\tMean                    float64\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/bqclient.go",
+              "range": {
+                "startLine": 355,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tavg(` + name + `) as Mean\n"
+            }
+          ]
+        }
+      ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521845f1_5522201c",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-24T05:33:17Z",
+      "side": 1,
+      "message": "What you are doing here is technically correct, in that it permits iteration over a stable set of data. However, my expectation is that it will lead to some people getting no results/an error when they switch back to a page after an hour and being perplexed.\n\nEither we should make the frontend smarter or I\u0027d suggest just dropping this and allowing the page tearing to occur, it is usually reasonably benign (we do the same in QueryTestVariants for example).",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "35de4c15_ae5990ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/bqclient.go",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "func parseReadChangepointGroupSummariesPageToken(ctx context.Context, pageToken string) (maxVersionUnix, afterStartHourUnix int, afterTestID, afterVariantHash, afterRefHash string, afterNominalStartPosition int64, err error) {\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/bqclient.go",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 322,
+                "endChar": 0
+              },
+              "replacement": "\tvar maxVersionUnix, afterStartHourUnix int64\n\tvar afterNominalStartPosition int\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/bqclient.go",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "\tmaxVersionUnix \u003d time.Now().Unix()\n"
+            },
+            {
+              "path": "analysis/internal/changepoints/bqclient.go",
+              "range": {
+                "startLine": 465,
+                "startChar": 0,
+                "endLine": 466,
+                "endChar": 0
+              },
+              "replacement": "\t\tnextPageToken \u003d pagination.Token(fmt.Sprint(maxVersionUnix), fmt.Sprint(lastCanonicalChangepoint.StartHour.Unix()), lastCanonicalChangepoint.TestID, lastCanonicalChangepoint.VariantHash, lastCanonicalChangepoint.RefHash, fmt.Sprint(int64(lastCanonicalChangepoint.NominalStartPosition)))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8be55d_3a79442b",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-24T05:33:17Z",
+      "side": 1,
+      "message": "generally we would name this:\n\n```\nQueryGroupSummaries(QueryChangepointGroupSummariesRequest) returns (QueryChangepointGroupSummariesResponse) {};\n```\n\nI.E. Changepoint in the name of the request/response protos (as they live in the top-level namespace and we wish to avoid naming conflicts) but not in the method as it lives inside the namespace of service Changepoints.\n\nI believe the old method is only used from the UI, maybe rename the old messages QueryChangepointGroupSummariesRequestLegacy and QueryChangepointGroupSummariesResponseLegacy and we can delete them soon enough?\n\nIIRC, renaming proto types is does not cause any binary compatibility issues only compile failures and if is the type is used in a go/proto3#any then it may fail to deserialise.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 95
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f02088d_47a7cbf2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/changepoints.proto",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  rpc QueryChangepointGroupSummaries(QueryChangepointGroupSummariesRequest) returns (\n    QueryChangepointGroupSummariesResponse) {};\n"
+            },
+            {
+              "path": "analysis/proto/v1/changepoints.proto",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "analysis/proto/v1/changepoints.proto",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "message QueryChangepointGroupSummariesResponse {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583acf77_b804fb7f",
+        "filename": "analysis/rpc/changepoints.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-24T05:33:17Z",
+      "side": 1,
+      "message": "rename to match request type assuming that is renamed",
+      "range": {
+        "startLine": 126,
+        "startChar": 24,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0138e060_1fe56b51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/rpc/changepoints.go",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d validateQueryChangepointGroupSummariesRequest(request); err !\u003d nil {\n"
+            },
+            {
+              "path": "analysis/rpc/changepoints.go",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 392,
+                "endChar": 0
+              },
+              "replacement": "func validateQueryChangepointGroupSummariesRequest(req *pb.QueryGroupSummariesRequest) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
