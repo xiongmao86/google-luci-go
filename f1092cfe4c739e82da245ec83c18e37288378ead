@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553be978_5349e381",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T00:21:27Z",
+      "side": 1,
+      "message": "Q: why do we need to run rollup before vite build?",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd074227_0850e83f",
+        "filename": "milo/ui/rollup.config.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T00:21:27Z",
+      "side": 1,
+      "message": "can you add a link to the specific feature here? perhaps a caniuse link so that we can reference this in the future and remove it when the feature is better supported.",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44250ac4_ad2e75ea",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T00:21:27Z",
+      "side": 1,
+      "message": "perhaps just dist?",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bddf048_3110fdd4",
+        "filename": "milo/ui/vite.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-24T00:21:27Z",
+      "side": 1,
+      "message": "tiny nit: `in local development`",
+      "revId": "f1092cfe4c739e82da245ec83c18e37288378ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
