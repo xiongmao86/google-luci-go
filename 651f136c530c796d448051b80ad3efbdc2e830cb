@@ -125,6 +125,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f45cc35_6fbe69c9",
+        "filename": "analysis/internal/changepoints/bqclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-24T05:35:03Z",
+      "side": 1,
+      "message": "can we make this a contains instead of a starts with?",
+      "range": {
+        "startLine": 346,
+        "startChar": 25,
+        "endLine": 346,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28200cc3_f76dfe1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/internal/changepoints/bqclient.go",
+              "range": {
+                "startLine": 346,
+                "startChar": 0,
+                "endLine": 347,
+                "endChar": 0
+              },
+              "replacement": "\t\ttestIDPrefixFilter \u003d \"(test_id LIKE @testIDPrefix || \u0027%\u0027)\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b8be55d_3a79442b",
         "filename": "analysis/proto/v1/changepoints.proto",
         "patchSetId": 5
@@ -176,6 +217,47 @@
                 "endChar": 0
               },
               "replacement": "message QueryChangepointGroupSummariesResponse {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "651f136c530c796d448051b80ad3efbdc2e830cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011b3047_994b1810",
+        "filename": "analysis/proto/v1/changepoints.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-24T05:35:03Z",
+      "side": 1,
+      "message": "can we make this a contains instead of a prefix? I think it will make it more useful...",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4842b8f_ff2cffd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "analysis/proto/v1/changepoints.proto",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  // The test id of this changepoint contains this substring.\n  string test_id_contains \u003d 1;\n"
             }
           ]
         }
