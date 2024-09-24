@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f6be87_cba8c4f6",
+        "filename": "gae/service/datastore/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T22:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cd011a_00b90a2a",
+      "revId": "4a92385f590ec1ebd2694f3a3d6fe237d5558dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63297313_e0c2c606",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-21T01:12:28Z",
       "side": 1,
       "message": "I do think we should remove this function entirely - can we instead introduce `RunBatch(query, limit int)` or such, mark GetAll as dangerous/deprecated, and then move callers to RunBatch instead?  This would also entirely remove the need for the new LimitError type.",
+      "revId": "4a92385f590ec1ebd2694f3a3d6fe237d5558dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f80eec_a12bc990",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T22:14:27Z",
+      "side": 1,
+      "message": "Introduced `GetAllWithLimit`.",
+      "parentUuid": "63297313_e0c2c606",
       "revId": "4a92385f590ec1ebd2694f3a3d6fe237d5558dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
