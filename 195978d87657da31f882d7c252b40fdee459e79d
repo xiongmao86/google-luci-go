@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80415d3_8d0e8c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-24T22:34:43Z",
+      "side": 1,
+      "message": "lg w/ comments",
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38adf24c_2ae56321",
+        "filename": "gae/service/datastore/errors.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-24T22:34:43Z",
+      "side": 1,
+      "message": "ErrLimitExceeded\n\n(Stop is special because it\u0027s a control-flowey thing)",
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9a8767_79635dac",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-24T22:34:43Z",
+      "side": 1,
+      "message": "doesn\u0027t need to be exported",
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0d53cc_60b7169c",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-24T22:34:43Z",
+      "side": 1,
+      "message": "Add `Deprecated - Use GetAllWithLimit instead. If the database happens to have many entities which match `q`, GetAll can easily exhaust the available memory before returning, leading to an OOM error. If you use GetAllWithLimit you can pick an \u0027impossible\u0027 limit, which will still be safer by default than GetAll.`.",
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "324d56ec_7582c298",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-24T22:34:43Z",
+      "side": 1,
+      "message": "This input is something which can be (incorrectly) calculated and passed in - My rubric is \u0027if you have to recompile to fix the error, you can panic, otherwise return an error\u0027.",
+      "range": {
+        "startLine": 706,
+        "startChar": 29,
+        "endLine": 706,
+        "endChar": 69
+      },
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c438ee23_62be88ac",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-24T22:34:43Z",
+      "side": 1,
+      "message": "Should be documented as ErrLimitExceeded",
+      "range": {
+        "startLine": 707,
+        "startChar": 56,
+        "endLine": 707,
+        "endChar": 64
+      },
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9247c34e_1d440d62",
+        "filename": "gae/service/datastore/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-24T22:34:43Z",
+      "side": 1,
+      "message": "nit: prefer That to Loosely in new code 😊",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
