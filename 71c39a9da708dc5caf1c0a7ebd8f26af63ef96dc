@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f8d0edf_47a80c15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "I see. It\u0027s too difficult to review everything.\nCould you point to me the files with significant changes?",
+      "parentUuid": "455b2130_eb882230",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b6bc282_17f4c7ec",
         "filename": "milo/ui/src/common/components/html_tooltip.tsx",
         "patchSetId": 1
@@ -182,6 +206,328 @@
         "startChar": 4,
         "endLine": 128,
         "endChar": 6
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339e8d66_9cf2f46f",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "this is unused. Is this intentional?",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 16
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45826144_abf24995",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "nit: use JSDoc",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881d8aa5_ab456a3e",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/bug_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8820f64_383dff34",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/bug_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "Not sure if this matters. But in theory, if the component is rerendered before the promise resolves, this will call the old `onClose` instance. This may or may not be an issue depending on how the parent component constructs the `onClose` callback.\n\nIt\u0027s probably better to just move this to L51\n```\nuseMutation({\n  ...,\n  onSettles: () \u003d\u003e onClose(),\n})\n```\n\n@mdraz@google.com may know more.",
+      "range": {
+        "startLine": 78,
+        "startChar": 46,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f1e2a3_1b5614fa",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/bug_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 96,
+        "startChar": 31,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9f13b7_2cbb2eb0",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/build_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "q: why use an absolute URL?\n\nAlso you can use `getBuildURLPath`.",
+      "range": {
+        "startLine": 165,
+        "startChar": 21,
+        "endLine": 165,
+        "endChar": 44
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01bd2c3_fc4d2ab0",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/build_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "nit: use JSDoc syntax.",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df4663f_4fede11e",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/prefill_filter_icon.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "A prefill filter icon ...",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 88
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7962c3_0aff8379",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/prefill_filter_icon.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "optional: since this is setting the URL search param, maybe just make it a link. Then users can copy it, open it in a new tab, etc.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d3c3a0_f5f35d57",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/test_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "nit: use JSDoc",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eba4c9d_b5bd7f9a",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/test_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670ba487_f87c54bf",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alert_group.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "nit: use JSDoc",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cc6658_7582118c",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/bug_group.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "nit: use JSDoc",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a7b063_9e3ff708",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:22:44Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 39
       },
       "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
