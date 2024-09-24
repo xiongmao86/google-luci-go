@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "017614d8_e98f486d",
+        "filename": "milo/ui/src/common/components/html_tooltip.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-24T04:30:21Z",
+      "side": 1,
+      "message": "It could be the markdown, but note that this problem is not unique to us: https://github.com/mui/material-ui/issues/27057",
+      "parentUuid": "3adf8367_f4d014c6",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "638f91f1_f1c69e98",
         "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_details.tsx",
         "patchSetId": 1
