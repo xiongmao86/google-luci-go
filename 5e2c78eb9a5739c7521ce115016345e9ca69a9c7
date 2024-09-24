@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a32da0e_61b2ff4e",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "Ah I had https://crrev.com/c/5888304 for it, forgot to publish ...\n\nI would reuse this CL instead",
+      "parentUuid": "8323659f_2f296b53",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 34
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8806a7d9_a9a4bb2e",
@@ -37,6 +61,54 @@
       "writtenOn": "2024-09-24T21:13:15Z",
       "side": 1,
       "message": "`for _, bt :\u003d range buildTasks`",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b637dfa9_0d7cb492",
+        "filename": "swarming/server/rpcs/taskbackend_cancel_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8806a7d9_a9a4bb2e",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dbee5c_4b69b85f",
+        "filename": "swarming/server/rpcs/taskbackend_cancel_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8806a7d9_a9a4bb2e",
       "range": {
         "startLine": 83,
         "startChar": 1,
@@ -70,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0808bf_f54da9c3",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f84b97ef_519dd690",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 21
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5f62e8_1d8a236e",
@@ -83,6 +179,30 @@
       "writtenOn": "2024-09-24T21:13:15Z",
       "side": 1,
       "message": "please wrap comment lines to be under 80 chars",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 104
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32970ae7_8bb250e2",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5f62e8_1d8a236e",
       "range": {
         "startLine": 93,
         "startChar": 3,
@@ -116,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64070f91_5c380a46",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "No, deleted.",
+      "parentUuid": "049235e2_a8920f9f",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a41a41d_236e7295",
@@ -139,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab458bfa_4573661e",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a41a41d_236e7295",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 161
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c9a56b_25b44a93",
@@ -152,6 +320,30 @@
       "writtenOn": "2024-09-24T21:13:15Z",
       "side": 1,
       "message": "nit:\n\n```\nresultSummaries \u003d append(resultSummaries, \u0026model.TaskResultSummary{\n  Key: model.TaskResultSummaryKey(ctx, reqKey),\n})\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 115
+      },
+      "revId": "5e2c78eb9a5739c7521ce115016345e9ca69a9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7f5c78_e4425366",
+        "filename": "swarming/server/rpcs/taskbackend_fetch_tasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T21:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c9a56b_25b44a93",
       "range": {
         "startLine": 164,
         "startChar": 2,
