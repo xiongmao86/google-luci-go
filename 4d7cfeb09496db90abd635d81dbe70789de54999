@@ -16,6 +16,47 @@
       "message": "PTAL",
       "revId": "4d7cfeb09496db90abd635d81dbe70789de54999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0a55aa_c48b466d",
+        "filename": "swarming/server/tasks/cleanup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-24T00:10:16Z",
+      "side": 1,
+      "message": "nit: full?",
+      "range": {
+        "startLine": 90,
+        "startChar": 49,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55a16143_84e2d23c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/tasks/cleanup.go",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "// cause of instability (if the queue is already full, producing copies\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d7cfeb09496db90abd635d81dbe70789de54999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
