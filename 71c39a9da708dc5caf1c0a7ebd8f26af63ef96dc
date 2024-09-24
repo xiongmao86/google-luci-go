@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3adf8367_f4d014c6",
+        "filename": "milo/ui/src/common/components/html_tooltip.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T04:27:16Z",
+      "side": 1,
+      "message": "I see. \n\nIn principle, the tooltip component itself should be very cheap to render. Since it took \u003e1min to render just 1k tooltips, I suspect this is not due to the tooltip component itself, but the markdown in the tooltip content.\n\nInstead of conditionally rendering the entire tooltip component, maybe just conditionally render the tooltip content. We should also put in some unit test as this is a widely used component that doesn\u0027t usually get tested in parent component\u0027s unit tests.",
+      "parentUuid": "68523397_120bd7a9",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "638f91f1_f1c69e98",
         "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_details.tsx",
         "patchSetId": 1
