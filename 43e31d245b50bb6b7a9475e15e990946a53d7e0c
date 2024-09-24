@@ -34,6 +34,24 @@
       "parentUuid": "228b4155_a101be73",
       "revId": "43e31d245b50bb6b7a9475e15e990946a53d7e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df22f15_1fb44055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-24T22:01:24Z",
+      "side": 1,
+      "message": "\u003e not sure why it was resolved\n\nComment not associated with code is resolved by default (which I think is an odd choice).\n\n\u003e I think the directory should be vite_utils? or build_utils?\n\nNaming is hard... I agree that dev_utils is not the best name.\nBut I don\u0027t want to use vite_utils because it may contain other utils in the future. For example custom ESLint plugin, rollup plugin, etc.\n\nLikewise if we put eslint plugins there, build_utils is not fit for purpose.\nLet\u0027s keep it as is for now.",
+      "parentUuid": "1e2ba95f_646e1d2c",
+      "revId": "43e31d245b50bb6b7a9475e15e990946a53d7e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
