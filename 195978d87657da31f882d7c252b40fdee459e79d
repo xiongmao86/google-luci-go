@@ -238,6 +238,30 @@
       },
       "revId": "195978d87657da31f882d7c252b40fdee459e79d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "854ce9ef_792c4e2f",
+        "filename": "gae/service/datastore/interface_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-24T23:13:14Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5887871/",
+      "parentUuid": "9247c34e_1d440d62",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "195978d87657da31f882d7c252b40fdee459e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
