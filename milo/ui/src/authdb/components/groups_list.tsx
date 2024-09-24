@@ -25,9 +25,10 @@ import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/g
 import { GroupsListItem } from '@/authdb/components/groups_list_item';
 import {useState, forwardRef, useImperativeHandle} from 'react';
 import { Virtuoso } from 'react-virtuoso'
+import {getAuthGroupFromURLPath} from '@/common/tools/url_utils';
+import { useLocation } from 'react-router-dom';
 
 interface GroupsListProps {
-  selectionChanged: (name: string) => void;
   createFormSelected: (selected: boolean) => void;
 }
 
@@ -37,16 +38,15 @@ export interface GroupsListElement {
 
 export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
   (
-  {selectionChanged, createFormSelected }, ref
+  {createFormSelected }, ref
   ) => {
+  const { pathname } = useLocation();
   const [filteredGroups, setFilteredGroups] = useState<AuthGroup[]>();
-  const [selectedGroup, setSelectedGroup] = useState<string>("");
+  const [selectedGroup, setSelectedGroup] = useState<string>(getAuthGroupFromURLPath(pathname) || '');
 
   useImperativeHandle(ref, () => ({
     selectFirstGroup: () => {
-      if (allGroups[0]) {
-        handleSelection(allGroups[0].name);
-      }
+      selectFirstGroup();
     },
   }));
 
@@ -55,7 +55,6 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
       return;
     }
     createFormSelected(false);
-    selectionChanged(name);
     setSelectedGroup(name);
   };
 
@@ -75,6 +74,13 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
     refetchOnWindowFocus: false,
   })
   const allGroups: readonly AuthGroup[] = response?.groups || [];
+
+  const selectFirstGroup = () => {
+    if (allGroups[0]) {
+      handleSelection(allGroups[0].name);
+    }
+  }
+
   if (isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center">
