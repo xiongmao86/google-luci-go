@@ -38,9 +38,10 @@ import { GroupsFormList, FormListElement } from '@/authdb/components/groups_form
 import { GroupsFormListReadonly } from '@/authdb/components/groups_form_list_readonly';
 import { AuthGroup, UpdateGroupRequest, DeleteGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import { addPrefixToItems } from '@/authdb/common/helpers';
+import {getAuthGroupFromURLPath} from '@/common/tools/url_utils';
+import { useLocation } from 'react-router-dom';
 
 interface GroupsFormProps {
-  name: string;
   onDelete?: () => void;
 }
 const theme = createTheme({
@@ -82,7 +83,9 @@ function isExternalGroupName(name: string) {
   return name.indexOf('/') > 0;
 }
 
-export function GroupsForm({ name, onDelete = () => { } }: GroupsFormProps) {
+export function GroupsForm({ onDelete = () => { } }: GroupsFormProps) {
+  const { pathname } = useLocation();
+  const name = getAuthGroupFromURLPath(pathname) || '';
   const [descriptionMode, setDescriptionMode] = useState<boolean>();
   const [ownersMode, setOwnersMode] = useState<boolean>();
   const [description, setDescription] = useState<string>();
