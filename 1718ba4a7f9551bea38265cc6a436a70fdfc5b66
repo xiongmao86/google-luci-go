@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06dc9e1_031323a7",
+        "filename": "common/testing/truth/internal/test_helper/test_helper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-09-25T22:07:23Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use underscores in package names\n\nPlease fix.\n\nTricium is correct 😞. This isn\u0027t one of the permissible underscorey package names.",
+      "parentUuid": "4b631fcb_4d4b33ed",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "1718ba4a7f9551bea38265cc6a436a70fdfc5b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
