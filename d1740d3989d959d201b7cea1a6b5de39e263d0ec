@@ -40,6 +40,30 @@
       ],
       "revId": "d1740d3989d959d201b7cea1a6b5de39e263d0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38e6e1a_05501e75",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-09-25T10:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c67f0d0f_f48160c5",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "d1740d3989d959d201b7cea1a6b5de39e263d0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
