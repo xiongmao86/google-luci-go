@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4c006d_de3b6e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-25T18:07:44Z",
+      "side": 1,
+      "message": "I think this CL and the the refatoring one it depends on can be abandoned?",
+      "revId": "1eaffad838af0045cc67ca6f21180e01a9faf334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
