@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0931738_e7b1757f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "This is rebased now so only the changes are here.",
+      "parentUuid": "7f8d0edf_47a80c15",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b6bc282_17f4c7ec",
@@ -167,6 +191,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "307ff87b_776292f6",
+        "filename": "milo/ui/src/common/components/html_tooltip.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Commented the code out for now, please investigate and delete if not needed.",
+      "parentUuid": "017614d8_e98f486d",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "638f91f1_f1c69e98",
@@ -180,6 +228,30 @@
       "writtenOn": "2024-09-23T21:56:04Z",
       "side": 1,
       "message": "nit: use JSDoc syntax for better IDE integration",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef96036_17b3a17e",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_details.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638f91f1_f1c69e98",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -213,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "079f1b1c_6d3915b1",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c290c3c_f4aa00af",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a742e5_1bf15573",
@@ -226,6 +322,30 @@
       "writtenOn": "2024-09-23T21:56:04Z",
       "side": 1,
       "message": "nit: `useState\u003c{ [alert: string]: boolean }\u003e({})` or `useState({} satisfies { [alert: string]: boolean });`\n\nAlso it\u0027s probably not a good idea to store all the expansion state here. This means toggling any entry will cause the entire table to be rerendered.\nIt\u0027s a bit difficult to know what\u0027s going on when the state is far away from where it\u0027s used.\n\nAnother way is to store the `defaultExpanded` state in the parent (example [1]).\nThen let each individual child component keep their own expansion state and let them sync with the parent default expansion state (example [2])\n\n[1]: \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/components/build_table/build_table.tsx#34\n[2]: \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/components/build_table/build_table_row.tsx#41",
+      "range": {
+        "startLine": 56,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 79
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100dd37d_e5f6f840",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Leave for later CL.",
+      "parentUuid": "96a742e5_1bf15573",
       "range": {
         "startLine": 56,
         "startChar": 34,
@@ -259,6 +379,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01253a98_f8b51593",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "879a8faa_4be7410b",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 6
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "339e8d66_9cf2f46f",
@@ -272,6 +416,30 @@
       "writtenOn": "2024-09-24T04:22:44Z",
       "side": 1,
       "message": "this is unused. Is this intentional?",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 16
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907abb31_7bec244b",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "339e8d66_9cf2f46f",
       "range": {
         "startLine": 278,
         "startChar": 6,
@@ -305,6 +473,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c89a84_a5837e44",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45826144_abf24995",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "881d8aa5_ab456a3e",
@@ -318,6 +510,30 @@
       "writtenOn": "2024-09-24T04:22:44Z",
       "side": 1,
       "message": "not needed.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840dbd07_8531be01",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/bug_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "881d8aa5_ab456a3e",
       "range": {
         "startLine": 53,
         "startChar": 6,
@@ -351,6 +567,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffba3199_7058ba05",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/bug_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8820f64_383dff34",
+      "range": {
+        "startLine": 78,
+        "startChar": 46,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f1e2a3_1b5614fa",
@@ -364,6 +604,30 @@
       "writtenOn": "2024-09-24T04:22:44Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 96,
+        "startChar": 31,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47bfaf46_d02272b7",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/bug_menu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50f1e2a3_1b5614fa",
       "range": {
         "startLine": 96,
         "startChar": 31,
@@ -397,6 +661,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a7077e_1aface31",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/build_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "This is because they are production builds, so relative links would not open the correct thing.  That said they should be removed from the code to check in.",
+      "parentUuid": "8d9f13b7_2cbb2eb0",
+      "range": {
+        "startLine": 165,
+        "startChar": 21,
+        "endLine": 165,
+        "endChar": 44
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b01bd2c3_fc4d2ab0",
@@ -410,6 +698,30 @@
       "writtenOn": "2024-09-24T04:22:44Z",
       "side": 1,
       "message": "nit: use JSDoc syntax.",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afc8f16_a3af9998",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/build_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b01bd2c3_fc4d2ab0",
       "range": {
         "startLine": 267,
         "startChar": 0,
@@ -443,6 +755,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22988fb3_d29e5892",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/prefill_filter_icon.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df4663f_4fede11e",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 88
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a7962c3_0aff8379",
@@ -456,6 +792,30 @@
       "writtenOn": "2024-09-24T04:22:44Z",
       "side": 1,
       "message": "optional: since this is setting the URL search param, maybe just make it a link. Then users can copy it, open it in a new tab, etc.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8caa0b2_65a30554",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/prefill_filter_icon.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "As this isn\u0027t part of this CL, I will leave this for later.",
+      "parentUuid": "1a7962c3_0aff8379",
       "range": {
         "startLine": 35,
         "startChar": 8,
@@ -489,6 +849,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "553082ad_b3f5f83f",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/test_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d3c3a0_f5f35d57",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eba4c9d_b5bd7f9a",
@@ -502,6 +886,30 @@
       "writtenOn": "2024-09-24T04:22:44Z",
       "side": 1,
       "message": "not needed.",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 41
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c317bd_f0a7be09",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/test_alert_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eba4c9d_b5bd7f9a",
       "range": {
         "startLine": 65,
         "startChar": 6,
@@ -535,6 +943,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9fd514c_87c0b084",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alert_group.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670ba487_f87c54bf",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2cc6658_7582118c",
@@ -548,6 +980,30 @@
       "writtenOn": "2024-09-24T04:22:44Z",
       "side": 1,
       "message": "nit: use JSDoc",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679ad293_9c4a954f",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/bug_group.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cc6658_7582118c",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -581,6 +1037,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9511c7bf_181b92b2",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/tree_status_card.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a7b063_9e3ff708",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8445c277_3562001e",
@@ -594,6 +1074,30 @@
       "writtenOn": "2024-09-23T21:56:04Z",
       "side": 1,
       "message": "does `monitoringv2/:tree?` work here?",
+      "range": {
+        "startLine": 240,
+        "startChar": 15,
+        "endLine": 240,
+        "endChar": 27
+      },
+      "revId": "71c39a9da708dc5caf1c0a7ebd8f26af63ef96dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0072d74_70431626",
+        "filename": "milo/ui/src/routes/routes.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-25T08:31:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8445c277_3562001e",
       "range": {
         "startLine": 240,
         "startChar": 15,
