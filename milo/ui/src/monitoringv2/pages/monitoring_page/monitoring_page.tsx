@@ -31,7 +31,6 @@ import {
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
 import { UiPage } from '@/common/constants/view';
-import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { Alerts } from '@/monitoringv2/components/alerts';
 import { configuredTrees } from '@/monitoringv2/util/config';
 
@@ -93,14 +92,10 @@ const Link = forwardRef<HTMLAnchorElement, RouterLinkProps>(
 
 export function Component() {
   return (
-    <TrackLeafRoutePageView contentGroup="monitoring">
-      <RecoverableErrorBoundary
-        // See the documentation in `<LoginPage />` to learn why we handle error
-        // this way.
-        key="monitoring"
-      >
-        <MonitoringPage />
-      </RecoverableErrorBoundary>
-    </TrackLeafRoutePageView>
+    // See the documentation for `<LoginPage />` for why we handle error this
+    // way.
+    <RecoverableErrorBoundary key="monitoring-page">
+      <MonitoringPage />
+    </RecoverableErrorBoundary>
   );
 }

@@ -22,13 +22,15 @@ import {
   Typography,
 } from '@mui/material';
 
-import { AlertJson, TreeJson, Bug } from '@/monitoringv2/util/server_json';
+import { TreeJson, Bug } from '@/monitoringv2/util/server_json';
 
 import { AlertTable } from '../../components/alert_table';
 
+import { StructuredAlert } from './alert_tabs';
+
 interface AlertGroupProps {
   tree: TreeJson;
-  alerts: AlertJson[];
+  alerts: StructuredAlert[];
   hiddenAlertsCount: number;
   groupName: string;
   groupDescription: string;

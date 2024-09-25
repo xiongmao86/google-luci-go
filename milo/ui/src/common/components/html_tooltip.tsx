@@ -13,8 +13,21 @@
 // limitations under the License.
 
 import { Tooltip, TooltipProps, styled, tooltipClasses } from '@mui/material';
+import { useState } from 'react';
 
-export const HtmlTooltip = styled(({ className, ...props }: TooltipProps) => (
+export const HtmlTooltip = ({ children, ...props }: TooltipProps) => {
+  const [render, setRender] = useState(false);
+  return (
+    <div onMouseEnter={() => !render && setRender(true)}>
+      {!render && children}
+      {render && (
+        <HtmlTooltipComponent {...props}>{children}</HtmlTooltipComponent>
+      )}
+    </div>
+  );
+};
+
+const HtmlTooltipComponent = styled(({ className, ...props }: TooltipProps) => (
   <Tooltip arrow {...props} classes={{ popper: className }} />
 ))(({ theme }) => ({
   [`& .${tooltipClasses.arrow}`]: {
