@@ -16,6 +16,57 @@
       "message": "PTAL.\n\nDiscovered by noticing odd EOF in these two lines of log:\n\n```\nFailed to decode RPC body: prpc: could not decode body: json: cannot unmarshal number into Go value of type string\nprpc: responding with InvalidArgument error (HTTP 400): could not decode body: EOF\n```",
       "revId": "f81da9a7beaabf09f4227441e4912d28d441d2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bda62f7_f70c0bfb",
+        "filename": "grpc/prpc/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-25T17:41:33Z",
+      "side": 1,
+      "message": "nit: be",
+      "range": {
+        "startLine": 400,
+        "startChar": 43,
+        "endLine": 400,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8eb19821_79520b4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "grpc/prpc/server_test.go",
+              "range": {
+                "startLine": 400,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\treturn false, nil // let the request be handled by the pRPC server\n"
+            },
+            {
+              "path": "grpc/prpc/server_test.go",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\treturn false, nil // let the request be handled by the pRPC server\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f81da9a7beaabf09f4227441e4912d28d441d2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
