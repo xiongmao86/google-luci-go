@@ -12,20 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package assert contains two functions, which allow you to make fluent truth
-// comparisons which t.FailNow a test.
-//
-// Example:
-//
-//	assert.That(t, 10, should.Equal(20))
-//	assert.Loosely(t, myCustomInt(10), should.Equal(20))
-//
-// In the example above, the test case would halt immediately after the first
-// `assert.That`, because 10 does not equal 20, and `assert.That` will call
-// t.FailNow().
-//
-// This package has a sibling package `check` which instead does t.Fail,
-// allowing tests to make multiple checks without halting.
 package assert
 
 import (
@@ -45,22 +31,6 @@ func That[T any](t truth.TestingTB, actual T, compare comparison.Func[T], opts .
 	if summary := truth.ApplyAllOptions(compare(actual), opts); summary != nil {
 		t.Helper()
 		truth.Report(t, "assert.That", summary)
-		t.FailNow()
-	}
-}
-
-// Loosely will compare `actual` using `compare.CastCompare(actual)`.
-//
-// If this results in a failure.Summary, it will be reported with truth.Report,
-// and the test will be failed with t.Fail().
-//
-// Example: `assert.Loosely(t, 10, should.Equal(20))`
-//
-// Returns `true` iff `compare.CastCompare(actual)` returned no failure (i.e. nil)
-func Loosely[T any](t truth.TestingTB, actual any, compare comparison.Func[T], opts ...truth.Option) {
-	if summary := truth.ApplyAllOptions(compare.CastCompare(actual), opts); summary != nil {
-		t.Helper()
-		truth.Report(t, "assert.Loosely", summary)
 		t.FailNow()
 	}
 }
