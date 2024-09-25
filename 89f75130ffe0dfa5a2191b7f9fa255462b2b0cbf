@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63442633_8806c8d8",
+        "filename": "common/testing/truth/should/errors_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-25T20:21:53Z",
+      "side": 1,
+      "message": "@vadimsh this is the test",
+      "revId": "89f75130ffe0dfa5a2191b7f9fa255462b2b0cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
