@@ -27,7 +27,7 @@ describe('<ReasonSection />', () => {
     render(
       <FakeContextProvider>
         <ReasonSection
-          failureBuildUrl="https://ci.chromium.org/p/chromium/b/1234"
+          failureBuildUrl="/p/chromium/b/1234"
           tree={configuredTrees[0]}
           builder={testAlert.extension.builders[0]}
           reason={{
@@ -47,7 +47,7 @@ describe('<ReasonSection />', () => {
     render(
       <FakeContextProvider>
         <ReasonSection
-          failureBuildUrl="https://ci.chromium.org/p/chromium/b/1234"
+          failureBuildUrl="/p/chromium/b/1234"
           tree={configuredTrees[0]}
           builder={testAlert.extension.builders[0]}
           reason={{
