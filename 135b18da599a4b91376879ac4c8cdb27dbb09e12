@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fefa66_5b151f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-25T23:03:59Z",
+      "side": 1,
+      "message": "Got an updated demo link?",
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675dfc5b_a83b915c",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 26
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-25T23:03:59Z",
+      "side": 1,
+      "message": "Out of curiosity, does this not automatically respond to the navigation?",
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303f85c9_05fe57ae",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-25T23:03:59Z",
+      "side": 1,
+      "message": "suggest making this a top-level `const` so you can reuse it below",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 40
+      },
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a62c12_cc521de0",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-25T23:03:59Z",
+      "side": 1,
+      "message": "nit: add newline after semicolon\n```suggestion\n  return `/ui/labs/auth/groups/${encodeURIComponent(groupName)}`;\n}\n```",
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
