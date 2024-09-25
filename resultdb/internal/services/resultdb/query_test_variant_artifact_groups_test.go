@@ -296,6 +296,26 @@ func TestValidateSearchString(t *testing.T) {
 			err := validateSearchString(m)
 			So(err, ShouldErrLike, `error parsing regexp`)
 		})
+		Convey("with capture group", func() {
+			m := &pb.ArtifactContentMatcher{
+				Matcher: &pb.ArtifactContentMatcher_RegexContain{
+					RegexContain: "xx([0-9]*)",
+				},
+			}
+
+			err := validateSearchString(m)
+			So(err, ShouldErrLike, `capture group not allowed`)
+		})
+		Convey("with non-capture group", func() {
+			m := &pb.ArtifactContentMatcher{
+				Matcher: &pb.ArtifactContentMatcher_RegexContain{
+					RegexContain: "xx(?:[0-9]*)",
+				},
+			}
+
+			err := validateSearchString(m)
+			So(err, ShouldBeNil)
+		})
 	})
 }
 
