@@ -96,6 +96,24 @@
       "message": "nit: add newline after semicolon\n```suggestion\n  return `/ui/labs/auth/groups/${encodeURIComponent(groupName)}`;\n}\n```",
       "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64104537_4b448efa",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T02:53:31Z",
+      "side": 1,
+      "message": "Things like this will be fixed automatically if you use the ESLint extension.\n\nFollow the instruction below to set it up.\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/vscode_setup_recommendation.md",
+      "parentUuid": "c6a62c12_cc521de0",
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
