@@ -838,7 +838,7 @@ func TestCreateBuild(t *testing.T) {
 					UpdateToken: pTok,
 				}), ShouldBeNil)
 				_, err = srv.CreateBuild(ctx, req)
-				So(err, ShouldErrLike, `build parent: 97654321 has ended, cannot add child to it`)
+				So(err, ShouldErrLike, `97654321 has ended, cannot add child to it`)
 			})
 
 			Convey("pass", func() {
