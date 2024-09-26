@@ -17,6 +17,8 @@ import { urlSetSearchQueryParam } from '@/generic_libs/tools/utils';
 import { Variant } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/common.pb';
 import { TestLocation } from '@/proto/go.chromium.org/luci/resultdb/proto/v1/test_metadata.pb';
 
+const authGroupsPath = '/ui/labs/auth/groups';
+
 export function getBuildURLPathFromBuildData(
   build: Pick<Build, 'builder' | 'number' | 'id'>,
 ): string {
@@ -157,4 +159,17 @@ export function setSingleQueryParam(
   const updatedSearchParams = new URLSearchParams(currentSearchString);
   updatedSearchParams.set(paramKey, paramValue);
   return updatedSearchParams;
+}
+
+export function getAuthGroupFromURLPath(pathName: string): string|null {
+  // Remove any trailing '/'.
+  const basePath = pathName.replace(/\/*$/, '');
+  if (basePath === authGroupsPath) {
+    return null;
+  }
+  return basePath.replace(`${authGroupsPath}/`, '');
+}
+
+export function getURLPathFromAuthGroup(groupName: string): string {
+  return `${authGroupsPath}/${groupName}`;
 }
