@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "9251757a7c0ec66213d5577a62eb9728d9b73fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7843cfa_ed4d0ccf",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-26T20:51:38Z",
+      "side": 1,
+      "message": "Present, but broken, token should result in an error. Silently falling back on parent ID will mask bugs that cause the build token to break. We need to check parent_build_id only if the token is actually absent.",
+      "range": {
+        "startLine": 290,
+        "startChar": 1,
+        "endLine": 291,
+        "endChar": 37
+      },
+      "revId": "9251757a7c0ec66213d5577a62eb9728d9b73fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3dd0eca_988dc013",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-26T20:51:38Z",
+      "side": 1,
+      "message": "I think we need to make this check later, only after checking the caller is allowed to scheduler builds in the bucket. Otherwise when something is misconfigured the callers will see a confusing errors about parent build ID instead of \"you can\u0027t schedule builds in this bucket\".\n\n(This seem to apply only to ScheduleBuild RPC specifically, since it calls validateParent very early)",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 30
+      },
+      "revId": "9251757a7c0ec66213d5577a62eb9728d9b73fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1512c5_1fbb9af5",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-26T20:51:38Z",
+      "side": 1,
+      "message": "Another alternative (which to me looks more standard) is to always require parent_build_id, and then use a BuildToken as a proof the call is submitted from the corresponding builder. And callers with a special permissions can omit this proof.\n\nBut I guess it is too late now to make this change (and it doesn\u0027t really matter).",
+      "range": {
+        "startLine": 523,
+        "startChar": 5,
+        "endLine": 523,
+        "endChar": 59
+      },
+      "revId": "9251757a7c0ec66213d5577a62eb9728d9b73fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
