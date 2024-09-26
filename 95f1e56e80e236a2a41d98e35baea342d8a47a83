@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297b5f48_124dbb66",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717d452a_6e6e7474",
+      "range": {
+        "startLine": 238,
+        "startChar": 18,
+        "endLine": 240,
+        "endChar": 36
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dbeef67_2deb13f9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-26T00:06:34Z",
       "side": 1,
       "message": "likewise.",
+      "range": {
+        "startLine": 251,
+        "startChar": 18,
+        "endLine": 253,
+        "endChar": 36
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e098d59_85f9340f",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dbeef67_2deb13f9",
       "range": {
         "startLine": 251,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53099459_a5412356",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/build_alert_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Just coding error.\n\nIdeally it would be StructuredAlert\u003cTestAlert\u003e, but I didn\u0027t get around to it.\n\nchanged to throwing an error.",
+      "parentUuid": "842ab163_f0d762a2",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee302d8_d662dfdd",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-26T00:06:34Z",
       "side": 1,
       "message": "likewise.\n\nIf this can only be cause by programming error, consider throwing an error.\n\nOr ensure this can never happen with better typing.\n\nWe can improve this in a future CL (leave a TODO).",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 34
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54db3f7_1745a229",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/test_alert_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee302d8_d662dfdd",
       "range": {
         "startLine": 95,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "632e3f91_79b4ecfb",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alert_tabs.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7dc8d06_31de6743",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 7
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5005545d_197337a6",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-09-26T00:06:34Z",
       "side": 1,
       "message": "can this be undefined?\n\nOr just `STATUS_UNSPECIFIED`?\n\nJudging from the casting on L51, seems like it will never be unspecified?",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c025c9fe_b7e1ad39",
+        "filename": "milo/ui/src/monitoringv2/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Yes, it is undefined if there is no data for this build (e.g. a step that was not included at all in this build).\n\nIt could be UNSPECIFIED if that was the status buildbucket returned for the step, but AFAIK that should never happen.",
+      "parentUuid": "5005545d_197337a6",
       "range": {
         "startLine": 55,
         "startChar": 36,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2106182_d20efd3e",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "This is immutable data, there is no need to ever refetch it.\n\nadded comment.",
+      "parentUuid": "96e65d4f_872ac36a",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 255,
+        "endChar": 28
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1f05d2e_671b5b79",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-09-26T00:06:34Z",
       "side": 1,
       "message": "How about just\n\n```\nconst builds \u003d historiesQueries.flatMap((q) \u003d\u003e q.data?.builds || []);\n```\n\nSee the other thread below for `buildHistories`.\n\nOptionally you can do:\n\n```\nconst builds \u003d historiesQueries.flatMap((q) \u003d\u003e\n  (q.data?.builds || []) as readonly OutputBuild[]\n);\n```\n\n`as readonly OutputBuild[]` tells TypeScript that this build object must have specified status, builder, etc.\nThis let you avoid type casting in other parts of the code.\nIdeally, we should place the type casting close to where the query is made. (the best place would be in the `select` function in react-query).\n\nWhen writing the later part of the code, you don\u0027t need to think about where does the build come from and whether it was queried with the right field mask. (provided that you use `OutputBuild` instead of `Build` in type declarations)",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 59
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45313fb1_2b5016ad",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "histories (the non flatMap one) is used extensively below, and the 2 dimensional array structure is important.\n\nAs for changing the type, SGTM, but I will leave it for later as I am running out of time on this CL.",
+      "parentUuid": "d1f05d2e_671b5b79",
       "range": {
         "startLine": 261,
         "startChar": 2,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d289a7ac_4cfa3767",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcbbf850_a9ba5722",
+      "range": {
+        "startLine": 283,
+        "startChar": 8,
+        "endLine": 283,
+        "endChar": 28
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13c7846c_984cae13",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-09-26T00:06:34Z",
       "side": 1,
       "message": "```\nconst buildHistories \u003d builds.map((build, i) \u003d\u003e ({\n  build,\n  testVariants: failingTestsQueries[i].data?.testVariants || [],\n});\n```",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 4
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d731818_d7698cf7",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "This code is using the reference to actually update the data structures in histories, according to the query order in buildHistories.   buildHistories is never referenced again after this line. \n\nIt is complicated to do it like this, but I am pretty much forced to because the only matching between request and response allowed by useQueries is the ordering of the input and output arrays.\n\nHappy for a better code structure here, but this is the simplest, smallest code I could work out for this.  In the the previous attempt before cleanup, this logic was sprinkled and duplicated several times throughout the ~500 line function doing the analysis.",
+      "parentUuid": "13c7846c_984cae13",
       "range": {
         "startLine": 289,
         "startChar": 2,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6d71b5_55058443",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf0fef4_817ef063",
+      "range": {
+        "startLine": 402,
+        "startChar": 9,
+        "endLine": 402,
+        "endChar": 14
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdba70bd_4fda6630",
@@ -267,6 +531,30 @@
       "writtenOn": "2024-09-26T00:06:34Z",
       "side": 1,
       "message": "nit: `monitoring-page-v2`.\n\nAlso please add the `TrackLeafRoutePageView` (unless you don\u0027t want GA tracking for this page).",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba464ed1_102e62ce",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-26T07:26:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdba70bd_4fda6630",
       "range": {
         "startLine": 97,
         "startChar": 35,
