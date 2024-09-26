@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717d452a_6e6e7474",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "nit: `setExpanded({...expanded, [path]: !expanded[path]})`",
+      "range": {
+        "startLine": 238,
+        "startChar": 18,
+        "endLine": 240,
+        "endChar": 36
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbeef67_2deb13f9",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/alert_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "likewise.",
+      "range": {
+        "startLine": 251,
+        "startChar": 18,
+        "endLine": 253,
+        "endChar": 36
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842ab163_f0d762a2",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/build_alert_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "What can trigger this condition?\n\nServer returning the wrong data?\nA coding error on the UI side?\n\nIf it\u0027s the later, probably better to just throw an error.\n\nAn even better way would be to enforce using typescript.\n\nBut we can do this in a later CL (add a TODO).",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee302d8_d662dfdd",
+        "filename": "milo/ui/src/monitoringv2/components/alert_table/test_alert_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "likewise.\n\nIf this can only be cause by programming error, consider throwing an error.\n\nOr ensure this can never happen with better typing.\n\nWe can improve this in a future CL (leave a TODO).",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 34
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7dc8d06_31de6743",
+        "filename": "milo/ui/src/monitoringv2/components/alerts/alert_tabs.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "nit: lower case `o`",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 7
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5005545d_197337a6",
+        "filename": "milo/ui/src/monitoringv2/components/builder_history_sparkline/builder_history_sparkline.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "can this be undefined?\n\nOr just `STATUS_UNSPECIFIED`?\n\nJudging from the casting on L51, seems like it will never be unspecified?",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e65d4f_872ac36a",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "Q: why `Infinity` here? is this to reduce query count? or to avoid loading spinners?",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 255,
+        "endChar": 28
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f05d2e_671b5b79",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "How about just\n\n```\nconst builds \u003d historiesQueries.flatMap((q) \u003d\u003e q.data?.builds || []);\n```\n\nSee the other thread below for `buildHistories`.\n\nOptionally you can do:\n\n```\nconst builds \u003d historiesQueries.flatMap((q) \u003d\u003e\n  (q.data?.builds || []) as readonly OutputBuild[]\n);\n```\n\n`as readonly OutputBuild[]` tells TypeScript that this build object must have specified status, builder, etc.\nThis let you avoid type casting in other parts of the code.\nIdeally, we should place the type casting close to where the query is made. (the best place would be in the `select` function in react-query).\n\nWhen writing the later part of the code, you don\u0027t need to think about where does the build come from and whether it was queried with the right field mask. (provided that you use `OutputBuild` instead of `Build` in type declarations)",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 59
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbbf850_a9ba5722",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "likewise, maybe document why `Infinity` is used here.",
+      "range": {
+        "startLine": 283,
+        "startChar": 8,
+        "endLine": 283,
+        "endChar": 28
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c7846c_984cae13",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "```\nconst buildHistories \u003d builds.map((build, i) \u003d\u003e ({\n  build,\n  testVariants: failingTestsQueries[i].data?.testVariants || [],\n});\n```",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 4
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf0fef4_817ef063",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/context/context.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "nit: `at(-1)`.",
+      "range": {
+        "startLine": 402,
+        "startChar": 9,
+        "endLine": 402,
+        "endChar": 14
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdba70bd_4fda6630",
+        "filename": "milo/ui/src/monitoringv2/pages/monitoring_page/monitoring_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-26T00:06:34Z",
+      "side": 1,
+      "message": "nit: `monitoring-page-v2`.\n\nAlso please add the `TrackLeafRoutePageView` (unless you don\u0027t want GA tracking for this page).",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "95f1e56e80e236a2a41d98e35baea342d8a47a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
