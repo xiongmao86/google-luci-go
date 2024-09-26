@@ -158,3 +158,15 @@ export function setSingleQueryParam(
   updatedSearchParams.set(paramKey, paramValue);
   return updatedSearchParams;
 }
+
+export function getAuthGroupFromURLPath(pathName: string): string|null {
+  // Remove any trailing '/'.
+  const basePath = pathName.replace(/\/*$/, '');
+  if (basePath === '/ui/labs/auth/groups') {
+    return null;
+  }
+  return decodeURIComponent(basePath.replace('/ui/labs/auth/groups/', ''));
+}
+
+export function getURLPathFromAuthGroup(groupName: string): string {
+  return `/ui/labs/auth/groups/${encodeURIComponent(groupName)}`;}
