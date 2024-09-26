@@ -183,6 +183,30 @@
       },
       "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0388eb_0fef1b3b",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 27
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-09-26T02:58:57Z",
+      "side": 1,
+      "message": "Option 1 sounds good.\n\nWe don\u0027t allow `#` or `?` in group names, and I don\u0027t see any reason that would change in future:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/server/auth/group.go;l\u003d19;drc\u003d1c301d8d74f858e629c8a4685ed44789f5b5d898",
+      "parentUuid": "17101ca5_81e5b8ee",
+      "range": {
+        "startLine": 172,
+        "startChar": 33,
+        "endLine": 172,
+        "endChar": 51
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
