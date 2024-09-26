@@ -273,7 +273,9 @@ var errBadTokenAuth = errors.New("expected buildID and exactly one buildbucket t
 // to kitchen's deprecated BuildTokenHeader.
 //
 // Returns errBadTokenAuth if the token is missing, or there is more than one.
-func getBuildbucketToken(ctx context.Context, kitchenFallback bool) (string, error) {
+// Also returns a bool where true means the token is present (could be more than
+// one though).
+func getBuildbucketToken(ctx context.Context, kitchenFallback bool) (string, error, bool) {
 	md, _ := metadata.FromIncomingContext(ctx)
 	tokens := md.Get(buildbucket.BuildbucketTokenHeader)
 	if len(tokens) == 0 && kitchenFallback {
@@ -281,10 +283,10 @@ func getBuildbucketToken(ctx context.Context, kitchenFallback bool) (string, err
 		tokens = md.Get(buildbucket.BuildTokenHeader)
 	}
 	if len(tokens) == 1 {
-		return tokens[0], nil
+		return tokens[0], nil, true
 	}
 
-	return "", errBadTokenAuth
+	return "", errBadTokenAuth, len(tokens) > 0
 }
 
 // validateToken validates the build token from the header.
@@ -297,7 +299,7 @@ func validateToken(ctx context.Context, bID int64, purpose pb.TokenBody_Purpose)
 	if bID <= 0 {
 		return nil, errBadTokenAuth
 	}
-	buildTok, err := getBuildbucketToken(ctx, purpose == pb.TokenBody_BUILD)
+	buildTok, err, _ := getBuildbucketToken(ctx, purpose == pb.TokenBody_BUILD)
 	if err != nil {
 		return nil, err
 	}
