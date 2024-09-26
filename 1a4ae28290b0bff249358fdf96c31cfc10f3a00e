@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c16914a_fd4450e3",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 27
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52149bf_4ffb3c99",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcff538b_a3a01f35",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-26T02:53:31Z",
       "side": 1,
       "message": "as you have already discovered on your own, you don\u0027t need this anymore.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3763a9_b7f2da3b",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 27
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcff538b_a3a01f35",
       "range": {
         "startLine": 50,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "183395e6_415aee24",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 27
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Ack, removed this bit anyway in favour of button link",
+      "parentUuid": "01262b18_a2559c23",
+      "range": {
+        "startLine": 79,
+        "startChar": 46,
+        "endLine": 79,
+        "endChar": 63
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0fe33a_b519aaa1",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-26T02:53:31Z",
       "side": 1,
       "message": "Alternatively, you can turn this into a link.\n\n```\n\u003cButton\n  variant\u003d\"contained\"\n  disableElevation\n  sx\u003d{{ m: \u002716px\u0027, mt: 0 }}\n  data-testid\u003d\"create-button\"\n  onClick\u003d{handleCreateFormSelected}\n  LinkComponent\u003d{RouterLink}\n  to\u003d{getURLPathFromAuthGroup(\u0027new!\u0027)}\n\u003e\n  Create Group\n\u003c/Button\u003e\n```\n\nThis has a number of benefits.\nIt\u0027s simpler.\nAnd it allows users to ctrl-click the button to open it in a new browser tab if they want.",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 140
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84c36aa_77d0b83c",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 27
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0fe33a_b519aaa1",
       "range": {
         "startLine": 98,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3fd469_8f7630ec",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 27
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2306ecc_a4a16d63",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e11a851_37a2d772",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f729f2_f3d83965",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 27
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e11a851_37a2d772",
+      "range": {
+        "startLine": 39,
+        "startChar": 58,
+        "endLine": 39,
+        "endChar": 75
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b37f3c_42197613",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-09-26T02:53:31Z",
       "side": 1,
       "message": "this is no longer needed",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 39
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4386f33_a4a71fb6",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 27
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b37f3c_42197613",
       "range": {
         "startLine": 162,
         "startChar": 16,
@@ -199,6 +367,30 @@
       "side": 1,
       "message": "Option 1 sounds good.\n\nWe don\u0027t allow `#` or `?` in group names, and I don\u0027t see any reason that would change in future:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/server/auth/group.go;l\u003d19;drc\u003d1c301d8d74f858e629c8a4685ed44789f5b5d898",
       "parentUuid": "17101ca5_81e5b8ee",
+      "range": {
+        "startLine": 172,
+        "startChar": 33,
+        "endLine": 172,
+        "endChar": 51
+      },
+      "revId": "1a4ae28290b0bff249358fdf96c31cfc10f3a00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb933731_dd4b7c01",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 27
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0388eb_0fef1b3b",
       "range": {
         "startLine": 172,
         "startChar": 33,

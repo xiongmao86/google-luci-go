@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745dc7dd_0afef2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "yup, https://heidichan-dot-luci-milo-dev.appspot.com",
+      "parentUuid": "61fefa66_5b151f91",
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "402f23b5_976cdac5",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-25T23:10:09Z",
       "side": 1,
       "message": "Using a single source of truth doesn\u0027t mean you should always read the state directly from the URL.\n\nLet\u0027s discuss this on GVC.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31024364_e02e3d61",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 26
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "402f23b5_976cdac5",
       "range": {
         "startLine": 86,
         "startChar": 2,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab1c64e_f4300805",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 26
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "yep removed now.",
+      "parentUuid": "675dfc5b_a83b915c",
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "303f85c9_05fe57ae",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-09-25T23:03:59Z",
       "side": 1,
       "message": "suggest making this a top-level `const` so you can reuse it below",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 40
+      },
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e82cc1e_b537c8ab",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303f85c9_05fe57ae",
       "range": {
         "startLine": 165,
         "startChar": 18,
@@ -112,6 +196,24 @@
       "side": 1,
       "message": "Things like this will be fixed automatically if you use the ESLint extension.\n\nFollow the instruction below to set it up.\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/vscode_setup_recommendation.md",
       "parentUuid": "c6a62c12_cc521de0",
+      "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141e662d_15507b0f",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-26T06:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64104537_4b448efa",
       "revId": "135b18da599a4b91376879ac4c8cdb27dbb09e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
