@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f57614cb_7035aedd",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "nit: did you mean after the last_results?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e315667_5dd6f90d",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "nit: extra space, ditto below",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa2db3bf_d07ff741",
         "filename": "luci_notify/proto/v1/gardened_builder.proto",
         "patchSetId": 17
@@ -38,6 +72,211 @@
           ]
         }
       ],
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e025163d_92fb089f",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "perhaps: A step is considering passing in a build if it passes or if the parent build passes even if the step did not run.",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb494bce_89cb52ef",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "nit: perhaps last_transition_build_start_time",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1183cb3f_67140b63",
+        "filename": "luci_notify/proto/v1/gardening.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "Can we update step state?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6186dc6_06696b3c",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "Should the UI still display those groups or we will only view ones for failing alerts?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989e33fb_847b0f23",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "nit: space",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01f5f93_cb28144b",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "Does this mean that if one alert belongs to a bug, it then belongs to at least one group?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74d865f_1d2b6443",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "q: did we verify that we will not need time-based snoozing? such as snoozing for an hour or two?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478c953c_638752d5",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "perhaps these two statements can merged into one?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7ecd2b_609e8532",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "nit: space",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaea69bd_85d55b9a",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "nit: space",
+      "fixSuggestions": [
+        {
+          "fixId": "15605fc2_3d930d2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luci_notify/proto/v1/triage_state.proto",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    // A failing build which started after this time will lead to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f796a59e_e4800894",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-09-27T04:20:50Z",
+      "side": 1,
+      "message": "nit: delete space",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
