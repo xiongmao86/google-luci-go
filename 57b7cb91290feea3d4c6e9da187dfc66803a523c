@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f6ca2d_d7951d9b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-27T23:34:50Z",
+      "side": 1,
+      "message": "Looking at getBuildbucketToken()/validateToken() again I think \"errBadTokenAuth\" is supposed to be a generic Unauthenticated error for any missing/more than one/ bad tokens, so we could hide the details in the log only.\n\nSo I\u0027d keep `hasToken` to keep returning only \"errBadTokenAuth\".",
+      "parentUuid": "11c940bc_d2932a89",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 48
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f22865ea_00388442",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-27T21:59:01Z",
       "side": 1,
       "message": "This is where my concern is. If ParentBuildId is set, the very first permission check we do is `perm.HasInBuilder(ctx, bbperms.BuildsIncludeChild, pBld.Proto.Builder)` that happens inside validateParent.\n\nIf ACLs are misconfigured (or the caller is using unexpected service account or something), instead of \"Caller can\u0027t schedule builds in this bucket\" we\u0027ll be getting some confusing error about the parent build.\n\nbbperms.BuildsIncludeChild check should happen around the same time bbperms.BuildsAddAsChild is checked (and after BuildsAdd).\n\nPerhaps validateParent should just validate build token (if set) or use parent_build_id and fetch the parent build, and the permission check can be done separately in validateScheduleBuild as \n\n```\nif req.ParentBuildId !\u003d 0 {\n  if err \u003d perm.HasInBucket(ctx, bbperms.BuildsAddAsChild, req.Builder.Project, bkt); err !\u003d nil {\n    return nil, nil, err\n  }\n  if err \u003d perm.HasInBuilder(ctx, bbperms.BuildsIncludeChild, parent.Proto.Builder); err !\u003d nil {\n    return nil, nil, err\n  }\n}\n```\n\nthen the sequence of checks will be correct and it will be obvious these two permissions are related\n\n(but I don\u0027t know if validateScheduleBuild is called correct in all code paths, this code is pretty convoluted)",
+      "range": {
+        "startLine": 1774,
+        "startChar": 1,
+        "endLine": 1774,
+        "endChar": 52
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ef940c_653c9500",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-27T23:34:50Z",
+      "side": 1,
+      "message": "Oh I thought the previous comment was about we validate the parent ((where parent permission check is only a part of it)) before checking BuildsAdd permissions.\n\nDone moving the permissions checks together and in the correct order.",
+      "parentUuid": "f22865ea_00388442",
       "range": {
         "startLine": 1774,
         "startChar": 1,
@@ -100,6 +148,30 @@
       "writtenOn": "2024-09-27T21:59:01Z",
       "side": 1,
       "message": "ChromeOS use case may actually violate that. They may want to batch of bunch of \"random\" ScheduleBuild requests with different parent builds. I think we either need to remove this limitation, or relax it (e.g. all builds should either rely on the build token or have non-zero (but potentially different) parent_build_id), or ask ChromeOS if they are OK with it.",
+      "range": {
+        "startLine": 1832,
+        "startChar": 2,
+        "endLine": 1836,
+        "endChar": 3
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb753b56_5f30bc0e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-09-27T23:34:50Z",
+      "side": 1,
+      "message": "IIUC ctpv2 should prepare the batch requests (which already respect the single parent limit) and Scheduke just use the requests as they are. \n\n@azrahman@google.com and @jaredloucks@google.com, could you confirm?",
+      "parentUuid": "ba75b19a_5ecb380f",
       "range": {
         "startLine": 1832,
         "startChar": 2,
