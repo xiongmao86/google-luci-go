@@ -16,6 +16,98 @@
       "message": "gentle ping",
       "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c940bc_d2932a89",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-27T21:59:01Z",
+      "side": 1,
+      "message": "1. I didn\u0027t realize \"errBadTokenAuth\" actually means \"token is missing or there\u0027s more than one\". I though it does some parsing and fails if the token is malformed (i.e \"bad\").\n\n2. Even so, instead of `hasToken` it would be better just to have two errors: \"errNoBuildToken\" and \"errDuplicateBuildToken\" (or something) and handle \"errNoBuildToken\" specifically.",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 48
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22865ea_00388442",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-27T21:59:01Z",
+      "side": 1,
+      "message": "This is where my concern is. If ParentBuildId is set, the very first permission check we do is `perm.HasInBuilder(ctx, bbperms.BuildsIncludeChild, pBld.Proto.Builder)` that happens inside validateParent.\n\nIf ACLs are misconfigured (or the caller is using unexpected service account or something), instead of \"Caller can\u0027t schedule builds in this bucket\" we\u0027ll be getting some confusing error about the parent build.\n\nbbperms.BuildsIncludeChild check should happen around the same time bbperms.BuildsAddAsChild is checked (and after BuildsAdd).\n\nPerhaps validateParent should just validate build token (if set) or use parent_build_id and fetch the parent build, and the permission check can be done separately in validateScheduleBuild as \n\n```\nif req.ParentBuildId !\u003d 0 {\n  if err \u003d perm.HasInBucket(ctx, bbperms.BuildsAddAsChild, req.Builder.Project, bkt); err !\u003d nil {\n    return nil, nil, err\n  }\n  if err \u003d perm.HasInBuilder(ctx, bbperms.BuildsIncludeChild, parent.Proto.Builder); err !\u003d nil {\n    return nil, nil, err\n  }\n}\n```\n\nthen the sequence of checks will be correct and it will be obvious these two permissions are related\n\n(but I don\u0027t know if validateScheduleBuild is called correct in all code paths, this code is pretty convoluted)",
+      "range": {
+        "startLine": 1774,
+        "startChar": 1,
+        "endLine": 1774,
+        "endChar": 52
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179c2a20_d690c931",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-27T21:59:01Z",
+      "side": 1,
+      "message": "I was confused that there is scheduleBuilds method and scheduleBuilds function :-/",
+      "range": {
+        "startLine": 1810,
+        "startChar": 15,
+        "endLine": 1810,
+        "endChar": 29
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba75b19a_5ecb380f",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-27T21:59:01Z",
+      "side": 1,
+      "message": "ChromeOS use case may actually violate that. They may want to batch of bunch of \"random\" ScheduleBuild requests with different parent builds. I think we either need to remove this limitation, or relax it (e.g. all builds should either rely on the build token or have non-zero (but potentially different) parent_build_id), or ask ChromeOS if they are OK with it.",
+      "range": {
+        "startLine": 1832,
+        "startChar": 2,
+        "endLine": 1836,
+        "endChar": 3
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
