@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ce38c4f_a3a07286",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "For some builders (e.g. branch builders) this may return 100 results for every builder.  Is this going to cause a problem for the data transfer size?",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f214e9af_3af4177a",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "last is a strange name.  latest_results?  perhaps something referencing the 100 commit positions nature of this?",
+      "range": {
+        "startLine": 38,
+        "startChar": 24,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f57614cb_7035aedd",
         "filename": "luci_notify/proto/v1/gardened_builder.proto",
         "patchSetId": 17
@@ -14,6 +60,69 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "nit: did you mean after the last_results?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a1a083_55d2e9bf",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "The UI also displays build time and the builds markdown summary.  should these be included here? Possibly at least the time would be useful to have always available.",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f8b7f7_f0364138",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "nit: spelling: Pseudosteps",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb7cc64_ddd14279",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "can you explicitly specify (or reference) what an ignored build state is?",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 21
+      },
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +204,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ab62ea2_d2039695",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "what about builds that did not run the step/test?",
+      "range": {
+        "startLine": 290,
+        "startChar": 39,
+        "endLine": 290,
+        "endChar": 67
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb494bce_89cb52ef",
         "filename": "luci_notify/proto/v1/gardened_builder.proto",
         "patchSetId": 17
@@ -112,6 +244,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0846daa_4e900679",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "was_build_pass, or just build_status?",
+      "range": {
+        "startLine": 305,
+        "startChar": 7,
+        "endLine": 305,
+        "endChar": 25
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1183cb3f_67140b63",
         "filename": "luci_notify/proto/v1/gardening.proto",
         "patchSetId": 17
@@ -123,6 +278,23 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "Can we update step state?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa64660d_9c9036ef",
+        "filename": "luci_notify/proto/v1/gardening.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "We probably want a batched update method as well/instead since the UI aims to make it easy to apply updates to a bunch of related alerts.",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -260,6 +432,23 @@
           ]
         }
       ],
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8464d373_2b2b74c7",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2024-09-27T04:25:05Z",
+      "side": 1,
+      "message": "Maybe name this Note?",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
