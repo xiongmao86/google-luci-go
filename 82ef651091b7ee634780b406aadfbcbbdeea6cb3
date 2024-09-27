@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e786201e_97523099",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-27T09:20:03Z",
+      "side": 1,
+      "message": "nit: empty line above.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "82ef651091b7ee634780b406aadfbcbbdeea6cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce01c056_25cdf1bb",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-27T09:20:03Z",
+      "side": 1,
+      "message": "we use two space indent.\n\nYou may consider setting up the ESLint extension. This will help you fix those styling issues on save.\n\nSee https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/vscode_setup_recommendation.md",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 4
+      },
+      "revId": "82ef651091b7ee634780b406aadfbcbbdeea6cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107ca0e3_a48bbcc0",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-27T09:20:03Z",
+      "side": 1,
+      "message": "the project here is a LUCI project.\n\nWe can change this. But for now please leave this out.",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "82ef651091b7ee634780b406aadfbcbbdeea6cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fadde1f6_021de29c",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-27T09:20:03Z",
+      "side": 1,
+      "message": "Optional:\n\nmaybe add GA tracking as well.\n\nSee the other pages for example.\n\n(only add GA tracking at the leaf route)",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "82ef651091b7ee634780b406aadfbcbbdeea6cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
