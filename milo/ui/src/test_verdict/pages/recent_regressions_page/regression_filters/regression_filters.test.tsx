@@ -28,7 +28,7 @@ describe('<RegressionFilters />', () => {
     render(
       <RegressionFilters
         predicate={ChangepointPredicate.fromPartial({
-          testIdPrefix: 'prefix1',
+          testIdContain: 'prefix1',
         })}
         onPredicateUpdate={onPredicateChangeSpy}
       />,
@@ -46,7 +46,7 @@ describe('<RegressionFilters />', () => {
     expect(onPredicateChangeSpy).toHaveBeenCalledTimes(1);
     expect(onPredicateChangeSpy).toHaveBeenNthCalledWith(
       1,
-      ChangepointPredicate.fromPartial({ testIdPrefix: 'prefix-new' }),
+      ChangepointPredicate.fromPartial({ testIdContain: 'prefix-new' }),
     );
   });
 
@@ -55,7 +55,7 @@ describe('<RegressionFilters />', () => {
     const { rerender } = render(
       <RegressionFilters
         predicate={ChangepointPredicate.fromPartial({
-          testIdPrefix: 'prefix1',
+          testIdContain: 'prefix1',
         })}
         onPredicateUpdate={onPredicateChangeSpy}
       />,
@@ -72,7 +72,7 @@ describe('<RegressionFilters />', () => {
     rerender(
       <RegressionFilters
         predicate={ChangepointPredicate.fromPartial({
-          testIdPrefix: 'prefix2',
+          testIdContain: 'prefix2',
         })}
         onPredicateUpdate={onPredicateChangeSpy}
       />,

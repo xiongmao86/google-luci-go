@@ -67,11 +67,11 @@ export function RegressionFilters({
           label="Test ID prefix"
           fullWidth
           size="small"
-          value={pendingPredicate.testIdPrefix}
+          value={pendingPredicate.testIdContain}
           onChange={(e) =>
             handlePendingPredicateUpdate({
               ...predicate,
-              testIdPrefix: e.target.value,
+              testIdContain: e.target.value,
             })
           }
         />
