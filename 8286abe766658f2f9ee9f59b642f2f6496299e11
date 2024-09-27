@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2db3bf_d07ff741",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T01:15:12Z",
+      "side": 1,
+      "message": "note to self: rename simply id",
+      "range": {
+        "startLine": 264,
+        "startChar": 9,
+        "endLine": 264,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13064a51_b829d565",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "luci_notify/proto/v1/gardened_builder.proto",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "  string id \u003d 1 [(google.api.field_behavior) \u003d OUTPUT_ONLY];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
