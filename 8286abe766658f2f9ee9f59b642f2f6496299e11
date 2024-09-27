@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d4d9c0_553c0c61",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Order of magnitude for one builder:\n- Builder level data: 100 bytes per result * 100 \u003d 10KB\n- Step-level data: 40 step-level results: 20 bytes per result * 40 * 100 \u003d 80 KB\n- Test-level data: 40 * 40 test-level results:  20 bytes per result * 40 * 40 * 100 \u003d 3.2MB\n\nOf course, this is not the only data we return. Suppose we have another KB of data per test (regression details, triage state, etc.), times 1600 tests (40 tests/step * 40 steps), this takes us to 5MB or so.\n\nIf a builder is large, we paginate the response, so long as one builder fits into the GAE response limit (32 MB) we should be fine.",
+      "parentUuid": "5ce38c4f_a3a07286",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f214e9af_3af4177a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-27T04:25:05Z",
       "side": 1,
       "message": "last is a strange name.  latest_results?  perhaps something referencing the 100 commit positions nature of this?",
+      "range": {
+        "startLine": 38,
+        "startChar": 24,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0fa7b8_92d76752",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f214e9af_3af4177a",
       "range": {
         "startLine": 38,
         "startChar": 24,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a821a972_3a67ef1f",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57614cb_7035aedd",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03a1a083_55d2e9bf",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "429e19f0_4d77e0dc",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a1a083_55d2e9bf",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f8b7f7_f0364138",
@@ -94,6 +178,30 @@
       "writtenOn": "2024-09-27T04:25:05Z",
       "side": 1,
       "message": "nit: spelling: Pseudosteps",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f1323e_2408e744",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f8b7f7_f0364138",
       "range": {
         "startLine": 108,
         "startChar": 5,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e33281_73d50828",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "It is already specified explicitly above, in the bullet point list right above this paragraph.",
+      "parentUuid": "2eb7cc64_ddd14279",
+      "range": {
+        "startLine": 258,
+        "startChar": 10,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e315667_5dd6f90d",
@@ -140,6 +272,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "nit: extra space, ditto below",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30428d4e_a0471877",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e315667_5dd6f90d",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -185,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458308c8_ac6696c9",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa2db3bf_d07ff741",
+      "range": {
+        "startLine": 264,
+        "startChar": 9,
+        "endLine": 264,
+        "endChar": 27
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e025163d_92fb089f",
@@ -198,6 +372,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "perhaps: A step is considering passing in a build if it passes or if the parent build passes even if the step did not run.",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152d2e2d_934b8ee8",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e025163d_92fb089f",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d50fa2_5c81e65b",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "I have clarified the comment. It does not count builds with ignored statuses for this step/test.\n\nFor steps, if the step is not run but the build passes, it is interpreted as a pass and terminates a sequence of failures. If the step is not run and the build passes, it is ignored. This makes allowance for the fact that some builders have steps that only appear when failures occur.\n\nFor tests, if they are not run no inference is made either way. (I take this approach as ResultDB data model discourages having tests that only fail and can never pass. If you pass, you should report a pass.)",
+      "parentUuid": "5ab62ea2_d2039695",
+      "range": {
+        "startLine": 290,
+        "startChar": 39,
+        "endLine": 290,
+        "endChar": 67
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb494bce_89cb52ef",
@@ -238,6 +454,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "nit: perhaps last_transition_build_start_time",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d27405_1570694d",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Note this is not about a transition, it is about excluding categories of non-results (cancellations, step absence in a failing build).\n\nUpdated to last_actual_result_build_start_time",
+      "parentUuid": "fb494bce_89cb52ef",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -265,6 +499,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "840c464e_777947cd",
+        "filename": "luci_notify/proto/v1/gardened_builder.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Renamed to `was_last_actual_result_pass`.\n\nThe comment had a misleading emphasis on builds, it is about tracking whether the last usable result for this step or test is a passing one.",
+      "parentUuid": "c0846daa_4e900679",
+      "range": {
+        "startLine": 305,
+        "startChar": 7,
+        "endLine": 305,
+        "endChar": 25
+      },
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1183cb3f_67140b63",
@@ -278,6 +536,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "Can we update step state?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3bd954_a08ee4ac",
+        "filename": "luci_notify/proto/v1/gardening.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Oops, old comment. That is what this RPC is for.",
+      "parentUuid": "1183cb3f_67140b63",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +575,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0637b5_eecb6d1b",
+        "filename": "luci_notify/proto/v1/gardening.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa64660d_9c9036ef",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6186dc6_06696b3c",
@@ -312,6 +606,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "Should the UI still display those groups or we will only view ones for failing alerts?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb368e7_1663b211",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "So the backend will only return steps or tests that have failed ~recently.\n\nAs for how that is used... it is one for the UI to make, not one for the backend to make. If you ask me for my opinion, I\u0027d suggest show all steps in all groups (i.e. including recently resolved steps).",
+      "parentUuid": "c6186dc6_06696b3c",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -333,6 +645,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57484cd7_fae4b215",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989e33fb_847b0f23",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d01f5f93_cb28144b",
@@ -346,6 +676,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "Does this mean that if one alert belongs to a bug, it then belongs to at least one group?",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87b51e6_62b3e24d",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Correct, it belongs to the group for that bug.",
+      "parentUuid": "d01f5f93_cb28144b",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -367,6 +715,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1848db6_05cd2d3c",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "No, but if we need it we can add it later. In my mind, you typically want to wait for a condition to be met (be it a new build or your fix to land) not an arbitrary amount of time.\n\nThe existing snooze behavior seems positively received so far and I am not aware of people asking for the old behaviour back.",
+      "parentUuid": "f74d865f_1d2b6443",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478c953c_638752d5",
@@ -384,6 +750,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3698d695_77e88cc9",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Do you mean merge ONCE and FIXED_PENDING_VERIFICATION?\n\nIn my mind, this makes it bit more explicit whether the UI should look at snoozed_buildbucket_build_id or the fix details. Especially if e.g. the a CL is attached and fix verification is in progress but the user requested only snooze of one build.",
+      "parentUuid": "478c953c_638752d5",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e7ecd2b_609e8532",
@@ -397,6 +781,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "nit: space",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58898dfa_ec079299",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7ecd2b_609e8532",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -436,6 +838,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3397262_1f94993a",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaea69bd_85d55b9a",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8464d373_2b2b74c7",
@@ -453,6 +873,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0929830c_c13ca168",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8464d373_2b2b74c7",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f796a59e_e4800894",
@@ -466,6 +904,24 @@
       "writtenOn": "2024-09-27T04:20:50Z",
       "side": 1,
       "message": "nit: delete space",
+      "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52551099_6a6d426a",
+        "filename": "luci_notify/proto/v1/triage_state.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-09-27T06:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f796a59e_e4800894",
       "revId": "8286abe766658f2f9ee9f59b642f2f6496299e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
