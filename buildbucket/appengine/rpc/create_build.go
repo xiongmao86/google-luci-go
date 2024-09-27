@@ -830,7 +830,7 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 
 	// Update ancestors info.
-	pBld, err := validateParent(ctx)
+	pBld, err := validateParent(ctx, 0)
 	if err != nil {
 		return nil, errors.Annotate(err, "build parent").Err()
 	}

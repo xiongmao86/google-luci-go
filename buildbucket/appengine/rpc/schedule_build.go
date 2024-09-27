@@ -40,7 +40,6 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/caching"
 
 	bb "go.chromium.org/luci/buildbucket"
@@ -253,18 +252,46 @@ func validateProperties(p *structpb.Struct) error {
 	return nil
 }
 
-// validateParent validates the given parent build, if the request contains
-// a BUILD token.
+// validateParent validates the given parent build.
 //
-// If there is no token present in `ctx`, returns (nil, nil).
+// The parent build can be get via either a BUILD token from context, or
+// parentBID.
+//
+// If there is no token present in `ctx` nor parentBID, returns (nil, nil).
 // Incorrect tokens, broken tokens, non-BUILD tokens, missing builds, etc.
-// all return errors.
-func validateParent(ctx context.Context) (*model.Build, error) {
-	buildTok, err := getBuildbucketToken(ctx, false)
-	if err == errBadTokenAuth {
-		return nil, nil
+// all return status-annotated errors.
+func validateParent(ctx context.Context, parentBID int64) (*model.Build, error) {
+	validateParentEntity := func(pBID int64) (*model.Build, error) {
+		pBld, err := common.GetBuild(ctx, pBID)
+		if err != nil {
+			return nil, appstatus.BadRequest(errors.New("failed to get parent build"))
+		}
+
+		if protoutil.IsEnded(pBld.Proto.Status) || protoutil.IsEnded(pBld.Proto.Output.GetStatus()) {
+			return nil, appstatus.BadRequest(errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err())
+		}
+		return pBld, nil
 	}
 
+	validateParentViaID := func() (*model.Build, error) {
+		if parentBID == 0 {
+			return nil, nil
+		}
+		pBld, err := validateParentEntity(parentBID)
+		if err != nil {
+			return nil, err
+		}
+		return pBld, nil
+	}
+
+	buildTok, err, hasToken := getBuildbucketToken(ctx, false)
+	if errors.Is(err, errBadTokenAuth) && !hasToken {
+		return validateParentViaID()
+	}
+
+	if parentBID != 0 {
+		return nil, appstatus.Error(codes.InvalidArgument, "parent buildbucket token and parent_build_id are mutually exclusive")
+	}
 	// NOTE: We pass buildid == 0 here because we are relying on the token itself
 	// to tell us what the parent build ID is. Do not do this in other locations
 	// or they will be suceptible to accepting tokens generated for other builds.
@@ -272,19 +299,10 @@ func validateParent(ctx context.Context) (*model.Build, error) {
 	if err != nil {
 		// We don't return `err` here because it will include the Unauthenticated
 		// gRPC tag, which isn't accurate.
-		return nil, errors.New("invalid parent buildbucket token", grpcutil.InvalidArgumentTag)
+		return nil, appstatus.Error(codes.InvalidArgument, "invalid parent buildbucket token")
 	}
 
-	pBld, err := common.GetBuild(ctx, tok.BuildId)
-	if err != nil {
-		return nil, err
-	}
-
-	if protoutil.IsEnded(pBld.Proto.Status) || protoutil.IsEnded(pBld.Proto.Output.GetStatus()) {
-		return nil, errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
-	}
-
-	return pBld, nil
+	return validateParentEntity(tok.BuildId)
 }
 
 // validateSchedule validates the given request.
@@ -312,7 +330,7 @@ func validateSchedule(ctx context.Context, req *pb.ScheduleBuildRequest, wellKno
 	case req.Properties != nil && teeErr(validateProperties(req.Properties), &err) != nil:
 		return errors.Annotate(err, "properties").Err()
 	case parent == nil && req.CanOutliveParent != pb.Trinary_UNSET:
-		return errors.Reason("can_outlive_parent is specified without parent build token").Err()
+		return errors.Reason("can_outlive_parent is specified without parent").Err()
 	case teeErr(validateTags(req.Tags, TagNew), &err) != nil:
 		return errors.Annotate(err, "tags").Err()
 	}
@@ -1539,7 +1557,7 @@ func builderCustomMetrics(ctx context.Context, globalCfg *pb.SettingsCfg, cfg *p
 // The length of returned builds always equal to len(reqs).
 // A single returned error means a global error which applies to every request.
 // Otherwise, it would be a MultiError where len(MultiError) equals to len(reqs).
-func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.ScheduleBuildRequest) ([]*model.Build, error) {
+func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, pBld *model.Build, reqs ...*pb.ScheduleBuildRequest) ([]*model.Build, error) {
 	if len(reqs) == 0 {
 		return []*model.Build{}, nil
 	}
@@ -1567,11 +1585,6 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	validReq, idxMapBlds := getValidReqs(reqs, merr)
 	blds := make([]*model.Build, len(validReq))
 	resultdbOpts := make([]resultdb.CreateOptions, len(validReq))
-
-	pBld, err := validateParent(ctx)
-	if err != nil {
-		return nil, err
-	}
 
 	ancestors, pRunID, err := getParentInfo(ctx, pBld)
 	if err != nil {
@@ -1712,6 +1725,7 @@ func normalizeSchedule(req *pb.ScheduleBuildRequest) {
 func validateScheduleBuild(ctx context.Context, wellKnownExperiments stringset.Set, req *pb.ScheduleBuildRequest, parent *model.Build, shadowBuckets map[string]string) (*pb.ScheduleBuildRequest, *model.BuildMask, error) {
 	var err error
 	if err = validateSchedule(ctx, req, wellKnownExperiments, parent); err != nil {
+		// fmt.Println("fail validateSchedule", err)
 		return nil, nil, appstatus.BadRequest(err)
 	}
 	normalizeSchedule(req)
@@ -1735,8 +1749,19 @@ func validateScheduleBuild(ctx context.Context, wellKnownExperiments stringset.S
 		bkt = shadow
 	}
 
+	// if req.ParentBuildId != 0 {
+	// 	fmt.Println("I'm here", bkt, parent.Proto.Builder, perm.HasInBucket(ctx, bbperms.BuildsAdd, req.Builder.Project, bkt), perm.HasInBucket(ctx, bbperms.BuildsAddAsChild, req.Builder.Project, bkt), perm.HasInBuilder(ctx, bbperms.BuildsIncludeChild, parent.Proto.Builder))
+	// }
 	if err = perm.HasInBucket(ctx, bbperms.BuildsAdd, req.Builder.Project, bkt); err != nil {
 		return nil, nil, err
+	}
+	if req.ParentBuildId != 0 {
+		if err = perm.HasInBucket(ctx, bbperms.BuildsAddAsChild, req.Builder.Project, bkt); err != nil {
+			return nil, nil, err
+		}
+		if err = perm.HasInBuilder(ctx, bbperms.BuildsIncludeChild, parent.Proto.Builder); err != nil {
+			return nil, nil, err
+		}
 	}
 	return req, m, nil
 }
@@ -1749,7 +1774,7 @@ func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) 
 	}
 	wellKnownExperiments := protoutil.WellKnownExperiments(globalCfg)
 
-	pBld, err := validateParent(ctx)
+	pBld, err := validateParent(ctx, req.ParentBuildId)
 	if err != nil {
 		return nil, err
 	}
@@ -1765,7 +1790,7 @@ func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) 
 		return nil, err
 	}
 
-	blds, err := scheduleBuilds(ctx, globalCfg, req)
+	blds, err := scheduleBuilds(ctx, globalCfg, pBld, req)
 	if err != nil {
 		if merr, ok := err.(errors.MultiError); ok {
 			return nil, merr.First()
@@ -1786,6 +1811,9 @@ func (*Builds) ScheduleBuild(ctx context.Context, req *pb.ScheduleBuildRequest) 
 // The length of returned builds and errors (if any) always equal to the len(reqs).
 // The returned error type is always MultiError.
 func (*Builds) scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs []*pb.ScheduleBuildRequest) ([]*pb.Build, errors.MultiError) {
+	if len(reqs) == 0 {
+		return nil, nil
+	}
 	// The ith error is the error associated with the ith request.
 	merr := make(errors.MultiError, len(reqs))
 	// The ith mask is the field mask derived from the ith request.
@@ -1802,10 +1830,19 @@ func (*Builds) scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, re
 	}
 
 	// Validate parent.
-	pBld, err := validateParent(ctx)
+	pBID := reqs[0].ParentBuildId
+	for _, req := range reqs {
+		if req.ParentBuildId != pBID {
+			return nil, errorInBatch(nil, func(err error) error {
+				return appstatus.BadRequest(errors.Reason("all requests must have the same parent_build_id value").Err())
+			})
+		}
+	}
+
+	pBld, err := validateParent(ctx, pBID)
 	if err != nil {
 		return nil, errorInBatch(err, func(err error) error {
-			return appstatus.BadRequest(errors.Annotate(err, "error in schedule batch").Err())
+			return err
 		})
 	}
 
@@ -1824,6 +1861,7 @@ func (*Builds) scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, re
 			req := req
 			work <- func() error {
 				reqs[i], masks[i], merr[i] = validateScheduleBuild(ctx, wellKnownExperiments, req, pBld, shadowBuckets)
+				// fmt.Println("after validation", merr[i])
 				return nil
 			}
 		}
@@ -1831,7 +1869,7 @@ func (*Builds) scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, re
 
 	validReqs, idxMapValidReqs := getValidReqs(reqs, merr)
 	// Non-MultiError error should apply to every item and fail all requests.
-	blds, err := scheduleBuilds(ctx, globalCfg, validReqs...)
+	blds, err := scheduleBuilds(ctx, globalCfg, pBld, validReqs...)
 	if err != nil {
 		if me, ok := err.(errors.MultiError); ok {
 			merr = mergeErrs(merr, me, "", func(i int) int { return idxMapValidReqs[i] })
