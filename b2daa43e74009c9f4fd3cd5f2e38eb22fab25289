@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc2a133_f74e1f1c",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 29
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-27T06:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "904acae3_8daf0e28",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "b2daa43e74009c9f4fd3cd5f2e38eb22fab25289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ac6cddb_31b2d49e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-26T07:07:22Z",
       "side": 1,
       "message": "nit: move this to a new line",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "b2daa43e74009c9f4fd3cd5f2e38eb22fab25289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccb443b_60482b7b",
+        "filename": "milo/ui/src/authdb/components/groups_list_item.tsx",
+        "patchSetId": 29
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-27T06:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ac6cddb_31b2d49e",
       "range": {
         "startLine": 41,
         "startChar": 30,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6207a5e2_e09d99a7",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 29
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-27T06:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c09e3945_9e4ffbf8",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "b2daa43e74009c9f4fd3cd5f2e38eb22fab25289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96fb6d19_0eadf5f6",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-26T07:07:22Z",
       "side": 1,
       "message": "Is the \u003cGroupsList /\u003e able to handle empty selected group?\n\nmaybe just add this to L40.\n\n```\nif (!groupName) {\n  // Return empty react fragment here.\n  // It will be redirected anyway.\n  // Or you can return a loading spinner here as well.\n  return \u003c\u003e\u003c/\u003e;\n}\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "b2daa43e74009c9f4fd3cd5f2e38eb22fab25289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de64faf4_65e0ef32",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 29
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-27T06:06:21Z",
+      "side": 1,
+      "message": "Yep it should handle empty selected group, but changed acc to your suggestion.",
+      "parentUuid": "96fb6d19_0eadf5f6",
       "range": {
         "startLine": 50,
         "startChar": 37,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ea9dac_4a233431",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 29
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-27T06:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a881968_86a7abec",
+      "range": {
+        "startLine": 63,
+        "startChar": 16,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "b2daa43e74009c9f4fd3cd5f2e38eb22fab25289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99ffa84e_a41791ce",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abffb24d_fe769118",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 29
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-27T06:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99ffa84e_a41791ce",
+      "range": {
+        "startLine": 164,
+        "startChar": 16,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "revId": "b2daa43e74009c9f4fd3cd5f2e38eb22fab25289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec403b4a_af36ee3d",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-09-26T07:07:22Z",
       "side": 1,
       "message": "Likewise, L20 is no longer needed.\n\nJoey suggested you to extract this because it\u0027s used in two places. But this is no longer the case.\nJust inline in here.\n\n```\nreturn `/ui/labs/auth/groups/${groupName}`;\n```",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "b2daa43e74009c9f4fd3cd5f2e38eb22fab25289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e035d4_d7517ffc",
+        "filename": "milo/ui/src/common/tools/url_utils/url_utils.ts",
+        "patchSetId": 29
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-27T06:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec403b4a_af36ee3d",
       "range": {
         "startLine": 174,
         "startChar": 10,
