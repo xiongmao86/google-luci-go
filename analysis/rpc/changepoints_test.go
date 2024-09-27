@@ -105,7 +105,7 @@ func TestChangepointsServer(t *testing.T) {
 			Convey("e2e", func() {
 				cp1 := makeChangepointRow(1, 2, 4)
 				cp2 := makeChangepointRow(2, 2, 3)
-				client.ReadChangepointsResult = []*changepoints.ChangepointRow{cp1, cp2}
+				client.ReadChangepointsResult = []*changepoints.ChangepointDetailRow{cp1, cp2}
 				stats := &pb.ChangepointGroupStatistics{
 					UnexpectedVerdictRateBefore: &pb.ChangepointGroupStatistics_RateDistribution{
 						Buckets: &pb.ChangepointGroupStatistics_RateDistribution_RateBuckets{},
@@ -252,7 +252,7 @@ func TestChangepointsServer(t *testing.T) {
 			Convey("e2e", func() {
 				client.ReadChangepointGroupSummariesResult = []*changepoints.GroupSummary{
 					{
-						CanonicalChangepoint: changepoints.ChangepointRow{
+						CanonicalChangepoint: changepoints.ChangepointDetailRow{
 							Project:     "chromium",
 							TestIDNum:   1,
 							TestID:      "test1",
@@ -424,7 +424,7 @@ func TestChangepointsServer(t *testing.T) {
 				// Group3.
 				cp5 := makeChangepointRow(1, 20, 40)
 				cp6 := makeChangepointRow(2, 20, 30)
-				client.ReadChangepointsResult = []*changepoints.ChangepointRow{cp1, cp2, cp3, cp4, cp5, cp6}
+				client.ReadChangepointsResult = []*changepoints.ChangepointDetailRow{cp1, cp2, cp3, cp4, cp5, cp6}
 				req := &pb.QueryChangepointsInGroupRequest{
 					Project: "chromium",
 					GroupKey: &pb.QueryChangepointsInGroupRequest_ChangepointIdentifier{
@@ -448,8 +448,8 @@ func TestChangepointsServer(t *testing.T) {
 					})
 
 					Convey("with predicates", func() {
-						req.Predicate = &pb.ChangepointPredicateLegacy{
-							TestIdPrefix: "test2",
+						req.Predicate = &pb.ChangepointPredicate{
+							TestIdContain: "test2",
 						}
 
 						res, err := server.QueryChangepointsInGroup(ctx, req)
@@ -523,7 +523,7 @@ func TestValidateRequest(t *testing.T) {
 				NominalStartPosition: 1,
 				StartHour:            timestamppb.New(time.Unix(1000, 0)),
 			},
-			Predicate: &pb.ChangepointPredicateLegacy{},
+			Predicate: &pb.ChangepointPredicate{},
 		}
 		Convey("valid", func() {
 			err := validateQueryChangepointsInGroupRequest(req)
@@ -603,8 +603,8 @@ func TestValidateRequest(t *testing.T) {
 	})
 }
 
-func makeChangepointRow(TestIDNum, lowerBound, upperBound int64) *changepoints.ChangepointRow {
-	return &changepoints.ChangepointRow{
+func makeChangepointRow(TestIDNum, lowerBound, upperBound int64) *changepoints.ChangepointDetailRow {
+	return &changepoints.ChangepointDetailRow{
 		Project:     "chromium",
 		TestIDNum:   TestIDNum,
 		TestID:      fmt.Sprintf("test%d", TestIDNum),
@@ -632,14 +632,19 @@ func makeChangepointRow(TestIDNum, lowerBound, upperBound int64) *changepoints.C
 }
 
 type fakeChangepointClient struct {
-	ReadChangepointsResult              []*changepoints.ChangepointRow
+	ReadChangepointsResult              []*changepoints.ChangepointDetailRow
 	ReadChangepointGroupSummariesResult []*changepoints.GroupSummary
+	ReadChangepointsInGroupResult       []*changepoints.ChangepointRow
 }
 
-func (f *fakeChangepointClient) ReadChangepoints(ctx context.Context, project string, week time.Time) ([]*changepoints.ChangepointRow, error) {
+func (f *fakeChangepointClient) ReadChangepoints(ctx context.Context, project string, week time.Time) ([]*changepoints.ChangepointDetailRow, error) {
 	return f.ReadChangepointsResult, nil
 }
 
 func (f *fakeChangepointClient) ReadChangepointGroupSummaries(ctx context.Context, opts changepoints.ReadChangepointGroupSummariesOptions) ([]*changepoints.GroupSummary, string, error) {
 	return f.ReadChangepointGroupSummariesResult, "next-page", nil
+}
+
+func (f *fakeChangepointClient) ReadChangepointsInGroup(ctx context.Context, opts changepoints.ReadChangepointsInGroupOptions) (changepoints []*changepoints.ChangepointRow, err error) {
+	return f.ReadChangepointsInGroupResult, nil
 }
