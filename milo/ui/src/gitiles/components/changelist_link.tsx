@@ -18,7 +18,7 @@ import { getGerritChangeURL } from '@/gitiles/tools/utils';
 import { GerritChange } from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
 
 export interface ChangelistLinkProps {
-  readonly changelist: GerritChange;
+  readonly changelist: Omit<GerritChange, 'project'>;
 }
 
 export function ChangelistLink({ changelist }: ChangelistLinkProps) {
