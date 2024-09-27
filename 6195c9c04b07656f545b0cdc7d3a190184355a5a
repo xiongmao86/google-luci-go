@@ -16,6 +16,24 @@
       "message": "Can you upload a demo?",
       "revId": "6195c9c04b07656f545b0cdc7d3a190184355a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c81b43_54a3f7b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-09-27T07:00:58Z",
+      "side": 1,
+      "message": "It does not work in staging because LUCI analysis ingests prod data rather than staging data. Here\u0027s a screenshot in local dev.\nhttps://screenshot.googleplex.com/BAn8b287xPw9EpN",
+      "parentUuid": "5727607a_e6f76c99",
+      "revId": "6195c9c04b07656f545b0cdc7d3a190184355a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
