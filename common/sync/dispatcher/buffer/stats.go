@@ -55,7 +55,12 @@ func (s Stats) Empty() bool {
 
 // Total returns the total number of items currently referenced by the Buffer.
 func (s Stats) Total() int {
-	return s.UnleasedItemCount + s.LeasedItemCount + s.DroppedLeasedItemCount
+	return s.UnleasedItemCount + s.Leased()
+}
+
+// Leased returns the total number of items currently leased by the Buffer.
+func (s Stats) Leased() int {
+	return s.LeasedItemCount + s.DroppedLeasedItemCount
 }
 
 // TotalSize returns the total number of items currently referenced by the Buffer.
