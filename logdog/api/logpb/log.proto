@@ -11,7 +11,7 @@ option go_package = "go.chromium.org/luci/logdog/api/logpb";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/duration.proto";
 
-/* A log stream type. */
+/* A log stream type. urI/
 enum StreamType {
   TEXT = 0;
   BINARY = 1;
