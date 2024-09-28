@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "973acf90_80182ab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-28T07:43:26Z",
+      "side": 1,
+      "message": "note: I originally thought that introducing a waitgroup was the way to solve this, but the current coordinator core logic is entirely based on message-passing; adding a waitgroup actually made the situation much more complicated.\n\nThere could be another way to tackle this by keeping a separate counter of in-flight \"nil\" batches, but SendFn(nil) was already pretty weird. Using a real item and a real Batch and tagging it via the Meta field seemed like a better all around fix.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 66
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "42980a06_9d89ac58",
         "filename": "buildbucket/cmd/bbagent/build_client.go",
         "patchSetId": 1
