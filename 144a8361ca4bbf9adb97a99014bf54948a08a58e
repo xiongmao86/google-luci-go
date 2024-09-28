@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245d5558_4c6b0ad9",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-28T07:40:30Z",
+      "side": 0,
+      "message": "these generic parameters were all redundant and generating linter spam.",
+      "revId": "144a8361ca4bbf9adb97a99014bf54948a08a58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a200a63b_5675ae21",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-28T07:40:30Z",
+      "side": 0,
+      "message": "this was the bug before - this goroutine is entirely unsynchronized with `run` because `run` is looking at state.buf.Stats() to figure out what\u0027s in-flight. The othe goroutine above is pushing a batch obtained from LeaseOne, meaning that the buffer is accounting for it.",
+      "revId": "144a8361ca4bbf9adb97a99014bf54948a08a58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
