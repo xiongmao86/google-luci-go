@@ -37,6 +37,8 @@ var Internal = struct {
 	RunTryjobResultReportDelay     metric.CumulativeDistribution
 	RunResetTriggerAttempted       metric.Counter
 	QuotaOp                        metric.Counter
+	CreateToFirstTryjobLatency     metric.CumulativeDistribution
+	StartToFirstTryjobLatency      metric.CumulativeDistribution
 }{
 	BuildbucketRPCCount: metric.NewCounter(
 		"cv/internal/buildbucket_rpc/count",
@@ -184,5 +186,33 @@ var Internal = struct {
 		field.String("policy_resource"),
 		field.String("op"),
 		field.String("status"),
+	),
+	CreateToFirstTryjobLatency: metric.NewCumulativeDistribution(
+		"cv/internal/runs/create_to_first_tryjob_latency",
+		"Distribution of the time elapsed from the time the Run is created to the"+
+			"time LUCI CV has successfully launched the first Tryjob of this Run. "+
+			"If no Tryjob has been launched for this Run, no metric will be reported.",
+		&types.MetricMetadata{Units: types.Milliseconds},
+		// Bucketer for 1ms...1h range.
+		distribution.GeometricBucketer(
+			math.Pow(float64(1*time.Hour/time.Millisecond), 1.0/nBuckets), nBuckets,
+		),
+		field.String("project"),
+		field.String("config_group"),
+		field.String("mode"),
+	),
+	StartToFirstTryjobLatency: metric.NewCumulativeDistribution(
+		"cv/internal/runs/start_to_first_tryjob_latency",
+		"Distribution of the time elapsed from the time the Run started to the"+
+			"time LUCI CV has successfully launched the first Tryjob of this Run. "+
+			"If no Tryjob has been launched for this Run, no metric will be reported.",
+		&types.MetricMetadata{Units: types.Milliseconds},
+		// Bucketer for 1ms...1h range.
+		distribution.GeometricBucketer(
+			math.Pow(float64(1*time.Hour/time.Millisecond), 1.0/nBuckets), nBuckets,
+		),
+		field.String("project"),
+		field.String("config_group"),
+		field.String("mode"),
 	),
 }

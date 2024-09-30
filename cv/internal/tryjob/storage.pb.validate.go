@@ -769,6 +769,8 @@ func (m *ExecutionState) validate(all bool) error {
 		}
 	}
 
+	// no validation rules for TimeToFirstTryjobMetricsReported
+
 	if len(errors) > 0 {
 		return ExecutionStateMultiError(errors)
 	}
