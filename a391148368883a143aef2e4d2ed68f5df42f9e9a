@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7976a2f_939638fa",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T23:51:13Z",
+      "side": 1,
+      "message": "Is it the possible time duration that a build could stay in PENDING? For instance, if there aren\u0027t enough bots available in the pool, a build could stay in PENDING for 12 hours? It\u0027d be quite unusual, but I have seen a couple of builders with high-pending times during normal operations, due to limited H/W.\n\nSo...I think the upper bound should be high enough to cover the max lifetime of a build, which is 5 days? I\u0027m also open to shorter durations, like 1d.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d52-54",
+      "parentUuid": "e0d7feeb_6366dee4",
+      "range": {
+        "startLine": 196,
+        "startChar": 24,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0d217ba_96db21cb",
         "filename": "cv/internal/metrics/internal.go",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think successfully launched indicates !reuse. But I guess it\u0027s not that well-known from this comment. I\u0027ll add some additonal comments to the metric.\n\n\u003e this metric will miss a run of which tryjobs are either FAILED or SUCCEEDED due to reuse. It\u0027d be great to list all these.\n\nWould that be covered by the comment \"If no Tryjob has been launched for this Run, no metric will be reported.\"?",
       "parentUuid": "f0d217ba_96db21cb",
+      "range": {
+        "startLine": 207,
+        "startChar": 53,
+        "endLine": 207,
+        "endChar": 59
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4c030c_30d45742",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T23:51:13Z",
+      "side": 1,
+      "message": "oops you are right; both metrics would only report the time for the Runs that successfully launched at least one Tryjob, excluding reused ones.\n\nWDYT of the following?\n\n```\nTime elapsed from the Run start to the first successful tryjob launch time.\nRuns not successfully launching at least one Tryjob\n(due to tryjob reuse or launch failures) are not reported. \n```\n\n(I think we can omit \"Distribution of ...\", as the streamz metadata already tells the information)",
+      "parentUuid": "66c20fc1_cc57447d",
       "range": {
         "startLine": 207,
         "startChar": 53,
@@ -189,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15eb7bc0_44635708",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T23:51:13Z",
+      "side": 1,
+      "message": "acked; resolving",
+      "parentUuid": "ef9ed5bd_381387e7",
+      "range": {
+        "startLine": 208,
+        "startChar": 49,
+        "endLine": 208,
+        "endChar": 76
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c748b408_1209ad09",
@@ -249,6 +321,30 @@
       "side": 1,
       "message": "there are 2 metrics in total (i.e. `start_to_first_tryjob_latency` and `create_to_first_tryjob_latency`). They are reported together so I just use a single boolean field to indicate that. I don\u0027t want to make a boolean for each metric. So WDYT of \"first_tryjob_latency_metrics_reported\"?",
       "parentUuid": "8f4decfa_f724324a",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 15
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e518a435_12b9ed2e",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T23:51:13Z",
+      "side": 1,
+      "message": "ah you are right; I\u0027m sorry. `first_tryjob_latency_metrics_reported` sgtm.",
+      "parentUuid": "229307a7_7997c0bb",
       "range": {
         "startLine": 286,
         "startChar": 7,
