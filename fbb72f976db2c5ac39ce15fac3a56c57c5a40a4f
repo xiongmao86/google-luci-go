@@ -16,6 +16,24 @@
       "message": "Why does deleting a group navigate to the creation form?",
       "revId": "fbb72f976db2c5ac39ce15fac3a56c57c5a40a4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b5d8cf_1590da8d",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 32
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-09-30T03:18:21Z",
+      "side": 1,
+      "message": "changed to navigate to administrators instead",
+      "parentUuid": "f37d8886_69e18946",
+      "revId": "fbb72f976db2c5ac39ce15fac3a56c57c5a40a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
