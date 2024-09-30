@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0d7feeb_6366dee4",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-30T23:21:58Z",
+      "side": 1,
+      "message": "no specific reason, I think it would never go over to 1h unless there\u0027s an bad outage. Any other suggested value?",
+      "parentUuid": "094b277a_f23c40af",
+      "range": {
+        "startLine": 196,
+        "startChar": 24,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0d217ba_96db21cb",
         "filename": "cv/internal/metrics/internal.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-30T22:48:42Z",
       "side": 1,
       "message": "Can you also note that the reused tryjobs won\u0027t be counted? Also, if a given run reuses past tryjob results for all the tryjobs, it won\u0027t be reported here, right?\n\nAlso, this metric will miss a run of which tryjobs are either `FAILED` or `SUCCEEDED` due to reuse. It\u0027d be great to list all these.\n\n\nI think it\u0027s important to clarify that this metric will exclude such runs to make it clear that the percentile of this metric may not exactly represents the actual percentile in the entire runs created. Especially, if someone tries to compare the percentile of the two metrics, they\u0027d be better to be aware the differences.\n- create_to_first_tryjob_latency\n- start_to_first_tryjob_latency",
+      "range": {
+        "startLine": 207,
+        "startChar": 53,
+        "endLine": 207,
+        "endChar": 59
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c20fc1_cc57447d",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-30T23:21:58Z",
+      "side": 1,
+      "message": "I think successfully launched indicates !reuse. But I guess it\u0027s not that well-known from this comment. I\u0027ll add some additonal comments to the metric.\n\n\u003e this metric will miss a run of which tryjobs are either FAILED or SUCCEEDED due to reuse. It\u0027d be great to list all these.\n\nWould that be covered by the comment \"If no Tryjob has been launched for this Run, no metric will be reported.\"?",
+      "parentUuid": "f0d217ba_96db21cb",
       "range": {
         "startLine": 207,
         "startChar": 53,
@@ -95,6 +143,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef9ed5bd_381387e7",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-30T23:21:58Z",
+      "side": 1,
+      "message": "Not really for prevention but really making detection easier. I think this should be the metric we need to alert on instead of pickup latency because it contains the entire user-sensible overhead.",
+      "parentUuid": "f65bc1ed_15506542",
+      "range": {
+        "startLine": 208,
+        "startChar": 49,
+        "endLine": 208,
+        "endChar": 76
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf9d219_3e38a8ea",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-30T23:21:58Z",
+      "side": 1,
+      "message": "Yes, I will explain it.",
+      "parentUuid": "4cad125d_8b937778",
+      "range": {
+        "startLine": 208,
+        "startChar": 26,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c748b408_1209ad09",
         "filename": "cv/internal/tryjob/execute/execute.go",
         "patchSetId": 1
@@ -129,6 +225,30 @@
       "writtenOn": "2024-09-30T22:48:42Z",
       "side": 1,
       "message": "I\u0027d use the same metric name, `start_to_first_tryjob_latency`. If someone searches with the metric name in codesearch for some reasons, they\u0027d probably be interested in this property as well.\n\n\nhow about `bool start_to_first_tryjob_latency_reported`",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 15
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229307a7_7997c0bb",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-09-30T23:21:58Z",
+      "side": 1,
+      "message": "there are 2 metrics in total (i.e. `start_to_first_tryjob_latency` and `create_to_first_tryjob_latency`). They are reported together so I just use a single boolean field to indicate that. I don\u0027t want to make a boolean for each metric. So WDYT of \"first_tryjob_latency_metrics_reported\"?",
+      "parentUuid": "8f4decfa_f724324a",
       "range": {
         "startLine": 286,
         "startChar": 7,
