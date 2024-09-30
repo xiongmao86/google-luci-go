@@ -135,6 +135,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0b201a4_ef6c3169",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-09-30T15:53:18Z",
+      "side": 1,
+      "message": "Consider giving this a bit longer, more specific name like \u0027mustSendPerMinQPS\u0027 to evoke that this applies in fewer circumstances than \"mustSend\" alone communicates.",
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fac668b_b5e79a6a",
         "filename": "common/sync/dispatcher/coordinator.go",
         "patchSetId": 1
