@@ -43,6 +43,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c6cd981_14f4b7e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:06:06Z",
+      "side": 1,
+      "message": "So everything was already going over one channel before - both real batches and nil batches. The issue is that the \u0027nil\u0027 batches were never properly tracked by the machinery which did orderly shutdown. Typically the dispatcher waits for all outstanding work to be drained/skipped/tossed, etc. before shutting down the channel, but because the nil batches weren\u0027t tracked, they could still be in-flight after shutdown.\n\nThis CL changes it so that there are never any nil batches now - MinQPS is satisfied by sending batches containing a exactly 1 zero-valued payload type, plus a special Meta tag so that the processor function can disambiguate these synthesized batches. The zero-value item, however, is now tracked using the same machinery as user-provided values, meaning that these batches will need do be processed/skipped/drained or whatever before the core loop shuts down (thus keeping the result channel open until all results have been generated).\n\n(btw this library is actually pretty hard to get right - I do wish there were something like this in the go stdlib to handle rate limiting, goroutine management, controlled buffering, orderly shutdown (e.g. both on context cancelation and on closure of the send-side), etc 😊)",
+      "parentUuid": "b1e8d73a_d98ffc55",
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "42980a06_9d89ac58",
         "filename": "buildbucket/cmd/bbagent/build_client.go",
         "patchSetId": 1
@@ -98,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffb463b_34732b62",
+        "filename": "common/sync/dispatcher/buffer/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:06:06Z",
+      "side": 1,
+      "message": "I believe that this can no longer occur - I will check to see if this check can be removed (or, I will update the comment at least).\n\nedit: documented that ACK/NACK(nil) will panic",
+      "parentUuid": "cfc3cd8a_4cb7d8d7",
+      "range": {
+        "startLine": 326,
+        "startChar": 5,
+        "endLine": 326,
+        "endChar": 15
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae060e28_7beac94a",
@@ -133,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b37be1c_2bc9c27d",
+        "filename": "common/sync/dispatcher/buffer/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:06:06Z",
+      "side": 1,
+      "message": "Done (yep, this was a copy/pasta typo)",
+      "parentUuid": "ae060e28_7beac94a",
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b201a4_ef6c3169",
@@ -150,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78490a7f_9a97744b",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b201a4_ef6c3169",
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fac668b_b5e79a6a",
@@ -163,6 +241,30 @@
       "writtenOn": "2024-09-30T15:49:48Z",
       "side": 1,
       "message": "In the general case, when a Go function or method returns something and an error, the value of something may be meaningless when the error is non-nil. There are exceptions (io.Reader\u0027s Read method, or things that are documented to return partial results in case of specific errors, etc.).\n\nSince I don\u0027t see anything too special in AddNoBlock\u0027s docs and you expect it to succeed here, consider swapping the order and check that err \u003d\u003d nil before checking the value of dropped:\n\n```suggestion\n\t\t\tif err !\u003d nil {\n\t\t\t\tpanic(fmt.Sprintf(\"impossible - adding minimum sized item to empty buffer failed: %s\", err))\n\t\t\t}\n\t\t\tif dropped !\u003d nil {\n\t\t\t\tpanic(fmt.Sprintf(\"impossible - dropped data from empty buffer: %v\", dropped))\n\t\t\t}\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 4
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f899c13_0788086e",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:06:06Z",
+      "side": 1,
+      "message": "Good call - I\u0027m... really not sure why I did this backwards 🤔",
+      "parentUuid": "9fac668b_b5e79a6a",
       "range": {
         "startLine": 130,
         "startChar": 0,
