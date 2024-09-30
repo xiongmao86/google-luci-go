@@ -183,7 +183,7 @@ func (u *Updater) conditionallyUpdate(ctx context.Context, id common.TryjobID, s
 	var priorStatus tryjob.Status
 	tj, err := u.mutator.Update(ctx, id, func(tj *tryjob.Tryjob) error {
 		switch {
-		case status == tj.Status && proto.Equal(tj.Result, result):
+		case status == tj.Status && resultsSemanticEqual(tj.Result, result):
 			return tryjob.ErrStopMutation
 		case tj.Result.GetUpdateTime() != nil && result.GetUpdateTime() != nil && tj.Result.GetUpdateTime().AsTime().After(result.GetUpdateTime().AsTime()):
 			// the stored Tryjob is newer, skip update
@@ -205,6 +205,22 @@ func (u *Updater) conditionallyUpdate(ctx context.Context, id common.TryjobID, s
 		}
 	}
 	return nil
+}
+
+// returns whether two tryjob Results are semantically equal.
+//
+// Currently, comparing two results without comparing the UpdateTime in the
+// Backend.
+func resultsSemanticEqual(left, right *tryjob.Result) bool {
+	// Clone the results instead of modifying input.
+	left, right = proto.Clone(left).(*tryjob.Result), proto.Clone(right).(*tryjob.Result)
+	if left != nil {
+		left.UpdateTime = nil
+	}
+	if right != nil {
+		right.UpdateTime = nil
+	}
+	return proto.Equal(left, right)
 }
 
 func (u *Updater) reportTryjobEndedStatus(ctx context.Context, tj *tryjob.Tryjob) error {
