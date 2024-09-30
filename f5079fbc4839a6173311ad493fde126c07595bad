@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c328652c_2387c8c2",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T18:18:37Z",
+      "side": 1,
+      "message": "It could be empty if there are items in the buffer which haven\u0027t been flushed yet.\n\nThis could happen if:\n  * The items are too new (we are waiting for more items, or waiting for a timeout (BatchAgeMax).\n  * There are too many in-flight leases already (e.g. MaxLeases).",
+      "parentUuid": "b66716fe_630e6247",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 52
+      },
+      "revId": "f5079fbc4839a6173311ad493fde126c07595bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e708b243_cc4320a6",
         "filename": "common/sync/dispatcher/coordinator.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-30T17:28:31Z",
       "side": 1,
       "message": "so this MinQPSBatch is a batch with 1 zero item? Can it be a batch with no items? I think it will be more logical... I guess it breaks stats tracking or something?",
+      "range": {
+        "startLine": 139,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 14
+      },
+      "revId": "f5079fbc4839a6173311ad493fde126c07595bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a8e525_e575ccff",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T18:18:37Z",
+      "side": 1,
+      "message": "Yeah it breaks stat tracking",
+      "parentUuid": "e708b243_cc4320a6",
       "range": {
         "startLine": 139,
         "startChar": 3,
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-30T17:28:31Z",
       "side": 1,
       "message": "I wonder, how completion of this goroutine is synchronized? What prevents `state.resultCh` from being closed after send(...) finishes, but before \"\u003c-\" actually completes? I guess any in-flight batches block closing `state.resultCh` until they go through fully? Perhaps its worth commenting here.",
+      "range": {
+        "startLine": 146,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 6
+      },
+      "revId": "f5079fbc4839a6173311ad493fde126c07595bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0315c3a9_9a29456d",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T18:18:37Z",
+      "side": 1,
+      "message": "The only closer for resultCh is `run`, and it will only close when the input channel is closed AND the buffer is empty (so, no buffered items, and no in-flight items). sendBatches (this function) runs synchronously in run, so when we did LeaseOne above, it recorded the synthetic item in the buffer stats, so it will now show up in leased items.\n\nAdded comment",
+      "parentUuid": "dd82c83b_8de7ad61",
       "range": {
         "startLine": 146,
         "startChar": 3,

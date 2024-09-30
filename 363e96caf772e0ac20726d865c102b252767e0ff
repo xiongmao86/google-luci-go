@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21e80d0_30bdf2ce",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T18:18:37Z",
+      "side": 1,
+      "message": "I actually just switched to an explicit \u0027synthetic item\u0027 construct and left Meta alone.",
+      "parentUuid": "ed8b2d65_dab46223",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "363e96caf772e0ac20726d865c102b252767e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4438c216_cdd899d8",
@@ -78,6 +102,30 @@
       "writtenOn": "2024-09-30T17:28:31Z",
       "side": 1,
       "message": "nit: too many words",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 57
+      },
+      "revId": "363e96caf772e0ac20726d865c102b252767e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d38d320_e9bdf677",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T18:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4438c216_cdd899d8",
       "range": {
         "startLine": 93,
         "startChar": 39,
