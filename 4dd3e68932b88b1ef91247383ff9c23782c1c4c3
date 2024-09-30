@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f5fe8b_53e3e6f5",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T18:22:45Z",
+      "side": 1,
+      "message": "This is way too much. If before on a *first* transient error it would wait 225 ms, not it waits 30s. It means various \"random\" glitches that happen even on a good network would now delay operations by full 30s.\n\nPlease use something like\n\n```\nretry.ExponentialBackoff(225*time.Millisecond, 60*time.Second, retry.Attempts(12))\n```\n\n(compared to default `retry.ExponentialBackoff(225*time.Millisecond, 2*time.Second, retry.Attempts(6))`)",
+      "range": {
+        "startLine": 106,
+        "startChar": 44,
+        "endLine": 106,
+        "endChar": 58
+      },
+      "revId": "4dd3e68932b88b1ef91247383ff9c23782c1c4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
