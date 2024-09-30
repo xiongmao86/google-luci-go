@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0c97c0_6af39bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:23:00Z",
+      "side": 1,
+      "message": "OK, PTAL - I also added a regression test which reliably panics in the previous version of the library",
+      "revId": "6ed1ac26398945091655608e9eace889eb1ea0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
