@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6d09b5_1282e212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-09-30T07:52:50Z",
+      "side": 1,
+      "message": "This is so legacy behavior is maintained. Having the members filtered out may have unintended consequences, as it\u0027s a new feature. Added logging so we can get an idea of what users/services are using this.",
+      "revId": "05c1f14120b89781d9d2de276d9bd0f852356957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
