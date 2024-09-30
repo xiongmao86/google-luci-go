@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed8b2d65_dab46223",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T18:08:18Z",
+      "side": 1,
+      "message": "`len(Data) \u003d\u003d 0` unfortunately doesn\u0027t work - the buffer stats track # items and sizeof(items), not specifically the number of batches.\n\nI\u0027ll add a note on Meta",
+      "parentUuid": "20c3aacd_0389abfe",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 37
+      },
+      "revId": "363e96caf772e0ac20726d865c102b252767e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4438c216_cdd899d8",
         "filename": "common/sync/dispatcher/coordinator.go",
         "patchSetId": 2
