@@ -80,6 +80,29 @@
       },
       "revId": "144a8361ca4bbf9adb97a99014bf54948a08a58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874bb77b_c27153e8",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 0,
+      "message": "lol, you actually \"purposefully\" deleted a character to make this typo :)",
+      "range": {
+        "startLine": 120,
+        "startChar": 40,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "144a8361ca4bbf9adb97a99014bf54948a08a58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

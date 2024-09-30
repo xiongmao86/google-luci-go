@@ -142,6 +142,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fdebe9a_0e5b8a67",
+        "filename": "common/sync/dispatcher/buffer/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 1,
+      "message": "nit: there\u0027re min(...) and max(...) generics in Go now (we live in the future!) https://pkg.go.dev/builtin#max",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 1
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae060e28_7beac94a",
         "filename": "common/sync/dispatcher/buffer/stats.go",
         "patchSetId": 1
@@ -270,6 +293,121 @@
         "startChar": 0,
         "endLine": 135,
         "endChar": 4
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e4bd22_c577dee8",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 1,
+      "message": "nit: Options",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dcb35a4_c050dbd7",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 1,
+      "message": "than",
+      "range": {
+        "startLine": 131,
+        "startChar": 39,
+        "endLine": 131,
+        "endChar": 42
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9472a5_bf56c109",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 1,
+      "message": "\"with a batch that has Meta field set to ...\" ?",
+      "range": {
+        "startLine": 132,
+        "startChar": 55,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40723deb_1c12c617",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 1,
+      "message": "nit: drop, we are already inside Options struct",
+      "range": {
+        "startLine": 137,
+        "startChar": 27,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7585d4a5_721a48f6",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 1,
+      "message": "what nil SendFn invocations? This looks like leftover from the previous way it was working",
+      "range": {
+        "startLine": 142,
+        "startChar": 20,
+        "endLine": 142,
+        "endChar": 53
       },
       "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

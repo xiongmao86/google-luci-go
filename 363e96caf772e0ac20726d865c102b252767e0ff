@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14245a8d_9f2a98dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:07:44Z",
+      "side": 1,
+      "message": "I was looking when you uploaded a new patch. Sending my nits so far to start reviewing the new patch (I haven\u0027t looked at the actual implementation yet).",
+      "revId": "363e96caf772e0ac20726d865c102b252767e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
