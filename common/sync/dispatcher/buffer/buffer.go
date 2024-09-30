@@ -23,6 +23,7 @@ package buffer
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
@@ -317,14 +318,14 @@ func (buf *Buffer[T]) ForceLeaseAll() []*Batch[T] {
 //
 // Calling ACK/NACK on the same Batch twice will panic.
 // Calling ACK/NACK on a Batch not returned from LeaseOne will panic.
+// Calling ACK/NACK on a nil Batch will panic.
 func (buf *Buffer[T]) ACK(leased *Batch[T]) {
 	buf.removeLease(leased)
 }
 
 func (buf *Buffer[T]) removeLease(leased *Batch[T]) (live bool) {
 	if leased == nil {
-		// Nil batch. Bail out.
-		return
+		panic(fmt.Errorf("%T.removeLease - called with `nil` batch.", buf))
 	}
 
 	if _, known := buf.unAckedLeases[leased]; !known {
@@ -353,6 +354,7 @@ func (buf *Buffer[T]) removeLease(leased *Batch[T]) (live bool) {
 //
 // Calling ACK/NACK on the same Batch twice will panic.
 // Calling ACK/NACK on a Batch not returned from LeaseOne will panic.
+// Calling ACK/NACK on a nil Batch will panic.
 func (buf *Buffer[T]) NACK(ctx context.Context, err error, leased *Batch[T]) {
 	if live := buf.removeLease(leased); !live {
 		return
@@ -366,27 +368,13 @@ func (buf *Buffer[T]) NACK(ctx context.Context, err error, leased *Batch[T]) {
 		leased.nextSend = clock.Now(ctx).Add(toWait)
 	}
 
-	leased.countedItems = intMin(len(leased.Data), leased.countedItems)
+	leased.countedItems = min(len(leased.Data), leased.countedItems)
 	var newSize int
 	for i := range leased.Data {
 		newSize += leased.Data[i].Size
 	}
-	leased.countedSize = intMin(newSize, leased.countedSize)
+	leased.countedSize = min(newSize, leased.countedSize)
 
 	buf.unleased.PushBatch(leased)
 	buf.stats.add(leased, categoryUnleased)
-}
-
-func intMin(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
-}
-
-func intMax(a, b int) int {
-	if a > b {
-		return a
-	}
-	return b
 }

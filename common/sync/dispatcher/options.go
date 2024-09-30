@@ -59,6 +59,12 @@ import (
 // to Buffer.Retry.
 type ErrorFn[T any] func(failedBatch *buffer.Batch[T], err error) (retry bool)
 
+type minQPSBatchType struct{}
+
+// MinQPSBatch is a sentinel object which is used in conjunction with
+// Options.MinQPS.
+var MinQPSBatch minQPSBatchType
+
 // Options is the configuration options for NewChannel.
 type Options[T any] struct {
 	// [OPTIONAL] The ErrorFn to use (see ErrorFn docs for details).
@@ -116,18 +122,31 @@ type Options[T any] struct {
 
 	// [OPTIONAL] The minimal frequency of invoking SendFn.
 	//
-	// If greater than zero, this Channel will invoke SendFn at least this often.
-	// If there's a period of time longer than this with no work items, Channel
-	// will invoke SendFn with a nil batch.
+	// If greater than zero, this Channel will invoke SendFn at least this often,
+	// as long as:
+	//   * the Channel remains open.
+	//   * the Channel Buffer has no data (no pending data and no outstanding
+	//     SendFn goroutines).
 	//
-	// Errors returned from these nil SendFn invocations are still processed
-	// normally, and nil batches still count against QPSLimit.
+	// If there's a period of time longer than this with no work items where the
+	// criteria above matches, Channel will invoke SendFn with a batch whose Meta
+	// field is set to the MinQPSBatch sentinel object (Data will contain
+	// a zero-valued T - use `batch.Meta == dispatcher.MinQPSBatch` to discern if
+	// this batch was due to MinQPS).
+	//
+	// NOTE: Depending on the Buffer.FullBehavior setting, these synthesized items
+	// could cause existing leases to drop (so - if SendFn returns an error, and
+	// ErrorFn returns `retry == true`, the channel may end up dropping the batch
+	// because some other MinQPSBatch's were synthesized).
+	//
+	// Errors returned from these SendFn invocations are still processed
+	// normally, and synthesized batches still count against QPSLimit.
 	//
 	// It is an error to specify a MinQPS value which is
 	// * greater than QPSLimit.Limit(),
 	// * or is rate.Inf.
 	//
-	// Default: No minimum QPS, no nil batches will be sent.
+	// Default: No minimum QPS, no MinQPSBatch batches will be sent.
 	MinQPS rate.Limit
 
 	// [OPTIONAL]
