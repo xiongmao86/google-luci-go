@@ -16,6 +16,23 @@
       "message": "Going to land this one to make sure bbagent is cool w/ it in -dev; Chan please take a look at as well if you can and we can make follow-up changes.",
       "revId": "44d8e22308cd4b9b00e6e4769e3c97102ca5c372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a1fc66_f541c8b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T20:40:19Z",
+      "side": 1,
+      "message": "Hm... `go test -race` is not particularly slow for the new test on my macbook, not sure why mac went sideways.",
+      "revId": "44d8e22308cd4b9b00e6e4769e3c97102ca5c372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
