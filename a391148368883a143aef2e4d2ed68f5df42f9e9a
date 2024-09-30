@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094b277a_f23c40af",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T22:48:42Z",
+      "side": 1,
+      "message": "any specific reason to pick 1h?",
+      "range": {
+        "startLine": 196,
+        "startChar": 24,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d217ba_96db21cb",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T22:48:42Z",
+      "side": 1,
+      "message": "Can you also note that the reused tryjobs won\u0027t be counted? Also, if a given run reuses past tryjob results for all the tryjobs, it won\u0027t be reported here, right?\n\nAlso, this metric will miss a run of which tryjobs are either `FAILED` or `SUCCEEDED` due to reuse. It\u0027d be great to list all these.\n\n\nI think it\u0027s important to clarify that this metric will exclude such runs to make it clear that the percentile of this metric may not exactly represents the actual percentile in the entire runs created. Especially, if someone tries to compare the percentile of the two metrics, they\u0027d be better to be aware the differences.\n- create_to_first_tryjob_latency\n- start_to_first_tryjob_latency",
+      "range": {
+        "startLine": 207,
+        "startChar": 53,
+        "endLine": 207,
+        "endChar": 59
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cad125d_8b937778",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T22:48:42Z",
+      "side": 1,
+      "message": "Can you clarify the meaning of `launched`? Successfully scheduled the build?",
+      "range": {
+        "startLine": 208,
+        "startChar": 26,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65bc1ed_15506542",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T22:48:42Z",
+      "side": 1,
+      "message": "I\u0027m wondering how this metric could be used to prevent similar incidents. In the particular outage, would the graph be simply be empty?",
+      "range": {
+        "startLine": 208,
+        "startChar": 49,
+        "endLine": 208,
+        "endChar": 76
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c748b408_1209ad09",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T22:48:42Z",
+      "side": 1,
+      "message": "I\u0027d remove `firstTryjobTime.IsZero()`. It\u0027d be cleaner.\n\ni.e.,\n\n```\nvar earliestCreated time.Time\nfor i, tj :\u003d range tryjobs {\n    ...\n    if ct :\u003d tj.Result.GetCreateTime().AsTime(); ct.Before(earliestCreated) {\n        earliestCreated \u003d ct\n    }\n}\n\nif !execState.TimeToFirstTryjobMetricsReported \u0026\u0026 !earliestCreated.IsZero() {\n    // report it\n    ...\n}\n```",
+      "range": {
+        "startLine": 478,
+        "startChar": 93,
+        "endLine": 478,
+        "endChar": 162
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4decfa_f724324a",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-09-30T22:48:42Z",
+      "side": 1,
+      "message": "I\u0027d use the same metric name, `start_to_first_tryjob_latency`. If someone searches with the metric name in codesearch for some reasons, they\u0027d probably be interested in this property as well.\n\n\nhow about `bool start_to_first_tryjob_latency_reported`",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 15
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
