@@ -163,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d727322_160777a2",
+        "filename": "common/sync/dispatcher/buffer/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdebe9a_0e5b8a67",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 1
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae060e28_7beac94a",
@@ -321,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e03b686_6d045c2c",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0e4bd22_c577dee8",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dcb35a4_c050dbd7",
@@ -334,6 +382,30 @@
       "writtenOn": "2024-09-30T17:07:44Z",
       "side": 1,
       "message": "than",
+      "range": {
+        "startLine": 131,
+        "startChar": 39,
+        "endLine": 131,
+        "endChar": 42
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4042659_894fb160",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dcb35a4_c050dbd7",
       "range": {
         "startLine": 131,
         "startChar": 39,
@@ -367,6 +439,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b653b7_b2df69a1",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9472a5_bf56c109",
+      "range": {
+        "startLine": 132,
+        "startChar": 55,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40723deb_1c12c617",
@@ -390,6 +486,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7176c463_93927ae2",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:22:40Z",
+      "side": 1,
+      "message": "this should have been Buffer.FullBehavior - this Options is dispatcher.Options which contains a buffer.Options.",
+      "parentUuid": "40723deb_1c12c617",
+      "range": {
+        "startLine": 137,
+        "startChar": 27,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7585d4a5_721a48f6",
@@ -403,6 +523,30 @@
       "writtenOn": "2024-09-30T17:07:44Z",
       "side": 1,
       "message": "what nil SendFn invocations? This looks like leftover from the previous way it was working",
+      "range": {
+        "startLine": 142,
+        "startChar": 20,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9624ec7_7807cc37",
+        "filename": "common/sync/dispatcher/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T17:22:40Z",
+      "side": 1,
+      "message": "fixed (yes it was)",
+      "parentUuid": "7585d4a5_721a48f6",
       "range": {
         "startLine": 142,
         "startChar": 20,
