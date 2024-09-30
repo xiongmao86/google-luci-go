@@ -33,6 +33,23 @@
       "message": "Hm... `go test -race` is not particularly slow for the new test on my macbook, not sure why mac went sideways.",
       "revId": "44d8e22308cd4b9b00e6e4769e3c97102ca5c372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83dcbb96_3d9b09a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-09-30T20:41:19Z",
+      "side": 1,
+      "message": "Oh, the bot seems to have hung w/o any output for that step at all. Likely unrelated (but still annoying)",
+      "revId": "44d8e22308cd4b9b00e6e4769e3c97102ca5c372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
