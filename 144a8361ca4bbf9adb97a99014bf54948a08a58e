@@ -33,6 +33,29 @@
       "message": "this was the bug before - this goroutine is entirely unsynchronized with `run` because `run` is looking at state.buf.Stats() to figure out what\u0027s in-flight. The othe goroutine above is pushing a batch obtained from LeaseOne, meaning that the buffer is accounting for it.",
       "revId": "144a8361ca4bbf9adb97a99014bf54948a08a58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b92fc64_a9dd3947",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-09-30T15:49:48Z",
+      "side": 0,
+      "message": "I trust this was the only place that did this, since the new code expects batches to always be non-nil.",
+      "range": {
+        "startLine": 127,
+        "startChar": 13,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "144a8361ca4bbf9adb97a99014bf54948a08a58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

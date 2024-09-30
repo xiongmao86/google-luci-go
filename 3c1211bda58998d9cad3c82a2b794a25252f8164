@@ -26,6 +26,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b1e8d73a_d98ffc55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-09-30T15:49:48Z",
+      "side": 1,
+      "message": "The approach of coalescing everything (including \"nil batches\" due to min QPS) over one channel to fix this makes sense to me. This still needs to be reviewed by people more familiar with this codebase (which I think is enforced, since I\u0027m not an OWNER in this dir). Left minor comments. Thanks.",
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "42980a06_9d89ac58",
         "filename": "buildbucket/cmd/bbagent/build_client.go",
         "patchSetId": 1
@@ -54,6 +71,87 @@
       "writtenOn": "2024-09-28T07:44:19Z",
       "side": 1,
       "message": "Interestingly, bbagent is the only user of MinQPS that I found when searching...",
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc3cd8a_4cb7d8d7",
+        "filename": "common/sync/dispatcher/buffer/buffer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-09-30T15:49:48Z",
+      "side": 1,
+      "message": "Is this a different kind of \"nil batch\", one that can still happen?",
+      "range": {
+        "startLine": 326,
+        "startChar": 5,
+        "endLine": 326,
+        "endChar": 15
+      },
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae060e28_7beac94a",
+        "filename": "common/sync/dispatcher/buffer/stats.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-09-30T15:49:48Z",
+      "side": 1,
+      "message": "Slightly out of scope of this CL, but should this say \"total size of items\"? Otherwise it\u0027s not clear how it differs from Stats.Total.",
+      "fixSuggestions": [
+        {
+          "fixId": "f26c8d88_e7f81707",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/sync/dispatcher/buffer/stats.go",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "// TotalSize returns the total size of items currently referenced by the Buffer.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fac668b_b5e79a6a",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2024-09-30T15:49:48Z",
+      "side": 1,
+      "message": "In the general case, when a Go function or method returns something and an error, the value of something may be meaningless when the error is non-nil. There are exceptions (io.Reader\u0027s Read method, or things that are documented to return partial results in case of specific errors, etc.).\n\nSince I don\u0027t see anything too special in AddNoBlock\u0027s docs and you expect it to succeed here, consider swapping the order and check that err \u003d\u003d nil before checking the value of dropped:\n\n```suggestion\n\t\t\tif err !\u003d nil {\n\t\t\t\tpanic(fmt.Sprintf(\"impossible - adding minimum sized item to empty buffer failed: %s\", err))\n\t\t\t}\n\t\t\tif dropped !\u003d nil {\n\t\t\t\tpanic(fmt.Sprintf(\"impossible - dropped data from empty buffer: %v\", dropped))\n\t\t\t}\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 4
+      },
       "revId": "3c1211bda58998d9cad3c82a2b794a25252f8164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
