@@ -36,7 +36,7 @@ describe('<GroupsList />', () => {
 
     render(
       <FakeContextProvider>
-            <GroupsList selectionChanged={() => {}} createFormSelected={() => {}} />
+            <GroupsList />
       </FakeContextProvider>,
     );
 
@@ -52,7 +52,7 @@ describe('<GroupsList />', () => {
 
     render(
         <FakeContextProvider>
-            <GroupsList selectionChanged={() => {}} createFormSelected={() => {}} />
+            <GroupsList />
         </FakeContextProvider>,
     );
     await screen.findByTestId('groups-list-error');
