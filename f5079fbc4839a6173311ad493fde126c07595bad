@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66716fe_630e6247",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:28:31Z",
+      "side": 1,
+      "message": "how can buf be non-empty, yet LeaseOne returning nil?",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 52
+      },
+      "revId": "f5079fbc4839a6173311ad493fde126c07595bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e708b243_cc4320a6",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:28:31Z",
+      "side": 1,
+      "message": "so this MinQPSBatch is a batch with 1 zero item? Can it be a batch with no items? I think it will be more logical... I guess it breaks stats tracking or something?",
+      "range": {
+        "startLine": 139,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 14
+      },
+      "revId": "f5079fbc4839a6173311ad493fde126c07595bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd82c83b_8de7ad61",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:28:31Z",
+      "side": 1,
+      "message": "I wonder, how completion of this goroutine is synchronized? What prevents `state.resultCh` from being closed after send(...) finishes, but before \"\u003c-\" actually completes? I guess any in-flight batches block closing `state.resultCh` until they go through fully? Perhaps its worth commenting here.",
+      "range": {
+        "startLine": 146,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 6
+      },
+      "revId": "f5079fbc4839a6173311ad493fde126c07595bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bd217e_4799379c",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-09-30T17:28:31Z",
+      "side": 1,
+      "message": "Does any of the code above blocks? If not, rate.Limiter seems like an overkill, since no waiting is done, and the reservation is canceled right after it is obtained.",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 20
+      },
+      "revId": "f5079fbc4839a6173311ad493fde126c07595bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
