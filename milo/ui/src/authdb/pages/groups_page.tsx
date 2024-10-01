@@ -26,10 +26,13 @@ import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
+import { GroupsListElement } from '@/authdb/components/groups_list';
+import { createRef } from 'react';
 
 export function GroupsPage() {
   const { ['__luci_ui__-raw-*']: groupName } = useParams();
   const navigate = useNavigate();
+  const listRef = createRef<GroupsListElement>();
 
   useEffect(() => {
     if (!groupName) {
@@ -39,6 +42,10 @@ export function GroupsPage() {
 
   if (!groupName) {
     return <></>;
+  }
+  
+  const createGroupComplete = (groupName: string) => {
+    listRef.current?.updateAndSelect(groupName);
   }
 
   return (
@@ -60,7 +67,7 @@ export function GroupsPage() {
         >
           <Box className="groups-details-container">
             {groupName === 'new!' ? (
-              <GroupsFormNew />
+              <GroupsFormNew createGroupComplete={createGroupComplete}/>
             ) : (
               <>
                 <GroupsForm

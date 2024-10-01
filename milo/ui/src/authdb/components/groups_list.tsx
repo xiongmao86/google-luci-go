@@ -23,17 +23,33 @@ import { useQuery } from '@tanstack/react-query';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import { GroupsListItem } from '@/authdb/components/groups_list_item';
-import {useState} from 'react';
+import {useState, forwardRef, useImperativeHandle} from 'react';
 import { Virtuoso } from 'react-virtuoso'
 import { Link } from 'react-router-dom';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
+import { useNavigate } from 'react-router-dom';
 
 interface GroupsListProps {
   selectedGroup: string;
 }
 
-export const GroupsList = (({selectedGroup} : GroupsListProps) => {
+export interface GroupsListElement {
+  updateAndSelect: (groupName: string) => void;
+}
+
+
+export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
+  (
+  { selectedGroup }, ref
+  ) => {
   const [filteredGroups, setFilteredGroups] = useState<AuthGroup[]>();
+  const navigate = useNavigate();
+
+  useImperativeHandle(ref, () => ({
+    updateAndSelect: (groupName: string) => {
+      navigate(getURLPathFromAuthGroup(groupName), { replace: true });
+    },
+  }));
 
   const client = useAuthServiceClient();
   const {

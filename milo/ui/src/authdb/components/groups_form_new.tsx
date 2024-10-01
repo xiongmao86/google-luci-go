@@ -46,7 +46,11 @@ const theme = createTheme({
   },
 });
 
-export function GroupsFormNew() {
+interface GroupsFormNewProps {
+  createGroupComplete: (groupName: string) => void;
+}
+
+export function GroupsFormNew({createGroupComplete}: GroupsFormNewProps) {
   const [name, setName] = useState<string>('');
   const [nameErrorMessage, setNameErrorMessage] = useState<string>('');
   const [description, setDescription] = useState<string>('');
@@ -70,6 +74,7 @@ export function GroupsFormNew() {
     onSuccess: () => {
       setErrorMessage('');
       setSuccessCreatedGroup(true);
+      createGroupComplete(name);
     },
     onError: () => {
       setSuccessCreatedGroup(false);
