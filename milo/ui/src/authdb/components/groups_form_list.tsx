@@ -17,6 +17,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import DoneIcon from '@mui/icons-material/Done';
 import Checkbox from '@mui/material/Checkbox';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -26,7 +27,6 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import {useState, forwardRef, useImperativeHandle, useEffect} from 'react';
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
-
 import './groups_list.css';
 
 interface GroupsFormListProps {
@@ -58,7 +58,7 @@ const asItems = (values: string[]) => {
   values.forEach((item) => {
     items.push({
       value: item,
-      include: true,
+      include: false,
     })
   })
   return items;
@@ -137,7 +137,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         }
       }
       if (currentItem) {
-        setItems([...items, {value: currentItem, include: true}]);
+        setItems([...items, {value: currentItem, include: false}]);
         resetTextfield()
       }
     }
@@ -169,14 +169,34 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       }
       setItems(updatedItems);
     }
+    
+    const hasSelected = () => {
+      for (const item of items) {
+        if (item.include) {
+          return true;
+        }
+      }
+      return false;
+    }
 
+    const removeItems = () => {
+      for (let i = items.length - 1; i >= 0; i--) {
+        if (items[i].include) {
+          setItems(items.splice(i, 1));
+        }
+      }
+    }
+  
     return (
     <TableContainer data-testid='groups-form-list'>
     <Table sx={{ p: 0, pt: '15px', width: '100%' }} data-testid='mouse-enter-table'>
         <TableBody>
       <TableRow>
-        <TableCell colSpan={2} sx={{pb :0}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
+        <TableCell colSpan={2} sx={{pb :0, mb: 1.5}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
           <Typography variant="h6"> {name}</Typography>
+          {hasSelected() &&
+            <Button variant="contained" color="error" sx={{ml: 2}} startIcon={<RemoveCircleOutlineIcon />} onClick={removeItems}>Remove</Button>
+          }
         </TableCell>
       </TableRow>
       {items && items.map((item, index) =>
@@ -185,12 +205,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
             <Checkbox sx={{pt: 0, pb: 0}} checked={item.include} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
             {isNewItem(item.value)
             ? <Typography variant="body2" color="green">{item.value}</Typography>
-            : <>
-              {(!item.include)
-                ? <Typography variant="body2" color="red" style={{textDecoration:'line-through'}} data-testid={`removed-item-${item.value}`} id="removed-item">{item.value}</Typography>
-                : <Typography variant="body2">{item.value}</Typography>
-              }
-              </>
+            : <Typography variant="body2">{item.value}</Typography>
             }
           </TableCell>
         </TableRow>
