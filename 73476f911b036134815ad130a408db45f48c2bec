@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a588469_fa2c2bb8",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-01T21:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e70c77_6eac44a4",
+      "range": {
+        "startLine": 1728,
+        "startChar": 2,
+        "endLine": 1728,
+        "endChar": 46
+      },
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14dd5e40_ceb684f2",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d152dbd1_2703fd2f",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-01T21:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14dd5e40_ceb684f2",
+      "range": {
+        "startLine": 1752,
+        "startChar": 1,
+        "endLine": 1754,
+        "endChar": 5
+      },
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1266d6b_96c294e1",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-10-01T19:00:55Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 6947,
+        "startChar": 1,
+        "endLine": 6948,
+        "endChar": 25
+      },
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125ea658_a63f14e4",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 6948,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-01T21:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1266d6b_96c294e1",
       "range": {
         "startLine": 6947,
         "startChar": 1,
