@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "057dd29f_5582fd09",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-01T23:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72145f16_73d58c7d",
+      "revId": "2adf8dbd13f31dbc583c05ac88ab2e9c83a6a4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c031444b_377ca5f4",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-09-25T18:21:03Z",
       "side": 1,
       "message": "It seems a bit aggressive to fail the config ingestion because of this...\n\nAlso what if we successfully enqueue the task, but later we fail to save the new config?\n\nWDYT if we keep a list of builders that need to enqueue the PopPendingBuildTask, and enqueue them after all builder configs are processed (e.g. [here](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/buildbucket/appengine/internal/config/project.go;l\u003d431;drc\u003d6ae8091bb76c1643a3c988855670f32819f7bbb4))?",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 7
+      },
+      "revId": "2adf8dbd13f31dbc583c05ac88ab2e9c83a6a4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3e5f17_ced70b43",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-01T23:43:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c031444b_377ca5f4",
       "range": {
         "startLine": 293,
         "startChar": 6,
