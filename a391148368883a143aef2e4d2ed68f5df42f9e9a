@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98dd657d_508783ab",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-01T17:29:09Z",
+      "side": 1,
+      "message": "\u003e The duration this metric measures is from Run creation to LUCI CV successfully made a ScheduleBuild request\n\noops, I\u0027m sorry. I misunderstood what \"launch\" means. 1h sgtm; resolving",
+      "parentUuid": "a9c3a755_9e5f198a",
+      "range": {
+        "startLine": 196,
+        "startChar": 24,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0d217ba_96db21cb",
@@ -370,6 +394,30 @@
       "side": 1,
       "message": "wouldn\u0027t earliestCreated never get assigned in this case? Because anything before zero time would always evaluate to false. I\u0027ve recactored a bit to make the code more readable.",
       "parentUuid": "c748b408_1209ad09",
+      "range": {
+        "startLine": 478,
+        "startChar": 93,
+        "endLine": 478,
+        "endChar": 162
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18088396_8cb81681",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-01T17:29:09Z",
+      "side": 1,
+      "message": "- time.Time is not an interface\n- the type-default value for time.Time is a valid value. (and it would return true for IsZero())\n- AsTime() returns a unix 0 time, which is 1970-1-1 00:00:00\n   https://github.com/protocolbuffers/protobuf-go/blob/v1.34.2/types/known/timestamppb/timestamp.pb.go#L200\n\n\nIn other words, AsTime() would not return a value before the time.Time zero value, and I think it\u0027s not necessary to check IsZero() inside the for loop.",
+      "parentUuid": "78fb91d2_b38e2f25",
       "range": {
         "startLine": 478,
         "startChar": 93,

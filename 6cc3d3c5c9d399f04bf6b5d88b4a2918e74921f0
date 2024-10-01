@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfdc860_6abf9d20",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-01T17:29:09Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 194,
+        "startChar": 56,
+        "endLine": 194,
+        "endChar": 76
+      },
+      "revId": "6cc3d3c5c9d399f04bf6b5d88b4a2918e74921f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
