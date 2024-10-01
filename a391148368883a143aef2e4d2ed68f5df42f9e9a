@@ -430,6 +430,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d0a817a_fee35e5a",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-01T18:44:28Z",
+      "side": 1,
+      "message": "sure, checking the time in proto is optional and that is more handling the case where createTime is not populated in the result. But I think checking whether firstTryjobTime/earliestCreatedTime is necessary? Because that is for first-time assignment.",
+      "parentUuid": "18088396_8cb81681",
+      "range": {
+        "startLine": 478,
+        "startChar": 93,
+        "endLine": 478,
+        "endChar": 162
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f4decfa_f724324a",
         "filename": "cv/internal/tryjob/storage.proto",
         "patchSetId": 1
