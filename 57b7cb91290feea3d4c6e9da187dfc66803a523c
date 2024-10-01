@@ -180,6 +180,30 @@
       },
       "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039af47d_c57d07c4",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2024-10-01T21:10:15Z",
+      "side": 1,
+      "message": "Each batch request from Scheduke could have test runners from many different parent builds.",
+      "parentUuid": "eb753b56_5f30bc0e",
+      "range": {
+        "startLine": 1832,
+        "startChar": 2,
+        "endLine": 1836,
+        "endChar": 3
+      },
+      "revId": "57b7cb91290feea3d4c6e9da187dfc66803a523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
