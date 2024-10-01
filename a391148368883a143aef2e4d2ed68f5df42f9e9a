@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9c3a755_9e5f198a",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-01T16:51:08Z",
+      "side": 1,
+      "message": "The duration this metric measures is from Run creation to LUCI CV successfully made a ScheduleBuild request to Buildbucket. It doesn\u0027t care how long the build stays in PENDING. Therefore, anything larger than 1m (except for chromeos which has stabilization delay) should indicate something went wrong. The duration should normally be in O(s).",
+      "parentUuid": "d7976a2f_939638fa",
+      "range": {
+        "startLine": 196,
+        "startChar": 24,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0d217ba_96db21cb",
         "filename": "cv/internal/metrics/internal.go",
         "patchSetId": 1
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "oops you are right; both metrics would only report the time for the Runs that successfully launched at least one Tryjob, excluding reused ones.\n\nWDYT of the following?\n\n```\nTime elapsed from the Run start to the first successful tryjob launch time.\nRuns not successfully launching at least one Tryjob\n(due to tryjob reuse or launch failures) are not reported. \n```\n\n(I think we can omit \"Distribution of ...\", as the streamz metadata already tells the information)",
       "parentUuid": "66c20fc1_cc57447d",
+      "range": {
+        "startLine": 207,
+        "startChar": 53,
+        "endLine": 207,
+        "endChar": 59
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8545aea0_0350cabc",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-01T16:51:08Z",
+      "side": 1,
+      "message": "Done. How does that look now.",
+      "parentUuid": "7f4c030c_30d45742",
       "range": {
         "startLine": 207,
         "startChar": 53,
@@ -261,6 +309,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4e2a62_4c6c32a5",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-01T16:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf9d219_3e38a8ea",
+      "range": {
+        "startLine": 208,
+        "startChar": 26,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c748b408_1209ad09",
@@ -274,6 +346,30 @@
       "writtenOn": "2024-09-30T22:48:42Z",
       "side": 1,
       "message": "I\u0027d remove `firstTryjobTime.IsZero()`. It\u0027d be cleaner.\n\ni.e.,\n\n```\nvar earliestCreated time.Time\nfor i, tj :\u003d range tryjobs {\n    ...\n    if ct :\u003d tj.Result.GetCreateTime().AsTime(); ct.Before(earliestCreated) {\n        earliestCreated \u003d ct\n    }\n}\n\nif !execState.TimeToFirstTryjobMetricsReported \u0026\u0026 !earliestCreated.IsZero() {\n    // report it\n    ...\n}\n```",
+      "range": {
+        "startLine": 478,
+        "startChar": 93,
+        "endLine": 478,
+        "endChar": 162
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78fb91d2_b38e2f25",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-01T16:51:08Z",
+      "side": 1,
+      "message": "wouldn\u0027t earliestCreated never get assigned in this case? Because anything before zero time would always evaluate to false. I\u0027ve recactored a bit to make the code more readable.",
+      "parentUuid": "c748b408_1209ad09",
       "range": {
         "startLine": 478,
         "startChar": 93,
@@ -345,6 +441,30 @@
       "side": 1,
       "message": "ah you are right; I\u0027m sorry. `first_tryjob_latency_metrics_reported` sgtm.",
       "parentUuid": "229307a7_7997c0bb",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 15
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23b6c14_7045b65e",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-01T16:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e518a435_12b9ed2e",
       "range": {
         "startLine": 286,
         "startChar": 7,
