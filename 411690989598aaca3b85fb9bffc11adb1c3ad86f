@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5407b2d_e6327958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-01T20:54:55Z",
+      "side": 1,
+      "message": "PTAL\n\nhttps://crrev.com/c/5899983 disables the caches for BotInfo",
+      "revId": "411690989598aaca3b85fb9bffc11adb1c3ad86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
