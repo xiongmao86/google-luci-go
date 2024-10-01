@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7e31e6ed_e1529f0c",
+        "filename": "swarming/server/rpcs/bots_delete_bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-01T21:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9713261a_3842bcb2",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "411690989598aaca3b85fb9bffc11adb1c3ad86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6aa6a49b_71f61f96",
         "filename": "swarming/server/rpcs/bots_delete_bot.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-01T21:03:41Z",
       "side": 1,
       "message": "this API is stupid... it will always be True :-/",
+      "range": {
+        "startLine": 60,
+        "startChar": 30,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "411690989598aaca3b85fb9bffc11adb1c3ad86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600fdc68_ef7f6f9f",
+        "filename": "swarming/server/rpcs/bots_delete_bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-01T21:23:47Z",
+      "side": 1,
+      "message": "Yeah...",
+      "parentUuid": "6aa6a49b_71f61f96",
       "range": {
         "startLine": 60,
         "startChar": 30,
