@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baff3565_9240230a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-01T19:00:55Z",
+      "side": 1,
+      "message": "lgtm pending the answer to the question if its OK to require the same parent for all builds in a batch",
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e70c77_6eac44a4",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-01T19:00:55Z",
+      "side": 1,
+      "message": "del?",
+      "range": {
+        "startLine": 1728,
+        "startChar": 2,
+        "endLine": 1728,
+        "endChar": 46
+      },
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dd5e40_ceb684f2",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-01T19:00:55Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 1752,
+        "startChar": 1,
+        "endLine": 1754,
+        "endChar": 5
+      },
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1266d6b_96c294e1",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 6948,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-01T19:00:55Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 6947,
+        "startChar": 1,
+        "endLine": 6948,
+        "endChar": 25
+      },
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
