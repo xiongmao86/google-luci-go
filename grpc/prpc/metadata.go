@@ -32,15 +32,24 @@ import (
 // See also Client.prepareRequest.
 func isReservedMetadataKey(k string) bool {
 	switch {
-	case strings.HasPrefix(k, "X-Prpc-"):
-		return true
-
+	// These HTTP headers are vital for the pRPC protocol and should not be messed
+	// with.
 	case k == "Accept",
 		k == "Accept-Encoding",
 		k == "Content-Encoding",
 		k == "Content-Length",
 		k == "Content-Type",
 		k == "X-Content-Type-Options":
+		return true
+
+	// These headers are used internally by pRPC protocol and should not be
+	// messed with.
+	case strings.HasPrefix(k, "X-Prpc-"):
+		return true
+
+	// CORS policies should be set via server.AccessControl callback, not via
+	// individual RPCs.
+	case strings.HasPrefix(k, "Access-Control-"):
 		return true
 
 	default:
