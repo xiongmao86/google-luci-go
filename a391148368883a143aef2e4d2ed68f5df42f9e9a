@@ -452,6 +452,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd059ba6_c43099aa",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-01T18:49:18Z",
+      "side": 1,
+      "message": "acked; found what I missed. 😂",
+      "parentUuid": "8d0a817a_fee35e5a",
+      "range": {
+        "startLine": 478,
+        "startChar": 93,
+        "endLine": 478,
+        "endChar": 162
+      },
+      "revId": "a391148368883a143aef2e4d2ed68f5df42f9e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f4decfa_f724324a",
