@@ -1567,6 +1567,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	validReq, idxMapBlds := getValidReqs(reqs, merr)
 	blds := make([]*model.Build, len(validReq))
 	resultdbOpts := make([]resultdb.CreateOptions, len(validReq))
+	bldrsMcb := make(map[*pb.BuilderID]struct{})
 
 	pBld, err := validateParent(ctx)
 	if err != nil {
@@ -1632,6 +1633,10 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		blds[i] = &model.Build{
 			Proto: build,
 		}
+		if _, ok := bldrsMcb[blds[i].Proto.Builder]; cfg.GetMaxConcurrentBuilds() > 0 && !ok {
+			// max_concurrent_builds is enabled for this builder.
+			bldrsMcb[blds[i].Proto.Builder] = struct{}{}
+		}
 		resultdbOpts[i] = resultdb.CreateOptions{
 			// Build is an export root in ResultDB if it has no parent, or if
 			// explicitly requested.
@@ -1675,6 +1680,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		idxMapBldToReq: idxMapBlds,
 		reqIDs:         reqIDs,
 		merr:           merr,
+		bldrsMcb:       bldrsMcb,
 	}
 	return bc.createBuilds(ctx)
 }
