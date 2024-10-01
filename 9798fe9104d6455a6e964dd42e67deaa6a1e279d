@@ -33,6 +33,24 @@
       "message": "Slightly confused by the addition of this. Why does the legacy endpoint not need the auth check for fetching members?",
       "revId": "9798fe9104d6455a6e964dd42e67deaa6a1e279d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa2aea4_2afa0def",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-01T06:58:34Z",
+      "side": 1,
+      "message": "The privacy filter is a new feature in v2. My concern is if I apply the filter to this legacy endpoint, it will break whatever\u0027s calling it. So I want to maintain existing behavior and log who\u0027s calling this.",
+      "parentUuid": "c4e05f55_42b597fa",
+      "revId": "9798fe9104d6455a6e964dd42e67deaa6a1e279d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
