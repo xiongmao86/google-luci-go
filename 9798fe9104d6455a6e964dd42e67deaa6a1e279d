@@ -16,6 +16,23 @@
       "message": "v1 endpoint code: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/ui/rest_api.py;l\u003d1095-1122",
       "revId": "9798fe9104d6455a6e964dd42e67deaa6a1e279d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e05f55_42b597fa",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2024-10-01T06:53:09Z",
+      "side": 1,
+      "message": "Slightly confused by the addition of this. Why does the legacy endpoint not need the auth check for fetching members?",
+      "revId": "9798fe9104d6455a6e964dd42e67deaa6a1e279d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
