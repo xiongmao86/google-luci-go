@@ -42,12 +42,14 @@ import (
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/service/datastore"
 	rdbpbutil "go.chromium.org/luci/resultdb/pbutil"
+	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/common/buildcel"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	modeldefs "go.chromium.org/luci/buildbucket/appengine/model/defs"
+	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
@@ -163,7 +165,7 @@ func UpdateProjectCfg(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-
+	bldrsMcb := make(map[*pb.BuilderID]struct{})
 	for i, meta := range cfgMetas {
 		project := meta.ConfigSet.Project()
 		if cfgs[i] == nil || cfgs[i].Content == "" {
@@ -271,6 +273,19 @@ func UpdateProjectCfg(ctx context.Context) error {
 
 				if bldr, ok := bldrMap[cfgBldrName]; ok {
 					delete(bldrMap, cfgBldrName)
+					// Trigger a PopPendingBuildTask if max_concurrent_builds
+					// is increased or reset.
+					old := bldr.Config.GetMaxConcurrentBuilds()
+					new := cfgBuilder.GetMaxConcurrentBuilds()
+					if old != 0 && (new > old || new == 0) {
+						bldrID, err := protoutil.ParseBuilderID(protoutil.ToBuilderIDString(project, cfgBktName, bldr.ID))
+						if err != nil {
+							return err
+						}
+						if _, ok := bldrsMcb[bldrID]; !ok {
+							bldrsMcb[bldrID] = struct{}{}
+						}
+					}
 					if bldr.ConfigHash == cfgBuilderHash {
 						continue
 					}
@@ -429,6 +444,19 @@ func UpdateProjectCfg(ctx context.Context) error {
 		}
 	}
 
+	// Trigger all the popPendingBuild tasks.
+	for bldrID := range bldrsMcb {
+		// Import CreatePopPendingBuildTask will cause a circular dependency error.
+		err = tq.AddTask(ctx, &tq.Task{
+			Title: "pop-pending-build-0",
+			Payload: &taskdefs.PopPendingBuildTask{
+				BuilderId: bldrID,
+			},
+		})
+		if err != nil {
+			return err
+		}
+	}
 	return datastore.Delete(ctx, toDelete)
 }
 
