@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef68dc5e_49326d30",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-02T05:47:05Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need the `else` because of the early return.",
+      "revId": "04af9e2755a45fe570d5908ca77e00660dce4c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
