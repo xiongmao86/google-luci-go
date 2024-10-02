@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae319b5d_83ccccef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T17:25:56Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "9e22b89da9ccea6a9b24e31572509d84e968dcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485abf87_a01e25fe",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T17:25:56Z",
+      "side": 1,
+      "message": "If we convert the BuilderID keys to string, you\u0027ll be able to use [stringset](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/common/data/stringset/stringset.go) here",
+      "range": {
+        "startLine": 534,
+        "startChar": 10,
+        "endLine": 534,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f80bc032_45564d9d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/create_build.go",
+              "range": {
+                "startLine": 534,
+                "startChar": 0,
+                "endLine": 535,
+                "endChar": 0
+              },
+              "replacement": "\tbldrsMcb stringset.Set\n"
+            },
+            {
+              "path": "buildbucket/appengine/rpc/create_build.go",
+              "range": {
+                "startLine": 692,
+                "startChar": 0,
+                "endLine": 693,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tmcbEnabled :\u003d bc.bldrsMcb.Has(protoutil.FormatBuilderID(bldrID))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e22b89da9ccea6a9b24e31572509d84e968dcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b800f64_167644c4",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T17:25:56Z",
+      "side": 1,
+      "message": "nit: MCB",
+      "range": {
+        "startLine": 534,
+        "startChar": 6,
+        "endLine": 534,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "725e0052_5882ee0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/rpc/create_build.go",
+              "range": {
+                "startLine": 534,
+                "startChar": 0,
+                "endLine": 535,
+                "endChar": 0
+              },
+              "replacement": "\tbldrsMCB map[*pb.BuilderID]struct{}\n"
+            },
+            {
+              "path": "buildbucket/appengine/rpc/create_build.go",
+              "range": {
+                "startLine": 692,
+                "startChar": 0,
+                "endLine": 693,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t_, mcbEnabled :\u003d bc.bldrsMCB[bldrID]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e22b89da9ccea6a9b24e31572509d84e968dcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
