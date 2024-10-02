@@ -16,6 +16,40 @@
       "message": "PTAL, see the test diff for what actually changed",
       "revId": "4165d7cb55daaae1e1027c4ad4b8cd4e27bf0e80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06130d20_3e39e184",
+        "filename": "grpc/prpc/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-02T19:09:06Z",
+      "side": 1,
+      "message": "tiny docstring?",
+      "revId": "4165d7cb55daaae1e1027c4ad4b8cd4e27bf0e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463c2efd_e7af41d6",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-02T19:09:06Z",
+      "side": 1,
+      "message": "point out CORS manipulators and call out reserved headers?",
+      "revId": "4165d7cb55daaae1e1027c4ad4b8cd4e27bf0e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
