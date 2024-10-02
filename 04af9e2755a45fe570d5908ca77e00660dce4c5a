@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d30d589_d84cb5fd",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-02T05:54:57Z",
+      "side": 1,
+      "message": "Also maybe update this comment:\n```\n// The member identity type is \"user\" (either explicitly,\n// or implicitly assumed when no type is specified).\n// It must be an email.\n```",
+      "revId": "04af9e2755a45fe570d5908ca77e00660dce4c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48580b12_fb4a655e",
+        "filename": "milo/ui/src/authdb/common/helpers.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-02T05:54:57Z",
+      "side": 1,
+      "message": "This should handle if the user has explicitly written `user:\u003cemail\u003e`.",
+      "revId": "04af9e2755a45fe570d5908ca77e00660dce4c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef68dc5e_49326d30",
         "filename": "milo/ui/src/authdb/common/helpers.tsx",
         "patchSetId": 5
