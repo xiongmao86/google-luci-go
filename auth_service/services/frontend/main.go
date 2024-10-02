@@ -64,6 +64,15 @@ import (
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 )
 
+var (
+	// ErrAnonymousIdentity is returned for APIs that require users to be
+	// signed in.
+	ErrAnonymousIdentity = errors.New("anonymous identity")
+	// ErrCheckMembership is returned if there is an error looking up group
+	// memberships when checking API access.
+	ErrCheckMembership = errors.New("failed to check group membership")
+)
+
 func main() {
 	modules := []module.Module{
 		encryptedcookies.NewModuleFromFlags(), // for authenticating web UI calls
@@ -129,65 +138,89 @@ func main() {
 			s.AccessControl = prpc.AllowOriginAll
 		})
 
-		// The middleware chain applied to all plain HTTP routes.
-		mw := router.MiddlewareChain{
+		// The middleware chain applied to all UI routes.
+		uiMW := router.MiddlewareChain{
 			templates.WithTemplates(prepareTemplates(&srv.Options)),
 			auth.Authenticate(srv.CookieAuth),
 			requireLogin,
 			authorizeUIAccess,
 		}
 
-		// The middleware chain for API like routes.
-		apiMw := router.MiddlewareChain{
-			auth.Authenticate(
-				// The preferred authentication method.
-				&openid.GoogleIDTokenAuthMethod{
-					AudienceCheck: openid.AudienceMatchesHost,
-					SkipNonJWT:    true, // pass OAuth2 access tokens through
-				},
-				// Backward compatibility for the RPC Explorer and old clients.
-				&auth.GoogleOAuth2Method{
-					Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"},
-				},
-			),
-			authorizeAPIAccess,
-		}
-
-		srv.Routes.GET("/", mw, func(ctx *router.Context) {
+		srv.Routes.GET("/", uiMW, func(ctx *router.Context) {
 			http.Redirect(ctx.Writer, ctx.Request, "/auth/groups", http.StatusFound)
 		})
-		srv.Routes.GET("/auth/groups", mw, servePage("pages/groups.html"))
+		srv.Routes.GET("/auth/groups", uiMW, servePage("pages/groups.html"))
 		// Note that external groups have "/" in their names.
-		srv.Routes.GET("/auth/groups/*groupName", mw, servePage("pages/groups.html"))
-		srv.Routes.GET("/auth/listing", mw, servePage("pages/listing.html"))
-		srv.Routes.GET("/auth/change_log", mw, servePage("pages/change_log.html"))
-		srv.Routes.GET("/auth/ip_allowlists", mw, servePage("pages/ip_allowlists.html"))
-		srv.Routes.GET("/auth/lookup", mw, servePage("pages/lookup.html"))
-		srv.Routes.GET("/auth/services", mw, servePage("pages/services.html"))
+		srv.Routes.GET("/auth/groups/*groupName", uiMW, servePage("pages/groups.html"))
+		srv.Routes.GET("/auth/listing", uiMW, servePage("pages/listing.html"))
+		srv.Routes.GET("/auth/change_log", uiMW, servePage("pages/change_log.html"))
+		srv.Routes.GET("/auth/ip_allowlists", uiMW, servePage("pages/ip_allowlists.html"))
+		srv.Routes.GET("/auth/lookup", uiMW, servePage("pages/lookup.html"))
+		srv.Routes.GET("/auth/services", uiMW, servePage("pages/services.html"))
 
+		// Helper to create middleware chains requiring the caller to be
+		// authenticated and a member in any of the given groups.
+		makeAPIMw := func(groups ...string) router.MiddlewareChain {
+			return router.MiddlewareChain{
+				auth.Authenticate(
+					// The preferred authentication method.
+					&openid.GoogleIDTokenAuthMethod{
+						AudienceCheck: openid.AudienceMatchesHost,
+						SkipNonJWT:    true, // pass OAuth2 access tokens through
+					},
+					// Backward compatibility for the RPC Explorer and old clients.
+					&auth.GoogleOAuth2Method{
+						Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"},
+					},
+				),
+				authorizeAPIAccess(groups),
+			}
+		}
+
+		// Middleware chain for legacy APIs available to trusted services.
+		// These are services that are eligible for PubSub subscriber
+		// authorization and read access to the AuthDB in its entirety.
+		trustedServicesMw := makeAPIMw(model.TrustedServicesGroup, model.AdminGroup)
 		// For PubSub subscriber and AuthDB Google Storage reader authorization.
 		//
 		// Note: the endpoint path is unchanged as there are no API changes,
 		// and it's specified in
 		// https://pkg.go.dev/go.chromium.org/luci/server/auth/service#AuthService.RequestAccess
-		srv.Routes.GET("/auth_service/api/v1/authdb/subscription/authorization", apiMw, adaptGrpcErr(subscription.CheckAccess))
-		srv.Routes.POST("/auth_service/api/v1/authdb/subscription/authorization", apiMw, adaptGrpcErr(subscription.Authorize))
-		srv.Routes.DELETE("/auth_service/api/v1/authdb/subscription/authorization", apiMw, adaptGrpcErr(subscription.Deauthorize))
+		srv.Routes.GET("/auth_service/api/v1/authdb/subscription/authorization",
+			trustedServicesMw, adaptGrpcErr(subscription.CheckAccess))
+		srv.Routes.POST("/auth_service/api/v1/authdb/subscription/authorization",
+			trustedServicesMw, adaptGrpcErr(subscription.Authorize))
+		srv.Routes.DELETE("/auth_service/api/v1/authdb/subscription/authorization",
+			trustedServicesMw, adaptGrpcErr(subscription.Deauthorize))
+		// Support legacy endpoint for AuthDB revisions.
+		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID",
+			trustedServicesMw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
 
+		// Middleware chain for legacy APIs available with basic service access.
+		// These are callers that have read access to groups.
+		authServiceAccessMw := makeAPIMw(
+			srvauthdb.AuthServiceAccessGroup,
+			model.AdminGroup)
 		// Support legacy endpoint to get an AuthGroup.
-		srv.Routes.GET("/auth/api/v1/groups/*groupName", apiMw, adaptGrpcErr(groupsServer.GetLegacyAuthGroup))
+		srv.Routes.GET("/auth/api/v1/groups/*groupName",
+			authServiceAccessMw, adaptGrpcErr(groupsServer.GetLegacyAuthGroup))
 		// Support legacy endpoint to get the expanded listing of an AuthGroup.
-		srv.Routes.GET("/auth/api/v1/listing/groups/*groupName", apiMw, adaptGrpcErr(groupsServer.GetLegacyListing))
+		srv.Routes.GET("/auth/api/v1/listing/groups/*groupName",
+			authServiceAccessMw, adaptGrpcErr(groupsServer.GetLegacyListing))
 		// Support legacy endpoint to check group membership.
-		srv.Routes.GET("/auth/api/v1/memberships/check", apiMw, adaptGrpcErr(authdbServer.CheckLegacyMembership))
+		srv.Routes.GET("/auth/api/v1/memberships/check",
+			authServiceAccessMw, adaptGrpcErr(authdbServer.CheckLegacyMembership))
 
-		// Legacy authdbrevision serving.
-		// TODO(cjacomet): Add smoke test for this endpoint
-		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", apiMw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
-		srv.Routes.GET("/auth/api/v1/server/oauth_config", nil, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
 		if enableGroupImports {
-			srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
+			// Add endpoint for group imports.
+			// No group membership required, but the caller must be signed in.
+			requireAuthenticatedMw := makeAPIMw()
+			srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName",
+				requireAuthenticatedMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
 		}
+
+		// Allow anonymous access to the OAuth config.
+		srv.Routes.GET("/auth/api/v1/server/oauth_config", nil, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
 
 		return nil
 	})
@@ -286,35 +319,41 @@ func authorizeUIAccess(ctx *router.Context, next router.Handler) {
 	}
 }
 
-// authorizeAPIAccess checks whether the caller is allowed to access the API.
-func authorizeAPIAccess(ctx *router.Context, next router.Handler) {
-	jsonErr := func(err error, code int) {
-		w := ctx.Writer
-		if res, err := json.Marshal(map[string]any{"text": err.Error()}); err == nil {
-			http.Error(w, string(res), code)
+// authorizeAPIAccess is used to generate a function which checks whether the
+// caller is allowed to access the API. The caller must be signed in and a
+// member in any of the given groups.
+func authorizeAPIAccess(groups []string) func(ctx *router.Context, next router.Handler) {
+	return func(ctx *router.Context, next router.Handler) {
+		jsonErr := func(err error, code int) {
+			w := ctx.Writer
+			if res, err := json.Marshal(map[string]any{"text": err.Error()}); err == nil {
+				http.Error(w, string(res), code)
+			}
 		}
-	}
 
-	if auth.CurrentIdentity(ctx.Request.Context()) == identity.AnonymousIdentity {
-		jsonErr(errors.New("anonymous identity"), http.StatusForbidden)
-		return
-	}
+		// Check the caller is signed in.
+		requestCtx := ctx.Request.Context()
+		caller := auth.CurrentIdentity(requestCtx)
+		if caller == identity.AnonymousIdentity {
+			jsonErr(ErrAnonymousIdentity, http.StatusForbidden)
+			return
+		}
 
-	ingest := strings.HasPrefix(ctx.Request.URL.Path, "/auth_service/api/v1/importer/ingest_tarball/")
-	if !ingest {
-		switch yes, err := auth.IsMember(ctx.Request.Context(), model.TrustedServicesGroup, model.AdminGroup); {
+		if len(groups) == 0 {
+			next(ctx)
+			return
+		}
+
+		switch yes, err := auth.IsMember(requestCtx, groups...); {
 		case err != nil:
-			jsonErr(errors.New("failed to check group membership"), http.StatusInternalServerError)
+			jsonErr(ErrCheckMembership, http.StatusInternalServerError)
 		case !yes:
-			jsonErr(fmt.Errorf("%s is not a member of %s or %s",
-				auth.CurrentIdentity(ctx.Request.Context()),
-				model.TrustedServicesGroup, model.AdminGroup),
+			jsonErr(fmt.Errorf("%s is not a member in any of: %s",
+				caller, strings.Join(groups, ", ")),
 				http.StatusForbidden)
 		default:
 			next(ctx)
 		}
-	} else {
-		next(ctx)
 	}
 }
 
