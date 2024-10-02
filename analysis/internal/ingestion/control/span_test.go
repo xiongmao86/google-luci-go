@@ -38,7 +38,7 @@ func TestSpan(t *testing.T) {
 				NewEntry(3).WithIngestionID("rdb-host/3").WithPresubmitResult(nil).Build(),
 				NewEntry(4).WithIngestionID("rdb-host/4").WithInvocationResult(nil).Build(),
 			}
-			_, err := SetEntriesForTesting(ctx, entriesToCreate...)
+			_, err := SetEntriesForTesting(ctx, t, entriesToCreate...)
 			assert.Loosely(t, err, should.BeNil)
 
 			t.Run(`None exist`, func(t *ftt.Test) {
@@ -76,7 +76,7 @@ func TestSpan(t *testing.T) {
 
 			entryToCreate := NewEntry(0).Build()
 
-			_, err := SetEntriesForTesting(ctx, entryToCreate)
+			_, err := SetEntriesForTesting(ctx, t, entryToCreate)
 			assert.Loosely(t, err, should.BeNil)
 
 			e := NewEntry(1).Build()
@@ -234,7 +234,7 @@ func TestSpan(t *testing.T) {
 		})
 		t.Run(`ReadBuildToPresubmitRunJoinStatistics`, func(t *ftt.Test) {
 			t.Run(`No data`, func(t *ftt.Test) {
-				_, err := SetEntriesForTesting(ctx, nil...)
+				_, err := SetEntriesForTesting(ctx, t, nil...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadBuildToPresubmitRunJoinStatistics(span.Single(ctx))
@@ -267,7 +267,7 @@ func TestSpan(t *testing.T) {
 					NewEntry(6).WithBuildProject("alpha").WithBuildJoinedTime(reference.Add(-36 * time.Hour)).Build(),
 					NewEntry(7).WithBuildProject("beta").WithBuildJoinedTime(reference.Add(-36 * time.Hour)).WithPresubmitResult(nil).Build(),
 				}
-				_, err := SetEntriesForTesting(ctx, entriesToCreate...)
+				_, err := SetEntriesForTesting(ctx, t, entriesToCreate...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadBuildToPresubmitRunJoinStatistics(span.Single(ctx))
@@ -294,7 +294,7 @@ func TestSpan(t *testing.T) {
 		})
 		t.Run(`ReadPresubmitToBuildJoinStatistics`, func(t *ftt.Test) {
 			t.Run(`No data`, func(t *ftt.Test) {
-				_, err := SetEntriesForTesting(ctx, nil...)
+				_, err := SetEntriesForTesting(ctx, t, nil...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadPresubmitToBuildJoinStatistics(span.Single(ctx))
@@ -327,7 +327,7 @@ func TestSpan(t *testing.T) {
 					NewEntry(6).WithPresubmitProject("alpha").WithPresubmitJoinedTime(reference.Add(-36 * time.Hour)).Build(),
 					NewEntry(7).WithPresubmitProject("beta").WithPresubmitJoinedTime(reference.Add(-36 * time.Hour)).WithBuildResult(nil).Build(),
 				}
-				_, err := SetEntriesForTesting(ctx, entriesToCreate...)
+				_, err := SetEntriesForTesting(ctx, t, entriesToCreate...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadPresubmitToBuildJoinStatistics(span.Single(ctx))
@@ -354,7 +354,7 @@ func TestSpan(t *testing.T) {
 		})
 		t.Run(`ReadBuildToInvocationJoinStatistics`, func(t *ftt.Test) {
 			t.Run(`No data`, func(t *ftt.Test) {
-				_, err := SetEntriesForTesting(ctx, nil...)
+				_, err := SetEntriesForTesting(ctx, t, nil...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadBuildToInvocationJoinStatistics(span.Single(ctx))
@@ -387,7 +387,7 @@ func TestSpan(t *testing.T) {
 					NewEntry(6).WithBuildProject("alpha").WithBuildJoinedTime(reference.Add(-36 * time.Hour)).Build(),
 					NewEntry(7).WithBuildProject("beta").WithBuildJoinedTime(reference.Add(-36 * time.Hour)).WithInvocationResult(nil).Build(),
 				}
-				_, err := SetEntriesForTesting(ctx, entriesToCreate...)
+				_, err := SetEntriesForTesting(ctx, t, entriesToCreate...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadBuildToInvocationJoinStatistics(span.Single(ctx))
@@ -414,7 +414,7 @@ func TestSpan(t *testing.T) {
 		})
 		t.Run(`ReadInvocationToBuildJoinStatistics`, func(t *ftt.Test) {
 			t.Run(`No data`, func(t *ftt.Test) {
-				_, err := SetEntriesForTesting(ctx, nil...)
+				_, err := SetEntriesForTesting(ctx, t, nil...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadInvocationToBuildJoinStatistics(span.Single(ctx))
@@ -448,7 +448,7 @@ func TestSpan(t *testing.T) {
 					NewEntry(7).WithInvocationProject("beta").WithInvocationJoinedTime(reference.Add(-36 * time.Hour)).WithBuildResult(nil).Build(),
 					NewEntry(8).WithInvocationProject("beta").WithInvocationJoinedTime(reference).WithBuildResult(nil).WithHasBuildbucketBuild(false).Build(),
 				}
-				_, err := SetEntriesForTesting(ctx, entriesToCreate...)
+				_, err := SetEntriesForTesting(ctx, t, entriesToCreate...)
 				assert.Loosely(t, err, should.BeNil)
 
 				results, err := ReadInvocationToBuildJoinStatistics(span.Single(ctx))

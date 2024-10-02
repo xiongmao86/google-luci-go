@@ -38,7 +38,7 @@ func TestTryClaimInvocations(t *testing.T) {
 				invocationMutation("chromium", "inv-3", "build-8003"),
 				invocationMutation("chromium", "inv-4", "build-8000"),
 			}
-			testutil.MustApply(ctx, mutations...)
+			testutil.MustApply(ctx, t, mutations...)
 
 			claimed, err := tryClaimInvocations(span.Single(ctx), "chromium", "build-8000", []string{"inv-1", "inv-2", "inv-3", "inv-4"})
 			assert.Loosely(t, err, should.BeNil)

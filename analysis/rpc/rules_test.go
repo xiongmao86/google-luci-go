@@ -99,7 +99,7 @@ func TestRules(t *testing.T) {
 			WithBug(bugs.BugID{System: "buganizer", ID: "666"}).
 			Build()
 
-		err := rules.SetForTesting(ctx, []*rules.Entry{
+		err := rules.SetForTesting(ctx, t, []*rules.Entry{
 			ruleManaged,
 			ruleTwoProject,
 			ruleTwoProjectOther,
@@ -239,7 +239,7 @@ func TestRules(t *testing.T) {
 						// In other project.
 						ruleManagedOther,
 					}
-					err := rules.SetForTesting(ctx, rs)
+					err := rules.SetForTesting(ctx, t, rs)
 					assert.Loosely(t, err, should.BeNil)
 
 					response, err := srv.List(ctx, request)
@@ -288,7 +288,7 @@ func TestRules(t *testing.T) {
 				})
 			})
 			t.Run("Empty", func(t *ftt.Test) {
-				err := rules.SetForTesting(ctx, nil)
+				err := rules.SetForTesting(ctx, t, nil)
 				assert.Loosely(t, err, should.BeNil)
 
 				response, err := srv.List(ctx, request)
@@ -445,7 +445,7 @@ func TestRules(t *testing.T) {
 
 						storedRule, err := rules.Read(span.Single(ctx), testProject, ruleManaged.RuleID)
 						assert.Loosely(t, err, should.BeNil)
-						assert.Loosely(t, storedRule.LastUpdateTime, should.NotEqual(ruleManaged.LastUpdateTime))
+						assert.That(t, storedRule.LastUpdateTime, should.NotMatch(ruleManaged.LastUpdateTime))
 
 						// Accept the new last update time (this value is set non-deterministically).
 						expectedRule.LastUpdateTime = storedRule.LastUpdateTime
@@ -472,7 +472,7 @@ func TestRules(t *testing.T) {
 
 						storedRule, err := rules.Read(span.Single(ctx), testProject, ruleManaged.RuleID)
 						assert.Loosely(t, err, should.BeNil)
-						assert.Loosely(t, storedRule.LastUpdateTime, should.NotEqual(ruleManaged.LastUpdateTime))
+						assert.That(t, storedRule.LastUpdateTime, should.NotMatch(ruleManaged.LastUpdateTime))
 
 						// Accept the new last update time (this value is set non-deterministically).
 						expectedRule.LastUpdateTime = storedRule.LastUpdateTime
@@ -503,7 +503,7 @@ func TestRules(t *testing.T) {
 
 					// Check the rule was updated, but that predicate last
 					// updated time was NOT updated.
-					assert.Loosely(t, storedRule.LastUpdateTime, should.NotEqual(ruleManaged.LastUpdateTime))
+					assert.That(t, storedRule.LastUpdateTime, should.NotMatch(ruleManaged.LastUpdateTime))
 
 					// Verify the rule was correctly updated in the database:
 					// - The requested updates should be applied.
@@ -538,7 +538,7 @@ func TestRules(t *testing.T) {
 					assert.Loosely(t, err, should.BeNil)
 
 					// Check the rule was updated.
-					assert.Loosely(t, storedRule.LastUpdateTime, should.NotEqual(ruleManaged.LastUpdateTime))
+					assert.That(t, storedRule.LastUpdateTime, should.NotMatch(ruleManaged.LastUpdateTime))
 
 					// Verify the rule was correctly updated in the database:
 					// - The requested update should be applied.
@@ -571,7 +571,7 @@ func TestRules(t *testing.T) {
 					assert.Loosely(t, err, should.BeNil)
 
 					// Check the rule was updated.
-					assert.Loosely(t, storedRule.LastUpdateTime, should.NotEqual(ruleManaged.LastUpdateTime))
+					assert.That(t, storedRule.LastUpdateTime, should.NotMatch(ruleManaged.LastUpdateTime))
 
 					// Verify the rule was correctly updated in the database:
 					// - The requested update should be applied.

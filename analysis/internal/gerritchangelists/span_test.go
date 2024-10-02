@@ -64,7 +64,7 @@ func TestSpan(t *testing.T) {
 					CreationTime: time.Date(2022, 2, 3, 4, 5, 6, 0, time.UTC),
 				},
 			}
-			err := SetGerritChangelistsForTesting(ctx, clsToCreate)
+			err := SetGerritChangelistsForTesting(ctx, t, clsToCreate)
 			assert.Loosely(t, err, should.BeNil)
 
 			t.Run("ReadAll", func(t *ftt.Test) {

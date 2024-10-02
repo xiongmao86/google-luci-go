@@ -49,7 +49,7 @@ func TestSpan(t *testing.T) {
 			})
 			t.Run(`Exists`, func(t *ftt.Test) {
 				expectedRule := NewRule(100).Build()
-				err := SetForTesting(ctx, []*Entry{expectedRule})
+				err := SetForTesting(ctx, t, []*Entry{expectedRule})
 				assert.Loosely(t, err, should.BeNil)
 
 				rule, err := Read(span.Single(ctx), testProject, expectedRule.RuleID)
@@ -58,7 +58,7 @@ func TestSpan(t *testing.T) {
 			})
 			t.Run(`With null IsManagingBugPriorityLastUpdated`, func(t *ftt.Test) {
 				expectedRule := NewRule(100).WithBugPriorityManagedLastUpdateTime(time.Time{}).Build()
-				err := SetForTesting(ctx, []*Entry{expectedRule})
+				err := SetForTesting(ctx, t, []*Entry{expectedRule})
 				assert.Loosely(t, err, should.BeNil)
 				_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 					stmt := spanner.NewStatement(`UPDATE FailureAssociationRules
@@ -76,7 +76,7 @@ func TestSpan(t *testing.T) {
 		})
 		t.Run(`ReadActive`, func(t *ftt.Test) {
 			t.Run(`Empty`, func(t *ftt.Test) {
-				err := SetForTesting(ctx, nil)
+				err := SetForTesting(ctx, t, nil)
 				assert.Loosely(t, err, should.BeNil)
 
 				rules, err := ReadActive(span.Single(ctx), testProject)
@@ -90,7 +90,7 @@ func TestSpan(t *testing.T) {
 					NewRule(2).WithActive(false).Build(),
 					NewRule(3).Build(),
 				}
-				err := SetForTesting(ctx, rulesToCreate)
+				err := SetForTesting(ctx, t, rulesToCreate)
 				assert.Loosely(t, err, should.BeNil)
 
 				rules, err := ReadActive(span.Single(ctx), testProject)
@@ -120,7 +120,7 @@ func TestSpan(t *testing.T) {
 					WithBugPriorityManaged(false).
 					Build()
 				expectedRules := []*Entry{expectedRule, expectedRule2}
-				err := SetForTesting(ctx, expectedRules)
+				err := SetForTesting(ctx, t, expectedRules)
 				assert.Loosely(t, err, should.BeNil)
 
 				rules, err := ReadByBug(span.Single(ctx), bugID)
@@ -134,7 +134,7 @@ func TestSpan(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike("cannot query rule deltas from before project inception"))
 			})
 			t.Run(`Empty`, func(t *ftt.Test) {
-				err := SetForTesting(ctx, nil)
+				err := SetForTesting(ctx, t, nil)
 				assert.Loosely(t, err, should.BeNil)
 
 				rules, err := ReadDelta(span.Single(ctx), testProject, StartingEpoch)
@@ -149,7 +149,7 @@ func TestSpan(t *testing.T) {
 					NewRule(2).WithActive(false).WithLastUpdateTime(reference.Add(time.Minute)).Build(),
 					NewRule(3).WithLastUpdateTime(reference.Add(time.Microsecond)).Build(),
 				}
-				err := SetForTesting(ctx, rulesToCreate)
+				err := SetForTesting(ctx, t, rulesToCreate)
 				assert.Loosely(t, err, should.BeNil)
 
 				rules, err := ReadDelta(span.Single(ctx), testProject, StartingEpoch)
@@ -179,7 +179,7 @@ func TestSpan(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike("cannot query rule deltas from before project inception"))
 			})
 			t.Run(`Empty`, func(t *ftt.Test) {
-				err := SetForTesting(ctx, nil)
+				err := SetForTesting(ctx, t, nil)
 				assert.Loosely(t, err, should.BeNil)
 
 				rules, err := ReadDeltaAllProjects(span.Single(ctx), StartingEpoch)
@@ -194,7 +194,7 @@ func TestSpan(t *testing.T) {
 					NewRule(2).WithActive(false).WithLastUpdateTime(reference.Add(time.Minute)).Build(),
 					NewRule(3).WithLastUpdateTime(reference.Add(time.Microsecond)).Build(),
 				}
-				err := SetForTesting(ctx, rulesToCreate)
+				err := SetForTesting(ctx, t, rulesToCreate)
 				assert.Loosely(t, err, should.BeNil)
 
 				rules, err := ReadDeltaAllProjects(span.Single(ctx), StartingEpoch)
@@ -233,7 +233,7 @@ func TestSpan(t *testing.T) {
 				NewRule(2).WithActive(false).Build(),
 				NewRule(3).Build(),
 			}
-			err := SetForTesting(ctx, rulesToCreate)
+			err := SetForTesting(ctx, t, rulesToCreate)
 			assert.Loosely(t, err, should.BeNil)
 
 			ids := []string{
@@ -261,7 +261,7 @@ func TestSpan(t *testing.T) {
 		})
 		t.Run(`ReadVersion`, func(t *ftt.Test) {
 			t.Run(`Empty`, func(t *ftt.Test) {
-				err := SetForTesting(ctx, nil)
+				err := SetForTesting(ctx, t, nil)
 				assert.Loosely(t, err, should.BeNil)
 
 				timestamp, err := ReadVersion(span.Single(ctx), testProject)
@@ -293,7 +293,7 @@ func TestSpan(t *testing.T) {
 						WithLastUpdateTime(reference.Add(-2 * time.Hour)).
 						Build(),
 				}
-				err := SetForTesting(ctx, rulesToCreate)
+				err := SetForTesting(ctx, t, rulesToCreate)
 				assert.Loosely(t, err, should.BeNil)
 
 				version, err := ReadVersion(span.Single(ctx), testProject)
@@ -306,7 +306,7 @@ func TestSpan(t *testing.T) {
 		})
 		t.Run(`ReadTotalActiveRules`, func(t *ftt.Test) {
 			t.Run(`Empty`, func(t *ftt.Test) {
-				err := SetForTesting(ctx, nil)
+				err := SetForTesting(ctx, t, nil)
 				assert.Loosely(t, err, should.BeNil)
 
 				result, err := ReadTotalActiveRules(span.Single(ctx))
@@ -324,7 +324,7 @@ func TestSpan(t *testing.T) {
 					// One active rule for Project C.
 					NewRule(4).WithProject("project-c").WithActive(true).Build(),
 				}
-				err := SetForTesting(ctx, rulesToCreate)
+				err := SetForTesting(ctx, t, rulesToCreate)
 				assert.Loosely(t, err, should.BeNil)
 
 				result, err := ReadTotalActiveRules(span.Single(ctx))
@@ -367,7 +367,7 @@ func TestSpan(t *testing.T) {
 
 				t.Run(`With Source Cluster`, func(t *ftt.Test) {
 					assert.Loosely(t, r.SourceCluster.Algorithm, should.NotBeEmpty)
-					assert.Loosely(t, r.SourceCluster.ID, should.NotBeNil)
+					assert.Loosely(t, r.SourceCluster.ID, should.NotBeEmpty)
 					commitTime, err := testCreate(r, LUCIAnalysisSystem)
 					assert.Loosely(t, err, should.BeNil)
 
@@ -450,7 +450,7 @@ func TestSpan(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike("bug ID: invalid bug tracking system"))
 			})
 			t.Run(`With invalid Source Cluster`, func(t *ftt.Test) {
-				assert.Loosely(t, r.SourceCluster.ID, should.NotBeNil)
+				assert.Loosely(t, r.SourceCluster.ID, should.NotBeEmpty)
 				r.SourceCluster.Algorithm = ""
 				_, err := testCreate(r, LUCIAnalysisSystem)
 				assert.Loosely(t, err, should.ErrLike("source cluster ID: algorithm not valid"))
@@ -480,7 +480,7 @@ func TestSpan(t *testing.T) {
 				return commitTime.In(time.UTC), err
 			}
 			r := NewRule(100).Build()
-			err := SetForTesting(ctx, []*Entry{r})
+			err := SetForTesting(ctx, t, []*Entry{r})
 			assert.Loosely(t, err, should.BeNil)
 
 			t.Run(`Valid`, func(t *ftt.Test) {

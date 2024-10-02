@@ -39,7 +39,7 @@ func TestRulesCache(t *testing.T) {
 		ctx = caching.WithEmptyProcessCache(ctx)
 
 		rc := NewRulesCache(cache)
-		err := rules.SetForTesting(ctx, nil)
+		err := rules.SetForTesting(ctx, t, nil)
 		assert.Loosely(t, err, should.BeNil)
 
 		test := func(minimumPredicatesVerison time.Time, expectedRules []*rules.Entry, expectedVersion rules.Version) {
@@ -82,7 +82,7 @@ func TestRulesCache(t *testing.T) {
 		}
 
 		t.Run(`Initially Empty`, func(t *ftt.Test) {
-			err := rules.SetForTesting(ctx, nil)
+			err := rules.SetForTesting(ctx, t, nil)
 			assert.Loosely(t, err, should.BeNil)
 			test(rules.StartingEpoch, nil, rules.StartingVersion)
 
@@ -113,7 +113,7 @@ func TestRulesCache(t *testing.T) {
 						WithPredicateLastUpdateTime(reference).
 						Build(),
 				}
-				err := rules.SetForTesting(ctx, rs)
+				err := rules.SetForTesting(ctx, t, rs)
 				assert.Loosely(t, err, should.BeNil)
 
 				expectedRulesVersion := rules.Version{
@@ -158,7 +158,7 @@ func TestRulesCache(t *testing.T) {
 				ruleTwo.Build(),
 				ruleThree.Build(),
 			}
-			err := rules.SetForTesting(ctx, rs)
+			err := rules.SetForTesting(ctx, t, rs)
 			assert.Loosely(t, err, should.BeNil)
 
 			expectedRulesVersion := rules.Version{
@@ -183,7 +183,7 @@ func TestRulesCache(t *testing.T) {
 						WithPredicateLastUpdateTime(reference.Add(1 * time.Hour)).
 						Build(),
 				}
-				err := rules.SetForTesting(ctx, newRules)
+				err := rules.SetForTesting(ctx, t, newRules)
 				assert.Loosely(t, err, should.BeNil)
 
 				oldRulesVersion := expectedRulesVersion
@@ -238,7 +238,7 @@ func TestRulesCache(t *testing.T) {
 						WithLastUpdateTime(reference.Add(3 * time.Hour)).
 						Build(),
 				}
-				err := rules.SetForTesting(ctx, newRules)
+				err := rules.SetForTesting(ctx, t, newRules)
 				assert.Loosely(t, err, should.BeNil)
 
 				oldRulesVersion := expectedRulesVersion

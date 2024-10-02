@@ -43,12 +43,12 @@ func TestSpan(t *testing.T) {
 				NewShard(5).WithShardNumber(5).WithAttemptTimestamp(reference.Add(-1 * time.Minute)).Build(),
 				NewShard(6).WithShardNumber(6).WithAttemptTimestamp(reference.Add(-2 * time.Minute)).Build(),
 			}
-			err := SetShardsForTesting(ctx, shards)
+			err := SetShardsForTesting(ctx, t, shards)
 			assert.Loosely(t, err, should.BeNil)
 
 			t.Run(`ReadAll`, func(t *ftt.Test) {
 				t.Run(`Not Exists`, func(t *ftt.Test) {
-					err := SetShardsForTesting(ctx, nil)
+					err := SetShardsForTesting(ctx, t, nil)
 					assert.Loosely(t, err, should.BeNil)
 
 					readShards, err := ReadAll(span.Single(ctx))
@@ -126,7 +126,7 @@ func TestSpan(t *testing.T) {
 			shards := []ReclusteringShard{
 				NewShard(1).WithShardNumber(1).WithProject("projecta").WithAttemptTimestamp(reference).WithNoProgress().Build(),
 			}
-			err := SetShardsForTesting(ctx, shards)
+			err := SetShardsForTesting(ctx, t, shards)
 			assert.Loosely(t, err, should.BeNil)
 
 			_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
@@ -194,7 +194,7 @@ func TestSpan(t *testing.T) {
 				NewShard(3).WithShardNumber(2).WithProject("projectb").WithAttemptTimestamp(reference.Add(-2 * time.Minute)).WithProgress(500).Build(),
 				NewShard(4).WithShardNumber(1).WithProject("projecta").WithAttemptTimestamp(reference.Add(-2 * time.Minute)).WithProgress(1000).Build(),
 			}
-			err := SetShardsForTesting(ctx, shards)
+			err := SetShardsForTesting(ctx, t, shards)
 			assert.Loosely(t, err, should.BeNil)
 
 			_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
