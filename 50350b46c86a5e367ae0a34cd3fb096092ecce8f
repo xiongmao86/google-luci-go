@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83b444a_dc2122d2",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T22:32:02Z",
+      "side": 1,
+      "message": "And here should have used `protoutil.ToBuilderIDString`... Could you help update it?",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edd12c1b_e26845f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tcfgBldrName :\u003d protoutil.ToBuilderIDString(project, cfgBktName, cfgBuilder.Name)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "50350b46c86a5e367ae0a34cd3fb096092ecce8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e93a16_da31e770",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T22:32:02Z",
+      "side": 1,
+      "message": "cfgBldrName?",
+      "range": {
+        "startLine": 281,
+        "startChar": 19,
+        "endLine": 281,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0fcee24_415f5257",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 282,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tbldrsMCB.Add(cfgBldrName)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "50350b46c86a5e367ae0a34cd3fb096092ecce8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a580ff97_64121bc6",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T22:32:02Z",
+      "side": 1,
+      "message": "Why return nil?",
+      "range": {
+        "startLine": 444,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6c2c394_a0dac10c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 445,
+                "startChar": 0,
+                "endLine": 446,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn err\n"
+            },
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 456,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn err\n"
+            }
+          ]
+        }
+      ],
+      "revId": "50350b46c86a5e367ae0a34cd3fb096092ecce8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679bf3bd_d9cc5d13",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T22:32:02Z",
+      "side": 1,
+      "message": "Also here",
+      "range": {
+        "startLine": 455,
+        "startChar": 3,
+        "endLine": 455,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f59210a_e28a3445",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 445,
+                "startChar": 0,
+                "endLine": 446,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn err\n"
+            },
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 455,
+                "startChar": 0,
+                "endLine": 456,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn err\n"
+            }
+          ]
+        }
+      ],
+      "revId": "50350b46c86a5e367ae0a34cd3fb096092ecce8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
