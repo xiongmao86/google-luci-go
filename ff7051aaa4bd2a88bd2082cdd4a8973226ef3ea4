@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b448bc_0a402689",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-02T21:26:24Z",
+      "side": 1,
+      "message": "same comment here for using stringset",
+      "range": {
+        "startLine": 168,
+        "startChar": 13,
+        "endLine": 168,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51b4e670_641d2342",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "\tbldrsMcb :\u003d make(map[*pb.BuilderID]bool)\n"
+            },
+            {
+              "path": "buildbucket/appengine/internal/config/project.go",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\t\tbldrsMcb[bldrID] \u003d true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff7051aaa4bd2a88bd2082cdd4a8973226ef3ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
