@@ -17,6 +17,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import DoneIcon from '@mui/icons-material/Done';
 import Checkbox from '@mui/material/Checkbox';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -26,7 +27,6 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import {useState, forwardRef, useImperativeHandle, useEffect} from 'react';
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
-
 import './groups_list.css';
 
 interface GroupsFormListProps {
@@ -49,7 +49,8 @@ export interface FormListElement {
 
 type Item = {
   value: string;
-  include: boolean;
+  checked: boolean;
+  removed: boolean;
 };
 
 // Converts string (of item names) array to Item array.
@@ -58,7 +59,8 @@ const asItems = (values: string[]) => {
   values.forEach((item) => {
     items.push({
       value: item,
-      include: true,
+      checked: false,
+      removed: false,
     })
   })
   return items;
@@ -89,7 +91,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         setSavedValues(newItems);
       },
       isChanged: () => {
-        return !(items.length === savedValues.length && items.every((val, index) => val.value === savedValues[index]) && items.every((item) => item.include === true));
+        return !(items.length === savedValues.length && items.every((val, index) => val.value === savedValues[index]));
       }
     }));
 
@@ -103,7 +105,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const getCurrentItemList = () => {
       let updatedItems: string[] = []
       items.forEach((item) => {
-        if (item.include) {
+        if (item.checked) {
           updatedItems.push(item.value);
         }
       })
@@ -137,7 +139,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         }
       }
       if (currentItem) {
-        setItems([...items, {value: currentItem, include: true}]);
+        setItems([...items, {value: currentItem, checked: false, removed: false}]);
         resetTextfield()
       }
     }
@@ -161,32 +163,52 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
 
     const handleChange = (index: number) => {
       const updatedItems = [...items];
-      // This is a new item, so just remove.
-      if (index >= savedValues.length) {
-        updatedItems.splice(index, 1)
-      } else {
-        updatedItems[index].include = !updatedItems[index].include
+      updatedItems[index].checked = !updatedItems[index].checked;
+      setItems(updatedItems);
+    }
+    
+    const hasSelected = () => {
+      for (const item of items) {
+        if (item.checked && !item.removed) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    const removeItems = () => {
+      let updatedItems = [...items];
+      for (let i = updatedItems.length - 1; i >= 0; i--) {
+        if (updatedItems[i].checked) {
+          updatedItems[i].removed = true;
+        }
       }
       setItems(updatedItems);
     }
-
+  
     return (
     <TableContainer data-testid='groups-form-list'>
     <Table sx={{ p: 0, pt: '15px', width: '100%' }} data-testid='mouse-enter-table'>
         <TableBody>
       <TableRow>
-        <TableCell colSpan={2} sx={{pb :0}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
+        <TableCell colSpan={2} sx={{pb :0, mb: 1.5}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
           <Typography variant="h6"> {name}</Typography>
+          {hasSelected() &&
+            <Button variant="contained" color="error" sx={{ml: 2}} startIcon={<RemoveCircleOutlineIcon />} onClick={removeItems}>Remove</Button>
+          }
         </TableCell>
       </TableRow>
       {items && items.map((item, index) =>
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item.value}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-            <Checkbox sx={{pt: 0, pb: 0}} checked={item.include} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
+            {(!item.removed)
+            ? <Checkbox sx={{pt: 0, pb: 0}} checked={item.checked} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
+            : <div style={{height: '16px', width: '16px'}}></div>
+            }
             {isNewItem(item.value)
             ? <Typography variant="body2" color="green">{item.value}</Typography>
             : <>
-              {(!item.include)
+              {(item.removed)
                 ? <Typography variant="body2" color="red" style={{textDecoration:'line-through'}} data-testid={`removed-item-${item.value}`} id="removed-item">{item.value}</Typography>
                 : <Typography variant="body2">{item.value}</Typography>
               }
@@ -198,7 +220,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       {addingItem && (
         <TableRow>
           <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
-            <TextField label='Add New' style={{width: '100%'}} onChange={(e) => setCurrentItem(e.target.value)} onKeyDown={submitItem} value={currentItem} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField>
+            <TextField label='Add New' style={{width: '100%'}} onChange={(e) => setCurrentItem(e.target.value)} value={currentItem} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField>
           </TableCell>
           <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
             <IconButton color='success' sx={{p: 0}} onClick={() => {addToItems()}} data-testid='confirm-button'>
