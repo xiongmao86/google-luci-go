@@ -99,7 +99,7 @@ func TestRules(t *testing.T) {
 			WithBug(bugs.BugID{System: "buganizer", ID: "666"}).
 			Build()
 
-		err := rules.SetForTesting(ctx, []*rules.Entry{
+		err := rules.SetForTesting(ctx, t, []*rules.Entry{
 			ruleManaged,
 			ruleTwoProject,
 			ruleTwoProjectOther,
@@ -239,7 +239,7 @@ func TestRules(t *testing.T) {
 						// In other project.
 						ruleManagedOther,
 					}
-					err := rules.SetForTesting(ctx, rs)
+					err := rules.SetForTesting(ctx, t, rs)
 					assert.Loosely(t, err, should.BeNil)
 
 					response, err := srv.List(ctx, request)
@@ -288,7 +288,7 @@ func TestRules(t *testing.T) {
 				})
 			})
 			t.Run("Empty", func(t *ftt.Test) {
-				err := rules.SetForTesting(ctx, nil)
+				err := rules.SetForTesting(ctx, t, nil)
 				assert.Loosely(t, err, should.BeNil)
 
 				response, err := srv.List(ctx, request)

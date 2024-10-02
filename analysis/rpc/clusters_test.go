@@ -122,7 +122,7 @@ func TestClusters(t *testing.T) {
 					ID:     "chromium/912345",
 				}).Build(),
 		}
-		err = rules.SetForTesting(ctx, rs)
+		err = rules.SetForTesting(ctx, t, rs)
 		assert.Loosely(t, err, should.BeNil)
 
 		t.Run("Unauthorized requests are rejected", func(t *ftt.Test) {
@@ -1063,7 +1063,7 @@ func TestClusters(t *testing.T) {
 						WithCompletedProgress().
 						Build(),
 				}
-				err := runs.SetRunsForTesting(ctx, rns)
+				err := runs.SetRunsForTesting(ctx, t, rns)
 				assert.Loosely(t, err, should.BeNil)
 
 				// Run

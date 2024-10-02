@@ -48,7 +48,7 @@ func TestGlobalMetrics(t *testing.T) {
 			rules.NewRule(0).WithProject("project-a").WithActive(true).Build(),
 			rules.NewRule(1).WithProject("project-a").WithActive(true).Build(),
 		}
-		err := rules.SetForTesting(ctx, rulesToCreate)
+		err := rules.SetForTesting(ctx, t, rulesToCreate)
 		assert.Loosely(t, err, should.BeNil)
 
 		// Create some ingestion control records.
@@ -78,7 +78,7 @@ func TestGlobalMetrics(t *testing.T) {
 				WithBuildResult(nil).
 				WithPresubmitResult(nil).Build(),
 		}
-		_, err = control.SetEntriesForTesting(ctx, entriesToCreate...)
+		_, err = control.SetEntriesForTesting(ctx, t, entriesToCreate...)
 		assert.Loosely(t, err, should.BeNil)
 
 		err = GlobalMetrics(ctx)

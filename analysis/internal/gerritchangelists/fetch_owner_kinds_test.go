@@ -121,7 +121,7 @@ func TestPopulateOwnerKinds(t *testing.T) {
 		t.Run("With cache record", func(t *ftt.Test) {
 			// Create a cache record that says the CL was created by automation.
 			expectedChangelists[0].OwnerKind = pb.ChangelistOwnerKind_AUTOMATION
-			assert.Loosely(t, SetGerritChangelistsForTesting(ctx, expectedChangelists), should.BeNil)
+			assert.Loosely(t, SetGerritChangelistsForTesting(ctx, t, expectedChangelists), should.BeNil)
 
 			augmentedSources, err := PopulateOwnerKindsBatch(ctx, "testproject", sources)
 			assert.Loosely(t, err, should.BeNil)
@@ -273,7 +273,7 @@ func TestPopulateOwnerKinds(t *testing.T) {
 				assert.Loosely(t, removeCreationTimestamps(cls), should.Resemble(expectedChangelists))
 			})
 			t.Run("With cache entries", func(t *ftt.Test) {
-				assert.Loosely(t, SetGerritChangelistsForTesting(ctx, expectedChangelists), should.BeNil)
+				assert.Loosely(t, SetGerritChangelistsForTesting(ctx, t, expectedChangelists), should.BeNil)
 				// Remove CLs from gerrit to verify we did infact use the cache.
 				clsByHost["chromium-review.googlesource.com"] = nil
 

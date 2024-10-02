@@ -72,7 +72,7 @@ func TestExportRules(t *testing.T) {
 			r2 := NewRule(2).Build()
 			r3 := NewRule(3).Build()
 			rulesInTable := []*Entry{r1, r2, r3}
-			err := SetForTesting(ctx, rulesInTable)
+			err := SetForTesting(ctx, t, rulesInTable)
 			assert.Loosely(t, err, should.BeNil)
 
 			err = exportRules(ctx, mockClient, exportTime)
@@ -96,7 +96,7 @@ func TestExportRules(t *testing.T) {
 			r3 := NewRule(3).WithLastUpdateTime(lastUpdatedTime.Add(time.Minute)).Build()
 			r4 := NewRule(4).WithLastUpdateTime(lastUpdatedTime.Add(2 * time.Minute)).Build()
 			rulesInTable := []*Entry{r1, r2, r3, r4}
-			err := SetForTesting(ctx, rulesInTable)
+			err := SetForTesting(ctx, t, rulesInTable)
 			assert.Loosely(t, err, should.BeNil)
 
 			err = exportRules(ctx, mockClient, exportTime)

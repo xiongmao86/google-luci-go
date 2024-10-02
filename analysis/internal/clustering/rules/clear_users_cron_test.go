@@ -36,7 +36,7 @@ func TestClearRuleUsers(t *testing.T) {
 				WithCreateTime(time.Now().AddDate(0, 0, -31)).
 				WithCreateUser("user@example.com").
 				Build()
-			err := SetForTesting(ctx, []*Entry{expectedRule})
+			err := SetForTesting(ctx, t, []*Entry{expectedRule})
 			assert.Loosely(t, err, should.BeNil)
 
 			rows, err := clearCreationUserColumn(ctx)
@@ -53,7 +53,7 @@ func TestClearRuleUsers(t *testing.T) {
 				WithCreateTime(time.Now()).
 				WithCreateUser("user@example.com").
 				Build()
-			err := SetForTesting(ctx, []*Entry{expectedRule})
+			err := SetForTesting(ctx, t, []*Entry{expectedRule})
 			assert.Loosely(t, err, should.BeNil)
 
 			rows, err := clearCreationUserColumn(ctx)
@@ -66,7 +66,7 @@ func TestClearRuleUsers(t *testing.T) {
 				WithLastAuditableUpdateTime(time.Now().AddDate(0, 0, -31)).
 				WithLastAuditableUpdateUser("user@example.com").
 				Build()
-			err := SetForTesting(ctx, []*Entry{expectedRule})
+			err := SetForTesting(ctx, t, []*Entry{expectedRule})
 			assert.Loosely(t, err, should.BeNil)
 
 			rows, err := clearLastUpdatedUserColumn(ctx)
@@ -83,7 +83,7 @@ func TestClearRuleUsers(t *testing.T) {
 				WithLastAuditableUpdateTime(time.Now().AddDate(0, 0, -29)).
 				WithLastAuditableUpdateUser("user@example.com").
 				Build()
-			err := SetForTesting(ctx, []*Entry{expectedRule})
+			err := SetForTesting(ctx, t, []*Entry{expectedRule})
 			assert.Loosely(t, err, should.BeNil)
 
 			rows, err := clearLastUpdatedUserColumn(ctx)
@@ -98,7 +98,7 @@ func TestClearRuleUsers(t *testing.T) {
 				WithLastAuditableUpdateTime(time.Now().AddDate(0, 0, -31)).
 				WithLastAuditableUpdateUser("user@example.com").
 				Build()
-			err := SetForTesting(ctx, []*Entry{expectedRule})
+			err := SetForTesting(ctx, t, []*Entry{expectedRule})
 			assert.Loosely(t, err, should.BeNil)
 
 			err = ClearRulesUsers(ctx)

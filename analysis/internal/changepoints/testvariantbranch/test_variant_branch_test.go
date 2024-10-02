@@ -142,7 +142,7 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 		mutation3, err := tvb3.ToMutation(&hs)
 		assert.Loosely(t, err, should.BeNil)
-		testutil.MustApply(ctx, mutation1, mutation3)
+		testutil.MustApply(ctx, t, mutation1, mutation3)
 
 		tvbks := []Key{
 			makeKey("proj_1", "test_id_1", "variant_hash_1", "refhash1"),
@@ -212,7 +212,7 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		var hs inputbuffer.HistorySerializer
 		mutation, err := tvb.ToMutation(&hs)
 		assert.Loosely(t, err, should.BeNil)
-		testutil.MustApply(ctx, mutation)
+		testutil.MustApply(ctx, t, mutation)
 
 		// Update the record
 		tvb = &Entry{
@@ -341,7 +341,7 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 
 		mutation, err = tvb.ToMutation(&hs)
 		assert.Loosely(t, err, should.BeNil)
-		testutil.MustApply(ctx, mutation)
+		testutil.MustApply(ctx, t, mutation)
 
 		tvbks := []Key{
 			makeKey("proj_1", "test_id_1", "variant_hash_1", "githash1"),

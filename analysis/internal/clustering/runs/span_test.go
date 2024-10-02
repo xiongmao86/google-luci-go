@@ -46,7 +46,7 @@ func TestSpan(t *testing.T) {
 				NewRun(5).WithAttemptTimestamp(reference.Add(-40 * time.Minute)).WithCompletedProgress().Build(),
 				NewRun(6).WithAttemptTimestamp(reference.Add(-50 * time.Minute)).WithCompletedProgress().Build(),
 			}
-			err := SetRunsForTesting(ctx, runs)
+			err := SetRunsForTesting(ctx, t, runs)
 			assert.Loosely(t, err, should.BeNil)
 
 			// For ReadLast... methods, this is the fake row that is expected
@@ -136,7 +136,7 @@ func TestSpan(t *testing.T) {
 					NewRun(1).WithAttemptTimestamp(reference.Add(-10 * time.Minute)).WithRulesVersion(rulesVersion).WithReportedProgress(500).Build(),
 					NewRun(2).WithAttemptTimestamp(reference.Add(-20 * time.Minute)).WithRulesVersion(rulesVersion.Add(-1 * time.Hour)).WithCompletedProgress().Build(),
 				}
-				err := SetRunsForTesting(ctx, runs)
+				err := SetRunsForTesting(ctx, t, runs)
 				assert.Loosely(t, err, should.BeNil)
 
 				progress, err := ReadReclusteringProgress(ctx, testProject)
@@ -155,7 +155,7 @@ func TestSpan(t *testing.T) {
 					NewRun(1).WithAttemptTimestamp(reference.Add(-10 * time.Minute)).WithAlgorithmsVersion(algorithms.AlgorithmsVersion + 1).WithReportedProgress(500).Build(),
 					NewRun(2).WithAttemptTimestamp(reference.Add(-20 * time.Minute)).WithAlgorithmsVersion(algorithms.AlgorithmsVersion).WithCompletedProgress().Build(),
 				}
-				err := SetRunsForTesting(ctx, runs)
+				err := SetRunsForTesting(ctx, t, runs)
 				assert.Loosely(t, err, should.BeNil)
 
 				progress, err := ReadReclusteringProgress(ctx, testProject)
@@ -173,7 +173,7 @@ func TestSpan(t *testing.T) {
 					NewRun(1).WithAttemptTimestamp(reference.Add(-10 * time.Minute)).WithConfigVersion(configVersion).WithReportedProgress(500).Build(),
 					NewRun(2).WithAttemptTimestamp(reference.Add(-20 * time.Minute)).WithConfigVersion(configVersion.Add(-1 * time.Hour)).WithCompletedProgress().Build(),
 				}
-				err := SetRunsForTesting(ctx, runs)
+				err := SetRunsForTesting(ctx, t, runs)
 				assert.Loosely(t, err, should.BeNil)
 
 				progress, err := ReadReclusteringProgress(ctx, testProject)
@@ -191,7 +191,7 @@ func TestSpan(t *testing.T) {
 					NewRun(1).WithAttemptTimestamp(reference.Add(-10 * time.Minute)).WithAlgorithmsVersion(algVersion).WithConfigVersion(configVersion).WithReportedProgress(500).Build(),
 					NewRun(2).WithAttemptTimestamp(reference.Add(-20 * time.Minute)).WithAlgorithmsVersion(algVersion).WithConfigVersion(configVersion).WithCompletedProgress().Build(),
 				}
-				err := SetRunsForTesting(ctx, runs)
+				err := SetRunsForTesting(ctx, t, runs)
 				assert.Loosely(t, err, should.BeNil)
 
 				progress, err := ReadReclusteringProgress(ctx, testProject)
@@ -212,7 +212,7 @@ func TestSpan(t *testing.T) {
 					NewRun(2).WithAttemptTimestamp(reference.Add(-10 * time.Minute)).WithRulesVersion(rulesVersion).WithReportedProgress(500).Build(),
 					NewRun(3).WithAttemptTimestamp(reference.Add(-20 * time.Minute)).WithRulesVersion(rulesVersion.Add(-1 * time.Hour)).WithCompletedProgress().Build(),
 				}
-				err := SetRunsForTesting(ctx, runs)
+				err := SetRunsForTesting(ctx, t, runs)
 				assert.Loosely(t, err, should.BeNil)
 
 				progress, err := ReadReclusteringProgressUpTo(ctx, testProject, reference.Add(-2*time.Minute))
@@ -244,7 +244,7 @@ func TestSpan(t *testing.T) {
 						WithAlgorithmsVersion(algorithms.AlgorithmsVersion).
 						WithCompletedProgress().Build(),
 				}
-				err := SetRunsForTesting(ctx, runs)
+				err := SetRunsForTesting(ctx, t, runs)
 				assert.Loosely(t, err, should.BeNil)
 
 				expectedProgress := &ReclusteringProgress{
@@ -275,7 +275,7 @@ func TestSpan(t *testing.T) {
 						shards.NewShard(0).WithProject(testProject).WithAttemptTimestamp(reference.Add(-1 * time.Minute)).WithNoProgress().Build(),
 						shards.NewShard(1).WithProject(testProject).WithAttemptTimestamp(reference.Add(-1 * time.Minute)).WithProgress(100).Build(),
 					}
-					err := shards.SetShardsForTesting(ctx, shds)
+					err := shards.SetShardsForTesting(ctx, t, shds)
 					assert.Loosely(t, err, should.BeNil)
 
 					progress, err := ReadReclusteringProgress(ctx, testProject)
@@ -289,7 +289,7 @@ func TestSpan(t *testing.T) {
 						shards.NewShard(0).WithProject(testProject).WithAttemptTimestamp(reference.Add(-1 * time.Minute)).WithProgress(200).Build(),
 						shards.NewShard(1).WithProject(testProject).WithAttemptTimestamp(reference.Add(-1 * time.Minute)).WithProgress(100).Build(),
 					}
-					err := shards.SetShardsForTesting(ctx, shds)
+					err := shards.SetShardsForTesting(ctx, t, shds)
 					assert.Loosely(t, err, should.BeNil)
 
 					expectedProgress.ProgressPerMille = 150
@@ -303,7 +303,7 @@ func TestSpan(t *testing.T) {
 						shards.NewShard(0).WithProject(testProject).WithAttemptTimestamp(reference.Add(-1 * time.Minute)).WithProgress(shards.MaxProgress).Build(),
 						shards.NewShard(1).WithProject(testProject).WithAttemptTimestamp(reference.Add(-1 * time.Minute)).WithProgress(shards.MaxProgress).Build(),
 					}
-					err := shards.SetShardsForTesting(ctx, shds)
+					err := shards.SetShardsForTesting(ctx, t, shds)
 					assert.Loosely(t, err, should.BeNil)
 
 					expectedProgress.ProgressPerMille = 1000
@@ -336,7 +336,7 @@ func TestSpan(t *testing.T) {
 			runs := []*ReclusteringRun{
 				NewRun(0).WithAttemptTimestamp(reference).WithShardCount(2).WithNoReportedProgress().Build(),
 			}
-			err := SetRunsForTesting(ctx, runs)
+			err := SetRunsForTesting(ctx, t, runs)
 			assert.Loosely(t, err, should.BeNil)
 
 			err = updateProgress(0, 0)

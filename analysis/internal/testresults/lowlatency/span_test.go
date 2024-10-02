@@ -204,7 +204,7 @@ func TestReadSourceVerdicts(t *testing.T) {
 			for _, v := range verdicts {
 				results = append(results, verdict(&v.baseResult, v.status)...)
 			}
-			err := SetForTesting(ctx, results)
+			err := SetForTesting(ctx, t, results)
 			assert.Loosely(t, err, should.BeNil)
 
 			svs, err := ReadSourceVerdicts(span.Single(ctx), opts)
