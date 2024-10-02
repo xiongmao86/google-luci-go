@@ -69,6 +69,24 @@
       "parentUuid": "bfa2aea4_2afa0def",
       "revId": "9798fe9104d6455a6e964dd42e67deaa6a1e279d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1710c3af_6371a36c",
+        "filename": "auth_service/impl/model/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-02T00:25:40Z",
+      "side": 1,
+      "message": "Good point. Added 😊",
+      "parentUuid": "bc4cc41d_7d2d70f0",
+      "revId": "9798fe9104d6455a6e964dd42e67deaa6a1e279d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
