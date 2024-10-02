@@ -16,6 +16,24 @@
       "message": "You\u0027ve reminded me that members aren\u0027t limited to emails. See [1] - if the member is not of type `user`, it doesn\u0027t have to be an email I believe.\n\nThree actions from this:\n1. `isMember` should limit the email validation if the type is `user`.\n2. The group forms will need to be updated to only add `user:` prefix if there isn\u0027t any `\u003cidentityType\u003e:` prefix already.\n3. This placeholder should just say `List of members, one per line`.\n\n[1] https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/authdb/common/helpers.tsx;l\u003d18",
       "revId": "3e93e56c61d85eacb0604c5060c2be0364bb5560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4cea18_cd96ff29",
+        "filename": "milo/ui/src/authdb/components/groups_form_new.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-02T04:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aeffec7_f4805c20",
+      "revId": "3e93e56c61d85eacb0604c5060c2be0364bb5560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
