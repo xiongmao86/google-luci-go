@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d834cb_e4d0a8e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-02T05:44:17Z",
+      "side": 1,
+      "message": "Based on v1\u0027s `get` method only requiring `acl.has_access` (see [1]), and its definition in [2].\n\nThere is no `groups-readonly-access` group any more, so pretty sure the TODO comment in [2] is outdated.\n\nUploaded manually to confirm UI is unaffected: https://aredulla-dot-defaultv2-dot-chrome-infra-auth-dev.appspot.com/\n\n[1] https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/ui/rest_api.py;l\u003d243\n[2] https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/luci/appengine/components/components/auth/ui/acl.py;l\u003d13-32",
+      "revId": "7507650555ec99cc5a5900cbe968209c33d44299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
