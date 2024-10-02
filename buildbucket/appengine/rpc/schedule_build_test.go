@@ -429,7 +429,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 
-				blds, err := scheduleBuilds(ctx, globalCfg, req)
+				blds, err := scheduleBuilds(ctx, globalCfg, nil, req)
 				So(err, ShouldHaveLength, 1)
 				So(err.(errors.MultiError), ShouldErrLike, "error fetching builders")
 				So(blds, ShouldHaveLength, 1)
@@ -449,7 +449,7 @@ func TestScheduleBuild(t *testing.T) {
 					DryRun: true,
 				}
 
-				blds, err := scheduleBuilds(ctx, globalCfg, req)
+				blds, err := scheduleBuilds(ctx, globalCfg, nil, req)
 				So(err, ShouldBeNil)
 				So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
 					{
@@ -549,7 +549,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 
-				blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
+				blds, err := scheduleBuilds(ctx, globalCfg, nil, reqs...)
 				_, ok := err.(errors.MultiError)
 				So(ok, ShouldBeFalse)
 				So(err, ShouldErrLike, "all requests must have the same dry_run value")
@@ -570,7 +570,7 @@ func TestScheduleBuild(t *testing.T) {
 					DryRun: true,
 				}
 
-				blds, err := scheduleBuilds(ctx, globalCfg, req)
+				blds, err := scheduleBuilds(ctx, globalCfg, nil, req)
 				So(err, ShouldBeNil)
 				So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
 					{
@@ -641,7 +641,7 @@ func TestScheduleBuild(t *testing.T) {
 		})
 
 		Convey("zero", func() {
-			blds, err := scheduleBuilds(ctx, nil)
+			blds, err := scheduleBuilds(ctx, nil, nil)
 			So(err, ShouldBeNil)
 			So(blds, ShouldBeEmpty)
 			So(sch.Tasks(), ShouldBeEmpty)
@@ -672,7 +672,7 @@ func TestScheduleBuild(t *testing.T) {
 			testutil.PutBuilder(ctx, "project", "bucket", "builder", "")
 			testutil.PutBucket(ctx, "project", "bucket", nil)
 
-			blds, err := scheduleBuilds(ctx, globalCfg, req)
+			blds, err := scheduleBuilds(ctx, globalCfg, nil, req)
 			So(err, ShouldBeNil)
 			So(store.Get(ctx, metrics.V1.BuildCountCreated, time.Time{}, fv("gerrit")), ShouldEqual, 1)
 			So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
@@ -851,7 +851,7 @@ func TestScheduleBuild(t *testing.T) {
 			testutil.PutBucket(ctx, "project", "static bucket", &pb.Bucket{Swarming: &pb.Swarming{}})
 			testutil.PutBucket(ctx, "project", "dynamic bucket", &pb.Bucket{DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{Template: &pb.BuilderConfig{SwarmingHost: "host"}}})
 
-			blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
+			blds, err := scheduleBuilds(ctx, globalCfg, nil, reqs...)
 			So(err, ShouldBeNil)
 
 			fvs := []any{"luci.project.static bucket", "static builder", ""}
@@ -1190,7 +1190,7 @@ func TestScheduleBuild(t *testing.T) {
 				}), ShouldBeNil)
 			testutil.PutBucket(ctx, "project", "bucket", nil)
 
-			blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
+			blds, err := scheduleBuilds(ctx, globalCfg, nil, reqs...)
 			So(err.(errors.MultiError), ShouldHaveLength, 2)
 			So(err.(errors.MultiError)[1], ShouldErrLike, "failed to fetch deduplicated build")
 			So(store.Get(ctx, metrics.V1.BuildCountCreated, time.Time{}, fv("gerrit")), ShouldEqual, 1)
@@ -1323,14 +1323,12 @@ func TestScheduleBuild(t *testing.T) {
 		})
 
 		Convey("one with parent", func() {
-			tk, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_BUILD)
-			So(err, ShouldBeNil)
-
 			testutil.PutBuilder(ctx, "project", "bucket", "builder", "")
 			testutil.PutBuilder(ctx, "project", "bucket", "builder", "")
 			testutil.PutBucket(ctx, "project", "bucket", nil)
 
-			So(datastore.Put(ctx, &model.Build{
+			ancestors := []int64{2, 3}
+			pBld := &model.Build{
 				Proto: &pb.Build{
 					Id: 1,
 					Builder: &pb.BuilderID{
@@ -1339,10 +1337,10 @@ func TestScheduleBuild(t *testing.T) {
 						Builder: "builder",
 					},
 					Status:      pb.Status_STARTED,
-					AncestorIds: []int64{2, 3},
+					AncestorIds: ancestors,
 				},
-				UpdateToken: tk,
-			}), ShouldBeNil)
+			}
+			So(datastore.Put(ctx, pBld), ShouldBeNil)
 
 			bld := &model.Build{ID: 1}
 			So(datastore.Get(ctx, bld), ShouldBeNil)
@@ -1382,9 +1380,9 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 				CanOutliveParent: pb.Trinary_NO,
+				ParentBuildId:    1,
 			}
-			ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
-			blds, err := scheduleBuilds(ctx, globalCfg, req)
+			blds, err := scheduleBuilds(ctx, globalCfg, map[int64]*parent{1: &parent{bld: pBld}}, req)
 			So(err, ShouldBeNil)
 			So(store.Get(ctx, metrics.V1.BuildCountCreated, time.Time{}, fv("gerrit")), ShouldEqual, 1)
 			So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
@@ -1463,10 +1461,6 @@ func TestScheduleBuild(t *testing.T) {
 							Value: "buildset",
 						},
 						{
-							Key:   "parent_task_id",
-							Value: "544239051",
-						},
-						{
 							Key:   "user_agent",
 							Value: "gerrit",
 						},
@@ -1490,7 +1484,6 @@ func TestScheduleBuild(t *testing.T) {
 					Tags: []string{
 						"builder:builder",
 						"buildset:buildset",
-						"parent_task_id:544239051",
 						"user_agent:gerrit",
 					},
 					Project: "project",
@@ -1553,7 +1546,7 @@ func TestScheduleBuild(t *testing.T) {
 			ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
 			So(err, ShouldBeNil)
 			// This is the parent led build of the newly requested led build.
-			So(datastore.Put(ctx, &model.Build{
+			pBld := &model.Build{
 				Proto: &pb.Build{
 					Id: 1,
 					Builder: &pb.BuilderID{
@@ -1567,7 +1560,8 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 				UpdateToken: tk,
-			}), ShouldBeNil)
+			}
+			So(datastore.Put(ctx, pBld), ShouldBeNil)
 			So(datastore.Put(ctx, &model.BuildInfra{
 				Build: datastore.MakeKey(ctx, "Build", 1),
 				Proto: &pb.BuildInfra{
@@ -1651,7 +1645,7 @@ func TestScheduleBuild(t *testing.T) {
 					ShadowInput: &pb.ScheduleBuildRequest_ShadowInput{},
 				},
 			}
-			blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
+			blds, err := scheduleBuilds(ctx, globalCfg, map[int64]*parent{0: &parent{bld: pBld}}, reqs...)
 			So(err, ShouldNotBeNil)
 			So(err, ShouldErrLike, "scheduling a shadow build in the original bucket is not allowed")
 			So(stripProtos(blds), ShouldResembleProto, []*pb.Build{
@@ -3963,7 +3957,7 @@ func TestScheduleBuild(t *testing.T) {
 				Priority:  100,
 			}
 
-			buildResult := buildFromScheduleRequest(ctx, req, nil, "", bldrCfg, s)
+			buildResult := buildFromScheduleRequest(ctx, req, nil, bldrCfg, s)
 			expectedBackendConfig := &structpb.Struct{}
 			expectedBackendConfig.Fields = make(map[string]*structpb.Value)
 			expectedBackendConfig.Fields["priority"] = &structpb.Value{Kind: &structpb.Value_NumberValue{NumberValue: 100}}
@@ -5475,7 +5469,7 @@ func TestScheduleBuild(t *testing.T) {
 		Convey("nil", func() {
 			b := &pb.Build{}
 
-			setTags(nil, b, "")
+			setTags(nil, b)
 			So(b.Tags, ShouldResemble, []*pb.StringPair{})
 		})
 
@@ -5495,7 +5489,7 @@ func TestScheduleBuild(t *testing.T) {
 			normalizeSchedule(req)
 			b := &pb.Build{}
 
-			setTags(req, b, "")
+			setTags(req, b)
 			So(b.Tags, ShouldResemble, []*pb.StringPair{
 				{
 					Key:   "key1",
@@ -5519,7 +5513,7 @@ func TestScheduleBuild(t *testing.T) {
 			normalizeSchedule(req)
 			b := &pb.Build{}
 
-			setTags(req, b, "")
+			setTags(req, b)
 			So(b.Tags, ShouldResemble, []*pb.StringPair{
 				{
 					Key:   "builder",
@@ -5540,7 +5534,7 @@ func TestScheduleBuild(t *testing.T) {
 			normalizeSchedule(req)
 			b := &pb.Build{}
 
-			setTags(req, b, "")
+			setTags(req, b)
 			So(b.Tags, ShouldResemble, []*pb.StringPair{
 				{
 					Key:   "buildset",
@@ -5564,7 +5558,7 @@ func TestScheduleBuild(t *testing.T) {
 			normalizeSchedule(req)
 			b := &pb.Build{}
 
-			setTags(req, b, "")
+			setTags(req, b)
 			So(b.Tags, ShouldResemble, []*pb.StringPair{
 				{
 					Key:   "gitiles_ref",
@@ -5587,7 +5581,7 @@ func TestScheduleBuild(t *testing.T) {
 				normalizeSchedule(req)
 				b := &pb.Build{}
 
-				setTags(req, b, "")
+				setTags(req, b)
 				So(b.Tags, ShouldResemble, []*pb.StringPair{
 					{
 						Key:   "buildset",
@@ -5614,7 +5608,7 @@ func TestScheduleBuild(t *testing.T) {
 				normalizeSchedule(req)
 				b := &pb.Build{}
 
-				setTags(req, b, "")
+				setTags(req, b)
 				So(b.Tags, ShouldResemble, []*pb.StringPair{
 					{
 						Key:   "buildset",
@@ -5667,7 +5661,7 @@ func TestScheduleBuild(t *testing.T) {
 			normalizeSchedule(req)
 			b := &pb.Build{}
 
-			setTags(req, b, "")
+			setTags(req, b)
 			So(b.Tags, ShouldResemble, []*pb.StringPair{
 				{
 					Key:   "builder",
@@ -6937,6 +6931,119 @@ func TestScheduleBuild(t *testing.T) {
 				})
 			})
 
+			Convey("scheduleBuilds with parent_build_id", func() {
+				testutil.PutBucket(ctx, "project", "bucket1", &pb.Bucket{
+					Name:     "bucket1",
+					Swarming: &pb.Swarming{},
+				})
+				testutil.PutBuilder(ctx, "project", "bucket1", "builder", "")
+				testutil.PutBucket(ctx, "project", "parent_bucket", &pb.Bucket{
+					Name:     "parent_bucket",
+					Swarming: &pb.Swarming{},
+				})
+				p1 := &model.Build{
+					Proto: &pb.Build{
+						Id: 1,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "parent_bucket",
+							Builder: "builder",
+						},
+						Status: pb.Status_STARTED,
+					},
+				}
+				p2 := &model.Build{
+					Proto: &pb.Build{
+						Id: 2,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "parent_bucket",
+							Builder: "builder",
+						},
+						Status: pb.Status_STARTED,
+					},
+				}
+				So(datastore.Put(ctx, p1, p2), ShouldBeNil)
+
+				reqs := []*pb.ScheduleBuildRequest{
+					{
+						TemplateBuildId: 1000,
+						Tags: []*pb.StringPair{
+							{
+								Key:   "buildset",
+								Value: "buildset",
+							},
+						},
+						ParentBuildId: 1,
+					},
+					{
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket1",
+							Builder: "builder",
+						},
+						Tags: []*pb.StringPair{
+							{
+								Key:   "buildset",
+								Value: "buildset",
+							},
+						},
+						ParentBuildId: 2,
+					},
+				}
+				Convey("no permission to update parent to include children", func() {
+					ctx = auth.WithState(ctx, &authtest.FakeState{
+						Identity: userID,
+						FakeDB: authtest.NewFakeDB(
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAdd),
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAddAsChild),
+							// Because it's using TemplateBuildId
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
+							authtest.MockPermission(userID, "project:bucket1", bbperms.BuildsAdd),
+							authtest.MockPermission(userID, "project:bucket1", bbperms.BuildsAddAsChild),
+							authtest.MockPermission(userID, "project:parent_bucket", bbperms.BuildersGet),
+						),
+					})
+					_, merr := srv.scheduleBuilds(ctx, globalCfg, reqs)
+					So(merr, ShouldNotBeNil)
+					So(merr[0], ShouldHaveGRPCStatus, codes.PermissionDenied)
+					So(merr[1], ShouldHaveGRPCStatus, codes.PermissionDenied)
+				})
+
+				Convey("one of builds doesn't have permission to set parent_build_id", func() {
+					ctx = auth.WithState(ctx, &authtest.FakeState{
+						Identity: userID,
+						FakeDB: authtest.NewFakeDB(
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAdd),
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAddAsChild),
+							// Because it's using TemplateBuildId
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
+							authtest.MockPermission(userID, "project:bucket1", bbperms.BuildersGet),
+							authtest.MockPermission(userID, "project:parent_bucket", bbperms.BuildsIncludeChild),
+						),
+					})
+					_, merr := srv.scheduleBuilds(ctx, globalCfg, reqs)
+					So(merr, ShouldNotBeNil)
+					So(merr[0], ShouldBeNil)
+					So(merr[1], ShouldHaveGRPCStatus, codes.PermissionDenied)
+				})
+				Convey("OK", func() {
+					ctx = auth.WithState(ctx, &authtest.FakeState{
+						Identity: userID,
+						FakeDB: authtest.NewFakeDB(
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAdd),
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAddAsChild),
+							authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
+							authtest.MockPermission(userID, "project:bucket1", bbperms.BuildsAdd),
+							authtest.MockPermission(userID, "project:bucket1", bbperms.BuildsAddAsChild),
+							authtest.MockPermission(userID, "project:parent_bucket", bbperms.BuildsIncludeChild),
+						),
+					})
+					_, merr := srv.scheduleBuilds(ctx, globalCfg, reqs)
+					So(merr, ShouldBeNil)
+				})
+			})
+
 			Convey("ok", func() {
 				reqs := []*pb.ScheduleBuildRequest{
 					{
@@ -7417,6 +7524,28 @@ func TestScheduleBuild(t *testing.T) {
 			})
 
 			Convey("parent", func() {
+				ctx = auth.WithState(ctx, &authtest.FakeState{
+					Identity: userID,
+					FakeDB: authtest.NewFakeDB(
+						authtest.MockPermission(userID, "project:bucket", bbperms.BuildersGet),
+					),
+				})
+				tk, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_BUILD)
+				So(err, ShouldBeNil)
+				testutil.PutBucket(ctx, "project", "bucket", nil)
+				pBld := &model.Build{
+					Proto: &pb.Build{
+						Id: 1,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						Status: pb.Status_STARTED,
+					},
+					UpdateToken: tk,
+				}
+				So(datastore.Put(ctx, pBld), ShouldBeNil)
 				Convey("missing parent", func() {
 					req := &pb.ScheduleBuildRequest{
 						Dimensions: []*pb.RequestedDimension{
@@ -7429,7 +7558,7 @@ func TestScheduleBuild(t *testing.T) {
 						CanOutliveParent: pb.Trinary_NO,
 					}
 					err := validateSchedule(ctx, req, nil, nil)
-					So(err, ShouldErrLike, "can_outlive_parent is specified without parent build token")
+					So(err, ShouldErrLike, "can_outlive_parent is specified without parent")
 				})
 
 				Convey("schedule no parent build", func() {
@@ -7447,48 +7576,88 @@ func TestScheduleBuild(t *testing.T) {
 					So(err, ShouldBeNil)
 				})
 
-				tk, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_BUILD)
-				So(err, ShouldBeNil)
-				Convey("ended parent", func() {
-					testutil.PutBucket(ctx, "project", "bucket", nil)
-
-					So(datastore.Put(ctx, &model.Build{
-						Proto: &pb.Build{
-							Id: 1,
-							Builder: &pb.BuilderID{
-								Project: "project",
-								Bucket:  "bucket",
-								Builder: "builder",
+				Convey("no permission to set parent_build_id", func() {
+					req := &pb.ScheduleBuildRequest{
+						Dimensions: []*pb.RequestedDimension{
+							{
+								Key:   "key",
+								Value: "value",
 							},
-							Status: pb.Status_SUCCESS,
 						},
-						UpdateToken: tk,
-					}), ShouldBeNil)
-
-					ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
-					_, err := validateParent(ctx)
-					So(err, ShouldErrLike, "1 has ended, cannot add child to it")
+						TemplateBuildId:  1,
+						CanOutliveParent: pb.Trinary_NO,
+						ParentBuildId:    1,
+					}
+					_, _, err := validateScheduleBuild(ctx, nil, req, &parent{bld: pBld}, nil)
+					So(err, ShouldHaveGRPCStatus, codes.PermissionDenied)
 				})
 
-				Convey("OK", func() {
-					testutil.PutBucket(ctx, "project", "bucket", nil)
-					So(datastore.Put(ctx, &model.Build{
-						Proto: &pb.Build{
-							Id: 1,
-							Builder: &pb.BuilderID{
-								Project: "project",
-								Bucket:  "bucket",
-								Builder: "builder",
-							},
-							Status: pb.Status_STARTED,
-						},
-						UpdateToken: tk,
-					}), ShouldBeNil)
+				Convey("use parent build token", func() {
+					Convey("ended parent", func() {
+						pBld.Proto.Status = pb.Status_SUCCESS
+						So(datastore.Put(ctx, pBld), ShouldBeNil)
+						So(datastore.Put(ctx, pBld), ShouldBeNil)
+						ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
+						ps, err := validateParents(ctx, nil)
+						So(err, ShouldErrLike, "1 has ended, cannot add child to it")
+						So(ps, ShouldBeNil)
+					})
 
-					ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
-					b, err := validateParent(ctx)
-					So(err, ShouldBeNil)
-					So(b.Proto.Id, ShouldEqual, 1)
+					Convey("OK", func() {
+						pBld.Proto.Status = pb.Status_STARTED
+						So(datastore.Put(ctx, pBld), ShouldBeNil)
+						ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
+						ps, err := validateParents(ctx, nil)
+						So(err, ShouldBeNil)
+						So(ps[0].bld.Proto.Id, ShouldEqual, 1)
+					})
+					Convey("both token and id are provided", func() {
+						testutil.PutBucket(ctx, "project", "bucket", nil)
+
+						So(datastore.Put(ctx, &model.Build{
+							Proto: &pb.Build{
+								Id: 1,
+								Builder: &pb.BuilderID{
+									Project: "project",
+									Bucket:  "bucket",
+									Builder: "builder",
+								},
+								Status: pb.Status_STARTED,
+							},
+							UpdateToken: tk,
+						}), ShouldBeNil)
+
+						ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(bb.BuildbucketTokenHeader, tk))
+						_, err := validateParents(ctx, []int64{1})
+						So(err, ShouldErrLike, "parent buildbucket token and parent_build_id are mutually exclusive")
+					})
+				})
+				Convey("use parent build id", func() {
+					Convey("OK", func() {
+						testutil.PutBucket(ctx, "project", "bucket", nil)
+						So(datastore.Put(ctx, &model.Build{
+							Proto: &pb.Build{
+								Id: 1,
+								Builder: &pb.BuilderID{
+									Project: "project",
+									Bucket:  "bucket",
+									Builder: "builder",
+								},
+								Status: pb.Status_STARTED,
+							},
+							UpdateToken: tk,
+						}), ShouldBeNil)
+						ctx = auth.WithState(ctx, &authtest.FakeState{
+							Identity: userID,
+							FakeDB: authtest.NewFakeDB(
+								authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
+								authtest.MockPermission(userID, "project:bucket", bbperms.BuildsIncludeChild),
+							),
+						})
+						ps, err := validateParents(ctx, []int64{1})
+						So(err, ShouldBeNil)
+						So(ps[1].bld.Proto.Id, ShouldEqual, 1)
+					})
 				})
 			})
 

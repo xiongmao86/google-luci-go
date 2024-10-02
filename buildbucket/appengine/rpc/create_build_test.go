@@ -45,7 +45,6 @@ import (
 	"go.chromium.org/luci/buildbucket/appengine/rpc/testutil"
 	"go.chromium.org/luci/buildbucket/bbperms"
 	pb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/buildbucket/protoutil"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -838,7 +837,7 @@ func TestCreateBuild(t *testing.T) {
 					UpdateToken: pTok,
 				}), ShouldBeNil)
 				_, err = srv.CreateBuild(ctx, req)
-				So(err, ShouldErrLike, `build parent: 97654321 has ended, cannot add child to it`)
+				So(err, ShouldErrLike, `97654321 has ended, cannot add child to it`)
 			})
 
 			Convey("pass", func() {
@@ -893,7 +892,6 @@ func TestCreateBuild(t *testing.T) {
 				So(b, ShouldNotBeNil)
 				So(err, ShouldBeNil)
 				So(sch.Tasks(), ShouldHaveLength, 3)
-				So(protoutil.StringPairMap(b.Tags).Format(), ShouldResemble, []string{"parent_task_id:544239051"})
 				So(b.AncestorIds, ShouldResemble, []int64{97654321})
 			})
 		})
