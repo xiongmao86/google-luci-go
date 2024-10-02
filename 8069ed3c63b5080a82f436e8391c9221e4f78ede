@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "276bc225_e38101aa",
+        "filename": "analysis/internal/changepoints/bayesian/sequence_likelihood_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-02T23:49:57Z",
+      "side": 1,
+      "message": "(It\u0027s possible that this discrepancy is actually a bug in the test or code)",
+      "parentUuid": "f577ce5a_ffeacb9b",
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14d80cf4_573846f8",
         "filename": "analysis/internal/config/project_config_test.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-02T23:47:51Z",
       "side": 1,
       "message": "NOTE: This (and the function below) is where the previous \u0027function used for two tests\u0027 was refactored. Note that these use ftt.Run because the test itself has subtsets, but if the subtests were removed these could be changed to regular t.Run.",
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677bbfa3_38671b3f",
+        "filename": "analysis/internal/config/project_config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-02T23:49:57Z",
+      "side": 1,
+      "message": "specifically: I used ftt.Run here - the test has ftt style subtests (i.e. there were previous sub-Conveys).",
+      "parentUuid": "14d80cf4_573846f8",
       "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
