@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05497551_ef3b59d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T00:59:40Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ll need to update bbagent anyway (for b/370833648), decided to try this out as well.",
+      "revId": "840efb2c6f371ffbf6437a96a067c50ac3217470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
