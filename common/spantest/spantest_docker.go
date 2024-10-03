@@ -23,7 +23,6 @@ import (
 	"math/rand"
 	"os"
 	"os/exec"
-	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -31,10 +30,8 @@ import (
 	"go.chromium.org/luci/common/system/port"
 )
 
-// StartEmulator starts a Cloud Spanner Emulator instance.
-func StartEmulator(ctx context.Context) (*Emulator, error) {
-	rand.Seed(time.Now().UTC().UnixNano())
-
+// startEmulator starts a Cloud Spanner Emulator instance.
+func startEmulator(ctx context.Context) (*Emulator, error) {
 	p, err := port.PickUnusedPort()
 	if err != nil {
 		return nil, errors.Annotate(err, "picking port").Err()

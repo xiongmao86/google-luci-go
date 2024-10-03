@@ -24,7 +24,7 @@ import (
 	"crypto/rand"
 	"encoding/binary"
 	"fmt"
-	"io/ioutil"
+	"net"
 	"os"
 	"os/exec"
 	"regexp"
@@ -232,6 +232,67 @@ type Emulator struct {
 	containerName string
 }
 
+func retrySleep(ctx context.Context, base time.Duration, attempt int) {
+	clock.Sleep(ctx, base*time.Duration(attempt))
+}
+
+// StartEmulator starts a Cloud Spanner Emulator instance waiting for it to
+// open its serving port.
+func StartEmulator(ctx context.Context) (*Emulator, error) {
+	const maxAttempts = 5
+	attempt := 0
+	for ctx.Err() == nil {
+		attempt++
+		emu, err := startEmulator(ctx)
+		if err != nil {
+			return nil, err
+		}
+		if err = emu.waitPortReady(ctx); err == nil {
+			return emu, nil
+		}
+		_ = emu.Stop()
+		fmt.Printf("Cloud Spanner emulator readiness check failed on attempt %d: %s\n", attempt, err)
+		if attempt == maxAttempts {
+			fmt.Printf("Giving up\n")
+			return nil, err
+		}
+		fmt.Printf("Will retry a bit later...\n")
+		retrySleep(ctx, 100*time.Millisecond, attempt)
+	}
+	return nil, ctx.Err()
+}
+
+func (e *Emulator) waitPortReady(ctx context.Context) error {
+	probeTCP := func(ctx context.Context, endpoint string) bool {
+		ctx, cancel := context.WithTimeout(ctx, time.Second)
+		defer cancel()
+		conn, err := (&net.Dialer{}).DialContext(ctx, "tcp", endpoint)
+		if err != nil {
+			return false
+		}
+		_ = conn.Close()
+		return true
+	}
+
+	const maxAttempts = 10
+	attempt := 0
+	for ctx.Err() == nil {
+		attempt++
+		if probeTCP(ctx, e.hostport) {
+			return nil
+		}
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		if attempt == maxAttempts {
+			return errors.Reason("can't connect to TCP endpoint %q after many attempts", e.hostport).Err()
+		}
+		retrySleep(ctx, 50*time.Millisecond, attempt)
+	}
+
+	return ctx.Err()
+}
+
 func (e *Emulator) opts() []option.ClientOption {
 	return []option.ClientOption{
 		option.WithEndpoint(e.hostport),
@@ -246,8 +307,7 @@ func (e *Emulator) opts() []option.ClientOption {
 // It returns the directory with the configuration. The caller is responsible
 // for deleting it when the configuration is no longer needed.
 func (e *Emulator) createSpannerEmulatorConfig() (string, error) {
-	// TODO(crbug.com/1066993): use os.MkdirTemp after go version is bumped to 1.16.
-	tdir, err := ioutil.TempDir("", "gcloud_config")
+	tdir, err := os.MkdirTemp("", "gcloud_config")
 	if err != nil {
 		return "", err
 	}
