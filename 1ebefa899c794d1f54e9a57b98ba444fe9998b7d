@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da89ba03_b6ea3689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T20:09:04Z",
+      "side": 1,
+      "message": "I realized with will likely do not work very well with HYBRID bots on chromium-swarm-dev. It\u0027s probably time to get rid of them... If native SWARMING and/or HYBRID mode breaks, we\u0027ll know when deploying stuff to chromeos-swarming.",
+      "revId": "1ebefa899c794d1f54e9a57b98ba444fe9998b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
