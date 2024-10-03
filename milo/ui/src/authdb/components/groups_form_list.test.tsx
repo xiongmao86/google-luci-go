@@ -38,39 +38,18 @@ describe('<GroupsFormList editable/>', () => {
       expect(screen.queryAllByTestId('remove-button')).toHaveLength(0);
     });
 
-  test('shows removed members', async () => {
+  test('shows removed members confirm dialog', async () => {
     // Simulate mouse enter event each row.
     for (let i = 0; i < mockGroup.members.length; i++) {
       const row = screen.getByTestId(`item-row-${mockGroup.members[i]}`);
       fireEvent.mouseEnter(row);
       const removeCheckbox = screen.getByTestId(`checkbox-button-${mockGroup.members[i]}`).querySelector('input');
       act(() => removeCheckbox!.click());
-      const removedItem = screen.getByTestId(`removed-item-${mockGroup.members[i]}`);
-      expect(removedItem).toHaveStyle('text-decoration: line-through');
+      const removeButton = screen.getByTestId('remove-button');
+      act(() => removeButton.click());
+      expect(screen.queryByTestId('remove-confirm-dialog')).not.toBeNull();
     }
   })
-  test('added then removed members are removed from list ', async () => {
-    // Click add button.
-    const addButton = screen.queryByTestId('add-button');
-    expect(addButton).not.toBeNull();
-    act(() => addButton!.click());
-    // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
-    expect(textfield).toBeInTheDocument();
-    await userEvent.type(textfield!, 'newMember@email.com');
-    expect(textfield!.value).toBe('newMember@email.com');
-    // Click confirm button.
-    const confirmButton = screen.queryByTestId('confirm-button');
-    expect(confirmButton).not.toBeNull();
-    act(() => confirmButton!.click());
-    // Check new member shown in list?
-    expect(screen.getByText('newMember@email.com')).toBeInTheDocument();
-
-    // Remove added member.
-    const removeCheckbox = screen.getByTestId(`checkbox-button-newMember@email.com`).querySelector('input');
-    act(() => removeCheckbox!.click());
-    expect(screen.queryByText('newMember@email.com')).toBeNull();
-  });
 
   test('shows add button', async () => {
     // Check that remove button exists for each member.
@@ -85,7 +64,7 @@ describe('<GroupsFormList editable/>', () => {
     expect(addButton).not.toBeNull();
     act(() => addButton!.click());
     // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
+    const textfield = screen.getByTestId('add-textfield').querySelector('textarea');
     expect(textfield).toBeInTheDocument();
     await userEvent.type(textfield!, 'newMember@email.com');
     expect(textfield!.value).toBe('newMember@email.com');
@@ -97,29 +76,13 @@ describe('<GroupsFormList editable/>', () => {
     expect(screen.getByText('newMember@email.com')).toBeInTheDocument();
   })
 
-  test('can add members with enter button', async () => {
-    // Click add button.
-    const addButton = screen.queryByTestId('add-button');
-    expect(addButton).not.toBeNull();
-    act(() => addButton!.click());
-    // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
-    expect(textfield).toBeInTheDocument();
-    await userEvent.type(textfield!, 'newMember@email.com');
-    expect(textfield!.value).toBe('newMember@email.com');
-    // Press enter on textfield.
-    fireEvent.keyDown(textfield!, {key: 'Enter', code: 'Enter', charCode: 13})
-    // Check new member shown in list.
-    expect(screen.getByText('newMember@email.com')).toBeInTheDocument();
-  })
-
   test('shows error message on adding email with no @ symbol', async () => {
     // Click add button.
     const addButton = screen.queryByTestId('add-button');
     expect(addButton).not.toBeNull();
     act(() => addButton!.click());
     // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
+    const textfield = screen.getByTestId('add-textfield').querySelector('textarea');
     expect(textfield).toBeInTheDocument();
     await userEvent.type(textfield!, 'newMember');
     // Click confirm button.
@@ -127,7 +90,7 @@ describe('<GroupsFormList editable/>', () => {
     expect(confirmButton).not.toBeNull();
     act(() => confirmButton!.click());
     // Check correct error message is shown.
-    expect(screen.getByText('Invalid member.')).toBeInTheDocument();
+    expect(screen.getByText('Invalid Members: newMember')).toBeInTheDocument();
   })
 
   test('shows error message on invalid email', async () => {
@@ -136,7 +99,7 @@ describe('<GroupsFormList editable/>', () => {
     expect(addButton).not.toBeNull();
     act(() => addButton!.click());
     // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
+    const textfield = screen.getByTestId('add-textfield').querySelector('textarea');
     expect(textfield).toBeInTheDocument();
     await userEvent.type(textfield!, 'newMember@email/com');
     // Click confirm button.
@@ -144,7 +107,7 @@ describe('<GroupsFormList editable/>', () => {
     expect(confirmButton).not.toBeNull();
     act(() => confirmButton!.click());
     // Check correct error message is shown.
-    expect(screen.getByText('Invalid member.')).toBeInTheDocument();
+    expect(screen.getByText('Invalid Members: newMember@email/com')).toBeInTheDocument();
   })
 
   test('shows error message on duplicate item added', async () => {
@@ -153,7 +116,7 @@ describe('<GroupsFormList editable/>', () => {
     expect(addButton).not.toBeNull();
     act(() => addButton!.click());
     // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
+    const textfield = screen.getByTestId('add-textfield').querySelector('textarea');
     expect(textfield).toBeInTheDocument();
     await userEvent.type(textfield!, 'member1@email.com');
     // Add member that already exists.
@@ -161,7 +124,7 @@ describe('<GroupsFormList editable/>', () => {
     expect(confirmButton).not.toBeNull();
     act(() => confirmButton!.click());
     // Check correct error message is shown.
-    expect(screen.getByText('Duplicate item.')).toBeInTheDocument();
+    expect(screen.getByText('Invalid Members: member1@email.com')).toBeInTheDocument();
   })
 
   test('hides textfield with clear button', async() => {
@@ -170,7 +133,7 @@ describe('<GroupsFormList editable/>', () => {
     expect(addButton).not.toBeNull();
     act(() => addButton!.click());
     // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
+    const textfield = screen.getByTestId('add-textfield').querySelector('textarea');
     expect(textfield).toBeInTheDocument();
     await userEvent.type(textfield!, 'newMember');
     // Click clear button.
@@ -199,7 +162,7 @@ describe('<GroupsFormList editable globs/>', () => {
     expect(addButton).not.toBeNull();
     act(() => addButton!.click());
     // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
+    const textfield = screen.getByTestId('add-textfield').querySelector('textarea');
     expect(textfield).toBeInTheDocument();
     await userEvent.type(textfield!, '.glob');
     // Click confirm button.
@@ -207,7 +170,7 @@ describe('<GroupsFormList editable globs/>', () => {
     expect(confirmButton).not.toBeNull();
     act(() => confirmButton!.click());
     // Check correct error message is shown.
-    expect(screen.getByText('Each glob should use at least one wildcard (i.e. *).')).toBeInTheDocument();
+    expect(screen.getByText('Invalid Globs: .glob')).toBeInTheDocument();
   })
 });
 
@@ -227,7 +190,7 @@ describe('<GroupsFormList editable subgroups/>', () => {
     expect(addButton).not.toBeNull();
     act(() => addButton!.click());
     // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
+    const textfield = screen.getByTestId('add-textfield').querySelector('textarea');
     expect(textfield).toBeInTheDocument();
     await userEvent.type(textfield!, 'Subgroup');
     // Click confirm button.
@@ -235,6 +198,6 @@ describe('<GroupsFormList editable subgroups/>', () => {
     expect(confirmButton).not.toBeNull();
     act(() => confirmButton!.click());
     // Check correct error message is shown.
-    expect(screen.getByText('Invalid subgroup name.')).toBeInTheDocument();
+    expect(screen.getByText('Invalid Subgroups: Subgroup')).toBeInTheDocument();
   })
 });

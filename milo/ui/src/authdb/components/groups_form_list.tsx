@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
-import ClearIcon from '@mui/icons-material/Clear';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
-import DoneIcon from '@mui/icons-material/Done';
 import Checkbox from '@mui/material/Checkbox';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -25,8 +28,7 @@ import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import {useState, forwardRef, useImperativeHandle, useEffect} from 'react';
-import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
-
+import {  isMember, isGlob, isSubgroup } from '@/authdb/common/helpers';
 import './groups_list.css';
 
 interface GroupsFormListProps {
@@ -49,7 +51,7 @@ export interface FormListElement {
 
 type Item = {
   value: string;
-  include: boolean;
+  checked: boolean;
 };
 
 // Converts string (of item names) array to Item array.
@@ -58,23 +60,25 @@ const asItems = (values: string[]) => {
   values.forEach((item) => {
     items.push({
       value: item,
-      include: true,
+      checked: false,
     })
   })
   return items;
 };
 
-export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
-  (
-  {initialValues, name, itemsChanged}, ref
-  ) => {
+export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(({initialValues, name, itemsChanged}, ref) => {
     const [addingItem, setAddingItem] = useState<boolean>();
-    const [currentItem, setCurrentItem] = useState<string>();
+    const [newItems, setNewItems] = useState<string>('');
     const [errorMessage, setErrorMessage] = useState<string>('');
     // The initial form items which reflect the items currently in auth service backend.
     const [savedValues, setSavedValues] = useState<string[]>(initialValues);
     // The current edited item list, including removed & added items.
     const [items, setItems] = useState<Item[]>(asItems(initialValues));
+    const [openRemoveDialog, setOpenRemoveDialog] = useState<boolean>();
+
+    const handleRemoveDialogClose = () => {
+      setOpenRemoveDialog(false);
+    }
 
     useImperativeHandle(ref, () => ({
       getItems: () => {
@@ -82,20 +86,20 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       },
       setReadonly: () => {
         setAddingItem(false);
-        setCurrentItem("");
+        setNewItems("");
       },
       changeItems: (newItems: string[]) => {
         setItems(asItems(newItems));
         setSavedValues(newItems);
       },
       isChanged: () => {
-        return !(items.length === savedValues.length && items.every((val, index) => val.value === savedValues[index]) && items.every((item) => item.include === true));
+        return !(items.length === savedValues.length && items.every((val, index) => val.value === savedValues[index]));
       }
     }));
 
     const resetTextfield = () => {
         setAddingItem(!addingItem);
-        setCurrentItem('');
+        setNewItems('');
         setErrorMessage('');
       }
 
@@ -103,42 +107,51 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const getCurrentItemList = () => {
       let updatedItems: string[] = []
       items.forEach((item) => {
-        if (item.include) {
+        if (item.checked) {
           updatedItems.push(item.value);
         }
       })
       return updatedItems;
     }
 
+    const hasValues = (value: string) => {
+      for (const item of items) {
+        if (item.value == value) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    const checkForError = (invalidItems: string[], duplicateItems: string[], newItemsArray: string[]) => {
+      if (invalidItems.length > 0 || duplicateItems.length > 0) {
+        let allInvalidItems = duplicateItems.concat(invalidItems);
+        let errorMessage = `Invalid ${name}: ` + allInvalidItems.join(', ');
+        setErrorMessage(errorMessage);
+      } else {
+        setErrorMessage('');
+        let updatedItems = items;
+        updatedItems.push(...asItems(newItemsArray));
+        setItems(updatedItems);
+        resetTextfield();
+      }
+    }
+
     const addToItems = () => {
       // Make sure item added is not a duplicate.
-      for (const item of items) {
-        if (item.value == currentItem!) {
-          setErrorMessage('Duplicate item.');
-          return;
-        }
-      }
+      let newItemsArray = newItems.split(/[\n ]+/).filter((item) => item !== "");
+      const duplicateValues = newItemsArray.filter(value => hasValues(value));
       // If this is members or globs, verify accordingly before adding.
       // If it doesn't meet the requirements, show error message.
-      if (name == 'Members') {
-        if (!isMember(currentItem!)) {
-          setErrorMessage('Invalid member.');
-          return;
-        }
-      } else if (name == 'Globs') {
-        if (!isGlob(currentItem!)) {
-          setErrorMessage('Each glob should use at least one wildcard (i.e. *).');
-          return;
-        }
-      } else if (name == 'Subgroups') {
-        if (!isSubgroup(currentItem!)) {
-          setErrorMessage('Invalid subgroup name.');
-          return;
-        }
-      }
-      if (currentItem) {
-        setItems([...items, {value: currentItem, include: true}]);
-        resetTextfield()
+      if (name === 'Members') {
+        let invalidMembers = newItemsArray.filter((member) => !(isMember(member)));
+        checkForError(invalidMembers, duplicateValues, newItemsArray);
+      } else if (name === 'Globs') {
+        let invalidGlobs = newItemsArray.filter((glob) => !isGlob(glob));
+        checkForError(invalidGlobs, duplicateValues, newItemsArray);
+      } else if (name === 'Subgroups') {
+        let invalidSubgroups = newItemsArray.filter((subgroup) => !isSubgroup(subgroup));
+        checkForError(invalidSubgroups, duplicateValues, newItemsArray);
       }
     }
 
@@ -146,28 +159,40 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       itemsChanged();
     }, [items])
 
-    const isNewItem = (item: string) => {
-      if (savedValues.includes(item)) {
-        return false;
-      }
-      return true;
-    }
-
-    const submitItem = (e: React.KeyboardEvent<HTMLDivElement>) => {
-        if (e.key == 'Enter') {
-          addToItems();
-        }
-      }
-
     const handleChange = (index: number) => {
       const updatedItems = [...items];
-      // This is a new item, so just remove.
-      if (index >= savedValues.length) {
-        updatedItems.splice(index, 1)
-      } else {
-        updatedItems[index].include = !updatedItems[index].include
+      updatedItems[index].checked = !updatedItems[index].checked;
+      setItems(updatedItems);
+    }
+
+    const hasSelected = () => {
+      for (const item of items) {
+        if (item.checked) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    const removeItems = () => {
+      let updatedItems = [...items];
+      for (let i = updatedItems.length - 1; i >= 0; i--) {
+        if (updatedItems[i].checked) {
+          updatedItems.splice(i, 1);
+        }
       }
       setItems(updatedItems);
+      setOpenRemoveDialog(false);
+    }
+
+    const getRemovedMembers = () => {
+      let removedItems = [];
+      for (const item of items) {
+        if (item.checked) {
+          removedItems.push(item.value);
+        }
+      }
+      return removedItems.join(', ');
     }
 
     return (
@@ -175,43 +200,40 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     <Table sx={{ p: 0, pt: '15px', width: '100%' }} data-testid='mouse-enter-table'>
         <TableBody>
       <TableRow>
-        <TableCell colSpan={2} sx={{pb :0}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
+        <TableCell colSpan={2} sx={{pb :0, mb: 1.5}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
           <Typography variant="h6"> {name}</Typography>
+          {hasSelected() &&
+            <Button variant="contained" color="error" sx={{ml: 2}} startIcon={<RemoveCircleOutlineIcon />} onClick={() => setOpenRemoveDialog(true)} data-testid='remove-button'>Remove</Button>
+          }
         </TableCell>
       </TableRow>
       {items && items.map((item, index) =>
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item.value}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-            <Checkbox sx={{pt: 0, pb: 0}} checked={item.include} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
-            {isNewItem(item.value)
-            ? <Typography variant="body2" color="green">{item.value}</Typography>
-            : <>
-              {(!item.include)
-                ? <Typography variant="body2" color="red" style={{textDecoration:'line-through'}} data-testid={`removed-item-${item.value}`} id="removed-item">{item.value}</Typography>
-                : <Typography variant="body2">{item.value}</Typography>
-              }
-              </>
-            }
+            <Checkbox sx={{pt: 0, pb: 0}} checked={item.checked} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
+            <Typography variant="body2">{item.value}</Typography>
           </TableCell>
         </TableRow>
       )}
       {addingItem && (
+        <>
         <TableRow>
           <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
-            <TextField label='Add New' style={{width: '100%'}} onChange={(e) => setCurrentItem(e.target.value)} onKeyDown={submitItem} value={currentItem} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField>
+            <TextField multiline placeholder='Add new members, one per line' label='Add new members, one per line' style={{width: '100%'}} onChange={(e) => setNewItems(e.target.value)} value={newItems} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField>
           </TableCell>
-          <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-            <IconButton color='success' sx={{p: 0}} onClick={() => {addToItems()}} data-testid='confirm-button'>
-              <DoneIcon />
-            </IconButton>
+        </TableRow>
+        <TableRow>
+          <TableCell sx={{p: 0}}>
+            <Button sx={{mt: '10px', mr: 1.5}} variant='contained' color='success' onClick={() => {addToItems()}} data-testid='confirm-button'>
+              Confirm
+            </Button>
+            <Button sx={{mt: '10px'}} variant='contained' color='error' onClick={resetTextfield} data-testid='clear-button'>
+              Cancel
+            </Button>
           </TableCell>
-          <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-            <IconButton color='error' sx={{p: 0}} onClick={resetTextfield} data-testid='clear-button'>
-              <ClearIcon />
-            </IconButton>
-          </TableCell>
-        </TableRow>)
-      }
+        </TableRow>
+      </>
+      )}
       {!addingItem &&
         <TableRow>
             <TableCell>
@@ -223,6 +245,25 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       }
       </TableBody>
     </Table>
-  </TableContainer>);
-}
+    <Dialog
+    open={openRemoveDialog || false}
+    onClose={handleRemoveDialogClose}
+    data-testid="remove-confirm-dialog"
+  >
+    <DialogTitle>
+      {`Are you sure you want to remove the following members?`}
+    </DialogTitle>
+    <DialogContent>
+      <DialogContentText>
+        {getRemovedMembers()}
+      </DialogContentText>
+    </DialogContent>
+    <DialogActions>
+      <Button onClick={handleRemoveDialogClose} disableElevation variant="outlined">Cancel</Button>
+      <Button onClick={removeItems} disableElevation variant="contained" color="error" data-testid='remove-confirm-button'>Remove</Button>
+    </DialogActions>
+  </Dialog>
+  </TableContainer>
+  )
+  }
 );
