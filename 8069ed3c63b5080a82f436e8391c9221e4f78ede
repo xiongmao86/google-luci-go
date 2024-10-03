@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea1a79a_e762de22",
+        "filename": "analysis/internal/changepoints/bayesian/sequence_likelihood_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-03T21:52:39Z",
+      "side": 1,
+      "message": "\"0.0000000001\" is just the implicit threshold that goconvey was using - I just copied it over.",
+      "parentUuid": "4d95bb55_b03f31a7",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 107
+      },
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f577ce5a_ffeacb9b",
@@ -73,6 +97,24 @@
       "side": 1,
       "message": "I obtain \n0.2083333333333334 vs the expected\n0.208333333333333\n\nThe epsilon of\n0.0000000001 seems far in exceess of what is needed. Can we update the expectation with an extra 3 or 4 at the end?",
       "parentUuid": "276bc225_e38101aa",
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951c2c34_fbf4290a",
+        "filename": "analysis/internal/changepoints/bayesian/sequence_likelihood_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-03T21:52:39Z",
+      "side": 1,
+      "message": "I\u0027ll just update these to match the actual value and drop the delta",
+      "parentUuid": "dae380b1_e3e1ad10",
       "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
