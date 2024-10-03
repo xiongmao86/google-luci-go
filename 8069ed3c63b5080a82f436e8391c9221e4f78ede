@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d95bb55_b03f31a7",
+        "filename": "analysis/internal/changepoints/bayesian/sequence_likelihood_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-10-03T00:21:10Z",
+      "side": 1,
+      "message": "On my computer,  I obtain\n0.5208333333333335 for the LHS vs the expected\n0.520833333333333.\n0.0000000001 seems far excessive.\n0.000000000000001 would appear to be adequate.\n\nAlternatively, updating the expectation with added 3 in the end may get it back within the default epsilon.\n\nOr this is misbehaving on only one platform?",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 107
+      },
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f577ce5a_ffeacb9b",
         "filename": "analysis/internal/changepoints/bayesian/sequence_likelihood_test.go",
         "patchSetId": 1
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "(It\u0027s possible that this discrepancy is actually a bug in the test or code)",
       "parentUuid": "f577ce5a_ffeacb9b",
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae380b1_e3e1ad10",
+        "filename": "analysis/internal/changepoints/bayesian/sequence_likelihood_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-10-03T00:21:10Z",
+      "side": 1,
+      "message": "I obtain \n0.2083333333333334 vs the expected\n0.208333333333333\n\nThe epsilon of\n0.0000000001 seems far in exceess of what is needed. Can we update the expectation with an extra 3 or 4 at the end?",
+      "parentUuid": "276bc225_e38101aa",
       "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5868e3_d6b2c6e3",
+        "filename": "analysis/internal/config/project_config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-10-03T00:21:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "677bbfa3_38671b3f",
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e31eecf6_484bfae5",
@@ -84,6 +143,24 @@
       "writtenOn": "2024-10-02T23:47:51Z",
       "side": 1,
       "message": "This is an example of ShouldEqual -\u003e should.Match.\n\nshould.Match is the same as should.Resemble in this case. should.Resemble has extra goobies to implicitly compare internal fields of structs, which is what goconvey did (and has a deprecation notice for this reason). should.Match is the same under the hood except it doesn\u0027t implicitly compare private fields and needs to be instructed explicitly to do so.\n\nIn the case of time.Time specifically, cmp (the underlying library) already has special treatment for this type.\n\nassert.That can be used when the lefthand and righthand sides of the comparison expect exactly the same Go type - the compiler will enforce harmony here. This is a new feature of truth (all `So` comparisons were doing all sorts of casting and so are analogous to a less rigorous assert.Loosely), but when I have to touch lines manually, I usually try to change Loosely to That to give test suites a head start :)",
+      "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991aa80b_1a7134f5",
+        "filename": "analysis/internal/testresults/query_failure_rate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2024-10-03T00:21:10Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for the explanation Robbie!",
+      "parentUuid": "e31eecf6_484bfae5",
       "revId": "8069ed3c63b5080a82f436e8391c9221e4f78ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
