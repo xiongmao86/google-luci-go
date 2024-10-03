@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a3b115_2a38e660",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-03T23:04:56Z",
+      "side": 1,
+      "message": "just removed this with the switch statement change.",
+      "parentUuid": "e075f266_8b7ea525",
+      "revId": "93a53d28829bc4233ae2a8eee2edcc1a50dded1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f539c5aa_4d75f56b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-03T06:38:29Z",
       "side": 1,
       "message": "Could you do a switch on `name` to set the validation function?\n```\nvar validate: (string) \u003d\u003e bool;\nswitch (name) {\n  case \u0027Members\u0027:\n    isValid \u003d isMember;\n    break;\n  case \u0027Globs\u0027:\n    isValid \u003d isGlob;\n    break;\n  case \u0027Subgroups\u0027:\n    isValid \u003d isSubgroup;\n    break;\n  default:\n    validate \u003d (v: string) \u003d\u003e { return false; };\n}\nconst invalidValues \u003d newItemsArray.filter((value) \u003d\u003e !isValid(value));\n// Check for errors and update state accordingly.\n```",
+      "revId": "93a53d28829bc4233ae2a8eee2edcc1a50dded1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f6152b_d84c5b9f",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-03T23:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f539c5aa_4d75f56b",
       "revId": "93a53d28829bc4233ae2a8eee2edcc1a50dded1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
