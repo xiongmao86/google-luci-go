@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e075f266_8b7ea525",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-03T06:38:29Z",
+      "side": 1,
+      "message": "`checkForError` is a misleading name. This also updates the `items` state. Maybe have `checkForError` return a bool, which you can then use to change the `items` state.",
+      "revId": "93a53d28829bc4233ae2a8eee2edcc1a50dded1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f539c5aa_4d75f56b",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-03T06:38:29Z",
+      "side": 1,
+      "message": "Could you do a switch on `name` to set the validation function?\n```\nvar validate: (string) \u003d\u003e bool;\nswitch (name) {\n  case \u0027Members\u0027:\n    isValid \u003d isMember;\n    break;\n  case \u0027Globs\u0027:\n    isValid \u003d isGlob;\n    break;\n  case \u0027Subgroups\u0027:\n    isValid \u003d isSubgroup;\n    break;\n  default:\n    validate \u003d (v: string) \u003d\u003e { return false; };\n}\nconst invalidValues \u003d newItemsArray.filter((value) \u003d\u003e !isValid(value));\n// Check for errors and update state accordingly.\n```",
+      "revId": "93a53d28829bc4233ae2a8eee2edcc1a50dded1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
