@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87eaa16b_bdf50e5d",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T21:29:34Z",
+      "side": 1,
+      "message": "There are two things that bother me:\n\n1. 0 is a magical key and its part of the API of this thing, meaning one has to be aware of that in all places where this is used (and there\u0027s a bunch).\n2. nil value is a valid value. And getting a wrong key from a map is a nil value. As a result, if there\u0027s some bug somewhere and wrong ID is passed, everything will keep working as if there\u0027s no parent build (instead of blowing up.. panics on unexpected situations is always better than silently doing wrong thing and corrupting the state).\n\nPlease consider API like that:\n\n```\ntype parentsMap struct {\n ...\n} \n\n// parentForRequest returns a parent build for the given schedule request or\n// an error if it could not be fetched (the error will have the corresponding\n// appstatus attached, e.g. codes.NotFound or codes.Internal).\n//\n// If the request is launching a top-level build, returns nil, nil.\nfunc (p *parentsMap) parentForRequest(req *pb.ScheduleBuildRequest) (*model.Build, error) {\n  ...\n}\n\nfunc (p *parentsMap) ancestorsForRequest(req *pb.ScheduleBuildRequest) ([]int64, error) {\n ...\n}\n\n...\n\n// validateParents fetches all parent builds needed to schedule given requests.\n//\n// Returns an error with an appstatus if the request should be aborted right \n// away. Errors about individual parent builds will be propagated via parentsMap.\nfunc validateParents(ctx context.Context, reqs []*pb.ScheduleBuildRequest) (* parentsMap, error) {\n  ...\n}\n\n...\n\nbuild \u003d buildFromScheduleRequest(ctx, parents, reqs[origI], cfg, globalCfg)\n...\n\n// Basically everywhere where *pb.ScheduleBuildRequest is passed, \n// pass *parentsMap along with it.\n\n```\n\nThat way parentForRequest can enforce all guarantees, like if it is asked for unexpected ID, it would just panic. And weird things like \"0\" magical key can be hidden in the implementation. And it can cache stuff, if necessary (like common.GetBuildEntities of the parent builds).\n\n(BB code scheduling should have been refactored to use a struct to carry all the intermediate request state instead of passing gazillion parameters around and refetching the same stuff over and over again because there\u0027s no gazillion+1 parameter to cache it in).",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 257,
+        "endChar": 11
+      },
+      "revId": "650f0c963070df08bd627b8331b1ff2f0be61c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3f1365_80371cef",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T21:29:34Z",
+      "side": 1,
+      "message": "is it? What if `err` is a datastore timeout? It is important to propagate non-fatal errors correctly, to make the client know it can retry.",
+      "range": {
+        "startLine": 314,
+        "startChar": 10,
+        "endLine": 314,
+        "endChar": 30
+      },
+      "revId": "650f0c963070df08bd627b8331b1ff2f0be61c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538e64c7_b0b371f1",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T21:29:34Z",
+      "side": 1,
+      "message": "this is dangerous if called more than once https://go.dev/play/p/KJYSTev0UIx\n\nthe behavior depends on capacity of pBld.AncestorIds that this function has no control over",
+      "range": {
+        "startLine": 1529,
+        "startChar": 2,
+        "endLine": 1529,
+        "endChar": 47
+      },
+      "revId": "650f0c963070df08bd627b8331b1ff2f0be61c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

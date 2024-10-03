@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9b66ae3_d11bb9a7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T21:29:34Z",
+      "side": 1,
+      "message": "Is this some kind of cleanup? Can it be done is a separate CL preceding this CL?",
+      "range": {
+        "startLine": 1115,
+        "startChar": 4,
+        "endLine": 1116,
+        "endChar": 37
+      },
+      "revId": "73476f911b036134815ad130a408db45f48c2bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82e70c77_6eac44a4",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 6
