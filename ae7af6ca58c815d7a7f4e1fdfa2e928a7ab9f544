@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "878b98ec_adb593a7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-03T19:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d007f27_f70cf001",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 19
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7db389c_b9989167",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-03T17:14:09Z",
       "side": 1,
       "message": "Do we need this? I think it\u0027ll default to 0 without this as well",
+      "range": {
+        "startLine": 271,
+        "startChar": 103,
+        "endLine": 271,
+        "endChar": 116
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27311b4a_97a587a0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-03T19:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7db389c_b9989167",
       "range": {
         "startLine": 271,
         "startChar": 103,
@@ -110,6 +158,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379dd308_ca2396fc",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-03T19:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5c83f3_3b21d12c",
+      "range": {
+        "startLine": 805,
+        "startChar": 97,
+        "endLine": 805,
+        "endChar": 113
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeff071_d92c6b91",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-03T19:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8cc443a_616d2f2c",
+      "range": {
+        "startLine": 805,
+        "startChar": 84,
+        "endLine": 805,
+        "endChar": 96
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48e0870_ca0d44e0",
@@ -123,6 +219,24 @@
       "writtenOn": "2024-10-03T17:14:09Z",
       "side": 1,
       "message": "You\u0027ll need to rerun the tests after this change. See the [README](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/lucicfg/)",
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e382cc4_f175187f",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-03T19:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48e0870_ca0d44e0",
       "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
