@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2befb18_7e62f060",
+        "filename": "go.mod",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-03T22:04:29Z",
+      "side": 1,
+      "message": "Looks like some of our dependency started to require some patch version or something, which makes \"go mod tidy\" add more crap here unless we specify the patch version ourself. \n\nThis was already happening for infra.git go.mod: https://chromium.googlesource.com/infra/infra/+/6ee8627a5baae1f8d50228f68233e75d12aa8b9d/go/src/infra/go.mod#3",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "aca96a039ae0ecdd563e6a364c5d6d274100ff3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
