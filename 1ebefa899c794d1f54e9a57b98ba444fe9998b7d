@@ -16,6 +16,24 @@
       "message": "I realized with will likely do not work very well with HYBRID bots on chromium-swarm-dev. It\u0027s probably time to get rid of them... If native SWARMING and/or HYBRID mode breaks, we\u0027ll know when deploying stuff to chromeos-swarming.",
       "revId": "1ebefa899c794d1f54e9a57b98ba444fe9998b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c79eb_0f7c8274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-03T20:36:54Z",
+      "side": 1,
+      "message": "Yeah I was also thinking about it. The only pools in chromium-swarm-dev having SWARMING/HYBRID bots are `infra.loadtest.0|1` and they don\u0027t serve any tasks right now. Maybe we should just remove those pools.\n\nI didn\u0027t plan to migrate chromeos-swarming to use this RPC though, was going to do it after completing RBE migration there.",
+      "parentUuid": "da89ba03_b6ea3689",
+      "revId": "1ebefa899c794d1f54e9a57b98ba444fe9998b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
