@@ -57,8 +57,8 @@ func findEmulatorPath() (string, error) {
 	return emulatorPath, nil
 }
 
-// StartEmulator starts a Cloud Spanner Emulator instance.
-func StartEmulator(ctx context.Context) (*Emulator, error) {
+// startEmulator starts a Cloud Spanner Emulator instance.
+func startEmulator(ctx context.Context) (*Emulator, error) {
 	emulatorPath, err := findEmulatorPath()
 	if err != nil {
 		return nil, errors.Annotate(err, "find emulator").Err()
