@@ -16,6 +16,115 @@
       "message": "Oh I didn\u0027t realize you\u0027re making the lucicfg change now...\n\nWe should do this after implementing the feature. Otherwise people would start using it and find it doing nothing.",
       "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d007f27_f70cf001",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-03T17:14:09Z",
+      "side": 1,
+      "message": "nit: for this builder?",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 19
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7db389c_b9989167",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-03T17:14:09Z",
+      "side": 1,
+      "message": "Do we need this? I think it\u0027ll default to 0 without this as well",
+      "range": {
+        "startLine": 271,
+        "startChar": 103,
+        "endLine": 271,
+        "endChar": 116
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8cc443a_616d2f2c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-03T17:14:09Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 805,
+        "startChar": 84,
+        "endLine": 805,
+        "endChar": 96
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5c83f3_3b21d12c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-03T17:14:09Z",
+      "side": 1,
+      "message": "I think this is not needed either",
+      "range": {
+        "startLine": 805,
+        "startChar": 97,
+        "endLine": 805,
+        "endChar": 113
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48e0870_ca0d44e0",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-03T17:14:09Z",
+      "side": 1,
+      "message": "You\u0027ll need to rerun the tests after this change. See the [README](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/lucicfg/)",
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
