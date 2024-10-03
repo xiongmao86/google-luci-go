@@ -239,6 +239,47 @@
       "parentUuid": "e48e0870_ca0d44e0",
       "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4440ed_9cc79960",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-03T21:07:44Z",
+      "side": 1,
+      "message": "We still need to bump the version here",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c180f9a_9d381860",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "lucicfg/version.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\tVersion \u003d \"1.43.14\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
