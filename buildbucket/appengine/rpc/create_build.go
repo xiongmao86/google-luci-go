@@ -841,11 +841,12 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 
 	// Update ancestors info.
-	pBld, err := validateParent(ctx)
-	if err != nil {
-		return nil, errors.Annotate(err, "build parent").Err()
+	p := validateParentViaToken(ctx)
+	if p.err != nil {
+		return nil, errors.Annotate(p.err, "build parent").Err()
 	}
-	ancestors, pRunID, err := getParentInfo(ctx, pBld)
+
+	ancestors, pRunID, err := getParentInfo(ctx, p.bld)
 	if err != nil {
 		return nil, errors.Annotate(err, "build ancestors").Err()
 	}
@@ -854,7 +855,7 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 
 	resultdbOpts := resultdb.CreateOptions{
-		IsExportRoot: pBld == nil,
+		IsExportRoot: p.bld == nil,
 	}
 
 	setExperimentsFromProto(bld)
