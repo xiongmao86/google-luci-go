@@ -180,7 +180,11 @@ export function LogSearch() {
                       <br />
                       <strong>Regex</strong> - Regular expresssion support using
                       the{' '}
-                      <a href=" https://github.com/google/re2/wiki/Syntax">
+                      <a
+                        href="https://github.com/google/re2/wiki/Syntax"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         re2
                       </a>{' '}
                       library with the following limitations.
@@ -194,6 +198,16 @@ export function LogSearch() {
                           Flags are not supported. All flags are set to default.
                         </li>
                       </Box>
+                      <br />
+                      See more details about this page in{' '}
+                      <a
+                        href="https://g3doc.corp.google.com/company/teams/chrome/ops/luci/guides/log_search.md"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        go/luci-guide-log-search
+                      </a>
+                      .
                     </>
                   }
                 >
@@ -226,6 +240,27 @@ export function LogSearch() {
                 testIDStr: str,
               }));
             }}
+            endAdornment={
+              <InputAdornment position="end">
+                <HtmlTooltip
+                  title={
+                    <>
+                      What is a Test ID? see{' '}
+                      <a
+                        href="https://g3doc.corp.google.com/company/teams/chrome/ops/luci/guides/log_search.md?cl=head#step3-find-the-test-id-log-file-of-the-failure"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        go/luci-guide-log-search
+                      </a>
+                      .
+                    </>
+                  }
+                >
+                  <HelpOutline fontSize="small" />
+                </HtmlTooltip>
+              </InputAdornment>
+            }
           />
           <SelectTextField
             sx={{ flex: 2 }}
@@ -249,6 +284,23 @@ export function LogSearch() {
                 artifactIDStr: str,
               }));
             }}
+            endAdornment={
+              <InputAdornment position="end">
+                <HtmlTooltip
+                  title={
+                    <>
+                      What is a log file? see{' '}
+                      <a href="https://g3doc.corp.google.com/company/teams/chrome/ops/luci/guides/log_search.md?cl=head#step3-find-the-test-id-log-file-of-the-failure">
+                        go/luci-guide-log-search
+                      </a>
+                      .
+                    </>
+                  }
+                >
+                  <HelpOutline fontSize="small" />
+                </HtmlTooltip>
+              </InputAdornment>
+            }
           />
         </FormRowDiv>
         <Button
