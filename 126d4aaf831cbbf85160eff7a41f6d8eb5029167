@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f176f1da_d0704c45",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-04T05:21:19Z",
+      "side": 1,
+      "message": "Just didn\u0027t want to show a link user has no access to.\nBut anyway, I don\u0027t think it matters a lot. Feel free to keep it as is.",
+      "parentUuid": "de9c61c2_cca03952",
+      "range": {
+        "startLine": 208,
+        "startChar": 24,
+        "endLine": 208,
+        "endChar": 48
+      },
+      "revId": "126d4aaf831cbbf85160eff7a41f6d8eb5029167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdfc0238_faff5997",
