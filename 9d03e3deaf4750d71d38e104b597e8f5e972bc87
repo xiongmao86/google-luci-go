@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527db8dc_5b4a44c6",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T06:00:48Z",
+      "side": 1,
+      "message": "could I convince you to make this: `cloud-spanner-$PID-$ProcessGlobalCounter` instead?",
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981a779a_0f892976",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T06:00:48Z",
+      "side": 1,
+      "message": "ew... though I guess this is the same as just \u0027whatever happens to be in $PATH lol\u0027.",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316e26c3_53026982",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T06:00:48Z",
+      "side": 1,
+      "message": "```suggestion\n// Subset of the JSON dump `$driver inspect ...` returns.\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 28,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05af6cab_2ef1affe",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T06:00:48Z",
+      "side": 1,
+      "message": "```suggestion\n// inspectContainer calls `$driver inspect ...`.\n```",
+      "range": {
+        "startLine": 110,
+        "startChar": 27,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729f54bc_30d444a1",
+        "filename": "common/spantest/emulator/emulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T06:00:48Z",
+      "side": 1,
+      "message": "can we probe for podman in $PATH and prefer that?",
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
