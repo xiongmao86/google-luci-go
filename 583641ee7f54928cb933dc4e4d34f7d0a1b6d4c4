@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e9ad99_5fbd867e",
+        "filename": "common/spantest/spantest_common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T00:43:46Z",
+      "side": 1,
+      "message": "we shouldn\u0027t retry here?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 18
+      },
+      "revId": "583641ee7f54928cb933dc4e4d34f7d0a1b6d4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a942b05b_0315c5e7",
+        "filename": "common/spantest/spantest_common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T00:43:46Z",
+      "side": 1,
+      "message": "probably needs some \u0027cloud spanner\u0027 context otherwise this line could show up way far away from other printfs here...\n\n\nPROBABLY should also use logging instead...",
+      "revId": "583641ee7f54928cb933dc4e4d34f7d0a1b6d4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d6f0fb_53f141b3",
+        "filename": "common/spantest/spantest_native.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T00:43:46Z",
+      "side": 1,
+      "message": "mentioned in chat: technically we can run with no selected port and scan stdout for whatever port the emulator actually bound to",
+      "revId": "583641ee7f54928cb933dc4e4d34f7d0a1b6d4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
