@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07893d6d_d1b3e119",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-10-04T05:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1beb9010_a71bd89a",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 24
+      },
+      "revId": "126d4aaf831cbbf85160eff7a41f6d8eb5029167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f392df08_e8ee34bb",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5341064d_675a683b",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-10-04T05:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f392df08_e8ee34bb",
+      "revId": "126d4aaf831cbbf85160eff7a41f6d8eb5029167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc8c39c_d8764383",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-10-04T04:47:35Z",
       "side": 1,
       "message": "maybe just `http://go/luci-guide-log-search`?",
+      "range": {
+        "startLine": 204,
+        "startChar": 30,
+        "endLine": 204,
+        "endChar": 110
+      },
+      "revId": "126d4aaf831cbbf85160eff7a41f6d8eb5029167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17361d2_2fc7bffc",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-10-04T05:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc8c39c_d8764383",
       "range": {
         "startLine": 204,
         "startChar": 30,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de9c61c2_cca03952",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-10-04T05:19:57Z",
+      "side": 1,
+      "message": "I guess it\u0027s fine? They will just simply get a access deny to landing on the doc page.",
+      "parentUuid": "50e444e8_2c159e8f",
+      "range": {
+        "startLine": 208,
+        "startChar": 24,
+        "endLine": 208,
+        "endChar": 48
+      },
+      "revId": "126d4aaf831cbbf85160eff7a41f6d8eb5029167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdfc0238_faff5997",
         "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
         "patchSetId": 1
@@ -100,6 +190,30 @@
       "writtenOn": "2024-10-04T04:47:35Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 293,
+        "startChar": 22,
+        "endLine": 295,
+        "endChar": 26
+      },
+      "revId": "126d4aaf831cbbf85160eff7a41f6d8eb5029167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb36b98c_650fdcd3",
+        "filename": "milo/ui/src/test_verdict/pages/log_search_page/log_search.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-10-04T05:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfc0238_faff5997",
       "range": {
         "startLine": 293,
         "startChar": 22,
