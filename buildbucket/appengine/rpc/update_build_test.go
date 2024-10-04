@@ -734,7 +734,7 @@ func TestUpdateBuild(t *testing.T) {
 		Convey("wrong purpose token", func() {
 			tk, _ = buildtoken.GenerateToken(ctx, 1, pb.TokenBody_START_BUILD)
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk))
-			So(updateBuild(ctx, req), ShouldErrLike, "invalid token")
+			So(updateBuild(ctx, req), ShouldHaveGRPCStatus, codes.Unauthenticated)
 		})
 
 		Convey("open mask, empty request", func() {
@@ -1571,6 +1571,8 @@ func TestUpdateBuild(t *testing.T) {
 					ctx, fb = featureBreaker.FilterRDS(ctx, nil)
 					// Break GetMulti will ingest the error to datastore.Get,
 					// directly breaking "Get" doesn't work.
+					// This error is only logged, and the response only contains a
+					// general error message.
 					fb.BreakFeatures(errors.New("get error"), "GetMulti")
 
 					req.Build.Id = 31
@@ -1578,8 +1580,7 @@ func TestUpdateBuild(t *testing.T) {
 					tk, ctx = updateContextForNewBuildToken(ctx, 31)
 					req.UpdateMask.Paths[0] = "build.status"
 					_, err := srv.UpdateBuild(ctx, req)
-					So(err, ShouldErrLike, "get error")
-
+					So(err, ShouldErrLike, "error fetching build entities with ID")
 				})
 
 				Convey("build is being canceled", func() {
