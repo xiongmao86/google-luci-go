@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "595e4e38_5b5eb657",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T16:16:01Z",
+      "side": 1,
+      "message": "only if it still has random suffix, since pids can be recycled in theory",
+      "parentUuid": "527db8dc_5b4a44c6",
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "981a779a_0f892976",
         "filename": "common/spantest/emulator/container.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-04T06:00:48Z",
       "side": 1,
       "message": "ew... though I guess this is the same as just \u0027whatever happens to be in $PATH lol\u0027.",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0ceece_d9e6bb14",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T16:16:01Z",
+      "side": 1,
+      "message": "I can pin it, but I suspect this pin will never be updated...",
+      "parentUuid": "981a779a_0f892976",
       "range": {
         "startLine": 43,
         "startChar": 42,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb324f04_f2b174e4",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T16:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316e26c3_53026982",
+      "range": {
+        "startLine": 101,
+        "startChar": 28,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05af6cab_2ef1affe",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f075722_ffeb845e",
+        "filename": "common/spantest/emulator/container.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T16:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05af6cab_2ef1affe",
+      "range": {
+        "startLine": 110,
+        "startChar": 27,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "729f54bc_30d444a1",
@@ -100,6 +190,24 @@
       "writtenOn": "2024-10-04T06:00:48Z",
       "side": 1,
       "message": "can we probe for podman in $PATH and prefer that?",
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a907f3da_77427598",
+        "filename": "common/spantest/emulator/emulator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T16:16:01Z",
+      "side": 1,
+      "message": "Made it fallback to `podman` if `docker` is absent. I don\u0027t want to make `podman` official default, because I don\u0027t want to be answering questions about it... I\u0027ve basically added this for myself...",
+      "parentUuid": "729f54bc_30d444a1",
       "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +271,24 @@
       "writtenOn": "2024-10-04T06:07:56Z",
       "side": 1,
       "message": "this seems like it should be some kind of stdlib utility to scan lines and tee",
+      "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099845e0_4f0dc5d6",
+        "filename": "common/spantest/emulator/gcloud.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T16:16:01Z",
+      "side": 1,
+      "message": "It can be organized with io.Pipe, io.MultiWriter and bufio.Scanner and a goroutine (similar to how emulator.go does piping into logger). But I felt it is too much and it would be hard to \"stop\" it after finding the line.",
+      "parentUuid": "fb16cbbc_799d9906",
       "revId": "9d03e3deaf4750d71d38e104b597e8f5e972bc87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
