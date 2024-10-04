@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756e5a0c_4a24b724",
+        "filename": "common/spantest/emulator/emulator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T18:48:39Z",
+      "side": 1,
+      "message": "presumably this would be Unknown if the emulator isn\u0027t actually up yet?",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 9
+      },
+      "revId": "890d4b71bced73edf2955a6ed2595cfd76208e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
