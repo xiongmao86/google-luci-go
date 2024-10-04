@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be66a2c_89abb8af",
+        "filename": "analysis/internal/testutil/spantest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "document magical path?",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00928e73_8db9bcd3",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "ew! 😞",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 63
+      },
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbd0e6e_5bf4b9b6",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "what is this used for?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88844a1b_1caadfa6",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "Is it worth using https://pkg.go.dev/runtime#SetFinalizer to squawk really loudly if they don\u0027t do this? E.g. collect the Caller of NewTempDB and say \"Spanner Table leaked to Cloud Instance \u003cname\u003e by \u003cfile:lineno\u003e. This test must use TempDB.Drop!\"\n\nMaybe also a log line which squawks when CloudInstance is selected which says what table got created?",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa37fb82_53d1f122",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "AI Readability genAI is useless as usual.",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72826a0b_96f43d1b",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "is it worth setting a TTL policy on the table for like 24 hours? https://cloud.google.com/spanner/docs/ttl/working-with-ttl#create\n\nJust in case?",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20817975_c465e7c1",
+        "filename": "common/spantest/spantest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "I don\u0027t like this... I wish we used the -short flag to skip long tests instead.\n\nWhen I run `go test` I want all the tests to run :/",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be73f762_8d0c4491",
+        "filename": "common/spantest/spantest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "I think we can improve this a bit (in later CL) at least:\n  * INTEGRATION_TESTS unset - skip cloud based tests, attempt to use emulated thing but only log errors.\n  * INTEGRATION_TESTS\u003d0 - skip unconditionally\n  * INTEGRATION_TESTS\u003d1 - require that they run",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6954368f_a1af32b7",
+        "filename": "common/spantest/spantest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "yeah this is BS",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df83360b_6374b9a0",
+        "filename": "common/spantest/spantest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "oh. gross... this is why you can\u0027t use t.Parallel 😞",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb270d3_88676f1f",
+        "filename": "common/spantest/spantest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-04T19:06:30Z",
+      "side": 1,
+      "message": "yeah in theory this could be supplied directly to SpannerTestContext which would manage it\u0027s own instance...\n\nCan we use table parentage to allow many spanner \u0027instances\u0027 within a single real cloud spanner instance?",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
