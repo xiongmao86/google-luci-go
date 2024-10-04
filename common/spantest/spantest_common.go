@@ -331,9 +331,8 @@ func (e *Emulator) NewInstance(ctx context.Context, projectName string) (string,
 		// TODO(crbug.com/1066993): add the default to chromeinfra.
 		projectName = "projects/chops-spanner-testing"
 	}
-	opts := append(e.opts(), option.WithGRPCDialOption(grpc.WithBlock()))
 
-	client, err := spanins.NewInstanceAdminClient(ctx, opts...)
+	client, err := spanins.NewInstanceAdminClient(ctx, e.opts()...)
 	if err != nil {
 		return "", err
 	}
