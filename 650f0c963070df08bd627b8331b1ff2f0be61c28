@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1ce09d_08d03d86",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T21:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87eaa16b_bdf50e5d",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 257,
+        "endChar": 11
+      },
+      "revId": "650f0c963070df08bd627b8331b1ff2f0be61c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b3f1365_80371cef",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b2e2af_48f066d0",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T21:15:44Z",
+      "side": 1,
+      "message": "I don\u0027t even know what I was thinking...",
+      "parentUuid": "4b3f1365_80371cef",
+      "range": {
+        "startLine": 314,
+        "startChar": 10,
+        "endLine": 314,
+        "endChar": 30
+      },
+      "revId": "650f0c963070df08bd627b8331b1ff2f0be61c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "538e64c7_b0b371f1",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-03T21:29:34Z",
       "side": 1,
       "message": "this is dangerous if called more than once https://go.dev/play/p/KJYSTev0UIx\n\nthe behavior depends on capacity of pBld.AncestorIds that this function has no control over",
+      "range": {
+        "startLine": 1529,
+        "startChar": 2,
+        "endLine": 1529,
+        "endChar": 47
+      },
+      "revId": "650f0c963070df08bd627b8331b1ff2f0be61c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fb2bc7_826b8570",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T21:15:44Z",
+      "side": 1,
+      "message": "Changed it to only read once",
+      "parentUuid": "538e64c7_b0b371f1",
       "range": {
         "startLine": 1529,
         "startChar": 2,
