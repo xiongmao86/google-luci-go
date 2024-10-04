@@ -1,0 +1,511 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e776b92f_12114c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "Most of my comments are about wrong import orders. I\u0027m surprised that Tricium doesn\u0027t  post anything...",
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "004d7fee_eabb6ced",
+        "filename": "buildbucket/appengine/common/buildcel/build_cel_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "Looks like the import order in this file is not sorted.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9d9d82_2e7b3a75",
+        "filename": "buildbucket/appengine/internal/clients/pubsub_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "and this one",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f48cc1c4_09dc8ccf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/internal/clients/pubsub_test.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\t\"testing\"\n\n"
+            },
+            {
+              "path": "buildbucket/appengine/internal/clients/pubsub_test.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c72ed46_bcf24e0e",
+        "filename": "buildbucket/appengine/internal/compression/compression_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8e9c23_a9ef3fec",
+        "filename": "buildbucket/appengine/model/mask_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ef56c4_d8038e37",
+        "filename": "buildbucket/cli/cl_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed454f9_ecfbc4a4",
+        "filename": "buildbucket/cli/commit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1ba16f_4fa97366",
+        "filename": "buildbucket/cli/status_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "fixSuggestions": [
+        {
+          "fixId": "4c793e5a_489220a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/cli/status_test.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/truth/should\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962b6ecb_60f294f1",
+        "filename": "buildbucket/cmd/bbagent/bbinput/input_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "fixSuggestions": [
+        {
+          "fixId": "e329b292_df8193b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/cmd/bbagent/bbinput/input_test.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/testing/assertions/should\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa97323_11590686",
+        "filename": "buildbucket/cmd/bbagent/cas_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "fixSuggestions": [
+        {
+          "fixId": "3a7878ea_759396e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/cmd/bbagent/cas_test.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "\t\"go.chromium.org/luci/common/testing/assertions/should\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f940b185_885deb33",
+        "filename": "buildbucket/cmd/bbagent/cipd_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "Um, this had the wrong import order long begore...",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8de9cfe5_d1118c9d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/cmd/bbagent/cipd_test.go",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\tbbpb \"go.chromium.org/luci/buildbucket/proto\" // keep\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb3d2a4_eb6ec1fa",
+        "filename": "buildbucket/cmd/bbagent/main_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "and this...",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34a88f1f_857234aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/cmd/bbagent/main_test.go",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "\t\"google.golang.org/grpc/codes\"\n\t\"google.golang.org/grpc/status\"\n\n"
+            },
+            {
+              "path": "buildbucket/cmd/bbagent/main_test.go",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tassert.Loosely(t, status.Code(err), should.Equal, codes.AlreadyExists)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38294a3_be80ed92",
+        "filename": "buildbucket/protoutil/rpc_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "fixSuggestions": [
+        {
+          "fixId": "c78afab5_2a2d7be9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/rpc_test.go",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "buildbucket/protoutil/rpc_test.go",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tassert.Loosely(t, err, assert.BeNil)\n\t\t\tassert.Loosely(t, req, assert.Resemble(\u0026pb.GetBuildRequest{Id: 1234567890}))\n"
+            },
+            {
+              "path": "buildbucket/protoutil/rpc_test.go",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tassert.Loosely(t, err, assert.BeNil)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9d4d81_4c0d472a",
+        "filename": "buildbucket/protoutil/step_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "also this",
+      "fixSuggestions": [
+        {
+          "fixId": "ffca3f96_716b7d92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/protoutil/step_test.go",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\t\"testing\"\n\n"
+            },
+            {
+              "path": "buildbucket/protoutil/step_test.go",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6114286b_64af2b1d",
+        "filename": "milo/httpservice/configs_js_file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-04T17:47:39Z",
+      "side": 1,
+      "message": "These milo changes are not related, right?",
+      "fixSuggestions": [
+        {
+          "fixId": "c089cd47_a0bb8020",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/httpservice/configs_js_file.go",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "\theader.Set(\"Content-Type\", \"text/javascript\")\n"
+            },
+            {
+              "path": "milo/httpservice/configs_js_file.go",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\theader.Set(\"Cache-Control\", \"no-cache\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
