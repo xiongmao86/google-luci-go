@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5da3d72c_a52088f2",
+        "filename": "analysis/internal/testutil/spantest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T19:30:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure its worth it, since it is used only in testing and the path is right there in the code (and previous findInitScript, which documented them as a comment, had copy-paste errors in them, just adding confusion).",
+      "parentUuid": "9be66a2c_89abb8af",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "00928e73_8db9bcd3",
         "filename": "common/spantest/db.go",
         "patchSetId": 2
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b399c150_6b00637f",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T19:30:26Z",
+      "side": 1,
+      "message": "To execute DDL statements to create tables and stuff.",
+      "parentUuid": "6dbd0e6e_5bf4b9b6",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88844a1b_1caadfa6",
@@ -77,6 +119,30 @@
       "writtenOn": "2024-10-04T19:06:30Z",
       "side": 1,
       "message": "Is it worth using https://pkg.go.dev/runtime#SetFinalizer to squawk really loudly if they don\u0027t do this? E.g. collect the Caller of NewTempDB and say \"Spanner Table leaked to Cloud Instance \u003cname\u003e by \u003cfile:lineno\u003e. This test must use TempDB.Drop!\"\n\nMaybe also a log line which squawks when CloudInstance is selected which says what table got created?",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35aa14c_716c12a7",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T19:30:26Z",
+      "side": 1,
+      "message": "\u003e Is it worth using ...\n\nI\u0027d prefer we remove this code path completely rather than polish it...\n\n\u003e Maybe also a log line which squawks ...\n\nOnly ResultDB tests use real spanner, there\u0027s already logging there when it creates an instance.",
+      "parentUuid": "88844a1b_1caadfa6",
       "range": {
         "startLine": 121,
         "startChar": 3,
@@ -117,6 +183,24 @@
       "writtenOn": "2024-10-04T19:06:30Z",
       "side": 1,
       "message": "is it worth setting a TTL policy on the table for like 24 hours? https://cloud.google.com/spanner/docs/ttl/working-with-ttl#create\n\nJust in case?",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3fd927_e1628909",
+        "filename": "common/spantest/db.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T19:30:26Z",
+      "side": 1,
+      "message": "This is TTL on rows, not on the table. Nothing will delete the table.\n\nTo set TTL on rows, we should know what tables are being created to ALTER them with ROW DELETION POLICY. We don\u0027t know table names, it is all part of SQL DDL blob in `initStatements`.\n\nI think we can implement a scanner that manually deletes old tables. But as I said I think we should just stop using real spanner.",
+      "parentUuid": "72826a0b_96f43d1b",
       "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +286,24 @@
       "writtenOn": "2024-10-04T19:06:30Z",
       "side": 1,
       "message": "yeah in theory this could be supplied directly to SpannerTestContext which would manage it\u0027s own instance...\n\nCan we use table parentage to allow many spanner \u0027instances\u0027 within a single real cloud spanner instance?",
+      "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb7314e_47be9fa7",
+        "filename": "common/spantest/spantest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-04T19:30:26Z",
+      "side": 1,
+      "message": "So there\u0027s only one real cloud spanner instance. Within it we create many temporary databases, each database having tables initialized from init_db.sql. We can create a database per test, theoretically, except it is slow and flaky and leaves garbage around.\n\nI don\u0027t think it is possible to put many identical tables within the same database without introducing a mess in the production code (all production code uses literals for table names like \"Invocations\", passing them directly to Cloud Spanner go library... we could probably intercept them somehow and append prefixes or something, but as I said I think we should just stop using real spanner in tests instead).",
+      "parentUuid": "7eb270d3_88676f1f",
       "revId": "29c8558ade4b27a81d9ccd23f2d4a40aa751590a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
