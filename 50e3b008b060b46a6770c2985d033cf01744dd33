@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f260c485_c5ace615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-05T00:01:16Z",
+      "side": 1,
+      "message": "LGTM from a quick review, but I\u0027m not a bash expert - CCing weiweilin@ from LUCI UI team as well to keep them in the loop.",
+      "revId": "50e3b008b060b46a6770c2985d033cf01744dd33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
