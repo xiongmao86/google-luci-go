@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484db0e6_e03af9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-05T00:36:08Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "4d53a572f26bfe087b178024294f9a395e732f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c312691_b29eac8c",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-05T00:36:08Z",
+      "side": 1,
+      "message": "nit: move it above `./infra/unifiedfleet/api/v1/rpc/fleet.proto \\` so the files are sorted",
+      "revId": "4d53a572f26bfe087b178024294f9a395e732f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
