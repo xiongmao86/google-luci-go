@@ -33,6 +33,24 @@
       "message": "nit: move it above `./infra/unifiedfleet/api/v1/rpc/fleet.proto \\` so the files are sorted",
       "revId": "4d53a572f26bfe087b178024294f9a395e732f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e452dc4_bb97c492",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-05T00:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c312691_b29eac8c",
+      "revId": "4d53a572f26bfe087b178024294f9a395e732f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
