@@ -70,6 +70,30 @@
       },
       "revId": "191deeba1bd7d01347d6bb5a06d3ed872eea62fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8791ce0c_cbd8ec19",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-07T22:41:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39afa50e_842f0875",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "191deeba1bd7d01347d6bb5a06d3ed872eea62fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
