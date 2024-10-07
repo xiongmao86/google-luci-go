@@ -18,7 +18,6 @@ import (
 	"context"
 	"errors"
 	"net/http"
-	"strings"
 
 	"google.golang.org/grpc/credentials"
 
@@ -85,21 +84,17 @@ func New(ctx context.Context, opts Options) (config.Interface, error) {
 		return erroring.New(errors.New("LUCI Config client is not configured")), nil
 	case opts.ServiceHost != "" && opts.ConfigsDir != "":
 		return nil, errors.New("either a LUCI Config service or a local config directory should be used, not both")
-	case IsV1Host(opts.ServiceHost) && opts.ClientFactory == nil:
-		return nil, errors.New("need a client factory when using a LUCI Config service v1")
 	case opts.ServiceHost != "" && opts.GetPerRPCCredsFn == nil:
-		return nil, errors.New("GetPerRPCCredsFn must be set when using a LUCI Config service v2")
+		return nil, errors.New("GetPerRPCCredsFn must be set when using a LUCI Config service")
 	}
 
 	var base config.Interface
 	var err error
 	switch {
-	case opts.ServiceHost != "" && IsV1Host(opts.ServiceHost):
-		base = remote.NewV1(opts.ServiceHost, false, opts.ClientFactory)
 	case opts.ServiceHost != "":
 		var creds credentials.PerRPCCredentials
 		if creds, err = opts.GetPerRPCCredsFn(ctx); err == nil {
-			base, err = remote.NewV2(ctx, remote.V2Options{
+			base, err = remote.New(ctx, remote.Options{
 				Host:      opts.ServiceHost,
 				Creds:     creds,
 				UserAgent: opts.UserAgent,
@@ -120,9 +115,4 @@ func New(ctx context.Context, opts Options) (config.Interface, error) {
 	}
 
 	return resolving.New(varz, base), nil
-}
-
-// IsV1Host checks if the provided host points to the old v1 service.
-func IsV1Host(host string) bool {
-	return strings.HasSuffix(host, ".appspot.com")
 }
