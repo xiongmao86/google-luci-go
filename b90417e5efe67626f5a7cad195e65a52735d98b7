@@ -22,6 +22,30 @@
       },
       "revId": "b90417e5efe67626f5a7cad195e65a52735d98b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96c96a1_d987f2ff",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-07T03:52:32Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5911793",
+      "parentUuid": "b40aed63_a4bf0da6",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "b90417e5efe67626f5a7cad195e65a52735d98b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
