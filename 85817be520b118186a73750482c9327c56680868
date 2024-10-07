@@ -16,6 +16,47 @@
       "message": "This is just remote_v2.go renamed into remote.go (and original remote.go deleted). Gerrit didn\u0027t understand this correctly... There are no changes here other than few renames to remove \"V2\" suffix.",
       "revId": "85817be520b118186a73750482c9327c56680868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364731c9_3c265705",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-07T21:05:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `m.opts.ServiceHost`?",
+      "range": {
+        "startLine": 150,
+        "startChar": 78,
+        "endLine": 150,
+        "endChar": 82
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8bdd3f4e_a89ebdfd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "config/server/cfgmodule/module.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treturn nil, errors.Annotate(err, \"failed to get credentials to access %s\", m.opts.ServiceHost).Err()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "85817be520b118186a73750482c9327c56680868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
