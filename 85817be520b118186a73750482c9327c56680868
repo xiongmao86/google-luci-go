@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae8ffa6_f202c3a3",
+        "filename": "config/impl/remote/remote.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-07T19:21:34Z",
+      "side": 1,
+      "message": "This is just remote_v2.go renamed into remote.go (and original remote.go deleted). Gerrit didn\u0027t understand this correctly... There are no changes here other than few renames to remove \"V2\" suffix.",
+      "revId": "85817be520b118186a73750482c9327c56680868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
