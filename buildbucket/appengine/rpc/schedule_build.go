@@ -1456,13 +1456,17 @@ func getParentInfo(ctx context.Context, pBld *model.Build) (ancestors []int64, p
 	}
 
 	if pBld != nil {
-		parentBuildMask := model.HardcodedBuildMask("infra.swarming.task_id")
+		parentBuildMask := model.HardcodedBuildMask("infra.backend.task.id")
 		pBuild := pBld.ToSimpleBuildProto(ctx)
 		if err = model.LoadBuildDetails(ctx, parentBuildMask, nil, pBuild); err != nil {
 			return
 		}
 
-		pRunID = pBuild.GetInfra().GetSwarming().GetTaskId()
+		pTarget := pBuild.GetInfra().GetBackend().GetTask().GetId().GetTarget()
+		if !strings.HasPrefix(pTarget, "swarming://") {
+			return
+		}
+		pRunID = pBuild.GetInfra().GetBackend().GetTask().GetId().GetId()
 		if pRunID != "" {
 			pRunID = pRunID[:len(pRunID)-1] + "1"
 		}

@@ -1351,8 +1351,13 @@ func TestScheduleBuild(t *testing.T) {
 			So(datastore.Put(ctx, &model.BuildInfra{
 				Build: key,
 				Proto: &pb.BuildInfra{
-					Swarming: &pb.BuildInfra_Swarming{
-						TaskId: "544239050",
+					Backend: &pb.BuildInfra_Backend{
+						Task: &pb.Task{
+							Id: &pb.TaskID{
+								Target: "swarming://swarming-host",
+								Id:     "544239050",
+							},
+						},
 					},
 				},
 			}), ShouldBeNil)
