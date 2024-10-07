@@ -46,6 +46,30 @@
       },
       "revId": "191deeba1bd7d01347d6bb5a06d3ed872eea62fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39afa50e_842f0875",
+        "filename": "milo/ui/scripts/gen_proto.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-07T20:36:47Z",
+      "side": 1,
+      "message": "It\u0027s typically run with `npm run gen-proto` command. This is covered in\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/add_new_prpc_service.md\n\n\u003e Is there any reason we don\u0027t want to make running it directly a supported use case?\n\nI think it\u0027s a bit messy to manage `chmod +x` for scripts in a repo. But that\u0027s just my personal preference. I\u0027m also OK with landing this CL.",
+      "parentUuid": "b294180b_16e4682e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "191deeba1bd7d01347d6bb5a06d3ed872eea62fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
