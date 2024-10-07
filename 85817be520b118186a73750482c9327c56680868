@@ -57,6 +57,30 @@
       ],
       "revId": "85817be520b118186a73750482c9327c56680868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6cfe70_c62a861f",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-07T21:33:37Z",
+      "side": 1,
+      "message": "Oops, right.",
+      "parentUuid": "364731c9_3c265705",
+      "range": {
+        "startLine": 150,
+        "startChar": 78,
+        "endLine": 150,
+        "endChar": 82
+      },
+      "revId": "85817be520b118186a73750482c9327c56680868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
