@@ -187,33 +187,28 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item.value}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
             <Checkbox sx={{pt: 0, pb: 0}} checked={item.include} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
-            {isNewItem(item.value)
-            ? <Typography variant="body2" color="green">{item.value}</Typography>
-            : <>
-              {(!item.include)
-                ? <Typography variant="body2" color="red" style={{textDecoration:'line-through'}} data-testid={`removed-item-${item.value}`} id="removed-item">{item.value}</Typography>
-                : <Typography variant="body2">{item.value}</Typography>
-              }
-              </>
-            }
+            <Typography variant="body2">{item.value}</Typography>
           </TableCell>
         </TableRow>
       )}
       {addingItem && (
-        <TableRow>
-          <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
-          <TextField multiline placeholder='Add new members, one per line' label='Add new members, one per line' style={{width: '100%'}} onChange={(e) => setNewItems(e.target.value)} value={newItems} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField>          </TableCell>
-          <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-            <IconButton color='success' sx={{p: 0}} onClick={() => {addToItems()}} data-testid='confirm-button'>
-              <DoneIcon />
-            </IconButton>
-          </TableCell>
-          <TableCell align='center' style={{width: '3%'}} sx={{p: 0, pt: '15px'}}>
-            <IconButton color='error' sx={{p: 0}} onClick={resetTextfield} data-testid='clear-button'>
-              <ClearIcon />
-            </IconButton>
-          </TableCell>
-        </TableRow>)
+        <>
+          <TableRow>
+            <TableCell sx={{p: 0, pt: '15px', pr: '15px'}} style={{width: '94%'}}>
+              <TextField multiline placeholder='Add new members, one per line' label='Add new members, one per line' style={{width: '100%'}} onChange={(e) => setNewItems(e.target.value)} value={newItems} data-testid='add-textfield' error={errorMessage !== ''} helperText={errorMessage}></TextField> 
+            </TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell sx={{p: 0}}>
+              <Button sx={{mt: '10px', mr: 1.5}} variant='contained' color='success' onClick={() => {addToItems()}} data-testid='confirm-button'>
+                Confirm
+              </Button>
+              <Button sx={{mt: '10px'}} variant='contained' color='error' onClick={resetTextfield} data-testid='clear-button'>
+                Cancel
+              </Button>
+            </TableCell>
+          </TableRow>
+        </>)
       }
       {!addingItem &&
         <TableRow>
