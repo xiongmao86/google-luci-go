@@ -313,34 +313,6 @@ describe('<GroupsForm />', () => {
     expect(screen.getByText('You have unsaved changes!')).toBeInTheDocument();
   });
 
-  test('message shown for edited state in groups form list item', async () => {
-    const mockGroup = createMockGroupIndividual('123', true, true);
-    mockFetchGetGroup(mockGroup);
-
-    render(
-      <FakeContextProvider>
-        <GroupsForm name='123'/>
-      </FakeContextProvider>,
-    );
-    await screen.findByTestId('groups-form');
-
-    // Click add button for first list (members).
-    const addButton = screen.queryAllByTestId('add-button')[0];
-    act(() => addButton!.click());
-    // Type in textfield.
-    const textfield = screen.getByTestId('add-textfield').querySelector('input');
-    expect(textfield).toBeInTheDocument();
-    await userEvent.type(textfield!, 'newMember@email.com');
-    expect(textfield!.value).toBe('newMember@email.com');
-    // Click confirm button.
-    const confirmButton = screen.queryByTestId('confirm-button');
-    expect(confirmButton).not.toBeNull();
-    act(() => confirmButton!.click());
-    // Check new member shown in list & message is shown.
-    expect(screen.getByText('newMember@email.com')).toBeInTheDocument();
-    expect(screen.getByText('You have unsaved changes!')).toBeInTheDocument();
-  });
-
   test('Removed members message shown for groups form list item', async () => {
     const mockGroup = createMockGroupIndividual('123', true, true);
     mockFetchGetGroup(mockGroup);
