@@ -16,6 +16,24 @@
       "message": "I think you may need to add a `trap` to this? so that when a user clicks CTRL+C or the command is killed that we clean up after?",
       "revId": "c7ac9611f603d52e1ed7fd633ea6b4c6c7163192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a668a9_501a37a0",
+        "filename": "milo/ui/scripts/run_e2e.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-08T04:59:36Z",
+      "side": 1,
+      "message": "Thanks. Updated. Didn\u0027t know `trap` was a thing.",
+      "parentUuid": "16b18fbe_2a4d0829",
+      "revId": "c7ac9611f603d52e1ed7fd633ea6b4c6c7163192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
