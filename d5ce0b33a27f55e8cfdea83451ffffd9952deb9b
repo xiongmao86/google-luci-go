@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecc1655_ab213739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-08T00:18:02Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "d5ce0b33a27f55e8cfdea83451ffffd9952deb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc800636_00243d4c",
+        "filename": "config_service/cmd/gaeshim/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-08T00:18:02Z",
+      "side": 1,
+      "message": "This is copied from https://luci-config.appspot.com/_ah/api/discovery/v1/apis/config/v1/rest and manually tweaked.\n\nThis is needed because Chromeperf python stuff uses the discovery doc to construct the client dynamically...",
+      "range": {
+        "startLine": 213,
+        "startChar": 6,
+        "endLine": 213,
+        "endChar": 18
+      },
+      "revId": "d5ce0b33a27f55e8cfdea83451ffffd9952deb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
