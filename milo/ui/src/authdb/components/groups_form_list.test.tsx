@@ -24,7 +24,7 @@ describe('<GroupsFormList editable/>', () => {
     beforeEach(async () => {
       render(
         <FakeContextProvider>
-          <GroupsFormList name='Members' initialValues={mockGroup.members as string[]} itemsChanged={() => {}}/>
+          <GroupsFormList name='Members' initialValues={mockGroup.members as string[]}/>
         </FakeContextProvider>,
       );
       await screen.findByTestId('groups-form-list');
@@ -38,15 +38,15 @@ describe('<GroupsFormList editable/>', () => {
       expect(screen.queryAllByTestId('remove-button')).toHaveLength(0);
     });
 
-  test('shows removed members', async () => {
+  test('does not show removed members', async () => {
     // Simulate mouse enter event each row.
     for (let i = 0; i < mockGroup.members.length; i++) {
       const row = screen.getByTestId(`item-row-${mockGroup.members[i]}`);
       fireEvent.mouseEnter(row);
       const removeCheckbox = screen.getByTestId(`checkbox-button-${mockGroup.members[i]}`).querySelector('input');
       act(() => removeCheckbox!.click());
-      const removedItem = screen.getByTestId(`removed-item-${mockGroup.members[i]}`);
-      expect(removedItem).toHaveStyle('text-decoration: line-through');
+      const removedItem = screen.queryByTestId(`removed-item-${mockGroup.members[i]}`);
+      expect(removedItem).toBeNull();
     }
   })
   test('added then removed members are removed from list ', async () => {
@@ -172,7 +172,7 @@ describe('<GroupsFormList editable globs/>', () => {
   beforeEach(async () => {
     render(
       <FakeContextProvider>
-        <GroupsFormList name='Globs' initialValues={mockGroup.members as string[]} itemsChanged={() => {}}/>
+        <GroupsFormList name='Globs' initialValues={mockGroup.members as string[]}/>
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form-list');
@@ -200,7 +200,7 @@ describe('<GroupsFormList editable subgroups/>', () => {
   beforeEach(async () => {
     render(
       <FakeContextProvider>
-        <GroupsFormList name='Subgroups' initialValues={mockGroup.members as string[]} itemsChanged={() => {}}/>
+        <GroupsFormList name='Subgroups' initialValues={mockGroup.members as string[]}/>
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form-list');
