@@ -788,6 +788,24 @@
       "parentUuid": "6114286b_64af2b1d",
       "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ca5ff2_5c4b23a2",
+        "filename": "milo/httpservice/configs_js_file.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T00:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e97687_40953efd",
+      "revId": "fd8c056e7a9bfb7f9a651f034f9777c1cfd9c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
