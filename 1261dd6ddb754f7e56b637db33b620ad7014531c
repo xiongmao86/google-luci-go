@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2b667a_911e42e7",
+        "filename": "auth/integration/gcemeta/tree.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T00:03:01Z",
+      "side": 1,
+      "message": "semantically important trailing slash? boo",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 18
+      },
+      "revId": "1261dd6ddb754f7e56b637db33b620ad7014531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30778550_568ad75b",
+        "filename": "auth/integration/gcemeta/tree.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T00:03:01Z",
+      "side": 1,
+      "message": "😵",
+      "range": {
+        "startLine": 527,
+        "startChar": 50,
+        "endLine": 528,
+        "endChar": 78
+      },
+      "revId": "1261dd6ddb754f7e56b637db33b620ad7014531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704641cd_de9dbb0c",
+        "filename": "auth/integration/gcemeta/tree_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T00:03:01Z",
+      "side": 1,
+      "message": "nit: there are enough of these that I would do subtests, e.g.\n\n```\ntype tcase struct {\n  url         string\n  contentType string\n  expectCode  int\n  expectBody  string\n  expectHeader map[string]string\n}\n\ndoit :\u003d func(tc tcase) func(t *testing.T) {\n  return func(t *testing.T) {\n    t.Helper()\n    t.Parallel()\n\n    code, body, hdr :\u003d call(tc.url, tc.contentType)\n    check.That(t, code, should.Equal(tc.expectCode), truth.LineContext())\n    check.That(t, body, should.Equal(tc.expectBody), truth.LineContext())\n    for key, value :\u003d range tc.expectHeader {\n      check.That(t, hdr.Get(key), value, truth.LineContext(), \n        truth.Explain(\"Key %q\", key))\n    }\n  }\n}\n\nt.Run(`Root listing`, doit(tcase{\n  \"http://example.com\", contentTypeText,\n  200, \"test\\n\", nil\n})\n\netc ...\n```\n\nSomething like this",
+      "revId": "1261dd6ddb754f7e56b637db33b620ad7014531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9560ba_dc4efc90",
+        "filename": "auth/integration/gcemeta/tree_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T00:03:01Z",
+      "side": 1,
+      "message": "these can just be `t.Run`",
+      "revId": "1261dd6ddb754f7e56b637db33b620ad7014531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb655dd1_1ff78a18",
+        "filename": "auth/integration/gcemeta/tree_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-08T00:03:01Z",
+      "side": 1,
+      "message": "same",
+      "revId": "1261dd6ddb754f7e56b637db33b620ad7014531c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
