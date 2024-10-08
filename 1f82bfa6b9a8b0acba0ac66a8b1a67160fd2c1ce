@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5887a25_ec8c7a05",
+        "filename": "config_service/cmd/gaeshim/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-08T21:40:11Z",
+      "side": 1,
+      "message": "nit: it\u0027d be easier to read if it could have a different name from the const `frontendRedirectHTML`.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "1f82bfa6b9a8b0acba0ac66a8b1a67160fd2c1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

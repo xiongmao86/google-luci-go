@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "268b92ff_4dabc8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-08T21:40:11Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "4c6dcd33b482c9089d31e03c488e237a0a8b6afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef333b03_a8859e55",
+        "filename": "config_service/cmd/gaeshim/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-08T21:40:11Z",
+      "side": 1,
+      "message": "I don\u0027t know we still need to support `apis-explorer`...",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "4c6dcd33b482c9089d31e03c488e237a0a8b6afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
