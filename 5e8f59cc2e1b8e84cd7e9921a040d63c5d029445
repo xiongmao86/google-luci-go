@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ec5aa2_04624ecb",
+        "filename": "buildbucket/appengine/common/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-08T23:41:31Z",
+      "side": 1,
+      "message": "Comments like this are hints that this behavior is depended upon. This is no longer correct. It means callers of GetBuildEntities (and GetBuild) need to be checked to see if they depended on this behavior.\n\nI vaguely remember adding this comment while fixing something. It probably needs an adjustment now https://chromium.googlesource.com/infra/luci/luci-go/+/245a472e9f774227d7ae3e3e3e48d768dbd0b564",
+      "range": {
+        "startLine": 48,
+        "startChar": 60,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "5e8f59cc2e1b8e84cd7e9921a040d63c5d029445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9744ed1b_4fb9c9bb",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-08T23:41:31Z",
+      "side": 1,
+      "message": "IIUC this now can make a datastore fetch. Should we populate ps in parallel now?",
+      "range": {
+        "startLine": 406,
+        "startChar": 28,
+        "endLine": 406,
+        "endChar": 41
+      },
+      "revId": "5e8f59cc2e1b8e84cd7e9921a040d63c5d029445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
