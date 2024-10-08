@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74730c5b_477337d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-08T05:23:05Z",
+      "side": 1,
+      "message": "current demo at: https://16936-a4414ed-heidichan-checkbox-polarity-dot-luci-milo-dev.appspot.com/ui/labs/auth/groups/",
+      "revId": "5e6e494001cc469e36c0261e49288342270d8fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
