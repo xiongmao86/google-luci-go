@@ -22,6 +22,30 @@
       },
       "revId": "1f82bfa6b9a8b0acba0ac66a8b1a67160fd2c1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d79f908_af09b48e",
+        "filename": "config_service/cmd/gaeshim/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-08T22:12:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5887a25_ec8c7a05",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "1f82bfa6b9a8b0acba0ac66a8b1a67160fd2c1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

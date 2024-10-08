@@ -39,6 +39,30 @@
       },
       "revId": "4c6dcd33b482c9089d31e03c488e237a0a8b6afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc54722a_bb350ab4",
+        "filename": "config_service/cmd/gaeshim/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-08T22:12:19Z",
+      "side": 1,
+      "message": "I saw some links to it in the existing docs. But yeah, the links should eventually be updated instead. Removed it.",
+      "parentUuid": "ef333b03_a8859e55",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "4c6dcd33b482c9089d31e03c488e237a0a8b6afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
