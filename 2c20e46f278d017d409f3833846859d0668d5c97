@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c512b58_6ff9ac36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-08T00:40:39Z",
+      "side": 1,
+      "message": "BB part LGTM, but this CL also has many non-buildbuket changes. I\u0027ll stamp after those changes are removed",
+      "revId": "2c20e46f278d017d409f3833846859d0668d5c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e314e58_3cf3287d",
+        "filename": "buildbucket/appengine/internal/buildtoken/buildtoken_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-08T00:40:39Z",
+      "side": 1,
+      "message": "TIL! This is convenient.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "2c20e46f278d017d409f3833846859d0668d5c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
