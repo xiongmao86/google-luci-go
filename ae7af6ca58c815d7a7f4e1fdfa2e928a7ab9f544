@@ -280,6 +280,30 @@
       ],
       "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93e0874_cb39b993",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-08T15:16:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4440ed_9cc79960",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "ae7af6ca58c815d7a7f4e1fdfa2e928a7ab9f544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
