@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b5672f_1b0360ed",
+        "filename": "cv/internal/tryjob/update/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-09T16:56:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd9e40a6_8d747ad7",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 210,
+        "endChar": 4
+      },
+      "revId": "a7823f47bff1079be599fc77270c8f17abb3bca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81344289_77e6ea81",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "449656f8_69a7fa50",
+        "filename": "cv/internal/tryjob/update/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-09T16:56:59Z",
+      "side": 1,
+      "message": "I like it. Done.",
+      "parentUuid": "81344289_77e6ea81",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 11
+      },
+      "revId": "a7823f47bff1079be599fc77270c8f17abb3bca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40a1dff0_75b8b60c",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-10-03T18:39:21Z",
       "side": 1,
       "message": "nit; I\u0027d name it `isSemanticallyEqual()`, because\n- the param type already describes it\u0027s for tryjob.Result(s)\n- word `results` could also be seen as a verb.\n\nWe could read it as `the right is semantically equal to the left.`",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 25
+      },
+      "revId": "a7823f47bff1079be599fc77270c8f17abb3bca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d6ea89_50dda690",
+        "filename": "cv/internal/tryjob/update/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-09T16:56:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40a1dff0_75b8b60c",
       "range": {
         "startLine": 214,
         "startChar": 5,
