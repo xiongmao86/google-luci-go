@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d846c55b_d4d3f5d5",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-09T22:18:04Z",
+      "side": 1,
+      "message": "This will panic, `me` is a slice of zero length at this point",
+      "range": {
+        "startLine": 410,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 15
+      },
+      "revId": "c1d2a925396d197001d4f05c603c42ce0b7b8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b304c0_375f92a8",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-09T22:18:04Z",
+      "side": 1,
+      "message": "nit: \"BuildInfra\" to know the error is about BuildInfra",
+      "range": {
+        "startLine": 424,
+        "startChar": 34,
+        "endLine": 424,
+        "endChar": 36
+      },
+      "revId": "c1d2a925396d197001d4f05c603c42ce0b7b8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
