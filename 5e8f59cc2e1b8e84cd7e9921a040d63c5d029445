@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a3e510_606cbc5a",
+        "filename": "buildbucket/appengine/common/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-09T21:57:55Z",
+      "side": 1,
+      "message": "let me resume the transient tag for now.",
+      "parentUuid": "52ec5aa2_04624ecb",
+      "range": {
+        "startLine": 48,
+        "startChar": 60,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "5e8f59cc2e1b8e84cd7e9921a040d63c5d029445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9744ed1b_4fb9c9bb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-08T23:41:31Z",
       "side": 1,
       "message": "IIUC this now can make a datastore fetch. Should we populate ps in parallel now?",
+      "range": {
+        "startLine": 406,
+        "startChar": 28,
+        "endLine": 406,
+        "endChar": 41
+      },
+      "revId": "5e8f59cc2e1b8e84cd7e9921a040d63c5d029445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf58270_1cbd40a0",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-09T21:57:55Z",
+      "side": 1,
+      "message": "Changed to get all entities together.",
+      "parentUuid": "9744ed1b_4fb9c9bb",
       "range": {
         "startLine": 406,
         "startChar": 28,
