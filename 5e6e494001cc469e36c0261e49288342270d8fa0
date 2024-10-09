@@ -16,6 +16,86 @@
       "message": "current demo at: https://16936-a4414ed-heidichan-checkbox-polarity-dot-luci-milo-dev.appspot.com/ui/labs/auth/groups/",
       "revId": "5e6e494001cc469e36c0261e49288342270d8fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498c8235_47810170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-10-09T23:50:39Z",
+      "side": 1,
+      "message": "Aside: it looks like this CL effectively deletes the membership removal feature - this is fine because we haven\u0027t launched yet, but normally you\u0027d try and keep things in a working state after each CL.",
+      "revId": "5e6e494001cc469e36c0261e49288342270d8fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d911978b_da375307",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.test.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-10-09T23:50:39Z",
+      "side": 1,
+      "message": "nit: the indentation on these lines need fixing",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "5e6e494001cc469e36c0261e49288342270d8fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbbf7eae_a1b12991",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.test.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-10-09T23:50:39Z",
+      "side": 1,
+      "message": "IIUC you can just delete this test. There\u0027s no need to test code that doesn\u0027t exist, right? (possibly I\u0027ve misunderstood the point of this test?)",
+      "revId": "5e6e494001cc469e36c0261e49288342270d8fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26ecfeb_1b95d677",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-10-09T23:50:39Z",
+      "side": 1,
+      "message": "possibly noob question - what does this empty tag do?",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 10
+      },
+      "revId": "5e6e494001cc469e36c0261e49288342270d8fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
