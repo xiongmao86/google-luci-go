@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7c4771_38df7c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-10T18:43:42Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "5338dc4400fbce73068486d2331569ea53136c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf8d22f_05d675e1",
+        "filename": "buildbucket/appengine/tasks/backend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-10T18:43:42Z",
+      "side": 1,
+      "message": "you can use `timestamp.New()` to convert a time to timestamp, that\u0027ll be easier to read",
+      "range": {
+        "startLine": 604,
+        "startChar": 49,
+        "endLine": 604,
+        "endChar": 102
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "35fbf195_164994f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/backend_test.go",
+              "range": {
+                "startLine": 604,
+                "startChar": 0,
+                "endLine": 605,
+                "endChar": 0
+              },
+              "replacement": "\t\t\terr \u003d CreateBackendTask(ctx, 1, \"request_id\", timestamppb.New(now))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5338dc4400fbce73068486d2331569ea53136c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329c494f_9fd201db",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-10T18:43:42Z",
+      "side": 1,
+      "message": "timestamppb.New(clock.Now(ctx))",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4e75644_265c894c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/pop_pending_build.go",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\ttimestamppb \"google.golang.org/protobuf/types/known/timestamppb\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5338dc4400fbce73068486d2331569ea53136c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
