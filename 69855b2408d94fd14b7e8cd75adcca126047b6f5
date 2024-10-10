@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb2bc47_8c489501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-10T22:20:08Z",
+      "side": 1,
+      "message": "+1 of I wasn\u0027t chosen as the reviewer but this change looks good to me, approval.",
+      "revId": "69855b2408d94fd14b7e8cd75adcca126047b6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
