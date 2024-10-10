@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "284b31eb_58772cf0",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-10T05:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cceb2de_90902a62",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "bc93a92ba100bc73a5454b1516617904a02743f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4780eae7_6783cd01",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-10T03:29:03Z",
       "side": 1,
       "message": "can we add a `toLowerCase()` here so that it reads as \"members\" instead of \"Members\"?",
+      "range": {
+        "startLine": 255,
+        "startChar": 58,
+        "endLine": 255,
+        "endChar": 62
+      },
+      "revId": "bc93a92ba100bc73a5454b1516617904a02743f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60d2141_e820f036",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-10T05:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4780eae7_6783cd01",
       "range": {
         "startLine": 255,
         "startChar": 58,
