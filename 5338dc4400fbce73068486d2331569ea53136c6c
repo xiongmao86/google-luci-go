@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc238194_ae062d05",
+        "filename": "buildbucket/appengine/tasks/backend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-10T18:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf8d22f_05d675e1",
+      "range": {
+        "startLine": 604,
+        "startChar": 49,
+        "endLine": 604,
+        "endChar": 102
+      },
+      "revId": "5338dc4400fbce73068486d2331569ea53136c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "329c494f_9fd201db",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "5338dc4400fbce73068486d2331569ea53136c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aeeb2c4_9dc851af",
+        "filename": "buildbucket/appengine/tasks/pop_pending_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-10-10T18:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329c494f_9fd201db",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 34
+      },
       "revId": "5338dc4400fbce73068486d2331569ea53136c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
