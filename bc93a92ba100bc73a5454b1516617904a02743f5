@@ -16,6 +16,52 @@
       "message": "https://16953-eed55bd-heidichan-checkboxanddialog-dot-luci-milo-dev.appspot.com/ui/labs/auth/groups/ demo",
       "revId": "bc93a92ba100bc73a5454b1516617904a02743f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cceb2de_90902a62",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-10-10T03:29:03Z",
+      "side": 1,
+      "message": "nit: \"removeDialogVisible\" and \"setRemoveDialogVisible\" reads slightly better to me",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "bc93a92ba100bc73a5454b1516617904a02743f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4780eae7_6783cd01",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-10-10T03:29:03Z",
+      "side": 1,
+      "message": "can we add a `toLowerCase()` here so that it reads as \"members\" instead of \"Members\"?",
+      "range": {
+        "startLine": 255,
+        "startChar": 58,
+        "endLine": 255,
+        "endChar": 62
+      },
+      "revId": "bc93a92ba100bc73a5454b1516617904a02743f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
