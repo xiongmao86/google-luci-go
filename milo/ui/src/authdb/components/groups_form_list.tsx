@@ -14,6 +14,12 @@
 import Button from '@mui/material/Button';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import Checkbox from '@mui/material/Checkbox';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -41,7 +47,7 @@ export interface FormListElement {
 
 type Item = {
   value: string;
-  include: boolean;
+  checked: boolean;
 };
 
 // Converts string (of item names) array to Item array.
@@ -50,7 +56,7 @@ const asItems = (values: string[]) => {
   values.forEach((item) => {
     items.push({
       value: item,
-      include: true,
+      checked: false,
     })
   })
   return items;
@@ -67,6 +73,11 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const [savedValues, setSavedValues] = useState<string[]>(initialValues);
     // The current edited item list, including removed & added items.
     const [items, setItems] = useState<Item[]>(asItems(initialValues));
+    const [openRemoveDialog, setOpenRemoveDialog] = useState<boolean>();
+
+    const handleRemoveDialogClose = () => {
+      setOpenRemoveDialog(false);
+    }
 
     useImperativeHandle(ref, () => ({
       getItems: () => {
@@ -92,7 +103,7 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
     const getCurrentItemList = () => {
       let updatedItems: string[] = []
       items.forEach((item) => {
-        if (item.include) {
+        if (item.checked) {
           updatedItems.push(item.value);
         }
       })
@@ -147,9 +158,42 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       if (index >= savedValues.length) {
         updatedItems.splice(index, 1)
       } else {
-        updatedItems[index].include = !updatedItems[index].include
+        updatedItems[index].checked = !updatedItems[index].checked
       }
       setItems(updatedItems);
+    }
+
+    // If there are any checked items. (Used to know if remove button should be visible).
+    const hasSelected = () => {
+      for (const item of items) {
+        if (item.checked) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Removes checked items from items list.
+    const removeItems = () => {
+      let updatedItems = [...items];
+      for (let i = updatedItems.length - 1; i >= 0; i--) {
+        if (updatedItems[i].checked) {
+          updatedItems.splice(i, 1);
+        }
+      }
+      setItems(updatedItems);
+      setOpenRemoveDialog(false);
+    }
+
+    // Converts removed items into string for confirmation dialog.
+    const getRemovedMembers = () => {
+      let removedItems = [];
+      for (const item of items) {
+        if (item.checked) {
+          removedItems.push(item.value);
+        }
+      }
+      return removedItems.join(', ');
     }
 
     return (
@@ -159,12 +203,15 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       <TableRow>
         <TableCell colSpan={2} sx={{pb :0}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '45px'}}>
           <Typography variant="h6"> {name}</Typography>
+          {hasSelected() &&
+            <Button variant="contained" color="error" sx={{ml: 2}} startIcon={<RemoveCircleOutlineIcon />} onClick={() => setOpenRemoveDialog(true)} data-testid='remove-button'>Remove</Button>
+          }
         </TableCell>
       </TableRow>
       {items && items.map((item, index) =>
         <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid grey'}} className='item-row' data-testid={`item-row-${item.value}`}>
           <TableCell sx={{p: 0, pt: '1px'}} style={{display: 'flex', flexDirection: 'row', alignItems:'center', minHeight: '30px'}}>
-            <Checkbox sx={{pt: 0, pb: 0}} checked={item.include} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
+            <Checkbox sx={{pt: 0, pb: 0}} checked={item.checked} data-testid={`checkbox-button-${item.value}`} id={`${index}`} onChange={() => {handleChange(index)}}/>
             <Typography variant="body2">{item.value}</Typography>
           </TableCell>
         </TableRow>
@@ -199,6 +246,24 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       }
       </TableBody>
     </Table>
+    <Dialog
+      open={openRemoveDialog || false}
+      onClose={handleRemoveDialogClose}
+      data-testid="remove-confirm-dialog"
+      >
+      <DialogTitle>
+        {`Are you sure you want to remove the following ${name}?`}
+      </DialogTitle>
+      <DialogContent>
+        <DialogContentText>
+          {getRemovedMembers()}
+        </DialogContentText>
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={handleRemoveDialogClose} disableElevation variant="outlined">Cancel</Button>
+        <Button onClick={removeItems} disableElevation variant="contained" color="error" data-testid='remove-confirm-button'>Remove</Button>
+      </DialogActions>
+    </Dialog>
   </TableContainer>);
-}
+  }
 );
