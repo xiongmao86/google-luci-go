@@ -40,6 +40,30 @@
       ],
       "revId": "b2fa961864002ea6e6d9a9d431d93b4fcf52b902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c04893_21c5e724",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-10T23:42:11Z",
+      "side": 1,
+      "message": "PTAL https://crrev.com/c/5924623. I think we could just simply bypass checking max current builds if builder not found.",
+      "parentUuid": "5c80eea1_5b452c0e",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "b2fa961864002ea6e6d9a9d431d93b4fcf52b902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
