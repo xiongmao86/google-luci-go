@@ -52,6 +52,24 @@
       "parentUuid": "2ac55542_92aa5c51",
       "revId": "14dd1022c2774e7bf28169bad0d093ea38a7a5f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2001aab1_12051194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-11T21:05:08Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/server/auth/authdb/snapshot.go;l\u003d58?q\u003dSnapshotDB\u0026ss\u003dchromium can be converted to `*certs.Bundle`, it will be very small change.",
+      "parentUuid": "5f41c43c_a7ead83d",
+      "revId": "14dd1022c2774e7bf28169bad0d093ea38a7a5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
