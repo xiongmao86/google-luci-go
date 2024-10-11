@@ -33,13 +33,22 @@ const theme = createTheme({
   typography: {
     h6: {
       color: 'black',
+      margin: 0,
+      padding: 0,
+      fontSize: '1.17em',
+      fontWeight: 'bold',
     },
+    subtitle1: {
+      color: 'red',
+      fontStyle: 'italic',
+    }
   },
   components: {
     MuiTableCell: {
       styleOverrides: {
         root: {
           borderBottom: 'none',
+          padding: '0',
         }
       }
     },
@@ -140,10 +149,10 @@ export function GroupsFormNew() {
   }
 
   return (
-    <Box sx={{ minHeight: '500px', p: '20px', ml: '5px' }}>
+    <Box sx={{ minHeight: '500px', p: '20px' }}>
       <ThemeProvider theme={theme}>
         <FormControl data-testid="groups-form-new" style={{ width: '100%' }}>
-          <Typography variant="h5" sx={{ pl: 1.5 }}> Creating New Group </Typography>
+          <Typography variant="h5"> Create new group </Typography>
           <TableContainer sx={{ p: 0, width: '100%' }} >
             <Table>
               <TableBody>
@@ -210,9 +219,11 @@ export function GroupsFormNew() {
               </TableBody>
             </Table>
           </TableContainer>
-          <Button variant="contained" disableElevation style={{ width: '150px' }} sx={{ mt: 1.5, ml: '16px' }} onClick={createGroup} data-testid='create-button'>
-            Create Group
-          </Button>
+          <div style={{ display: 'flex', flexDirection: 'row-reverse' }}>
+            <Button variant="contained" style={{ width: '150px' }} sx={{ mt: 1.5 }} onClick={createGroup} data-testid='create-button'>
+              Create Group
+            </Button>
+          </div>
           <div style={{ padding: '5px' }}>
             {successCreatedGroup &&
               <Alert severity="success">Group created</Alert>
