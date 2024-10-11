@@ -27,8 +27,11 @@ import (
 )
 
 // Bundle is a lazy-loaded cert bundle of some LUCI service.
+//
 type Bundle struct {
-	ServiceURL string        // root URL of the service to fetch the bundle from
+	ServiceURL string         // root URL of the service to fetch the bundle from
+	// Note that certs intentionally contains a mutex, so certs (and thus the whole struct)
+	// cannot be copied.
 	certs      lazyslot.Slot // stores fetchedBundle with the lazily fetched bundle
 }
 
