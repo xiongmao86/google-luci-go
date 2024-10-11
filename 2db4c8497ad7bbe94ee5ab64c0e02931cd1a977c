@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1f1237_29da1643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-10-11T03:11:04Z",
+      "side": 1,
+      "message": "Before: http://screen/35Zjcx6ED2oagpk\nAfter: http://screen/3KYqbQMGDjNjNAC\n\nLet me know what you think.",
+      "revId": "2db4c8497ad7bbe94ee5ab64c0e02931cd1a977c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
