@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354bf1da_026a92db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-11T20:02:07Z",
+      "side": 1,
+      "message": "This adds a data race (on initializing `certs`) instead of fixing it. The previous version of the code was correct and intentionally written this way. Bundle is never copied, it is always passed by pointer, thus it doesn\u0027t move the mutex inside.",
+      "revId": "14dd1022c2774e7bf28169bad0d093ea38a7a5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
