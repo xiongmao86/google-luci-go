@@ -16,6 +16,24 @@
       "message": "This adds a data race (on initializing `certs`) instead of fixing it. The previous version of the code was correct and intentionally written this way. Bundle is never copied, it is always passed by pointer, thus it doesn\u0027t move the mutex inside.",
       "revId": "14dd1022c2774e7bf28169bad0d093ea38a7a5f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac55542_92aa5c51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-11T20:29:31Z",
+      "side": 1,
+      "message": "This is the test that\u0027s broken: `.../server/auth/authdb/cache_test.go`.\n\nIt actually does copy a Bundle.\n\nSnapshotDB \u003e Bundle \n\n```\ntype SnapshotDB struct {                                     \n     AuthServiceURL string // where it was fetched from                                                                      \n     Rev            int64  // its revision number                                                                            \n      \n     groups         *graph.QueryableGraph  // queryable representation of groups\n     realms         *realmset.Realms       // queryable representation of realms                                             \n     clientIDs      oauthid.Allowlist      // set of allowed client IDs                           \n     allowlistedIPs ipaddr.Allowlist       // set of named IP allowlist                                                      \n     securityCfg    *seccfg.SecurityConfig // parsed SecurityConfig proto                                                    \n                    \n     tokenServiceURL   string       // URL of the token server as provided by Auth service\n     tokenServiceCerts certs.Bundle // cached public keys of the token server\n}\n```\n\n```\nfunc TestDBCache(t *testing.T) {\n\tConvey(\"DBCache works\", t, func() {\n\t\tc :\u003d context.Background()\n\t\tc, tc :\u003d testclock.UseTime(c, time.Unix(1442540000, 0))\n\n\t\tfactory :\u003d NewDBCache(func(ctx context.Context, prev DB) (DB, error) {\n\t\t\tif prev \u003d\u003d nil {\n\t\t\t\treturn \u0026SnapshotDB{Rev: 1}, nil\n\t\t\t}\n\t\t\tcpy :\u003d *prev.(*SnapshotDB)\n\t\t\tcpy.Rev++\n\t\t\treturn \u0026cpy, nil\n\t\t})\n\n\t\t// Initial fetch.\n\t\tdb, err :\u003d factory(c)\n\t\tSo(err, ShouldBeNil)\n\t\tSo(db.(*SnapshotDB).Rev, ShouldEqual, 1)\n\n\t\t// Refetch, using cached copy.\n\t\tdb, err \u003d factory(c)\n\t\tSo(err, ShouldBeNil)\n\t\tSo(db.(*SnapshotDB).Rev, ShouldEqual, 1)\n\n\t\t// Advance time to expire cache.\n\t\ttc.Add(11 * time.Second)\n\n\t\t// Returns new copy now.\n\t\tdb, err \u003d factory(c)\n\t\tSo(err, ShouldBeNil)\n\t\tSo(db.(*SnapshotDB).Rev, ShouldEqual, 2)\n\t})\n}\n```",
+      "parentUuid": "354bf1da_026a92db",
+      "revId": "14dd1022c2774e7bf28169bad0d093ea38a7a5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
