@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { Box } from '@mui/material';
+import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
@@ -20,6 +21,7 @@ import { LabsWarningAlert } from '@/common/components/labs_warning_alert';
 import { ContentGroup } from '@/generic_libs/components/google_analytics';
 
 export function Component() {
+  const [stuff, setStuff] = useState('');
   return (
     <>
       <Box sx={{ width: '100%', backgroundColor: 'rgb(229, 246, 253)' }}>
@@ -47,7 +49,8 @@ export function Component() {
           // error this way.
           key="labs"
         >
-          <Outlet />
+          printing out some context: {stuff}
+          <Outlet context={{ stuff, setStuff }} />
         </RecoverableErrorBoundary>
       </ContentGroup>
     </>

@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useEffect } from 'react';
+import { OutletProps, useOutletContext } from 'react-router-dom';
+
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
@@ -26,6 +29,14 @@ export const DeviceListPage = () => {
 };
 
 export function Component() {
+  const { setStuff } = useOutletContext() as {
+    setStuff: (x: string) => undefined;
+  };
+
+  useEffect(() => {
+    setStuff('my custom string');
+    return () => setStuff('my custom string');
+  }, [setStuff]);
   return (
     <TrackLeafRoutePageView contentGroup="fleet-console-device-list">
       <RecoverableErrorBoundary
