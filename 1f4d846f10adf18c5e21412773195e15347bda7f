@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1f4d846f10adf18c5e21412773195e15347bda7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e064cbdb_2f48e7de",
+        "filename": "buildbucket/appengine/tasks/cancel_backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-11T18:27:10Z",
+      "side": 1,
+      "message": "nit: This leaks implementation detail of the config structure (like, if we change how configs are structured, we\u0027ll need to modify more places now). Can this be a getter on `backendClient.IsLite()` instead? Since NewBackendClient already understand the config structure.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 2
+      },
+      "revId": "1f4d846f10adf18c5e21412773195e15347bda7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
