@@ -122,7 +122,7 @@ func TestConfigIngestion(t *testing.T) {
 		So(b.ProjectKey, ShouldResemble, datastore.MakeKey(c, "Project", "chromium"))
 		So(b.ID, ShouldEqual, "ci/linux")
 		So(b.Repository, ShouldEqual, "https://chromium.googlesource.com/chromium/src")
-		So(&b.Notifications, ShouldResembleProto, &notifypb.Notifications{
+		So(b.Notifications, ShouldResembleProto, &notifypb.Notifications{
 			Notifications: []*notifypb.Notification{
 				{
 					OnOccurrence: []buildbucketpb.Status{
@@ -138,7 +138,7 @@ func TestConfigIngestion(t *testing.T) {
 		b = builders[1]
 		So(b.ProjectKey, ShouldResemble, datastore.MakeKey(c, "Project", "v8"))
 		So(b.ID, ShouldEqual, "ci/win")
-		So(&b.Notifications, ShouldResembleProto, &notifypb.Notifications{
+		So(b.Notifications, ShouldResembleProto, &notifypb.Notifications{
 			Notifications: []*notifypb.Notification{
 				{
 					OnNewStatus: []buildbucketpb.Status{
