@@ -16,6 +16,23 @@
       "message": "This looks like dead code if the only caller is the unit test.",
       "revId": "6bc5437f6cc1738de67e64966c7ec71ddbe627be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89fa812_7426ef44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-11T19:06:26Z",
+      "side": 1,
+      "message": "Oh wait, it is to templates via `funcMap`. It is actually called from https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/frontend/templates/pages/build.html#68 I have no idea if it is smart enough to convert the argument to pointer (or if this code is used at all: I thought Milo is 100% rendered on the frontend now).\n\nYou should probably get a review from Milo owners.",
+      "revId": "6bc5437f6cc1738de67e64966c7ec71ddbe627be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
