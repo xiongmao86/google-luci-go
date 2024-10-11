@@ -27,9 +27,19 @@ import (
 )
 
 // Bundle is a lazy-loaded cert bundle of some LUCI service.
+//
+// Certs must be a pointer to avoid ever copying a mutex.
 type Bundle struct {
-	ServiceURL string        // root URL of the service to fetch the bundle from
-	certs      lazyslot.Slot // stores fetchedBundle with the lazily fetched bundle
+	ServiceURL string         // root URL of the service to fetch the bundle from
+	certs      *lazyslot.Slot // stores fetchedBundle with the lazily fetched bundle
+}
+
+// Function normalize normalizes a bundle and initializes the certs field
+// if it is not already initialized.
+func (b *Bundle) normalize() {
+	if b.certs == nil {
+		b.certs = &lazyslot.Slot{}
+	}
 }
 
 type fetchedBundle struct {
@@ -41,6 +51,7 @@ type fetchedBundle struct {
 //
 // Returns the service identity as well.
 func (b *Bundle) GetCerts(ctx context.Context) (identity.Identity, *signing.PublicCertificates, error) {
+	b.normalize()
 	fetched, err := b.certs.Get(ctx, func(any) (any, time.Duration, error) {
 		fetched, err := b.fetch(ctx)
 		return fetched, time.Hour, err
@@ -54,6 +65,7 @@ func (b *Bundle) GetCerts(ctx context.Context) (identity.Identity, *signing.Publ
 
 // fetch actually fetches the cert bundle.
 func (b *Bundle) fetch(ctx context.Context) (*fetchedBundle, error) {
+	b.normalize()
 	certs, err := signing.FetchCertificatesFromLUCIService(ctx, b.ServiceURL)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to fetch certs from %s", b.ServiceURL).Err()
