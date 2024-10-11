@@ -1343,6 +1343,20 @@ func TestScheduleBuild(t *testing.T) {
 					AncestorIds: []int64{2, 3},
 				},
 			}
+			key := datastore.KeyForObj(ctx, pBld)
+			assert.Loosely(t, datastore.Put(ctx, &model.BuildInfra{
+				Build: key,
+				Proto: &pb.BuildInfra{
+					Backend: &pb.BuildInfra_Backend{
+						Task: &pb.Task{
+							Id: &pb.TaskID{
+								Target: "swarming://swarming-host",
+								Id:     "544239050",
+							},
+						},
+					},
+				},
+			}), should.BeNil)
 
 			req := &pb.ScheduleBuildRequest{
 				Builder: &pb.BuilderID{
