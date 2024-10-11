@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c92d30_3c6d0ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-11T00:05:59Z",
+      "side": 1,
+      "message": "I don\u0027t care about the weird input order.\n\nWe can fix it with up with a dedicated CL later.",
+      "revId": "9c05a91d11e3ac3b85099de750ffce53b871e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
