@@ -34,6 +34,24 @@
       "parentUuid": "354bf1da_026a92db",
       "revId": "14dd1022c2774e7bf28169bad0d093ea38a7a5f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f41c43c_a7ead83d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-11T20:30:27Z",
+      "side": 1,
+      "message": "I\u0027m open to ideas for how to fix the test.\n\nI tried adding a clone method to DBSnapshot to enable the test, but that requires adding a bunch of strange methods at different levels, and I don\u0027t know what a good fix would be.",
+      "parentUuid": "2ac55542_92aa5c51",
+      "revId": "14dd1022c2774e7bf28169bad0d093ea38a7a5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
