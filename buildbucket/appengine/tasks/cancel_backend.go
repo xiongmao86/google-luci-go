@@ -21,6 +21,7 @@ import (
 	"google.golang.org/grpc/codes"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/server/tq"
 
@@ -39,6 +40,19 @@ func HandleCancelBackendTask(ctx context.Context, project, target, taskID string
 	if err != nil {
 		return tq.Fatal.Apply(errors.Annotate(err, "failed to connect to backend service").Err())
 	}
+
+	// Filter out tasks served by TaskBackendLite, since it doesn't implement
+	// CancelTasks.
+	for _, backend := range globalCfg.GetBackends() {
+		if backend.Target == target {
+			_, isLite := backend.Mode.(*pb.BackendSetting_LiteMode_)
+			if isLite {
+				logging.Infof(ctx, "bypass cancelling TaskBackendLite task")
+				return nil
+			}
+		}
+	}
+
 	res, err := backendClient.CancelTasks(ctx, &pb.CancelTasksRequest{
 		TaskIds: []*pb.TaskID{
 			&pb.TaskID{
