@@ -29,42 +29,45 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
 
-	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/common/testing/ftt"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/convey"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestValidateQueryArtifactsRequest(t *testing.T) {
 	t.Parallel()
-	Convey(`TestValidateQueryArtifactsRequest`, t, func() {
-		Convey(`Valid`, func() {
+	ftt.Run(`TestValidateQueryArtifactsRequest`, t, func(t *ftt.Test) {
+		t.Run(`Valid`, func(t *ftt.Test) {
 			err := validateQueryArtifactsRequest(&pb.QueryArtifactsRequest{
 				Invocations: []string{"invocations/x"},
 				PageSize:    50,
 			})
-			So(err, ShouldBeNil)
+			assert.Loosely(t, err, should.BeNil)
 		})
 
-		Convey(`Invalid invocation`, func() {
+		t.Run(`Invalid invocation`, func(t *ftt.Test) {
 			err := validateQueryArtifactsRequest(&pb.QueryArtifactsRequest{
 				Invocations: []string{"x"},
 			})
-			So(err, ShouldErrLike, `invocations: "x": does not match`)
+			assert.Loosely(t, err, should.ErrLike(`invocations: "x": does not match`))
 		})
 
-		Convey(`Invalid test result predicate`, func() {
+		t.Run(`Invalid test result predicate`, func(t *ftt.Test) {
 			err := validateQueryArtifactsRequest(&pb.QueryArtifactsRequest{
 				Invocations: []string{"x"},
 				Predicate: &pb.ArtifactPredicate{
 					TestResultPredicate: &pb.TestResultPredicate{TestIdRegexp: ")"},
 				},
 			})
-			So(err, ShouldErrLike, `predicate: test_id_regexp: error parsing regexp`)
+			assert.Loosely(t, err, should.ErrLike(`predicate: test_id_regexp: error parsing regexp`))
 		})
 	})
 }
 
 func TestQueryArtifacts(t *testing.T) {
-	Convey(`QueryArtifacts`, t, func() {
+	ftt.Run(`QueryArtifacts`, t, func(t *ftt.Test) {
 		ctx := auth.WithState(testutil.SpannerTestContext(t), &authtest.FakeState{
 			Identity: "user:someone@example.com",
 			IdentityPermissions: []authtest.RealmPermission{
@@ -101,7 +104,7 @@ func TestQueryArtifacts(t *testing.T) {
 			ctx := context.WithValue(ctx, gsutil.Key("signedURLOpts"), opts)
 
 			res, err := srv.QueryArtifacts(ctx, req)
-			So(err, ShouldBeNil)
+			assert.Loosely(t, err, should.BeNil)
 			return res.Artifacts, res.NextPageToken
 		}
 
@@ -114,13 +117,13 @@ func TestQueryArtifacts(t *testing.T) {
 			return names
 		}
 
-		Convey(`Permission denied`, func() {
+		t.Run(`Permission denied`, func(t *ftt.Test) {
 			req.Invocations = []string{"invocations/invx"}
 			_, err := srv.QueryArtifacts(ctx, req)
-			So(err, ShouldBeRPCPermissionDenied, "caller does not have permission resultdb.artifacts.list in realm of invocation invx")
+			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)("caller does not have permission resultdb.artifacts.list in realm of invocation invx"))
 		})
 
-		Convey(`ArtifactId filter works`, func() {
+		t.Run(`ArtifactId filter works`, func(t *ftt.Test) {
 			testutil.MustApply(ctx,
 				insert.Artifact("inv1", "", "a", nil),
 				insert.Artifact("inv1", "tr/t t/r", "aa", nil),
@@ -131,14 +134,14 @@ func TestQueryArtifacts(t *testing.T) {
 			req.Predicate.ArtifactIdRegexp = "a+"
 
 			actual := mustFetchNames(req)
-			So(actual, ShouldResemble, []string{
+			assert.Loosely(t, actual, should.Resemble([]string{
 				"invocations/inv1/artifacts/a",
 				"invocations/inv1/tests/t%20t/results/r/artifacts/aa",
 				"invocations/inv2/tests/t%20t/results/r/artifacts/aaa",
-			})
+			}))
 		})
 
-		Convey(`Reads test result artifacts by invocation with included invocation`, func() {
+		t.Run(`Reads test result artifacts by invocation with included invocation`, func(t *ftt.Test) {
 			testutil.MustApply(ctx,
 				insert.Artifact("inv1", "", "a", nil),
 				insert.Artifact("inv1", "tr/t t/r", "a", nil),
@@ -146,28 +149,28 @@ func TestQueryArtifacts(t *testing.T) {
 				insert.Artifact("inv2", "tr/t t/r", "b", nil),
 			)
 			actual := mustFetchNames(req)
-			So(actual, ShouldResemble, []string{
+			assert.Loosely(t, actual, should.Resemble([]string{
 				"invocations/inv1/artifacts/a",
 				"invocations/inv1/tests/t%20t/results/r/artifacts/a",
 				"invocations/inv2/artifacts/b",
 				"invocations/inv2/tests/t%20t/results/r/artifacts/b",
-			})
+			}))
 		})
 
-		Convey(`Reads test result artifacts by invocation without included invocation`, func() {
+		t.Run(`Reads test result artifacts by invocation without included invocation`, func(t *ftt.Test) {
 			req.Invocations = []string{"invocations/inv2"}
 			testutil.MustApply(ctx,
 				insert.Artifact("inv2", "", "b", nil),
 				insert.Artifact("inv2", "tr/t t/r", "b", nil),
 			)
 			actual := mustFetchNames(req)
-			So(actual, ShouldResemble, []string{
+			assert.Loosely(t, actual, should.Resemble([]string{
 				"invocations/inv2/artifacts/b",
 				"invocations/inv2/tests/t%20t/results/r/artifacts/b",
-			})
+			}))
 		})
 
-		Convey(`Reads test result artifacts by invocation with missing included invocation`, func() {
+		t.Run(`Reads test result artifacts by invocation with missing included invocation`, func(t *ftt.Test) {
 			testutil.MustApply(ctx,
 				// The invocation missinginv is missing in Invocations table.
 				insert.Inclusion("inv1", "missinginv"),
@@ -176,29 +179,29 @@ func TestQueryArtifacts(t *testing.T) {
 			)
 			req.Invocations = []string{"invocations/inv1"}
 			actual := mustFetchNames(req)
-			So(actual, ShouldResemble, []string{
+			assert.Loosely(t, actual, should.Resemble([]string{
 				"invocations/inv1/artifacts/a",
 				"invocations/inv1/tests/t%20t/results/r/artifacts/a",
-			})
+			}))
 		})
 
-		Convey(`Fetch URL`, func() {
+		t.Run(`Fetch URL`, func(t *ftt.Test) {
 			testutil.MustApply(ctx,
 				insert.Artifact("inv1", "", "a", nil),
 			)
 			actual, _ := mustFetch(req)
-			So(actual, ShouldHaveLength, 1)
-			So(strings.HasPrefix(actual[0].FetchUrl, "https://signed-url.example.com/invocations/inv1/artifacts/a"), ShouldBeTrue)
+			assert.Loosely(t, actual, should.HaveLength(1))
+			assert.Loosely(t, strings.HasPrefix(actual[0].FetchUrl, "https://signed-url.example.com/invocations/inv1/artifacts/a"), should.BeTrue)
 		})
 
-		Convey(`Fetch URL with GcsURI`, func() {
+		t.Run(`Fetch URL with GcsURI`, func(t *ftt.Test) {
 			testutil.MustApply(ctx,
 				insert.Artifact("inv1", "", "a", map[string]any{"GcsURI": "gs://bucket1/file1.txt"}),
 			)
 
 			actual, _ := mustFetch(req)
-			So(actual, ShouldHaveLength, 1)
-			So(actual[0].FetchUrl, ShouldStartWith, "https://storage.googleapis.com/bucket1/file1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential")
+			assert.Loosely(t, actual, should.HaveLength(1))
+			assert.Loosely(t, actual[0].FetchUrl, should.HavePrefix("https://storage.googleapis.com/bucket1/file1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential"))
 		})
 	})
 }
