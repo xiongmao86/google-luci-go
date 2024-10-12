@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7992ba15_b5c4b27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-12T15:34:37Z",
+      "side": 1,
+      "message": "Would you make the same patch in tsmon-py? I think a large portion of the ProdX errors are from old go binaries or python. https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/packages/infra_libs/infra_libs/ts_mon/common/monitors.py\n\nI think the apps listed in http://shortn/_i8sXaIYkug are either old go binaries compiled years ago or python apps.",
+      "revId": "a28ade731ddd9b3d2ddbcb5d079957b7ed9dbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
