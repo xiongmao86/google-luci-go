@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "54d1e40b8655de5211688d63ac15bc2e1d80ef94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7094b41b_a6cf5e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-14T22:56:44Z",
+      "side": 1,
+      "message": "(Maybe it\u0027s just me, but I have a feeling BB is going to collapse someday soon due to all code spaghetti inside...)",
+      "revId": "54d1e40b8655de5211688d63ac15bc2e1d80ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e62675_8b8c675e",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-14T22:56:44Z",
+      "side": 1,
+      "message": "Is it hard to always fetch it up-front?\n\nThe primary reason I\u0027m asking is because here `nil` can mean two unrelated things:\n1. Someone \"forgot\" to fetch the builder before calling the updater.\n2. This is a dynamic builder, or the builder was deleted, etc.\n\nIs it hard to use `nil` only for the (2)?",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "54d1e40b8655de5211688d63ac15bc2e1d80ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92d7fc5_6aefa336",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-14T22:56:44Z",
+      "side": 1,
+      "message": "There\u0027s an alternative: you can just make a non-transactional fetch from within the transaction callback 😐\n\nhttps://pkg.go.dev/go.chromium.org/luci@v0.0.0-20241014214345-33e0d9006223/gae/service/datastore#WithoutTransaction\n\n```\ndatastore.Get(datastore.WithoutTransaction(ctx), ...)\n```",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 50
+      },
+      "revId": "54d1e40b8655de5211688d63ac15bc2e1d80ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
