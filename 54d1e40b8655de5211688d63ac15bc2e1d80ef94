@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15badf6d_1ea50bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-14T23:25:51Z",
+      "side": 1,
+      "message": "Yeah we should find a time to clean up BB code.",
+      "parentUuid": "7094b41b_a6cf5e04",
+      "revId": "54d1e40b8655de5211688d63ac15bc2e1d80ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21e62675_8b8c675e",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "332428e3_a17a02f7",
+        "filename": "buildbucket/appengine/tasks/build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-14T23:25:51Z",
+      "side": 1,
+      "message": "It\u0027s not too hard. I didn\u0027t do it just because other paths are not that \"hot\".",
+      "parentUuid": "21e62675_8b8c675e",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "54d1e40b8655de5211688d63ac15bc2e1d80ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92d7fc5_6aefa336",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-10-14T22:56:44Z",
       "side": 1,
       "message": "There\u0027s an alternative: you can just make a non-transactional fetch from within the transaction callback 😐\n\nhttps://pkg.go.dev/go.chromium.org/luci@v0.0.0-20241014214345-33e0d9006223/gae/service/datastore#WithoutTransaction\n\n```\ndatastore.Get(datastore.WithoutTransaction(ctx), ...)\n```",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 50
+      },
+      "revId": "54d1e40b8655de5211688d63ac15bc2e1d80ef94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8404ecfe_a3101ed6",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-14T23:25:51Z",
+      "side": 1,
+      "message": "Oh nice! I\u0027ll do that then.",
+      "parentUuid": "b92d7fc5_6aefa336",
       "range": {
         "startLine": 197,
         "startChar": 5,
