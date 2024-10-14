@@ -38,8 +38,9 @@ func (sd *StatusWithDetails) isSet() bool {
 }
 
 type Updater struct {
-	Build *model.Build
-	Infra *model.BuildInfra
+	Build   *model.Build
+	Infra   *model.BuildInfra
+	Builder *model.Builder
 
 	BuildStatus  *StatusWithDetails
 	OutputStatus *StatusWithDetails
@@ -49,7 +50,7 @@ type Updater struct {
 
 	UpdateTime time.Time
 
-	PostProcess func(c context.Context, bld *model.Build, inf *model.BuildInfra) error
+	PostProcess func(c context.Context, bld *model.Build, inf *model.BuildInfra, bldr *model.Builder) error
 }
 
 // buildEndStatus calculates the final status of a build based on its output
@@ -175,7 +176,7 @@ func (u *Updater) Do(ctx context.Context) (*model.BuildStatus, error) {
 	bs.Status = newBuildStatus.Status
 
 	// post process after build status change.
-	if err := u.PostProcess(ctx, u.Build, u.Infra); err != nil {
+	if err := u.PostProcess(ctx, u.Build, u.Infra, u.Builder); err != nil {
 		return nil, errors.Annotate(err, "failed to run post process when updating build %d to %s", u.Build.ID, newBuildStatus.Status).Err()
 	}
 

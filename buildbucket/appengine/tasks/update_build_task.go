@@ -188,7 +188,27 @@ func prepareUpdate(ctx context.Context, build *model.Build, infra *model.BuildIn
 
 	toSave := []any{build, infra}
 
-	bs, steps, err := updateBuildStatusOnTaskStatusChange(ctx, build, infra, nil, &buildstatus.StatusWithDetails{Status: task.Status, Details: task.StatusDetails}, now, useTaskSuccess)
+	var bldr *model.Builder
+
+	if protoutil.IsEnded(task.Status) {
+		// Backend task completes.
+		// Status updater would check the builder to see if it has
+		// max_concurrent_builds enabled.
+		// Get the builder config here out of transation to avoid "concurrent
+		// transaction" error for busy builders.
+		bldr := &model.Builder{
+			ID:     build.Proto.Builder.Builder,
+			Parent: model.BucketKey(ctx, build.Proto.Builder.Project, build.Proto.Builder.Bucket),
+		}
+
+		if err := datastore.Get(ctx, bldr); err != nil {
+			if !errors.Is(err, datastore.ErrNoSuchEntity) {
+				return nil, err
+			}
+		}
+	}
+
+	bs, steps, err := updateBuildStatusOnTaskStatusChange(ctx, build, infra, bldr, nil, &buildstatus.StatusWithDetails{Status: task.Status, Details: task.StatusDetails}, now, useTaskSuccess)
 	if err != nil {
 		return nil, err
 	}
