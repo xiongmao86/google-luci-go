@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5623cc4_c2ed8b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-14T17:37:54Z",
+      "side": 1,
+      "message": "LGTM with one nit - FYI we\u0027ll need a review from LUCI UI team on this one as well since it changes shared code.",
+      "revId": "8945238e6172a617b011f8011311e932e48ff6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e0d4954_7eebd40a",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-14T17:37:54Z",
+      "side": 1,
+      "message": "We have a component for the Fleet Console UI at b/components/1664178, so we could potentially use that.",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "8945238e6172a617b011f8011311e932e48ff6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
