@@ -17,7 +17,6 @@ package tasks
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"time"
 
@@ -78,33 +77,6 @@ func init() {
 			t := payload.(*taskdefs.FinalizeResultDBGo)
 			return resultdb.FinalizeInvocation(ctx, t.BuildId)
 		},
-	})
-
-	tq.RegisterTaskClass(tq.TaskClass{
-		ID: "notify-pubsub",
-		Custom: func(ctx context.Context, m proto.Message) (*tq.CustomPayload, error) {
-			task := m.(*taskdefs.NotifyPubSub)
-			mode := "global"
-			if task.Callback {
-				mode = "callback"
-			}
-			body, err := json.Marshal(map[string]any{
-				"id":   task.BuildId,
-				"mode": mode,
-			})
-			if err != nil {
-				return nil, errors.Annotate(err, "error marshaling payload").Err()
-			}
-			return &tq.CustomPayload{
-				Body:        body,
-				Method:      "POST",
-				RelativeURI: fmt.Sprintf("/internal/task/buildbucket/notify/%d", task.BuildId),
-			}, nil
-		},
-		Handler:   rejectionHandler("notify-pubsub"),
-		Kind:      tq.Transactional,
-		Prototype: (*taskdefs.NotifyPubSub)(nil),
-		Queue:     "backend-default",
 	})
 
 	tq.RegisterTaskClass(tq.TaskClass{
