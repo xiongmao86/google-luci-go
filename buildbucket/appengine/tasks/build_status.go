@@ -38,7 +38,7 @@ import (
 // sendOnBuildCompletion sends a bunch of related events when build is reaching
 // to an end status, e.g. finalizing the resultdb invocation, exporting to Bq,
 // and notify pubsub topics.
-func sendOnBuildCompletion(ctx context.Context, bld *model.Build, inf *model.BuildInfra) error {
+func sendOnBuildCompletion(ctx context.Context, bld *model.Build, inf *model.BuildInfra, bldr *model.Builder) error {
 	bld.ClearLease()
 
 	return parallel.FanOutIn(func(tks chan<- func() error) {
@@ -49,20 +49,23 @@ func sendOnBuildCompletion(ctx context.Context, bld *model.Build, inf *model.Bui
 			return errors.Annotate(ExportBigQuery(ctx, bld.ID), "failed to enqueue bigquery export task: %d", bld.ID).Err()
 		}
 		tks <- func() error {
-			bldr := &model.Builder{
-				ID:     bld.Proto.Builder.Builder,
-				Parent: model.BucketKey(ctx, bld.Proto.Builder.Project, bld.Proto.Builder.Bucket),
-			}
-			if err := datastore.Get(ctx, bldr); err != nil {
-				if errors.Is(err, datastore.ErrNoSuchEntity) {
-					// Builder not found. Could be
-					// * The build runs in a dynamic builder,
-					// * The builder is deleted while the build is still running.
-					// In either case it's fine to bypass checking max current builds.
-					return nil
+			if bldr == nil {
+				bldr = &model.Builder{
+					ID:     bld.Proto.Builder.Builder,
+					Parent: model.BucketKey(ctx, bld.Proto.Builder.Project, bld.Proto.Builder.Bucket),
 				}
-				return err
+				if err := datastore.Get(ctx, bldr); err != nil {
+					if errors.Is(err, datastore.ErrNoSuchEntity) {
+						// Builder not found. Could be
+						// * The build runs in a dynamic builder,
+						// * The builder is deleted while the build is still running.
+						// In either case it's fine to bypass checking max current builds.
+						return nil
+					}
+					return err
+				}
 			}
+
 			if bldr.Config.GetMaxConcurrentBuilds() > 0 {
 				return errors.Annotate(CreatePopPendingBuildTask(ctx, &taskdefs.PopPendingBuildTask{
 					BuildId:   bld.ID,
@@ -91,7 +94,7 @@ func sendOnBuildCompletion(ctx context.Context, bld *model.Build, inf *model.Bui
 // It's the default PostProcess func for buildstatus.Updater.
 //
 // Must run in a datastore transaction.
-func SendOnBuildStatusChange(ctx context.Context, bld *model.Build, inf *model.BuildInfra) error {
+func SendOnBuildStatusChange(ctx context.Context, bld *model.Build, inf *model.BuildInfra, bldr *model.Builder) error {
 	if datastore.Raw(ctx) == nil || datastore.CurrentTransaction(ctx) == nil {
 		return errors.Reason("must enqueue cloud tasks that are triggered by build status update in a transaction").Err()
 	}
@@ -101,7 +104,7 @@ func SendOnBuildStatusChange(ctx context.Context, bld *model.Build, inf *model.B
 			logging.Debugf(ctx, "failed to notify pubsub about starting %d: %s", bld.ID, err)
 		}
 	case protoutil.IsEnded(bld.Proto.Status):
-		return sendOnBuildCompletion(ctx, bld, inf)
+		return sendOnBuildCompletion(ctx, bld, inf, bldr)
 	}
 	return nil
 }
@@ -130,7 +133,7 @@ func failBuild(ctx context.Context, buildID int64, msg string) error {
 		statusUpdated = true
 		bld.Proto.SummaryMarkdown = msg
 		st := &buildstatus.StatusWithDetails{Status: pb.Status_INFRA_FAILURE}
-		bs, steps, err := updateBuildStatusOnTaskStatusChange(ctx, bld, nil, st, st, clock.Now(ctx), false)
+		bs, steps, err := updateBuildStatusOnTaskStatusChange(ctx, bld, nil, nil, st, st, clock.Now(ctx), false)
 		if err != nil {
 			return err
 		}
@@ -155,15 +158,16 @@ func failBuild(ctx context.Context, buildID int64, msg string) error {
 
 // updateBuildStatusOnTaskStatusChange updates build's top level status based on
 // task status change.
-func updateBuildStatusOnTaskStatusChange(ctx context.Context, bld *model.Build, inf *model.BuildInfra, buildStatus, taskStatus *buildstatus.StatusWithDetails, updateTime time.Time, useTaskSuccess bool) (*model.BuildStatus, *model.BuildSteps, error) {
+func updateBuildStatusOnTaskStatusChange(ctx context.Context, bld *model.Build, inf *model.BuildInfra, bldr *model.Builder, buildStatus, taskStatus *buildstatus.StatusWithDetails, updateTime time.Time, useTaskSuccess bool) (*model.BuildStatus, *model.BuildSteps, error) {
 	var steps *model.BuildSteps
 	statusUpdater := buildstatus.Updater{
 		Build:                       bld,
+		Builder:                     bldr,
 		BuildStatus:                 buildStatus,
 		TaskStatus:                  taskStatus,
 		UpdateTime:                  updateTime,
 		SucceedBuildIfTaskSucceeded: useTaskSuccess,
-		PostProcess: func(c context.Context, bld *model.Build, inf *model.BuildInfra) error {
+		PostProcess: func(c context.Context, bld *model.Build, inf *model.BuildInfra, bldr *model.Builder) error {
 			// Besides the post process cloud tasks, we also need to update
 			// steps, in case the build task ends before the build does.
 			if protoutil.IsEnded(bld.Proto.Status) {
@@ -180,7 +184,7 @@ func updateBuildStatusOnTaskStatusChange(ctx context.Context, bld *model.Build, 
 					logging.Errorf(ctx, "failed to mark steps cancelled for build %d: %s", bld.ID, err)
 				}
 			}
-			return SendOnBuildStatusChange(ctx, bld, inf)
+			return SendOnBuildStatusChange(ctx, bld, inf, bldr)
 		},
 	}
 	bs, err := statusUpdater.Do(ctx)
