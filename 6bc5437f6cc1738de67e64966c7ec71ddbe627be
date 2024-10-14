@@ -33,6 +33,24 @@
       "message": "Oh wait, it is to templates via `funcMap`. It is actually called from https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/frontend/templates/pages/build.html#68 I have no idea if it is smart enough to convert the argument to pointer (or if this code is used at all: I thought Milo is 100% rendered on the frontend now).\n\nYou should probably get a review from Milo owners.",
       "revId": "6bc5437f6cc1738de67e64966c7ec71ddbe627be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debcd307_610739ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-14T17:09:44Z",
+      "side": 1,
+      "message": "I have not touched this at all since we inherited Milo. Have no idea if it will work.\n\nThis is only used by the legacy build page, which should not be used at all (other than viewing raw builds?)\n\nYou can test the old build page and see if it still works.\nOtherwise, I suggest we leave it as is until we turn down the legacy build page completely (when will raw builds be served via buildbucket?).",
+      "parentUuid": "b89fa812_7426ef44",
+      "revId": "6bc5437f6cc1738de67e64966c7ec71ddbe627be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
