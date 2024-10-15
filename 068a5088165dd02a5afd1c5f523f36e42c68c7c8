@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c424b287_055d7f7a",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-15T15:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f080a8c_4932b20c",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b6369ac_7e3c241c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-15T14:56:23Z",
       "side": 1,
       "message": "nit: `bugComponent`",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08cf763_f62dcc17",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-15T15:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6369ac_7e3c241c",
       "range": {
         "startLine": 19,
         "startChar": 6,
@@ -88,6 +136,54 @@
         "startChar": 29,
         "endLine": 54,
         "endChar": 44
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc3a409_e5d1c83f",
+        "filename": "milo/ui/src/core/pages/labs_page.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-15T15:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe107cd2_66c9d366",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818bd462_a8349a92",
+        "filename": "milo/ui/src/core/pages/labs_page.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-15T15:38:30Z",
+      "side": 1,
+      "message": "Totally agreed that that is the better solution, let me know if you prefer to wait for the path segregation to be approved and then implement the proper fix or if we want to merge this as is (maybe with a TODO) and come back to change it later on.",
+      "parentUuid": "9ef8237d_ae6b9490",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 54,
+        "endChar": 25
       },
       "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
