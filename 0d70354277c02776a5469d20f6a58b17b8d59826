@@ -87,6 +87,24 @@
       "parentUuid": "7fade33e_a70cdc4c",
       "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694f18bd_01ca1bc3",
+        "filename": "gce/appengine/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-15T17:55:29Z",
+      "side": 1,
+      "message": "I think we could always add new tests when divergence happens.",
+      "parentUuid": "1b13a0a6_7aa9250c",
+      "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
