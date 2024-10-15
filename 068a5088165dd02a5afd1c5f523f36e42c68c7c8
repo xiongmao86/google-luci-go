@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f080a8c_4932b20c",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-15T14:56:23Z",
+      "side": 1,
+      "message": "nit: capital `G` for types.",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6369ac_7e3c241c",
+        "filename": "milo/ui/src/common/tools/utils.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-15T14:56:23Z",
+      "side": 1,
+      "message": "nit: `bugComponent`",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef8237d_ae6b9490",
+        "filename": "milo/ui/src/core/pages/labs_page.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-15T14:56:23Z",
+      "side": 1,
+      "message": "happy to merge this as is. But I\u0027m also considering making each feature area manage their own lab warning declarations instead of using a shared one. Then we can simply pass the `\u003cLabsWarningAlert /\u003e` in each module instead of relying on a context.\n\nSee go/luci-ui-path-segregation for details.",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe107cd2_66c9d366",
+        "filename": "milo/ui/src/core/pages/labs_page.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-15T14:56:23Z",
+      "side": 1,
+      "message": "why do we need to pass this down?",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "068a5088165dd02a5afd1c5f523f36e42c68c7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
