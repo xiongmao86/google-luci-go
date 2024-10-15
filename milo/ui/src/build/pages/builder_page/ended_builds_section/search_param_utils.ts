@@ -14,6 +14,12 @@
 
 import { DateTime } from 'luxon';
 
+import {
+  statusToJSON,
+  Status,
+  statusFromJSON,
+} from '@/proto/go.chromium.org/luci/buildbucket/proto/common.pb';
+
 export function getCreatedBefore(params: URLSearchParams) {
   const createdBefore = params.get('createdBefore');
   return createdBefore ? DateTime.fromSeconds(Number(createdBefore)) : null;
@@ -26,6 +32,23 @@ export function createdBeforeUpdater(newCreatedBefore: DateTime | null) {
       searchParams.delete('createdBefore');
     } else {
       searchParams.set('createdBefore', String(newCreatedBefore.toSeconds()));
+    }
+    return searchParams;
+  };
+}
+
+export function getStatus(params: URLSearchParams) {
+  const status = params.get('status');
+  return status ? statusFromJSON(status) : null;
+}
+
+export function statusUpdater(newStatus: Status | null) {
+  return (params: URLSearchParams) => {
+    const searchParams = new URLSearchParams(params);
+    if (!newStatus) {
+      searchParams.delete('status');
+    } else {
+      searchParams.set('status', statusToJSON(newStatus));
     }
     return searchParams;
   };
