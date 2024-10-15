@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "209c96ed_769d8b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-10-15T10:21:02Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "f124a1dc_59bc7a5f",
+      "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fade33e_a70cdc4c",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b13a0a6_7aa9250c",
+        "filename": "gce/appengine/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-10-15T10:21:02Z",
+      "side": 1,
+      "message": "I just thought it can be useful assuming that this function\u0027s logic can diverge at some point. But I am not sure whether it\u0027s a justified assumption or not.",
+      "parentUuid": "7fade33e_a70cdc4c",
       "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
