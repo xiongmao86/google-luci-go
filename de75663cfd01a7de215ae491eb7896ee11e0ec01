@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1a50b94_43d80b5a",
+        "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-15T15:04:55Z",
+      "side": 1,
+      "message": "maybe just make this a default value in getStatus/statusUpdater so we don\u0027t need to deal with undefined values.",
+      "range": {
+        "startLine": 96,
+        "startChar": 21,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "de75663cfd01a7de215ae491eb7896ee11e0ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193f0dae_d533c5ae",
+        "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-15T15:04:55Z",
+      "side": 1,
+      "message": "nit: `direction\u003d\"row\"`",
+      "range": {
+        "startLine": 121,
+        "startChar": 23,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "de75663cfd01a7de215ae491eb7896ee11e0ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc25d046_0901034e",
         "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/search_param_utils.ts",
         "patchSetId": 4
