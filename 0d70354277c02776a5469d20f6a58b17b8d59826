@@ -105,6 +105,24 @@
       "parentUuid": "1b13a0a6_7aa9250c",
       "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a0c291_dcfca0fb",
+        "filename": "gce/appengine/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-10-15T19:08:54Z",
+      "side": 1,
+      "message": "Thanks for the feedback. Just removed it. Well actually I changed it (also the one in the project validation test) into valid proto test. What do you think? Is it okay or I should remove them as well?",
+      "parentUuid": "694f18bd_01ca1bc3",
+      "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
