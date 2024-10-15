@@ -123,6 +123,24 @@
       "parentUuid": "694f18bd_01ca1bc3",
       "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47616ac_7dcf555a",
+        "filename": "gce/appengine/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-15T20:22:54Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "98a0c291_dcfca0fb",
+      "revId": "0d70354277c02776a5469d20f6a58b17b8d59826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
