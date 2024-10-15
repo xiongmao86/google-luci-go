@@ -17,16 +17,18 @@ import Alert, { AlertProps } from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Link from '@mui/material/Link';
 
-import { genFeedbackUrl } from '@/common/tools/utils';
+import { genFeedbackUrl, genFeedbackUrlArgs } from '@/common/tools/utils';
 
-export interface LabsWarningAlertProps extends AlertProps {}
+export interface LabsWarningAlertProps extends AlertProps {
+  feedbackUrlArgs: genFeedbackUrlArgs;
+}
 
 export function LabsWarningAlert(props: LabsWarningAlertProps) {
   return (
     <Alert severity="info" icon={<ScienceIcon />} {...props}>
       <AlertTitle>Page under construction</AlertTitle>
       This page is experimental. Please provide{' '}
-      <Link href={genFeedbackUrl()} target="_blank">
+      <Link href={genFeedbackUrl(props.feedbackUrlArgs)} target="_blank">
         feedback
       </Link>
       . URLs can be updated without backwards compatibility.
