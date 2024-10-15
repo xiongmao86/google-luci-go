@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2f4b7d_03d72422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-15T14:51:21Z",
+      "side": 1,
+      "message": "Can we add tests for this change?",
+      "revId": "de75663cfd01a7de215ae491eb7896ee11e0ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc25d046_0901034e",
+        "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/search_param_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-15T14:51:21Z",
+      "side": 1,
+      "message": "Optional nit: Not needed for this CL, but it could be nice to add a TODO to put the different strings used to reference URL parameters into constants to make it easier to see/change URL parameters in use in the future.",
+      "fixSuggestions": [
+        {
+          "fixId": "70aa9353_e16456fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/build/pages/builder_page/ended_builds_section/search_param_utils.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "// TODO(crbug.com/1402341): Put the different strings used to reference URL\n// parameters into constants to make it easier to see.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "de75663cfd01a7de215ae491eb7896ee11e0ec01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
