@@ -39,6 +39,30 @@
       },
       "revId": "8945238e6172a617b011f8011311e932e48ff6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38aeb32_0e207cde",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-15T09:09:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e0d4954_7eebd40a",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "8945238e6172a617b011f8011311e932e48ff6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
