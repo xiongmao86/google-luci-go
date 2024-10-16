@@ -55,3 +55,25 @@ export function useSetProject() {
 
   return context.setProject;
 }
+
+// TODO
+export function useFavicon() {
+  const context = useContext(PageMetaContext);
+
+  if (!context) {
+    throw new Error('useSelectedProject can only be used in a PageMetaContext');
+  }
+
+  return context.favicon;
+}
+
+// TODO
+export function useSetFavicon() {
+  const context = useContext(PageMetaContext);
+
+  if (!context) {
+    throw new Error('useSetProject can only be used in a PageMetaContext');
+  }
+
+  return context.setFavicon;
+}
