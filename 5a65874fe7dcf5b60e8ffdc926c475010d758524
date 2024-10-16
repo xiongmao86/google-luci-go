@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca3fdb8_582bd04c",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-10-16T23:15:51Z",
+      "side": 1,
+      "message": "Should we return `nil` or the default value? (ie. `enumField.Values().ByNumber(0)`).",
+      "revId": "5a65874fe7dcf5b60e8ffdc926c475010d758524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26de90c_2dc75bb8",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-10-16T23:15:51Z",
+      "side": 1,
+      "message": "This panics if `enumFieldNumber` is nil.",
+      "revId": "5a65874fe7dcf5b60e8ffdc926c475010d758524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
