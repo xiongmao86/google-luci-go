@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import bassFavicon from '@/common/assets/favicons/bass-32.png';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
@@ -19,7 +20,7 @@ import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analyti
 export const DeviceListPage = () => {
   return (
     <>
-      <PageMeta title="Streamlined Fleet UI" />
+      <PageMeta title="Streamlined Fleet UI" favicon={bassFavicon} />
       Hello world
     </>
   );
