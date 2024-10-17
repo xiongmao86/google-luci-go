@@ -33,6 +33,7 @@ import (
 	"sync"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/testing/protocmp"
 )
@@ -53,6 +54,34 @@ var comparableInterfaces = map[reflect.Type]bool{
 	reflect.TypeFor[reflect.Type](): true,
 }
 
+var errorType = reflect.TypeFor[error]()
+
+// NOTE: We don't directly depend on the `errors` library here to avoid
+// a circular import.
+
+// multiErrorXform transforms any []error type which implements the `error`
+// interface into `[]any`, which will allow EquateErrors to correctly compare
+// errors.
+func multiErrorXform(meraw any) []any {
+	me := reflect.ValueOf(meraw)
+
+	ret := make([]any, me.Len())
+	for i := range ret {
+		x := me.Index(i)
+		if isMultiError(x.Type()) {
+			ret[i] = multiErrorXform(x)
+		} else {
+			ret[i] = x.Interface()
+		}
+	}
+	return ret
+}
+
+// isMultiError returns true if `typ` has the underlying type `[]error`.
+func isMultiError(typ reflect.Type) bool {
+	return typ.Kind() == reflect.Slice && typ.Elem() == errorType
+}
+
 // globalOptionsRegistry is the registry of global options that will get passed to
 // typed.Diff and other similar things that eventually call cmp.Diff.
 var globalOptionsRegistry = []cmp.Option{
@@ -64,6 +93,12 @@ var globalOptionsRegistry = []cmp.Option{
 	}, cmp.Comparer(func(a, b any) bool {
 		return a == b
 	})),
+	cmp.FilterPath(func(p cmp.Path) bool {
+		return isMultiError(p.Last().Type())
+	}, cmp.Transformer("errors.MultiError", multiErrorXform)),
+	cmp.FilterPath(func(p cmp.Path) bool {
+		return !isMultiError(p.Last().Type())
+	}, cmpopts.EquateErrors()),
 }
 
 // RegisterCmpOption registers an option to the registry.
