@@ -21,6 +21,8 @@ interface PageMetaContextData {
   setSelectedPage: Dispatch<SetStateAction<UiPage | undefined>>;
   project?: string;
   setProject: Dispatch<SetStateAction<string | undefined>>;
+  favicon?: string;
+  setFavicon: Dispatch<SetStateAction<string | undefined>>;
 }
 
 export const PageMetaContext = createContext<PageMetaContextData | null>(null);
@@ -40,6 +42,7 @@ export const PageMetaProvider = ({
     initPage,
   );
   const [project, setProject] = useState<string | undefined>(initProject);
+  const [favicon, setFavicon] = useState<string>();
   return (
     <PageMetaContext.Provider
       value={{
@@ -47,6 +50,8 @@ export const PageMetaProvider = ({
         setSelectedPage,
         project,
         setProject,
+        favicon,
+        setFavicon
       }}
     >
       {children}

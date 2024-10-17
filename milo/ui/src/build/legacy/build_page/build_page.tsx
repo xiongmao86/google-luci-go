@@ -34,6 +34,7 @@ import tealFavicon from '@/common/assets/favicons/teal-32.png';
 import yellowFavicon from '@/common/assets/favicons/yellow-32.png';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { usePageSpecificConfig } from '@/common/components/page_config_state_provider';
+import { useSetFavicon } from '@/common/components/page_meta';
 import { PageMeta } from '@/common/components/page_meta/page_meta';
 import { usePermCheck } from '@/common/components/perm_check_provider';
 import { AppRoutedTab, AppRoutedTabs } from '@/common/components/routed_tabs';
@@ -132,9 +133,15 @@ export const BuildPage = observer(() => {
   const faviconUrl = build?.status
     ? STATUS_FAVICON_MAP[build.status]
     : miloFavicon;
-  useEffect(() => {
-    document.getElementById('favicon')?.setAttribute('href', faviconUrl);
-  }, [faviconUrl]);
+
+  // const setFavicon = useSetFavicon();
+  // useEffect(() => {
+  //   // document.getElementById('favicon')?.setAttribute('href', faviconUrl);
+  //   setFavicon(faviconUrl);
+  //   return () => {
+  //     setFavicon(undefined);
+  //   };
+  // }, [faviconUrl, setFavicon]);
 
   const realm = `${project}:${bucket}`;
   const [canReadFullBuild] = usePermCheck(realm, PERM_BUILDS_GET);
@@ -152,6 +159,7 @@ export const BuildPage = observer(() => {
             project={project}
             selectedPage={UiPage.Builders}
             title={documentTitle}
+            favicon={faviconUrl}
           />
           <ChangeConfigDialog
             open={showConfigDialog}
