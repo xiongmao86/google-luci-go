@@ -51,6 +51,23 @@
       "message": "Sweet. I had a hunch that svcdec was no longer in use. Glad I came across this",
       "revId": "70d2e7f8ecb1106097d6b83f9a09517d62066ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef2a4d0_bf0e99c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2024-10-17T21:58:50Z",
+      "side": 1,
+      "message": "hmmm....I think cipkg / vpython / pkgbuild are all violate this rule...",
+      "revId": "70d2e7f8ecb1106097d6b83f9a09517d62066ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
