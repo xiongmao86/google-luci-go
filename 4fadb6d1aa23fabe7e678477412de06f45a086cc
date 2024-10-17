@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8c468e_a0a8d42e",
+        "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-17T09:16:46Z",
+      "side": 1,
+      "message": "instead of passing both the label and the status as value, maybe just use status.\n\nAnd use `getOptionLabel\u003d{(s) \u003d\u003e capitalize(BUILD_STATUS_DISPLAY_MAP[s])}` to render those statuses as text instead of as numbers.\n\nThen we don\u0027t need to do a search to ensure referential equality.",
+      "range": {
+        "startLine": 141,
+        "startChar": 17,
+        "endLine": 141,
+        "endChar": 71
+      },
+      "revId": "4fadb6d1aa23fabe7e678477412de06f45a086cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d170412_d57a7705",
+        "filename": "milo/ui/src/build/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-17T09:16:46Z",
+      "side": 1,
+      "message": "nit: use `disableClearable` so we don\u0027t need to worry about the null case.\n\nYou can also update `statusUpdater` to not handle null and optionally clear the search param when the value is the default (ended).",
+      "range": {
+        "startLine": 149,
+        "startChar": 42,
+        "endLine": 149,
+        "endChar": 54
+      },
+      "revId": "4fadb6d1aa23fabe7e678477412de06f45a086cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
