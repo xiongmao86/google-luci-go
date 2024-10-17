@@ -19,7 +19,6 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/google/go-cmp/cmp/cmpopts"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -35,13 +34,11 @@ func TestLazyMultiError(t *testing.T) {
 		e := errors.New("sup")
 		lme.Assign(6, e)
 		assert.Loosely(t, lme.Get(), should.Match(
-			[]error{nil, nil, nil, nil, nil, nil, e, nil, nil, nil},
-			cmpopts.EquateErrors()))
+			MultiError{nil, nil, nil, nil, nil, nil, e, nil, nil, nil}))
 
 		lme.Assign(2, e)
 		assert.Loosely(t, lme.Get(), should.Match(
-			[]error{nil, nil, e, nil, nil, nil, e, nil, nil, nil},
-			cmpopts.EquateErrors()))
+			MultiError{nil, nil, e, nil, nil, nil, e, nil, nil, nil}))
 
 		assert.Loosely(t, func() { lme.Assign(20, e) }, should.Panic)
 
@@ -80,7 +77,7 @@ func TestLazyMultiError(t *testing.T) {
 						me[i] = wow
 					}
 				}
-				assert.Loosely(t, lme.Get(), should.Match(me, cmpopts.EquateErrors()))
+				assert.Loosely(t, lme.Get(), should.Match(me))
 			})
 			t.Run("all", func(t *ftt.Test) {
 				wow := errors.New("wow")
@@ -97,7 +94,7 @@ func TestLazyMultiError(t *testing.T) {
 				for i := range me {
 					me[i] = wow
 				}
-				assert.Loosely(t, lme.Get(), should.Match(me, cmpopts.EquateErrors()))
+				assert.Loosely(t, lme.Get(), should.Match(me))
 			})
 		})
 	})

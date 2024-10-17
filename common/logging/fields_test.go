@@ -21,7 +21,6 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/google/go-cmp/cmp/cmpopts"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -98,8 +97,7 @@ func TestFieldEntry(t *testing.T) {
 			sort.Sort(sorted)
 
 			assert.Loosely(t, sorted, should.Match(
-				fieldEntrySlice{fes[1], fes[2], fes[0]},
-				cmpopts.EquateErrors()))
+				fieldEntrySlice{fes[1], fes[2], fes[0]}))
 		})
 	})
 }
@@ -125,8 +123,7 @@ func TestFields(t *testing.T) {
 				"foo": "bar",
 				"baz": "qux",
 			}
-			assert.Loosely(t, fm.Copy(other), should.Match(
-				other, cmpopts.EquateErrors()))
+			assert.Loosely(t, fm.Copy(other), should.Match(other))
 		})
 	})
 
@@ -141,8 +138,7 @@ func TestFields(t *testing.T) {
 			err := errors.New("err")
 			other := Fields{ErrorKey: err}
 			assert.Loosely(t, fm.Copy(other), should.Match(
-				Fields{"foo": "bar", "baz": "qux", ErrorKey: err},
-				cmpopts.EquateErrors()))
+				Fields{"foo": "bar", "baz": "qux", ErrorKey: err}))
 		})
 
 		t.Run(`Has a String representation: {"baz":"qux", "foo":"bar"}`, func(t *ftt.Test) {
@@ -180,7 +176,7 @@ func TestContextFields(t *testing.T) {
 					"foo":   "override",
 					"baz":   "qux",
 					"error": err,
-				}, cmpopts.EquateErrors()))
+				}))
 			})
 		})
 	})

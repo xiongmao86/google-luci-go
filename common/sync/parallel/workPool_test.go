@@ -19,7 +19,6 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/google/go-cmp/cmp/cmpopts"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -172,7 +171,7 @@ func TestWorkPool(t *testing.T) {
 				assert.Loosely(c, err, should.Match([]error{
 					// Make sure they return in the right order.
 					e1, e2,
-				}, cmpopts.EquateErrors()))
+				}))
 			})
 		})
 	})
