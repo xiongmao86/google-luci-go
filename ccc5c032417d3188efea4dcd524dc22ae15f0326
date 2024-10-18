@@ -16,6 +16,23 @@
       "message": "I realized that the ended build table can also show unfinished builds so I added to the filter the options for scheduled and starting builds.",
       "revId": "ccc5c032417d3188efea4dcd524dc22ae15f0326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ae9d36_ace9a282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-18T03:30:40Z",
+      "side": 1,
+      "message": "LGTM, thanks for adding tests!",
+      "revId": "ccc5c032417d3188efea4dcd524dc22ae15f0326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
