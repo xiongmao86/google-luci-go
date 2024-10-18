@@ -364,6 +364,80 @@ func TestNotification(t *testing.T) {
 					Output: &pb.Build_Output{},
 				}))
 			})
+
+			t.Run("success - too large fields are dropped", func(t *ftt.Test) {
+
+				b := &model.Build{
+					ID: 789,
+					Proto: &pb.Build{
+						Id: 789,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						Status: pb.Status_CANCELED,
+					},
+				}
+				bk := datastore.KeyForObj(ctx, b)
+				bi := &model.BuildInfra{
+					ID:    1,
+					Build: bk,
+					Proto: &pb.BuildInfra{
+						Buildbucket: &pb.BuildInfra_Buildbucket{
+							Hostname: "hostname",
+						},
+					},
+				}
+				assert.Loosely(t, datastore.Put(ctx, b, bi), should.BeNil)
+
+				originalmaxLargeBytesSize := maxLargeBytesSize
+				defer func() {
+					maxLargeBytesSize = originalmaxLargeBytesSize
+				}()
+				maxLargeBytesSize = 1
+				bo := &model.BuildOutputProperties{
+					Build: bk,
+					Proto: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"output": {
+								Kind: &structpb.Value_StringValue{
+									StringValue: "large value ;)",
+								},
+							},
+						},
+					},
+				}
+				assert.Loosely(t, bo.Put(ctx), should.BeNil)
+
+				err := PublishBuildsV2Notification(ctx, 789, nil, false)
+				assert.Loosely(t, err, should.BeNil)
+
+				tasks := sch.Tasks()
+				assert.Loosely(t, tasks, should.HaveLength(1))
+				assert.Loosely(t, tasks[0].Payload.(*pb.BuildsV2PubSub).GetBuild(), should.Match(&pb.Build{
+					Id: 789,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					Status: pb.Status_CANCELED,
+					Infra: &pb.BuildInfra{
+						Buildbucket: &pb.BuildInfra_Buildbucket{
+							Hostname: "hostname",
+						},
+					},
+					Input:  &pb.Build_Input{},
+					Output: &pb.Build_Output{},
+				}))
+				assert.Loosely(t, tasks[0].Payload.(*pb.BuildsV2PubSub).GetBuildLargeFields(), should.NotBeNil)
+				bLargeBytes := tasks[0].Payload.(*pb.BuildsV2PubSub).GetBuildLargeFields()
+				buildLarge, err := zlibUncompressBuild(bLargeBytes)
+				assert.Loosely(t, err, should.BeNil)
+				assert.Loosely(t, buildLarge, should.Match(&pb.Build{}))
+				assert.Loosely(t, tasks[0].Payload.(*pb.BuildsV2PubSub).GetBuildLargeFieldsDropped(), should.BeTrue)
+			})
 		})
 
 		t.Run("To external topic (non callback)", func(t *ftt.Test) {
