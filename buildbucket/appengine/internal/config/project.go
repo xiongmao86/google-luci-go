@@ -379,8 +379,8 @@ func UpdateProjectCfg(ctx context.Context) error {
 			sort.Strings(shadowed)
 			if !stringSliceEqual(toUpdate.Shadows, shadowed) {
 				toUpdate.Shadows = shadowed
+				shadowBucketsToUpdate = append(shadowBucketsToUpdate, toUpdate)
 			}
-			shadowBucketsToUpdate = append(shadowBucketsToUpdate, toUpdate)
 		}
 		if len(shadowBucketsToUpdate) > 0 {
 			if err := datastore.Put(ctx, shadowBucketsToUpdate); err != nil {
