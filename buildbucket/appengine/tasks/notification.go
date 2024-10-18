@@ -16,6 +16,7 @@ package tasks
 
 import (
 	"context"
+	"fmt"
 	"strconv"
 
 	"cloud.google.com/go/pubsub"
@@ -35,6 +36,11 @@ import (
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
+
+// Maximum size of the compressed large build fields.
+// If the large fields of a build exceed this limit, they will be dropped
+// from the Pubsub message, and a
+var maxLargeBytesSize int = pubsub.MaxPublishRequestBytes - 1000*1000
 
 // NotifyPubSub enqueues tasks to notify Pub/Sub about the given build.
 func NotifyPubSub(ctx context.Context, b *model.Build) error {
@@ -133,29 +139,22 @@ func PublishBuildsV2Notification(ctx context.Context, buildID int64, topic *pb.B
 		p.Output.Properties = nil
 	}
 
-	buildLargeBytes, err := proto.Marshal(buildLarge)
-	if err != nil {
-		return errors.Annotate(err, "failed to marshal buildLarge").Err()
+	compressed, err := compressLargeFields(buildID, buildLarge, topic)
+	if buildID == 789 {
+		fmt.Println("789 build large", len(compressed), maxLargeBytesSize)
 	}
-	var compressed []byte
-	// If topic is nil or empty, it gets Compression_ZLIB.
-	switch topic.GetCompression() {
-	case pb.Compression_ZLIB:
-		compressed, err = compression.ZlibCompress(buildLargeBytes)
-	case pb.Compression_ZSTD:
-		compressed = make([]byte, 0, len(buildLargeBytes)/2) // hope for at least 2x compression
-		compressed = compression.ZstdCompress(buildLargeBytes, compressed)
-	default:
-		return tq.Fatal.Apply(errors.Reason("unsupported compression method %s", topic.GetCompression().String()).Err())
-	}
-	if err != nil {
-		return errors.Annotate(err, "failed to compress large fields for %d", buildID).Err()
+	largeFieldsDropped := false
+	if len(compressed) > maxLargeBytesSize {
+		// large fields are too big, drop them.
+		compressed, err = compressLargeFields(buildID, &pb.Build{}, topic)
+		largeFieldsDropped = true
 	}
 
 	bldV2 := &pb.BuildsV2PubSub{
-		Build:            p,
-		BuildLargeFields: compressed,
-		Compression:      topic.GetCompression(),
+		Build:                   p,
+		BuildLargeFields:        compressed,
+		Compression:             topic.GetCompression(),
+		BuildLargeFieldsDropped: largeFieldsDropped,
 	}
 
 	prj := b.Project // represent the project to make the pubsub call.
@@ -178,6 +177,28 @@ func PublishBuildsV2Notification(ctx context.Context, buildID int64, topic *pb.B
 			Payload: bldV2,
 		})
 	}
+}
+
+func compressLargeFields(buildID int64, buildLarge *pb.Build, topic *pb.BuildbucketCfg_Topic) ([]byte, error) {
+	buildLargeBytes, err := proto.Marshal(buildLarge)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to marshal buildLarge").Err()
+	}
+	var compressed []byte
+	// If topic is nil or empty, it gets Compression_ZLIB.
+	switch topic.GetCompression() {
+	case pb.Compression_ZLIB:
+		compressed, err = compression.ZlibCompress(buildLargeBytes)
+	case pb.Compression_ZSTD:
+		compressed = make([]byte, 0, len(buildLargeBytes)/2) // hope for at least 2x compression
+		compressed = compression.ZstdCompress(buildLargeBytes, compressed)
+	default:
+		return nil, tq.Fatal.Apply(errors.Reason("unsupported compression method %s", topic.GetCompression().String()).Err())
+	}
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to compress large fields for %d", buildID).Err()
+	}
+	return compressed, nil
 }
 
 // publishToExternalTopic publishes the given pubsub msg to the given topic
