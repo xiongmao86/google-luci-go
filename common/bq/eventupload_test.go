@@ -206,6 +206,26 @@ func TestSave(t *testing.T) {
 		}))
 	})
 
+	ftt.Run("non-existent enum", t, func(t *ftt.Test) {
+		r := &Row{
+			Message: &testdata.TestMessage{
+				Foo: 777, // I'm feeling lucky
+			},
+			InsertID: "testid",
+		}
+		row, id, err := r.Save()
+		assert.Loosely(t, err, should.BeNil)
+		assert.Loosely(t, id, should.Equal("testid"))
+		assert.Loosely(t, row, should.Resemble(map[string]bigquery.Value{
+			// only scalar proto fields
+			// because for them, proto3 does not distinguish empty and unset
+			// values.
+			"bq_type_override": int64(0),
+			"foo":              "X", // enums should be set to default
+			"name":             "",  // in proto3, empty string and unset are indistinguishable
+		}))
+	})
+
 	ftt.Run("repeated fields", t, func(t *ftt.Test) {
 		t.Run("empty message", func(t *ftt.Test) {
 			r := &Row{
