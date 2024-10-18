@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd35f16e_d353d7b3",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-18T17:28:29Z",
+      "side": 1,
+      "message": "nit: this can be cleaned up a little bit, while at it:\n\n```\nshadowed \u003d stringset.NewFromSlice(shadowed...).ToSortedSlice()\n...\nif !slices.Equal(toUpdate.Shadows, shadowed) {\n  ...\n}\n```\n\n(using https://pkg.go.dev/slices#Equal and relying on the property that `Shadows` is already stored sorted)",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 3
+      },
+      "revId": "cc9321f1fc6ec453b0609ff08625b08a90928d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
