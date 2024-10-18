@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec81a08_ccd8593a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-18T22:04:09Z",
+      "side": 1,
+      "message": "I\u0027m still fine with this CL, but it has a lot of `grpc.Dial -\u003e grpc.NewClient` fixes in it too.",
+      "revId": "8b1d2daee8595ca4c7109cb0c80fe9b05f2c1373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
