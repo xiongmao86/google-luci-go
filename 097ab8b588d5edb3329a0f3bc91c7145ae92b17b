@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5461654_91582a97",
+        "filename": "common/bq/eventupload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2024-10-18T21:10:07Z",
+      "side": 1,
+      "message": "According to the proto3 spec, the first value must be `0`. Conventionally, it also means `unspecified`, but this is not guaranteed.\n\ngo/proto3#enum-default",
+      "fixSuggestions": [
+        {
+          "fixId": "c013f1ec_03f2684e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "common/bq/eventupload.go",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "\t\t// If the enum doesn\u0027t exist, use the default value.\n\t\t// This can happen if the enum is defined in a different proto file.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "097ab8b588d5edb3329a0f3bc91c7145ae92b17b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
