@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "524556e9c006aa87ac0540b06651cb594cc282d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04f34ff_b7b42469",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-18T23:57:39Z",
+      "side": 1,
+      "message": "maybe it is better for the receiving side to blow up trying to unzip an empty buffer, instead of successfully unzipping a proto and seeing nothing inside and misinterpreting that as \"no properties were emitted\"?\n\nThis is a breaking protocol change. Clients **will** need to add handling for BuildLargeFieldsDropped somehow if they care.",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 68
+      },
+      "revId": "524556e9c006aa87ac0540b06651cb594cc282d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61dd96e6_64f294f7",
+        "filename": "buildbucket/appengine/tasks/notification_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-18T23:57:39Z",
+      "side": 1,
+      "message": "This potentially makes tests more flaky, since this affects all tests in the process (and they run in parallel). Can this be an argument of PublishBuildsV2Notification instead?",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 25
+      },
+      "revId": "524556e9c006aa87ac0540b06651cb594cc282d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
