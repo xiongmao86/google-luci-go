@@ -111,7 +111,10 @@ require (
 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.5.1
 	google.golang.org/protobuf v1.35.1
 	gopkg.in/yaml.v2 v2.4.0
+	honnef.co/go/tools v0.1.3
 )
+
+require github.com/BurntSushi/toml v0.3.1 // indirect
 
 require (
 	cel.dev/expr v0.16.1 // indirect
