@@ -16,6 +16,42 @@
       "message": "I\u0027m still fine with this CL, but it has a lot of `grpc.Dial -\u003e grpc.NewClient` fixes in it too.",
       "revId": "8b1d2daee8595ca4c7109cb0c80fe9b05f2c1373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41034d3_0ca9b142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-19T21:43:39Z",
+      "side": 1,
+      "message": "These were rebase artifacts in gerrit - take a look at the current patchset.",
+      "parentUuid": "5ec81a08_ccd8593a",
+      "revId": "8b1d2daee8595ca4c7109cb0c80fe9b05f2c1373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a524ee22_14aeca72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-19T21:43:39Z",
+      "side": 1,
+      "message": "This is a rebase artifact - take another look",
+      "parentUuid": "5ec81a08_ccd8593a",
+      "revId": "8b1d2daee8595ca4c7109cb0c80fe9b05f2c1373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
