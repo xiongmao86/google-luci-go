@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfbe393_671ca5d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T23:50:47Z",
+      "side": 1,
+      "message": "I think we should reuse/finish already existing golanglint-ci stuff (which is a bundle of a linters) instead of adding a new check.\n\nSee \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/scripts/golangci/\nhttps://golangci-lint.run/usage/configuration/#config-file\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/scripts/regen_golangci_config.py\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS#141\n\nIt runs on CI, I don\u0027t know if it runs in PRESUBMIT.py (I don\u0027t think it does). On CI it is e.g. https://ci.chromium.org/ui/p/infra/builders/try/luci-go-lint",
+      "revId": "f5eb036ae20e2c69777e95b6334dfdf122259f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
