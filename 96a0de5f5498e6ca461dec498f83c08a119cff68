@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277d8d47_e3ff667a",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-19T21:25:36Z",
+      "side": 1,
+      "message": "I think this should go in the block below? I don\u0027t remember why `go mod` does this, but you can move it and run tidy to clean it up.",
+      "revId": "96a0de5f5498e6ca461dec498f83c08a119cff68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
