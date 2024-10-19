@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c11c14_8051ecbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-19T00:48:05Z",
+      "side": 1,
+      "message": "Theoretically we should communicate that this change is happening before deploying it. In particular, whoever gets pubsub notifications about giant builds now should expect them to come with this new flag set.",
+      "revId": "b5564e88aa000ffb0d9c5a1e7b678f90f071cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
