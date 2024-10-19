@@ -2317,9 +2317,9 @@ var testCases = []testCase{
 		plsErr: `unsupported option "wrong" for proto.Message "Wrong"`,
 	},
 	{
-		desc:   "protos: slice not supported, use repeated instead",
-		src:    &struct{ Slice []*testprotos.Msg }{Slice: []*testprotos.Msg{{Str: "skipped"}}},
-		plsErr: `repeated protobuf fields like "Slice" are not supported`,
+		desc: "protos: slice not supported, use repeated instead",
+		src:  &struct{ Slice []*testprotos.Msg }{Slice: []*testprotos.Msg{{Str: "aaaa"}}},
+		want: &struct{ Slice []*testprotos.Msg }{Slice: []*testprotos.Msg{{Str: "aaaa"}}},
 	},
 	{
 		desc: "protos: embed struct with protos",

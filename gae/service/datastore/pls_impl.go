@@ -868,9 +868,7 @@ func getStructCodecLocked(t reflect.Type) (c *structCodec) {
 
 		// A slice of protobuf messages.
 		case ft.Kind() == reflect.Slice && ft.Elem().Implements(typeofProtoMessage):
-			// TODO(vadimsh): Should we support them? It almost works.
-			c.problem = me("repeated protobuf fields like %q are not supported", f.Name)
-			return
+			panic("aaaa")
 
 		// Something unrecognized we can't recurse into.
 		case ft.Kind() == reflect.Interface:
