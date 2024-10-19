@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c30733a_d18e1a9d",
+        "filename": "common/errors/multierror.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-19T06:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bfc68a_d2092f53",
+      "revId": "1ff9092e7d9b1beb230b169042bda30253ef203d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd34f5ca_32c08514",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-19T06:31:10Z",
       "side": 1,
       "message": "This is important change #2.",
+      "revId": "1ff9092e7d9b1beb230b169042bda30253ef203d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f30e83_1b25ad2d",
+        "filename": "common/testing/typed/diff.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-19T06:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd34f5ca_32c08514",
       "revId": "1ff9092e7d9b1beb230b169042bda30253ef203d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
