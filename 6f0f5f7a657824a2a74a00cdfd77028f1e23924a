@@ -16,6 +16,23 @@
       "message": "This CL is updated to let the simluator pick the port.  PTAL.",
       "revId": "6f0f5f7a657824a2a74a00cdfd77028f1e23924a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd30be2_bb91d4a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:45:28Z",
+      "side": 1,
+      "message": "I believe that vadim fixed this in a different CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5908632",
+      "revId": "6f0f5f7a657824a2a74a00cdfd77028f1e23924a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
