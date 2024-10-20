@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8f611e_35ea1c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:11:21Z",
+      "side": 1,
+      "message": "FYI, `downloadInputs` unfortunately sent `opts.BaseBuild` directly to the output channel while still mutating it. This is different from the merge-build outputs which ensure it only sends read-only data through the pipe.\n\nI believe that the intrinsic mutexes of goconvey (e.g. in So, Convey, etc.) were enough to mask this from the go race detector before :/.",
+      "revId": "f62b21982996efebe72ffc1d55cfe2603e0153e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
