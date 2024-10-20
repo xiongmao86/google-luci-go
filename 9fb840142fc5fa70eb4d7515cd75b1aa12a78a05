@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049399b6_b764089f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:29:54Z",
+      "side": 1,
+      "message": "🤕",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "9fb840142fc5fa70eb4d7515cd75b1aa12a78a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90ea3c9_89fea42d",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:29:54Z",
+      "side": 1,
+      "message": "I would add a comment here indicating that grpcRoot MUST happen first, just in case some future spelunker rearranges this.",
+      "revId": "9fb840142fc5fa70eb4d7515cd75b1aa12a78a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4814a092_f4646b0d",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:29:54Z",
+      "side": 1,
+      "message": "this smells pretty weird... why not have the health check body just look at the user agent directly?\n\nedit: I looked at other uses in this file - could you add a comment to this field like:\n\n```suggestion\n\t// true if this is a health check request.\n\t//\n\t// This is used to skip logging/sampling, etc. for this request to\n\t// keep health checks be as light-weight as possible, and to prevent\n\t// them from stealing sampling quota.\n\t//\n\t// This is true when the request is for one of the hard-coded health\n\t// check endpoints AND the user-agent matches a known health check\n\t// bot ID pattern.\n\thealthCheck bool\n```",
+      "revId": "9fb840142fc5fa70eb4d7515cd75b1aa12a78a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755c95c0_a0e78b39",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-20T04:29:54Z",
+      "side": 1,
+      "message": "possibly worth `var _ stats.Handler \u003d grpcRoot{}`?",
+      "revId": "9fb840142fc5fa70eb4d7515cd75b1aa12a78a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
