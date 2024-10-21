@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dd142c_05c98fdb",
+        "filename": "staticcheck.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-21T22:43:33Z",
+      "side": 1,
+      "message": "I\u0027d like to get some more context about how it works now.\n\n`common/testing/staticcheck.conf` doesn\u0027t have almost all of the disables included in the top level `staticcheck.conf`, and the highlighted comment claims that this turns off all the tests that are currently failing. How is the LUCI tree green with the short list of disables?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 76
+      },
+      "revId": "c730c0653f881dc7b7f815626dc40ae6fda76560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
