@@ -22,6 +22,30 @@
       },
       "revId": "c730c0653f881dc7b7f815626dc40ae6fda76560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed2852a_11ed40f2",
+        "filename": "staticcheck.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-21T22:53:18Z",
+      "side": 1,
+      "message": "As of right now, staticcheck-cleanliness is not enforced by the presubmits (although I am working on changing that, see the Goose Squad for details).\n\nI committed this change when Robbie and I were working on developing the `common/testing` area. In my experience, `staticcheck` is very high signal, so I wanted to make sure that the new code was `staticcheck`-clean. \n\nHowever, I now think that having a single file that governs the whole LUCI tree is the best way to go. And having a single config file reduces complexity, and LUCI has a pretty good culture of tidying up its own code, so I think this move makes sense.",
+      "parentUuid": "49dd142c_05c98fdb",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 76
+      },
+      "revId": "c730c0653f881dc7b7f815626dc40ae6fda76560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
