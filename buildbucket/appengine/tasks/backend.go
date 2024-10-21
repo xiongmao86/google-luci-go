@@ -341,7 +341,7 @@ func CreateBackendTask(ctx context.Context, buildID int64, requestID string, deq
 
 	var backendCfg *pb.BackendSetting
 	for _, backend := range globalCfg.GetBackends() {
-		if backend.Target == infra.Proto.Backend.Task.Id.Target {
+		if backend.Target == infra.Proto.GetBackend().GetTask().GetId().GetTarget() {
 			backendCfg = backend
 		}
 	}
