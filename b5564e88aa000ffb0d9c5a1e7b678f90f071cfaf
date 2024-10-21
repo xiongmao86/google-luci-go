@@ -16,6 +16,24 @@
       "message": "Theoretically we should communicate that this change is happening before deploying it. In particular, whoever gets pubsub notifications about giant builds now should expect them to come with this new flag set.",
       "revId": "b5564e88aa000ffb0d9c5a1e7b678f90f071cfaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d763b86_f1810043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-21T17:18:33Z",
+      "side": 1,
+      "message": "I decide to split this CL into 2.\n\nPTAL https://crrev.com/c/5947254 for the proto and queue change. I\u0027ll land and deploy that first.\n\nAnd I\u0027ll hold this one until updating all known usage of large fields.",
+      "parentUuid": "85c11c14_8051ecbc",
+      "revId": "b5564e88aa000ffb0d9c5a1e7b678f90f071cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
