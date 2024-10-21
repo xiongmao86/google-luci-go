@@ -128,7 +128,7 @@ func TestServeContent(t *testing.T) {
 				casReader.Res = append(casReader.Res, &bytestream.ReadResponse{Data: d})
 				sum += len(d)
 			}
-			testutil.MustApply(ctx,
+			testutil.MustApply(ctx, t,
 				insert.Artifact("inv", parentID, artID, map[string]any{
 					"ContentType": "text/plain",
 					"Size":        sum,
@@ -137,7 +137,7 @@ func TestServeContent(t *testing.T) {
 			)
 		}
 
-		testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_FINALIZED, nil))
+		testutil.MustApply(ctx, t, insert.Invocation("inv", pb.Invocation_FINALIZED, nil))
 
 		t.Run(`Invalid resource name`, func(t *ftt.Test) {
 			res, _ := fetch(t, "https://results.usercontent.example.com/invocations/inv")
