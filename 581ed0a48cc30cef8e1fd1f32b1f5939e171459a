@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e731189_d7053f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-21T05:41:20Z",
+      "side": 1,
+      "message": "https://heidichan-dot-luci-milo-dev.appspot.com/ui/labs/auth/groups/",
+      "revId": "581ed0a48cc30cef8e1fd1f32b1f5939e171459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
