@@ -12,31 +12,54 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet';
 
 import { UiPage } from '@/common/constants/view';
 
-import { useProject, useSetProject, useSetSelectedPage } from './hooks';
+import {
+  useProject,
+  useSetCustomLayout,
+  useSetProject,
+  useSetSelectedPage,
+} from './hooks';
 
 export interface PageMetaProps {
   title: string;
   selectedPage?: UiPage;
   project?: string;
+  customLayout?: React.FC;
 }
 
 /**
  * Handles setting the sidebar selected item and title of the page.
  */
-export const PageMeta = ({ title, selectedPage, project }: PageMetaProps) => {
+export const PageMeta = ({
+  title,
+  selectedPage,
+  project,
+  customLayout,
+}: PageMetaProps) => {
   const setProject = useSetProject();
   const setSelectedPage = useSetSelectedPage();
   const currentProject = useProject();
 
+  const setCustomLayout = useSetCustomLayout();
+
   useEffect(() => {
     setSelectedPage(selectedPage);
     setProject(project || currentProject);
-  }, [setSelectedPage, selectedPage, project, setProject, currentProject]);
+  }, [currentProject, project, selectedPage, setProject, setSelectedPage]);
+
+  // Using LayoutEffect avoids the flicker of the old layout
+  useLayoutEffect(() => {
+    if (customLayout) {
+      setCustomLayout(customLayout);
+    }
+    return () => {
+      setCustomLayout(undefined);
+    };
+  }, [customLayout, setCustomLayout]);
 
   return (
     <Helmet titleTemplate="%s | LUCI" defaultTitle="LUCI">

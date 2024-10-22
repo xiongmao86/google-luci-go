@@ -21,6 +21,8 @@ interface PageMetaContextData {
   setSelectedPage: Dispatch<SetStateAction<UiPage | undefined>>;
   project?: string;
   setProject: Dispatch<SetStateAction<string | undefined>>;
+  customLayout: React.FC | undefined;
+  setCustomLayout: Dispatch<SetStateAction<React.FC | undefined>>;
 }
 
 export const PageMetaContext = createContext<PageMetaContextData | null>(null);
@@ -40,6 +42,9 @@ export const PageMetaProvider = ({
     initPage,
   );
   const [project, setProject] = useState<string | undefined>(initProject);
+
+  const [customLayout, setCustomLayout] = useState<React.FC>();
+
   return (
     <PageMetaContext.Provider
       value={{
@@ -47,6 +52,8 @@ export const PageMetaProvider = ({
         setSelectedPage,
         project,
         setProject,
+        customLayout,
+        setCustomLayout,
       }}
     >
       {children}
