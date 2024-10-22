@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc45763_de759b13",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-22T20:42:46Z",
+      "side": 1,
+      "message": "Oof - does there need to be an explicit signal somehow that the file is \u0027complete\u0027? like maybe keeping a piece of metadata on the object which says \u0027still streaming\u0027 that we can use to indicate that polling should continue?",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd19668_bc03c123",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-22T20:42:46Z",
+      "side": 1,
+      "message": "Can we consider exposing this as an `io.ReadCloser`, rather than having the user supply channels in ObjectStreamOptions? This would synchronize (data, error), and clearly express terminal errors.\n\nThis would also allow this to be \u0027pull based\u0027 rather than \u0027push based\u0027, which will allow the reader to be used with e.g. io.Copy, etc.\n\nI also think that NewObjectStream could probably just be Client.NewStreamingReader or similar?",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd27f16_414ecf20",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-22T20:42:46Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right to me - I think this needs to use I suspect that this should actually use NewRangeReader. Otherwise this will get very slow (quadratic)",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4309f9af_5c2e62a9",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-22T20:42:46Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right to me - I think this needs to use NewRangeReader to ensure that we only ever scan a given set of bytes once. As this is, I think it will end up pushing through the entire log from pos 0 on every `poll`.",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
