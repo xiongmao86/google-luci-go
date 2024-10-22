@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62301701_e0e09b81",
+        "filename": "common/proto/findings/findings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-22T18:12:22Z",
+      "side": 1,
+      "message": "WDYT of creating a wrapper message and refactoring this like follows?\n\n```\n// GerritFindings represents a list of code findings from\n// a given Gerrit CL patchset.\nmessage GerritFindings {\n    GerritChangeReference gerrit_change_ref \u003d 1;\n    repeated Finding findings \u003d 2;\n}\n\nmessage Finding {\n    string file_path \u003d 1;\n    Range range \u003d 2;\n    string message \u003d 3;\n    string severity_level \u003d 4;\n    repeated Fix fix \u003d 5;\n}\n\n```\n\nThis is basically to normalize out the Gerrit host/project/CL/patchset information from each of the Finding messages. I believe that a vast majority of Analyhzer runs emit more than one finding(s) or zero. By normalizing the Gerrit info out, it will likely result in the consumer-side business logic simplified, because Finding(s) can easily be grouped by CLs. It\u0027d also reduce space consumption in BQ, Spanner, RPC payload, and others. They may not make a dramatic difference, but it can possibly make 1-2% changes in the entire space consumption over years. WDYT?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "0b76843e181f90960498ed44e90c19f05660731a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
