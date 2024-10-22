@@ -12,6 +12,8 @@ queue:
 - name: backend-go-default
   target: default-go
   rate: 500/s
+  retry_parameters:
+    task_age_limit: 7d
 - name: swarming-build-create-go
   target: default-go
   rate: 500/s
