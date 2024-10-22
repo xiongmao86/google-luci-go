@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3b0d61_c828603f",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-10-22T07:49:34Z",
+      "side": 1,
+      "message": "\"Inside every stream there is a poll and a sleep...\"",
+      "revId": "b56f8aed66f3c642b918ab8823c5f7b3b2df3582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
