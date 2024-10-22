@@ -46,6 +46,30 @@
       },
       "revId": "c730c0653f881dc7b7f815626dc40ae6fda76560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ffaffa_d77144f2",
+        "filename": "staticcheck.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-22T18:14:30Z",
+      "side": 1,
+      "message": "SGTM; I think it may be still questionable how we want to enforce the staticcheck warnings/errors. That said, it\u0027s irrelevant to this CL, and this CL LGTM.",
+      "parentUuid": "aed2852a_11ed40f2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 76
+      },
+      "revId": "c730c0653f881dc7b7f815626dc40ae6fda76560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
