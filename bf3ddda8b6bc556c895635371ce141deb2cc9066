@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671ea41e_57277397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-22T20:55:41Z",
+      "side": 1,
+      "message": "PTAL\n\nI plan to stop deploying backend service at https://crrev.com/i/7770283.",
+      "revId": "bf3ddda8b6bc556c895635371ce141deb2cc9066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
