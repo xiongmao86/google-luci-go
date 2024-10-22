@@ -22,6 +22,30 @@
       },
       "revId": "0b76843e181f90960498ed44e90c19f05660731a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e877e8_638f6d7a",
+        "filename": "common/proto/findings/findings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-22T21:33:24Z",
+      "side": 1,
+      "message": "Good thinking! While I understand the space efficiency this alternative would bring, I would push back on the suggestion for the following reason.\n\n1. Model divergence from findings API findings model and AyeAye findings model. Both of them are findings centric instead of source location centric. While it\u0027s still easy to do the translation, it\u0027s adding a layer of complexity. Also, I don\u0027t think there is anywhere in the workflow where keyed by source location would simplify the logic.\n2. When a new source location is introduced, we will need to add a new wrapper field (e.g. Gitles Findings) which means we might need to extend the api signature of the findings module to be `findings.emit_findings(gerrit_findings\u003dNone, gitles_findings\u003dNone)` and that doesn\u0027t sounds sustainable in a long run to me.\n3. The efficiency gain is very limited because the only place that matters today is the content field in the test artifact. I believe we will store a compressed serialized findings protos which means those redundancy in source location will likely be reduced greatly.",
+      "parentUuid": "62301701_e0e09b81",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "0b76843e181f90960498ed44e90c19f05660731a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
