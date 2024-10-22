@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e46915e_c1b10743",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-22T00:27:00Z",
+      "side": 1,
+      "message": "Alternatively I could create a bb client via buildbucket.ClientFactory then call GetBuild RPC to get the large fields, so that all V2 messages can be handled in the same flow. \n\nLMK if you prefer that approach",
+      "fixSuggestions": [
+        {
+          "fixId": "f1ba1cda_4a5f281f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/buildbucket/listener/listener.go",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "\t\tif !isV2Msg || buildsV2Msg.BuildLargeFieldsDropped {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c79c02fdc7e0675b2f5c6ab1d00f3756ca4a522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
