@@ -22,6 +22,30 @@
       },
       "revId": "107e45a9dbfec7442d16cbde365804b18c74c4eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbc3cf6_1b124745",
+        "filename": "buildbucket/appengine/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-22T22:26:03Z",
+      "side": 0,
+      "message": "I don\u0027t think python code serves anything meaningful any more. But yeah I think it\u0027s safer to use default for now.",
+      "parentUuid": "84d8c00d_d50979b8",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "107e45a9dbfec7442d16cbde365804b18c74c4eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
