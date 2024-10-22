@@ -22,6 +22,8 @@ import {
   Sticky,
 } from '@/generic_libs/components/queued_sticky';
 
+import { useCustomLayout } from '../components/page_meta';
+
 import { AppBar } from './app_bar';
 import { CookieConsentBar } from './cookie_consent_bar';
 import { PrivacyFooter } from './privacy_footer';
@@ -44,6 +46,11 @@ export const BaseLayout = () => {
   const [sidebarOpen = true, setSidebarOpen] = useLocalStorage<boolean>(
     SIDE_BAR_OPEN_CACHE_KEY,
   );
+
+  const CustomLayout = useCustomLayout();
+  if (CustomLayout) {
+    return CustomLayout;
+  }
 
   return (
     <ScrollingBase>

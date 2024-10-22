@@ -36,6 +36,16 @@ export function useProject() {
   return context.project;
 }
 
+export function useCustomLayout() {
+  const context = useContext(PageMetaContext);
+
+  if (!context) {
+    throw new Error('useCustomLayout can only be used in a PageMetaContext');
+  }
+
+  return context.customLayout;
+}
+
 export function useSetSelectedPage() {
   const context = useContext(PageMetaContext);
 
@@ -54,4 +64,13 @@ export function useSetProject() {
   }
 
   return context.setProject;
+}
+
+export function useSetCustomLayout() {
+  const context = useContext(PageMetaContext);
+
+  if (!context) {
+    throw new Error('useSetCustomLayout can only be used in a PageMetaContext');
+  }
+  return context.setCustomLayout;
 }

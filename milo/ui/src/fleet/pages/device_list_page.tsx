@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { useEffect } from 'react';
+import { Link, Outlet } from 'react-router-dom';
 import { useOutletContext } from 'react-router-dom';
 
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
@@ -20,11 +21,32 @@ import { PageMeta } from '@/common/components/page_meta';
 import { GenFeedbackUrlArgs } from '@/common/tools/utils';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 
+const CustomLayout = () => {
+  return (
+    <div>
+      <header
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          gap: 20,
+          alignItems: 'center',
+          backgroundColor: 'coral',
+        }}
+      >
+        <Link to="/ui">Home</Link>
+        <p> my amazing header</p>
+      </header>
+      <Outlet />
+    </div>
+  );
+};
+
 export const DeviceListPage = () => {
   return (
     <>
-      <PageMeta title="Streamlined Fleet UI" />
+      <PageMeta title="Streamlined Fleet UI" customLayout={CustomLayout} />
       Hello world
+      <br />
     </>
   );
 };
