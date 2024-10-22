@@ -34,6 +34,24 @@
       ],
       "revId": "6c79c02fdc7e0675b2f5c6ab1d00f3756ca4a522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03a1dcb_4b2a3848",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-22T16:21:51Z",
+      "side": 1,
+      "message": "I think this is fine since I\u0027m expecting most of the builds won\u0027t go through this new flow and I don\u0027t want to deal with the version mismatch between the build from pubsub and the fresh build fetched via GetBuild RPC.",
+      "parentUuid": "7e46915e_c1b10743",
+      "revId": "6c79c02fdc7e0675b2f5c6ab1d00f3756ca4a522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
