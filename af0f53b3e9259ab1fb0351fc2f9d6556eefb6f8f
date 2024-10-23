@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3648530c_7f92d8d7",
+        "filename": "gce/appengine/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-10-23T16:20:33Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix gce/appengine/frontend` to fix this.\n\nPlease fix.",
+      "parentUuid": "b2683039_63e13989",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "af0f53b3e9259ab1fb0351fc2f9d6556eefb6f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8dca00_41b7e3f6",
+        "filename": "gce/appengine/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-10-23T16:20:33Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix gce/appengine/frontend` to fix this.\n\nPlease fix.",
+      "parentUuid": "1e2e5d25_9adbd8d1",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "af0f53b3e9259ab1fb0351fc2f9d6556eefb6f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
