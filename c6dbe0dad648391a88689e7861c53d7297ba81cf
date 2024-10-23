@@ -34,6 +34,24 @@
       "parentUuid": "b7436f41_0267e514",
       "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d91aaff_7d2e212e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T19:44:06Z",
+      "side": 1,
+      "message": "Also the `$$` should just be `$` in the above shell command. I run it in a makefile, which requires me to quote `$` as `$$`. Sorry.",
+      "parentUuid": "93703a67_d5675423",
+      "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
