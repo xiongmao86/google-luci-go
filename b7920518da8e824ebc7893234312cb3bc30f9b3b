@@ -210,6 +210,24 @@
       "message": "I think we will need to keep a buffer across polls, unless the writer guarantees that it will never write a version of the file broken in the middle of a line?",
       "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4e162f_23997afe",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-10-23T20:06:17Z",
+      "side": 1,
+      "message": "Actually if that happens we\u0027d lose a character because we are assuming a new line character on line 106. This expectation is document on line 40.\n\n```\nIt assumes the object always has complete lines.\n```",
+      "parentUuid": "3e55dcfc_ada1c152",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
