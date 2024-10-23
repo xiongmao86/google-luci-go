@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b320699_c6349560",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-23T22:40:03Z",
+      "side": 1,
+      "message": "As is, this will send all changes to the backend, including memberships/globs/subgroups, when the description is edited. I would hold off on this CL until we can get the field mask working.",
+      "revId": "df243d72d0a12739cd93ec49de6adc211e3a2e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48947084_0e1beb81",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-23T22:40:03Z",
+      "side": 1,
+      "message": "I think this should be renamed, because `resetForm` is misleading here. This is more a `disableInteraction`. `resetForm` sounds like the values will be reset to initial values and any user changes will be discarded.",
+      "revId": "df243d72d0a12739cd93ec49de6adc211e3a2e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b410e446_41e1f007",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-23T22:40:03Z",
+      "side": 1,
+      "message": "Would be good if this took in the field name as a parameter, as both `description` and `owners` are simple text fields that the user can hit `Enter` to submit, right?",
+      "revId": "df243d72d0a12739cd93ec49de6adc211e3a2e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
