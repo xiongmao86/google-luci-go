@@ -70,6 +70,30 @@
       },
       "revId": "0b76843e181f90960498ed44e90c19f05660731a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c04aea_6c14d6a5",
+        "filename": "common/proto/findings/findings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-10-23T03:16:56Z",
+      "side": 1,
+      "message": "\u003e Note that AnalyzerFinding.Location{} does not include the CL info.\n\nI think it\u0027s implicitly using the CL in the AnalyzerRequest.\n\n\u003e In short, I think normalizing out the CL info into the outer level would match closer to what I imagine how the pub-sub publishers and consumers would handle the data.\n\nThat might be true for pub/sub publisher and consumer. But I think in the long run, having data denormalized (without incurring huge amount of extra storage cost) would give us more flexibility. Normalizing out the CL info is making the assumption that how data is consumed (i.e. grouping by the CL patchset which I agree might be true for most of the cases). But what if we start to store the findings in the database and we need to serve queries like give me 10 findings for category X on cpp files. It might not be efficient if we store FindingResult as a single entity.\n\nThat said, this is just the model we will use on the wire currently. It doesn\u0027t necessarily mean we need to directly expose it in the API layer. We could design the API as follows\n\n```\ndef emit_finding(category, file, range, message, level\u003dINFO, fixes\u003dNone):\n  # location is derived from the context info in the build (i.e. build.Input.GerritChanges)\n  pass\n```",
+      "parentUuid": "7923e877_26b13e95",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "0b76843e181f90960498ed44e90c19f05660731a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
