@@ -228,6 +228,24 @@
       "parentUuid": "3e55dcfc_ada1c152",
       "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b327ee_61899bad",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2024-10-23T20:38:24Z",
+      "side": 1,
+      "message": "Posting from Chat: Confirmed that it will always be full lines.",
+      "parentUuid": "ef4e162f_23997afe",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
