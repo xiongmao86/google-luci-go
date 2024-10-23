@@ -52,6 +52,24 @@
       "parentUuid": "93703a67_d5675423",
       "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab993f6_aa94e4e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-10-23T19:50:39Z",
+      "side": 1,
+      "message": "Thanks for this information. For me the issue was the golangci-lint version. Upgrading it helped. But thanks also for that command. I will try it.",
+      "parentUuid": "4d91aaff_7d2e212e",
+      "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
