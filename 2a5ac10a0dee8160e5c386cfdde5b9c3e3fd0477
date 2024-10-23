@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "2a5ac10a0dee8160e5c386cfdde5b9c3e3fd0477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bd60fe_bdd4d422",
+        "filename": "buildbucket/appengine/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-23T22:15:25Z",
+      "side": 1,
+      "message": "This is the only line changed in this CL. The rest is the same as service-default-go.yaml",
+      "revId": "2a5ac10a0dee8160e5c386cfdde5b9c3e3fd0477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
