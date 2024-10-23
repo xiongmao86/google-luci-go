@@ -16,6 +16,24 @@
       "message": "Here is the script that I run at the base of the infra tree to fix everything, except for the `golden.gen.go` file which is quasi-intentionally formatted incorrectly.\n\n```\n( golangci-lint run --fix ./...; a\u003d\"$$?\"; git restore cmd/bqexport/test_data/golden.gen.go; exit \"$$a\" )\n```",
       "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93703a67_d5675423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T19:43:10Z",
+      "side": 1,
+      "message": "Also, and this is just my personal opinion, the developer experience around formatting issues in the import block reported by golangci-lint is not great, so we should just ignore them for the time being and periodically fix up the tree (like in the CL below).\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/5954588",
+      "parentUuid": "b7436f41_0267e514",
+      "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
