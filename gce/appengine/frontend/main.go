@@ -16,20 +16,27 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"net/http"
 
 	"google.golang.org/appengine"
 
 	gaeserver "go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
+	"go.chromium.org/luci/config/appengine/gaeconfig"
+	"go.chromium.org/luci/config/server/cfgmodule"
+	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/grpc/discovery"
 	"go.chromium.org/luci/grpc/grpcmon"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/signing"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/web/rpcexplorer"
 
+	cfgcommonpb "go.chromium.org/luci/common/proto/config"
 	server "go.chromium.org/luci/gce/api/config/v1"
 	"go.chromium.org/luci/gce/api/instances/v1"
 	"go.chromium.org/luci/gce/api/projects/v1"
@@ -51,6 +58,23 @@ func main() {
 	server.RegisterConfigurationServer(&api, rpc.NewConfigurationServer())
 	instances.RegisterInstancesServer(&api, rpc.NewInstancesServer())
 	projects.RegisterProjectsServer(&api, rpc.NewProjectsServer())
+	cfgcommonpb.RegisterConsumerServer(&api, &cfgmodule.ConsumerServer{
+		Rules: &validation.Rules,
+		GetConfigServiceAccountFn: func(ctx context.Context) (string, error) {
+			settings, err := gaeconfig.FetchCachedSettings(ctx)
+			switch {
+			case err != nil:
+				return "", err
+			case settings.ConfigServiceHost == "":
+				return "", errors.New("can not find config service host from settings")
+			}
+			info, err := signing.FetchServiceInfoFromLUCIService(ctx, "https://"+settings.ConfigServiceHost)
+			if err != nil {
+				return "", err
+			}
+			return info.ServiceAccountName, nil
+		},
+	})
 	discovery.Enable(&api)
 
 	r := router.New()
