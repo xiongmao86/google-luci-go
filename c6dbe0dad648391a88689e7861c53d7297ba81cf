@@ -70,6 +70,24 @@
       "parentUuid": "4d91aaff_7d2e212e",
       "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12745483_00da0822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T19:51:25Z",
+      "side": 1,
+      "message": "`( golangci-lint run --fix ./...; a\u003d\"$?\"; git restore cmd/bqexport/test_data/golden.gen.go; exit \"$a\" )`",
+      "parentUuid": "9ab993f6_aa94e4e6",
+      "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
