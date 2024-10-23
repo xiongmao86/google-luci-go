@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e76ba6_251db30e",
+        "filename": "client/cmd/gerrit/change.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2024-10-23T03:58:48Z",
+      "side": 1,
+      "message": "The anchor doesn\u0027t work on this link but it will soon: https://gerrit-review.googlesource.com/c/gerrit/+/440181.",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 95
+      },
+      "revId": "777e894b2d807bf0b46b0c74700a39aa5add6586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
