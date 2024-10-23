@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93b6452_00cc5055",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T20:01:41Z",
+      "side": 1,
+      "message": "I\u0027m still not convinced that this is the right reason to not hide EOF (specifically - it should be fine to interrupt the stream reader via a side channel \u0027done\u0027 and return EOF at that point). However it\u0027s the expectation that this code/client will only be used for a short time period so we can land and iterate if it turns out to be difficult to use.",
+      "parentUuid": "eb633c84_f206428b",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd27f16_414ecf20",
@@ -173,6 +191,23 @@
       "side": 1,
       "message": "Oh. Yep... it is 😄",
       "parentUuid": "6e69e9ad_4dd2e909",
+      "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e55dcfc_ada1c152",
+        "filename": "common/gcloud/gs/stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-23T20:01:41Z",
+      "side": 1,
+      "message": "I think we will need to keep a buffer across polls, unless the writer guarantees that it will never write a version of the file broken in the middle of a line?",
       "revId": "b7920518da8e824ebc7893234312cb3bc30f9b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
