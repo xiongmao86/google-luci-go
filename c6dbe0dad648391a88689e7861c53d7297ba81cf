@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7436f41_0267e514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-23T19:41:29Z",
+      "side": 1,
+      "message": "Here is the script that I run at the base of the infra tree to fix everything, except for the `golden.gen.go` file which is quasi-intentionally formatted incorrectly.\n\n```\n( golangci-lint run --fix ./...; a\u003d\"$$?\"; git restore cmd/bqexport/test_data/golden.gen.go; exit \"$$a\" )\n```",
+      "revId": "c6dbe0dad648391a88689e7861c53d7297ba81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
