@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77fcb9c_8e0ebf34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-24T18:05:33Z",
+      "side": 1,
+      "message": "PTAL\n\nI decided to migrate traffic in stages: cron -\u003e queue -\u003e dispatch.",
+      "revId": "84a8e7e3c7c0f74eaff2be89ce5d628b780bbf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a20ad4_91f33278",
+        "filename": "buildbucket/appengine/frontend/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-10-24T18:05:33Z",
+      "side": 1,
+      "message": "Also migrate this so tq-sweep related jobs/tasks all happen in `default`.",
+      "revId": "84a8e7e3c7c0f74eaff2be89ce5d628b780bbf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
