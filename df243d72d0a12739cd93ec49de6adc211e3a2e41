@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7785518_7ecaa964",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-24T03:00:04Z",
+      "side": 1,
+      "message": "I realized this function kind of repeats read-only, so combined it to be one function.",
+      "parentUuid": "48947084_0e1beb81",
+      "revId": "df243d72d0a12739cd93ec49de6adc211e3a2e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b410e446_41e1f007",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-23T22:40:03Z",
       "side": 1,
       "message": "Would be good if this took in the field name as a parameter, as both `description` and `owners` are simple text fields that the user can hit `Enter` to submit, right?",
+      "revId": "df243d72d0a12739cd93ec49de6adc211e3a2e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9167a880_5135ead4",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-24T03:00:04Z",
+      "side": 1,
+      "message": "Done, will set the function for owners in follow up CL when handling owners update",
+      "parentUuid": "b410e446_41e1f007",
       "revId": "df243d72d0a12739cd93ec49de6adc211e3a2e41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
