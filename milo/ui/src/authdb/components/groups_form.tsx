@@ -102,9 +102,8 @@ export function GroupsForm({name}: GroupsFormProps) {
   const [isExternal, setIsExternal] = useState<boolean>();
   const [successEditedGroup, setSuccessEditedGroup] = useState<boolean>();
   const [errorMessage, setErrorMessage] = useState<string>();
-  const [disableSubmit, setDisableSubmit] = useState<boolean>();
+  const [isUpdating, setIsUpdating] = useState<boolean>();
   const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>();
-  const [changedState, setChangedState] = useState<boolean>();
   const membersRef = createRef<FormListElement>();
   const subgroupsRef = createRef<FormListElement>();
   const globsRef = createRef<FormListElement>();
@@ -127,7 +126,7 @@ export function GroupsForm({name}: GroupsFormProps) {
       setErrorMessage('Error editing group');
     },
     onSettled: () => {
-      setDisableSubmit(false);
+      setIsUpdating(false);
     }
   })
 
@@ -147,7 +146,6 @@ export function GroupsForm({name}: GroupsFormProps) {
   const {
     isLoading,
     isError,
-    isFetched,
     data: response,
     error
   } = useQuery({
@@ -164,40 +162,27 @@ export function GroupsForm({name}: GroupsFormProps) {
     setOwnersMode(false);
     setErrorMessage("");
     setSuccessEditedGroup(false);
+    membersRef.current?.setReadonly();
+    globsRef.current?.setReadonly();
+    subgroupsRef.current?.setReadonly();
   }
+
   const changeDescriptionMode = () => {
-    setDescriptionMode(!descriptionMode);
+    if (descriptionMode) {
+      updateDescription();
+    } else {
+      setDescriptionMode(!descriptionMode);
+    }
   }
 
   useEffect(() => {
-    if (descriptionMode) {
-      addDescriptionEventListener();
-    }
     if (ownersMode) {
       addOwnersEventListener();
-    }
-    // When user presses enter or confirms the changes in description, we check for edited state.
-    if (isFetched) {
-      setChangedState(description != initialDescription || owners != initialOwners);
     }
   }, [descriptionMode, ownersMode]);
 
   const changeOwnersMode = () => {
     setOwnersMode(!ownersMode);
-  }
-
-  useEffect(() => {
-  }, [description]);
-
-  const addDescriptionEventListener = () => {
-    const descriptionTextfield = document.getElementById('descriptionTextfield');
-    if (descriptionTextfield) {
-      descriptionTextfield.addEventListener('keydown', (e) => {
-        if (e.key == 'Enter') {
-          setDescriptionMode(false);
-        };
-      });
-    }
   }
 
   const addOwnersEventListener = () => {
@@ -211,27 +196,13 @@ export function GroupsForm({name}: GroupsFormProps) {
     }
   }
 
-  const resetForm = () => {
+  const updateDescription = () => {
+    submitForm();
     setDescriptionMode(false);
-    setOwnersMode(false);
-    setChangedState(false);
-    membersRef.current?.setReadonly();
-    globsRef.current?.setReadonly();
-    subgroupsRef.current?.setReadonly();
-  }
-
-  const resetFormValues = () => {
-    setDescription(initialDescription);
-    setOwners(initialOwners);
-    membersRef.current?.changeItems(members);
-    globsRef.current?.changeItems(response?.globs as string[]);
-    subgroupsRef.current?.changeItems(response?.nested as string[]);
-    resetForm();
   }
 
   const submitForm = () => {
-    setDisableSubmit(true);
-    resetForm();
+    setIsUpdating(true);
     setReadonlyMode();
     const editedMembers = addPrefixToItems('user', membersRef.current?.getItems()!);
     const editedSubgroups = subgroupsRef.current?.getItems();
@@ -246,6 +217,12 @@ export function GroupsForm({name}: GroupsFormProps) {
       "globs": editedGlobs,
     });
     updateMutation.mutate({ 'group': editedGroup, updateMask: undefined });
+  }
+
+  const checkKeyPress = (keyPressed: string, textfieldName: string) => {
+    if (keyPressed === 'Enter' && textfieldName === 'description') {
+      updateDescription();
+    }
   }
 
   const deleteGroup = () => {
@@ -320,7 +297,7 @@ export function GroupsForm({name}: GroupsFormProps) {
                   <TableRow>
                     <TableCell align='left' style={{ width: '95%' }} sx={{ pt: 0 }}>
                       {descriptionMode
-                        ? <TextField value={description} style={{ width: '100%', whiteSpace: 'pre-wrap' }} onChange={(e) => setDescription(e.target.value)} id='descriptionTextfield' data-testid='description-textfield'></TextField>
+                        ? <TextField value={description} style={{ width: '100%', whiteSpace: 'pre-wrap' }} onChange={(e) => setDescription(e.target.value)} onKeyDown={(e) => checkKeyPress(e.key, 'description')} id='descriptionTextfield' data-testid='description-textfield'></TextField>
                         : <Typography variant="body2" style={{ width: '100%' }}> {description} </Typography>
                       }
                     </TableCell>
@@ -371,29 +348,21 @@ export function GroupsForm({name}: GroupsFormProps) {
                   }
                   <GroupsFormList name='Globs' initialValues={globs} ref={globsRef}/>
                   <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef}/>
-                  {(changedState && !successEditedGroup) &&
-                    <>
-                      <Typography variant="subtitle1" sx={{ pl: 1.5 }}> You have unsaved changes! </Typography>
-                      <Button variant="contained" color="error" disableElevation style={{ width: '15%' }} sx={{ mt: 1.5, ml: 1.5 }} onClick={resetFormValues} data-testid='reset-button'>
-                        Reset Form
-                      </Button>
-                    </>
-                  }
-                  <div style={{ display: 'flex', flexDirection: 'row-reverse' }}>
-                    <Button variant="contained" disableElevation style={{ width: '170px' }} sx={{ mt: 1.5, ml: 1.5 }} onClick={submitForm} data-testid='submit-button' disabled={disableSubmit || !changedState}>
-                      Update Group
-                    </Button>
-                    <Button variant="contained" color="error" disableElevation style={{ width: '170px' }} sx={{ mt: 1.5, ml: 1.5 }} onClick={() => setOpenDeleteDialog(true)} data-testid='delete-button'>
-                      Delete Group
-                    </Button>
-                  </div>
-                  <div style={{ padding: '5px' }}>
+                  <div>
                     {successEditedGroup &&
                       <Alert severity="success">Group updated</Alert>
                     }
                     {errorMessage &&
                       <Alert severity="error">{errorMessage}</Alert>
                     }
+                  </div>
+                  {isUpdating &&
+                    <CircularProgress></CircularProgress>
+                  }
+                  <div style={{ display: 'flex', flexDirection: 'row-reverse' }}>
+                    <Button variant="contained" color="error" disableElevation style={{ width: '170px' }} sx={{ mt: 1.5, ml: 1.5 }} onClick={() => setOpenDeleteDialog(true)} data-testid='delete-button'>
+                      Delete Group
+                    </Button>
                   </div>
                 </>
                 :
