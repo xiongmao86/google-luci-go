@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed57ca8_d826004d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-25T18:40:32Z",
+      "side": 1,
+      "message": "LGTM, excited to see this change! Of course, you\u0027ll need to wait for review from mdraz@ before this can be finailzed but from my PoV if it looks good to him, it LGTM.",
+      "revId": "505d8f92c5a2641d241894bd9b602fa93e395ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d101d647_193c15a1",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-25T18:40:32Z",
+      "side": 1,
+      "message": "Nit: This change to add a space feels a bit random - is this based on any specific style guidance?\n\nI noticed that the other \u003clink\u003e tags in Milo don\u0027t have a space at the end, so I lean towards keeping the existing tags as is rather than changing formatting, but I\u0027d be curious if there\u0027s a motivation to adjust formatting.",
+      "range": {
+        "startLine": 54,
+        "startChar": 78,
+        "endLine": 54,
+        "endChar": 79
+      },
+      "revId": "505d8f92c5a2641d241894bd9b602fa93e395ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
