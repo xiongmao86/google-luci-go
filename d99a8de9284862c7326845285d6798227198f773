@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23236237_e6cd748a",
+        "filename": "gae/impl/cloud/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-25T19:23:32Z",
+      "side": 1,
+      "message": "It is super sketchy there... It essentially does double-checked locking and it would work correctly only if there are no memory reordering here https://github.com/googleapis/google-cloud-go/blob/main/datastore/transaction.go#L279 (it writes this stuff under the lock, but reads are happening **outside** the lock, I think it is theoretically possible for readers to see transactionStateInProgress before they see t.id set). I invite you to read that code and make your own conclusion, https://github.com/googleapis/google-cloud-go/blob/main/datastore/transaction.go#L561 :) \n\nI\u0027m actually considering just adding back a lock from our side... It\u0027ll be fine....",
+      "range": {
+        "startLine": 696,
+        "startChar": 11,
+        "endLine": 696,
+        "endChar": 49
+      },
+      "revId": "d99a8de9284862c7326845285d6798227198f773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
