@@ -76,7 +76,7 @@ func (bds *boundDatastore) RunInTransaction(fn func(context.Context) error, opts
 		return errors.New("nested transactions are not supported")
 	}
 
-	var txOpts []datastore.TransactionOption
+	txOpts := []datastore.TransactionOption{datastore.BeginLater}
 	if opts != nil {
 		if opts.ReadOnly {
 			txOpts = append(txOpts, datastore.ReadOnly)
@@ -692,9 +692,10 @@ type transactionWrapper struct {
 }
 
 func (tw *transactionWrapper) GetMulti(keys []*datastore.Key, dst any) (err error) {
-	// We don't acquire a lock here because as of 2021 Q1 Transaction.GetMulti
-	// only reads the Transaction.id field, and doesn't make any mutations to the
-	// *Transaction state at all.
+	// Transaction.GetMulti initializes Transaction ID lazily on the first read,
+	// but it has its own synchronization internally to make sure only the first
+	// read does that. Thus we don't need any extra locking (in fact, adding it
+	// would serialize otherwise concurrent reads).
 	return tw.tx.GetMulti(keys, dst)
 }
 
