@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc3c8a4_821cb89a",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-25T23:43:33Z",
+      "side": 0,
+      "message": "so good",
+      "revId": "54b06436bc7ee3eed4c3019866c0933d99bc7367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
