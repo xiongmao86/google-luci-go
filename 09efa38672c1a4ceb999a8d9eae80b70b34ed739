@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb91877_f8f98d06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-25T17:25:42Z",
+      "side": 1,
+      "message": "Was infra_internal migrated as well (I see it isn\u0027t, but I haven\u0027t looked at in-flight CLs)?",
+      "revId": "09efa38672c1a4ceb999a8d9eae80b70b34ed739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
