@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae08fae_98169cd4",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-27T23:09:49Z",
+      "side": 1,
+      "message": "`refetch` is not declared until later. I would move the `useImperativeHandle` block to after the `useQuery` block.\n\nTBH I\u0027m surprised the linter didn\u0027t flag a  use-before-declaration error of some kind.",
+      "revId": "46be028ed87ee2d454416ade912f7e1e20d07f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d053ab96_03ac1453",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-27T23:09:49Z",
+      "side": 1,
+      "message": "Maybe `refetchGroups` to distinguish this from the groups list imperative handle.",
+      "revId": "46be028ed87ee2d454416ade912f7e1e20d07f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
