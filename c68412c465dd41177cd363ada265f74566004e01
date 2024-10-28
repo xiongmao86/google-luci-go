@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "c68412c465dd41177cd363ada265f74566004e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e0f772_e0224212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-28T17:52:52Z",
+      "side": 1,
+      "message": "Need to replace it with app.yaml in https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/build/gae/buildbucket-go.yaml#10",
+      "revId": "c68412c465dd41177cd363ada265f74566004e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
