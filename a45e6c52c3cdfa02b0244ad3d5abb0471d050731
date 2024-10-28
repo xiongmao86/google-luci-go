@@ -70,6 +70,30 @@
       },
       "revId": "a45e6c52c3cdfa02b0244ad3d5abb0471d050731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e494948_dd90f759",
+        "filename": "luciexe/host/host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-28T18:23:30Z",
+      "side": 1,
+      "message": "Ohhhh, got it.",
+      "parentUuid": "60abae24_b4968ca3",
+      "range": {
+        "startLine": 114,
+        "startChar": 45,
+        "endLine": 114,
+        "endChar": 69
+      },
+      "revId": "a45e6c52c3cdfa02b0244ad3d5abb0471d050731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
