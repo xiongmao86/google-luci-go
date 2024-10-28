@@ -28,6 +28,8 @@ import { useMutation } from '@tanstack/react-query';
 import { AuthGroup, CreateGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { addPrefixToItems, isGlob, nameRe, isMember, isSubgroup } from '@/authdb/common/helpers';
+import { useNavigate } from 'react-router-dom';
+import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 
 const theme = createTheme({
   typography: {
@@ -55,7 +57,12 @@ const theme = createTheme({
   },
 });
 
-export function GroupsFormNew() {
+interface GroupsFormNewProps {
+  onCreate: () => void;
+}
+
+export function GroupsFormNew({onCreate}: GroupsFormNewProps) {
+  const navigate = useNavigate();
   const [name, setName] = useState<string>('');
   const [nameErrorMessage, setNameErrorMessage] = useState<string>('');
   const [description, setDescription] = useState<string>('');
@@ -70,15 +77,17 @@ export function GroupsFormNew() {
   const [subgroupsErrorMessage, setSubgroupsErrorMessage] = useState<string>('');
   const [successCreatedGroup, setSuccessCreatedGroup] = useState<boolean>();
   const [errorMessage, setErrorMessage] = useState<string>();
-
+  
   const client = useAuthServiceClient();
   const createMutation = useMutation({
     mutationFn: (request: CreateGroupRequest) => {
       return client.CreateGroup(request);
     },
-    onSuccess: () => {
+    onSuccess: (response) => {
       setErrorMessage('');
       setSuccessCreatedGroup(true);
+      onCreate();
+      navigate(getURLPathFromAuthGroup(response.name), { replace: true });
     },
     onError: () => {
       setSuccessCreatedGroup(false);
@@ -89,18 +98,22 @@ export function GroupsFormNew() {
   })
 
   const createGroup = () => {
+    let hasError = false;
     if (!nameRe.test(name)) {
       setNameErrorMessage('Invalid group name.');
+      hasError = true;
     } else {
       setNameErrorMessage('');
     }
     if (!description) {
       setDescriptionErrorMessage('Description is required.');
+      hasError = true;
     } else {
       setDescriptionErrorMessage('');
     }
     if (owners !== '' && !nameRe.test(owners)) {
       setOwnersErrorMessage('Invalid owners name. Must be a group.');
+      hasError = true;
     } else {
       setOwnersErrorMessage('');
     }
@@ -109,6 +122,7 @@ export function GroupsFormNew() {
     if (invalidMembers.length > 0) {
       let errorMessage = 'Invalid members: ' + invalidMembers.join(', ');
       setMembersErrorMessage(errorMessage);
+      hasError = true;
     } else {
       setMembersErrorMessage('');
     }
@@ -117,6 +131,7 @@ export function GroupsFormNew() {
     if (invalidGlobs.length > 0) {
       let errorMessage = 'Invalid globs: ' + invalidGlobs.join(', ');
       setGlobsErrorMessage(errorMessage);
+      hasError = true;
     } else {
       setGlobsErrorMessage('');
     }
@@ -125,10 +140,11 @@ export function GroupsFormNew() {
     if (invalidSubgroups.length > 0) {
       let errorMessage = 'Invalid subgroups: ' + invalidSubgroups.join(', ');
       setSubgroupsErrorMessage(errorMessage);
+      hasError = true;
     } else {
       setSubgroupsErrorMessage('');
     }
-    if (!nameErrorMessage && !descriptionErrorMessage && !ownersErrorMessage && !membersErrorMessage && !globsErrorMessage && !subgroupsErrorMessage) {
+    if (!hasError) {
       submitForm(membersArray, globsArray, subgroupsArray);
     }
   }
