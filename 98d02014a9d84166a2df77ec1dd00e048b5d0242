@@ -33,6 +33,24 @@
       "message": "I understand what you\u0027re doing here but can you add some context in the CL description as to what the end goal is or what problem you\u0027re solving. The bug linked is just a generic bug.",
       "revId": "98d02014a9d84166a2df77ec1dd00e048b5d0242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef304cd_5ad4d0fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-28T07:11:03Z",
+      "side": 1,
+      "message": "Updated description - this was just to match the existing legacy endpoints, nothing in particular.",
+      "parentUuid": "6d939c5d_371de3db",
+      "revId": "98d02014a9d84166a2df77ec1dd00e048b5d0242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
