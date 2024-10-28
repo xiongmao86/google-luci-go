@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60fe6f62_9fb41370",
+        "filename": "milo/ui/src/common/components/page_meta/page_meta.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-28T22:40:37Z",
+      "side": 1,
+      "message": "you need to replace this with `() \u003d\u003e customLayout`.\nOtherwise, `setCustomLayout` will treat `customLayout` as an updater, call it, and store the return value.\n\nThat\u0027s why `\u003cCustomLayout /\u003e` was giving you an error in the BaseLayout component.",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "6af9c7349d7f75b9cdb1be7c63277b66a6f226f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
