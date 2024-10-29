@@ -24,7 +24,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -38,7 +38,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -74,7 +74,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -92,7 +92,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -108,7 +108,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -126,7 +126,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -143,7 +143,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -160,7 +160,7 @@ describe('<GroupsFormNew />', () => {
     render(
       <FakeContextProvider>
         <List>
-            <GroupsFormNew/>
+            <GroupsFormNew onCreate={() => {}}/>
         </List>
       </FakeContextProvider>,
     );
@@ -179,7 +179,7 @@ describe('<GroupsFormNew />', () => {
     render(
         <FakeContextProvider>
           <List>
-              <GroupsFormNew/>
+              <GroupsFormNew onCreate={() => {}}/>
           </List>
         </FakeContextProvider>,
       );
@@ -196,7 +196,7 @@ describe('<GroupsFormNew />', () => {
     render(
         <FakeContextProvider>
           <List>
-              <GroupsFormNew/>
+              <GroupsFormNew onCreate={() => {}}/>
           </List>
         </FakeContextProvider>,
       );
