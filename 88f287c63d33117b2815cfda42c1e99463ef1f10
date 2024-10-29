@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed98880_5386b9aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-29T06:19:44Z",
+      "side": 1,
+      "message": "This will take away the ability to edit other fields, as the \"Submit\" button is removed. Perhaps you could chain CLs (so they stay simple to review) but hold off on merging until all the fields are editable?",
+      "revId": "88f287c63d33117b2815cfda42c1e99463ef1f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b884e53_06d008ad",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-29T06:19:44Z",
+      "side": 1,
+      "message": "Maybe swap these, to set the field to read only first, then submit the form.",
+      "revId": "88f287c63d33117b2815cfda42c1e99463ef1f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd02fc06_f828daf9",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-29T06:19:44Z",
+      "side": 1,
+      "message": "A very similar function will be needed for the owners field. Maybe add a mode callback. i.e.\n\n```\nconst checkFieldSubmit(keyPressed: string, field: string, setEditMode: (bool) \u003d\u003e void) \u003d\u003e {\n  if (keyPressed !\u003d \u0027Enter\u0027) {\n    return;\n  }\n  \n  setEditMode(false);\n  submitForm([field]);\n};\n\n...\n\n\u003cTextField ... onKeyDown\u003d{(e) \u003d\u003e checkFieldSubmit(e.key, \u0027description\u0027, setDescriptionMode)} ...\u003e\u003c/TextField\u003e\n    \n```\n\nThen you can use the same function for the owners field.",
+      "revId": "88f287c63d33117b2815cfda42c1e99463ef1f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
