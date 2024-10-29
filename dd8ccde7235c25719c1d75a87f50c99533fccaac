@@ -22,6 +22,30 @@
       },
       "revId": "dd8ccde7235c25719c1d75a87f50c99533fccaac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad732fe_b2069ded",
+        "filename": "gce/api/config/v1/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-10-29T22:15:32Z",
+      "side": 1,
+      "message": "Thanks, will change to prevent that as well.",
+      "parentUuid": "1f036db2_b0861dac",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "dd8ccde7235c25719c1d75a87f50c99533fccaac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
