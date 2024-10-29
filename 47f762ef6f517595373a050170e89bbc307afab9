@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f572e582_2b74ed09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-10-29T03:02:23Z",
+      "side": 1,
+      "message": "Fields are validated on change, see https://heidichan-dot-luci-milo-dev.appspot.com",
+      "revId": "47f762ef6f517595373a050170e89bbc307afab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
