@@ -53,7 +53,7 @@ func TestParseData(t *testing.T) {
 			json := `{"hostname": "buildbucket.example.com", ` +
 				`"build": {"id": "123456789", "other": "ignored"}}`
 			extracted, err := parseV1Data(context.Background(), []byte(json))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, extracted, should.Resemble(buildbucket.PubsubMessage{
 				Hostname: "buildbucket.example.com",
 				Build:    buildbucket.PubsubBuildMessage{ID: 123456789},
@@ -83,7 +83,7 @@ func TestExtractTopicProject(t *testing.T) {
 
 	ftt.Run("success", t, func(t *ftt.Test) {
 		prj, err := extractTopicProject("projects/my-project/topics/topic")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, prj, should.Equal("my-project"))
 	})
 }
@@ -98,20 +98,20 @@ func TestListener(t *testing.T) {
 		srv := pstest.NewServer()
 		defer srv.Close()
 		conn, err := grpc.NewClient(srv.Addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer conn.Close()
 		client, err := pubsub.NewClient(ctx, "testProj", option.WithGRPCConn(conn))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer client.Close()
 		topic, err := client.CreateTopic(ctx, "build-update")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		subConfig := pubsub.SubscriptionConfig{
 			Topic: topic,
 		}
 		sub, err := client.CreateSubscription(ctx, SubscriptionID, subConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tProj, err := extractTopicProject(subConfig.Topic.String())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tjNotifier := &testTryjobNotifier{}
 		tjUpdater := &testTryjobUpdater{}
 		l := &listener{
