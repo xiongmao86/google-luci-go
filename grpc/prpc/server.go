@@ -245,7 +245,8 @@ type Server struct {
 	// particular, AppEngine and Cloud Run (but only when using HTTP/1), have
 	// a 32MiB request size limit.
 	//
-	// If <= 0, DefaultMaxRequestSize will be used.
+	// If <= 0, DefaultMaxRequestSize will be used. Use math.MaxInt to completely
+	// disable the limit.
 	MaxRequestSize int
 
 	mu        sync.RWMutex
@@ -319,9 +320,9 @@ func (s *Server) InstallHandlers(r *router.Router, base router.MiddlewareChain) 
 }
 
 // maxRequestSize is a limit on the request size pre and post decompression.
-func (s *Server) maxRequestSize() int {
+func (s *Server) maxRequestSize() int64 {
 	if s.MaxRequestSize > 0 {
-		return s.MaxRequestSize
+		return int64(s.MaxRequestSize)
 	}
 	return DefaultMaxRequestSize
 }
@@ -339,7 +340,7 @@ func (s *Server) maxBytesReader(w http.ResponseWriter, r io.ReadCloser) io.ReadC
 	if _, replaced := r.(*reproducingReader); replaced {
 		return r
 	}
-	return http.MaxBytesReader(w, r, int64(s.maxRequestSize()))
+	return http.MaxBytesReader(w, r, s.maxRequestSize())
 }
 
 // handlePOST handles POST requests with pRPC messages.
