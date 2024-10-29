@@ -44,6 +44,24 @@
       ],
       "revId": "dc0490ccf753f5ccf30672dfcbafb24578f82f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d6efb9_7e50cd5f",
+        "filename": "grpc/prpc/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-29T02:36:22Z",
+      "side": 1,
+      "message": "Marking this question resolved because it does not in any way block this CL, but I am curious.",
+      "parentUuid": "d1c184a3_0b488f63",
+      "revId": "dc0490ccf753f5ccf30672dfcbafb24578f82f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
