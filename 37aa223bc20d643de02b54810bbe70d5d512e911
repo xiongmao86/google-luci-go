@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6011b57b_410ead32",
+        "filename": "grpc/prpc/decoding.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-29T21:19:15Z",
+      "side": 1,
+      "message": "because +1 trick below will cause an overflow",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
