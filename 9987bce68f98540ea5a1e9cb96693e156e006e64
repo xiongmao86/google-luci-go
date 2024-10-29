@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b69e339_0c7704bd",
+        "filename": "gce/api/config/v1/vm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-29T20:47:23Z",
+      "side": 0,
+      "message": "I don\u0027t see where this is happening. Is it actually rejected or just ignored?",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 33
+      },
+      "revId": "9987bce68f98540ea5a1e9cb96693e156e006e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
