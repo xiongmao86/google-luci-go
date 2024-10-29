@@ -314,7 +314,10 @@ func (s *Server) Start(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	prpc := &prpc.Server{}
+	prpc := &prpc.Server{
+		// The default 64 MiB is too small. Use 16 GiB, which is ~= unlimited.
+		MaxRequestSize: 16 * 1024 * 1024 * 1024,
+	}
 	prpc.InstallHandlers(routes, nil)
 	sinkpb.RegisterSinkServer(prpc, ss)
 
