@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import type { RouteObject } from 'react-router-dom';
+import { type RouteObject } from 'react-router-dom';
+
+import { FleetLayout } from '@/fleet/layouts/fleet_layout';
 
 // IMPORTANT:
 // When adding new routes, ensure that the path param does not contain PII.
@@ -233,6 +235,9 @@ export const routes: RouteObject[] = [
       {
         path: 'fleet',
         lazy: () => import('@/fleet/pages/device_list_page'),
+        handle: {
+          layout: FleetLayout,
+        },
       },
       {
         path: 'monitoring',
