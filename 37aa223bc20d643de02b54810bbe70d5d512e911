@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "29880e24_cf787762",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-29T21:25:47Z",
+      "side": 1,
+      "message": "I would actually do\n\n```\nvar MaxResponseSizeUnlimited \u003d math.MaxInt\n```\n\nand then document to use this token - I think this will be less ???? when reading code that sets MaxResponseSize to something.",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a24cbf_8b06db9f",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-29T21:25:47Z",
+      "side": 1,
+      "message": "wdyt `maxRespSize \u003e math.MaxInt32`? Though I suppose no one is going to ever add 128 bit architectures in our lifetime...",
+      "range": {
+        "startLine": 716,
+        "startChar": 40,
+        "endLine": 716,
+        "endChar": 68
+      },
+      "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6011b57b_410ead32",
@@ -20,6 +66,23 @@
         "endLine": 74,
         "endChar": 32
       },
+      "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61ee00c_dbfef49c",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-10-29T21:25:47Z",
+      "side": 1,
+      "message": "document why int64 and not just int?",
       "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
