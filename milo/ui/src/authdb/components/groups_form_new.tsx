@@ -28,6 +28,8 @@ import { useMutation } from '@tanstack/react-query';
 import { AuthGroup, CreateGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { addPrefixToItems, isGlob, nameRe, isMember, isSubgroup } from '@/authdb/common/helpers';
+import { useNavigate } from 'react-router-dom';
+import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 
 const theme = createTheme({
   typography: {
@@ -55,11 +57,16 @@ const theme = createTheme({
   },
 });
 
-export function GroupsFormNew() {
+interface GroupsFormNewProps {
+  onCreate: () => void;
+}
+
+export function GroupsFormNew({onCreate}: GroupsFormNewProps) {
+  const navigate = useNavigate();
   const [name, setName] = useState<string>('');
-  const [nameErrorMessage, setNameErrorMessage] = useState<string>('');
+  const [nameErrorMessage, setNameErrorMessage] = useState<string>('Invalid group name.');
   const [description, setDescription] = useState<string>('');
-  const [descriptionErrorMessage, setDescriptionErrorMessage] = useState<string>('');
+  const [descriptionErrorMessage, setDescriptionErrorMessage] = useState<string>('Description is required.');
   const [owners, setOwners] = useState<string>('');
   const [ownersErrorMessage, setOwnersErrorMessage] = useState<string>('');
   const [members, setMembers] = useState<string>('');
@@ -76,9 +83,11 @@ export function GroupsFormNew() {
     mutationFn: (request: CreateGroupRequest) => {
       return client.CreateGroup(request);
     },
-    onSuccess: () => {
+    onSuccess: (response) => {
       setErrorMessage('');
       setSuccessCreatedGroup(true);
+      onCreate();
+      navigate(getURLPathFromAuthGroup(response.name), { replace: true });
     },
     onError: () => {
       setSuccessCreatedGroup(false);
@@ -89,22 +98,61 @@ export function GroupsFormNew() {
   })
 
   const createGroup = () => {
-    if (!nameRe.test(name)) {
+    if (!nameErrorMessage && !descriptionErrorMessage && !ownersErrorMessage && !membersErrorMessage && !globsErrorMessage && !subgroupsErrorMessage) {
+      submitForm();
+    }
+  }
+
+  const submitForm = () => {
+    let membersArray = members.split(/[\n ]+/).filter((item) => item !== "");
+    let globsArray = globs.split(/[\n ]+/).filter((item) => item !== "");
+    let subgroupsArray = subgroups.split(/[\n ]+/).filter((item) => item !== "");
+    const membersArr = membersArray ? addPrefixToItems('user', membersArray) : [];
+    const subgroupsArr = subgroupsArray || [];
+    const globsArr = globsArray ? addPrefixToItems('user', globsArray) : [];
+    const newGroup = AuthGroup.fromPartial({
+      "name": name,
+      "description": description,
+      "owners": owners,
+      "nested": subgroupsArr,
+      "members": membersArr,
+      "globs": globsArr,
+    });
+    createMutation.mutate({ 'group': newGroup });
+  }
+
+  const validateDescription = (newDescription: string) => {
+    let noError = true;
+    if (!newDescription) {
+      setDescriptionErrorMessage('Description is required.');
+      noError = false;
+    } else {
+      setDescriptionErrorMessage('');
+    }
+    setDescription(newDescription);
+    return noError;
+  }
+
+  const validateName = (newName: string) => {
+    if (!nameRe.test(newName)) {
       setNameErrorMessage('Invalid group name.');
     } else {
       setNameErrorMessage('');
     }
-    if (!description) {
-      setDescriptionErrorMessage('Description is required.');
-    } else {
-      setDescriptionErrorMessage('');
-    }
-    if (owners !== '' && !nameRe.test(owners)) {
+    setName(newName);
+  }
+
+  const validateOwners = (newOwners: string) => {
+    if (newOwners !== '' && !nameRe.test(newOwners)) {
       setOwnersErrorMessage('Invalid owners name. Must be a group.');
     } else {
       setOwnersErrorMessage('');
     }
-    let membersArray = members.split(/[\n ]+/).filter((item) => item !== "");
+    setOwners(newOwners);
+  }
+
+  const validateMembers = (newMembers: string) => {
+    let membersArray = newMembers.split(/[\n ]+/).filter((item) => item !== "");
     let invalidMembers = membersArray.filter((member) => !(isMember(member)));
     if (invalidMembers.length > 0) {
       let errorMessage = 'Invalid members: ' + invalidMembers.join(', ');
@@ -112,7 +160,11 @@ export function GroupsFormNew() {
     } else {
       setMembersErrorMessage('');
     }
-    let globsArray = globs.split(/[\n ]+/).filter((item) => item !== "");
+    setMembers(newMembers);
+  }
+
+  const validateGlobs = (newGlobs: string) => {
+    let globsArray = newGlobs.split(/[\n ]+/).filter((item) => item !== "");
     let invalidGlobs = globsArray.filter((glob) => !isGlob(glob));
     if (invalidGlobs.length > 0) {
       let errorMessage = 'Invalid globs: ' + invalidGlobs.join(', ');
@@ -120,7 +172,11 @@ export function GroupsFormNew() {
     } else {
       setGlobsErrorMessage('');
     }
-    let subgroupsArray = subgroups.split(/[\n ]+/).filter((item) => item !== "");
+    setGlobs(newGlobs);
+  }
+
+  const validateSubgroups = (newSubgroups: string) => {
+    let subgroupsArray = newSubgroups.split(/[\n ]+/).filter((item) => item !== "");
     let invalidSubgroups = subgroupsArray.filter((subgroup) => !isSubgroup(subgroup));
     if (invalidSubgroups.length > 0) {
       let errorMessage = 'Invalid subgroups: ' + invalidSubgroups.join(', ');
@@ -128,24 +184,7 @@ export function GroupsFormNew() {
     } else {
       setSubgroupsErrorMessage('');
     }
-    if (!nameErrorMessage && !descriptionErrorMessage && !ownersErrorMessage && !membersErrorMessage && !globsErrorMessage && !subgroupsErrorMessage) {
-      submitForm(membersArray, globsArray, subgroupsArray);
-    }
-  }
-
-  const submitForm = (membersArray: string[], globsArray: string[], subgroupsArray: string[]) => {
-    const members = membersArray ? addPrefixToItems('user', membersArray) : [];
-    const subgroups = subgroupsArray || [];
-    const globs = globsArray ? addPrefixToItems('user', globsArray) : [];
-    const newGroup = AuthGroup.fromPartial({
-      "name": name,
-      "description": description,
-      "owners": owners,
-      "nested": subgroups,
-      "members": members,
-      "globs": globs,
-    });
-    createMutation.mutate({ 'group': newGroup });
+    setSubgroups(newSubgroups);
   }
 
   return (
@@ -163,7 +202,7 @@ export function GroupsFormNew() {
                 </TableRow>
                 <TableRow>
                   <TableCell align='left' style={{ width: '95%' }} sx={{ pb: '8px' }}>
-                    <TextField value={name} style={{ width: '100%' }} onChange={(e) => setName(e.target.value)} id='nameTextfield' data-testid='name-textfield' placeholder='required' error={nameErrorMessage !== ""} helperText={nameErrorMessage}></TextField>
+                    <TextField value={name} style={{ width: '100%' }} onChange={(e) => validateName(e.target.value)} id='nameTextfield' data-testid='name-textfield' placeholder='required' error={nameErrorMessage !== ""} helperText={nameErrorMessage}></TextField>
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -173,7 +212,7 @@ export function GroupsFormNew() {
                 </TableRow>
                 <TableRow>
                   <TableCell align='left' style={{ width: '95%' }} sx={{ pb: '8px' }}>
-                    <TextField value={description} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => setDescription(e.target.value)} id='descriptionTextfield' data-testid='description-textfield' placeholder='required' error={descriptionErrorMessage !== ""} helperText={descriptionErrorMessage}></TextField>
+                    <TextField value={description} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => validateDescription(e.target.value)} id='descriptionTextfield' data-testid='description-textfield' placeholder='required' error={descriptionErrorMessage !== ""} helperText={descriptionErrorMessage}></TextField>
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -183,7 +222,7 @@ export function GroupsFormNew() {
                 </TableRow>
                 <TableRow>
                   <TableCell align='left' style={{ width: '95%' }} sx={{ pb: '8px' }}>
-                    <TextField value={owners} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => setOwners(e.target.value)} id='ownersTextfield' data-testid='owners-textfield' placeholder='administrators' error={ownersErrorMessage !== ""} helperText={ownersErrorMessage}></TextField>
+                    <TextField value={owners} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => validateOwners(e.target.value)} id='ownersTextfield' data-testid='owners-textfield' placeholder='administrators' error={ownersErrorMessage !== ""} helperText={ownersErrorMessage}></TextField>
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -193,7 +232,7 @@ export function GroupsFormNew() {
                 </TableRow>
                 <TableRow>
                   <TableCell align='left' style={{ width: '95%' }} sx={{ pb: '8px' }}>
-                    <TextField placeholder='List of members, one per line' multiline value={members} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => setMembers(e.target.value)} id='membersTextfield' data-testid='members-textfield' error={membersErrorMessage !== ""} helperText={membersErrorMessage}></TextField>
+                    <TextField placeholder='List of members, one per line' multiline value={members} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => validateMembers(e.target.value)} id='membersTextfield' data-testid='members-textfield' error={membersErrorMessage !== ""} helperText={membersErrorMessage}></TextField>
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -203,7 +242,7 @@ export function GroupsFormNew() {
                 </TableRow>
                 <TableRow>
                   <TableCell align='left' style={{ width: '95%' }} sx={{ pb: '8px' }}>
-                    <TextField placeholder='List of globs, one per line' multiline value={globs} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => setGlobs(e.target.value)} id='globsTextfield' data-testid='globs-textfield' error={globsErrorMessage !== ""} helperText={globsErrorMessage}></TextField>
+                    <TextField placeholder='List of globs, one per line' multiline value={globs} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => validateGlobs(e.target.value)} id='globsTextfield' data-testid='globs-textfield' error={globsErrorMessage !== ""} helperText={globsErrorMessage}></TextField>
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -213,7 +252,7 @@ export function GroupsFormNew() {
                 </TableRow>
                 <TableRow>
                   <TableCell align='left' style={{ width: '95%' }} sx={{ pb: '8px' }}>
-                    <TextField placeholder='List of subgroups, one per line' multiline value={subgroups} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => setSubgroups(e.target.value)} id='subgroupsTextfield' data-testid='subgroups-textfield' error={subgroupsErrorMessage !== ""} helperText={subgroupsErrorMessage}></TextField>
+                    <TextField placeholder='List of subgroups, one per line' multiline value={subgroups} style={{ width: '100%', minHeight: '60px' }} onChange={(e) => validateSubgroups(e.target.value)} id='subgroupsTextfield' data-testid='subgroups-textfield' error={subgroupsErrorMessage !== ""} helperText={subgroupsErrorMessage}></TextField>
                   </TableCell>
                 </TableRow>
               </TableBody>
