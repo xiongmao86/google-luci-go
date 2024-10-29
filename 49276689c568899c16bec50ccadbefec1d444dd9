@@ -22,6 +22,30 @@
       },
       "revId": "49276689c568899c16bec50ccadbefec1d444dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded7cbe1_3f7ed4d1",
+        "filename": "milo/ui/jest.config.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-10-29T05:20:34Z",
+      "side": 1,
+      "message": "yes this is the correct approach.",
+      "parentUuid": "ccd12a94_c881d47c",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "49276689c568899c16bec50ccadbefec1d444dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
