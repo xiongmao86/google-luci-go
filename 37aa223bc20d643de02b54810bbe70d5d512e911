@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6957a42c_2bb2f863",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-29T21:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29880e24_cf787762",
+      "range": {
+        "startLine": 115,
+        "startChar": 50,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a24cbf_8b06db9f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-29T21:25:47Z",
       "side": 1,
       "message": "wdyt `maxRespSize \u003e math.MaxInt32`? Though I suppose no one is going to ever add 128 bit architectures in our lifetime...",
+      "range": {
+        "startLine": 716,
+        "startChar": 40,
+        "endLine": 716,
+        "endChar": 68
+      },
+      "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990170ff_b8d3001b",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-29T21:47:11Z",
+      "side": 1,
+      "message": "This check exists exclusively to avoid sending `X-Prpc-Max-Response-Size: 9223372036854775808` header over the wire, since it looks like a bug. Sending it will still work correctly though. We single out MaxInt64 because this is the documented way of setting the \"unlimited\" limit. \n\nIf the caller for whatever reason decided to use e.g. \"no more than 5 PB\" limit, then we should respect it and send the header with this value. Thus I don\u0027t understand your proposal of `maxRespSize \u003e math.MaxInt32`.\n\nMy comment was trying to explain why `MaxInt64` specifically, not just `MaxInt`. This is because we **do want** to send `X-Prpc-Max-Response-Size: 2147483648` to let the 64-bit server know this client won\u0027t be handle more.",
+      "parentUuid": "71a24cbf_8b06db9f",
       "range": {
         "startLine": 716,
         "startChar": 40,
@@ -83,6 +131,24 @@
       "writtenOn": "2024-10-29T21:25:47Z",
       "side": 1,
       "message": "document why int64 and not just int?",
+      "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155d03a3_4fffaa2f",
+        "filename": "grpc/prpc/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-10-29T21:47:11Z",
+      "side": 1,
+      "message": "Done, but I think this is a common practice in Go (e.g. LimitedReader etc take int64).",
+      "parentUuid": "e61ee00c_dbfef49c",
       "revId": "37aa223bc20d643de02b54810bbe70d5d512e911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
