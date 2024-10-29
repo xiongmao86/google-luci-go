@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import '@/proto_utils/duration_patch';
+import '@/proto_utils/field_mask_patch';
 
 import * as fs from 'node:fs';
 
