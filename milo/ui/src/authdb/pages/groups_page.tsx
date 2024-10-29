@@ -17,7 +17,7 @@ import '../components/groups_list.css';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
-import { useEffect, createRef } from 'react';
+import { useEffect, createRef, useState } from 'react';
 
 import { GroupsForm } from '@/authdb/components/groups_form';
 import { GroupsFormNew } from '@/authdb/components/groups_form_new';
@@ -30,6 +30,7 @@ import { GroupsListElement } from '@/authdb/components/groups_list';
 
 export function GroupsPage() {
   const { ['__luci_ui__-raw-*']: groupName } = useParams();
+  const [isNew, setIsNew] = useState<boolean>();
   const navigate = useNavigate();
   const listRef = createRef<GroupsListElement>();
 
@@ -37,6 +38,7 @@ export function GroupsPage() {
     if (!groupName) {
       navigate(getURLPathFromAuthGroup('administrators'), { replace: true });
     }
+    setIsNew(false);
   }, [navigate, groupName]);
 
   if (!groupName) {
@@ -45,6 +47,11 @@ export function GroupsPage() {
 
   const refetchGroups = () => {
     listRef.current?.refetchList();
+  }
+  
+  const refetchListOnCreate = () => {
+    listRef.current?.refetchList();
+    setIsNew(true);
   }
 
   return (
@@ -66,7 +73,7 @@ export function GroupsPage() {
         >
           <Box className="groups-details-container">
             {groupName === 'new!' ? (
-              <GroupsFormNew />
+              <GroupsFormNew onCreate={refetchListOnCreate}/>
             ) : (
               <>
                 <GroupsForm
