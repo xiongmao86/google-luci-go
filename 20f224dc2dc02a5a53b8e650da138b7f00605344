@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a00b24_7e1b204e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-29T20:08:28Z",
+      "side": 1,
+      "message": "nice! I actually proposed such an assertion months ago. LGTM",
+      "revId": "20f224dc2dc02a5a53b8e650da138b7f00605344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
