@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c184a3_0b488f63",
+        "filename": "grpc/prpc/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-10-29T02:23:33Z",
+      "side": 1,
+      "message": "I have noticed that we need to embed an `UnimplementedWhateverServer` now and I don\u0027t like it.\n\nIt means that forgetting to implement a method is no longer a compile-time error.\n\nDo you know why this is now necessary?",
+      "fixSuggestions": [
+        {
+          "fixId": "00a0e694_02c3b8f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "grpc/prpc/server_test.go",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "\ttestpb.GreeterServer\n"
+            },
+            {
+              "path": "grpc/prpc/server_test.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "\ttestpb.CalcServer\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc0490ccf753f5ccf30672dfcbafb24578f82f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
