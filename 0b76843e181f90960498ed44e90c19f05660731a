@@ -94,6 +94,30 @@
       },
       "revId": "0b76843e181f90960498ed44e90c19f05660731a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2619cea1_27cd4147",
+        "filename": "common/proto/findings/findings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-10-29T06:53:25Z",
+      "side": 1,
+      "message": "Resolving; had an offline chat and agreed with the benefits of the flexibility from the denormalized model.",
+      "parentUuid": "21c04aea_6c14d6a5",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "0b76843e181f90960498ed44e90c19f05660731a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
