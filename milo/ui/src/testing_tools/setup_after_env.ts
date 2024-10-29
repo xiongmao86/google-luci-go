@@ -16,6 +16,7 @@ import '@testing-library/jest-dom';
 import 'isomorphic-fetch';
 import 'intersection-observer';
 import '@/proto_utils/duration_patch';
+import '@/proto_utils/field_mask_patch';
 
 import crypto from 'crypto';
 import { TextDecoder, TextEncoder } from 'util';

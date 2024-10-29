@@ -15,6 +15,7 @@
 import 'virtual:override-milo-host';
 import '@/common/api/stackdriver_errors';
 import '@/proto_utils/duration_patch';
+import '@/proto_utils/field_mask_patch';
 
 import { Settings } from 'luxon';
 import { configure } from 'mobx';
