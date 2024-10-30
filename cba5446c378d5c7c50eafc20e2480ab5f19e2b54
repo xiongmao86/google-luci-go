@@ -16,6 +16,86 @@
       "message": "Nice work!\n\nFYI - I ran a local demo of this CL, and this is what it looked like: https://screenshot.googleplex.com/3kMbJL3QiVp6RSf \n\nFor future UI CLs, it\u0027s often a good practice to include a screenshot of what the change looks like for reviewers to see. Even if we\u0027re not nitpicking UX design yet, it can be helpful to get a quick picture of what to expect from a review.",
       "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1e27ac_c45051c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T21:31:36Z",
+      "side": 1,
+      "message": "LGTM with some comments, mostly on ideas for expanding test coverage~",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427acf3d_b7948b52",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T21:31:36Z",
+      "side": 1,
+      "message": "Consider also adding a test to ensure that custom layouts don\u0027t override the regular layout when not specified.",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ab4e51_9f8240a6",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T21:31:36Z",
+      "side": 1,
+      "message": "Given the logic to make sure we find the deepest leaf node for the custom layout, it may also be helpful to include a scenario where multiple custom layouts are specified in our tests.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4efd3f_85451047",
+        "filename": "milo/ui/src/common/layouts/base_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T21:31:36Z",
+      "side": 1,
+      "message": "Nit: layot -\u003elayout",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
