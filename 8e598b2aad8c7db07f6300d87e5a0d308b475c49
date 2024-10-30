@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb918975_3adf1b3b",
+        "filename": "milo/ui/src/fleet/components/device_filtering/types.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-30T17:21:59Z",
+      "side": 1,
+      "message": "This data structure works for now but I think there is room for improvement",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
