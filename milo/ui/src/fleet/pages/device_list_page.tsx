@@ -20,11 +20,16 @@ import { PageMeta } from '@/common/components/page_meta';
 import { GenFeedbackUrlArgs } from '@/common/tools/utils';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 
+import { DeviceFiltering } from '../components/device_filtering/device_filtering';
+
 export const DeviceListPage = () => {
   return (
     <>
       <PageMeta title="Streamlined Fleet UI" />
-      Hello world
+      <div>
+        hello from infra
+        <DeviceFiltering />
+      </div>
     </>
   );
 };
