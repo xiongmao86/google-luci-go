@@ -32,7 +32,6 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import releaseNotes from '@root/RELEASE_NOTES.md?raw';
 
 import { obtainAuthState } from '@/common/api/auth_state';
-import { AuthStateInitializer } from '@/common/components/auth_state_provider';
 import {
   RecoverableErrorBoundary,
   RouteErrorDisplay,
@@ -41,18 +40,19 @@ import { LitEnvProvider } from '@/common/components/lit_env_provider';
 import { PageConfigStateProvider } from '@/common/components/page_config_state_provider';
 import { PageMetaProvider } from '@/common/components/page_meta/page_meta_provider';
 import { NON_TRANSIENT_ERROR_CODES } from '@/common/constants/rpc';
-import { BaseLayout } from '@/common/layouts/base_layout';
 import { Store, StoreProvider } from '@/common/store';
 import { theme } from '@/common/themes/base';
 import { ReleaseNotesProvider } from '@/core/components/release_notes';
-import { SyncedSearchParamsProvider } from '@/generic_libs/hooks/synced_search_params';
 import { createStaticTrustedURL } from '@/generic_libs/tools/utils';
 import { routes } from '@/routes';
 
+import { AuthStateInitializer } from './common/components/auth_state_provider';
 import { PermCheckProvider } from './common/components/perm_check_provider';
+import { BaseLayout } from './common/layouts/base_layout';
 import { parseReleaseNotes } from './core/components/release_notes/common';
 import { useIsDevEnv } from './generic_libs/hooks/is_dev_env';
 import { SingletonStoreProvider } from './generic_libs/hooks/singleton';
+import { SyncedSearchParamsProvider } from './generic_libs/hooks/synced_search_params';
 
 const isNonTransientError = (error: unknown) =>
   error instanceof GrpcError && NON_TRANSIENT_ERROR_CODES.includes(error.code);
