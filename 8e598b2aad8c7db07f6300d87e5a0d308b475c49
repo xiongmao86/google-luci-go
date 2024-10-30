@@ -18,6 +18,265 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ec3f1e_a5734d4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "FYI also, I tried deploying a demo of this to dev here: https://17086-9ce1f74-zhangtiff-filter-playground-dot-luci-milo-dev.appspot.com/ui/labs/fleet \n\nI think this is a great example of the sort of change that benefits a lot from a demo because it\u0027s very interactive. In particular, later on if you end up wanting to get UX feedback on changes you make to this component, such as if you\u0027re polishing interactions or trying to implement a very complex interaction, demos can be helpful!\n\nYou can do this by running `make up-dev` per this LUCI UI docs entry: https://chromium.googlesource.com/infra/luci/luci-go/+/9ce1f7478870ba2779cee8707b2c3cbac0523db6/milo/ui/docs/guides/local_development_workflows.md#deploy-a-demo-to-gae-dev-instance\n\nI think you need permissions to do this - I\u0027ll work on getting you those.",
+      "parentUuid": "2e1e7777_9503d717",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1b7e04_6e663ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "Nice!! It\u0027s really cool to see how you\u0027re approaching coding this component. This is a great starting point for getting the skeleton of this component together.",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d002f5_c5b84a43",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing that we use undefined in some places and null in others - are there best practices we\u0027re trying to follow in deciding when to use which?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abe5e29_0a7c7297",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "Nit: I\u0027m finding a lot of these handlers in the code a bit difficult to read through and understand the workings of at a glance.\n\nOne possible suggestion -\n\nI think a pattern that might be helpful (that I like to use when coding in React) could be to extra these handlers into separate functions with names and then using the names as documentation for explaining what each handler does. \n\nie: In this case, this could be something like: \n\n```\nconst closeOnEscape \u003d (e) \u003d\u003e {\n            if (e.key \u003d\u003d\u003d \u0027Escape\u0027) {\n              if (searchQuery \u003d\u003d\u003d \u0027\u0027) {\n                closeMenu();\n              }\n              setSearchQuery(\u0027\u0027);\n              e.currentTarget.blur();\n            }\n            e.stopPropagation();\n          };\n\n...\n          \nonKeyDown\u003dcloseOnEscape\n```\n\nI like this pattern because it makes it easier to scan the code to understand what it\u0027s doing at a quick glance, then you can dig more into the function details to learn more if needed.\n\nThoughts? If you like this pattern, then it might be nice to apply it to the rest of the code as well.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26816cdd_99c45097",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "I\u0027m assuming a11y improvements are coming in future iterations, but one thing. I wanted to call out from my testing was that it seems like using tab to navigate the menus doesn\u0027t work at the moment.",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 56
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a3710d_5ecf1ec3",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "Nit: A best practice is to assign TODOs so that people know who to ask about them if they\u0027re still around after a while. ie:\n\n// TODO(pietroscutta):",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 59
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d8f295_dfbfce27",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "Nit: similar to above \n\n// TODO(pietroscutta):",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 49
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5133b83_8047f6f1",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "Nit: similar to above\n\n// TODO(pietroscutta):",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411fa9e0_002dc3f9",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "With several levels of nesting and a lot of fairly complex event handlers and map functions, I feel that the code in this component is a bit hard to read. \n\nCould we break this down into multiple pieces (ie: Maybe more smaller components?)\n\nOne idea: To avoid having a bajillion files, sometimes in React I like to put multiple small components in the same file if they\u0027re logically very related to each other. I think that could help with organizing the code a bit more here without making it harder to navigate.",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e81ee00_62b11f5d",
+        "filename": "milo/ui/src/fleet/components/device_filtering/device_filtering.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "Nit: A best practice is to assign TODOs so that people know who to ask about them if they\u0027re still around after a while. ie:\n\n// TODO(pietroscutta):",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ac0cb4_b5bab659",
+        "filename": "milo/ui/src/fleet/components/device_filtering/device_filtering.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "Optional suggestion while building this: YMMV and this is really up to how you like to code, but for data like FILTER_OPTIONS I like to start off by passing these into the parent component as a prop, even while I\u0027m only using it for fake test data.\n\nThe reason why is because it forces me to think about what the boundaries of the component are. ie: What data do we want users of this component to have to pass in? \n\nI find it helpful to think about UI components in terms of what they expect from the rest of the code around them, and it makes it easier to then make those components integrate with real data in a way that maintains clear separation of concerns.",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 67
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b276b88_a7778c91",
+        "filename": "milo/ui/src/fleet/components/device_filtering/selected_chip.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "I thought it was a bit surprising to have the entire Add Filter dropdown show up when clicking on a selected chip. \n\nMy expectation as a user was more that if you clicked on a single chip, you would select only from the other options in the same category. ie: If I was clicking on a chip for \"Option 1\" my expectation would be to see all of the options for \"Option 1\" rather than seeing Option 1, Option 2, etc.\n\nThis doesn\u0027t seem to be specified in detail in the original spec[1], but this is based on the principle that I expect this interaction to be scoped to the data that I am interacting directly with. \n\n[1] https://carbon.googleplex.com/android-tools-and-data/pages/filtering/usage#ad74ccc4-117c-4bc4-8687-61debcaccc47",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 8
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb918975_3adf1b3b",
@@ -31,6 +290,41 @@
       "writtenOn": "2024-10-30T17:21:59Z",
       "side": 1,
       "message": "This data structure works for now but I think there is room for improvement",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e4bcee_acf36317",
+        "filename": "milo/ui/src/fleet/components/device_filtering/types.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "My initial instinct is that we may want to consider separating out the selected values from the rest of the data structure - \n\nThis is because:\n\n1. selected values are expected to change a lot while the options available in the menu are not expected change\n2. we don\u0027t want the changes the user makes when interacting with this UI widget to mutate the source data that\u0027s being passed into this component \n3. it\u0027s possible (although uncommon) that the UI could get into states where the options available need to change separately from what users have selected. For example, this might happen if the UI reloads the API endpoint that returns the list of options, and this causes the list of options to change. Ideally, we don\u0027t want to eras the user\u0027s selected values in this scenario. \n\nI think it\u0027s fair to assume that the values used in this menu will be unique, at least for each subsection of the menu. I\u0027m wondering if maybe we could store selection values as a logical multi-key value pair. \n\nie: something like \n\nfilterState[\u0027menu1-value\u0027][\u0027menu2-value\u0027] \u003d true;",
+      "parentUuid": "fb918975_3adf1b3b",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49df40e6_a2e57d3e",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T22:50:36Z",
+      "side": 1,
+      "message": "In practice I don\u0027t think there\u0027s anything about this UI component that\u0027s specific to devices alone - I think we should consider naming this UI component something more generic, like \u003cMultiSelectFilter\u003e \n\nThat way, if we ever end up wanting to use this component on other pages again, we don\u0027t have to rename everything.",
       "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
