@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e39dd19_63b8cc03",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-30T22:14:59Z",
+      "side": 0,
+      "message": "what was the error msg?\n\nIsn\u0027t this a pretty new syntax? Is it deprecated already?",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "9ce1f7478870ba2779cee8707b2c3cbac0523db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
