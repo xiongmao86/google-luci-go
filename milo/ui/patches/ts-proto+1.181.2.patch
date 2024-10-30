@@ -1,8 +1,8 @@
 diff --git a/node_modules/ts-proto/build/generate-services.js b/node_modules/ts-proto/build/generate-services.js
-index 3c83aba..b1e4f02 100644
+index 08f964e..279ddf7 100644
 --- a/node_modules/ts-proto/build/generate-services.js
 +++ b/node_modules/ts-proto/build/generate-services.js
-@@ -99,7 +99,10 @@ function generateRegularRpcMethod(ctx, methodDesc) {
+@@ -97,7 +97,10 @@ function generateRegularRpcMethod(ctx, methodDesc) {
        return Promise.reject(error);
      `;
      }
@@ -14,7 +14,7 @@ index 3c83aba..b1e4f02 100644
      let beforeRequest;
      if (options.rpcBeforeRequest && !methodDesc.clientStreaming) {
          beforeRequest = generateBeforeRequest(methodDesc.name);
-@@ -107,10 +110,13 @@ function generateRegularRpcMethod(ctx, methodDesc) {
+@@ -105,10 +108,13 @@ function generateRegularRpcMethod(ctx, methodDesc) {
      else if (methodDesc.clientStreaming && options.rpcBeforeRequest) {
          encode = (0, ts_poet_1.code) `{const encodedRequest = ${encode}; ${generateBeforeRequest(methodDesc.name, "encodedRequest")}; return encodedRequest}`;
      }
@@ -30,7 +30,7 @@ index 3c83aba..b1e4f02 100644
        if (this.rpc.afterResponse) {
          this.rpc.afterResponse(this.service, "${methodDesc.name}", response);
        }
-@@ -211,6 +217,9 @@ function generateServiceClientImpl(ctx, fileDesc, serviceDesc) {
+@@ -209,6 +215,9 @@ function generateServiceClientImpl(ctx, fileDesc, serviceDesc) {
      chunks.push((0, ts_poet_1.code) `export class ${name}ClientImpl${t} implements ${(0, ts_poet_1.def)(i)} {`);
      // Create the constructor(rpc: Rpc)
      const rpcType = options.context ? "Rpc<Context>" : "Rpc";
@@ -40,7 +40,7 @@ index 3c83aba..b1e4f02 100644
      chunks.push((0, ts_poet_1.code) `private readonly rpc: ${rpcType};`);
      chunks.push((0, ts_poet_1.code) `private readonly service: string;`);
      chunks.push((0, ts_poet_1.code) `constructor(rpc: ${rpcType}, opts?: {service?: string}) {`);
-@@ -295,12 +304,16 @@ function generateCachingRpcMethod(ctx, fileDesc, serviceDesc, methodDesc) {
+@@ -293,12 +302,16 @@ function generateCachingRpcMethod(ctx, fileDesc, serviceDesc, methodDesc) {
      const outputType = (0, types_1.responseType)(ctx, methodDesc);
      const uniqueIdentifier = `${(0, utils_1.maybePrefixPackage)(fileDesc, serviceDesc.name)}.${methodDesc.name}`;
      const Reader = (0, utils_1.impFile)(ctx.options, "Reader@protobufjs/minimal");
@@ -59,7 +59,7 @@ index 3c83aba..b1e4f02 100644
        });
        return Promise.all(responses);
      }
-@@ -340,7 +353,9 @@ function generateRpcType(ctx, hasStreamingMethods) {
+@@ -338,7 +351,9 @@ function generateRpcType(ctx, hasStreamingMethods) {
      const maybeContextParam = options.context ? "ctx: Context," : "";
      const maybeMetadataParam = options.metadataType || options.addGrpcMetadata ? `metadata?: ${metadataType},` : "";
      const maybeAbortSignalParam = options.useAbortSignal ? "abortSignal?: AbortSignal," : "";
