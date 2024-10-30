@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37589ccf_098530fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-30T01:38:40Z",
+      "side": 1,
+      "message": "Found the issue with the change log page. Fix is https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/5974381\n\nSo we can reland this once that fix is in.",
+      "revId": "0fd9b4dbbc2bce2230310838497a4bc7cf949290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
