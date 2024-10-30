@@ -46,6 +46,30 @@
       },
       "revId": "9ce1f7478870ba2779cee8707b2c3cbac0523db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcee8d44_be0fa0a1",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-30T22:38:14Z",
+      "side": 0,
+      "message": "Seems like we are still using 1.22.\nHow did this get pass?\nHuh.",
+      "parentUuid": "00e67eb3_ee2aaf4e",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "9ce1f7478870ba2779cee8707b2c3cbac0523db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
