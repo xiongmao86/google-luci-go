@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e1e7777_9503d717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-10-30T21:38:10Z",
+      "side": 1,
+      "message": "Nice! I played with the UI a bit here: https://screencast.googleplex.com/cast/NjA5NTE1MTM5MzkzMTI2NHw5YjgxNGY2Ny0xNA \n\nI\u0027m going to hold off on detailed UX feedback because I expect you\u0027re already planning on working on polishing this. \n\nHigh level, my biggest thought is that elements move around the page a lot in the existing flow, which makes it a bit hard to follow as a user. \n\nI think in particular, when selecting a checkbox, it adds a chip to the screen, which causes the menu position to move. I suspect avoiding this problem might be why the AT\u0026D UX spec has an \"Apply\" button that users must press to confirm changes.",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fb918975_3adf1b3b",
         "filename": "milo/ui/src/fleet/components/device_filtering/types.ts",
         "patchSetId": 7
