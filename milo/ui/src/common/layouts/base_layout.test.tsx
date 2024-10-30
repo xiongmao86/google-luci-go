@@ -12,6 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// This doesn't work if its placed after importing BaseLayout
+const mockUseMatches = jest.fn();
+jest.mock('react-router-dom', () => {
+  const real = jest.requireActual('react-router-dom');
+
+  return {
+    ...real, // use actual for all non-hook parts
+    useMatches: mockUseMatches.mockImplementation(real.useMatches),
+  };
+});
+
 import { render, screen } from '@testing-library/react';
 import { destroy } from 'mobx-state-tree';
 import ResizeObserver from 'resize-observer-polyfill';
@@ -81,5 +92,35 @@ describe('<BaseLayout />', () => {
     expect(
       screen.getByText(PAGE_LABEL_MAP[UiPage.BuilderSearch]),
     ).not.toBeVisible();
+  });
+
+  it('should respect custom layouts', async () => {
+    mockUseMatches.mockImplementation(() => [
+      {
+        id: '',
+        pathname: '',
+        params: {},
+        data: '',
+        handle: {
+          layout: () => <div data-testid="test-layout"> Custom Layout </div>,
+        },
+      },
+    ]);
+
+    render(
+      <StoreProvider value={store}>
+        <FakeContextProvider>
+          <BaseLayout />
+        </FakeContextProvider>
+      </StoreProvider>,
+    );
+
+    const div = screen.queryByTestId('test-layout');
+
+    expect(div).not.toBeNull();
+
+    mockUseMatches.mockImplementation(
+      jest.requireActual('react-router-dom').useMatches,
+    );
   });
 });
