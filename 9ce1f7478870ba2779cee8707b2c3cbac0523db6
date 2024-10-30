@@ -22,6 +22,30 @@
       },
       "revId": "9ce1f7478870ba2779cee8707b2c3cbac0523db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e67eb3_ee2aaf4e",
+        "filename": "luciexe/build/properties/json_subtract.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2024-10-30T22:34:45Z",
+      "side": 0,
+      "message": "Was seeing this error when running `golangci-lint run`. Not sure if this is a problem with the tool/file\n\n```\n../../../../../../go.chromium.org/luci/luciexe/build/properties/json_subtract.go:47:22: cannot range over i (variable of type int) (typecheck)\n\t\t\t\t\t\tfor j :\u003d range i {\n\t\t\t\t\t\t               ^\n../../../../../../go.chromium.org/luci/luciexe/build/properties/json_subtract.go:60:22: cannot range over i (variable of type int) (typecheck)\n\t\t\t\t\t\tfor j :\u003d range i {\n```\n\nSeems like this is pretty new and only in 1.23? - https://go.dev/issue/61405",
+      "parentUuid": "4e39dd19_63b8cc03",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "9ce1f7478870ba2779cee8707b2c3cbac0523db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
