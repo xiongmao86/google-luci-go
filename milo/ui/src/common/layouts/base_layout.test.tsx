@@ -12,6 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// This doesn't work if its placed after importing BaseLayout
+const mockUseMatches = jest.fn();
+jest.mock('react-router-dom', () => {
+  const real = jest.requireActual('react-router-dom');
+
+  return {
+    ...real, // use actual for all non-hook parts
+    useMatches: mockUseMatches.mockImplementation(real.useMatches),
+  };
+});
+
 import { render, screen } from '@testing-library/react';
 import { destroy } from 'mobx-state-tree';
 import ResizeObserver from 'resize-observer-polyfill';
@@ -48,6 +59,10 @@ describe('<BaseLayout />', () => {
     jest.restoreAllMocks();
     storageList.clear();
     destroy(store);
+
+    mockUseMatches.mockImplementation(
+      jest.requireActual('react-router-dom').useMatches,
+    );
   });
 
   it('should display sidebar if no value is stored', async () => {
@@ -81,5 +96,89 @@ describe('<BaseLayout />', () => {
     expect(
       screen.getByText(PAGE_LABEL_MAP[UiPage.BuilderSearch]),
     ).not.toBeVisible();
+  });
+
+  it('should respect custom layouts', async () => {
+    mockUseMatches.mockImplementation(() => [
+      {
+        id: '',
+        pathname: '',
+        params: {},
+        data: '',
+        handle: {
+          layout: () => <div data-testid="test-layout"> Custom Layout </div>,
+        },
+      },
+    ]);
+
+    render(
+      <StoreProvider value={store}>
+        <FakeContextProvider>
+          <BaseLayout />
+        </FakeContextProvider>
+      </StoreProvider>,
+    );
+
+    expect(screen.queryByTestId('test-layout')).toBeInTheDocument();
+  });
+
+  it('should pick the deepest custom layouts', async () => {
+    mockUseMatches.mockImplementation(() => [
+      {
+        id: '',
+        pathname: '',
+        params: {},
+        data: '',
+        handle: {
+          layout: () => <div data-testid="layoutl1"> Custom Layout </div>,
+        },
+      },
+      {
+        id: '',
+        pathname: '',
+        params: {},
+        data: '',
+        handle: {
+          layout: () => <div data-testid="layoutl2"> Custom Layout </div>,
+        },
+      },
+      {
+        id: '',
+        pathname: '',
+        params: {},
+        data: '',
+        handle: {
+          layout: () => <div data-testid="layoutl3"> Custom Layout </div>,
+        },
+      },
+    ]);
+
+    render(
+      <StoreProvider value={store}>
+        <FakeContextProvider>
+          <BaseLayout />
+        </FakeContextProvider>
+      </StoreProvider>,
+    );
+
+    expect(screen.queryByTestId('layoutl1')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('layoutl2')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('layoutl3')).toBeInTheDocument();
+  });
+
+  it('should use the default layout if no customs are specified', async () => {
+    mockUseMatches.mockImplementation(() => []);
+
+    render(
+      <StoreProvider value={store}>
+        <FakeContextProvider>
+          <BaseLayout />
+        </FakeContextProvider>
+      </StoreProvider>,
+    );
+
+    expect(screen.queryByAltText('logo')).toBeInTheDocument();
+    expect(screen.queryByTitle('Send feedback')).toBeInTheDocument();
+    expect(screen.queryByText('Privacy')).toBeInTheDocument();
   });
 });
