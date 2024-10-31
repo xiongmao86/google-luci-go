@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "050cd7d2_49ce9ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Nice that is super helpful, I\u0027ve tried running it but I am getting an error:\n\n```\nmake[2]: Leaving directory \u0027/usr/local/google/home/pietroscutta/cr/infra_internal/dep/infra.git/go/src/go.chromium.org/luci/milo/ui\u0027\ngae.py upload -p ./ -A luci-milo-dev -f\nmake[1]: gae.py: No such file or directory\nmake[1]: *** [Makefile:18: up-dev] Error 127\nmake[1]: Leaving directory \u0027/usr/local/google/home/pietroscutta/cr/infra_internal/dep/infra.git/go/src/go.chromium.org/luci/milo\u0027\nmake: *** [Makefile:36: up-dev] Error 2\n```\n\nI don\u0027t know if it is related to those permissions you mentioned but it doesn\u0027t seem like it.",
+      "parentUuid": "68ec3f1e_a5734d4e",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9d002f5_c5b84a43",
         "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
         "patchSetId": 7
@@ -66,6 +84,30 @@
       "writtenOn": "2024-10-30T22:50:36Z",
       "side": 1,
       "message": "It\u0027s a bit confusing that we use undefined in some places and null in others - are there best practices we\u0027re trying to follow in deciding when to use which?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2e51a7_ad30cd9c",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "I don\u0027t think there are any hard rules for undefined vs null, from what I\u0027ve seen around the code base and in my general experience null is more used with html elements and undefined for pretty much everything else. The TS/JS guideline (go/tsjs-style#undefined-and-null) says something similar.\n\nI go agree that it is a bit confusing to be mixing the two though.",
+      "parentUuid": "c9d002f5_c5b84a43",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -124,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "797434d4_1196e1ca",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Yes good point, I found that I can navigate the drop down with the \"o\" key but it only works on the first level, I definitely need learn more on this and improve it",
+      "parentUuid": "26816cdd_99c45097",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 56
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72a3710d_5ecf1ec3",
         "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
         "patchSetId": 7
@@ -135,6 +201,30 @@
       "writtenOn": "2024-10-30T22:50:36Z",
       "side": 1,
       "message": "Nit: A best practice is to assign TODOs so that people know who to ask about them if they\u0027re still around after a while. ie:\n\n// TODO(pietroscutta):",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 59
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b892c84b_7cbb3953",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a3710d_5ecf1ec3",
       "range": {
         "startLine": 69,
         "startChar": 10,
@@ -168,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac54843_445f6e22",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d8f295_dfbfce27",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 49
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5133b83_8047f6f1",
@@ -181,6 +295,24 @@
       "writtenOn": "2024-10-30T22:50:36Z",
       "side": 1,
       "message": "Nit: similar to above\n\n// TODO(pietroscutta):",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049e5cd8_3ff6e4f1",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5133b83_8047f6f1",
       "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -221,6 +353,30 @@
       "writtenOn": "2024-10-30T22:50:36Z",
       "side": 1,
       "message": "Nit: A best practice is to assign TODOs so that people know who to ask about them if they\u0027re still around after a while. ie:\n\n// TODO(pietroscutta):",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8669271_d1ce8aeb",
+        "filename": "milo/ui/src/fleet/components/device_filtering/device_filtering.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e81ee00_62b11f5d",
       "range": {
         "startLine": 21,
         "startChar": 3,
@@ -312,6 +468,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2de7b0_3eb5e1ac",
+        "filename": "milo/ui/src/fleet/components/device_filtering/types.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e4bcee_acf36317",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49df40e6_a2e57d3e",
@@ -325,6 +499,24 @@
       "writtenOn": "2024-10-30T22:50:36Z",
       "side": 1,
       "message": "In practice I don\u0027t think there\u0027s anything about this UI component that\u0027s specific to devices alone - I think we should consider naming this UI component something more generic, like \u003cMultiSelectFilter\u003e \n\nThat way, if we ever end up wanting to use this component on other pages again, we don\u0027t have to rename everything.",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0313ca_5c5a3009",
+        "filename": "milo/ui/src/fleet/pages/device_list_page.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T17:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49df40e6_a2e57d3e",
       "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
