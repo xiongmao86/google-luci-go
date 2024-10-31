@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fee1688_be05b4a3",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Good catch, I relied too much on the auto import. Done",
+      "parentUuid": "3f600540_483c8580",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 79
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f63ae90f_ede2b359",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-30T21:37:10Z",
       "side": 1,
       "message": "What error were you getting?\n\nJest will just lift the `jest.mock` statement to the top of the file automatically.\nDid you get \"mockUseMatches used before defined\" error?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88c30a8_dee788a7",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "I think that the lift exactly the problem, i get \"ReferenceError: Cannot access \u0027mockUseMatches\u0027 before initialization\". I could just leave the mockUseMatches definition on top of the imports and move the jest.mock below but I am not sure that is better.",
+      "parentUuid": "f63ae90f_ede2b359",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c1f60f_b6c8c245",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427acf3d_b7948b52",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "136191ce_7adf3ea2",
@@ -111,6 +177,30 @@
       "writtenOn": "2024-10-30T21:37:10Z",
       "side": 1,
       "message": "return multiple matches so we can test that the last one is selected",
+      "range": {
+        "startLine": 98,
+        "startChar": 19,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4b910b_ba206ec5",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "136191ce_7adf3ea2",
       "range": {
         "startLine": 98,
         "startChar": 19,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1924566f_58ea3d5b",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ab4e51_9f8240a6",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c066d12_5ccae743",
@@ -157,6 +271,30 @@
       "writtenOn": "2024-10-30T21:37:10Z",
       "side": 1,
       "message": "nit: `.toBeInTheDocument()`",
+      "range": {
+        "startLine": 120,
+        "startChar": 15,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92102b6_a936d65c",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c066d12_5ccae743",
       "range": {
         "startLine": 120,
         "startChar": 15,
@@ -214,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df1b2d6_f67932cf",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9178e53d_35461510",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 6
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf4efd3f_85451047",
@@ -227,6 +389,30 @@
       "writtenOn": "2024-10-30T21:31:36Z",
       "side": 1,
       "message": "Nit: layot -\u003elayout",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1077e166_78898d3a",
+        "filename": "milo/ui/src/common/layouts/base_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4efd3f_85451047",
       "range": {
         "startLine": 53,
         "startChar": 27,
@@ -254,6 +440,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f08282_396160d2",
+        "filename": "milo/ui/src/common/layouts/base_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf09452f_a48abfe9",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f57ba48_35616652",
@@ -267,6 +471,30 @@
       "writtenOn": "2024-10-30T21:37:10Z",
       "side": 1,
       "message": "not important for now since we have no real page under fleet yet.\nBut please remember to add the privacy footer and cookie consent bar down the line.\n\nYou may choose to use a different style but they are required by the org policy\nCC: @zhangtiff@chromium.org",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7affce8d_c0bd6c37",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Good point, I have added a TODO",
+      "parentUuid": "3f57ba48_35616652",
       "range": {
         "startLine": 17,
         "startChar": 13,
@@ -294,6 +522,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15e9ac2_64580601",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understood correctly, I changed the style prop to css but I think that comes from emotion not mui. LMK if you meant something different.",
+      "parentUuid": "64c1a757_20590797",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "147fb7cb_f25397ff",
@@ -307,6 +553,24 @@
       "writtenOn": "2024-10-31T05:27:55Z",
       "side": 1,
       "message": "do you want your link to go to /ui or to your fleet ui?",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca67d6d_b6a30bb4",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "I meant this to go on `/ui`, the overall homepage of milo, but it\u0027s very much a placeholder.",
+      "parentUuid": "147fb7cb_f25397ff",
       "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -334,6 +598,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3209a2cb_2d8d79c4",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/device_list_page.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459de78a_3eb45a1a",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35b674f1_87f90d99",
@@ -347,6 +635,30 @@
       "writtenOn": "2024-10-30T21:37:10Z",
       "side": 1,
       "message": "Don\u0027t need to do it now but once you have multiple fleet pages, you may want to have a parent wrapper for all fleet pages and define the handle/layout there.",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7176b64_daf0a3fb",
+        "filename": "milo/ui/src/fleet/pages/device_list_page/handle.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-10-31T11:45:33Z",
+      "side": 1,
+      "message": "Totally agreed 👍",
+      "parentUuid": "35b674f1_87f90d99",
       "range": {
         "startLine": 17,
         "startChar": 13,
