@@ -27,7 +27,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { useState, forwardRef, useImperativeHandle } from 'react';
+import { useState, forwardRef, useImperativeHandle, useEffect } from 'react';
 import { isGlob, isMember, isSubgroup } from '@/authdb/common/helpers';
 
 import './groups_list.css';
@@ -37,6 +37,7 @@ interface GroupsFormListProps {
   initialValues: string[];
   // This will be either members, subgroups or globs. Used for header in form and to check validity of added items.
   name: string;
+  submitValues: () => void;
 }
 
 export interface FormListElement {
@@ -72,7 +73,7 @@ const asString = (items: Item[]) => {
 
 export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
   (
-    { initialValues, name }, ref
+    { initialValues, name, submitValues }, ref
   ) => {
     const [addingItem, setAddingItem] = useState<boolean>();
     const [newItems, setNewItems] = useState<string>('');
@@ -97,8 +98,10 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         uncheckItems();
       },
       changeItems: (newItems: string[]) => {
-        setItems(asItems(newItems));
-        setSavedValues(newItems);
+        if (!valuesEqual(newItems, savedValues)) {
+          setItems(asItems(newItems));
+          setSavedValues(newItems);
+        }
       },
     }));
 
@@ -143,12 +146,20 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
         setErrorMessage(errorMessage);
       } else {
         setErrorMessage('');
-        let updatedItems = items;
+        let updatedItems = [...items];
         updatedItems.push(...asItems(newItemsArray));
         setItems(updatedItems);
         resetTextfield();
       }
     }
+
+    useEffect(() => {
+      // If any items have been added or removed, we submit.
+      // This ensure we do not submit values on initial load & on checkbox polarity change.
+      if (!valuesEqual(asString(items), savedValues)) {
+        submitValues();
+      }
+    }, [items])
 
     const handleChange = (index: number) => {
       const updatedItems = [...items];
@@ -198,6 +209,13 @@ export const GroupsFormList = forwardRef<FormListElement, GroupsFormListProps>(
       for (const item of items) {
         item.checked = false;
       }
+    }
+
+    const valuesEqual = (a: string[], b: string[]) => {
+      return(
+        a.length === b.length &&
+        a.every((val, index) => val === b[index])
+      )
     }
 
     return (
