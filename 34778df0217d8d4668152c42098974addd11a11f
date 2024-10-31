@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda0c3a2_e4cf4928",
+        "filename": "buildbucket/appengine/tasks/some_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-10-31T14:54:30Z",
+      "side": 1,
+      "message": "add `name` to the args here",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "859ee494_68052c63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "buildbucket/appengine/tasks/some_task.go",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "func GetSomeTask(ctx context.Context, name string, body io.Reader) (string, error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34778df0217d8d4668152c42098974addd11a11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
