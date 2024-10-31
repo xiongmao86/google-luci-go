@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9178e53d_35461510",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-10-31T05:27:55Z",
+      "side": 1,
+      "message": "yes the reset should happen in the afterEach method",
+      "parentUuid": "06060e52_0d837e04",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 6
+      },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf4efd3f_85451047",
         "filename": "milo/ui/src/common/layouts/base_layout.tsx",
         "patchSetId": 10
@@ -215,6 +239,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf09452f_a48abfe9",
+        "filename": "milo/ui/src/common/layouts/base_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-10-31T05:27:55Z",
+      "side": 1,
+      "message": "tiny nit: x is not a very good variable name (even for a lamda function) if you want to use a single letter then perhaps use the initial letter of match which is m",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f57ba48_35616652",
         "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
         "patchSetId": 10
@@ -232,6 +273,40 @@
         "endLine": 17,
         "endChar": 24
       },
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c1a757_20590797",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-10-31T05:27:55Z",
+      "side": 1,
+      "message": "nit: use `mui`\u0027s css property as this one generates a class for the style",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147fb7cb_f25397ff",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-10-31T05:27:55Z",
+      "side": 1,
+      "message": "do you want your link to go to /ui or to your fleet ui?",
       "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
