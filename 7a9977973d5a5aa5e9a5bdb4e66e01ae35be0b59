@@ -22,6 +22,30 @@
       },
       "revId": "7a9977973d5a5aa5e9a5bdb4e66e01ae35be0b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4c9048_141ce610",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-31T06:04:03Z",
+      "side": 1,
+      "message": "Have to resolve this to land the CL.",
+      "parentUuid": "aa189ce1_99e67ad3",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "7a9977973d5a5aa5e9a5bdb4e66e01ae35be0b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
