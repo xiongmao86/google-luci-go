@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa189ce1_99e67ad3",
+        "filename": "milo/ui/src/test_verdict/pages/test_verdict_page/test_results/result_details/result_logs/artifacts_tree.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-31T06:03:37Z",
+      "side": 1,
+      "message": "we typically use `_` instead of `-` in file names.\nBut feel free to address this in a later CL.",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "7a9977973d5a5aa5e9a5bdb4e66e01ae35be0b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
