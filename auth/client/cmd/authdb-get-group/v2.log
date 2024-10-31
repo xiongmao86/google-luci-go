@@ -1,0 +1,39 @@
+HTTP/2.0 200 OK
+Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+Cache-Control: private
+Content-Type: text/plain; charset=utf-8
+Date: Mon, 28 Oct 2024 05:58:07 GMT
+Last-Modified: Tue, 22 Oct 2024 04:11:07 +0000
+Server: Google Frontend
+Vary: Accept-Encoding
+X-Cloud-Trace-Context: 167cbfb92d1e337845f9cd2c546f78d2
+X-Google-Appengine-Appid: s~chrome-infra-auth-dev
+X-Google-Appengine-Appserver-Error-Code: 1
+X-Google-Appengine-Appserver-Error-Code-String: APPSERVER_OK
+X-Google-Appengine-Base-Images: gcr.io/gae-runtimes/go122:stable:go122_20240915_1_22_6_RC00,google-22/go122:stable:go122_20240915_1_22_6_RC00
+X-Google-Appengine-Base-Images-Definition-Id: go122_go122_20240915_1_22_6_RC00
+X-Google-Appengine-Clone-Time: 54938us
+X-Google-Appengine-Frontend-Response-Code: 1
+X-Google-Appengine-Frontend-Response-Code-String: FRONTEND_OK
+X-Google-Appengine-Module: defaultv2
+X-Google-Appengine-Rds-Bns: /bns/xq/borg/xq/bns/app-engine-rds/prod-global.rds/2
+X-Google-Appengine-Runtimeid: container
+X-Google-Appengine-Version: defaultv2:17051-d72f985.464359969193714451
+X-Google-Backends: /bns/jo/borg/jo/bns/app-engine-appserver/prod-us-central1.appserver/311,/bns/jo/borg/jo/bns/app-engine-frontend/prod-us-central1.frontend/43.pfe,/bns/xq/borg/xq/bns/cloud-gfe-prod-dedicated/cloud-layer2-gfe-f/5,/bns/xq/borg/xq/bns/cloud-gfe-prod-dedicated/cloud-layer2-gfe-f/5,/bns/pnsyda/borg/pnsyda/bns/blue-layer1-gfe-prod-edge/prod.blue-layer1-gfe.syd09s24/41
+X-Google-Cookie-Filter-Tenant-Name: 502071599212
+X-Google-Dos-Service-Trace: cloud-l7:app-engine-frontend-http-prod-us-central1,main:cloud-layer2-gfe-f-apphosting
+X-Google-Gfe-Backend-Request-Info: eid=7icfZ5r_PKrj8gf3yLORAg
+X-Google-Gfe-Cloud-Project-Number: 502071599212
+X-Google-Gfe-Handshake-Trace: GFE: /bns/pnsyda/borg/pnsyda/bns/blue-layer1-gfe-prod-edge/prod.blue-layer1-gfe.syd09s24/41,Mentat oracle: [2002:a05:66b8:6181:b0:a:ce79:7e3]:9801
+X-Google-Gfe-Request-Trace: acsydv10:443,xqsydcax1:9817,/bns/jo/borg/jo/bns/app-engine-frontend/prod-us-central1.frontend/43.pfe,xqsydcax1:9817,acsydv10:443
+X-Google-Gfe-Response-Body-Transformations: chunked
+X-Google-Gfe-Response-Code-Details-Trace: response_code_set_by_backend,response_code_set_by_backend
+X-Google-Gfe-Service-Trace: apphosting-frontend-l2,app-engine-frontend-http-prod-us-central1,cloud-layer2-gfe-apphosting
+X-Google-Gfe-Version: 2.900.2
+X-Google-Gslb-Service: app-engine-frontend-http-prod-us-central1
+X-Google-Netmon-Label: /bns/jo/borg/jo/bns/app-engine-frontend/prod-us-central1.frontend/43
+X-Google-Serverless-Shardmap-Instance: jo:prod-us-central1
+X-Google-Service: app-engine-frontend-http-prod-us-central1,cloud-layer2-gfe-apphosting
+X-Google-Shellfish-Status: CA0gBEBJ
+
+{"group":{"name":"administrators","description":"Users that can manage groups","owners":"administrators","members":["user:aredulla@google.com","user:heidichan@google.com","user:jsca@google.com","user:kjlubick@google.com","user:phosek@google.com","user:ukai@google.com","user:vadimsh@google.com","user:yiwzhang@google.com"],"globs":[],"nested":["mdb/chrome-troopers"],"created_by":"user:vadimsh@google.com","created_ts":1403147842823080,"modified_by":"user:aredulla@google.com","modified_ts":1729570267377146,"caller_can_modify":true}}
