@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 
 import bassFavicon from '@/common/assets/favicons/bass-32.png';
@@ -21,11 +21,23 @@ import { PageMeta } from '@/common/components/page_meta';
 import { GenFeedbackUrlArgs } from '@/common/tools/utils';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 
+import { MultiSelectFilter } from '../components/device_filtering';
+import { FILTER_OPTIONS } from '../components/device_filtering/mock_data';
+import { SelectedFilters } from '../components/device_filtering/types';
+
 export const DeviceListPage = () => {
+  const [selectedOptions, setSelectedOptions] = useState<SelectedFilters>({});
   return (
     <>
       <PageMeta title="Streamlined Fleet UI" favicon={bassFavicon} />
-      Hello world
+      <div>
+        hello from infra
+        <MultiSelectFilter
+          filterOptions={FILTER_OPTIONS}
+          selectedOptions={selectedOptions}
+          setSelectedOptions={setSelectedOptions}
+        />
+      </div>
     </>
   );
 };
