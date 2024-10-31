@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0d1eb0_0e9021cc",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-31T22:52:43Z",
+      "side": 1,
+      "message": "This calls the UpdateGroup prpc even if I don\u0027t change the description. Same for owners below. Can you check if the value actually changed first?",
+      "revId": "a92f282d83caaba82b9f0571100cdd2339aa80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0563a7ed_16486146",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-10-31T22:52:43Z",
+      "side": 1,
+      "message": "`submitField` to make it clear this triggers submitting.",
+      "revId": "a92f282d83caaba82b9f0571100cdd2339aa80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
