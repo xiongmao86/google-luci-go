@@ -115,10 +115,11 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
     },
     onSuccess: (response) => {
       setSuccessEditedGroup(true);
-      const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
-      membersRef.current?.changeItems(members);
-      globsRef.current?.changeItems(response?.globs as string[]);
-      subgroupsRef.current?.changeItems(response?.nested as string[]);
+      //const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
+      //membersRef.current?.changeItems(members);
+      //globsRef.current?.changeItems(response?.globs as string[]);
+      //subgroupsRef.current?.changeItems(response?.nested as string[]);
+      console.log('removed members success');
       if (!descriptionMode) {
         setDescription(response?.description);
       }
@@ -191,7 +192,9 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
 
   const submitForm = (updateMask: string[]) => {
     setIsUpdating(true);
+    console.log(updateMask);
     const editedMembers = addPrefixToItems('user', membersRef.current?.getItems()!);
+    console.log(editedMembers);
     const editedSubgroups = subgroupsRef.current?.getItems();
     const editedGlobs = addPrefixToItems('user', globsRef.current?.getItems()!);
     const editedGroup = AuthGroup.fromPartial({
@@ -221,6 +224,10 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
       setOwnersMode(false);
     }
     submitForm([field]);
+  }
+
+  const submitList = (list: string) => {
+    submitForm([list])
   }
 
   const deleteGroup = () => {
@@ -341,11 +348,11 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
               {callerCanModify ?
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef}/>
+                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef} submitValues={() => submitList('members')}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef}/>
-                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef}/>
+                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef} submitValues={() => submitList('globs')}/>
+                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef} submitValues={() => submitList('nested')}/>
                   <div>
                     {successEditedGroup &&
                       <Alert severity="success">Group updated</Alert>
