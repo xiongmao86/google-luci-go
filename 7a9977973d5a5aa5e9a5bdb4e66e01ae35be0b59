@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4295b1e_c35254d9",
+        "filename": "milo/ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-10-31T06:08:27Z",
+      "side": 0,
+      "message": "we need to update package-lock.json as well.\nTo prevent merge conflict, let me just update my dependency upgrade CL to include this change.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "7a9977973d5a5aa5e9a5bdb4e66e01ae35be0b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
