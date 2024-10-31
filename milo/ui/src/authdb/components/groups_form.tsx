@@ -223,6 +223,10 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
     submitForm([field]);
   }
 
+  const submitList = (list: string) => {
+    submitForm([list])
+  }
+
   const deleteGroup = () => {
     setOpenDeleteDialog(false);
     deleteMutation.mutate({ 'name': name, 'etag': etag || '' });
@@ -341,11 +345,11 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
               {callerCanModify ?
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef}/>
+                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef} submitValues={() => submitList('members')}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef}/>
-                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef}/>
+                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef} submitValues={() => submitList('globs')}/>
+                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef} submitValues={() => submitList('nested')}/>
                   <div>
                     {successEditedGroup &&
                       <Alert severity="success">Group updated</Alert>
