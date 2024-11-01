@@ -599,6 +599,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a134a2_82cc0114",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-01T04:48:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ca67d6d_b6a30bb4",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459de78a_3eb45a1a",
