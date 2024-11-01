@@ -617,6 +617,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1286f95c_114ce845",
+        "filename": "milo/ui/src/fleet/layouts/fleet_layout.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-01T16:51:53Z",
+      "side": 1,
+      "message": "FYI, we\u0027ll probably want this to go to our Fleet Console root, but not a big deal to change that for this CL.",
+      "parentUuid": "74a134a2_82cc0114",
+      "revId": "cba5446c378d5c7c50eafc20e2480ab5f19e2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459de78a_3eb45a1a",
