@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9109bb51_4c7d5190",
+        "filename": "auth/integration/gcemeta/gcemeta.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-01T19:37:27Z",
+      "side": 1,
+      "message": "woof this is so fragile 😞\n\nI suppose it\u0027s impossible to convince cloud.google.com/go/compute/metadata to allow resetting the cache...",
+      "revId": "fc2dfc3e1ec99732eb7770164ac7523f8da5d48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
