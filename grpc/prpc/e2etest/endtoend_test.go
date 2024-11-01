@@ -163,7 +163,7 @@ func endToEndTest(t *testing.T, responseType string) {
 			sleep: func() time.Duration { return time.Millisecond },
 		}
 		ts, prpcC, client := newTestClient(ctx, &svc, &prpc.Options{
-			AcceptContentSubtype: responseType,
+			ResponseContentSubtype: responseType,
 		})
 		defer ts.Close()
 
