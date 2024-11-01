@@ -52,10 +52,20 @@ type Options struct {
 	// any other transient error per Retry policy.
 	PerRPCTimeout time.Duration
 
+	// RequestContentSubtype defines content type of requests.
+	//
+	// Valid values are "binary", "json" and "text". Empty value defaults to
+	// "binary".
+	//
+	// Can be overridden on per-call basis via CallRequestContentSubtype().
+	RequestContentSubtype string
+
 	// AcceptContentSubtype defines acceptable Content-Type of responses.
 	//
-	// Valid values are "binary" and "json". Empty value defaults to "binary".
-	// It can be overridden on per-call basis via CallAcceptContentSubtype().
+	// Valid values are "binary", "json" and "text". Empty value defaults to
+	// "binary".
+	//
+	// Can be overridden on per-call basis via CallAcceptContentSubtype().
 	AcceptContentSubtype string
 
 	// Debug is a flag indicate if we want to print more logs for debug purpose.
@@ -140,11 +150,33 @@ func ExpectedCode(codes ...codes.Code) *CallOption {
 	}
 }
 
-// CallAcceptContentSubtype returns a CallOption that sets Content-Type.
-// For example, if content-subtype is "json", the Content-Type over the wire
-// will be "application/json".
-// Unlike that of the grpc.CallContentSubtype, sets Content-Type only for
-// response, not for the request.
+// CallRequestContentSubtype returns a CallOption that sets Content-Type of
+// the requests: "binary", "json" or "text".
+//
+// For example, if the content subtype is "json", the Content-Type of the
+// request over the wire will be "application/json" and the request will be
+// encoded as JSON.
+//
+// This has no effect on the response content type. Use CallAcceptContentSubtype
+// to change that.
+func CallRequestContentSubtype(contentSubtype string) *CallOption {
+	return &CallOption{
+		grpc.EmptyCallOption{},
+		func(o *Options) {
+			o.RequestContentSubtype = strings.ToLower(contentSubtype)
+		},
+	}
+}
+
+// CallAcceptContentSubtype returns a CallOption that sets Accept header
+// telling the server what content type to use for the response:  "binary",
+// "json" or "text".
+//
+// For example, if the content subtype is "json", the response Content-Type over
+// the wire will be "application/json" and the response will be encoded as JSON.
+//
+// This has no effect on the request content type. Use CallRequestContentSubtype
+// to change that.
 func CallAcceptContentSubtype(contentSubtype string) *CallOption {
 	return &CallOption{
 		grpc.EmptyCallOption{},
