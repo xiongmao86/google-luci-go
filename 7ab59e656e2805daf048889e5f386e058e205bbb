@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa005d5_2cae6d46",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-01T02:53:46Z",
+      "side": 1,
+      "message": "Missing explanation comment.",
+      "revId": "7ab59e656e2805daf048889e5f386e058e205bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca0a7bb_f1162343",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-01T02:53:46Z",
+      "side": 1,
+      "message": "nit: missing `;` at the end (and a few other spots in this file). Do you have a linter set up in your IDE?",
+      "revId": "7ab59e656e2805daf048889e5f386e058e205bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
