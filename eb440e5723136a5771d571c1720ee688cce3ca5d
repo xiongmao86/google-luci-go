@@ -16,6 +16,24 @@
       "message": "We should probably set the proper bug component for the labs warning banner like in the /fleet/devices page\n```suggestion\nexport function Component() {\n  const { setFeedbackUrlArgs } \u003d useOutletContext() as {\n    setFeedbackUrlArgs: React.Dispatch\u003c\n      React.SetStateAction\u003cGenFeedbackUrlArgs\u003e\n    \u003e;\n  };\n\n  useEffect(() \u003d\u003e {\n    setFeedbackUrlArgs({ bugComponent: \u00271664178\u0027 });\n    return () \u003d\u003e setFeedbackUrlArgs(undefined);\n  }, [setFeedbackUrlArgs]);\n\n```",
       "revId": "eb440e5723136a5771d571c1720ee688cce3ca5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2457aa_0e0bdc86",
+        "filename": "milo/ui/src/fleet/pages/sandbox_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-04T16:45:23Z",
+      "side": 1,
+      "message": "Fix applied. We should de-duplicate this logic later on, possibly by creating some shared wrapper code for all Fleet pages.",
+      "parentUuid": "1721acec_11f301e9",
+      "revId": "eb440e5723136a5771d571c1720ee688cce3ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
