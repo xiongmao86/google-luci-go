@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1f6676_58ad0a2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2024-11-04T18:58:11Z",
+      "side": 1,
+      "message": "imo we should just remove text encoding for rpc requests/response.... json better for anything you may want to use text for.",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "59654924bb5f5d86d9f6e8aebb8cbfc0c232978c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
