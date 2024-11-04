@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "288d996b_01d07d14",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-04T10:22:57Z",
+      "side": 1,
+      "message": "I don\u0027t think eslint catches this but thanks for the heads up",
+      "parentUuid": "21970bf3_00e088d6",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "1a943b3c1fb30f84c8ca04965d3746232f451619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f122d98_427cb81e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-31T21:00:35Z",
       "side": 1,
       "message": "If you reset the implementation in the afterEach hook, you will also need to move the mock setup to the beforeEach hook.\n\nOtherwise, the next test case will not get the mock impl.\n\nHere\u0027s my suggestion:\n\n1. change the mock implementation from L16-24 to\n```\njest.mock(\u0027react-router-dom\u0027, () \u003d\u003e {\n  return self.createSelectiveSpiesFromModule\u003c\n    typeof import(\u0027react-router-dom\u0027)\n  \u003e(\u0027react-router-dom\u0027, [\u0027useMatches\u0027]);\n});\n```\nThis replaces `useMatches` with a spy. The implementation is unchanged.\nThis allow you to place the `jest.mock` statement after the import statements.\nBecause it\u0027s no longer referencing identifiers in the module scope.\n\n2. In the `beforeEach` block, declare that `useMatches` is mocked.\n```\nuseMatchesMock \u003d jest.mocked(useMatches);\n```\nTo make `useMatches` usable outside of the `beforeEach` hook, you also need to declare the `useMatches` in the declare block.\n```\nlet useMatchesMock: jest.MockedFunctionDeep\u003ctypeof useMatches \u003e;\n```\n\n3. In the test case, mock the implementation. (you have already done this)\n```\nuseMatchesMock.mockImplementation(() \u003d\u003e {...});\n```\n\n4. In the `afterEach` block, reset the mock implementation.\n```\nrelatedBuildsTableSpy.mockReset();\n```\nThis resets the mock to it\u0027s original implementation, which just forwards the calls to the actual implementation of `useMatches`.\n\nYou can find an example here:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/build/components/build_table/summary_column/summary_column.test.tsx#30",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 6
+      },
+      "revId": "1a943b3c1fb30f84c8ca04965d3746232f451619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73d1356_cd0174c4",
+        "filename": "milo/ui/src/common/layouts/base_layout.test.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-04T10:22:57Z",
+      "side": 1,
+      "message": "This seems as lot better, clearly I need to learn more about jest, thanks!",
+      "parentUuid": "7f122d98_427cb81e",
       "range": {
         "startLine": 63,
         "startChar": 4,
