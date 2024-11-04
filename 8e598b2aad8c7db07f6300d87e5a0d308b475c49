@@ -141,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f0d963_d7361b2a",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-04T15:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1abe5e29_0a7c7297",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26816cdd_99c45097",
@@ -340,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c2f497_db6565dd",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-04T15:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "411fa9e0_002dc3f9",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e81ee00_62b11f5d",
@@ -410,6 +458,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b57ca2_1258461b",
+        "filename": "milo/ui/src/fleet/components/device_filtering/device_filtering.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-04T15:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ac0cb4_b5bab659",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 67
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b276b88_a7778c91",
@@ -423,6 +495,30 @@
       "writtenOn": "2024-10-30T22:50:36Z",
       "side": 1,
       "message": "I thought it was a bit surprising to have the entire Add Filter dropdown show up when clicking on a selected chip. \n\nMy expectation as a user was more that if you clicked on a single chip, you would select only from the other options in the same category. ie: If I was clicking on a chip for \"Option 1\" my expectation would be to see all of the options for \"Option 1\" rather than seeing Option 1, Option 2, etc.\n\nThis doesn\u0027t seem to be specified in detail in the original spec[1], but this is based on the principle that I expect this interaction to be scoped to the data that I am interacting directly with. \n\n[1] https://carbon.googleplex.com/android-tools-and-data/pages/filtering/usage#ad74ccc4-117c-4bc4-8687-61debcaccc47",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 8
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1ebecf_849330f1",
+        "filename": "milo/ui/src/fleet/components/device_filtering/selected_chip.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-04T15:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b276b88_a7778c91",
       "range": {
         "startLine": 73,
         "startChar": 0,
