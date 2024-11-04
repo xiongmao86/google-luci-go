@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2e9799_9d43358a",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-04T18:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ba0250_d83d94e6",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "c85ed8a8a36f227207ce24c6968fe42ac2c8f14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd6f142f_1f8e4dc6",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-01T23:04:52Z",
       "side": 1,
       "message": "nit: need to annotate this error, otherwise the error message would just be \"too long ...\" (what is long?)",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "c85ed8a8a36f227207ce24c6968fe42ac2c8f14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67dcc9d2_48d711ec",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-04T18:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd6f142f_1f8e4dc6",
       "range": {
         "startLine": 80,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67c9a4e_b9de84fd",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-04T18:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00de3ada_b1c54258",
+      "range": {
+        "startLine": 100,
+        "startChar": 25,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "c85ed8a8a36f227207ce24c6968fe42ac2c8f14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce679f8_5ef55ffb",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-11-01T23:04:52Z",
       "side": 1,
       "message": "nit: \"when\"",
+      "range": {
+        "startLine": 106,
+        "startChar": 23,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "c85ed8a8a36f227207ce24c6968fe42ac2c8f14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61357df8_c5f47eef",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-04T18:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce679f8_5ef55ffb",
       "range": {
         "startLine": 106,
         "startChar": 23,
