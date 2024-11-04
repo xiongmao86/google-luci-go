@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28f6c73d_58568a65",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-04T06:45:34Z",
+      "side": 1,
+      "message": "Could you upload and link to a demo app?\n\nAlso, I think based on what\u0027s currently here, I think the following can happen:\n1. Go to a group (e.g. `aredulla-test`), which as its original description let\u0027s say `\"a\"`.\n2. Change the description to `\"b\"`, and submit.\n3. Change the description to `\"a\"` (i.e. the initial description)\n  - I think the UI would not actually send an `UpdateGroup` request, even though it should",
+      "parentUuid": "1d677099_53577025",
+      "revId": "a92f282d83caaba82b9f0571100cdd2339aa80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0563a7ed_16486146",
         "filename": "milo/ui/src/authdb/components/groups_form.tsx",
         "patchSetId": 15
