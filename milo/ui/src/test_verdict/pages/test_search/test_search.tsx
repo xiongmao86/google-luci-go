@@ -22,7 +22,7 @@ import { UiPage } from '@/common/constants/view';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 
-import { DEFAULT_TEST_PROJECT } from '../../../routes/search_loader/search_redirection_loader';
+import { DEFAULT_TEST_PROJECT } from '../../../core/routes/search_loader/search_redirection_loader';
 
 import { TestList } from './test_list';
 
