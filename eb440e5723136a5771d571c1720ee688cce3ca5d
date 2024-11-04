@@ -34,6 +34,24 @@
       "parentUuid": "1721acec_11f301e9",
       "revId": "eb440e5723136a5771d571c1720ee688cce3ca5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b277b0_4be862ac",
+        "filename": "milo/ui/src/fleet/pages/sandbox_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-04T16:51:25Z",
+      "side": 1,
+      "message": "Agreed it could probably live somewhere in the layout.",
+      "parentUuid": "4a2457aa_0e0bdc86",
+      "revId": "eb440e5723136a5771d571c1720ee688cce3ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
