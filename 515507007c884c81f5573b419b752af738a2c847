@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1a44da_a60ccdd0",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-05T21:59:19Z",
+      "side": 1,
+      "message": "better to ditch `merr` and just log all errors as they happen, because `merr.Error()` will log something like \"\u003csome error\u003e and 123 other errors\" which is often not very useful.",
+      "range": {
+        "startLine": 593,
+        "startChar": 3,
+        "endLine": 599,
+        "endChar": 4
+      },
+      "revId": "515507007c884c81f5573b419b752af738a2c847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
