@@ -16,6 +16,47 @@
       "message": "PTAL, see the bug (it has nothing to do with BB or Swarming though)",
       "revId": "ea617dd9b5021665905d60affbf3979dd6015321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47d9ae2_a4b612b5",
+        "filename": "tokenserver/cmd/luci_machine_tokend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-05T23:01:40Z",
+      "side": 1,
+      "message": "In the case that we successfully write the token file to the TokenFileCopy pathes, do we want to set the `status.UpdateReason` to `UpdateReasonMissingTokenCopy`? Currently it\u0027ll use `UpdateReasonTokenIsGood`",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d6eb46e_fb6193f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tokenserver/cmd/luci_machine_tokend/main.go",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ea617dd9b5021665905d60affbf3979dd6015321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
