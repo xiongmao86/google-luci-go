@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d989b83_df158e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-05T14:33:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "55a2875b_7209bf94",
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d002f5_c5b84a43",
@@ -244,6 +262,30 @@
       "side": 1,
       "message": "Yes good point, I found that I can navigate the drop down with the \"o\" key but it only works on the first level, I definitely need learn more on this and improve it",
       "parentUuid": "26816cdd_99c45097",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 56
+      },
+      "revId": "8e598b2aad8c7db07f6300d87e5a0d308b475c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367911c0_c1c0244a",
+        "filename": "milo/ui/src/fleet/components/device_filtering/add_filter_dropdown.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-05T14:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "797434d4_1196e1ca",
       "range": {
         "startLine": 69,
         "startChar": 30,
