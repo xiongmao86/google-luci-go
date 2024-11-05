@@ -594,10 +594,10 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 			for i, bld := range validBlds {
 				merr[i] = model.EvaluateBuildForCustomBuilderMetrics(ctx, bld, false)
 			}
-			if merr.First() == nil {
-				return nil
+			if merr.First() != nil {
+				logging.Errorf(ctx, "failed to evaluate build for custom builder metrics: %s", merr.Error())
 			}
-			return merr
+			return nil
 		}
 	})
 	if err != nil {
