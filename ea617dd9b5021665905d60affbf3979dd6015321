@@ -57,6 +57,30 @@
       ],
       "revId": "ea617dd9b5021665905d60affbf3979dd6015321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dafb83_e1db805c",
+        "filename": "tokenserver/cmd/luci_machine_tokend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-05T23:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e47d9ae2_a4b612b5",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 53
+      },
+      "revId": "ea617dd9b5021665905d60affbf3979dd6015321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
