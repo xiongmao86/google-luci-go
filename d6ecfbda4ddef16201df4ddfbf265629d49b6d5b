@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6998383c_aa6bbe14",
+        "filename": "common/proto/fieldmasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-05T02:43:17Z",
+      "side": 1,
+      "message": "this is buggy, it doesn\u0027t handle `repeated google.protobuf.FieldMask` correctly (by I decided not to care).",
+      "range": {
+        "startLine": 116,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 4
+      },
+      "revId": "d6ecfbda4ddef16201df4ddfbf265629d49b6d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0a2469_04bffb9e",
+        "filename": "common/proto/fieldmasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-05T02:43:17Z",
+      "side": 1,
+      "message": "This is buggy, it should use an explicit mapping from JSON field name to proto field name derived based on protobuf descriptors. Instead it assumes the default (this will not work when using `[json_name]` field attribute). I also decided not to care.",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 24
+      },
+      "revId": "d6ecfbda4ddef16201df4ddfbf265629d49b6d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
