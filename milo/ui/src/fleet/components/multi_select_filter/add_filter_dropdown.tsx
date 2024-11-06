@@ -12,9 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import ArrowRightIcon from '@mui/icons-material/ArrowRight';
 import SearchIcon from '@mui/icons-material/Search';
-import { Divider, MenuItem, TextField, Menu } from '@mui/material';
+import { Divider, MenuItem, TextField, Menu, Typography } from '@mui/material';
 import { useState } from 'react';
+
+import { SearchInput } from '@/common/components/search_input';
 
 import { OptionsDropdown } from './options_dropdown';
 import { FilterOption, SelectedFilters } from './types';
@@ -64,9 +67,8 @@ export function AddFilterDropdown({
           padding: '0 10px',
         }}
       >
-        <SearchIcon />
         <TextField
-          placeholder="Search"
+          placeholder="search"
           variant="standard"
           onChange={(e) => setSearchQuery(e.currentTarget.value)}
           value={searchQuery}
@@ -74,9 +76,13 @@ export function AddFilterDropdown({
           // TODO(pietroscutta) investigate accessibility implications of autofocus
           // eslint-disable-next-line jsx-a11y/no-autofocus
           autoFocus
+          slotProps={{
+            input: {
+              startAdornment: <SearchIcon />,
+            },
+          }}
         />
       </div>
-      <Divider />
       {filterOptions
         .filter(
           (opt) =>
@@ -98,11 +104,16 @@ export function AddFilterDropdown({
             <button
               // Is there a better way to have semantic html without
               // the styling / functionality ?
-              style={{
+              css={{
                 all: 'initial',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                width: '100%',
               }}
             >
-              <p>{o.label}</p>
+              <Typography variant="body2">{o.label}</Typography>
+              <ArrowRightIcon />
             </button>
             <OptionsDropdown
               onClose={(_, reason) => {

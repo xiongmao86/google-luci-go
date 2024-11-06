@@ -1,4 +1,13 @@
-import { Checkbox, MenuItem, Menu, PopoverOrigin } from '@mui/material';
+import {
+  Checkbox,
+  MenuItem,
+  Menu,
+  PopoverOrigin,
+  Button,
+  Divider,
+  Typography,
+} from '@mui/material';
+import { useState } from 'react';
 
 import { FilterOption, SelectedFilters } from './types';
 
@@ -22,43 +31,87 @@ export function OptionsDropdown({
   setSelectedOptions: React.Dispatch<React.SetStateAction<SelectedFilters>>;
   anchorOrigin?: PopoverOrigin | undefined;
 }) {
+  const [tempSelectedOptions, setTempSelectedOptions] =
+    useState(selectedOptions);
+
   const flipOption = (o2Value: string) =>
-    setSelectedOptions({
-      ...selectedOptions,
+    setTempSelectedOptions({
+      ...tempSelectedOptions,
       [option.value]: {
-        ...(selectedOptions[option.value] ?? {}),
-        [o2Value]: !selectedOptions[option.value]?.[o2Value],
+        ...(tempSelectedOptions[option.value] ?? {}),
+        [o2Value]: !tempSelectedOptions[option.value]?.[o2Value],
       },
     });
+
+  const resetTempOptions = () => setTempSelectedOptions(selectedOptions);
+  const confirmTempOptions = () => {
+    setSelectedOptions(tempSelectedOptions);
+    if (onClose) onClose({}, 'backdropClick');
+  };
 
   return (
     <Menu
       variant="selectedMenu"
-      onClose={onClose}
+      onClose={(...args) => {
+        if (onClose) onClose(...args);
+        resetTempOptions();
+      }}
       open={open}
       anchorEl={anchorEl}
       anchorOrigin={anchorOrigin}
+      onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+        if (e.key === 'Enter') confirmTempOptions();
+      }}
     >
       {option.options.map((o2) => (
         <MenuItem
           key={`innerMenu-${option.value}-${o2.value}`}
           disableRipple
-          onClick={() => flipOption(o2.value)}
+          onClick={(e) => {
+            if (e.type === 'keydown') {
+              const parsedE =
+                e as unknown as React.KeyboardEvent<HTMLLIElement>;
+              if (parsedE.key === 'Enter') return;
+            }
+            flipOption(o2.value);
+          }}
         >
           <button
-            style={{
+            css={{
               all: 'initial',
+              display: 'flex',
+              alignItems: 'center',
             }}
           >
             <Checkbox
               inputProps={{ 'aria-label': 'controlled' }}
-              checked={!!selectedOptions[option.value]?.[o2.value]}
+              checked={!!tempSelectedOptions[option.value]?.[o2.value]}
               tabIndex={-1}
             />
-            {o2.label}
+            <Typography variant="body2">{o2.label}</Typography>
           </button>
         </MenuItem>
       ))}
+      <Divider />
+      <div
+        css={{
+          display: 'flex',
+          gap: 10,
+          padding: 10,
+          paddingLeft: 60,
+        }}
+      >
+        <Button disableElevation onClick={resetTempOptions}>
+          Cancel
+        </Button>
+        <Button
+          disableElevation
+          variant="contained"
+          onClick={confirmTempOptions}
+        >
+          Confirm
+        </Button>
+      </div>
       {/* Add apply/cancel buttons */}
     </Menu>
   );
