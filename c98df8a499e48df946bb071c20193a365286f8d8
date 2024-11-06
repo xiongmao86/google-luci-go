@@ -16,6 +16,24 @@
       "message": "Apologies, I just saw that my code review +1 got lost at some point - adding it again 😊",
       "revId": "c98df8a499e48df946bb071c20193a365286f8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bebd7376_c9b8de3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-06T20:06:48Z",
+      "side": 1,
+      "message": "In this scenario, especially if you think the changes you made since my last review are small, feel free to get a +1 from someone else in the same timezone instead, so you don\u0027t have to wait an entire day for me to +1 again.",
+      "parentUuid": "519ba33f_3eec7fb4",
+      "revId": "c98df8a499e48df946bb071c20193a365286f8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
