@@ -19,6 +19,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
 
 	"go.chromium.org/luci/resultdb/internal/invocations"
@@ -48,6 +49,8 @@ func (s *resultDBServer) GetInvocation(ctx context.Context, in *pb.GetInvocation
 	// prevent subtle bugs and TOC-TOU vulnerabilities.
 	ctx, cancel := span.ReadOnlyTransaction(ctx)
 	defer cancel()
+
+	auth.CurrentIdentity()
 
 	if err := permissions.VerifyInvocationByName(ctx, in.Name, rdbperms.PermGetInvocation); err != nil {
 		return nil, err
