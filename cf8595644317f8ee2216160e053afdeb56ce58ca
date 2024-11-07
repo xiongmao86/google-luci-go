@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3457a71_18b264d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-07T23:59:58Z",
+      "side": 1,
+      "message": "The timestamp component is mostly what we changed, also changed the PRPCs to use the protos and services in LUCI UI.\nI also removed all usages of monorail as it is no longer supported by the backend anyway.\nI also removed the layout.\nSo similar minor changes like this.",
+      "parentUuid": "9b311861_13e3ed2e",
+      "revId": "cf8595644317f8ee2216160e053afdeb56ce58ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11501a31_ed507d79",
         "filename": "milo/ui/src/clusters/services/services.ts",
         "patchSetId": 4
