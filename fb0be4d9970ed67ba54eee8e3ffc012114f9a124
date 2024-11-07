@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4cdce2_c69d802a",
+        "filename": "common/testing/truth/should/float.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3355336
+      },
+      "writtenOn": "2024-11-07T01:52:53Z",
+      "side": 1,
+      "message": "Can we use math.IsNaN and not do clever things?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "fb0be4d9970ed67ba54eee8e3ffc012114f9a124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
