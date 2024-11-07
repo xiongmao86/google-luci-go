@@ -34,6 +34,24 @@
       "parentUuid": "519ba33f_3eec7fb4",
       "revId": "c98df8a499e48df946bb071c20193a365286f8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03454a0f_9dd095f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-07T08:48:54Z",
+      "side": 1,
+      "message": "Ok sounds good. In this case submitting was not really blocking me but I\u0027ll keep it in mind 😊",
+      "parentUuid": "bebd7376_c9b8de3b",
+      "revId": "c98df8a499e48df946bb071c20193a365286f8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
