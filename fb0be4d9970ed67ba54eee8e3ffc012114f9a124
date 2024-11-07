@@ -46,6 +46,30 @@
       },
       "revId": "fb0be4d9970ed67ba54eee8e3ffc012114f9a124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f483283_5da89e45",
+        "filename": "common/testing/truth/should/float.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-07T01:55:47Z",
+      "side": 1,
+      "message": "So, math.IsNaN is only defined on `float64`.\n\n```\n// IsNaN reports whether f is an IEEE 754 “not-a-number” value.\nfunc IsNaN(f float64) (is bool) {\n\t// IEEE 754 says that only NaNs satisfy f !\u003d f.\n\t// To avoid the floating-point hardware, could use:\n\t//\tx :\u003d Float64bits(f);\n\t//\treturn uint32(x\u003e\u003eshift)\u0026mask \u003d\u003d mask \u0026\u0026 x !\u003d uvinf \u0026\u0026 x !\u003d uvneginf\n\treturn f !\u003d f\n}  \n```\n\nI think using the `!\u003d` trick is better than casting a float32 to a float64 just to check if the result is NaN or not.",
+      "parentUuid": "6b4cdce2_c69d802a",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "fb0be4d9970ed67ba54eee8e3ffc012114f9a124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
