@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063a7c11_efcd7112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-07T05:30:42Z",
+      "side": 1,
+      "message": "This CL moves the code base, change component usage, and fixes all the tests, it does not yet route to luci analysis, a follow up CL will add that.",
+      "revId": "cf8595644317f8ee2216160e053afdeb56ce58ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
