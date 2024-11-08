@@ -172,7 +172,7 @@ export interface QueryChangepointsInGroupRequest {
     | QueryChangepointsInGroupRequest_ChangepointIdentifier
     | undefined;
   /** A filter to be applied to each changepoint. */
-  readonly predicate: ChangepointPredicate | undefined;
+  readonly predicate: ChangepointPredicateLegacy | undefined;
 }
 
 /**
@@ -1306,7 +1306,7 @@ export const QueryChangepointsInGroupRequest: MessageFns<QueryChangepointsInGrou
       QueryChangepointsInGroupRequest_ChangepointIdentifier.encode(message.groupKey, writer.uint32(18).fork()).join();
     }
     if (message.predicate !== undefined) {
-      ChangepointPredicate.encode(message.predicate, writer.uint32(26).fork()).join();
+      ChangepointPredicateLegacy.encode(message.predicate, writer.uint32(26).fork()).ldelim();
     }
     return writer;
   },
@@ -1339,7 +1339,7 @@ export const QueryChangepointsInGroupRequest: MessageFns<QueryChangepointsInGrou
             break;
           }
 
-          message.predicate = ChangepointPredicate.decode(reader, reader.uint32());
+          message.predicate = ChangepointPredicateLegacy.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -1357,7 +1357,7 @@ export const QueryChangepointsInGroupRequest: MessageFns<QueryChangepointsInGrou
       groupKey: isSet(object.groupKey)
         ? QueryChangepointsInGroupRequest_ChangepointIdentifier.fromJSON(object.groupKey)
         : undefined,
-      predicate: isSet(object.predicate) ? ChangepointPredicate.fromJSON(object.predicate) : undefined,
+      predicate: isSet(object.predicate) ? ChangepointPredicateLegacy.fromJSON(object.predicate) : undefined,
     };
   },
 
@@ -1370,7 +1370,7 @@ export const QueryChangepointsInGroupRequest: MessageFns<QueryChangepointsInGrou
       obj.groupKey = QueryChangepointsInGroupRequest_ChangepointIdentifier.toJSON(message.groupKey);
     }
     if (message.predicate !== undefined) {
-      obj.predicate = ChangepointPredicate.toJSON(message.predicate);
+      obj.predicate = ChangepointPredicateLegacy.toJSON(message.predicate);
     }
     return obj;
   },
@@ -1385,7 +1385,7 @@ export const QueryChangepointsInGroupRequest: MessageFns<QueryChangepointsInGrou
       ? QueryChangepointsInGroupRequest_ChangepointIdentifier.fromPartial(object.groupKey)
       : undefined;
     message.predicate = (object.predicate !== undefined && object.predicate !== null)
-      ? ChangepointPredicate.fromPartial(object.predicate)
+      ? ChangepointPredicateLegacy.fromPartial(object.predicate)
       : undefined;
     return message;
   },
