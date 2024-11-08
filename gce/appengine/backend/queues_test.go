@@ -869,7 +869,7 @@ func TestQueues(t *testing.T) {
 func TestGetScalingType(t *testing.T) {
 	t.Parallel()
 	changes := []*config.Schedule{
-		&config.Schedule{
+		{
 			Min: 2,
 			Max: 2,
 			Length: &config.TimePeriod{

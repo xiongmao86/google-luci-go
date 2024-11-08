@@ -419,9 +419,9 @@ func TestE2E(t *testing.T) {
 		nt := resp.GetNewTestVariants()
 		assert.Loosely(t, len(nt), should.Equal(3))
 		expected := []*pb.QueryNewTestVariantsResponse_NewTestVariant{
-			&pb.QueryNewTestVariantsResponse_NewTestVariant{TestId: "A", VariantHash: vh},
-			&pb.QueryNewTestVariantsResponse_NewTestVariant{TestId: "B", VariantHash: vh},
-			&pb.QueryNewTestVariantsResponse_NewTestVariant{TestId: "E", VariantHash: vh},
+			{TestId: "A", VariantHash: vh},
+			{TestId: "B", VariantHash: vh},
+			{TestId: "E", VariantHash: vh},
 		}
 		assert.Loosely(t, nt, should.Resemble(expected))
 	})

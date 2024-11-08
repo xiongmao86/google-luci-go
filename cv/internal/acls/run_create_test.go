@@ -85,11 +85,11 @@ func TestCheckRunCLs(t *testing.T) {
 		var clid int64
 		addCL := func(triggerer, owner string, m run.Mode) (*changelist.CL, *run.Trigger) {
 			ct.GFake.AddLinkedAccountMapping([]*gerritpb.EmailInfo{
-				&gerritpb.EmailInfo{Email: owner},
+				{Email: owner},
 			})
 
 			ct.GFake.AddLinkedAccountMapping([]*gerritpb.EmailInfo{
-				&gerritpb.EmailInfo{Email: triggerer},
+				{Email: triggerer},
 			})
 
 			clid++
@@ -120,7 +120,7 @@ func TestCheckRunCLs(t *testing.T) {
 		}
 		addDep := func(base *changelist.CL, owner string) *changelist.CL {
 			ct.GFake.AddLinkedAccountMapping([]*gerritpb.EmailInfo{
-				&gerritpb.EmailInfo{Email: owner},
+				{Email: owner},
 			})
 
 			clid++

@@ -296,7 +296,7 @@ func TestNewPatchsetUploadRun(t *testing.T) {
 			assert.Loosely(t, ct.PMNotifier.UpdateConfig(ctx, lProject), should.BeNil)
 			updated := ct.Clock.Now().Add(time.Minute)
 			ct.GFake.AddLinkedAccountMapping([]*gerritpb.EmailInfo{
-				&gerritpb.EmailInfo{Email: "uploader-99@example.com"},
+				{Email: "uploader-99@example.com"},
 			})
 			ct.AddCommitter("uploader-99")
 			ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLRestricted(lProject), gf.CI(
