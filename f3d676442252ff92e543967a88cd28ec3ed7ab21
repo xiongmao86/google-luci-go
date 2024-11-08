@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af35260_ed0a5eac",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-08T23:48:53Z",
+      "side": 1,
+      "message": "I want to do this instead: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6006526/\n\nI think the preferred formatting changed recently.",
+      "parentUuid": "59b395bd_c6e89af8",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "f3d676442252ff92e543967a88cd28ec3ed7ab21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba16c5c_3ac682b1",
