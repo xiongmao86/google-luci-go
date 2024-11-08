@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b1e9b6_59ca195e",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-08T23:24:56Z",
+      "side": 1,
+      "message": "In my heart, I feel that `auth` and `server` are peers in the dependency graph of the universe, but evidently that is not the case. I can depend on the auth library in this test without introducing a circular dependency. Removed.",
+      "parentUuid": "9cf2ceac_de5a5a2e",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "36e57b309f90d4c485e79524283f9b2e16734579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b237f7b_b4837fb2",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a549b2_9e7487ca",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-08T23:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b237f7b_b4837fb2",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "36e57b309f90d4c485e79524283f9b2e16734579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc3685d_0d233e8c",
@@ -61,6 +109,30 @@
       "writtenOn": "2024-11-08T23:16:10Z",
       "side": 1,
       "message": "This is unsafe, see doc for https://pkg.go.dev/go.chromium.org/luci/server/servertest#RunServer",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "36e57b309f90d4c485e79524283f9b2e16734579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f686f58_db5106e0",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-08T23:24:56Z",
+      "side": 1,
+      "message": "It is done.",
+      "parentUuid": "3bc3685d_0d233e8c",
       "range": {
         "startLine": 30,
         "startChar": 1,
