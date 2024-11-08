@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e99c62d_6ff0a186",
+        "filename": "web/rpcexplorer/src/data/autocomplete.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T22:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd05fbc9_be21f2a7",
+      "range": {
+        "startLine": 340,
+        "startChar": 26,
+        "endLine": 340,
+        "endChar": 28
+      },
+      "revId": "ec8d3e80d2c278db6b5a942380cee45633ca6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e9ca25_bd763332",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-08T22:40:48Z",
       "side": 1,
       "message": "nit: prefer `!\u003d\u003d`.\n\nAlso why is this needed now but not before?",
+      "range": {
+        "startLine": 499,
+        "startChar": 4,
+        "endLine": 499,
+        "endChar": 20
+      },
+      "revId": "ec8d3e80d2c278db6b5a942380cee45633ca6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc49b4b_a775e71b",
+        "filename": "web/rpcexplorer/src/data/prpc.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T22:49:09Z",
+      "side": 1,
+      "message": "Done.\n\nThis is a fix for \"an infinite recursion bug\", see the commit message.",
+      "parentUuid": "52e9ca25_bd763332",
       "range": {
         "startLine": 499,
         "startChar": 4,
