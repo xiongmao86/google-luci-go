@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907a62cf_7b2171a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T01:03:20Z",
+      "side": 1,
+      "message": "PTAL, I hope it makes sense. It took me a while to remember how this code works...\n\nThere\u0027ll be a separate CL to actually build it so it can be embedded into Go servers.",
+      "revId": "ec8d3e80d2c278db6b5a942380cee45633ca6a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
