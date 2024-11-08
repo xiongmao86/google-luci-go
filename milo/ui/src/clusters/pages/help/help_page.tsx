@@ -28,7 +28,11 @@ import Typography, { TypographyProps } from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
 import { useLocation, useNavigate, Link as RouterLink } from 'react-router-dom';
 
+import FeedbackSnackbar from '@/clusters/components/error_snackbar/feedback_snackbar';
 import PageHeading from '@/clusters/components/headings/page_heading/page_heading';
+import { SnackbarContextWrapper } from '@/clusters/context/snackbar_context';
+import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 
 import ruleIdentifiersImageUrl from './images/failure_association_rule_identifiers.png';
 import monorailComponentImageUrl from './images/monorail_component.png';
@@ -42,7 +46,7 @@ const AccordionHeading = styled(Typography)<TypographyProps>(() => ({
   'font-size': 18,
 }));
 
-const HelpPage = () => {
+export const HelpPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -122,7 +126,8 @@ const HelpPage = () => {
             <img
               src={ruleIdentifiersImageUrl}
               alt="Test is the fully-qualified test ID. It appears under tFhe MILO Test Results tab
-                    under the heading ID. The reason is the failure reason, which appears in the MILO Test Results tab under the heading Failure Reason."
+                    under the heading ID. The reason is the failure reason, which appears in the
+                     MILO Test Results tab under the heading Failure Reason."
             ></img>
           </Typography>
           <Typography paragraph>
@@ -586,4 +591,19 @@ const HelpPage = () => {
   );
 };
 
-export default HelpPage;
+export function Component() {
+  return (
+    <TrackLeafRoutePageView contentGroup="clusters">
+      <RecoverableErrorBoundary
+        // See the documentation in `<LoginPage />` to learn why we handle error
+        // this way.
+        key="clusters"
+      >
+        <SnackbarContextWrapper>
+          <HelpPage />
+          <FeedbackSnackbar />
+        </SnackbarContextWrapper>
+      </RecoverableErrorBoundary>
+    </TrackLeafRoutePageView>
+  );
+}

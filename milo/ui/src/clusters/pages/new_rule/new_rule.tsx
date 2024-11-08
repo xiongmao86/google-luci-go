@@ -26,11 +26,17 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import BugPicker from '@/clusters/components/bug_picker/bug_picker';
 import ErrorAlert from '@/clusters/components/error_alert/error_alert';
+import FeedbackSnackbar from '@/clusters/components/error_snackbar/feedback_snackbar';
 import PanelHeading from '@/clusters/components/headings/panel_heading/panel_heading';
 import RuleEditInput from '@/clusters/components/rule_edit_input/rule_edit_input';
-import { SnackbarContext } from '@/clusters/context/snackbar_context';
+import {
+  SnackbarContext,
+  SnackbarContextWrapper,
+} from '@/clusters/context/snackbar_context';
 import { useRulesService } from '@/clusters/services/services';
 import { linkToRule } from '@/clusters/tools/urlHandling/links';
+import { RecoverableErrorBoundary } from '@/common/components/error_handling';
+import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params';
 import { ClusterId } from '@/proto/go.chromium.org/luci/analysis/proto/v1/common.pb';
 import {
@@ -38,12 +44,11 @@ import {
   Rule,
 } from '@/proto/go.chromium.org/luci/analysis/proto/v1/rules.pb';
 
-const NewRulePage = () => {
+export const NewRulePage = () => {
   const { project } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSyncedSearchParams();
 
-  const [bugSystem, setBugSystem] = useState<string>('');
   const [bugId, setBugId] = useState<string>('');
   const [definition, setDefinition] = useState<string>('');
   const [sourceCluster, setSourceCluster] = useState<ClusterId>({
@@ -85,10 +90,6 @@ const NewRulePage = () => {
     );
   }
 
-  const handleBugSystemChange = (bugSystem: string) => {
-    setBugSystem(bugSystem);
-  };
-
   const handleBugIdChange = (bugId: string) => {
     setBugId(bugId);
   };
@@ -102,7 +103,7 @@ const NewRulePage = () => {
       parent: `projects/${project}`,
       rule: Rule.create({
         bug: {
-          system: bugSystem,
+          system: 'buganizer',
           id: bugId,
         },
         ruleDefinition: definition,
@@ -166,12 +167,7 @@ const NewRulePage = () => {
           <Grid item container xs>
             <Grid item xs={6}>
               <Typography>Associated bug</Typography>
-              <BugPicker
-                bugSystem={bugSystem}
-                bugId={bugId}
-                handleBugSystemChanged={handleBugSystemChange}
-                handleBugIdChanged={handleBugIdChange}
-              />
+              <BugPicker bugId={bugId} handleBugIdChanged={handleBugIdChange} />
             </Grid>
           </Grid>
           <Grid item xs marginTop="1rem">
@@ -200,4 +196,19 @@ const NewRulePage = () => {
   );
 };
 
-export default NewRulePage;
+export function Component() {
+  return (
+    <TrackLeafRoutePageView contentGroup="clusters">
+      <RecoverableErrorBoundary
+        // See the documentation in `<LoginPage />` to learn why we handle error
+        // this way.
+        key="clusters"
+      >
+        <SnackbarContextWrapper>
+          <NewRulePage />
+          <FeedbackSnackbar />
+        </SnackbarContextWrapper>
+      </RecoverableErrorBoundary>
+    </TrackLeafRoutePageView>
+  );
+}
