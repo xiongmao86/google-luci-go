@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf2ceac_de5a5a2e",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T23:16:10Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "36e57b309f90d4c485e79524283f9b2e16734579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b237f7b_b4837fb2",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T23:16:10Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix server/servertest` to fix this.\n\nPlease fix. Basically a new line before \"go.chromium.org/luci/server\"",
+      "parentUuid": "94311079_728d15c4",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "36e57b309f90d4c485e79524283f9b2e16734579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc3685d_0d233e8c",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T23:16:10Z",
+      "side": 1,
+      "message": "This is unsafe, see doc for https://pkg.go.dev/go.chromium.org/luci/server/servertest#RunServer",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "36e57b309f90d4c485e79524283f9b2e16734579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
