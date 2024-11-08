@@ -334,6 +334,16 @@ interface TraversalContext {
 }
 
 
+// traverseIfObject creates MessageTraversal if `msg` is represented in JSON by
+// an object.
+const traverseIfObject = (msg?: prpc.Message): MessageTraversal | undefined => {
+  if (msg && msg.jsonType == prpc.JSONType.Object) {
+    return new MessageTraversal(msg);
+  }
+  return undefined;
+};
+
+
 // MessageTraversal implements TraversalContext using prpc.Message as a source.
 //
 // It can descend into message fields.
@@ -365,7 +375,7 @@ class MessageTraversal implements TraversalContext {
       }
       return new ListTraversal(field);
     }
-    return inner ? new MessageTraversal(inner) : undefined;
+    return traverseIfObject(inner);
   }
 
   visitIndex(): TraversalContext | undefined {
@@ -394,8 +404,7 @@ class ListTraversal implements TraversalContext {
   }
 
   visitIndex(): TraversalContext | undefined {
-    const inner = this.field.message;
-    return inner ? new MessageTraversal(inner) : undefined;
+    return traverseIfObject(this.field.message);
   }
 }
 
@@ -427,8 +436,7 @@ class MapTraversal implements TraversalContext {
     if (!field) {
       return undefined;
     }
-    const inner = field.message;
-    return inner ? new MessageTraversal(inner) : undefined;
+    return traverseIfObject(field.message);
   }
 
   visitIndex(): TraversalContext | undefined {
@@ -439,19 +447,22 @@ class MapTraversal implements TraversalContext {
 
 
 // Helper for collecting possible values of a given field.
-//
-// Supports only enum-valued fields currently, since we can enumerate them.
 const fieldValues = (field: prpc.Field) : Value[] => {
   const enumObj = field.enum;
-  if (!enumObj) {
-    return [];
+  if (enumObj) {
+    return enumObj.values.map((val) => {
+      return {
+        value: val.name,
+        doc: val.doc,
+      };
+    });
   }
-  return enumObj.values.map((val) => {
-    return {
-      value: val.name,
-      doc: val.doc,
-    };
-  });
+  const msgObj = field.message;
+  if (msgObj) {
+    const val = msgObj.sampleWellKnownValue();
+    return val ? [val] : [];
+  }
+  return [];
 };
 
 
@@ -464,7 +475,7 @@ export const completionForPath = (
   for (const elem of path) {
     switch (elem.kind) {
       case 'root':
-        cur = new MessageTraversal(root);
+        cur = traverseIfObject(root);
         break;
       case 'obj':
         if (!elem.key) {
