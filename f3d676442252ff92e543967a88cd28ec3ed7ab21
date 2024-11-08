@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b395bd_c6e89af8",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T23:34:05Z",
+      "side": 1,
+      "message": "\u003e \n\u003e Import order is not sorted.\n\u003e Run `golangci-lint run --fix server/servertest` to fix this.\n\nPlease fix. It wants \".../server\" imports to be in its own group: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/.golangci.yaml#30\n\nFor the same reason, server/auth/authtest/db.go should keep the new line that this CL removed (not sure why linter didn\u0027t notice it).",
+      "parentUuid": "098701aa_ba7bdb2f",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "f3d676442252ff92e543967a88cd28ec3ed7ab21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba16c5c_3ac682b1",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T23:34:05Z",
+      "side": 1,
+      "message": "run",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "f3d676442252ff92e543967a88cd28ec3ed7ab21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1f09b7_3fc92d85",
+        "filename": "server/servertest/servertest_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-08T23:34:05Z",
+      "side": 1,
+      "message": "run",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "f3d676442252ff92e543967a88cd28ec3ed7ab21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
