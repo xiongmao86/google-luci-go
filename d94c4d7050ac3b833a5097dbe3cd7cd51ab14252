@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f677d316_ebc50b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-08T05:04:15Z",
+      "side": 1,
+      "message": "The \"Group updated\" alert stays on the page even after subsequent interaction, but happy for that to be tackled in a separate follow-up CL.",
+      "revId": "d94c4d7050ac3b833a5097dbe3cd7cd51ab14252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
