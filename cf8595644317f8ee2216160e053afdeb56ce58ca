@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd4d51f0_65be362e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-08T00:05:03Z",
+      "side": 1,
+      "message": "SGTM.\n\nI just landed the dependency upgrade CL.\nYou probably need to regenerate the proto bindings.",
+      "parentUuid": "b3457a71_18b264d2",
+      "revId": "cf8595644317f8ee2216160e053afdeb56ce58ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11501a31_ed507d79",
         "filename": "milo/ui/src/clusters/services/services.ts",
         "patchSetId": 4
