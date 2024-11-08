@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42fbd35e_3f0a48da",
+        "filename": "common/proto/findings/findings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-08T19:24:59Z",
+      "side": 0,
+      "message": "I think the intent is this is to state that the rest of the fields will be omitted in the request payload when Tricium calls the robot comment API. However, the API portion is not visible in this abstraction, and it\u0027s probably more intuitive to say that the other fields are ignored.",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "897b8bdfa22edab729294884ca2d8a3e619ec6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
