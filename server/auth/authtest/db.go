@@ -228,6 +228,21 @@ func (db *FakeDB) Use(ctx context.Context) context.Context {
 	})
 }
 
+// AsProvider returns the current database as an auth.DBProvider.
+//
+// Here is how you use it:
+//
+//	testServer, err := servertest.RunServer(ctx, &servertest.Settings{
+//		Options: &server.Options{
+//			AuthDBProvider: (&authtest.FakeDB{}).AsProvider(),
+//		},
+//	})
+func (db *FakeDB) AsProvider() auth.DBProvider {
+	return func(ctx context.Context) (authdb.DB, error) {
+		return db, nil
+	}
+}
+
 // IsMember is part of authdb.DB interface.
 func (db *FakeDB) IsMember(ctx context.Context, id identity.Identity, groups []string) (bool, error) {
 	hits, err := db.CheckMembership(ctx, id, groups)

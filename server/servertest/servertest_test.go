@@ -12,17 +12,41 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package servertest
+package servertest_test
 
 import (
 	"context"
 	"testing"
+
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/servertest"
 )
 
+// TestEmptyServer is a smoke test that just tests starting an empty server.
 func TestEmptyServer(t *testing.T) {
-	srv, err := RunServer(context.Background(), nil)
+	t.Parallel()
+	srv, err := servertest.RunServer(context.Background(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer srv.Shutdown()
+}
+
+// TestServerTestAndFakeAuthDb tests using a fake auth DB and servertest at the same time.
+func TestServerTestAndFakeAuthDb(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	testServer, err := servertest.RunServer(ctx, &servertest.Settings{
+		Options: &server.Options{
+			AuthDBProvider: (&authtest.FakeDB{}).AsProvider(),
+		},
+	})
+
+	assert.That(t, err, should.ErrLike(nil))
+	assert.Loosely(t, testServer, should.NotBeNil)
 }
