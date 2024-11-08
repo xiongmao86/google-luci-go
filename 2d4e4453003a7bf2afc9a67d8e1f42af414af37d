@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee418eb_08df6165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:13:23Z",
+      "side": 1,
+      "message": "Thanks for working on a11y and following up on my UX feedback! This CL LGTM with some nits",
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6af004f_637c1d56",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:13:23Z",
+      "side": 1,
+      "message": "Nit: I think this is a side effect of a previously refactoring - but given that there\u0027s only one open variable, can we rename this to \"open\" instead of \"open2\"?",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0438c8_86ad9e56",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:13:23Z",
+      "side": 1,
+      "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9504fe5_b0d0ec92",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:13:23Z",
+      "side": 1,
+      "message": "Nit: For hardcoded constants not expected to change, usually CONSTANT_CASE is preferred. See: https://google.github.io/styleguide/tsguide.html#identifiers-constants\n\nie:\n\n\ndownKey -\u003e DOWN_KEY\nrightKey -\u003e RIGHT_KEY\nspaceKey -\u003e SPACE_KEY\nenterKey -\u003e ENTER_KEY",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd86974_18ad32b1",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:13:23Z",
+      "side": 1,
+      "message": "Nice! I appreciate the thorough tests. :)",
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
