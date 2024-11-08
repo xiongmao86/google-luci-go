@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7478deb_2c6acf2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:01:35Z",
+      "side": 1,
+      "message": "Nice work on this! I mostly have one high level thought on how we should represent labels in search filters. After that comment is addressed, I will re-review the CL.",
+      "revId": "51b696520cfaee0d72f44bc76b787efa58eeb530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3a4573_be1872a5",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:01:35Z",
+      "side": 1,
+      "message": "One suggestion: I think we may want to prefix all labels under a particular search namespace - like so: \n\nlabels.dut_state \u003d ...\nlabels.label1 \u003d ...\nlabels.label2 \u003d ...\n\nMy rationale for this suggestion is because scheduling labels are basically configurable free form string options (ie: users of Swarming could define a label called \"potato\" if they wanted).\n\nLong-term, we will probably want this filtering API to also support searching by options which are not dynamic labels - in this scenario, we want to avoid namespace collisions with built-in fields, so I think it may help to separate labels.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "91d83e6a_330787be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "// The input is expected to follow AIP-160.\n// For now it\u0027s limited to be in the form value1.value1 \u003d true value2.value2 \u003d true ...\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51b696520cfaee0d72f44bc76b787efa58eeb530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc69da77_05ac4549",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-08T19:01:35Z",
+      "side": 1,
+      "message": "One general thought- \n\nI found the mapping of label values to booleans to be unexpected here.\n\nSince scheduling labels are logically key -\u003e multi string value pairs, I would expect them to be mapped to searches in a way that reflects that the \"data\" piece of label values is strings. This might be mapping that\u0027s like:\n\nlabel.label_name \u003d (value1 OR value2)\n\nI\u0027m realizing this makes parsing quite a bit more complicated - but I think this would better map to how users might think of the values for labels. It\u0027s similar to eg. searching for multiple component IDs in Buganizer",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e36c249_9f692f80",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import { SelectedFilters } from \u0027../../types\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "// for now it\u0027s limited to be in the form value1.value1 \u003d true value2.value2 \u003d true ... (e.g. \"pool.default \u003d true pool.test \u003d true\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51b696520cfaee0d72f44bc76b787efa58eeb530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
