@@ -37,6 +37,7 @@ export function GroupsPage() {
     if (!groupName) {
       navigate(getURLPathFromAuthGroup('administrators'), { replace: true });
     }
+    //listRef.current?.scrollTo(groupName || '');
   }, [navigate, groupName]);
 
   if (!groupName) {
