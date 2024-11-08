@@ -19,6 +19,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"math"
 	"net"
 	"net/http"
 	"net/netip"
@@ -27,12 +28,12 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/peer"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
@@ -74,9 +75,15 @@ var (
 	}, ", ")
 )
 
-// DefaultMaxRequestSize is the default maximum request size (in bytes)
-// the server is willing to read from the client.
-const DefaultMaxRequestSize = 64 * 1024 * 1024
+const (
+	// DefaultMaxRequestSize is the default maximum request size (in bytes)
+	// the server is willing to read from the client.
+	DefaultMaxRequestSize = 64 * 1024 * 1024
+
+	// UnlimitedMaxRequestSize can be used as Server's MaxRequestSize to remove
+	// limits on the allowed request size (with the risk of OOMing the client).
+	UnlimitedMaxRequestSize = math.MaxInt
+)
 
 // ResponseCompression controls how the server compresses responses.
 //
@@ -245,8 +252,13 @@ type Server struct {
 	// particular, AppEngine and Cloud Run (but only when using HTTP/1), have
 	// a 32MiB request size limit.
 	//
-	// If <= 0, DefaultMaxRequestSize will be used.
+	// If <= 0, DefaultMaxRequestSize will be used. Use UnlimitedMaxRequestSize to
+	// disable the limit (with the risk of OOMing the server).
 	MaxRequestSize int
+
+	// UseProtobufV2 is a temporary flag to opt in into using protobuf v2
+	// serialization rules before them become default.
+	UseProtobufV2 bool
 
 	mu        sync.RWMutex
 	services  map[string]*service
@@ -318,10 +330,62 @@ func (s *Server) InstallHandlers(r *router.Router, base router.MiddlewareChain) 
 	r.OPTIONS("/prpc/:service/:method", base, s.handleOPTIONS)
 }
 
+// requestCodec decides what codec to use to deserialize requests, per format.
+func (s *Server) requestCodec(f Format) protoCodec {
+	switch f {
+	case FormatBinary:
+		if s.UseProtobufV2 {
+			return codecWireV2
+		}
+		return codecWireV1
+	case FormatJSONPB:
+		if s.HackFixFieldMasksForJSON {
+			return codecJSONV1WithHack // the only codec that supports advanced field masks
+		}
+		if s.UseProtobufV2 {
+			return codecJSONV2
+		}
+		return codecJSONV1
+	case FormatText:
+		if s.UseProtobufV2 {
+			return codecTextV2
+		}
+		return codecTextV1
+	default:
+		panic(fmt.Sprintf("impossible invalid format %v", f))
+	}
+}
+
+// responseCodec decides what codec to use to serialize responses, per format.
+func (s *Server) responseCodec(f Format) protoCodec {
+	switch f {
+	case FormatBinary:
+		if s.UseProtobufV2 {
+			return codecWireV2
+		}
+		return codecWireV1
+	case FormatJSONPB:
+		if s.UseProtobufV2 {
+			return codecJSONV2
+		}
+		return codecJSONV1
+	case FormatText:
+		if s.UseProtobufV2 {
+			return codecTextV2
+		}
+		return codecTextV1
+	default:
+		panic(fmt.Sprintf("impossible invalid format %v", f))
+	}
+}
+
 // maxRequestSize is a limit on the request size pre and post decompression.
-func (s *Server) maxRequestSize() int {
+//
+// Use int64 (not int) in case the server is 32-bit. We need to be able to
+// handle large requests in that case  (even if just to reject them).
+func (s *Server) maxRequestSize() int64 {
 	if s.MaxRequestSize > 0 {
-		return s.MaxRequestSize
+		return int64(s.MaxRequestSize)
 	}
 	return DefaultMaxRequestSize
 }
@@ -339,7 +403,7 @@ func (s *Server) maxBytesReader(w http.ResponseWriter, r io.ReadCloser) io.ReadC
 	if _, replaced := r.(*reproducingReader); replaced {
 		return r
 	}
-	return http.MaxBytesReader(w, r, int64(s.maxRequestSize()))
+	return http.MaxBytesReader(w, r, s.maxRequestSize())
 }
 
 // handlePOST handles POST requests with pRPC messages.
@@ -376,7 +440,7 @@ func (s *Server) handlePOST(c *router.Context) {
 				c.Request.Header,
 				msg,
 				s.maxRequestSize(),
-				s.HackFixFieldMasksForJSON,
+				s.requestCodec,
 			)
 		}
 
@@ -398,7 +462,7 @@ func (s *Server) handlePOST(c *router.Context) {
 				c.Request.Context(),
 				c.Writer,
 				requestReadErr(err, "the override check"),
-				FormatText,
+				s.responseCodec(FormatText),
 			)
 			return
 		case stop:
@@ -431,7 +495,7 @@ func (s *Server) handlePOST(c *router.Context) {
 		case CompressAlways:
 			res.acceptsGZip = true
 		case CompressNotJSON:
-			res.acceptsGZip = res.fmt != FormatJSONPB
+			res.acceptsGZip = res.codec.Format() != FormatJSONPB
 		default:
 			res.acceptsGZip = false
 		}
@@ -502,7 +566,7 @@ func SetHeader(ctx context.Context, md metadata.MD) error {
 
 type response struct {
 	out             proto.Message
-	fmt             Format
+	codec           protoCodec
 	acceptsGZip     bool
 	maxResponseSize int64 // 0 => no limit
 	err             error
@@ -529,12 +593,12 @@ func (s *Server) lookup(serviceName, methodName string) (override Override, serv
 // `rw` is used to pass it to http.MaxBytesReader(...) and to write headers to
 // via SetHeader(...).
 func (s *Server) parseAndCall(req *http.Request, rw http.ResponseWriter, service *service, method grpc.MethodDesc, r *response) {
-	var perr *protocolError
-	r.fmt, perr = responseFormat(req.Header.Get(headerAccept))
+	respFmt, perr := responseFormat(req.Header.Get(headerAccept))
 	if perr != nil {
 		r.err = perr
 		return
 	}
+	r.codec = s.responseCodec(respFmt)
 
 	var err error
 	if r.acceptsGZip, err = acceptsGZipResponse(req.Header); err != nil {
@@ -579,7 +643,7 @@ func (s *Server) parseAndCall(req *http.Request, rw http.ResponseWriter, service
 			req.Header,
 			in.(proto.Message),
 			s.maxRequestSize(),
-			s.HackFixFieldMasksForJSON,
+			s.requestCodec,
 		)
 	}, s.UnaryServerInterceptor)
 

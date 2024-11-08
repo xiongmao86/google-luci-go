@@ -17,6 +17,9 @@ package e2etest
 import (
 	"context"
 	"encoding/hex"
+	"fmt"
+	"io"
+	"math"
 	"math/rand"
 	"net/http"
 	"net/http/cookiejar"
@@ -39,13 +42,11 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/prpctest"
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/grpc/prpc/internal/testpb"
-
-	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 type service struct {
@@ -57,9 +58,10 @@ type service struct {
 
 	sleep func() time.Duration
 
-	m            sync.Mutex
-	incomingMD   metadata.MD
-	incomingPeer *peer.Peer
+	m              sync.Mutex
+	incomingMD     metadata.MD
+	incomingPeer   *peer.Peer
+	incomingFields []string
 }
 
 func (s *service) SayHello(ctx context.Context, req *testpb.HelloRequest) (*testpb.HelloReply, error) {
@@ -67,6 +69,7 @@ func (s *service) SayHello(ctx context.Context, req *testpb.HelloRequest) (*test
 	s.m.Lock()
 	s.incomingMD = md.Copy()
 	s.incomingPeer, _ = peer.FromContext(ctx)
+	s.incomingFields = append([]string(nil), req.Fields.GetPaths()...)
 	var sleep time.Duration
 	if s.sleep != nil {
 		sleep = s.sleep()
@@ -100,8 +103,15 @@ func (s *service) getIncomingPeer() *peer.Peer {
 	return s.incomingPeer
 }
 
+func (s *service) getIncomingFields() []string {
+	s.m.Lock()
+	defer s.m.Unlock()
+	return s.incomingFields
+}
+
 func newTestClient(ctx context.Context, svc *service, opts *prpc.Options) (*prpctest.Server, *prpc.Client, testpb.GreeterClient) {
 	ts := prpctest.Server{}
+	ts.UseProtobufV2 = true
 	testpb.RegisterGreeterServer(&ts, svc)
 	ts.Start(ctx)
 
@@ -139,22 +149,27 @@ func newTestClient(ctx context.Context, svc *service, opts *prpc.Options) (*prpc
 
 func TestEndToEndBinary(t *testing.T) {
 	t.Parallel()
-	endToEndTest(t, "binary")
+	endToEndTest(t, prpc.FormatBinary)
 }
 
 func TestEndToEndJSON(t *testing.T) {
 	t.Parallel()
-	endToEndTest(t, "json")
+	endToEndTest(t, prpc.FormatJSONPB)
 }
 
-func endToEndTest(t *testing.T, responseType string) {
+func TestEndToEndText(t *testing.T) {
+	t.Parallel()
+	endToEndTest(t, prpc.FormatText)
+}
+
+func endToEndTest(t *testing.T, responseFormat prpc.Format) {
 	ftt.Run(`A client/server for the Greeter service`, t, func(t *ftt.Test) {
 		ctx := gologger.StdConfig.Use(context.Background())
 		svc := service{
 			sleep: func() time.Duration { return time.Millisecond },
 		}
 		ts, prpcC, client := newTestClient(ctx, &svc, &prpc.Options{
-			AcceptContentSubtype: responseType,
+			ResponseFormat: responseFormat,
 		})
 		defer ts.Close()
 
@@ -164,7 +179,7 @@ func endToEndTest(t *testing.T, responseType string) {
 			svc.R = &testpb.HelloReply{Message: "sup"}
 
 			resp, err := client.SayHello(ctx, &testpb.HelloRequest{Name: "round-trip"})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCOK)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
 			assert.Loosely(t, resp, should.Resemble(svc.R))
 		})
 
@@ -182,7 +197,7 @@ func endToEndTest(t *testing.T, responseType string) {
 			svc.R = &testpb.HelloReply{Message: strings.Repeat("z", 124)}
 
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{Name: "round-trip"})
-			assert.Loosely(t, err, convey.Adapt(ShouldHaveGRPCStatus)(codes.Unavailable))
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.Unavailable))
 			assert.Loosely(t, err, should.ErrLike("exceeds the client limit 123"))
 			assert.Loosely(t, prpc.ProtocolErrorDetails(err).GetResponseTooBig(), should.NotBeNil)
 
@@ -198,7 +213,7 @@ func endToEndTest(t *testing.T, responseType string) {
 			assert.Loosely(t, err, should.BeNil)
 
 			resp, err := client.SayHello(ctx, &testpb.HelloRequest{Name: hex.EncodeToString(msg)})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCOK)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
 			assert.Loosely(t, resp, should.Resemble(svc.R))
 		})
 
@@ -210,7 +225,7 @@ func endToEndTest(t *testing.T, responseType string) {
 			svc.R = &testpb.HelloReply{Message: hex.EncodeToString(msg)}
 
 			resp, err := client.SayHello(ctx, &testpb.HelloRequest{Name: "hi"})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCOK)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
 			assert.Loosely(t, resp, should.Resemble(svc.R))
 		})
 
@@ -219,7 +234,7 @@ func endToEndTest(t *testing.T, responseType string) {
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{
 				Name: strings.Repeat("z", 2*1024*1024),
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCUnavailable)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.Unavailable))
 			assert.Loosely(t, err, should.ErrLike("reading the request: the request size exceeds the server limit"))
 		})
 
@@ -227,7 +242,7 @@ func endToEndTest(t *testing.T, responseType string) {
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{
 				Name: strings.Repeat("z", 2*1024*1024),
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCUnavailable)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.Unavailable))
 			assert.Loosely(t, err, should.ErrLike("decompressing the request: the decompressed request size exceeds the server limit"))
 		})
 
@@ -256,7 +271,7 @@ func endToEndTest(t *testing.T, responseType string) {
 
 			ctx = metadata.NewOutgoingContext(ctx, md)
 			resp, err := client.SayHello(ctx, &testpb.HelloRequest{Name: "round-trip"}, grpc.Header(&respMD))
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCOK)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
 			assert.Loosely(t, resp, should.Resemble(svc.R))
 
 			assert.Loosely(t, svc.getIncomingMD(), should.Resemble(metadata.MD{
@@ -277,13 +292,98 @@ func endToEndTest(t *testing.T, responseType string) {
 		t.Run(`Populates peer`, func(t *ftt.Test) {
 			svc.R = &testpb.HelloReply{Message: "sup"}
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{Name: "round-trip"})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCOK)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
 
 			peer := svc.getIncomingPeer()
 			assert.Loosely(t, peer, should.NotBeNil)
 			assert.Loosely(t, peer.Addr.String(), should.HavePrefix("127.0.0.1:"))
 		})
 	})
+}
+
+func TestJSONFieldMaskWithoutHack(t *testing.T) {
+	t.Parallel()
+
+	// Doesn't support advanced masks.
+	testJSONFieldMask(t, false, func(srv *prpc.Server) {
+		srv.HackFixFieldMasksForJSON = false
+	})
+}
+
+func TestJSONFieldMaskWithHack(t *testing.T) {
+	t.Parallel()
+
+	// Supports advanced masks.
+	testJSONFieldMask(t, true, func(srv *prpc.Server) {
+		srv.HackFixFieldMasksForJSON = true
+	})
+}
+
+func testJSONFieldMask(t *testing.T, testAdvanced bool, cfg func(srv *prpc.Server)) {
+	ctx := gologger.StdConfig.Use(context.Background())
+	svc := service{R: &testpb.HelloReply{Message: "sup"}}
+
+	ts := prpctest.Server{}
+	ts.UseProtobufV2 = true
+	testpb.RegisterGreeterServer(&ts, &svc)
+
+	if cfg != nil {
+		cfg(&ts.Server)
+	}
+
+	ts.Start(ctx)
+	defer ts.Close()
+
+	// Get an HTTP client since we specifically want to test concrete JSON
+	// serialization formats for backward compatibility and using a Go pRPC
+	// client makes this hard since we will need to manipulate it to produce
+	// necessary serialization first.
+	cl, err := ts.NewClient()
+	if err != nil {
+		t.Fatal(err)
+	}
+	httpC := cl.C
+
+	jsonCall := func(body string) error {
+		req, err := http.NewRequest(
+			"POST",
+			fmt.Sprintf("http://%s/prpc/prpc.Greeter/SayHello", ts.Host),
+			strings.NewReader(body),
+		)
+		if err != nil {
+			return err
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Accept", "application/json")
+		resp, err := httpC.Do(req)
+		if err != nil {
+			return err
+		}
+		respBody, _ := io.ReadAll(resp.Body)
+		_ = resp.Body.Close()
+		if resp.StatusCode != 200 {
+			return fmt.Errorf("failed with code %d: %s", resp.StatusCode, respBody)
+		}
+		return nil
+	}
+
+	t.Run(`Simple mask as str`, func(t *testing.T) {
+		err := jsonCall(`{"fields": "a,a.b.c"}`)
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, svc.getIncomingFields(), should.Match([]string{
+			"a", "a.b.c",
+		}))
+	})
+
+	if testAdvanced {
+		t.Run(`Advanced mask as str`, func(t *testing.T) {
+			err := jsonCall(`{"fields": "a.*.b,a.0.c"}`)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, svc.getIncomingFields(), should.Match([]string{
+				"a.*.b", "a.0.c",
+			}))
+		})
+	}
 }
 
 func TestTimeouts(t *testing.T) {
@@ -311,7 +411,7 @@ func TestTimeouts(t *testing.T) {
 			}
 
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCDeadlineExceeded)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.DeadlineExceeded))
 		})
 
 		t.Run(`Succeeds after N retries`, func(t *ftt.Test) {
@@ -325,7 +425,7 @@ func TestTimeouts(t *testing.T) {
 			}
 
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCOK)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
 		})
 
 		t.Run(`Gives up on overall timeout`, func(t *ftt.Test) {
@@ -337,14 +437,14 @@ func TestTimeouts(t *testing.T) {
 			defer cancel()
 
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCDeadlineExceeded)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.DeadlineExceeded))
 		})
 
 		t.Run(`Respected DEADLINE_EXCEEDED response code`, func(t *ftt.Test) {
 			svc.err = status.Errorf(codes.DeadlineExceeded, "internal deadline exceeded")
 
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCDeadlineExceeded)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.DeadlineExceeded))
 		})
 	})
 }
@@ -370,7 +470,7 @@ func TestVerySmallTimeouts(t *testing.T) {
 
 			_, err := client.SayHello(ctx, &testpb.HelloRequest{Name: "round-trip"})
 			if err != nil {
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCDeadlineExceeded)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.DeadlineExceeded))
 			}
 		})
 
@@ -383,7 +483,7 @@ func TestVerySmallTimeouts(t *testing.T) {
 
 			_, err = client.SayHello(ctx, &testpb.HelloRequest{Name: hex.EncodeToString(msg)})
 			if err != nil {
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCDeadlineExceeded)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.DeadlineExceeded))
 			}
 		})
 
@@ -396,8 +496,26 @@ func TestVerySmallTimeouts(t *testing.T) {
 
 			_, err = client.SayHello(ctx, &testpb.HelloRequest{Name: "hi"})
 			if err != nil {
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCDeadlineExceeded)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.DeadlineExceeded))
 			}
 		})
 	})
+}
+
+func TestMaxLimits(t *testing.T) {
+	t.Parallel()
+
+	ctx := gologger.StdConfig.Use(context.Background())
+	svc := service{}
+	ts, tc, client := newTestClient(ctx, &svc, nil)
+	defer ts.Close()
+
+	ts.MaxRequestSize = math.MaxInt
+	tc.MaxResponseSize = math.MaxInt
+
+	// Doesn't blow up.
+	svc.R = &testpb.HelloReply{Message: "sup"}
+	resp, err := client.SayHello(ctx, &testpb.HelloRequest{Name: "round-trip"})
+	assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
+	assert.Loosely(t, resp, should.Resemble(svc.R))
 }

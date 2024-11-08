@@ -128,6 +128,8 @@ func main() {
 					return // the context is canceled
 				}
 
+				// TODO(b/376569236): remove after confirming custom metric works.
+				logging.Infof(ctx, "Flushing custom metrics")
 				globalCfg, err := config.GetSettingsCfg(ctx)
 				if err != nil {
 					logging.Errorf(ctx, "failed to get service config: %s", err)
@@ -201,6 +203,8 @@ func main() {
 			// TODO(crbug/1082369): Remove this workaround once field masks can be
 			// decoded.
 			p.HackFixFieldMasksForJSON = true
+			// Opt-in into experimental protobuf v2 serialization.
+			p.UseProtobufV2 = true
 		})
 
 		pb.RegisterBuildsServer(srv, rpc.NewBuilds())

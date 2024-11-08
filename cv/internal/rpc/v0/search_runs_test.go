@@ -20,8 +20,10 @@ import (
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"google.golang.org/grpc/codes"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	apiv0pb "go.chromium.org/luci/cv/api/v0"
@@ -32,10 +34,8 @@ import (
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/run"
 
-	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 )
 
@@ -68,34 +68,34 @@ func TestSearchRuns(t *testing.T) {
 			_, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
 				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with no predicate", func(t *ftt.Test) {
 			_, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 
 			_, err = srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{PageSize: 50})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		})
 
 		t.Run("with a page size that is too large", func(t *ftt.Test) {
 			_, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{PageSize: maxPageSize + 1})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		})
 
 		t.Run("with no project", func(t *ftt.Test) {
 			_, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
 				Predicate: &apiv0pb.RunPredicate{},
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		})
 
 		t.Run("with nonexistent project", func(t *ftt.Test) {
 			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
 				Predicate: &apiv0pb.RunPredicate{Project: "bogus"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Runs, should.BeEmpty)
 			assert.Loosely(t, resp.NextPageToken, should.BeEmpty)
 		})
@@ -104,7 +104,7 @@ func TestSearchRuns(t *testing.T) {
 			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
 				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Runs, should.BeEmpty)
 			assert.Loosely(t, resp.NextPageToken, should.BeEmpty)
 		})
@@ -159,7 +159,7 @@ func TestSearchRuns(t *testing.T) {
 			resp, err := srv.SearchRuns(ctx, &apiv0pb.SearchRunsRequest{
 				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Most recent Run comes first.
 			assert.Loosely(t, respIDs(resp.Runs), should.Resemble(runIDs(r2, r1)))
@@ -177,7 +177,7 @@ func TestSearchRuns(t *testing.T) {
 				Predicate: &apiv0pb.RunPredicate{Project: projectName},
 				PageSize:  1,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, respIDs(resp.Runs), should.Resemble(runIDs(r2)))
 			assert.Loosely(t, resp.NextPageToken, should.NotBeEmpty)
 
@@ -187,7 +187,7 @@ func TestSearchRuns(t *testing.T) {
 				PageSize:  1,
 				PageToken: resp.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, respIDs(resp.Runs), should.Resemble(runIDs(r1)))
 			assert.Loosely(t, resp.NextPageToken, should.NotBeEmpty)
 
@@ -197,7 +197,7 @@ func TestSearchRuns(t *testing.T) {
 				PageSize:  1,
 				PageToken: resp.NextPageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Runs, should.BeEmpty)
 			assert.Loosely(t, resp.NextPageToken, should.BeEmpty)
 		})
@@ -213,7 +213,7 @@ func TestSearchRuns(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, respIDs(resp.Runs), should.Resemble(runIDs(r1)))
 		})
 
@@ -228,7 +228,7 @@ func TestSearchRuns(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		})
 
 		t.Run("with CL predicate and no project given", func(t *ftt.Test) {
@@ -241,7 +241,7 @@ func TestSearchRuns(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 		})
 
 		t.Run("with no matching Run, CL predicate", func(t *ftt.Test) {
@@ -254,7 +254,7 @@ func TestSearchRuns(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Runs, should.BeEmpty)
 		})
 
@@ -277,7 +277,7 @@ func TestSearchRuns(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, respIDs(resp.Runs), should.Resemble(runIDs(r1)))
 		})
 
@@ -301,7 +301,7 @@ func TestSearchRuns(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Runs, should.BeEmpty)
 		})
 	})

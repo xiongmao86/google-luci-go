@@ -19,12 +19,14 @@ import (
 	"testing"
 	"time"
 
+	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -32,10 +34,8 @@ import (
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/tryjob"
 
-	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 )
 
@@ -62,7 +62,7 @@ func TestLaunch(t *testing.T) {
 			triggerEmail = "triggerer@example.com"
 		)
 		ownerIdentity, err := identity.MakeIdentity(fmt.Sprintf("user:%s", owner1Email))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		ct.AddMember(ownerIdentity.Email(), "googlers") // Run owner is a googler
 		builderID := &bbpb.BuilderID{
 			Project: lProject,
@@ -73,7 +73,7 @@ func TestLaunch(t *testing.T) {
 			"foo": "bar",
 		})
 		bbClient, err := ct.BuildbucketFake.NewClientFactory().MakeClient(ctx, bbHost, lProject)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		epoch := ct.Clock.Now().UTC()
 		cl1 := &run.RunCL{
@@ -155,7 +155,7 @@ func TestLaunch(t *testing.T) {
 				assert.Loosely(t, launchResult.Err, should.BeNil)
 				assert.Loosely(t, launchResult.ExternalID, should.NotBeEmpty)
 				host, id, err := launchResult.ExternalID.ParseBuildbucketID()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, host, should.Equal(bbHost))
 				assert.Loosely(t, launchResult.Status, should.Equal(tryjob.Status_TRIGGERED))
 				assert.Loosely(t, launchResult.Result, should.Resemble(&tryjob.Result{
@@ -176,7 +176,7 @@ func TestLaunch(t *testing.T) {
 						AllFields: true,
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, build.GetBuilder(), should.Resemble(builderID))
 				assert.Loosely(t, build.GetInput().GetProperties(), should.Resemble(&structpb.Struct{
 					Fields: map[string]*structpb.Value{
@@ -232,14 +232,14 @@ func TestLaunch(t *testing.T) {
 				assert.Loosely(t, launchResult.Err, should.BeNil)
 				assert.Loosely(t, launchResult.ExternalID, should.NotBeEmpty)
 				_, id, err := launchResult.ExternalID.ParseBuildbucketID()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				build, err := bbClient.GetBuild(ctx, &bbpb.GetBuildRequest{
 					Id: id,
 					Mask: &bbpb.BuildMask{
 						AllFields: true,
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, build.GetInput().GetProperties().GetFields()[propertyKey].GetStructValue().GetFields()["experimental"].GetBoolValue(), should.BeTrue)
 				var experimentalTag *bbpb.StringPair
 				for _, tag := range build.GetTags() {
@@ -313,7 +313,7 @@ func TestLaunch(t *testing.T) {
 				assert.Loosely(t, launchResult.Err, should.BeNil)
 				assert.Loosely(t, launchResult.ExternalID, should.NotBeEmpty)
 				host, id, err := launchResult.ExternalID.ParseBuildbucketID()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				switch i {
 				case 0, 1:
 					assert.Loosely(t, host, should.Equal(bbHost))
@@ -321,14 +321,14 @@ func TestLaunch(t *testing.T) {
 					assert.Loosely(t, host, should.Equal(bbHost2))
 				}
 				bbClient, err := ct.BuildbucketFake.NewClientFactory().MakeClient(ctx, host, lProject)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				build, err := bbClient.GetBuild(ctx, &bbpb.GetBuildRequest{
 					Id: id,
 					Mask: &bbpb.BuildMask{
 						AllFields: true,
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, build, should.NotBeNil)
 			}
 		})
@@ -360,16 +360,16 @@ func TestLaunch(t *testing.T) {
 				assert.Loosely(t, launchResult.Err, should.BeNil)
 				assert.Loosely(t, launchResult.ExternalID, should.NotBeEmpty)
 				host, id, err := launchResult.ExternalID.ParseBuildbucketID()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				bbClient, err := ct.BuildbucketFake.NewClientFactory().MakeClient(ctx, host, lProject)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				build, err := bbClient.GetBuild(ctx, &bbpb.GetBuildRequest{
 					Id: id,
 					Mask: &bbpb.BuildMask{
 						AllFields: true,
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, build.GetBuilder(), should.Resemble(tryjobs[i].Definition.GetBuildbucket().GetBuilder()))
 			}
 		})
@@ -409,7 +409,7 @@ func TestLaunch(t *testing.T) {
 			assert.Loosely(t, launchResults, should.HaveLength(2))
 			assert.Loosely(t, launchResults[0].Err, should.BeNil) // First Tryjob launched successfully
 			assert.Loosely(t, launchResults[0].ExternalID, should.NotBeEmpty)
-			assert.Loosely(t, launchResults[1].Err, convey.Adapt(ShouldBeRPCNotFound)())
+			assert.Loosely(t, launchResults[1].Err, grpccode.ShouldBe(codes.NotFound))
 			assert.Loosely(t, launchResults[1].ExternalID, should.BeEmpty)
 			assert.Loosely(t, launchResults[1].Status, should.Equal(tryjob.Status_STATUS_UNSPECIFIED))
 			assert.Loosely(t, launchResults[1].Result, should.BeNil)

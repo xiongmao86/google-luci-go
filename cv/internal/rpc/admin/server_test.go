@@ -21,10 +21,12 @@ import (
 	"testing"
 	"time"
 
+	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
@@ -42,10 +44,8 @@ import (
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/stringset"
-	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 )
 
@@ -64,7 +64,7 @@ func TestGetProject(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.GetProject(ctx, &adminpb.GetProjectRequest{Project: lProject})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -74,7 +74,7 @@ func TestGetProject(t *testing.T) {
 			})
 			t.Run("not exists", func(t *ftt.Test) {
 				_, err := a.GetProject(ctx, &adminpb.GetProjectRequest{Project: lProject})
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			})
 		})
 	})
@@ -95,7 +95,7 @@ func TestGetProjectLogs(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.GetProjectLogs(ctx, &adminpb.GetProjectLogsRequest{Project: lProject})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -105,7 +105,7 @@ func TestGetProjectLogs(t *testing.T) {
 			})
 			t.Run("nothing", func(t *ftt.Test) {
 				resp, err := a.GetProjectLogs(ctx, &adminpb.GetProjectLogsRequest{Project: lProject})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.GetLogs(), should.HaveLength(0))
 			})
 		})
@@ -129,7 +129,7 @@ func TestGetRun(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.GetRun(ctx, &adminpb.GetRunRequest{Run: rid})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -139,11 +139,11 @@ func TestGetRun(t *testing.T) {
 			})
 			t.Run("not exists", func(t *ftt.Test) {
 				_, err := a.GetRun(ctx, &adminpb.GetRunRequest{Run: rid + "cafe"})
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			})
 			t.Run("exists", func(t *ftt.Test) {
 				_, err := a.GetRun(ctx, &adminpb.GetRunRequest{Run: rid})
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCOK)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.OK))
 			})
 		})
 	})
@@ -163,7 +163,7 @@ func TestGetCL(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.GetCL(ctx, &adminpb.GetCLRequest{Id: 123})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -173,7 +173,7 @@ func TestGetCL(t *testing.T) {
 			})
 			assert.Loosely(t, datastore.Put(ctx, &changelist.CL{ID: 123, ExternalID: changelist.MustGobID("x-review", 44)}), should.BeNil)
 			resp, err := a.GetCL(ctx, &adminpb.GetCLRequest{Id: 123})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetExternalId(), should.Equal("gerrit/x-review/44"))
 		})
 	})
@@ -194,7 +194,7 @@ func TestGetPoller(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.GetPoller(ctx, &adminpb.GetPollerRequest{Project: lProject})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -208,7 +208,7 @@ func TestGetPoller(t *testing.T) {
 				UpdateTime:  now,
 			}), should.BeNil)
 			resp, err := a.GetPoller(ctx, &adminpb.GetPollerRequest{Project: lProject})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetUpdateTime().AsTime(), should.Resemble(now))
 		})
 	})
@@ -270,7 +270,7 @@ func TestSearchRuns(t *testing.T) {
 				req := proto.Clone(origReq).(*adminpb.SearchRunsRequest)
 				req.PageToken = nextPageToken
 				resp, err := a.SearchRuns(ctx, req)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assertOrdered(resp)
 				if out == nil {
 					out = resp
@@ -287,7 +287,7 @@ func TestSearchRuns(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.SearchRuns(ctx, &adminpb.SearchRunsRequest{Project: lProject})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -297,41 +297,41 @@ func TestSearchRuns(t *testing.T) {
 			})
 			t.Run("no runs exist", func(t *ftt.Test) {
 				resp, err := a.SearchRuns(ctx, &adminpb.SearchRunsRequest{Project: lProject})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.GetRuns(), should.HaveLength(0))
 			})
 			t.Run("two runs of the same project", func(t *ftt.Test) {
 				assert.Loosely(t, datastore.Put(ctx, &run.Run{ID: earlierID}, &run.Run{ID: laterID}), should.BeNil)
 				resp, err := a.SearchRuns(ctx, &adminpb.SearchRunsRequest{Project: lProject})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, idsOf(resp), should.Resemble([]string{laterID, earlierID}))
 
 				t.Run("with page size exactly 2", func(t *ftt.Test) {
 					req := &adminpb.SearchRunsRequest{Project: lProject, PageSize: 2}
 					resp1, err := a.SearchRuns(ctx, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp1), should.Resemble([]string{laterID, earlierID}))
 
 					req.PageToken = resp1.GetNextPageToken()
 					resp2, err := a.SearchRuns(ctx, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp2), should.BeEmpty)
 				})
 
 				t.Run("with page size of 1", func(t *ftt.Test) {
 					req := &adminpb.SearchRunsRequest{Project: lProject, PageSize: 1}
 					resp1, err := a.SearchRuns(ctx, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp1), should.Resemble([]string{laterID}))
 
 					req.PageToken = resp1.GetNextPageToken()
 					resp2, err := a.SearchRuns(ctx, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp2), should.Resemble([]string{earlierID}))
 
 					req.PageToken = resp2.GetNextPageToken()
 					resp3, err := a.SearchRuns(ctx, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp3), should.BeEmpty)
 					assert.Loosely(t, resp3.GetNextPageToken(), should.BeEmpty)
 				})
@@ -364,7 +364,7 @@ func TestSearchRuns(t *testing.T) {
 						Project: lProject,
 						Status:  run.Status_CANCELLED,
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp), should.Resemble([]string{earlierID}))
 				})
 
@@ -373,7 +373,7 @@ func TestSearchRuns(t *testing.T) {
 						Project: lProject,
 						Status:  run.Status_ENDED_MASK,
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp), should.Resemble([]string{earlierID}))
 				})
 
@@ -381,7 +381,7 @@ func TestSearchRuns(t *testing.T) {
 					resp, err := a.SearchRuns(ctx, &adminpb.SearchRunsRequest{
 						Cl: &adminpb.GetCLRequest{ExternalId: string(cl2.ExternalID)},
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp), should.Resemble([]string{earlierID}))
 				})
 
@@ -390,7 +390,7 @@ func TestSearchRuns(t *testing.T) {
 						Cl:     &adminpb.GetCLRequest{ExternalId: string(cl1.ExternalID)},
 						Status: run.Status_ENDED_MASK,
 					})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, idsOf(resp), should.Resemble([]string{earlierID}))
 				})
 
@@ -490,7 +490,7 @@ func TestSearchRuns(t *testing.T) {
 					)
 					t.Run("without paging", func(t *ftt.Test) {
 						resp, err := a.SearchRuns(ctx, &adminpb.SearchRunsRequest{PageSize: 128})
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assertOrdered(resp)
 						assert.Loosely(t, idsOf(resp), should.Resemble(expIDs))
 					})
@@ -513,7 +513,7 @@ func TestSearchRuns(t *testing.T) {
 					)
 					t.Run("without paging", func(t *ftt.Test) {
 						resp, err := a.SearchRuns(ctx, &adminpb.SearchRunsRequest{PageSize: 128})
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assertOrdered(resp)
 						assert.Loosely(t, idsOf(resp), should.Resemble(expIDs))
 					})
@@ -540,7 +540,7 @@ func TestSearchRuns(t *testing.T) {
 					t.Run("without paging", func(t *ftt.Test) {
 						assert.Loosely(t, len(runs), should.BeLessThan(128))
 						resp, err := a.SearchRuns(ctx, &adminpb.SearchRunsRequest{PageSize: 128})
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assertOrdered(resp)
 						assert.Loosely(t, resp.GetRuns(), should.HaveLength(len(runs)))
 					})
@@ -570,7 +570,7 @@ func TestDeleteProjectEvents(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.DeleteProjectEvents(ctx, &adminpb.DeleteProjectEventsRequest{Project: lProject, Limit: 10})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -586,13 +586,13 @@ func TestDeleteProjectEvents(t *testing.T) {
 
 			t.Run("All", func(t *ftt.Test) {
 				resp, err := a.DeleteProjectEvents(ctx, &adminpb.DeleteProjectEventsRequest{Project: lProject, Limit: 10})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.GetEvents(), should.Resemble(map[string]int64{"*prjpb.Event_Poke": 2, "*prjpb.Event_NewConfig": 1}))
 			})
 
 			t.Run("Limited", func(t *ftt.Test) {
 				resp, err := a.DeleteProjectEvents(ctx, &adminpb.DeleteProjectEventsRequest{Project: lProject, Limit: 2})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				sum := int64(0)
 				for _, v := range resp.GetEvents() {
 					sum += v
@@ -621,7 +621,7 @@ func TestRefreshProjectCLs(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.RefreshProjectCLs(ctx, &adminpb.RefreshProjectCLsRequest{Project: lProject})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -646,7 +646,7 @@ func TestRefreshProjectCLs(t *testing.T) {
 			assert.Loosely(t, datastore.Put(ctx, &cl), should.BeNil)
 
 			resp, err := a.RefreshProjectCLs(ctx, &adminpb.RefreshProjectCLsRequest{Project: lProject})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetClVersions(), should.Resemble(map[int64]int64{1: 4}))
 			scheduledIDs := stringset.New(1)
 			for _, p := range ct.TQ.Tasks().Payloads() {
@@ -676,7 +676,7 @@ func TestSendProjectEvent(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.SendProjectEvent(ctx, &adminpb.SendProjectEventRequest{Project: lProject})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -689,7 +689,7 @@ func TestSendProjectEvent(t *testing.T) {
 					Project: lProject,
 					Event:   &prjpb.Event{Event: &prjpb.Event_Poke{Poke: &prjpb.Poke{}}},
 				})
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			})
 		})
 	})
@@ -712,7 +712,7 @@ func TestSendRunEvent(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.SendRunEvent(ctx, &adminpb.SendRunEventRequest{Run: rid})
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -725,7 +725,7 @@ func TestSendRunEvent(t *testing.T) {
 					Run:   rid,
 					Event: &eventpb.Event{Event: &eventpb.Event_Poke{Poke: &eventpb.Poke{}}},
 				})
-				assert.Loosely(t, err, convey.Adapt(ShouldBeRPCNotFound)())
+				assert.Loosely(t, err, grpccode.ShouldBe(codes.NotFound))
 			})
 		})
 	})
@@ -762,7 +762,7 @@ func TestScheduleTask(t *testing.T) {
 				Identity: "anonymous:anonymous",
 			})
 			_, err := a.ScheduleTask(ctx, req)
-			assert.Loosely(t, err, convey.Adapt(ShouldBeRPCPermissionDenied)())
+			assert.Loosely(t, err, grpccode.ShouldBe(codes.PermissionDenied))
 		})
 
 		t.Run("with access", func(t *ftt.Test) {
@@ -773,14 +773,14 @@ func TestScheduleTask(t *testing.T) {
 			t.Run("OK", func(t *ftt.Test) {
 				t.Run("Non-Transactional", func(t *ftt.Test) {
 					_, err := a.ScheduleTask(ctx, req)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, ct.TQ.Tasks().Payloads(), should.Resemble([]proto.Message{
 						req.GetManageProject(),
 					}))
 				})
 				t.Run("Transactional", func(t *ftt.Test) {
 					_, err := a.ScheduleTask(ctx, reqTrans)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, ct.TQ.Tasks().Payloads(), should.Resemble([]proto.Message{
 						reqTrans.GetKickManageProject(),
 					}))
@@ -790,17 +790,20 @@ func TestScheduleTask(t *testing.T) {
 				t.Run("Missing payload", func(t *ftt.Test) {
 					req.ManageProject = nil
 					_, err := a.ScheduleTask(ctx, req)
-					assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)("none given"))
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+					assert.Loosely(t, err, should.ErrLike("none given"))
 				})
 				t.Run("Two payloads", func(t *ftt.Test) {
 					req.KickManageProject = reqTrans.GetKickManageProject()
 					_, err := a.ScheduleTask(ctx, req)
-					assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)("but 2+ given"))
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+					assert.Loosely(t, err, should.ErrLike("but 2+ given"))
 				})
 				t.Run("Trans + DeduplicationKey is not allwoed", func(t *ftt.Test) {
 					reqTrans.DeduplicationKey = "beef"
 					_, err := a.ScheduleTask(ctx, reqTrans)
-					assert.Loosely(t, err, convey.Adapt(ShouldBeRPCInvalidArgument)(`"KickManageProjectTask" is transactional`))
+					assert.Loosely(t, err, grpccode.ShouldBe(codes.InvalidArgument))
+					assert.Loosely(t, err, should.ErrLike(`"KickManageProjectTask" is transactional`))
 				})
 			})
 		})
