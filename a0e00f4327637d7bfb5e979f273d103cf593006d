@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e855e716_e61ee3c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-09T00:31:08Z",
+      "side": 1,
+      "message": "This is incomplete, see https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6007221 (and also doc comment for this script explaining why it exists).\n\nRunning `./scripts/regen_golangci_config.py --fix` will produce much more massive diff.",
+      "revId": "a0e00f4327637d7bfb5e979f273d103cf593006d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
