@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d449aeef_82e96c3d",
+        "filename": "milo/ui/src/clusters/pages/rules/rules_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-10T22:54:26Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 62,
+        "startChar": 42,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5810b22f_f22f1744",
+        "filename": "milo/ui/src/clusters/routes.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-10T22:54:26Z",
+      "side": 1,
+      "message": "Also, please copy the comments regarding PII from another routes.ts file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf71103e_e3fe9700",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-10T22:54:26Z",
+      "side": 1,
+      "message": "rename the export in `clusters/routes` instead.",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf3d8c7_e4855985",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-10T22:54:26Z",
+      "side": 1,
+      "message": "Please add a test case in `@/core/routes/routes.test.ts` to ensure that `clusters/arbitrary-route` is not handled.",
+      "range": {
+        "startLine": 320,
+        "startChar": 11,
+        "endLine": 320,
+        "endChar": 19
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
