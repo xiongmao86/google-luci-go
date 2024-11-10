@@ -12,38 +12,61 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { Rule } from '@mui/icons-material';
-import { Route, Routes } from 'react-router-dom';
+import { RouteObject } from 'react-router-dom';
 
-import FeedbackSnackbar from './components/error_snackbar/feedback_snackbar';
-import { SnackbarContextWrapper } from './context/snackbar_context';
-import BugPage from './views/bug/bug_page/bug_page';
-import ClusterPage from './views/clusters/cluster/cluster_page';
-import ClustersPage from './views/clusters/clusters_page';
-import HelpPage from './views/help/help_page';
-import NewRulePage from './views/new_rule/new_rule';
-import RulesPage from './views/rules/rules_page';
-
-export function ClustersRoutes() {
-  return (
-    <SnackbarContextWrapper>
-      <Routes>
-        <Route path="help" element={<HelpPage />} />
-        <Route path="b/:bugTracker/:id" element={<BugPage />} />
-        <Route path="b/:id" element={<BugPage />} />
-        <Route path="p/:project">
-          <Route path="rules">
-            <Route index element={<RulesPage />} />
-            <Route path="new" element={<NewRulePage />} />
-            <Route path=":id" element={<Rule />} />
-          </Route>
-          <Route path="clusters">
-            <Route index element={<ClustersPage />} />
-            <Route path=":algorithm/:id" element={<ClusterPage />} />
-          </Route>
-        </Route>
-      </Routes>
-      <FeedbackSnackbar />
-    </SnackbarContextWrapper>
-  );
-}
+export const ClustersRoutes: RouteObject[] = [
+  {
+    path: 'labs',
+    lazy: () => import('@/common/layouts/labs_layout'),
+    children: [
+      {
+        path: 'help',
+        lazy: () => import('@/clusters/pages/help/help_page'),
+      },
+      {
+        path: 'b/:bugTracker/:id',
+        lazy: () => import('@/clusters/pages/bug/bug_page/bug_page'),
+      },
+      {
+        path: 'b/:id',
+        lazy: () => import('@/clusters/pages/bug/bug_page/bug_page'),
+      },
+      {
+        path: 'p/:project',
+        children: [
+          {
+            path: 'rules',
+            children: [
+              {
+                index: true,
+                lazy: () => import('@/clusters/pages/rules/rules_page'),
+              },
+              {
+                path: 'new',
+                lazy: () => import('@/clusters/pages/new_rule/new_rule'),
+              },
+              {
+                path: ':id',
+                lazy: () => import('@/clusters/pages/rule/rule_page'),
+              },
+            ],
+          },
+          {
+            path: 'clusters',
+            children: [
+              {
+                index: true,
+                lazy: () => import('@/clusters/pages/clusters/clusters_page'),
+              },
+              {
+                path: ':algorithm/:id',
+                lazy: () =>
+                  import('@/clusters/pages/clusters/cluster/cluster_page'),
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
