@@ -16,6 +16,7 @@ package scan
 
 import (
 	"context"
+	"slices"
 	"testing"
 	"time"
 
@@ -119,6 +120,94 @@ func TestNamedCachesAggregator(t *testing.T) {
 					},
 					Expiry:  testTime.Add(8*time.Hour*24 + time.Hour),
 					Updated: testTime.Add(time.Hour),
+				},
+			},
+		},
+		{
+			// Expired NamedCacheStats entities and PerOSEntries should be deleted.
+			// We want to test both flows together since datastore.Delete (to delete entities),
+			// and datastore.Put (to remove PerOSEntries) are executed concurrently.
+			name: "expired entity and expired entry",
+			bots: []FakeBot{
+				{
+					ID: "bot-1",
+					Dims: []string{
+						"pool:pool-1",
+						"os:os-1",
+					},
+					State: []byte(`{
+							"named_caches": {
+								"cache-2": [
+									[
+										"Zs",
+										26848764602
+									],
+									1708725132
+								]
+							}
+						}`),
+				},
+			},
+			namedCachesPrevious: []*model.NamedCacheStats{
+				{
+					// Expired entity should be removed from DS.
+					Key: model.NamedCacheStatsKey(ctx, "cache-1", "pool-1"),
+					OS: []model.PerOSEntry{
+						{
+							Name:    "os-1",
+							Size:    26848764602,
+							Updated: testTime,
+							Expiry:  testTime.Add(-2 * time.Hour * 24),
+						},
+					},
+					Expiry: testTime.Add(-2 * time.Hour * 24),
+				},
+				{
+					Key: model.NamedCacheStatsKey(ctx, "cache-2", "pool-1"),
+					OS: []model.PerOSEntry{
+						{
+							Name:    "os-1",
+							Size:    25848764602,
+							Updated: testTime,
+							Expiry:  testTime.Add(2 * time.Hour * 24),
+						},
+						{
+							Name:    "os-2",
+							Size:    26848764602,
+							Updated: testTime,
+							// Entity expiry should be set to new oldest entry.
+							Expiry: testTime.Add(time.Hour * 24),
+						},
+						// Expired entry should be removed.
+						{
+							Name:    "os-3",
+							Size:    26848764602,
+							Updated: testTime,
+							Expiry:  testTime.Add(-2 * time.Hour * 24),
+						},
+					},
+					Expiry: testTime.Add(-2 * time.Hour * 24),
+				},
+			},
+			namedCachesAfter: []*model.NamedCacheStats{
+				{
+					Key: model.NamedCacheStatsKey(ctx, "cache-2", "pool-1"),
+					OS: []model.PerOSEntry{
+						{
+							Name:    "os-1",
+							Size:    26182097935,
+							Updated: testTime.Add(1 * time.Hour),
+							Expiry:  testTime.Add(8*time.Hour*24 + 1*time.Hour),
+						},
+						{
+							Name:    "os-2",
+							Size:    26848764602,
+							Updated: testTime,
+							Expiry:  testTime.Add(time.Hour * 24),
+						},
+					},
+					Expiry:  testTime.Add(time.Hour * 24),
+					Updated: testTime.Add(1 * time.Hour),
 				},
 			},
 		},
@@ -333,6 +422,12 @@ func TestNamedCachesAggregator(t *testing.T) {
 			if err := datastore.Get(ctx, toGet); err != nil {
 				t.Fatal(err)
 			}
+			// Check deleted entities.
+			for _, d := range deletedNamedCaches(cs.namedCachesPrevious, cs.namedCachesAfter) {
+				if err := datastore.Get(ctx, d); err != datastore.ErrNoSuchEntity {
+					t.Fatal(err)
+				}
+			}
 
 			if diff := cmp.Diff(cs.namedCachesAfter, toGet, cmpopts.EquateEmpty(), cmpopts.SortSlices(func(a, b model.PerOSEntry) bool {
 				return a.Name < b.Name
@@ -392,4 +487,20 @@ func copyKeys(stats []*model.NamedCacheStats) []*model.NamedCacheStats {
 		}
 	}
 	return keys
+}
+
+// deletedNamedCaches returns a slice of deleted NamedCacheStats entities.
+// deletedNamedCaches returns entities that are present in the initial DS state (prev),
+// but not present in the wanted DS state (curr).
+func deletedNamedCaches(prev, curr []*model.NamedCacheStats) []*model.NamedCacheStats {
+	var deleted []*model.NamedCacheStats
+	for _, elem := range prev {
+		if !slices.ContainsFunc(curr, func(e *model.NamedCacheStats) bool {
+			return e.Key.Equal(elem.Key)
+		}) {
+			// This elem has been deleted.
+			deleted = append(deleted, elem)
+		}
+	}
+	return deleted
 }
