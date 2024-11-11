@@ -110,6 +110,7 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
   const membersRef = createRef<FormListElement>();
   const subgroupsRef = createRef<FormListElement>();
   const globsRef = createRef<FormListElement>();
+  const [isFirstFetch, setIsFirstFetch] = useState(true);
 
   const client = useAuthServiceClient();
   const {
@@ -117,10 +118,15 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
     isError,
     data: response,
     error,
+    refetch,
   } = useQuery({
     ...client.GetGroup.query({ "name": name }),
     onSuccess: (response) => {
-      setReadonlyMode();
+      // Only set readonly on first load of page otherwise success or error messages (eg. after update) will be erased immediately on refetch.
+      if (isFirstFetch) {
+        setReadonlyMode();
+        setIsFirstFetch(false);
+      }
       setIsExternal(isExternalGroupName(response?.name!));
     },
     refetchOnWindowFocus: false,
@@ -151,6 +157,8 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
     },
     onSettled: () => {
       setIsUpdating(false);
+      // Refetch to update values as cache will display previous values.
+      refetch();
     },
   })
 
@@ -353,11 +361,11 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
               {callerCanModify ?
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef}/>
+                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef} submitValues={() => submitField('members')}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef}/>
-                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef}/>
+                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef} submitValues={() => submitField('globs')}/>
+                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef} submitValues={() => submitField('nested')}/>
                   <div>
                     {successEditedGroup &&
                       <Alert severity="success">Group updated</Alert>
