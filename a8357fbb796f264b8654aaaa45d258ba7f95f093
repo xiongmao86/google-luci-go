@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f133881b_cc0ac59d",
+        "filename": "milo/ui/src/clusters/routes.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-11T04:53:41Z",
+      "side": 1,
+      "message": "doesn\u0027t really matter but you don\u0027t need those two lines.\nIt\u0027s only needed when people try to add routes to `@/core/routes`",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bebaf05d_b9794358",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/clusters/routes.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a8357fbb796f264b8654aaaa45d258ba7f95f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f846f4_86ac98b6",
+        "filename": "milo/ui/src/clusters/routes.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-11T04:53:41Z",
+      "side": 1,
+      "message": "instead of adding the analysis wrapper to all pages.\nYou should make it a parent page and add it here.\nThis reduces boilerplate and ensure future pages under this package all have the same parent content group.",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1109ef0b_0107044e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/clusters/routes.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    path: \u0027analysis\u0027,\n    lazy: () \u003d\u003e import(\u0027@/clusters/pages/analysis/analysis\u0027),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8357fbb796f264b8654aaaa45d258ba7f95f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1390d93f_f557592b",
+        "filename": "milo/ui/src/core/routes/routes.test.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-11T04:53:41Z",
+      "side": 1,
+      "message": "nit: empty line above",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "84024cd4_c6cc7044",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/core/routes/routes.test.ts",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8357fbb796f264b8654aaaa45d258ba7f95f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
