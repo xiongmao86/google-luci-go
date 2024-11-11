@@ -124,6 +124,7 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
       setIsExternal(isExternalGroupName(response?.name!));
     },
     refetchOnWindowFocus: false,
+    cacheTime: 0,
   })
 
   const updateMutation = useMutation({
@@ -353,11 +354,11 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
               {callerCanModify ?
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef}/>
+                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef} submitValues={() => submitField('members')}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef}/>
-                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef}/>
+                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef} submitValues={() => submitField('globs')}/>
+                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef} submitValues={() => submitField('nested')}/>
                   <div>
                     {successEditedGroup &&
                       <Alert severity="success">Group updated</Alert>
