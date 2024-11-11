@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecdd8e9_c81718de",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-11T03:53:43Z",
+      "side": 1,
+      "message": "I don\u0027t know the exact reason why `.scrollToIndex` is not working.\nPresumably it\u0027s because the list has not been rendered yet and it takes a few cycles before `.scrollToIndex` is ready.\n\nBut you can use `initialTopMostItemIndex\u003d{indexToSelect}` here to achieve this. And it works consistently.",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 28
+      },
+      "revId": "14fae133d79de3f82cab7bab2de148dec0b65388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
