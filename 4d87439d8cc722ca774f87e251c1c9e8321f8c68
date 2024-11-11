@@ -70,6 +70,24 @@
       "parentUuid": "26c9c7e6_6fd77870",
       "revId": "4d87439d8cc722ca774f87e251c1c9e8321f8c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b36d21d_7b193957",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-11T04:22:06Z",
+      "side": 1,
+      "message": "Hmm if I make a change then click to another group and back, the group still has the old values. I think the `GetGroup` response is potentially being cached in the frontend. Is there a way to denote the query for the group is now outdated after an update?",
+      "parentUuid": "37271f1a_5b11e037",
+      "revId": "4d87439d8cc722ca774f87e251c1c9e8321f8c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
