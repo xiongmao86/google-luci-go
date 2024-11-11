@@ -16,6 +16,7 @@ package model
 
 import (
 	"context"
+	"slices"
 	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
@@ -51,4 +52,17 @@ type PerOSEntry struct {
 
 func NamedCacheStatsKey(ctx context.Context, cache, pool string) *datastore.Key {
 	return datastore.NewKey(ctx, "NamedCacheStats", pool+":"+cache, 0, nil)
+}
+
+// GetOSFamily returns the OS family given "os" dimension values.
+func GetOSFamily(oses []string) string {
+	if len(oses) == 0 {
+		return "Unknown"
+	}
+	for _, known := range []string{"Windows", "Mac", "Android", "Linux"} {
+		if slices.Contains(oses, known) {
+			return known
+		}
+	}
+	return slices.Min(oses)
 }
