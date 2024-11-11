@@ -22,6 +22,30 @@
       },
       "revId": "14fae133d79de3f82cab7bab2de148dec0b65388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb49cfc_e244a9dd",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-11T04:16:17Z",
+      "side": 1,
+      "message": "awesome, thanks for the suggestion :)",
+      "parentUuid": "cecdd8e9_c81718de",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 28
+      },
+      "revId": "14fae133d79de3f82cab7bab2de148dec0b65388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
