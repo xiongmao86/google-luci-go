@@ -23,8 +23,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useAuthServiceClient } from '@/authdb/hooks/prpc_clients';
 import { AuthGroup } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
 import { GroupsListItem } from '@/authdb/components/groups_list_item';
-import {useState, forwardRef, useImperativeHandle} from 'react';
-import { Virtuoso } from 'react-virtuoso'
+import {useState, forwardRef, useImperativeHandle, useRef, useEffect } from 'react';
+import { Virtuoso, VirtuosoHandle } from 'react-virtuoso'
 import { Link } from 'react-router-dom';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 
@@ -41,6 +41,7 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
     { selectedGroup }, ref
   ) => {
   const [filteredGroups, setFilteredGroups] = useState<AuthGroup[]>();
+  const virtuosoRef = useRef<VirtuosoHandle>(null);
 
   const client = useAuthServiceClient();
   const {
@@ -51,6 +52,9 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
     refetch,
   } = useQuery({
     ...client.ListGroups.query({}),
+    onSuccess: (response) => {
+      scrollToSelected(response?.groups as AuthGroup[]);
+    },
     refetchOnWindowFocus: false,
   })
   const allGroups: readonly AuthGroup[] = response?.groups || [];
@@ -62,6 +66,29 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
       }
     },
   }));
+
+  const changeSearchQuery = (query: string) => {
+    setFilteredGroups(allGroups.filter(group => group.name.includes(query.toLowerCase())));
+  }
+
+  const groups = (filteredGroups) ? filteredGroups : allGroups;
+
+  useEffect(() => {
+    scrollToSelected(allGroups as AuthGroup[]);
+  }, []);
+
+  const scrollToSelected = (groups: AuthGroup[]) => {
+    let indexToSelect: number = 0;
+    for (let i = 0; i < groups.length; i++) {
+      if (groups[i].name === selectedGroup) {
+        indexToSelect = i
+        break;
+      }
+    }
+    virtuosoRef.current?.scrollToIndex({
+      index: indexToSelect,
+    });
+  }
 
   if (isLoading) {
     return (
@@ -82,11 +109,6 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
     );
   }
 
-  const changeSearchQuery = (query: string) => {
-    setFilteredGroups(allGroups.filter(group => group.name.includes(query.toLowerCase())));
-  }
-
-  const groups = (filteredGroups) ? filteredGroups : allGroups;
   return (
     <>
     <Box sx={{ p: 2 }}>
@@ -111,6 +133,7 @@ export const GroupsList = forwardRef<GroupsListElement, GroupsListProps>(
     </Box>
     <Box sx={{height: '100%'}} data-testid='groups-list'>
       <Virtuoso
+        ref={virtuosoRef}
         style={{ height: '100%'}}
         totalCount={groups.length}
         initialItemCount={3}
