@@ -16,6 +16,24 @@
       "message": "I suggest renaming the input `newItems` to something else, because there\u0027s a state variable `newItems` already.",
       "revId": "df070c96aefcb3e6a921c8517c6af1a84c8eb3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a970ba64_7c57ce87",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-11T04:02:11Z",
+      "side": 1,
+      "message": "good point",
+      "parentUuid": "78109e2d_b71dba32",
+      "revId": "df070c96aefcb3e6a921c8517c6af1a84c8eb3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
