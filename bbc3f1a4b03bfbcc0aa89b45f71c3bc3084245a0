@@ -16,6 +16,29 @@
       "message": "LGTM but do you have a screenshot of when it first loads? I think the demo app is currently for a different CL.",
       "revId": "bbc3f1a4b03bfbcc0aa89b45f71c3bc3084245a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4f3ea3_d47cfaca",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-11T06:11:31Z",
+      "side": 1,
+      "message": "nit: you can use\n```\nMath.max(groups.findIndex((g) \u003d\u003e g.name \u003d\u003d\u003d selectedGroup)), 0)\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "bbc3f1a4b03bfbcc0aa89b45f71c3bc3084245a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
