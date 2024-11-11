@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafcd017_17cc1b4f",
+        "filename": "milo/ui/src/clusters/routes.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T06:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f133881b_cc0ac59d",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "a8357fbb796f264b8654aaaa45d258ba7f95f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3f846f4_86ac98b6",
@@ -83,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d38ccc4_eb183300",
+        "filename": "milo/ui/src/clusters/routes.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T06:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f846f4_86ac98b6",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "a8357fbb796f264b8654aaaa45d258ba7f95f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1390d93f_f557592b",
@@ -120,6 +168,30 @@
           ]
         }
       ],
+      "revId": "a8357fbb796f264b8654aaaa45d258ba7f95f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e87acea_1790b345",
+        "filename": "milo/ui/src/core/routes/routes.test.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T06:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1390d93f_f557592b",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 7
+      },
       "revId": "a8357fbb796f264b8654aaaa45d258ba7f95f093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
