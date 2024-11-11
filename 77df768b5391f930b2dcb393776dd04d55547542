@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41676727_48834609",
+        "filename": "milo/ui/src/clusters/pages/bug/bug_page/bug_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633010b5_8873f7d7",
+      "range": {
+        "startLine": 152,
+        "startChar": 42,
+        "endLine": 152,
+        "endChar": 50
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "482fcd5c_afbea570",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-10T22:54:26Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 156,
+        "startChar": 13,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834f40cc_b00883c8",
+        "filename": "milo/ui/src/clusters/pages/bug/bug_page/bug_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482fcd5c_afbea570",
       "range": {
         "startLine": 156,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "134ff3aa_79d5712e",
+        "filename": "milo/ui/src/clusters/pages/clusters/cluster/cluster_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db68e26b_5ff4e66e",
+      "range": {
+        "startLine": 63,
+        "startChar": 42,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15a2d87e_242fefca",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-10T22:54:26Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8741e253_717b22c9",
+        "filename": "milo/ui/src/clusters/pages/clusters/cluster/cluster_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a2d87e_242fefca",
       "range": {
         "startLine": 67,
         "startChar": 13,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "076b8a0b_c9737351",
+        "filename": "milo/ui/src/clusters/pages/help/help_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c96fba_65bbda67",
+      "range": {
+        "startLine": 128,
+        "startChar": 78,
+        "endLine": 128,
+        "endChar": 82
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b00185d6_e382185e",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-11-10T22:54:26Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 596,
+        "startChar": 42,
+        "endLine": 596,
+        "endChar": 50
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b607612c_fb354996",
+        "filename": "milo/ui/src/clusters/pages/help/help_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00185d6_e382185e",
       "range": {
         "startLine": 596,
         "startChar": 42,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68592f4f_f17a4768",
+        "filename": "milo/ui/src/clusters/pages/help/help_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc2edd0_770f3cbc",
+      "range": {
+        "startLine": 600,
+        "startChar": 13,
+        "endLine": 600,
+        "endChar": 21
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6446340f_186174c2",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-11-10T22:54:26Z",
       "side": 1,
       "message": "likewise",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 50
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52343a5e_046e6f9c",
+        "filename": "milo/ui/src/clusters/pages/new_rule/new_rule.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6446340f_186174c2",
       "range": {
         "startLine": 201,
         "startChar": 42,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf426d0_8e2bd129",
+        "filename": "milo/ui/src/clusters/pages/rule/rule_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2eb525_eaaf609e",
+      "range": {
+        "startLine": 84,
+        "startChar": 42,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "853d7f43_52826ccb",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-11-10T22:54:26Z",
       "side": 1,
       "message": "nit: lower case",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "77df768b5391f930b2dcb393776dd04d55547542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab63249_5fd35a85",
+        "filename": "milo/ui/src/clusters/routes.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "853d7f43_52826ccb",
       "range": {
         "startLine": 17,
         "startChar": 13,

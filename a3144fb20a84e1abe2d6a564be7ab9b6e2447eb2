@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "144e8077_26197a19",
+        "filename": "milo/ui/src/clusters/pages/rules/rules_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d449aeef_82e96c3d",
+      "range": {
+        "startLine": 62,
+        "startChar": 42,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5810b22f_f22f1744",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-10T22:54:26Z",
       "side": 1,
       "message": "Also, please copy the comments regarding PII from another routes.ts file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69247312_68e0ac9a",
+        "filename": "milo/ui/src/clusters/routes.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5810b22f_f22f1744",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0faa902_366dd016",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf71103e_e3fe9700",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf3d8c7_e4855985",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-10T22:54:26Z",
       "side": 1,
       "message": "Please add a test case in `@/core/routes/routes.test.ts` to ensure that `clusters/arbitrary-route` is not handled.",
+      "range": {
+        "startLine": 320,
+        "startChar": 11,
+        "endLine": 320,
+        "endChar": 19
+      },
+      "revId": "a3144fb20a84e1abe2d6a564be7ab9b6e2447eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80a195a_07ec9b0e",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-11T04:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf3d8c7_e4855985",
       "range": {
         "startLine": 320,
         "startChar": 11,
