@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/swarming/server/model"
@@ -140,9 +141,38 @@ func (a *NamedCachesAggregator) Finalize(ctx context.Context, scanErr error) err
 		return errors.Annotate(err, "updating NamedCacheStats entities").Err()
 	}
 
-	// TODO: delete expired entities.
+	// Delete expired NamedCacheStats entities and PerOSEntries.
+	var toDelete []*model.NamedCacheStats
+	var toPatch []*model.NamedCacheStats
+	q := datastore.NewQuery("NamedCacheStats").Lt("expiry", clock.Now(ctx))
+	err := datastore.Run(ctx, q, func(stat *model.NamedCacheStats) error {
+		// Remove the expired PerOSEntries.
+		stat.OS = slices.DeleteFunc(stat.OS, func(entry model.PerOSEntry) bool {
+			return entry.Expiry.Before(clock.Now(ctx))
+		})
+		if len(stat.OS) > 0 {
+			toPatch = append(toPatch, stat)
+		} else {
+			toDelete = append(toDelete, stat)
+		}
+		return nil
+	})
+	if err != nil {
+		return errors.Annotate(err, "fetching expired NamedCacheStats entities").Err()
+	}
 
-	return nil
+	// toPut and toDelete can get very big.
+	// However, it seems like the datastore library handles this natively.
+	// No need to batch the requests.
+	// See 895bf598005876bef4b9b69f71f4330a111de30c:infra/go/src/go.chromium.org/luci/gae/service/datastore/context.go;l=123-125
+	return parallel.FanOutIn(func(workC chan<- func() error) {
+		workC <- func() error {
+			return datastore.Put(ctx, toPatch)
+		}
+		workC <- func() error {
+			return datastore.Delete(ctx, toDelete)
+		}
+	})
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////
