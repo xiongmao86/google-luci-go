@@ -1,0 +1,341 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b63052f_5eeca3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:43:26Z",
+      "side": 1,
+      "message": "LGTM, nice work on this!",
+      "revId": "9f39659008faa2909f676e7600d02aa81fc158b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c1ec8f_7af0814f",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:43:26Z",
+      "side": 1,
+      "message": "Nit: I think it may also be good to add tests for cases that explicitly are meant to not parse correctly - ie: missing parentheses, typos, invalid operators, etc\n\nThis might be particularly helpful because users can enter custom values into these text strings through eg. the URL parameters for the page, and we want to make sure we understand what the client does when given invalid inputs",
+      "revId": "9f39659008faa2909f676e7600d02aa81fc158b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e4d93e_aa80584e",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:43:26Z",
+      "side": 1,
+      "message": "Nit: Maybe also add a test case for a key without a namespace?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a006916_97de6752",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.test.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "      nameSpace: {\n        key: [],\n      },\n    },\n    \u0027\u0027,\n  ],\n  [\n    {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f39659008faa2909f676e7600d02aa81fc158b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d79b35_98c125e0",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:43:26Z",
+      "side": 1,
+      "message": "Optional nit: Since AIP 160 is a pretty shared standard, I suspect we won\u0027t be the only team with a desire to have client side code to parse AIP 160 - \n\nI think it may make sense to add a TODO in the code here to look into turning this code into some sort of shared library for this use case.",
+      "fixSuggestions": [
+        {
+          "fixId": "702323ea_1e0f6cb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// TODO: Consider moving this to a shared location.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f39659008faa2909f676e7600d02aa81fc158b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b02712_4c6200b2",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:43:26Z",
+      "side": 1,
+      "message": "Does this support nested parentheses? I think it\u0027d be helpful to explicitly add a comment on whether this does or does not.",
+      "fixSuggestions": [
+        {
+          "fixId": "b85bfbe6_aa8349a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "// Nested parentheses are not supported.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f39659008faa2909f676e7600d02aa81fc158b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac6e8e3_f3c93cfa",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:43:26Z",
+      "side": 1,
+      "message": "Feels like an achievement unlocked to use recursion in prod code 😄",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a2fa3fb3_ba59aa99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "/**\n * The input is expected to follow AIP - 160.\n * For now it\u0027s limited to inputs following the format:\n *   \"nameSpace.key1 \u003d (value1 AND value2) nameSpace2.key \u003d value\".\n * E.g.: \"fleet_labels.pool \u003d (default AND test)\"\n */\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "/**\n * The output is expected to follow AIP - 160.\n * For now it\u0027s limited to outputs following the format:\n *   \"nameSpace.key1 \u003d (value1 AND value2) nameSpace2.key \u003d value\".\n * E.g.: \"fleet_labels.pool \u003d (default AND test)\"\n */\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Get the filters from the URLSearchParams.\n */\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Update the URLSearchParams with the new filters.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f39659008faa2909f676e7600d02aa81fc158b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2600e4e8_2f3a654f",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-12T18:43:26Z",
+      "side": 1,
+      "message": "FYI @polarczyk@google.com is working on some work to mock the ListDevices endpoint in the backend - we probably want to coordinate with him to ensure that the backend\u0027s plan for supporting filtering is aligned with what the client is doing.",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1156885_c736beaa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import {SelectedFilters} from \u0027../types\u0027;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "    str: string,\n    filters: SelectedFilters \u003d {},\n  ): SelectedFilters \u003d\u003e {\n    const firstEqIdx \u003d str.indexOf(\u0027\u003d\u0027);\n    if (firstEqIdx \u003d\u003d\u003d -1) return filters;\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "    const lhs \u003d str.substring(0, firstEqIdx).trim();\n    const [nameSpace, key] \u003d lhs.split(\u0027.\u0027);\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    const rest \u003d str.substring(firstEqIdx + 1).trim();\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    let values: string[] \u003d [];\n    let rhsEndIdx \u003d -1;\n    if (rest[0] \u003d\u003d\u003d \u0027(\u0027) {\n      rhsEndIdx \u003d rest.indexOf(\u0027)\u0027, 1);\n      if (rhsEndIdx \u003d\u003d\u003d -1) {\n        throw Error(\u0027Missing closing parenthesis\u0027);\n      }\n\n      values \u003d rest.substring(1, rhsEndIdx).split(\u0027AND\u0027).map((s) \u003d\u003e s.trim());\n    } else {\n      rhsEndIdx \u003d rest.match(/\\s/)?.index ?? rest.length;\n      values \u003d [rest.substring(0, rhsEndIdx)];\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "    return parseFilters(rest.substring(rhsEndIdx + 1), {\n      ...filters,\n      [nameSpace]: {\n        ...filters[nameSpace],\n        [key]: [...(filters[nameSpace]?.[key] ?? []), ...values],\n      },\n    });\n  };\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "export const stringifyFilters \u003d (filters: SelectedFilters): string \u003d\u003e\n  Object.entries(filters)\n    .map(\n      ([nameSpace, entries]) \u003d\u003e\n        Object.entries(entries ?? {})\n          .filter(([_key, values]) \u003d\u003e values \u0026\u0026 values[0])\n          .map(([key, values]) \u003d\u003e\n            values.length \u003e 1\n              ? `${nameSpace}.${key} \u003d (${values.join(\u0027 AND \u0027)})`\n              : `${nameSpace}.${key} \u003d ${values[0]}`,\n          )\n          .join(\u0027 \u0027),\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/search_param_utils/search_param_utils.ts",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9f39659008faa2909f676e7600d02aa81fc158b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
