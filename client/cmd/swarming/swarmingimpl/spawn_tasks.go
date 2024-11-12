@@ -18,19 +18,21 @@ import (
 	"context"
 	"flag"
 	"io"
+	"net/url"
 	"os"
 	"sync"
 
 	"github.com/maruel/subcommands"
-	"google.golang.org/protobuf/encoding/protojson"
-
 	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/base"
 	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/clipb"
 	"go.chromium.org/luci/client/cmd/swarming/swarmingimpl/output"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/lhttp"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/swarming/client/swarming"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 // CmdSpawnTasks returns an object for the `spawn-tasks` subcommand.
@@ -66,7 +68,7 @@ func (cmd *spawnTasksImpl) RegisterFlags(fs *flag.FlagSet) {
 	fs.BoolVar(&cmd.cancelExtraTasks, "cancel-extra-tasks", false, "Legacy option that does absolutely nothing.")
 }
 
-func (cmd *spawnTasksImpl) ParseInputs(args []string, env subcommands.Env) error {
+func (cmd *spawnTasksImpl) ParseInputs(ctx context.Context, args []string, env subcommands.Env, extra base.Extra) error {
 	if cmd.jsonInput == "" {
 		return errors.Reason("input JSON file is required, pass it via -json-input").Err()
 	}
@@ -77,7 +79,7 @@ func (cmd *spawnTasksImpl) ParseInputs(args []string, env subcommands.Env) error
 	}
 	defer tasksFile.Close()
 
-	cmd.requests, err = processTasksStream(tasksFile, env)
+	cmd.requests, err = processTasksStream(ctx, tasksFile, env, extra.ServerURL)
 	return err
 }
 
@@ -89,7 +91,23 @@ func (cmd *spawnTasksImpl) Execute(ctx context.Context, svc swarming.Client, sin
 	return output.Proto(sink, &clipb.SpawnTasksOutput{Tasks: results})
 }
 
-func processTasksStream(tasks io.Reader, env subcommands.Env) ([]*swarmingv2.NewTaskRequest, error) {
+// usingDefaultServer returns true if serverUrl is the same server as
+// swarming.ServerEnvVar.
+func usingDefaultServer(ctx context.Context, env subcommands.Env, serverUrl *url.URL) (bool, error) {
+	var serverEnvVar = env[swarming.ServerEnvVar]
+	if !serverEnvVar.Exists {
+		return false, nil
+	}
+
+	var envServerUrl, err = lhttp.ParseHostURL(serverEnvVar.Value)
+	if err != nil {
+		return false, errors.Annotate(err, "parsing server env var").Err()
+	}
+
+	return envServerUrl.String() == serverUrl.String(), nil
+}
+
+func processTasksStream(ctx context.Context, tasks io.Reader, env subcommands.Env, serverUrl *url.URL) ([]*swarmingv2.NewTaskRequest, error) {
 	blob, err := io.ReadAll(tasks)
 	if err != nil {
 		return nil, errors.Annotate(err, "reading tasks file").Err()
@@ -98,13 +116,26 @@ func processTasksStream(tasks io.Reader, env subcommands.Env) ([]*swarmingv2.New
 	if err := protojson.Unmarshal(blob, &requests); err != nil {
 		return nil, errors.Annotate(err, "decoding tasks file").Err()
 	}
+
+	// If the request is not using the default server, it is likely a
+	// cross-server request. Skip setting ParentTaskId, as the request will fail
+	// if ParentTaskId cannot be found on the server.
+	setParentTaskId, err := usingDefaultServer(ctx, env, serverUrl)
+	if err != nil {
+		return nil, err
+	}
+
+	if !setParentTaskId {
+		logging.Infof(ctx, "Request is using %s instead of the default server, not setting parent task ID in requests.", serverUrl)
+	}
+
 	// Populate the tasks with information about the current environment
 	// if they're not already set.
 	for _, ntr := range requests.Requests {
 		if ntr.User == "" {
 			ntr.User = env[swarming.UserEnvVar].Value
 		}
-		if ntr.ParentTaskId == "" {
+		if ntr.ParentTaskId == "" && setParentTaskId {
 			ntr.ParentTaskId = env[swarming.TaskIDEnvVar].Value
 		}
 	}
