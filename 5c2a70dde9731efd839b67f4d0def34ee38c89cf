@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91cbd30a_7d5e71a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T23:43:04Z",
+      "side": 1,
+      "message": "Please also bump to https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/client/swarming/client.go;l\u003d66?q\u003d%22swarming%200.5.1%22\u0026ss\u003dchromium to 0.5.2",
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e93b96_f8f467e6",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T23:43:04Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 44
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a707cb20_7d2b487f",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T23:43:04Z",
+      "side": 1,
+      "message": "nit: `serverEnvVar :\u003d ...` \n\n(and below too)\n\nto be consistent with the style of this file",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568f7ca1_b6c599e5",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T23:43:04Z",
+      "side": 1,
+      "message": "`errors.Annotate(err, \"parsing %s env var\", swarming.ServerEnvVar).Err()`\n\nto give a clue what exactly is wrong",
+      "range": {
+        "startLine": 105,
+        "startChar": 46,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98464450_deb5d6cd",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T23:43:04Z",
+      "side": 1,
+      "message": "This logging will be misleading in two cases:\n1. ParentTaskId is already set by the caller.\n2. `swarming` tool is used outside of a Swarming task (where SWARMING_SERVER is naturally unset).\n\nConsider something like this:\n\n```\n// True when running on Swarming and creating tasks for the current server.\nusingSameServer, err :\u003d usingDefaultServer(...)\n...\n\nwarnLogged :\u003d false\ncurrentTaskID :\u003d env[swarming.TaskIDEnvVar].Value\nfor _, ntr :\u003d ... {\n  if ntr.ParentTaskId \u003d\u003d \"\" \u0026\u0026 currentTaskID !\u003d \"\" {\n    if usingSameServer {\n      ntr.ParentTaskId \u003d currentTaskID\n    } else if !warnLogged {\n      logging.Infof(...)\n      warnLogged \u003d true\n    }\n  }\n}\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 125
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fae1c6f_6187ed3c",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T23:43:04Z",
+      "side": 1,
+      "message": "\\n\n\n(go fmt should have addded it...)",
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
