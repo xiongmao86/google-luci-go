@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c6bcf1_18548964",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-12T05:07:09Z",
+      "side": 1,
+      "message": "uploaded demo",
+      "parentUuid": "1fdbbbb1_6b1a4159",
+      "revId": "bbc3f1a4b03bfbcc0aa89b45f71c3bc3084245a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f4f3ea3_d47cfaca",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-11T06:11:31Z",
       "side": 1,
       "message": "nit: you can use\n```\nMath.max(groups.findIndex((g) \u003d\u003e g.name \u003d\u003d\u003d selectedGroup)), 0)\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "bbc3f1a4b03bfbcc0aa89b45f71c3bc3084245a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e1a00b_033a557f",
+        "filename": "milo/ui/src/authdb/components/groups_list.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-12T05:07:09Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "8f4f3ea3_d47cfaca",
       "range": {
         "startLine": 72,
         "startChar": 2,
