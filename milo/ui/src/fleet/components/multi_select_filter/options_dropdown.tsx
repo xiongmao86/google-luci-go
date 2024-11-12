@@ -22,14 +22,32 @@ export function OptionsDropdown({
   setSelectedOptions: React.Dispatch<React.SetStateAction<SelectedFilters>>;
   anchorOrigin?: PopoverOrigin | undefined;
 }) {
-  const flipOption = (o2Value: string) =>
+  const flipOption = (o2Value: string) => {
+    const currentValues =
+      selectedOptions[option.nameSpace]?.[option.value] ?? [];
+
+    const newValues = currentValues.includes(o2Value)
+      ? currentValues.filter((v) => v !== o2Value)
+      : currentValues.concat(o2Value);
+
     setSelectedOptions({
-      ...selectedOptions,
-      [option.value]: {
-        ...(selectedOptions[option.value] ?? {}),
-        [o2Value]: !selectedOptions[option.value]?.[o2Value],
+      ...(selectedOptions ?? {}),
+      [option.nameSpace]: {
+        ...selectedOptions[option.nameSpace],
+        [option.value]: newValues,
       },
     });
+  };
+
+  // setSelectedOptions({
+  //   ...selectedOptions,
+  //   [option.nameSpace]: {
+  //     ...(selectedOptions[option.nameSpace] ?? {}),
+  //     [option.value]: selectedOptions[option.nameSpace]?.[
+  //       option.value
+  //     ]?.includes(option.value),
+  //   },
+  // });
 
   return (
     <Menu
@@ -52,7 +70,11 @@ export function OptionsDropdown({
           >
             <Checkbox
               inputProps={{ 'aria-label': 'controlled' }}
-              checked={!!selectedOptions[option.value]?.[o2.value]}
+              checked={
+                !!selectedOptions[option.nameSpace]?.[option.value]?.includes(
+                  o2.value,
+                )
+              }
               tabIndex={-1}
             />
             {o2.label}
