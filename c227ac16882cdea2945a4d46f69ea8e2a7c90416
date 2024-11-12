@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb5d04c_41af3aac",
+        "filename": "milo/ui/src/clusters/pages/bug/bug.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-12T04:18:42Z",
+      "side": 1,
+      "message": "nit: `data?.rules?.length \u003d\u003d\u003d 1`",
+      "range": {
+        "startLine": 67,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "c227ac16882cdea2945a4d46f69ea8e2a7c90416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
