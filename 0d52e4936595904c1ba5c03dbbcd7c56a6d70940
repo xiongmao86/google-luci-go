@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d468f102_8acfa7d9",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-12T01:08:51Z",
+      "side": 1,
+      "message": "nit: DetermineOSFamily(...)",
+      "range": {
+        "startLine": 43,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9adc3809_b7a160b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/model/namedcachestats.go",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\t// Name is the OS family name, e.g. \"Windows\". See DetermineOSFamily(...).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d52e4936595904c1ba5c03dbbcd7c56a6d70940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb9c0a4c_9daae05c",
         "filename": "swarming/server/scan/update_named_caches.go",
         "patchSetId": 5
