@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9c0a4c_9daae05c",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-12T00:03:14Z",
+      "side": 1,
+      "message": "this needs a test (here on in a future CL)",
+      "range": {
+        "startLine": 90,
+        "startChar": 42,
+        "endLine": 90,
+        "endChar": 49
+      },
+      "revId": "0d52e4936595904c1ba5c03dbbcd7c56a6d70940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
