@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97428f20_440cd834",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-12T00:16:30Z",
+      "side": 1,
+      "message": "Could you tell me your plan on switching from the python side of entity to go side?",
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ebdb0fc_bec08a84",
         "filename": "swarming/server/model/namedcachestats.go",
         "patchSetId": 2
@@ -19,6 +36,29 @@
         "startChar": 47,
         "endLine": 27,
         "endChar": 65
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f632d1d_eb5c2345",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-12T00:16:30Z",
+      "side": 1,
+      "message": "Expiry should be a time into the future, right? Then the oldest expiry time is the one that\u0027s closest to now?",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 29
       },
       "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -88,6 +128,30 @@
         "startChar": 5,
         "endLine": 52,
         "endChar": 23
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5da80f2_1997f91c",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-12T00:16:30Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "412bd5de_62b9d7e3",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 52,
+        "endChar": 56
       },
       "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
