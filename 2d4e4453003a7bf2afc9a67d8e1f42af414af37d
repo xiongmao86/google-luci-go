@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfd65b4_aca66a30",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/add_filter_dropdown.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-12T10:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6af004f_637c1d56",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0438c8_86ad9e56",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-08T19:13:23Z",
       "side": 1,
       "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b369a42d_92a6774d",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-12T10:08:48Z",
+      "side": 1,
+      "message": "Good catch, do you know if there is a better way to insert this copyright comments? I\u0027ve just been copy pasting them from other files but that is quite prone to errors.",
+      "parentUuid": "3c0438c8_86ad9e56",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e2a91a_9f8d427c",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-12T10:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9504fe5_b0d0ec92",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dd86974_18ad32b1",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-11-08T19:13:23Z",
       "side": 1,
       "message": "Nice! I appreciate the thorough tests. :)",
+      "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f467f14_ea3c4ff6",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-12T10:08:48Z",
+      "side": 1,
+      "message": "Ty (✿◠‿◠)",
+      "parentUuid": "5dd86974_18ad32b1",
       "revId": "2d4e4453003a7bf2afc9a67d8e1f42af414af37d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
