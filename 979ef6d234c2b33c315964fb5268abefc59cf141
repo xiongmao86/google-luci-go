@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a3ef72_adf90a16",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-12T05:55:18Z",
+      "side": 1,
+      "message": "`Integration of LUCI Auth Service here is under construction`? The v3 distinction is more internal to our team.",
+      "revId": "979ef6d234c2b33c315964fb5268abefc59cf141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb67a79_00246ef8",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-12T05:55:18Z",
+      "side": 1,
+      "message": "This can just be:\n```suggestion\n          \u003ca href\u003d\u0027https://chrome-infra-auth.appspot.com/auth/groups/\u0027 target\u003d\"_blank\"\u003e\n```",
+      "revId": "979ef6d234c2b33c315964fb5268abefc59cf141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708aa5fb_0f7b7a13",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-12T05:55:18Z",
+      "side": 1,
+      "message": "`Auth Service`?",
+      "revId": "979ef6d234c2b33c315964fb5268abefc59cf141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
