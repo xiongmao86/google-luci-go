@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16ba40d_34c48538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T00:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91cbd30a_7d5e71a4",
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43e93b96_f8f467e6",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-12T23:43:04Z",
       "side": 1,
       "message": "unused",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 44
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466a6e44_1b3b3cd2",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T00:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43e93b96_f8f467e6",
       "range": {
         "startLine": 97,
         "startChar": 24,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc29c8b3_829cb09d",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T00:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a707cb20_7d2b487f",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "568f7ca1_b6c599e5",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-11-12T23:43:04Z",
       "side": 1,
       "message": "`errors.Annotate(err, \"parsing %s env var\", swarming.ServerEnvVar).Err()`\n\nto give a clue what exactly is wrong",
+      "range": {
+        "startLine": 105,
+        "startChar": 46,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9848300_c3c12575",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T00:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "568f7ca1_b6c599e5",
       "range": {
         "startLine": 105,
         "startChar": 46,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f901a387_3fac97f0",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T00:05:43Z",
+      "side": 1,
+      "message": "Changed to suggested structure.",
+      "parentUuid": "98464450_deb5d6cd",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 125
+      },
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fae1c6f_6187ed3c",
@@ -123,6 +237,24 @@
       "writtenOn": "2024-11-12T23:43:04Z",
       "side": 1,
       "message": "\\n\n\n(go fmt should have addded it...)",
+      "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa14ef44_e126a1e9",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T00:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fae1c6f_6187ed3c",
       "revId": "5c2a70dde9731efd839b67f4d0def34ee38c89cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
