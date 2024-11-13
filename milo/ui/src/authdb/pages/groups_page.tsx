@@ -28,6 +28,8 @@ import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analyti
 import { useNavigate, useParams } from 'react-router-dom';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 import { GroupsListElement } from '@/authdb/components/groups_list';
+import { UiPage } from '@/common/constants/view';
+import { PageMeta } from '@/common/components/page_meta';
 
 export function GroupsPage() {
   const { ['__luci_ui__-raw-*']: groupName } = useParams();
@@ -59,34 +61,35 @@ export function GroupsPage() {
           {' '} for other functionality.
       </Alert>
       <Grid container className="groups-container">
-        <Grid
-          item
-          xs={4}
-          className="container-left"
-          sx={{ display: 'flex', flexDirection: 'column' }}
-        >
-          <GroupsList selectedGroup={groupName} ref={listRef}/>
-        </Grid>
-        <Grid
-          item
-          xs={8}
-          className="container-right"
-          sx={{ display: 'flex', flexDirection: 'column' }}
-        >
-          <Box className="groups-details-container">
-            {groupName === 'new!' ? (
-              <GroupsFormNew onCreate={refetchGroups}/>
-            ) : (
-              <>
-                <GroupsForm
-                  key={groupName}
-                  name={groupName}
-                  onDelete={refetchGroups}
-                />
-              </>
-            )}
-          </Box>
-        </Grid>
+        <PageMeta title="Groups" selectedPage={UiPage.AuthService} />
+          <Grid
+            item
+            xs={4}
+            className="container-left"
+            sx={{ display: 'flex', flexDirection: 'column' }}
+          >
+            <GroupsList selectedGroup={groupName} ref={listRef}/>
+          </Grid>
+          <Grid
+            item
+            xs={8}
+            className="container-right"
+            sx={{ display: 'flex', flexDirection: 'column' }}
+          >
+            <Box className="groups-details-container">
+              {groupName === 'new!' ? (
+                <GroupsFormNew onCreate={refetchGroups}/>
+              ) : (
+                <>
+                  <GroupsForm
+                    key={groupName}
+                    name={groupName}
+                    onDelete={refetchGroups}
+                  />
+                </>
+              )}
+            </Box>
+          </Grid>
       </Grid>
     </Paper>
   );
@@ -101,7 +104,7 @@ export function Component() {
         key="authdb-group"
       >
         <GroupsPage />
-      </RecoverableErrorBoundary>
+      </RecoverableErrorBoundary >
     </TrackLeafRoutePageView>
   );
 }
