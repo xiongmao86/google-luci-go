@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80fde3cb_9e834d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-11-13T21:23:09Z",
+      "side": 1,
+      "message": "It looks like the demo has two \"under construction\" banners - is this deliberate?\n\nhttp://screen/BpMkJNqjKKgVPXH.png",
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a61016aa_02a74b64",
         "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
         "patchSetId": 7
