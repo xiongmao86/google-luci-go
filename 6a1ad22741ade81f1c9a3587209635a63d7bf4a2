@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27920b3b_4a448efc",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T23:05:20Z",
+      "side": 1,
+      "message": "It\u0027s probably because Heidi always use the same demo version.\nYou had the last version cached and it did not have enough time to install a new version while you performed the sign in flow.\n\nYou can avoid this issue by using `make deploy-ui-demo` to deploy your demo.\nSee https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/docs/guides/local_development_workflows.md#deploy-a-demo-to-gae-dev-instance",
+      "parentUuid": "671335c0_db44de0b",
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a61016aa_02a74b64",
