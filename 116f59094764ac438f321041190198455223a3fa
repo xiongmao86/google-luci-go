@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4266527f_9eb7efaa",
+        "filename": "milo/ui/src/common/tools/time_utils/time_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T03:58:15Z",
+      "side": 1,
+      "message": "this has nothing to do with past though, given that the callers add \"ago\" itself.\nIn theory, the caller can use this to display future duration as well.\n\nMaybe rename this to `displayApproximatedDuration`?",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "116f59094764ac438f321041190198455223a3fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
