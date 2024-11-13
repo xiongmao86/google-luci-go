@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "386cba19_fc8b0d86",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-11-13T21:26:12Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem to show up after I log in, and I have to explicitly refresh the page to make it appear - is that expected?",
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a61016aa_02a74b64",
         "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
         "patchSetId": 7
