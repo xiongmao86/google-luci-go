@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21d4989_13d67c5d",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T04:11:46Z",
+      "side": 1,
+      "message": "prob doesn\u0027t matter too much here but ideally you want page meta as top as possible.\n\nThis reduces the chance of it being omitted due to conditional rendering.\n\nIn the future, I will change this to use a hook to set page meta so we don\u0027t have the same issue",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 69
+      },
+      "revId": "aed71c67320771ed801af72147e02ff6520b0e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739248ed_fae720a0",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T04:11:46Z",
+      "side": 1,
+      "message": "react hooks can only be used in a component, or in another react hook.\n\nand the hooks can never be conditionally called (their containing component can be conditionally rendered however).\n\nIn short, you can use a hook here.\nIf you want this data, you need to pass it all the way down from the component to this function via function parameters.",
+      "range": {
+        "startLine": 248,
+        "startChar": 19,
+        "endLine": 248,
+        "endChar": 31
+      },
+      "revId": "aed71c67320771ed801af72147e02ff6520b0e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
