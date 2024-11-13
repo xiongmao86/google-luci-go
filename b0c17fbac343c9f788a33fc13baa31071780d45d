@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab1775c_d7e2468b",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T17:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c795a6e_a489de9f",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "b0c17fbac343c9f788a33fc13baa31071780d45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf0d31a_7d69625d",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-13T00:18:20Z",
       "side": 1,
       "message": "nit: \"current\" maybe, or \"this task\u0027s server\"\n\n\"default\" is a bit ambigious",
+      "range": {
+        "startLine": 144,
+        "startChar": 62,
+        "endLine": 144,
+        "endChar": 69
+      },
+      "revId": "b0c17fbac343c9f788a33fc13baa31071780d45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60349c5_e557e75d",
+        "filename": "client/cmd/swarming/swarmingimpl/spawn_tasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2024-11-13T17:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf0d31a_7d69625d",
       "range": {
         "startLine": 144,
         "startChar": 62,
