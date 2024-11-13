@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1db5c39_f7e34d60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-13T00:09:45Z",
+      "side": 1,
+      "message": "My plan is to first make sure everything works well and that the new size calculation is acceptable. Next, we need to update the bots to point to the new `NamedCacheStats` entity. Once we confirm that the Python `NamedCache` entity is not used anymore we can delete it and remove the associated cron job.",
+      "parentUuid": "97428f20_440cd834",
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ebdb0fc_bec08a84",
         "filename": "swarming/server/model/namedcachestats.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-11T23:51:40Z",
       "side": 1,
       "message": "NamedCacheStatsKey",
+      "range": {
+        "startLine": 27,
+        "startChar": 47,
+        "endLine": 27,
+        "endChar": 65
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e40e55_81a368b1",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-13T00:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ebdb0fc_bec08a84",
       "range": {
         "startLine": 27,
         "startChar": 47,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a918246_2db04ee8",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-13T00:09:45Z",
+      "side": 1,
+      "message": "Yes exactly, I want to be able to easily query the entities with expired `PerOSEntries`. By surfacing the `Expiry` time of the oldest entry I can quickly know when at least one of the entity\u0027s `PerOsEntries` expired.",
+      "parentUuid": "1f632d1d_eb5c2345",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72369fcb_0c298a3b",
         "filename": "swarming/server/model/namedcachestats.go",
         "patchSetId": 2
@@ -77,6 +143,30 @@
       "writtenOn": "2024-11-11T23:51:40Z",
       "side": 1,
       "message": ",noindex",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e650b2_7000b22e",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-13T00:09:45Z",
+      "side": 1,
+      "message": "I am planning on querying this field in a later cl like so:\n`datastore.NewQuery(\"NamedCacheStats\").Lt(\"expiry\", clock.Now(ctx))`",
+      "parentUuid": "72369fcb_0c298a3b",
       "range": {
         "startLine": 33,
         "startChar": 24,
@@ -147,6 +237,54 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "412bd5de_62b9d7e3",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4edfb2_55cc7277",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-13T00:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02273238_90beb84d",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52944cae_fefd11df",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-13T00:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5da80f2_1997f91c",
       "range": {
         "startLine": 52,
         "startChar": 45,
