@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a63b7c1_b984f2c8",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/failure_criteria_section/failure_criteria_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T03:58:58Z",
+      "side": 1,
+      "message": "nit: `formatFn\u003ddisplayPastRelativeDuartion`",
+      "range": {
+        "startLine": 130,
+        "startChar": 22,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "8f22e8bf41a682d40149a8eea85f4eb8231271dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
