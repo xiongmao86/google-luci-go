@@ -22,6 +22,30 @@
       },
       "revId": "8f22e8bf41a682d40149a8eea85f4eb8231271dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a45c98_ebe36b5c",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/failure_criteria_section/failure_criteria_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-13T05:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a63b7c1_b984f2c8",
+      "range": {
+        "startLine": 130,
+        "startChar": 22,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "8f22e8bf41a682d40149a8eea85f4eb8231271dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
