@@ -69,6 +69,30 @@
       },
       "revId": "aed71c67320771ed801af72147e02ff6520b0e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7567a178_388a8b84",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T04:19:19Z",
+      "side": 1,
+      "message": "\u003e In short, you can use a hook here.\n\nIn short, you can **not** use a hook here.",
+      "parentUuid": "33d38ddc_af036309",
+      "range": {
+        "startLine": 248,
+        "startChar": 19,
+        "endLine": 248,
+        "endChar": 31
+      },
+      "revId": "aed71c67320771ed801af72147e02ff6520b0e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
