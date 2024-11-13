@@ -18,10 +18,26 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"slices"
+	"time"
 
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/swarming/server/model"
+)
+
+const (
+	// smoothingPeriod can be adjusted to influence the EMA.
+	// Shorter period reacts more quickly to recent price changes,
+	// while longer periods provide smoother trends.
+	smoothingPeriod = 5
+	// namedCachesExpiryTime is how long NamedCacheStats are kept in datastore.
+	// Both NamedCacheStats entities and perOSEntries share the same expiry delay.
+	// Datastore automatically cleans up expired entities in accordance its TTL policy.
+	namedCachesExpiryTime = 8 * time.Hour * 24
 )
 
 // NamedCachesAggregator is a BotVisitor that collects
@@ -64,7 +80,59 @@ func (a *NamedCachesAggregator) Finalize(ctx context.Context, scanErr error) err
 		merged.mergeFrom(shard)
 	}
 
-	// TODO: Finish implementation.
+	// Store all the NamedCacheStats entities updated during this cron run.
+	// Result is pushed in Datastore.
+	var toPut []*model.NamedCacheStats
+
+	for statKey, oses := range merged.namedCacheMap {
+		now := clock.Now(ctx)
+		expiry := now.Add(namedCachesExpiryTime)
+		// Store all non-expired PerOSEntries for this entity.
+		perOSEntryMap := make(map[string]model.PerOSEntry, len(oses))
+
+		ncs := &model.NamedCacheStats{
+			Key: model.NamedCacheStatsKey(ctx, statKey.pool, statKey.cache),
+		}
+		// New NamedCaches are not yet stored in datastore. Ignore the NoSuchEntity error in this case.
+		if err := datastore.Get(ctx, ncs); err != nil && err != datastore.ErrNoSuchEntity {
+			return errors.Annotate(err, "fetching NamedCacheStats entity: %s:%s", statKey.pool, statKey.cache).Err()
+		}
+
+		for os, sizes := range oses {
+			// Calculate hint based on the 95th percentile.
+			slices.Sort(sizes)
+			hint := sizes[int(float32(len(sizes))*0.95)]
+
+			// Compute EMA only if there is a previous average.
+			if index := perOSEntryIndex(os, ncs.OS); index != -1 {
+				hint = emaCompute(hint, ncs.OS[index].Size)
+			}
+
+			perOSEntryMap[os] = model.PerOSEntry{
+				Name:       os,
+				Size:       hint,
+				LastUpdate: now,
+				ExpireAt:   expiry,
+			}
+		}
+
+		// Add any non-expired PerOSEntries that were not updated by this cron run.
+		for _, entry := range ncs.OS {
+			if _, ok := perOSEntryMap[entry.Name]; !ok && entry.ExpireAt.After(now) {
+				perOSEntryMap[entry.Name] = entry
+			}
+		}
+
+		ncs.LastUpdate = now
+		ncs.ExpireAt = expiry
+		ncs.OS = getValues(perOSEntryMap)
+
+		toPut = append(toPut, ncs)
+	}
+
+	if err := datastore.Put(ctx, toPut); err != nil {
+		return errors.Annotate(err, "updating NamedCacheStats entities").Err()
+	}
 
 	return nil
 }
@@ -168,4 +236,32 @@ func (s *namedCachesAggregatorShardState) mergeFrom(another *namedCachesAggregat
 			s.namedCacheMap[key][os] = append(s.namedCacheMap[key][os], sizes...)
 		}
 	}
+}
+
+// getValues returns the values of osMap as a slice.
+func getValues(osMap map[string]model.PerOSEntry) []model.PerOSEntry {
+	entries := make([]model.PerOSEntry, 0, len(osMap))
+	for _, entry := range osMap {
+		entries = append(entries, entry)
+	}
+	return entries
+}
+
+// perOSEntryIndex returns the index of the perOSEntry with the given OS name.
+// Returns -1 if not found.
+func perOSEntryIndex(os string, entries []model.PerOSEntry) int {
+	return slices.IndexFunc(entries, func(e model.PerOSEntry) bool {
+		return e.Name == os
+	})
+}
+
+// emaCompute computes the exponential moving average (EMA) of the current and
+// previous EMA values. It uses a smoothing factor derived from smoothingPeriod.
+func emaCompute(current int64, previousEMA int64) int64 {
+	if previousEMA == 0 {
+		return current
+	}
+	// Smoothing factor.
+	alpha := 2 / (float64(smoothingPeriod + 1))
+	return int64(float64(current)*alpha + float64(previousEMA)*(1-alpha))
 }
