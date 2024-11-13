@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd729160_9699c0da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-13T00:27:39Z",
+      "side": 1,
+      "message": "LGTM w/ a nit. And also want to know the answer to Vadim\u0027s comment",
+      "revId": "6e78fa9ee228342ae1d7f89eded6b3f0bb2be8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcfe261_c65729bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-13T00:27:39Z",
+      "side": 1,
+      "message": "Got it. Thanks",
+      "parentUuid": "c1db5c39_f7e34d60",
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ebdb0fc_bec08a84",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "Yes exactly, I want to be able to easily query the entities with expired `PerOSEntries`. By surfacing the `Expiry` time of the oldest entry I can quickly know when at least one of the entity\u0027s `PerOsEntries` expired.",
       "parentUuid": "1f632d1d_eb5c2345",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc735abb_8ff566ab",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-13T00:27:39Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Maybe it\u0027s just me but I feel it\u0027s a bit weird to use old for a future time, maybe change it to \"closest\"?",
+      "parentUuid": "1a918246_2db04ee8",
       "range": {
         "startLine": 32,
         "startChar": 23,
