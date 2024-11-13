@@ -26,6 +26,7 @@ import {
 } from '@/clusters/tools/problems';
 import { linkToRule } from '@/clusters/tools/urlHandling/links';
 import { RelativeTimestamp } from '@/common/components/relative_timestamp';
+import { displayPastRelativeDuartion } from '@/common/tools/time_utils';
 import { BugManagement } from '@/proto/go.chromium.org/luci/analysis/proto/v1/projects.pb';
 import { Rule } from '@/proto/go.chromium.org/luci/analysis/proto/v1/rules.pb';
 
@@ -76,6 +77,9 @@ const RuleRow = ({
                   <>
                     Active since{' '}
                     <RelativeTimestamp
+                      formatFn={(duration) =>
+                        displayPastRelativeDuartion(duration)
+                      }
                       timestamp={DateTime.fromISO(
                         p.state.lastActivationTime || '',
                       )}
@@ -85,6 +89,9 @@ const RuleRow = ({
                   <>
                     Resolved since{' '}
                     <RelativeTimestamp
+                      formatFn={(duration) =>
+                        displayPastRelativeDuartion(duration)
+                      }
                       timestamp={DateTime.fromISO(
                         p.state.lastDeactivationTime || '',
                       )}
@@ -114,6 +121,7 @@ const RuleRow = ({
       </TableCell>
       <TableCell>
         <RelativeTimestamp
+          formatFn={(duration) => displayPastRelativeDuartion(duration)}
           timestamp={DateTime.fromISO(rule.lastAuditableUpdateTime || '')}
         />
       </TableCell>
