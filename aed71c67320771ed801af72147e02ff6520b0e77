@@ -45,6 +45,30 @@
       },
       "revId": "aed71c67320771ed801af72147e02ff6520b0e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d38ddc_af036309",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T04:12:50Z",
+      "side": 1,
+      "message": "In the future, we will have a better way to declare side bar items. I have some ideas around this.\n\nBut for now you need to explicitly pass the identity down.",
+      "parentUuid": "739248ed_fae720a0",
+      "range": {
+        "startLine": 248,
+        "startChar": 19,
+        "endLine": 248,
+        "endChar": 31
+      },
+      "revId": "aed71c67320771ed801af72147e02ff6520b0e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
