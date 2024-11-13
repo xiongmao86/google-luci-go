@@ -17,6 +17,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import BuildIcon from '@mui/icons-material/Build';
 import EngineeringIcon from '@mui/icons-material/Engineering';
 import GrainTwoToneIcon from '@mui/icons-material/GrainTwoTone';
+import GroupsIcon from '@mui/icons-material/Groups';
 import HouseIcon from '@mui/icons-material/House';
 import LineAxisIcon from '@mui/icons-material/LineAxis';
 import LineStyleIcon from '@mui/icons-material/LineStyle';
@@ -31,6 +32,7 @@ import React from 'react';
 
 import { UiPage } from '@/common/constants/view';
 import { getProjectURLPath } from '@/common/tools/url_utils';
+import { useAuthState } from '@/common/components/auth_state_provider';
 
 export interface SidebarPage {
   readonly page: UiPage;
@@ -40,7 +42,7 @@ export interface SidebarPage {
 }
 
 export interface SidebarSection {
-  readonly title: 'Builds' | 'Tests' | 'Monitoring' | 'Releases';
+  readonly title: 'Builds' | 'Tests' | 'Monitoring' | 'Releases' | 'Admin';
   readonly pages: SidebarPage[];
 }
 
@@ -54,6 +56,7 @@ export function generateSidebarSections(
       generateTestsSection(project),
       generateMonitoringSection(project, treeNames),
       generateReleasesSection(project),
+      generateAuthServiceSection(),
     ]
       // Remove empty sections.
       .filter((sec) => sec.pages.length)
@@ -236,6 +239,25 @@ function generateReleasesSection(project: string | undefined): SidebarSection {
 
   return {
     title: 'Releases',
+    pages,
+  };
+}
+
+function generateAuthServiceSection(): SidebarSection {
+  const pages: SidebarPage[] = [];
+  const identity = useAuthState();
+  // External users cannot see auth service, so only link it for Googlers.
+  const showAuthService = /@google\.com$/.test(identity.email || '');
+  if (showAuthService) {
+    pages.push(
+      {
+        page: UiPage.AuthService,
+        url: '/ui/labs/auth/groups/',
+        icon: <GroupsIcon />,
+      });
+  }
+  return {
+    title: 'Admin',
     pages,
   };
 }
