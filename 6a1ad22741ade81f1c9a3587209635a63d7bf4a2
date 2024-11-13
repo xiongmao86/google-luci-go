@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50ada025_6cda394d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T22:58:32Z",
+      "side": 1,
+      "message": "Currently, if you want a customised lab warning, you need to move the page from\n\u0027/ui/labs/auth/groups\u0027 to `/ui/auth/labs/groups`.\n\nSee go/luci-ui-path-segregation for details, and the [clusters route](https://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/clusters/routes.ts) for an example.",
+      "parentUuid": "80fde3cb_9e834d80",
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "386cba19_fc8b0d86",
         "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "writtenOn": "2024-11-13T21:26:12Z",
       "side": 1,
       "message": "this doesn\u0027t seem to show up after I log in, and I have to explicitly refresh the page to make it appear - is that expected?",
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea31f8f_70e214f8",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-13T22:58:32Z",
+      "side": 1,
+      "message": "This is not expected.\nThis might be a bug in the AuthStateProvider.",
+      "parentUuid": "386cba19_fc8b0d86",
       "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
