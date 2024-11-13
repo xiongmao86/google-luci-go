@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10b1135d_73a965b8",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-13T00:22:15Z",
+      "side": 1,
+      "message": "Is it to cleanup expired entries? There\u0027s Cloud Datastore TTL policies for that, which we should setup for this new entity kind. They don\u0027t need indexed fields. Search for \"modules/datastore_ttl/main.tf\" in internal code search for where it is set up.",
+      "parentUuid": "62e650b2_7000b22e",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "412bd5de_62b9d7e3",
         "filename": "swarming/server/model/namedcachestats.go",
         "patchSetId": 2
