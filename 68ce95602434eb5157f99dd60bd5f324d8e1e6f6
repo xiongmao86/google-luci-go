@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00b1124_f8d3a98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-14T15:35:11Z",
+      "side": 1,
+      "message": "Nice work! I wanted to give some high level visual polish feedback based on the screenshot here:\n\nhttps://screenshot.googleplex.com/5itmKSTSpkrNaCm\n\nOne point that was difficult to add into the screenshot that I also wanted to mention is that, even though the mocks don\u0027t fully specify what the column selector should look like, we should try to make sure the column selection menu both follows the AT\u0026D spec and @pietroscutta@google.com\u0027s filter + search UI implementation for consistency.\n\nHere are are some resources that might be helpful for that:\n\n1. AT\u0026D spec on filtering: https://carbon.googleplex.com/android-tools-and-data/pages/filtering/usage?edit\u003dtrue\n2. Closeup screenshot of filtering mock: https://screenshot.googleplex.com/5cEvFQykWr9LEpN\n\nI think the checkboxes look fine - maybe the big thing is that we\u0027ll want to eventually style the \"Search\" widget to look similarly. You might be able to share code with Pietro\u0027s work for this.",
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
