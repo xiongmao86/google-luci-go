@@ -24,6 +24,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6dbcc77_c6d23f26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-14T02:24:50Z",
+      "side": 1,
+      "message": "This was a request from me. I don\u0027t like that a change is happening abruptly once a day at some magical moment in time (for different caches at different moments). This can lead to surprising behavior of e.g. \"tasks work only before 2 PM and then they don\u0027t for some reason\".\n\nI proposed to use a moving average to avoid having magical moments.\n\nThere\u0027s indeed a concern of more frequent writes. I think we should be able to tweak it later separately (e.g. store \"last_update\" and skip writing existing entities if they were updated recently). That way we can run this stuff e.g. once every 30m instead of every minute (cache sizes change slowly, its fine to run this infrequently). \n\nPacking multiple per-OS entries into a single entity was also meant to reduce total number of entities to write.",
+      "parentUuid": "985ad48b_28ab7c3d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 192
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb651caa_d657733e",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-14T02:24:50Z",
+      "side": 1,
+      "message": "what price changes?..",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5051404_03919e75",
@@ -110,6 +157,29 @@
         "startChar": 1,
         "endLine": 87,
         "endChar": 49
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41fa5a1_8c5b1dc2",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-14T02:24:50Z",
+      "side": 1,
+      "message": "This will be touching many hundreds of entities, all of them are independent. One error should not abort all other processing. i.e. collect all errors and then return an overall error if at least one processing failed.",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 10
       },
       "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
