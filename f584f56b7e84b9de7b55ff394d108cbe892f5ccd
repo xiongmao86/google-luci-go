@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f3fd67_f9c5683d",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-14T05:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148c9082_2d555bba",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "f584f56b7e84b9de7b55ff394d108cbe892f5ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f45204_1ca1d528",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc14df7_972f6655",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-14T05:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f45204_1ca1d528",
+      "range": {
+        "startLine": 246,
+        "startChar": 36,
+        "endLine": 246,
+        "endChar": 44
+      },
+      "revId": "f584f56b7e84b9de7b55ff394d108cbe892f5ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a38e37d0_633db8dd",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-14T04:50:37Z",
       "side": 1,
       "message": "please move this to `@/authdb/routes`.\n\nYou can find an example here.\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/main/milo/ui/src/clusters/routes.ts",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 4
+      },
+      "revId": "f584f56b7e84b9de7b55ff394d108cbe892f5ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e882f211_e2914f69",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-14T05:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38e37d0_633db8dd",
       "range": {
         "startLine": 166,
         "startChar": 2,
