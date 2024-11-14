@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985ad48b_28ab7c3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-14T02:01:39Z",
+      "side": 1,
+      "message": "On python side a named cache will be updated if 1. the named cache grows \u003e10%, or 2. the name cache is 24 hours old ([py code](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/server/named_caches.py;l\u003d98;drc\u003da8a4c268d79b685ab68e933c78dd8b926b8fcf6c)).\n\nIt looks like on go side the named cache will be updated every cron with EMA as hint?\n\nMaybe I\u0027m missing some context here...",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 192
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5051404_03919e75",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-14T02:01:39Z",
+      "side": 1,
+      "message": "super nit: `8 * 24 * time.Hour` ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe7a438_81530432",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-14T02:01:39Z",
+      "side": 1,
+      "message": "make this `make([]*model.NamedCacheStats, 0, len(merged.namedCacheMap))`, then you can use append instead of toPutIndex",
+      "fixSuggestions": [
+        {
+          "fixId": "6c7d12d1_f864f5eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\ttoPut :\u003d make([]*model.NamedCacheStats, 0, len(merged.namedCacheMap))\n"
+            },
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "\t\ttoPut \u003d append(toPut, ncs)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8cf083_66c0f9e3",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-14T02:01:39Z",
+      "side": 1,
+      "message": "I remember the plan is to parallelize this, right?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 49
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149a81b0_808428e6",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-14T02:01:39Z",
+      "side": 1,
+      "message": "nit: rename the func to `computeEMA` (go/go-style/best-practices#function-name-conventions)",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
