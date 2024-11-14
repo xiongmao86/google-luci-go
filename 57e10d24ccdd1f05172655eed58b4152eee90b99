@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dad6d07_1023377d",
+        "filename": "milo/ui/src/core/routes/routes.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-14T05:31:59Z",
+      "side": 1,
+      "message": "Please also add a test case in `@/core/routes/routes.test.ts` to ensure that `authRoutes` does not match against arbitrary routes.",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 312,
+        "endChar": 12
+      },
+      "revId": "57e10d24ccdd1f05172655eed58b4152eee90b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
