@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8accc5_88a22aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-14T04:34:26Z",
+      "side": 1,
+      "message": "Moved page out of labs.",
+      "parentUuid": "50ada025_6cda394d",
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386cba19_fc8b0d86",
@@ -183,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c51db1_1f258d36",
+        "filename": "milo/ui/src/common/layouts/side_bar/pages.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-14T04:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a61016aa_02a74b64",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 1
+      },
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c73e75bd_ceac7995",
@@ -196,6 +238,30 @@
       "writtenOn": "2024-11-13T06:19:08Z",
       "side": 1,
       "message": "nit: use `identity` here.\n\nor rename `const identity` to `const email`",
+      "range": {
+        "startLine": 64,
+        "startChar": 34,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "6a1ad22741ade81f1c9a3587209635a63d7bf4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41250ec1_662ae42e",
+        "filename": "milo/ui/src/common/layouts/side_bar/sidebar.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1584467
+      },
+      "writtenOn": "2024-11-14T04:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c73e75bd_ceac7995",
       "range": {
         "startLine": 64,
         "startChar": 34,
