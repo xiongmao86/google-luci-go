@@ -164,6 +164,10 @@ export const routes: RouteObject[] = [
     ],
   },
   {
+    path: 'auth/groups/*',
+    lazy: () => import('@/authdb/pages/groups_page'),
+  },
+  {
     path: 'test/:projectOrRealm/:testId',
     lazy: () => import('@/test_verdict/legacy/test_history_page'),
   },
@@ -287,10 +291,6 @@ export const routes: RouteObject[] = [
               import('@/test_verdict/pages/invocation_page/details_tab'),
           },
         ],
-      },
-      {
-        path: 'auth/groups/*',
-        lazy: () => import('@/authdb/pages/groups_page'),
       },
     ],
   },
