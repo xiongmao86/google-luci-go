@@ -16,6 +16,75 @@
       "message": "Nice work! I wanted to give some high level visual polish feedback based on the screenshot here:\n\nhttps://screenshot.googleplex.com/5itmKSTSpkrNaCm\n\nOne point that was difficult to add into the screenshot that I also wanted to mention is that, even though the mocks don\u0027t fully specify what the column selector should look like, we should try to make sure the column selection menu both follows the AT\u0026D spec and @pietroscutta@google.com\u0027s filter + search UI implementation for consistency.\n\nHere are are some resources that might be helpful for that:\n\n1. AT\u0026D spec on filtering: https://carbon.googleplex.com/android-tools-and-data/pages/filtering/usage?edit\u003dtrue\n2. Closeup screenshot of filtering mock: https://screenshot.googleplex.com/5cEvFQykWr9LEpN\n\nI think the checkboxes look fine - maybe the big thing is that we\u0027ll want to eventually style the \"Search\" widget to look similarly. You might be able to share code with Pietro\u0027s work for this.",
       "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be77bb8_57e7f66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-14T15:46:43Z",
+      "side": 1,
+      "message": "Nice work! This looks pretty good to me! Mostly gave some high level UX polish feedback but otherwise, I think this is great.",
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c675b74f_8a62f7b2",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-14T15:46:43Z",
+      "side": 1,
+      "message": "Not something we need to block this CL on, but FYI users gave us an explicit list of default columns they wanted configured for the UI here: https://docs.google.com/document/d/1B8rKm3rBfVd5lKN96zZhq3XpGjjDgxuPJFJ0OiYuMvE/edit?tab\u003dt.0#bookmark\u003did.pasop6cqgfvp\n\nThis doc also has details on how these columns are used. Eventually we, should configure the UI to use these columns as the default in the absence of any user overrides.",
+      "fixSuggestions": [
+        {
+          "fixId": "a2e5e005_671048e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "// TODO: Use the default columns list from the user guide.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a366d065_9354d7c7",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-14T15:46:43Z",
+      "side": 1,
+      "message": "Nice! I like that you translated the column names into human readable names. I think that\u0027s a great idea.\n\nFor my understanding - did you pull this list of human readable names from anywhere in particular?",
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
