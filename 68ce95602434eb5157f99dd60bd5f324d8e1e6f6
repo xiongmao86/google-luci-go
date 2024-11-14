@@ -70,6 +70,70 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "949b82c6_7ffd6265",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-14T17:00:31Z",
+      "side": 1,
+      "message": "have you thought about calling it \"base dimensions\"/\"base columns\" or something like that? To me the \"extra\" is a bit confusing, because these are the ones that are actually part of the contract, while the labels are values that we don\u0027t know anything about",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5e9a7207_2f8eca21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "export const BASE_DIMENSIONS \u003d [\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75840f59_48ace4f1",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-14T17:00:31Z",
+      "side": 1,
+      "message": "NIT: I believe we don\u0027t have many of these columns planned and should probably stick to the proto file, but this can be refactored later",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a366d065_9354d7c7",
@@ -83,6 +147,47 @@
       "writtenOn": "2024-11-14T15:46:43Z",
       "side": 1,
       "message": "Nice! I like that you translated the column names into human readable names. I think that\u0027s a great idea.\n\nFor my understanding - did you pull this list of human readable names from anywhere in particular?",
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320229d6_85bd97f2",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-14T17:00:31Z",
+      "side": 1,
+      "message": "NIT: if you play with the types a bit, you can make it require all the keys from EXTRA_DIMENSIONS",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e23a2b2_6e53b31b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "export const COLUMN_HEADERS: { [key in keyof typeof EXTRA_DIMENSIONS]: string } \u003d {\n"
+            }
+          ]
+        }
+      ],
       "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
