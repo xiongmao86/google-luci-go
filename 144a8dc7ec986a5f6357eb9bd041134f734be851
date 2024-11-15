@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051bd1fd_b7748fd3",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-15T22:19:30Z",
+      "side": 1,
+      "message": "Nit on code structure: I\u0027d suggest you to put the generate and parse stringID logic closer.\n\nI mean:\n* either move this func to swarming/server/scan/update_named_caches.go;\n* or also add a function to generate the string id with pool and cache here.",
+      "revId": "144a8dc7ec986a5f6357eb9bd041134f734be851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b81700a_a06fc7ab",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-15T22:19:30Z",
+      "side": 1,
+      "message": "I\u0027d suggest to do gets in batches, so that we have a bound on the number of entities we can process at one time.\n\nIt\u0027s very likely that in reality all of the NamedCacheStats entities can fit into one batch, but with batches we could have a peace of mind when the number of entities grows.\n\nSimilar to https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/swarming/server/tasks/cancel.go;l\u003d310;drc\u003dcb9220453b94e61ba389e281b8790cd7593d87a0",
+      "range": {
+        "startLine": 98,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "144a8dc7ec986a5f6357eb9bd041134f734be851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6edaca_22938f7b",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-15T22:19:30Z",
+      "side": 1,
+      "message": "pool:cache",
+      "range": {
+        "startLine": 168,
+        "startChar": 54,
+        "endLine": 168,
+        "endChar": 64
+      },
+      "revId": "144a8dc7ec986a5f6357eb9bd041134f734be851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77b6c18_154a2074",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-15T22:19:30Z",
+      "side": 1,
+      "message": "nit: maybe name it `perOSMapToSlice`?",
+      "range": {
+        "startLine": 263,
+        "startChar": 5,
+        "endLine": 263,
+        "endChar": 11
+      },
+      "revId": "144a8dc7ec986a5f6357eb9bd041134f734be851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
