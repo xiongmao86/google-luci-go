@@ -17,6 +17,7 @@ package model
 import (
 	"context"
 	"slices"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/gae/service/datastore"
@@ -52,6 +53,16 @@ type PerOSEntry struct {
 // NamedCacheStatsKey returns a NamedCacheStats key given a cache and a pool.
 func NamedCacheStatsKey(ctx context.Context, pool, cache string) *datastore.Key {
 	return datastore.NewKey(ctx, "NamedCacheStats", pool+":"+cache, 0, nil)
+}
+
+// NamedCacheStatsKeyFromStringID returns a NamedCacheStats key given its StringID.
+// The format of id should be of the form "pool:cache".
+func NamedCacheStatsKeyFromStringID(ctx context.Context, id string) (*datastore.Key, bool) {
+	pool, cache, ok := strings.Cut(id, ":")
+	if !ok {
+		return nil, false
+	}
+	return NamedCacheStatsKey(ctx, pool, cache), true
 }
 
 // DetermineOSFamily returns the OS family given "os" dimension values.
