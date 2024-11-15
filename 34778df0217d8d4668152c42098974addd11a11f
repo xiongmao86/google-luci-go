@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c556c8c4_bdafb83b",
+        "filename": "buildbucket/appengine/tasks/some_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-11-15T20:23:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "79567415_ac44407d",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "34778df0217d8d4668152c42098974addd11a11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eda0c3a2_e4cf4928",
@@ -164,6 +188,30 @@
           ]
         }
       ],
+      "revId": "34778df0217d8d4668152c42098974addd11a11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e06c4b7_a3cc3835",
+        "filename": "buildbucket/appengine/tasks/some_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2024-11-15T20:23:24Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7980904e_f8e08730",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 5
+      },
       "revId": "34778df0217d8d4668152c42098974addd11a11f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
