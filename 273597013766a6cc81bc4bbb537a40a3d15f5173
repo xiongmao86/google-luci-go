@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b8d5b8_232dd61c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-15T22:01:40Z",
+      "side": 1,
+      "message": "PTAL. More mess for now.",
+      "revId": "273597013766a6cc81bc4bbb537a40a3d15f5173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87079c5a_96fc787b",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-15T22:01:40Z",
+      "side": 1,
+      "message": "this will probably move somewhere else eventually once it becomes more complicated...",
+      "range": {
+        "startLine": 302,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 21
+      },
+      "revId": "273597013766a6cc81bc4bbb537a40a3d15f5173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca17edb8_659ce4c2",
+        "filename": "swarming/server/rbe/session.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-15T22:01:40Z",
+      "side": 1,
+      "message": "this name is unfortunate, but changing it into e.g. \"rbe_session_id\" is PITA... maybe later",
+      "range": {
+        "startLine": 152,
+        "startChar": 25,
+        "endLine": 152,
+        "endChar": 35
+      },
+      "revId": "273597013766a6cc81bc4bbb537a40a3d15f5173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

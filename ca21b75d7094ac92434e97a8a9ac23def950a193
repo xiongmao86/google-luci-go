@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd53aa7_fbb3f0a7",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-15T22:01:40Z",
+      "side": 0,
+      "message": "This will be returned later in some form to support \"/bot/handshake\" and \"/bot/poll\" - places where we \"synchronize\" the session to what\u0027s in the config. But removing for now to reduce the mess: existing RBE handlers will be using the config from the session token exclusively.",
+      "range": {
+        "startLine": 306,
+        "startChar": 5,
+        "endLine": 306,
+        "endChar": 45
+      },
+      "revId": "ca21b75d7094ac92434e97a8a9ac23def950a193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20d6916_84593195",
+        "filename": "swarming/server/cmd/default/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-15T22:01:40Z",
+      "side": 0,
+      "message": "This is unused.",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 67
+      },
+      "revId": "ca21b75d7094ac92434e97a8a9ac23def950a193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

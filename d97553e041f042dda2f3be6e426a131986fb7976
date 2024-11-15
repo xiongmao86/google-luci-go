@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e4bf51_fd9f84da",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-15T22:01:40Z",
+      "side": 1,
+      "message": "This is not model.BotInfo for 3 reasons:\n1. To control what part of BotInfo exactly is used by Bot API server. I suspect we might want to implement a cache for it.\n2. To avoid dependencies between packages.\n3. To simplify mocking in tests.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 1
+      },
+      "revId": "d97553e041f042dda2f3be6e426a131986fb7976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
