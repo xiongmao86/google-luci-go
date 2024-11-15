@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0578881_fb072cf4",
+        "filename": "milo/ui/src/authdb/pages/groups_page.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-15T03:31:39Z",
+      "side": 1,
+      "message": "nit: this line seems to long, did you run eslint on these?",
+      "revId": "f448c399a80d829dcdfc9819ed60a05287846b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476255a2_eeb3e3d5",
+        "filename": "milo/ui/src/common/layouts/side_bar/sidebar.tsx",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-15T03:31:39Z",
+      "side": 1,
+      "message": "tiny nit: `const { email } \u003d useAuthState();`",
+      "revId": "f448c399a80d829dcdfc9819ed60a05287846b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
