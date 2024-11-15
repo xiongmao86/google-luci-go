@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e058bf48_2ee00dc2",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-15T19:45:46Z",
+      "side": 1,
+      "message": "Oops... I looked up the EMA calculation from investopedia...",
+      "parentUuid": "fb651caa_d657733e",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5051404_03919e75",
@@ -84,6 +108,30 @@
       "writtenOn": "2024-11-14T02:01:39Z",
       "side": 1,
       "message": "super nit: `8 * 24 * time.Hour` ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b564fdb4_b077df19",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-15T19:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5051404_03919e75",
       "range": {
         "startLine": 40,
         "startChar": 25,
@@ -139,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ef3fe4_4ee1fc9f",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-15T19:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe7a438_81530432",
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad8cf083_66c0f9e3",
@@ -152,6 +218,30 @@
       "writtenOn": "2024-11-14T02:01:39Z",
       "side": 1,
       "message": "I remember the plan is to parallelize this, right?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 49
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b061e386_29fdf6db",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-15T19:45:46Z",
+      "side": 1,
+      "message": "I moved `datastore.Get` outside the loop to get all the elements together. I believe it should be even better than parallelizing the processing.",
+      "parentUuid": "ad8cf083_66c0f9e3",
       "range": {
         "startLine": 87,
         "startChar": 1,
@@ -185,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d840459a_4e4e4e46",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-15T19:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41fa5a1_8c5b1dc2",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "149a81b0_808428e6",
@@ -198,6 +312,30 @@
       "writtenOn": "2024-11-14T02:01:39Z",
       "side": 1,
       "message": "nit: rename the func to `computeEMA` (go/go-style/best-practices#function-name-conventions)",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "93b00dc0ba23f263e46c091cd3ddd12d1a8abe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e7b17b_271f44c0",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-15T19:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "149a81b0_808428e6",
       "range": {
         "startLine": 108,
         "startChar": 11,
