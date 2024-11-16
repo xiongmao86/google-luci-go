@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1638f42d_e5b589fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-16T21:48:04Z",
+      "side": 1,
+      "message": "Thanks for the comments. I have made changes. Regarding the text truncation I changed it to fit the content and if any column is resized text is being wrapped (screenshots in the commit message). \nRegarding the \u0027search\u0027 UI it seems not that easy to change the default one. If it is okay I can merge the CL as it is and come back to it later.",
+      "parentUuid": "d00b1124_f8d3a98f",
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c675b74f_8a62f7b2",
@@ -113,6 +131,48 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4e4fb147_4898f322",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-16T21:48:04Z",
+      "side": 1,
+      "message": "Thanks, agree, base is much better.",
+      "parentUuid": "949b82c6_7ffd6265",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc162a04_289ce395",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-16T21:48:04Z",
+      "side": 1,
+      "message": "This is just some hard coded columns. I will adjust the list of default columns when fetching data from the backend.",
+      "parentUuid": "c675b74f_8a62f7b2",
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "75840f59_48ace4f1",
         "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
         "patchSetId": 1
@@ -124,6 +184,30 @@
       "writtenOn": "2024-11-14T17:00:31Z",
       "side": 1,
       "message": "NIT: I believe we don\u0027t have many of these columns planned and should probably stick to the proto file, but this can be refactored later",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d897b56_7268cfdd",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-16T21:48:04Z",
+      "side": 1,
+      "message": "For sure. I just added all of them to see how it looks like in case of many columns. Will adjust them when I change to get the data from the backend.",
+      "parentUuid": "75840f59_48ace4f1",
       "range": {
         "startLine": 19,
         "startChar": 2,
@@ -188,6 +272,48 @@
           ]
         }
       ],
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf28374_1dcebb50",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-16T21:48:04Z",
+      "side": 1,
+      "message": "Maybe later we will need to have them for the dynamic labels as well. I will keep it this way now. Thanks though for this comment, didn\u0027t know there is a way to do it in typescript.",
+      "parentUuid": "320229d6_85bd97f2",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cee59c2_d137601c",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-16T21:48:04Z",
+      "side": 1,
+      "message": "Yep, I got this list from the swarming code base: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/luci/appengine/swarming/ui2/modules/bot-list/bot-list-helpers.js;l\u003d559#:~:text\u003d558-,559,-560\nNot sure why only this ones where translated as in the swarming UI you can see that for the rest labels are being used as column headers. I guess later we can add human readable names for all the labels.",
+      "parentUuid": "a366d065_9354d7c7",
       "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
