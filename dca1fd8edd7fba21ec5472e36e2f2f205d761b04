@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d76d38_828f2386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-16T00:18:57Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "dca1fd8edd7fba21ec5472e36e2f2f205d761b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756bb876_75763b7b",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-16T00:18:57Z",
+      "side": 1,
+      "message": "I don\u0027t find validation to `relative_cwd` in Py code, but I think we should validate it as a valid path.",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 77
+      },
+      "revId": "dca1fd8edd7fba21ec5472e36e2f2f205d761b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
