@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b693ebd5_1121b31e",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-18T21:41:40Z",
+      "side": 1,
+      "message": "better to rename the local variable instead: local variable name affects a single function, but renaming an import affects the entire file",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "ab74c86d141d596297d7dbd7d7534ae881f0f983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cb3a43_6c174bb5",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-18T21:41:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this is possible to get as a result of protobuf deserialization.",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 3
+      },
+      "revId": "ab74c86d141d596297d7dbd7d7534ae881f0f983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19227a8c_c2c96826",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-18T21:41:40Z",
+      "side": 1,
+      "message": "why JSON? Binary protobuf would also work and will likely be slightly faster and more stable",
+      "range": {
+        "startLine": 180,
+        "startChar": 13,
+        "endLine": 180,
+        "endChar": 22
+      },
+      "revId": "ab74c86d141d596297d7dbd7d7534ae881f0f983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8304aad_282a16ce",
+        "filename": "swarming/server/validate/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-18T21:41:40Z",
+      "side": 1,
+      "message": "del, go/... links in public code aren\u0027t really allowed",
+      "range": {
+        "startLine": 200,
+        "startChar": 63,
+        "endLine": 200,
+        "endChar": 115
+      },
+      "revId": "ab74c86d141d596297d7dbd7d7534ae881f0f983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
