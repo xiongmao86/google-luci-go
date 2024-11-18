@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e173f4af_66aa399f",
+        "filename": "milo/ui/src/authdb/components/groups_form.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-18T06:36:20Z",
+      "side": 1,
+      "message": "You could streamline this even more I think.\n\n```\nlet message \u003d \u0027\u0027;\nif (!description) {\n  message \u003d \u0027Description is required.\u0027;\n}\nsetDescriptionErrorMessage(message);\nreturn message \u003d\u003d\u003d \u0027\u0027;\n```\n\nSimilarly for owners validation below.",
+      "revId": "6a075012c9ddc53aa7e2d0c19b5b560192228b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
