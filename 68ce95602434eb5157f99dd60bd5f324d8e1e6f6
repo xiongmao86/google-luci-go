@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "338637e6_c52f21bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-18T07:58:31Z",
+      "side": 1,
+      "message": "Great, thanks.",
+      "parentUuid": "eaa9eb58_dfefdc36",
+      "revId": "68ce95602434eb5157f99dd60bd5f324d8e1e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c675b74f_8a62f7b2",
         "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
         "patchSetId": 1
