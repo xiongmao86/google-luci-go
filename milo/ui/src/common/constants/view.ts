@@ -38,6 +38,8 @@ export enum UiPage {
   RegressionDetails = 'regression-details',
   LogSearch = 'log-search',
   Blamelist = 'blamelist',
+  Clusters = 'clusters',
+  Rules = 'rules',
 }
 
 export enum CommonColors {
