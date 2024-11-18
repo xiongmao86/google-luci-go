@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f7fb3e_772da523",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-11-18T20:40:12Z",
+      "side": 1,
+      "message": "perhaps for a separate CL, it\u0027d be nice to show a login prompt when logged-out like other LUCI pages do (e.g. try opening an internal project in an incognito window).",
+      "revId": "ee256f05c30afda9a2977711f88419f38573e87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
