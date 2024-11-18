@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac56e9f_c91c5e81",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2024-11-18T00:31:01Z",
+      "side": 1,
+      "message": "Do you still need do this given you have done line 35 already?",
+      "revId": "d59cdc60456f54222f78e1e7306cdc7f1154aa50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
