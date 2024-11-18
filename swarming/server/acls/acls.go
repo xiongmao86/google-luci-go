@@ -274,7 +274,7 @@ func (chk *Checker) CheckPoolPerm(ctx context.Context, pool string, perm realms.
 	}
 
 	if cfg := chk.cfg.Pool(pool); cfg != nil {
-		if res := chk.hasPermission(ctx, perm, cfg.Realm); res.Permitted || res.InternalError {
+		if res := chk.HasPermission(ctx, perm, cfg.Realm); res.Permitted || res.InternalError {
 			return res
 		}
 	}
@@ -442,7 +442,7 @@ func (chk *Checker) CheckTaskPerm(ctx context.Context, task Task, perm realms.Pe
 
 	// Check if the caller has the permission in the task's own realm.
 	if info.Realm != "" {
-		if res := chk.hasPermission(ctx, perm, info.Realm); res.Permitted || res.InternalError {
+		if res := chk.HasPermission(ctx, perm, info.Realm); res.Permitted || res.InternalError {
 			return res
 		}
 	}
@@ -553,7 +553,7 @@ func (chk *Checker) visitRealms(ctx context.Context, pools []string, perm realms
 			}
 			continue
 		}
-		res := chk.hasPermission(ctx, perm, cfg.Realm)
+		res := chk.HasPermission(ctx, perm, cfg.Realm)
 		if res.InternalError {
 			return false
 		}
@@ -572,17 +572,24 @@ var errGenericPerm = status.Errorf(
 	"generic permission denied error, should never be seen",
 )
 
-// hasPermission checks if the caller has a permission in a realm.
+// HasPermission checks if the caller has a permission in a realm.
 //
 // Caches the outcome. Logs internal errors.
-func (chk *Checker) hasPermission(ctx context.Context, perm realms.Permission, realm string) CheckResult {
+func (chk *Checker) HasPermission(ctx context.Context, perm realms.Permission, realm string) CheckResult {
+	return chk.HasPermissionWithIdentity(ctx, perm, realm, chk.caller)
+}
+
+// HasPermissionWithIdentity checks if the provided identity has a permission in a realm.
+//
+// Caches the outcome. Logs internal errors.
+func (chk *Checker) HasPermissionWithIdentity(ctx context.Context, perm realms.Permission, realm string, id identity.Identity) CheckResult {
 	key := realmAndPerm{realm, perm}
 	if res, ok := chk.cachedRealmPerms[key]; ok {
 		return res
 	}
 
 	var res CheckResult
-	switch yes, err := chk.db.HasPermission(ctx, chk.caller, perm, realm, nil); {
+	switch yes, err := chk.db.HasPermission(ctx, id, perm, realm, nil); {
 	case err != nil:
 		logging.Errorf(ctx, "Error in HasPermission(%q, %q): %s", perm, realm, err)
 		res = CheckResult{InternalError: true}
