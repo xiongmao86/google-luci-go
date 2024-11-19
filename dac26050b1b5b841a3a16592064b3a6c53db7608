@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdec72bf_7a0a9192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T23:35:49Z",
+      "side": 1,
+      "message": "PTAL. \n\nI suspect \"hanging calls\" you were seeing were pRPC retries of Internal errors, caused by Cloud Run being confused by OAuth2 tokens and replying HTTP 401 (that pRPC interpreter as a retriable internal error). After this CL, such RPCs will fail faster with an appropriate gRPC status and somewhat readable error message (though it still kind of weird looking).",
+      "revId": "dac26050b1b5b841a3a16592064b3a6c53db7608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
