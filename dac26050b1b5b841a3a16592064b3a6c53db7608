@@ -51,6 +51,24 @@
       ],
       "revId": "dac26050b1b5b841a3a16592064b3a6c53db7608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ba1199_5418e038",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T23:39:34Z",
+      "side": 1,
+      "message": "This is BS. This number was picked arbitrarily, it has no relation to HTTP spec. This is a precaution against OOMing the client if it hits a rogue server that returns a ton of response. I bumped it here because these HTML errors can potentially be relatively big.",
+      "parentUuid": "4feb8328_032b68e3",
+      "revId": "dac26050b1b5b841a3a16592064b3a6c53db7608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
