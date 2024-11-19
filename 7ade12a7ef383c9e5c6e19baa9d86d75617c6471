@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa376e0_a69cdff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T02:06:30Z",
+      "side": 1,
+      "message": "PTAL. Starting to cleanup the mess a bit.",
+      "revId": "7ade12a7ef383c9e5c6e19baa9d86d75617c6471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
