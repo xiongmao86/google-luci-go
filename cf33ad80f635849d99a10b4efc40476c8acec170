@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c01893d7_34bcc1d7",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:52:40Z",
+      "side": 1,
+      "message": "Actually, this entire function can just become `acls.Checker.CheckNewTaskAllowed(ctx, pool, req.Realm, req.ServiceAccount)`",
+      "parentUuid": "bedcd6e6_2ab19bd9",
+      "range": {
+        "startLine": 615,
+        "startChar": 5,
+        "endLine": 615,
+        "endChar": 18
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acb1e96d_4e1cc552",
         "filename": "swarming/server/rpcs/tasks_new_task.go",
         "patchSetId": 4
