@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62dcb546_4aad78b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-19T23:54:16Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "920c0447d79f4197e4aa88a931e5f9a87c714128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc46352_a1ae3f5a",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-19T23:54:16Z",
+      "side": 1,
+      "message": "nit: can be private",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 305,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d3d8d5e6_2d6cd268",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "\t\tkey, ok :\u003d namedCacheStatsKeyFromStringID(ctx, id)\n"
+            },
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "// namedCacheStatsKeyFromStringID returns a NamedCacheStats key given its StringID.\n"
+            },
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "func namedCacheStatsKeyFromStringID(ctx context.Context, id string) (*datastore.Key, bool) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "920c0447d79f4197e4aa88a931e5f9a87c714128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c740423_c556f07e",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-19T23:54:16Z",
+      "side": 1,
+      "message": "do we really need this bool?",
+      "range": {
+        "startLine": 308,
+        "startChar": 14,
+        "endLine": 308,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef78e074_fec48f77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "\t\tkey :\u003d NamedCacheStatsKeyFromStringID(ctx, id)\n"
+            },
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "func NamedCacheStatsKeyFromStringID(ctx context.Context, id string) *datastore.Key {\n"
+            },
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "\t\t// Should not happen.\n\t\tlogging.Warningf(ctx, \"malformed NamedCacheStats stringID: %s\", id)\n\t\treturn nil\n"
+            },
+            {
+              "path": "swarming/server/scan/update_named_caches.go",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "\treturn model.NamedCacheStatsKey(ctx, pool, cache)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "920c0447d79f4197e4aa88a931e5f9a87c714128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
