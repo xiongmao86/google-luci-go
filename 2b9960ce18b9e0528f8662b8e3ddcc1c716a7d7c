@@ -16,6 +16,24 @@
       "message": "Did not review the details.\nLGTM assuming it\u0027s mostly just adding back some components.",
       "revId": "2b9960ce18b9e0528f8662b8e3ddcc1c716a7d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0bb25f_14d1bb58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-19T03:07:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d8685ca_9e275da8",
+      "revId": "2b9960ce18b9e0528f8662b8e3ddcc1c716a7d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
