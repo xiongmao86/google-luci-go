@@ -440,16 +440,8 @@ func checkSwarmingSession(ctx context.Context, tok []byte, s *hmactoken.Secret, 
 		logging.Errorf(ctx, "Bad session token: %s", err)
 		return nil
 	}
-	if clock.Now(ctx).After(session.Expiry.AsTime()) {
-		logging.Errorf(ctx, "Expired session:\n%s", botsession.FormatForDebug(session))
-		return nil
-	}
 	if session.BotId != botID {
 		logging.Errorf(ctx, "Wrong bot ID:\n%s", botsession.FormatForDebug(session))
-		return nil
-	}
-	if session.RbeBotSessionId != rbeSID {
-		logging.Errorf(ctx, "Wrong RBE session ID:\n%s", botsession.FormatForDebug(session))
 		return nil
 	}
 	// Following errors are "fine" in a sense that if they happen, something is
@@ -459,8 +451,14 @@ func checkSwarmingSession(ctx context.Context, tok []byte, s *hmactoken.Secret, 
 		logging.Errorf(ctx, "Failing bot authorization: %s", err)
 		logging.Errorf(ctx, "Session:\n%s", botsession.FormatForDebug(session))
 	}
+	if clock.Now(ctx).After(session.Expiry.AsTime()) {
+		logging.Errorf(ctx, "Expired session:\n%s", botsession.FormatForDebug(session))
+	}
 	if session.SessionId != swarmingSID {
 		logging.Errorf(ctx, "Wrong session ID: %s != %s", session.SessionId, swarmingSID)
+	}
+	if rbeSID != "" && session.RbeBotSessionId != rbeSID {
+		logging.Errorf(ctx, "Wrong RBE session ID (expecting %q):\n%s", rbeSID, botsession.FormatForDebug(session))
 	}
 	return session
 }
