@@ -64,6 +64,12 @@ export function OptionsDropdown({
 
   return (
     <Menu
+      MenuListProps={{
+        style: {
+          maxHeight: '100px',
+          overflow: 'auto',
+        },
+      }}
       variant="selectedMenu"
       onClose={(...args) => {
         if (onClose) onClose(...args);
@@ -96,12 +102,15 @@ export function OptionsDropdown({
             switch (e.key) {
               case 'ArrowDown':
                 (e.currentTarget.nextSibling as HTMLElement)?.focus();
+                e.stopPropagation();
                 break;
               case 'ArrowUp':
                 (e.currentTarget.previousSibling as HTMLElement)?.focus();
+                e.stopPropagation();
                 break;
               case ' ':
                 e.currentTarget.click();
+                e.stopPropagation();
                 break;
             }
           }}
