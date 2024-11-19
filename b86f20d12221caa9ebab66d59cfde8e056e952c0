@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4227848d_3512a531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T04:10:41Z",
+      "side": 1,
+      "message": "This finally cleans up old stuff.\n\nI\u0027ll land this after updating the bot code not to use old tokens anymore.",
+      "revId": "b86f20d12221caa9ebab66d59cfde8e056e952c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
