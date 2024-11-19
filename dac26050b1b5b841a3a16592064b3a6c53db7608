@@ -16,6 +16,41 @@
       "message": "PTAL. \n\nI suspect \"hanging calls\" you were seeing were pRPC retries of Internal errors, caused by Cloud Run being confused by OAuth2 tokens and replying HTTP 401 (that pRPC interpreter as a retriable internal error). After this CL, such RPCs will fail faster with an appropriate gRPC status and somewhat readable error message (though it still kind of weird looking).",
       "revId": "dac26050b1b5b841a3a16592064b3a6c53db7608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4feb8328_032b68e3",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-19T23:37:23Z",
+      "side": 1,
+      "message": "Where does this number come from?\n\nI wonder if the AI suggestion is correct.",
+      "fixSuggestions": [
+        {
+          "fixId": "4d0315a4_c37f65bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "grpc/prpc/client.go",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "\t// If non-positive, defaults to 4096 (which is the default limit for error\n\t// messages in the HTTP spec).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dac26050b1b5b841a3a16592064b3a6c53db7608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
