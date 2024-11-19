@@ -16,6 +16,24 @@
       "message": "LGTM but why do we want to remove it?",
       "revId": "b97514e07cc6106a822e876532a8a3bc7faa3d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4522c4_34a89ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-19T05:41:49Z",
+      "side": 1,
+      "message": "It\u0027s use was not clear anyway, it only shows the last time we sent a request, which is every second. and react query refetches on window focus, which means that you will unlikely see any value other than \"a few seconds ago\".",
+      "parentUuid": "a643d4e2_c332ea6a",
+      "revId": "b97514e07cc6106a822e876532a8a3bc7faa3d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
