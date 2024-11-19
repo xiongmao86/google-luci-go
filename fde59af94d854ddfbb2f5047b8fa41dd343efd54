@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdaeec5_cd368e21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T21:56:11Z",
+      "side": 1,
+      "message": "PTAL. I hope explanation makes sense.\n\nNow I\u0027ll need to restart all bots again to make them recreate all RBE sessions, so they can hit the new correct code path and put RBE session ID into the tokens correctly :-/",
+      "revId": "fde59af94d854ddfbb2f5047b8fa41dd343efd54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
