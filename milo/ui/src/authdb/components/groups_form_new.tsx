@@ -121,14 +121,21 @@ export function GroupsFormNew({onCreate}: GroupsFormNewProps) {
   }
 
   const validateDescription = () => {
-    let noError = true;
+    let message = '';
     if (!description) {
-      setDescriptionErrorMessage('Description is required.');
-      noError = false;
-    } else {
-      setDescriptionErrorMessage('');
+      message = 'Description is required.';
     }
-    return noError;
+    setDescriptionErrorMessage(message);
+    return message === '';    
+  }
+
+  const validateOwners = () => {
+    let message = '';
+    if (owners && owners !== '' && !nameRe.test(owners)) {
+      message = 'Invalid owners name. Must be a group.';
+    }
+    setDescriptionErrorMessage(message);
+    return message === '';    
   }
 
   const validateName = () => {
@@ -138,17 +145,6 @@ export function GroupsFormNew({onCreate}: GroupsFormNewProps) {
       noError = false;
     } else {
       setNameErrorMessage('');
-    }
-    return noError;
-  }
-
-  const validateOwners = () => {
-    let noError = true;
-    if (owners !== '' && !nameRe.test(owners)) {
-      setOwnersErrorMessage('Invalid owners name. Must be a group.');
-      noError = false;
-    } else {
-      setOwnersErrorMessage('');
     }
     return noError;
   }
