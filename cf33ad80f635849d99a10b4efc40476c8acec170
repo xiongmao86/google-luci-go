@@ -16,6 +16,190 @@
       "message": "PTAL",
       "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8a3558_c0916efb",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "This was hidden because it doesn\u0027t itself have enough understanding of the call to produce an actionable error message. It will return \"generic permission denied error, should never be seen\".\n\nConsidering, these are two last ACL checks we\u0027ll ever need, I think it would be better to just add two specific calls:\n\n`CheckCanCreateInRealm` \u003d\u003e checking the caller has acls.PermTasksCreateInRealm in the realm.\n`CheckCanActAs` \u003d\u003e checking acls.PermTasksActAs\n\nThese calls can then produce more actionable error message.\n\nRegardless, all newly publicly exported functions need unit tests.",
+      "range": {
+        "startLine": 575,
+        "startChar": 3,
+        "endLine": 575,
+        "endChar": 16
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8246adee_476a0f11",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "this is no longer enough, it now needs to include `id`. Or make `CheckCanActAs` skip this cache, it is not really useful. The cache was added to handle post-filtering of ListTasks results to avoid redoing same checks hundreds of times. This doesn\u0027t really matter for NewTask, since we submit one task at a time.",
+      "range": {
+        "startLine": 586,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 33
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b6d229_3ccd6475",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "`(pool string, err error)` otherwise it is mystery what this string is",
+      "range": {
+        "startLine": 103,
+        "startChar": 68,
+        "endLine": 103,
+        "endChar": 84
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedcd6e6_2ab19bd9",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "nit: checkNewTaskAllowed or something like that \n\"verify\" is too generic. There\u0027s very little difference between validateNewTask and verifyNewTask.",
+      "range": {
+        "startLine": 615,
+        "startChar": 5,
+        "endLine": 615,
+        "endChar": 18
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb1e96d_4e1cc552",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "need to tolerate `poolCfg` being nil until `state.ACL.CheckPoolPerm(ctx, pool, acls.PermPoolsCreateTask)` below, which will fail with an error message consistent with other error messages about missing pool (or may not fail at all if the caller has a global server permission, this may be useful to work with deleted pools)\n\ni.e. just assume `poolCfg.DefaultTaskRealm` is \"\" if poolCfg is nil.",
+      "range": {
+        "startLine": 620,
+        "startChar": 1,
+        "endLine": 623,
+        "endChar": 2
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56be710d_9cf1d376",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "`!res.Permitted || res.InternalError` to be explicit (same below)",
+      "range": {
+        "startLine": 634,
+        "startChar": 4,
+        "endLine": 634,
+        "endChar": 18
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f19c08_d9c69ac4",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "Let\u0027s make this check first to filter out all \"unknown\" callers with a clean generic error message. \n\nOnce this check passes, we may (and probably should) use more detailed error messages for other checks, since at this point we \"trust\" the caller to some extent.",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 0
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6ea597_745e2785",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-19T00:50:27Z",
+      "side": 1,
+      "message": "nit: panic instead, this has already been checked (and this is a private code with fixed order of calls). The code shouldn\u0027t double-guess itself.",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 650,
+        "endChar": 81
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
