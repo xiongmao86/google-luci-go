@@ -51,6 +51,24 @@
       "parentUuid": "9f9f9964_dd20f765",
       "revId": "b061b06e18573c8f4a134ac46726c134d06620bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e0be29_70389fec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-20T00:52:41Z",
+      "side": 1,
+      "message": "There\u0027s a long-living state maintained by the bots now: the session tokens.\n\nThe previous CL (currently deployed to prod) starts populating this state (in particularly by filling in \"rbe_session_id\" field in the session proto when bots open an RBE session), but doesn\u0027t yet require it to be 100% correct. Instead it logs errors if the session state looks incorrect.\n\nThis CL will require it to be 100% correct, because the session state will be used for real to authenticate calls.\n\nSessions are stateful. Only /handshake (currently) makes them completely from scratch. All other methods take an existing session, modify it in some way (e.g. by writing \"rbe_session_id\"), and send it back to the bot.\n\nBefore https://crrev.com/c/6036196 there was a defect: if a bot is reopening an RBE connection, Swarming session was **not** modified. \"rbe_session_id\" field is written only in /rbe/session/create. And this modification was lost. As a result, all bots that reopened RBE connection ended up stuck with incorrect sessions (with wrong \"rbe_session_id\").\n\nhttps://crrev.com/c/6036196 fixed the defect in /rbe/session/create and https://crrev.com/i/7839117 caused all bots to restart to call /rbe/session/create again and get new correct session tokens (with correctly populate \"rbe_session_id\" field inside).\n\nNow I\u0027m monitoring logs to confirm all session tokens are correct. Once I confirm that, this CL can be deployed to start relying on session tokens 100%.\n\n---\n\nI did a revert to be able to deploy https://crrev.com/c/6036196 in isolation to make it \"fix\" sessions. Now that the sessions are fixed, this CL will make them be used for real.",
+      "parentUuid": "ffc5f9c4_2e64e60a",
+      "revId": "b061b06e18573c8f4a134ac46726c134d06620bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
