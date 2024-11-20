@@ -439,29 +439,21 @@ func (x *Location_GerritChangeReference) GetPatchset() int64 {
 }
 
 // Range within the file where the finding is located.
+//
+// The semantic is the same as
+// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#comment-range
 type Location_Range struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
 	// Start line of the range (1-based).
-	//
-	// If not provided, the entire file is included in the range. The rest of
-	// the fields will be omitted.
 	StartLine int32 `protobuf:"varint,1,opt,name=start_line,json=startLine,proto3" json:"start_line,omitempty"`
-	// Start column of the range (1-based).
-	//
-	// Must provide start_line if provided. If not provided, the entire line is
-	// included in the range.
+	// Start column of the range (0-based).
 	StartColumn int32 `protobuf:"varint,2,opt,name=start_column,json=startColumn,proto3" json:"start_column,omitempty"`
 	// End line of the range (1-based).
-	//
-	// Must provide start_line if provided. If not provided, the range will only
-	// include the entire line specified by start_line.
 	EndLine int32 `protobuf:"varint,3,opt,name=end_line,json=endLine,proto3" json:"end_line,omitempty"`
-	// End column of the range (1-based).
-	// Must provide all other fields if provided. If not provided, the range
-	// include the entire line specified by end_line.
+	// End column of the range (0-based).
 	EndColumn int32 `protobuf:"varint,4,opt,name=end_column,json=endColumn,proto3" json:"end_column,omitempty"`
 }
 
