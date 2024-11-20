@@ -79,6 +79,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43bed5e_ea969f53",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-20T01:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bc46352_a1ae3f5a",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 305,
+        "endChar": 35
+      },
+      "revId": "920c0447d79f4197e4aa88a931e5f9a87c714128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c740423_c556f07e",
@@ -146,6 +170,30 @@
           ]
         }
       ],
+      "revId": "920c0447d79f4197e4aa88a931e5f9a87c714128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62aabe3_525339df",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-20T01:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c740423_c556f07e",
+      "range": {
+        "startLine": 308,
+        "startChar": 14,
+        "endLine": 308,
+        "endChar": 19
+      },
       "revId": "920c0447d79f4197e4aa88a931e5f9a87c714128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
