@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbb26d78_1b05941a",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T22:13:46Z",
+      "side": 1,
+      "message": "you might be interested in `@/common/components/params_pager`.\n\nIt takes care of the\n * page token/size updates.\n * prev token tracking.\n * keeping then in sync the URL search params\n \nThe UI style of that component may not work for you but it\u0027s very easy to change (or make the param pager headless).",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54512679_7afa25e0",
         "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
         "patchSetId": 1
