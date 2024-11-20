@@ -198,7 +198,7 @@ func compressLargeFields(buildID int64, buildLarge *pb.Build, topic *pb.Buildbuc
 
 // publishToExternalTopic publishes the given pubsub msg to the given topic
 // with the identity of the luciProject account or current service account.
-func publishToExternalTopic(ctx context.Context, msg proto.Message, attrs map[string]string, topicName, luciProject string) error {
+func publishToExternalTopic(ctx context.Context, msg proto.Message, attrs map[string]string, topicName, luciProject string) (err error) {
 	cloudProj, topicID, err := clients.ValidatePubSubTopicName(topicName)
 	if err != nil {
 		return tq.Fatal.Apply(err)
@@ -210,10 +210,10 @@ func publishToExternalTopic(ctx context.Context, msg proto.Message, attrs map[st
 	}
 
 	psClient, err := clients.NewPubsubClient(ctx, cloudProj, luciProject)
-	defer psClient.Close()
 	if err != nil {
 		return transient.Tag.Apply(err)
 	}
+	defer psClient.Close()
 
 	topic := psClient.Topic(topicID)
 	defer topic.Stop()
