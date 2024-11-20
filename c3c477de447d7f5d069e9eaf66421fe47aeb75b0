@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130b1bd2_3dfa36b2",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/overview_tab/history_charts/hooks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8878574b_ab025306",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/overview_tab/history_charts/hooks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "you can call this outside of the `useMemo` hook to reduce rerendering count even further",
+      "range": {
+        "startLine": 35,
+        "startChar": 47,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26468aaf_c398c233",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "A general observation:\n\nthis hook (and other hooks as well) relies on the caller having a stable reference to the metrics.\n\nThis can be quite surprising to the callers.\nThere\u0027s no easy way to enforce this either.\n\nAlso, how do you know which component should be responsible of setting the default value? Which component \"owns\" those default value settings?\n\n\nI think this is probably the wrong abstraction.\n\nSome alternatives are\n1. do not populate the default value to search params. Instead, when the search param does not have a value, return a default value (but don\u0027t persist it to search param). This is how build page handle missing params. Pros: shorter URL. Cons: if user bookmarked an URL and we change the default value, they will get a different setting when they load it.\n\n2. Make those hooks define a default value themselves, and set the default value within the hooks. Then we no longer need to rely on the callers to ensure referential stability.",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d164e16_2b601fd1",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "`params`",
+      "range": {
+        "startLine": 112,
+        "startChar": 31,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e46098_4e4fe694",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "you don\u0027t need this.",
+      "range": {
+        "startLine": 112,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fd1db8_1c818fb4",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "you should update it unconditionally.\nset it when it\u0027s defined, remove it when it\u0027s not.",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 11
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279ec85d_3a39eede",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "you should not need this",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 17
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34362983_f0fb403b",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "`params`",
+      "range": {
+        "startLine": 163,
+        "startChar": 31,
+        "endLine": 163,
+        "endChar": 43
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a586edb0_5b75920f",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "The intention is clearer when you use\n`selectedMetrics.every((m) \u003d\u003e m.metricId !\u003d\u003d orderByParam)`",
+      "range": {
+        "startLine": 165,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 77
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2deb74_b00022e1",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "Prefer `const` over `let`.\n```\nconst orderByMetric \u003d selectedMetrics.reduce((prev, m) \u003d\u003e {\n  if (!prev) {\n    return m;\n  }\n  return m.sortPriority \u003e prev.sortPriority ? m : prev;\n}, null);\nconst orderByValue \u003d orderByMetric?.metricId || \u0027\u0027;\n```",
+      "range": {
+        "startLine": 167,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2bb16fd_f60d6300",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-20T05:27:33Z",
+      "side": 1,
+      "message": "likewise. you don\u0027t need this here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
