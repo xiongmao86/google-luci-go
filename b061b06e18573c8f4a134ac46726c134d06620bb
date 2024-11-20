@@ -16,6 +16,41 @@
       "message": "PTAL. This is a reland of https://chromium.googlesource.com/infra/luci/luci-go/+/e3a137d963a66be8f0053902831138941e0819a6 without any changes.",
       "revId": "b061b06e18573c8f4a134ac46726c134d06620bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6d45cd_f97e7f25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T00:40:20Z",
+      "side": 1,
+      "message": "LGTM with a question. I\u0027m a bit lost by now...",
+      "revId": "b061b06e18573c8f4a134ac46726c134d06620bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc5f9c4_2e64e60a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T00:40:20Z",
+      "side": 1,
+      "message": "https://crrev.com/c/6036196 is the fix for the revert, right? This CL removes checkSwarmingSession so the fix is also gone. \n\nDo we only need that fix temporarily during deployment?",
+      "parentUuid": "9f9f9964_dd20f765",
+      "revId": "b061b06e18573c8f4a134ac46726c134d06620bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
