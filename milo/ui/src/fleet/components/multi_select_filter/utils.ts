@@ -101,3 +101,33 @@ export const fuzzySort =
 
     return out;
   };
+
+export function hasAnyModifier(e: React.KeyboardEvent<HTMLDivElement>) {
+  return e.ctrlKey || e.altKey || e.metaKey || e.shiftKey;
+}
+
+/**
+ * Handles up/down key to move to next/prev siblings and space to click.
+ * Also works with cltr+j/k for up/down respectively.
+ */
+export function keyboardUpDownHandler(e: React.KeyboardEvent) {
+  const target = e.target as HTMLElement;
+  const nextSibling = target?.nextSibling as HTMLElement | undefined;
+  const prevSibling = target?.previousSibling as HTMLElement | undefined;
+  switch (e.key) {
+    case e.ctrlKey && 'j':
+    case 'ArrowDown':
+      nextSibling?.focus();
+      e.stopPropagation();
+      break;
+    case e.ctrlKey && 'k':
+    case 'ArrowUp':
+      prevSibling?.focus();
+      e.stopPropagation();
+      break;
+    case ' ':
+      target.click();
+      e.stopPropagation();
+      break;
+  }
+}
