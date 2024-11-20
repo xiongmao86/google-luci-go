@@ -39,4 +39,7 @@ export const PAGE_LABEL_MAP = Object.freeze({
   [UiPage.RegressionDetails]: 'Regression details',
   [UiPage.LogSearch]: 'Log search',
   [UiPage.Blamelist]: 'Blamelist',
+  [UiPage.AuthService]: 'Groups',
+  [UiPage.Clusters]: 'Clusters',
+  [UiPage.Rules]: 'Rules',
 });

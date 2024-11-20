@@ -17,6 +17,8 @@ import type { RouteObject } from 'react-router-dom';
 // We cannot use module alias (e.g. `@/<package>`) here because they are not
 // not supported in vite.config.ts. And we need to import those routes in
 // vite.config.ts to compute a regex at build time.
+import { authRoutes } from '../../authdb/routes';
+import { clustersRoutes } from '../../clusters/routes';
 import { fleetRoutes } from '../../fleet/routes';
 import { swarmingRoutes } from '../../swarming/routes';
 import { treeStatusRoutes } from '../../tree_status/routes';
@@ -92,16 +94,6 @@ export const routes: RouteObject[] = [
       {
         path: 'test-results',
         lazy: () => import('@/test_verdict/legacy/test_results_tab'),
-      },
-      {
-        path: 'steps',
-        lazy: () => import('@/build/legacy/build_page/steps_tab'),
-        children: [
-          // Some old systems generate links to a step by
-          // appending suffix to /steps/ (crbug/1204954).
-          // This allows those links to continue to work.
-          { path: '*' },
-        ],
       },
       {
         path: 'related-builds',
@@ -297,10 +289,6 @@ export const routes: RouteObject[] = [
           },
         ],
       },
-      {
-        path: 'auth/groups/*',
-        lazy: () => import('@/authdb/pages/groups_page'),
-      },
     ],
   },
   {
@@ -315,4 +303,12 @@ export const routes: RouteObject[] = [
     path: 'tree-status',
     children: treeStatusRoutes,
   },
+  {
+    path: 'clusters',
+    children: clustersRoutes,
+  },
+  {
+    path: 'auth',
+    children: authRoutes,
+  }
 ];

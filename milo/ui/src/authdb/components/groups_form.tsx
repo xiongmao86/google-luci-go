@@ -37,7 +37,7 @@ import { useState, createRef } from 'react';
 import { GroupsFormList, FormListElement } from '@/authdb/components/groups_form_list';
 import { GroupsFormListReadonly } from '@/authdb/components/groups_form_list_readonly';
 import { AuthGroup, UpdateGroupRequest, DeleteGroupRequest } from '@/proto/go.chromium.org/luci/auth_service/api/rpcpb/groups.pb';
-import { addPrefixToItems } from '@/authdb/common/helpers';
+import { addPrefixToItems, nameRe } from '@/authdb/common/helpers';
 import { useNavigate } from 'react-router-dom';
 import { getURLPathFromAuthGroup } from '@/common/tools/url_utils';
 
@@ -93,20 +93,22 @@ interface GroupsFormProps {
 
 export function GroupsForm({name, onDelete}: GroupsFormProps) {
   const navigate = useNavigate();
-  const [descriptionMode, setDescriptionMode] = useState<boolean>();
-  const [ownersMode, setOwnersMode] = useState<boolean>();
+  const [descriptionMode, setDescriptionMode] = useState<boolean>(false);
+  const [ownersMode, setOwnersMode] = useState<boolean>(false);
   const [description, setDescription] = useState<string>();
   const [owners, setOwners] = useState<string>();
   const [etag, setEtag] = useState<string>();
   const [showOwnersEdit, setShowOwnersEdit] = useState<boolean>();
   const [showDescriptionEdit, setShowDescriptionEdit] = useState<boolean>();
   const [isExternal, setIsExternal] = useState<boolean>();
-  const [successEditedGroup, setSuccessEditedGroup] = useState<boolean>();
-  const [errorMessage, setErrorMessage] = useState<string>();
+  const [successEditedGroup, setSuccessEditedGroup] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const [isUpdating, setIsUpdating] = useState<boolean>();
   const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>();
   const [savedDescription, setSavedDescription] = useState<string>('');
   const [savedOwners, setSavedOwners] = useState<string>('');
+  const [descriptionErrorMessage, setDescriptionErrorMessage] = useState<string>('');
+  const [ownersErrorMessage, setOwnersErrorMessage] = useState<string>('');
   const membersRef = createRef<FormListElement>();
   const subgroupsRef = createRef<FormListElement>();
   const globsRef = createRef<FormListElement>();
@@ -117,10 +119,10 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
     isError,
     data: response,
     error,
+    refetch,
   } = useQuery({
     ...client.GetGroup.query({ "name": name }),
     onSuccess: (response) => {
-      setReadonlyMode();
       setIsExternal(isExternalGroupName(response?.name!));
     },
     refetchOnWindowFocus: false,
@@ -131,7 +133,6 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
       return client.UpdateGroup(request);
     },
     onSuccess: (response) => {
-      setSuccessEditedGroup(true);
       const members: string[] = (response?.members)?.map((member => stripPrefix('user', member))) || [] as string[];
       membersRef.current?.changeItems(members);
       globsRef.current?.changeItems(response?.globs as string[]);
@@ -145,11 +146,14 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
       setSavedDescription(response?.description);
       setSavedOwners(response?.owners);
       setEtag(response?.etag);
+      // Refetch to update values as cache will display previous values.
+      refetch().then(() => {
+        setIsUpdating(false);
+        setSuccessEditedGroup(true);
+      })
     },
     onError: () => {
       setErrorMessage('Error editing group');
-    },
-    onSettled: () => {
       setIsUpdating(false);
     },
   })
@@ -166,16 +170,6 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
       setErrorMessage('Error deleting group');
     }
   })
-
-  const setReadonlyMode = () => {
-    setDescriptionMode(false);
-    setOwnersMode(false);
-    setErrorMessage("");
-    setSuccessEditedGroup(false);
-    membersRef.current?.setReadonly();
-    globsRef.current?.setReadonly();
-    subgroupsRef.current?.setReadonly();
-  }
 
   const changeDescriptionMode = () => {
     if (descriptionMode) {
@@ -217,14 +211,38 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
     submitField(field);
   };
 
+  const validateDescription = () => {
+    let message = '';
+    if (!description) {
+      message = 'Description is required.';
+    }
+    setDescriptionErrorMessage(message);
+    return message === '';
+  }
+
+  const validateOwners = () => {
+    let message = '';
+    if (owners && !nameRe.test(owners)) {
+      message = 'Invalid owners name. Must be a group.';
+    }
+    setOwnersErrorMessage(message);
+    return message === '';
+  }
+
   const submitField = (field: string) => {
     if (field === 'description') {
+      if (!validateDescription()) {
+        return;
+      }
       setDescriptionMode(false);
       if (description === savedDescription) {
         return;
       }
     }
     else if (field === 'owners') {
+      if (!validateOwners()) {
+        return;
+      }
       setOwnersMode(false);
       if (owners === savedOwners) {
         return;
@@ -307,7 +325,18 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
                   <TableRow>
                     <TableCell align='left' style={{ width: '95%' }} sx={{ pt: 0 }}>
                       {descriptionMode
-                        ? <TextField value={description} style={{ width: '100%', whiteSpace: 'pre-wrap' }} onChange={(e) => setDescription(e.target.value)} onKeyDown={(e) => checkFieldSubmit(e.key, 'description')} id='descriptionTextfield' data-testid='description-textfield'></TextField>
+                        ? <TextField
+                            value={description}
+                            style={{ width: '100%', whiteSpace: 'pre-wrap' }}
+                            onChange={(e) => setDescription(e.target.value)}
+                            onKeyDown={(e) => checkFieldSubmit(e.key, 'description')}
+                            id='descriptionTextfield'
+                            data-testid='description-textfield'
+                            error={descriptionErrorMessage !== ""}
+                            helperText={descriptionErrorMessage}
+                            onBlur={validateDescription}
+                          >
+                          </TextField>
                         : <Typography variant="body2" style={{ width: '100%' }}> {description} </Typography>
                       }
                     </TableCell>
@@ -332,7 +361,18 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
                   <TableRow>
                     <TableCell align='left' style={{ width: '95%' }} sx={{ pt: 0 }}>
                       {ownersMode
-                        ? <TextField value={owners} style={{ width: '100%' }} onChange={(e) => setOwners(e.target.value)} onKeyDown={(e) => checkFieldSubmit(e.key, 'owners')} id='ownersTextfield' data-testid='owners-textfield'></TextField>
+                        ? <TextField value={owners}
+                            style={{ width: '100%' }}
+                            onChange={(e) => setOwners(e.target.value)}
+                            onKeyDown={(e) => checkFieldSubmit(e.key, 'owners')}
+                            id='ownersTextfield'
+                            data-testid='owners-textfield'
+                            error={ownersErrorMessage !== ""}
+                            helperText={ownersErrorMessage}
+                            onBlur={validateOwners}
+                            placeholder='administrators'
+                          >
+                          </TextField>
                         : <Typography variant="body2" style={{ width: '100%' }}> {owners} </Typography>
                       }
                     </TableCell>
@@ -353,11 +393,11 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
               {callerCanModify ?
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef}/>
+                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef} submitValues={() => submitField('members')}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef}/>
-                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef}/>
+                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef} submitValues={() => submitField('globs')}/>
+                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef} submitValues={() => submitField('nested')}/>
                   <div>
                     {successEditedGroup &&
                       <Alert severity="success">Group updated</Alert>
