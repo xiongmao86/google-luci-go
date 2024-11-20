@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2602a5_e96d2325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:16:01Z",
+      "side": 1,
+      "message": "LGTM with a few comments to resolve before submitting",
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54512679_7afa25e0",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:16:01Z",
+      "side": 1,
+      "message": "Nit: Usually it\u0027s a best practice to just delete code instead of commenting it out. It would be best to just delete this code. We can always look through commit history if we need this info again. \n\nSee: http://go/comments#comment_out",
+      "fixSuggestions": [
+        {
+          "fixId": "ac45013b_6e420efe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/device_table/columns.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/324476533): Should be adjusted later based on the real data\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b3cfae_ee38de7f",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:16:01Z",
+      "side": 1,
+      "message": "Suggestion: To reduce duplication of the hardcoded of column keys and to make it easier to edit how the hardcoded column names relate to to the functionality to get data for each column, I propose we create a shared constant like so: \n\n```\nconst HARDCODED_COLUMNS \u003d {\n    \u0027id\u0027: (device) \u003d\u003e device.id,\n    \u0027dutId\u0027: (device) \u003d\u003e device.dutId,\n    \u0027dutType\u0027: (device) \u003d\u003e DeviceType[device.type],\n    \u0027dutState\u0027: (device) \u003d\u003e DeviceType[device.type],\n    \u0027dutHost\u0027: (device) \u003d\u003e device.address?.host || \u0027\u0027,\n    \u0027dutPort\u0027: (device) \u003d\u003e String(device.address?.port) || \u0027\u0027,\n}\n```\n\nThen, code that needs this column info can process, iterate through, etc this constant as needed. \n\nAdvantages: \n1. Less duplication / easier to change - There becomes only one place in the code where someone would need to go to add new info on hardcoded columns.\n2. Testability - if we extract the functions for pulling data from devices, then it becomes easier to eg. write unit tests for just these data extractor functions, in isolation from the view code. This will be especially helpful if we ever end up starting to implement more complex logic for custom columns. \n3. Extensibility - long-term I expect we might also start defining things like custom table cell view components, etc for some of these hardcoded columns, and I feel that starting off by centralizing definitions for these hardcoded columns in one place will make this more maintainable as the code grows.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34efaa4_20f60eaa",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:16:01Z",
+      "side": 1,
+      "message": "Nit: a common TODO best practice is to either add a bug or assignee to TODOs. ie:\n\n// TODO(vaghinak):",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01d5842d_b4be9c22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "    host: \u0027localhost:8800\u0027, // TODO(vaghinak@): should be changed to get the host from the SETTINGS\n    insecure: true, // TODO(vaghinak@): remove this line when auth works\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
