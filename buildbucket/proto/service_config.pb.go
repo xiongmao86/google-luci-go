@@ -77,6 +77,9 @@ const (
 	// Number of consecutive failures since the last successful build.
 	// Default metric field: status.
 	CustomMetricBase_CUSTOM_METRIC_BASE_CONSECUTIVE_FAILURE_COUNT CustomMetricBase = 9
+	// Age of builds for pending(may be extended to other statuses later) status.
+	// Default metric field: status.
+	CustomMetricBase_CUSTOM_METRIC_BASE_AGE CustomMetricBase = 10
 )
 
 // Enum value maps for CustomMetricBase.
