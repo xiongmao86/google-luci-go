@@ -16,6 +16,102 @@
       "message": "Nice! Thank you for uploading a demo - This makes it easy to understand the proposed behavior. I appreciate that you did research into existing algorithms \n\nSome high level thoughts:\n\n- Can be a separate CL, but it would be really nice to have letter highlighting for which options are matching - especially with fuzzy searching, I found it difficult to immediately understand while certain options were being matched but not others \n- Related, I think it can be difficult to tell when a result is being matched because an option in the submenu matches as opposed to the parent. This is an issue with the existing Swarming UX as well - but it\u0027d be nice to consider improving sometime. Probably not an MVP blocker since Swarming has this issue as well, but something we can think about and/or file a bug to improve in the future if we want.\n- FYI, I found an unrelated bug while testing this demo and filed this separately in: http://b/380069454",
       "revId": "cca08bc940ca5f471a1604b63f0d36b3aa237ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da55c57d_21d9285a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T17:35:38Z",
+      "side": 1,
+      "message": "Nice! Overall this LGTM, but my main high level comment is that we should add tests for the fuzzy searching. \n\nI addd a few general comments as well on other changes we might want to make in this area, but they don\u0027t block this CL.\n\nApologies for the delay on this review also - I ended up forgetting to come back to this CL yesterday after a slightly busy day.",
+      "revId": "cca08bc940ca5f471a1604b63f0d36b3aa237ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2b125e_a1cbc339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T17:35:38Z",
+      "side": 1,
+      "message": "Oh, on my second point: \n\n* I looked at the CL more, and I realized it doesn\u0027t match against the secondary menus yet. Just adding an FYI that Swarming\u0027s existing UX also matches against options in secondary menus though I suspect the existing behavior is a bit unintuitive. In the existing Swarming UI, it\u0027s like: \n\nA. if there\u0027s a match on a secondary menu, then the secondary menu only shows matching options (I personally find this a bit weird and might prefer if it showed matching options at the top but still showed the rest of the secondary options as well, just because otherwise name collisions might cause you to lose access to options you might have wanted to select)\nB. If there\u0027s a match on the primary menu but NOT the secondary menu, then clicking the matching primary menu will show all secondary options. \n\nTo be clear, adding support for secondary menu matching probably shouldn\u0027t block this CL / should probably be a separate item, but I wanted to share thoughts while. I was looking at this :D",
+      "parentUuid": "58bf2ea7_ae0e6c0c",
+      "revId": "cca08bc940ca5f471a1604b63f0d36b3aa237ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7c7acd_759ae782",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T17:35:38Z",
+      "side": 1,
+      "message": "Could we add tests for this function? This has quite a bit of complex logic that might be easy to accidentally break if someone were to test it",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c58ded78_803bfcf0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/utils.ts",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": " * @param minScore the minimium score an elements needs to have to be included in\n * the output list\n * @param scoringFunction the function used to score the matches, it should take\n * the query string as it\u0027s first parameter and the target as it\u0027s second. Bigger\n * scores are placed first in the output list\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/utils.ts",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "   * @param get a function to get a string from a list item, only required if\n   * the input list is not of string\n"
+            },
+            {
+              "path": "milo/ui/src/fleet/components/multi_select_filter/utils.ts",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "   * @retuns all the item with at least the @param minScore sorted based on\n   * @param scoringFunction\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cca08bc940ca5f471a1604b63f0d36b3aa237ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
