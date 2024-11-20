@@ -127,6 +127,7 @@ var (
 		BuilderPresence         metric.Bool
 		ConsecutiveFailureCount metric.Int
 		MaxAgeScheduled         metric.Float
+		PendingAgeCount         metric.CumulativeDistribution
 	}{
 		BuildCount: metric.NewIntWithOptions(
 			"buildbucket/v2/builds/count",
@@ -198,6 +199,14 @@ var (
 			opt,
 			"Age of the oldest SCHEDULED build",
 			&types.MetricMetadata{Units: types.Seconds},
+		),
+		PendingAgeCount: metric.NewCumulativeDistributionWithOptions(
+			"buildbucket/v2/builds/PendingAgeCount",
+			opt,
+			"Pending build count with age of builds.",
+			&types.MetricMetadata{Units: types.Seconds},
+			bucketer,
+			generateBaseFields(pb.CustomMetricBase_CUSTOM_METRIC_BASE_SCHEDULING_DURATIONS)...,
 		),
 	}
 )
