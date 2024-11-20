@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a69c43_81767147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:05:12Z",
+      "side": 1,
+      "message": "Nice job! The arrow key navigation feels intuitive to me, and I appreciate the feature to be able to type to go back to search.\n\nI had a few high level questions:\n\n1. Are there any specs or guidance you\u0027re using to drive decisions for a11y here? I\u0027m asking because I feel like there can be quite a few differing conventions on how to approach a11y problems and I think using a spec or conventions can help make sure we\u0027re picking options that are most familiar to users. I admit I\u0027m not too much of an expert in this space myself, so it\u0027s hard for me to be 100% sure if a given solution would be intuitive to our target users for this change - and for me, reading more about different conventions might be helpful. \n2. One thing I found confusing - \"Enter\" can be used to open a secondary menu when you\u0027re in the primary menu, but then when you\u0027re in the secondary menu it becomes used to confirm a selection. When I was testing I instinctively started using Enter and expected Enter in the secondary menu to select an option instead of closing the menu. This might be following best practices, and it could be that this convention is unfamiliar to me, but I wasn\u0027t sure (one reason I asked about specs / best practices in 1.)",
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ede78b2_91ce2604",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:05:12Z",
+      "side": 1,
+      "message": "Nit: to be more explanatory maybe call this something like \"Should be able to select checkbox with keyboard\"",
+      "range": {
+        "startLine": 192,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 18
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f94d78_10166fe9",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:05:12Z",
+      "side": 1,
+      "message": "Nit: linebreak between tests?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 54
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11fe185a_30499ef2",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:05:12Z",
+      "side": 1,
+      "message": "Nit: linebreak between tests?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 51
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e98d6b_0febda54",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:05:12Z",
+      "side": 1,
+      "message": "Nit: serch -\u003e search",
+      "range": {
+        "startLine": 248,
+        "startChar": 24,
+        "endLine": 248,
+        "endChar": 29
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208e6ddf_c88d5b34",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T18:05:12Z",
+      "side": 1,
+      "message": "Nit: linebreak between tests?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 53
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
