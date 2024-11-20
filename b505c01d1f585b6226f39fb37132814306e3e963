@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6c4bff_9a463ae5",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-20T22:18:33Z",
+      "side": 1,
+      "message": "This is a distribution metric, not a count metric. Even if the plan is to use DistributionCount(), this metric should not be called count.\n\nAlso, I don\u0027t think it\u0027s necessary to limit the metric name to `pending` only. This will start implementing the age of scheduled builds only, but it can be extended to include the age of the running builds in the future if there is a need for it.\n\nWDYT of `buildbcuket/v2/builds/age`?",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc45419_e3527cbc",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-20T22:18:33Z",
+      "side": 1,
+      "message": "This metric is not `SCHEDULING_DURATIONS`. Even if it uses the same field sets now, it can diverge in the future. Please create and use its own CustomMetricBase for this metric.\n\nAlso, the idea of naming this metric with `builds/age` sounds good, please add a `status` field.",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 86
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
