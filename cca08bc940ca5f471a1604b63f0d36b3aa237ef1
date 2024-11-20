@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bf2ea7_ae0e6c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-20T17:23:35Z",
+      "side": 1,
+      "message": "Nice! Thank you for uploading a demo - This makes it easy to understand the proposed behavior. I appreciate that you did research into existing algorithms \n\nSome high level thoughts:\n\n- Can be a separate CL, but it would be really nice to have letter highlighting for which options are matching - especially with fuzzy searching, I found it difficult to immediately understand while certain options were being matched but not others \n- Related, I think it can be difficult to tell when a result is being matched because an option in the submenu matches as opposed to the parent. This is an issue with the existing Swarming UX as well - but it\u0027d be nice to consider improving sometime. Probably not an MVP blocker since Swarming has this issue as well, but something we can think about and/or file a bug to improve in the future if we want.\n- FYI, I found an unrelated bug while testing this demo and filed this separately in: http://b/380069454",
+      "revId": "cca08bc940ca5f471a1604b63f0d36b3aa237ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
