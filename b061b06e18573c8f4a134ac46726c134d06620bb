@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9f9964_dd20f765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-20T00:18:17Z",
+      "side": 1,
+      "message": "PTAL. This is a reland of https://chromium.googlesource.com/infra/luci/luci-go/+/e3a137d963a66be8f0053902831138941e0819a6 without any changes.",
+      "revId": "b061b06e18573c8f4a134ac46726c134d06620bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
