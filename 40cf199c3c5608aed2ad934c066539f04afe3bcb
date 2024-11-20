@@ -196,6 +196,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4f1110_40e37207",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-20T01:06:47Z",
+      "side": 1,
+      "message": "Marking as resolved",
+      "parentUuid": "9a213f08_94b5a9fa",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72369fcb_0c298a3b",
@@ -305,6 +329,30 @@
       "side": 1,
       "message": "I think the code that reads NamedCacheStats should just ignore expired entries. Then it wouldn\u0027t matter if they stick around for a bit longer.",
       "parentUuid": "a0b220bf_b1765436",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "40cf199c3c5608aed2ad934c066539f04afe3bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b3fa05_a06ac652",
+        "filename": "swarming/server/model/namedcachestats.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2024-11-20T01:06:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22988fa8_c62b1ffc",
       "range": {
         "startLine": 33,
         "startChar": 24,
