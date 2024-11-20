@@ -17,13 +17,15 @@ import {
   DataGrid,
   gridClasses,
   GridColDef,
-  GridPaginationInitialState,
   GridSlots,
   GridToolbarColumnsButton,
   GridToolbarContainer,
   useGridApiRef,
+  GridPaginationModel,
 } from '@mui/x-data-grid';
 import * as React from 'react';
+
+const UNKNOWN_ROW_COUNT = -1;
 
 // This is done for proper typing
 // For more info refer to: https://mui.com/x/common-concepts/custom-components/#using-module-augmentation
@@ -45,23 +47,64 @@ function CustomToolbar({ setColumnsButtonEl }: CustomToolbarProps) {
 export const DataTable = ({
   columns,
   rows,
+  nextPageToken,
+  isLoading,
+  nextPageTokens,
+  setNextPageTokens,
+  paginationModel,
+  setPaginationModel,
 }: {
   columns: GridColDef[];
   rows: { [key: string]: string }[];
+  nextPageToken: string;
+  isLoading: boolean;
+  nextPageTokens: {
+    [page: number]: string;
+  };
+  setNextPageTokens: React.Dispatch<
+    React.SetStateAction<{
+      [page: number]: string;
+    }>
+  >;
+  paginationModel: GridPaginationModel;
+  setPaginationModel: React.Dispatch<React.SetStateAction<GridPaginationModel>>;
 }) => {
   const apiRef = useGridApiRef();
   const [columnsButtonEl, setColumnsButtonEl] =
     React.useState<HTMLButtonElement | null>(null);
 
-  const paginationModel: GridPaginationInitialState = {
-    paginationModel: { page: 0, pageSize: 25 },
+  const handlePaginationModelChange = (
+    newPaginationModel: GridPaginationModel,
+  ) => {
+    // We have the next page token, we can allow the page transition.
+    if (
+      newPaginationModel.page === 0 ||
+      nextPageTokens[newPaginationModel.page - 1]
+    ) {
+      setPaginationModel(newPaginationModel);
+    }
   };
+
+  React.useEffect(() => {
+    if (nextPageToken) {
+      setNextPageTokens((prev) => ({
+        ...prev,
+        [paginationModel.page]: nextPageToken,
+      }));
+    }
+  }, [paginationModel.page, nextPageToken, setNextPageTokens]);
 
   // This is a way to autosize columns to fit its content,
   // TODO: call autosizeColumns when data is fetched from backend
   React.useEffect(() => {
     apiRef.current?.autosizeColumns();
   });
+
+  // On the last page we will have the total number of rows
+  const rowCount =
+    paginationModel.page * paginationModel.pageSize + rows.length;
+  const hasNextPage = nextPageToken !== '';
+  const isLastPage = !isLoading && !hasNextPage;
 
   return (
     <DataGrid
@@ -98,14 +141,17 @@ export const DataTable = ({
         },
         toolbar: { setColumnsButtonEl },
       }}
-      rows={rows}
-      columns={columns}
       getRowHeight={() => 'auto'}
-      initialState={{
-        pagination: paginationModel,
-      }}
       disableRowSelectionOnClick
       disableColumnMenu
+      rowCount={isLastPage ? rowCount : UNKNOWN_ROW_COUNT}
+      paginationMode="server"
+      paginationMeta={{ hasNextPage: hasNextPage }}
+      paginationModel={paginationModel}
+      onPaginationModelChange={handlePaginationModelChange}
+      loading={isLoading}
+      rows={rows}
+      columns={columns}
     />
   );
 };
