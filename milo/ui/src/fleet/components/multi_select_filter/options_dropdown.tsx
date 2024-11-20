@@ -10,6 +10,8 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 
+import { keyboardUpDownHandler } from '@root/dev_utils/utils';
+
 import { FilterOption, SelectedFilters } from './types';
 
 export type OptionsDropdownProps = MenuProps & {
@@ -74,7 +76,9 @@ export function OptionsDropdown({
       anchorOrigin={anchorOrigin}
       elevation={2}
       onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
-        if (e.key === 'Enter') confirmTempOptions();
+        if (e.key === 'Enter') {
+          confirmTempOptions();
+        }
 
         if (onKeyDown) onKeyDown(e);
       }}
@@ -99,22 +103,7 @@ export function OptionsDropdown({
               }
               flipOption(o2.value);
             }}
-            onKeyDown={(e) => {
-              switch (e.key) {
-                case 'ArrowDown':
-                  (e.currentTarget.nextSibling as HTMLElement)?.focus();
-                  e.stopPropagation();
-                  break;
-                case 'ArrowUp':
-                  (e.currentTarget.previousSibling as HTMLElement)?.focus();
-                  e.stopPropagation();
-                  break;
-                case ' ':
-                  e.currentTarget.click();
-                  e.stopPropagation();
-                  break;
-              }
-            }}
+            onKeyDown={keyboardUpDownHandler}
             // eslint-disable-next-line jsx-a11y/no-autofocus
             autoFocus={idx === 0}
           >

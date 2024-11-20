@@ -101,3 +101,7 @@ export const fuzzySort =
 
     return out;
   };
+
+export function hasAnyModifier(e: React.KeyboardEvent<HTMLDivElement>) {
+  return e.ctrlKey || e.altKey || e.metaKey || e.shiftKey;
+}
