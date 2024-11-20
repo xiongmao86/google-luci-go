@@ -165,11 +165,11 @@ func TestPoolLevel(t *testing.T) {
 
 	cfg := mockedConfig(&configpb.AuthSettings{
 		PrivilegedUsersGroup: "privileged",
-	}, map[string]string{
-		"visible-pool-1": "project:visible-realm",
-		"visible-pool-2": "project:visible-realm",
-		"hidden-pool-1":  "project:hidden-realm",
-		"hidden-pool-2":  "project:hidden-realm",
+	}, map[string][]string{
+		"visible-pool-1": {"project:visible-realm"},
+		"visible-pool-2": {"project:visible-realm"},
+		"hidden-pool-1":  {"project:hidden-realm"},
+		"hidden-pool-2":  {"project:hidden-realm"},
 	}, nil)
 
 	db := authtest.NewFakeDB(
@@ -330,6 +330,8 @@ func TestPoolLevel(t *testing.T) {
 			assert.Loosely(t, err, should.ErrLike(`the caller "user:authorized@example.com" doesn't have permission "swarming.pools.listBots" in any of the requested pools`))
 		})
 	})
+
+	ftt.Run("CheckNewTaskAllowed", t, func(t *ftt.Test) {})
 }
 
 func TestBotLevel(t *testing.T) {
@@ -345,9 +347,9 @@ func TestBotLevel(t *testing.T) {
 
 	cfg := mockedConfig(&configpb.AuthSettings{
 		PrivilegedUsersGroup: "privileged",
-	}, map[string]string{
-		"visible-pool": "project:visible-realm",
-		"hidden-pool":  "project:hidden-realm",
+	}, map[string][]string{
+		"visible-pool": {"project:visible-realm"},
+		"hidden-pool":  {"project:hidden-realm"},
 	}, map[string][]string{
 		"visible-bot": {"visible-pool", "hidden-pool"},
 		"hidden-bot":  {"hidden-pool"},
@@ -407,9 +409,9 @@ func TestTaskLevel(t *testing.T) {
 
 	cfg := mockedConfig(&configpb.AuthSettings{
 		AdminsGroup: "admins",
-	}, map[string]string{
-		"visible-pool": "project:visible-pool-realm",
-		"hidden-pool":  "project:hidden-pool-realm",
+	}, map[string][]string{
+		"visible-pool": {"project:visible-pool-realm"},
+		"hidden-pool":  {"project:hidden-pool-realm"},
 	}, map[string][]string{
 		"visible-bot": {"visible-pool", "hidden-pool"},
 		"hidden-bot":  {"hidden-pool"},
@@ -550,7 +552,7 @@ func assertSame(t testing.TB, got, want []realms.Permission) {
 }
 
 // mockedConfig prepares a queryable config.
-func mockedConfig(settings *configpb.AuthSettings, pools map[string]string, bots map[string][]string) *cfg.Config {
+func mockedConfig(settings *configpb.AuthSettings, pools map[string][]string, bots map[string][]string) *cfg.Config {
 	// Note this logic is the same as in rpcs.MockConfigs, but we can't use it
 	// directly due to import cycles. It is a relatively small chunk of code, it's
 	// not worth extracting into a separate package. So just repeat it.
@@ -560,11 +562,16 @@ func mockedConfig(settings *configpb.AuthSettings, pools map[string]string, bots
 
 	// Prepare minimal pools.cfg.
 	var poolpb []*configpb.Pool
-	for pool, realm := range pools {
-		poolpb = append(poolpb, &configpb.Pool{
+	for pool, realms := range pools {
+		cfg := &configpb.Pool{
 			Name:  []string{pool},
-			Realm: realm,
-		})
+			Realm: realms[0],
+		}
+		if len(realms) > 1 {
+			cfg.DefaultTaskRealm = realms[1]
+		}
+		poolpb = append(poolpb, cfg)
+
 	}
 	sort.Slice(poolpb, func(i, j int) bool { return poolpb[i].Name[0] < poolpb[j].Name[0] })
 
@@ -629,4 +636,91 @@ type mockedTask struct {
 
 func (m *mockedTask) TaskAuthInfo(ctx context.Context) (*TaskAuthInfo, error) {
 	return &m.info, m.err
+}
+
+func TestCheckNewTaskAllowed(t *testing.T) {
+	const (
+		unknownID                  identity.Identity = "user:unknown@example.com"
+		idWithPoolPermission       identity.Identity = "user:authorizedinpool@example.com"
+		fullyAuthorizedID          identity.Identity = "user:authorized@example.com"
+		authorizedServiceAccount                     = "sa@account.com"
+		authorizedServiceAccountID identity.Identity = "user:sa@account.com"
+	)
+
+	t.Parallel()
+
+	ctx := context.Background()
+
+	cfg := mockedConfig(&configpb.AuthSettings{
+		AdminsGroup: "admins",
+	}, map[string][]string{
+		"visible-pool":  {"project:visible-pool-realm", "project:visible-task-realm"},
+		"visible-pool2": {"project:visible-pool2-realm"},
+		"hidden-pool":   {"project:hidden-pool-realm"},
+	}, nil)
+
+	db := authtest.NewFakeDB(
+		authtest.MockPermission(fullyAuthorizedID, "project:visible-task-realm", PermTasksCreateInRealm),
+		authtest.MockPermission(fullyAuthorizedID, "project:visible-pool-realm", PermPoolsCreateTask),
+
+		authtest.MockPermission(idWithPoolPermission, "project:visible-pool-realm", PermPoolsCreateTask),
+
+		authtest.MockPermission(authorizedServiceAccountID, "project:visible-task-realm", PermTasksActAs),
+	)
+
+	checkNewTask := func(caller identity.Identity, pool, taskRealm, sa, expectedTaskRealm string) CheckResult {
+		chk := Checker{cfg: cfg, db: db, caller: caller}
+		updatedTaskRealm, res := chk.CheckNewTaskAllowed(ctx, pool, taskRealm, sa)
+		assert.Loosely(t, res.InternalError, should.BeFalse)
+		assert.That(t, updatedTaskRealm, should.Equal(expectedTaskRealm))
+		return res
+	}
+
+	ftt.Run("CheckNewTaskAllowed", t, func(t *ftt.Test) {
+		t.Run("no_permission_to_create_in_pool", func(t *ftt.Test) {
+			t.Run("unknown_identity", func(t *ftt.Test) {
+				res := checkNewTask(unknownID, "visible-pool", "", "", "")
+				assert.That(t, res.Permitted, should.BeFalse)
+			})
+
+			t.Run("hidden_pool", func(t *ftt.Test) {
+				res := checkNewTask(fullyAuthorizedID, "hidden-pool", "", "", "")
+				assert.That(t, res.Permitted, should.BeFalse)
+			})
+
+		})
+		t.Run("non_exist_pool", func(t *ftt.Test) {
+			res := checkNewTask(fullyAuthorizedID, "non-exist-pool", "", "", "")
+			assert.That(t, res.Permitted, should.BeFalse)
+		})
+		t.Run("no_permission_to_create_in_realm", func(t *ftt.Test) {
+			t.Run("use_task_realm", func(t *ftt.Test) {
+				res := checkNewTask(idWithPoolPermission, "visible-pool", "project:hidden-task-realm", "", "project:hidden-task-realm")
+				assert.That(t, res.Permitted, should.BeFalse)
+			})
+			t.Run("no_task_realm", func(t *ftt.Test) {
+				res := checkNewTask(idWithPoolPermission, "visible-pool2", "", "", "")
+				assert.That(t, res.Permitted, should.BeFalse)
+			})
+			t.Run("use_pool_default_task_realm", func(t *ftt.Test) {
+				res := checkNewTask(idWithPoolPermission, "visible-pool", "", "", "project:visible-task-realm")
+				assert.That(t, res.Permitted, should.BeFalse)
+			})
+		})
+
+		t.Run("no_permission_to_act_as", func(t *ftt.Test) {
+			res := checkNewTask(fullyAuthorizedID, "visible-pool", "", "unknown@account.com", "project:visible-task-realm")
+			assert.That(t, res.Permitted, should.BeFalse)
+		})
+
+		t.Run("OK_with_non_email_service_account", func(t *ftt.Test) {
+			res := checkNewTask(fullyAuthorizedID, "visible-pool", "", "", "project:visible-task-realm")
+			assert.That(t, res.Permitted, should.BeFalse)
+		})
+
+		t.Run("OK", func(t *ftt.Test) {
+			res := checkNewTask(fullyAuthorizedID, "visible-pool", "", authorizedServiceAccount, "project:visible-task-realm")
+			assert.That(t, res.Permitted, should.BeFalse)
+		})
+	})
 }

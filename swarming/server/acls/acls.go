@@ -490,6 +490,60 @@ func (chk *Checker) CheckTaskPerm(ctx context.Context, task Task, perm realms.Pe
 	}
 }
 
+// CheckNewTaskAllowed checks permissions to create a task.
+//
+// It checks
+// * if the caller has the permission to create a task in the pool;
+// * if the caller has the permissions to create a task in the task realm;
+// * if the provided service account is allowed to run in the task realm.
+//
+// If taskRealm is empty, it'll also try to extract the pool's default task
+// realm and return it with the check result.
+//
+// Assume the provided pool, taskRealm, serviceAccount have been validated.
+func (chk *Checker) CheckNewTaskAllowed(ctx context.Context, pool, taskRealm, serviceAccount string) (updatedTaskRealm string, res CheckResult) {
+	updatedTaskRealm = taskRealm
+	res = chk.CheckPoolPerm(ctx, pool, PermPoolsCreateTask)
+	if !res.Permitted || res.InternalError {
+		return
+	}
+
+	poolCfg := chk.cfg.Pool(pool)
+	if poolCfg == nil {
+		panic("pool config not found after pool perm check")
+	}
+
+	switch {
+	case updatedTaskRealm != "":
+		logging.Infof(ctx, "Using task realm %s", updatedTaskRealm)
+	case poolCfg.DefaultTaskRealm != "":
+		logging.Infof(ctx, "Using default_task_realm %s", poolCfg.DefaultTaskRealm)
+		updatedTaskRealm = poolCfg.DefaultTaskRealm
+	default:
+		res = CheckResult{
+			err: status.Errorf(codes.InvalidArgument, "task realm is required"),
+		}
+		return
+	}
+	res = chk.hasPermission(ctx, PermTasksCreateInRealm, taskRealm)
+	if !res.Permitted || res.InternalError {
+		return
+	}
+
+	if serviceAccount == "" {
+		return
+	}
+	saIdentity, err := identity.MakeIdentity(fmt.Sprintf("%s:%s", identity.User, serviceAccount))
+	if err != nil {
+		panic(fmt.Sprintf("invalid service account: %s", err))
+	}
+	res = chk.hasPermissionWithIdentity(ctx, PermTasksActAs, taskRealm, saIdentity)
+	if !res.Permitted || res.InternalError {
+		return
+	}
+	return
+}
+
 // CheckBotPerm checks if the caller has a permission in a specific bot.
 //
 // It looks up a realm the bot belong to (based on "pool" dimension) and then
@@ -581,21 +635,28 @@ func (chk *Checker) hasPermission(ctx context.Context, perm realms.Permission, r
 		return res
 	}
 
+	res := chk.hasPermissionWithIdentity(ctx, perm, realm, chk.caller)
+
+	if chk.cachedRealmPerms == nil {
+		chk.cachedRealmPerms = make(map[realmAndPerm]CheckResult, 1)
+	}
+	chk.cachedRealmPerms[key] = res
+
+	return res
+}
+
+// hasPermissionWithIdentity checks if the provided identity has a permission in a realm.
+func (chk *Checker) hasPermissionWithIdentity(ctx context.Context, perm realms.Permission, realm string, id identity.Identity) CheckResult {
 	var res CheckResult
-	switch yes, err := chk.db.HasPermission(ctx, chk.caller, perm, realm, nil); {
+	switch yes, err := chk.db.HasPermission(ctx, id, perm, realm, nil); {
 	case err != nil:
-		logging.Errorf(ctx, "Error in HasPermission(%q, %q): %s", perm, realm, err)
+		logging.Errorf(ctx, "Error in hasPermission(%q, %q): %s", perm, realm, err)
 		res = CheckResult{InternalError: true}
 	case yes:
 		res = CheckResult{Permitted: true}
 	default:
 		res = CheckResult{err: errGenericPerm}
 	}
-
-	if chk.cachedRealmPerms == nil {
-		chk.cachedRealmPerms = make(map[realmAndPerm]CheckResult, 1)
-	}
-	chk.cachedRealmPerms[key] = res
 
 	return res
 }
