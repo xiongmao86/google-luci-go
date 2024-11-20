@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21453de_f5cf902c",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Moved the whole `CheckNewTaskAllowed` here. So no need to have separate functions for those ACLs.",
+      "parentUuid": "2c8a3558_c0916efb",
+      "range": {
+        "startLine": 575,
+        "startChar": 3,
+        "endLine": 575,
+        "endChar": 16
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8246adee_476a0f11",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8d88e9_bb64f881",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8246adee_476a0f11",
+      "range": {
+        "startLine": 586,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 33
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6b6d229_3ccd6475",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-11-19T00:50:27Z",
       "side": 1,
       "message": "`(pool string, err error)` otherwise it is mystery what this string is",
+      "range": {
+        "startLine": 103,
+        "startChar": 68,
+        "endLine": 103,
+        "endChar": 84
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bb568a_9a0eb59d",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b6d229_3ccd6475",
       "range": {
         "startLine": 103,
         "startChar": 68,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a882e00_1fe79f6b",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01893d7_34bcc1d7",
+      "range": {
+        "startLine": 615,
+        "startChar": 5,
+        "endLine": 615,
+        "endChar": 18
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acb1e96d_4e1cc552",
@@ -157,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "059b2290_32556bc4",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb1e96d_4e1cc552",
+      "range": {
+        "startLine": 620,
+        "startChar": 1,
+        "endLine": 623,
+        "endChar": 2
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56be710d_9cf1d376",
@@ -170,6 +290,30 @@
       "writtenOn": "2024-11-19T00:50:27Z",
       "side": 1,
       "message": "`!res.Permitted || res.InternalError` to be explicit (same below)",
+      "range": {
+        "startLine": 634,
+        "startChar": 4,
+        "endLine": 634,
+        "endChar": 18
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a5c9ec_58d6ec61",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56be710d_9cf1d376",
       "range": {
         "startLine": 634,
         "startChar": 4,
@@ -205,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4b22d7c_45a1734d",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Doneish. What more details can we add besides which permission in which realm the caller/service account is missing?",
+      "parentUuid": "d3f19c08_d9c69ac4",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 0
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a6ea597_745e2785",
         "filename": "swarming/server/rpcs/tasks_new_task.go",
         "patchSetId": 4
@@ -216,6 +384,30 @@
       "writtenOn": "2024-11-19T00:50:27Z",
       "side": 1,
       "message": "nit: panic instead, this has already been checked (and this is a private code with fixed order of calls). The code shouldn\u0027t double-guess itself.",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 650,
+        "endChar": 81
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd42469_55753aef",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-20T01:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a6ea597_745e2785",
       "range": {
         "startLine": 650,
         "startChar": 2,
