@@ -89,9 +89,10 @@ function isExternalGroupName(name: string) {
 interface GroupsFormProps {
   name: string;
   onDelete: () => void;
+  scrollToGroup: (name: string) => void;
 }
 
-export function GroupsForm({name, onDelete}: GroupsFormProps) {
+export function GroupsForm({name, onDelete, scrollToGroup}: GroupsFormProps) {
   const navigate = useNavigate();
   const [descriptionMode, setDescriptionMode] = useState<boolean>(false);
   const [ownersMode, setOwnersMode] = useState<boolean>(false);
@@ -393,11 +394,11 @@ export function GroupsForm({name, onDelete}: GroupsFormProps) {
               {callerCanModify ?
                 <>
                   {callerCanViewMembers
-                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef} submitValues={() => submitField('members')}/>
+                    ? <GroupsFormList name='Members' initialValues={members} ref={membersRef} submitValues={() => submitField('members')} scrollToGroup={(name: string) => scrollToGroup(name)}/>
                     : <Typography variant="h6" sx={{p: '16px'}}> {numRedacted} members redacted</Typography>
                   }
-                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef} submitValues={() => submitField('globs')}/>
-                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef} submitValues={() => submitField('nested')}/>
+                  <GroupsFormList name='Globs' initialValues={globs} ref={globsRef} submitValues={() => submitField('globs')} scrollToGroup={(name: string) => scrollToGroup(name)}/>
+                  <GroupsFormList name='Subgroups' initialValues={subgroups} ref={subgroupsRef} submitValues={() => submitField('nested')} scrollToGroup={(name: string) => scrollToGroup(name)}/>
                   <div>
                     {successEditedGroup &&
                       <Alert severity="success">Group updated</Alert>

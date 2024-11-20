@@ -24,7 +24,7 @@ describe('<GroupsFormList editable/>', () => {
   beforeEach(async () => {
     render(
       <FakeContextProvider>
-        <GroupsFormList name='Members' initialValues={mockGroup.members as string[]} submitValues={() => {}}/>
+        <GroupsFormList name='Members' initialValues={mockGroup.members as string[]} submitValues={() => {}} scrollToGroup={() => {}}/>
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form-list');
@@ -151,7 +151,7 @@ describe('<GroupsFormList editable globs/>', () => {
   beforeEach(async () => {
     render(
       <FakeContextProvider>
-        <GroupsFormList name='Globs' initialValues={mockGroup.members as string[]} submitValues={() => {}}/>
+        <GroupsFormList name='Globs' initialValues={mockGroup.members as string[]} submitValues={() => {}} scrollToGroup={() => {}}/>
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form-list');
@@ -179,7 +179,7 @@ describe('<GroupsFormList editable subgroups/>', () => {
   beforeEach(async () => {
     render(
       <FakeContextProvider>
-        <GroupsFormList name='Subgroups' initialValues={mockGroup.members as string[]} submitValues={() => {}}/>
+        <GroupsFormList name='Subgroups' initialValues={mockGroup.members as string[]} submitValues={() => {}} scrollToGroup={() => {}}/>
       </FakeContextProvider>,
     );
     await screen.findByTestId('groups-form-list');
