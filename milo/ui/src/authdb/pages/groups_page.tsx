@@ -49,6 +49,10 @@ export function GroupsPage() {
   const refetchGroups = () => {
     listRef.current?.refetchList();
   }
+  
+  const scrollToCurrentGroup = (groupName: string) => {
+    listRef.current?.scrollToGroup(groupName);
+  }
 
   return (
     <Paper className="groups-container-paper">
@@ -91,6 +95,7 @@ export function GroupsPage() {
                   key={groupName}
                   name={groupName}
                   onDelete={refetchGroups}
+                  scrollToGroup={scrollToCurrentGroup}
                 />
               </>
             )}
