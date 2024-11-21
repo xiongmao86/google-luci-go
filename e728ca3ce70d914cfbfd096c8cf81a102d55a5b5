@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f8e023_e62c400a",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-21T20:28:58Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be here. I know I proposed to put `pool` here, but now looking at the implementation, it results in weird things:\n1. The function does multiple unrelated things at once (checks perms, and also looks up default task realm).\n2. Permission checking function returning InvalidArgument errors.\n\nI think it might be cleaner to make the caller do something like:\n\n```\n// Check can use the pool resources.\nres :\u003d state.ACL.CheckPoolPerm(ctx, pool, PermPoolsCreateTask)\n...\n\n// Fill in default task realm.\nif req.Realm \u003d\u003d \"\" {\n  poolCfg :\u003d ...\n  ...\n}\nif req.Realm \u003d\u003d \"\" {\n // return invalid argument error\n}\n\n// Check can use this realm for running tasks.\nres \u003d state.ACL.CheckNewTaskAllowed(ctx, req.Realm, serviceAccount)\n...\n\n```",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 45
+      },
+      "revId": "e728ca3ce70d914cfbfd096c8cf81a102d55a5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
