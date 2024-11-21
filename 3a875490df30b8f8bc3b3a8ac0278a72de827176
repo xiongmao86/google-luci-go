@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9922c2_57dcfeca",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-21T14:45:46Z",
+      "side": 1,
+      "message": "Thanks for the point. Definitely agree.",
+      "parentUuid": "d8726287_9988ff31",
+      "range": {
+        "startLine": 70,
+        "startChar": 22,
+        "endLine": 70,
+        "endChar": 80
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de70ada2_c4b13d90",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e91ca80_2cc16ce2",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-21T14:45:46Z",
+      "side": 1,
+      "message": "I did some tests and it seems to be working. Hope it is the hasNextPage )) Thanks for mentioning that.",
+      "parentUuid": "de70ada2_c4b13d90",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f3aae7e_fda1fd81",
@@ -100,6 +148,30 @@
       "writtenOn": "2024-11-21T09:54:53Z",
       "side": 1,
       "message": "I think this could be done in the parent component. In the parent component we keep information about nextPageTokens array, pagination model and data from the query. It seems that we could remove `nextPageTokens` and `setNextPageTokens` from the props here",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 63
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca67150_7a022975",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-21T14:45:46Z",
+      "side": 1,
+      "message": "Based on the comment above I don\u0027t need this in the child component so I removed it. Thanks",
+      "parentUuid": "8f3aae7e_fda1fd81",
       "range": {
         "startLine": 88,
         "startChar": 2,
@@ -168,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff42d25_8590fe65",
+        "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-21T14:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54512679_7afa25e0",
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0b3cfae_ee38de7f",
@@ -191,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "570e11a3_75af4255",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-21T14:45:46Z",
+      "side": 1,
+      "message": "Totally agree with the points you mentioned.",
+      "parentUuid": "d0b3cfae_ee38de7f",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e79c2f8_b6bcf33a",
@@ -204,6 +318,30 @@
       "writtenOn": "2024-11-21T09:54:53Z",
       "side": 1,
       "message": "we have a bug for that, you could add it in the todo: b/378634266\n\nalso - for sorting we currently went with taking the longest value, maybe we could do it like this until we have the proper solution?",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 64
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4e7e92_46f53478",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-21T14:45:46Z",
+      "side": 1,
+      "message": "Thanks for mentioning that.",
+      "parentUuid": "3e79c2f8_b6bcf33a",
       "range": {
         "startLine": 57,
         "startChar": 8,
@@ -251,6 +389,30 @@
           ]
         }
       ],
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb368bb_bce437c0",
+        "filename": "milo/ui/src/fleet/hooks/prpc_clients.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-21T14:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f34efaa4_20f60eaa",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 37
+      },
       "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
