@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29349991_ab1cdd20",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-21T02:07:12Z",
+      "side": 1,
+      "message": "NVM I think this metric is still needed. Waiting for those data shows up in `scheduling_durations` would be too slow",
+      "parentUuid": "0f219daa_da85693f",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc45419_e3527cbc",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 6
