@@ -184,6 +184,11 @@ func NewChecker(ctx context.Context, cfg *cfg.Config) *Checker {
 	}
 }
 
+// Caller returns the identity of the caller.
+func (chk *Checker) Caller() identity.Identity {
+	return chk.caller
+}
+
 // CheckServerPerm checks if the caller has a permission on a server level.
 //
 // Having a permission on a server level means it applies to all pools, tasks
@@ -558,6 +563,26 @@ func (chk *Checker) CheckNewTaskAllowed(ctx context.Context, pool, taskRealm, se
 			serviceAccount, PermTasksActAs, updatedTaskRealm),
 	}
 	return
+}
+
+// CheckCreateHighPriorityTask checks if the caller can create a high priority
+// task.
+func (chk *Checker) CheckCreateHighPriorityTask(ctx context.Context) CheckResult {
+	yes, err := chk.db.IsMember(ctx, chk.caller, []string{
+		chk.cfg.Settings().Auth.AdminsGroup,
+	})
+	switch {
+	case err != nil:
+		return CheckResult{InternalError: true}
+	case yes:
+		return CheckResult{Permitted: true}
+	default:
+		return CheckResult{err: status.Errorf(
+			codes.PermissionDenied,
+			"the caller %q cannot create high priority tasks",
+			chk.caller),
+		}
+	}
 }
 
 // CheckBotPerm checks if the caller has a permission in a specific bot.
