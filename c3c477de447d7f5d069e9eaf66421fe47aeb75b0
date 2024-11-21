@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87357a17_651ef2b1",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T03:48:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc89084a_d9151d09",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d164e16_2b601fd1",
