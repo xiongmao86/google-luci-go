@@ -732,3 +732,29 @@ func TestCheckNewTaskAllowed(t *testing.T) {
 		})
 	})
 }
+
+func TestCheckCreateHighPriorityTask(t *testing.T) {
+	t.Parallel()
+	ftt.Run("CheckCreateHighPriorityTask", t, func(t *ftt.Test) {
+		ctx := context.Background()
+		cfg := mockedConfig(&configpb.AuthSettings{
+			AdminsGroup: "admins",
+		}, nil, nil)
+		db := authtest.NewFakeDB(
+			authtest.MockMembership("user:admin@example.com", "admins"),
+		)
+
+		t.Run("fail", func(t *ftt.Test) {
+			chk := Checker{cfg: cfg, db: db, caller: identity.Identity("user:unknown@example.com")}
+			res := chk.CheckCreateHighPriorityTask(ctx)
+			assert.Loosely(t, res.Permitted, should.BeFalse)
+			assert.Loosely(t, res.ToGrpcErr(), grpccode.ShouldBe(codes.PermissionDenied))
+		})
+
+		t.Run("OK", func(t *ftt.Test) {
+			chk := Checker{cfg: cfg, db: db, caller: identity.Identity("user:admin@example.com")}
+			res := chk.CheckCreateHighPriorityTask(ctx)
+			assert.Loosely(t, res.Permitted, should.BeTrue)
+		})
+	})
+}
