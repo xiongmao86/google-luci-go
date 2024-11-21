@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3d2c28_67ff876f",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/overview_tab/history_charts/hooks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130b1bd2_3dfa36b2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8878574b_ab025306",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-20T05:27:33Z",
       "side": 1,
       "message": "you can call this outside of the `useMemo` hook to reduce rerendering count even further",
+      "range": {
+        "startLine": 35,
+        "startChar": 47,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5126b824_e61f80fd",
+        "filename": "milo/ui/src/clusters/components/cluster/cluster_analysis_section/overview_tab/history_charts/hooks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8878574b_ab025306",
       "range": {
         "startLine": 35,
         "startChar": 47,
@@ -96,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "480f235e_c079bd5a",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "the second option sounds good. but I will do probably it in a follow up CL. for this update, those are contained changes and those hooks are not used anywhere else and the order is now stable.",
+      "parentUuid": "57346b55_d88e59ef",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d164e16_2b601fd1",
         "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
         "patchSetId": 1
@@ -107,6 +179,30 @@
       "writtenOn": "2024-11-20T05:27:33Z",
       "side": 1,
       "message": "`params`",
+      "range": {
+        "startLine": 112,
+        "startChar": 31,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429f60c1_dc392416",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d164e16_2b601fd1",
       "range": {
         "startLine": 112,
         "startChar": 31,
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "998946cc_7b523a0f",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e46098_4e4fe694",
+      "range": {
+        "startLine": 112,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fd1db8_1c818fb4",
@@ -153,6 +273,30 @@
       "writtenOn": "2024-11-20T05:27:33Z",
       "side": 1,
       "message": "you should update it unconditionally.\nset it when it\u0027s defined, remove it when it\u0027s not.",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 11
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155049a7_a64d4a3d",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9fd1db8_1c818fb4",
       "range": {
         "startLine": 117,
         "startChar": 10,
@@ -186,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08045e3b_b898ae8b",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "279ec85d_3a39eede",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 17
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34362983_f0fb403b",
@@ -199,6 +367,30 @@
       "writtenOn": "2024-11-20T05:27:33Z",
       "side": 1,
       "message": "`params`",
+      "range": {
+        "startLine": 163,
+        "startChar": 31,
+        "endLine": 163,
+        "endChar": 43
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a90dc9_a01a9f35",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34362983_f0fb403b",
       "range": {
         "startLine": 163,
         "startChar": 31,
@@ -232,6 +424,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f190552b_8341a221",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a586edb0_5b75920f",
+      "range": {
+        "startLine": 165,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 77
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea2deb74_b00022e1",
@@ -255,6 +471,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd74ac8d_20d7b1e7",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea2deb74_b00022e1",
+      "range": {
+        "startLine": 167,
+        "startChar": 12,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2bb16fd_f60d6300",
@@ -268,6 +508,30 @@
       "writtenOn": "2024-11-20T05:27:33Z",
       "side": 1,
       "message": "likewise. you don\u0027t need this here.",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "c3c477de447d7f5d069e9eaf66421fe47aeb75b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b16678_b66459a6",
+        "filename": "milo/ui/src/clusters/components/clusters_table/hooks.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2024-11-21T00:43:52Z",
+      "side": 1,
+      "message": "the bug of using searchParams was keeping it here.",
+      "parentUuid": "e2bb16fd_f60d6300",
       "range": {
         "startLine": 187,
         "startChar": 5,
