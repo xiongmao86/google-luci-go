@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f219daa_da85693f",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-21T02:02:00Z",
+      "side": 1,
+      "message": "\u003e now - create_time (which to me is what ago means)?\nI meant \"age\", not \"ago\" 😅\n\nI think it may be fine to limit this metric to pending builds only and not think about extending it. Because:\n* we already have metric like \"max_age_scheduled\" which is for pending build only;\n* if we really need a similar metric for running builds, we\u0027ll run separate queries for pending or running builds anyway, so there\u0027s not much difference if we report the results to one or two metrics\n* I think the possibility of needing the metric for running builds is low. Because `/chrome/infra/buildbucket/v2/builds/run_durations` should be used in this case. (`/chrome/infra/buildbucket/v2/builds/scheduling_durations` is not enough because if a build stuck in pending state and expired later, scheduling_durations metric will not have this build\u0027s data).\n\n--------------------\nBut now I wonder, if we change `scheduling_durations` to include the builds from \"SCHEDULED\" straight up to an end state, do we still need this new metric? @gbeaty@google.com",
+      "parentUuid": "a8f59786_68cdd578",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc45419_e3527cbc",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 6
