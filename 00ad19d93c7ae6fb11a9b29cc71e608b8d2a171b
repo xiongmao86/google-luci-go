@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a453c1_75962872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-21T17:37:34Z",
+      "side": 1,
+      "message": "Thank you, Pietro! This is great. I\u0027ve saved your resources for myself to review in more detail later. \n\nI think to me it sounds good to go with your judgment calls for now, especially since it sounds like you\u0027ve already done quite a bit of vetting (asking around, etc) - then later, closer to launch, we can get an a11y consultation for the UI and have a tester check that the choices we made make sense then make any corrections as needed.",
+      "parentUuid": "a0d4377e_d28d30fd",
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ede78b2_91ce2604",
