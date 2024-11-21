@@ -43,6 +43,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8726287_9988ff31",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-21T09:54:53Z",
+      "side": 1,
+      "message": "wow, it\u0027s the first time I see this type. It\u0027s probably ok, I don\u0027t know what it is underneath, but I think a simple `(model: GridPaginationModel) \u003d\u003e void` would suffice",
+      "range": {
+        "startLine": 70,
+        "startChar": 22,
+        "endLine": 70,
+        "endChar": 80
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de70ada2_c4b13d90",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-21T09:54:53Z",
+      "side": 1,
+      "message": "does the grid even allow for page change if `hasNextPage` is false?",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3aae7e_fda1fd81",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-21T09:54:53Z",
+      "side": 1,
+      "message": "I think this could be done in the parent component. In the parent component we keep information about nextPageTokens array, pagination model and data from the query. It seems that we could remove `nextPageTokens` and `setNextPageTokens` from the props here",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 63
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e12d88_77889387",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-21T09:54:53Z",
+      "side": 1,
+      "message": "love the simplicity!",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54512679_7afa25e0",
         "filename": "milo/ui/src/fleet/components/device_table/columns.ts",
         "patchSetId": 1
@@ -94,6 +186,29 @@
         "startChar": 0,
         "endLine": 52,
         "endChar": 6
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e79c2f8_b6bcf33a",
+        "filename": "milo/ui/src/fleet/components/device_table/device_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2024-11-21T09:54:53Z",
+      "side": 1,
+      "message": "we have a bug for that, you could add it in the todo: b/378634266\n\nalso - for sorting we currently went with taking the longest value, maybe we could do it like this until we have the proper solution?",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 64
       },
       "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
