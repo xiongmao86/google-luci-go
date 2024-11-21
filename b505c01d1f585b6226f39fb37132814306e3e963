@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41d7ea7e_953f1462",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-11-21T18:59:14Z",
+      "side": 1,
+      "message": "Another idea I had was to be more verbose and say `currently_scheduled_durations`? This would differentiate between the current `{completed_}scheduling_durations`, indicate that this is the snapshot rather than completed build info, and also would encompass running build durations if we were to add that in the future.",
+      "parentUuid": "ac763eae_9fe19859",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc45419_e3527cbc",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 6
