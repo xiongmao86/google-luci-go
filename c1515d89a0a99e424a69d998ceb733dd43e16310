@@ -45,6 +45,54 @@
       },
       "revId": "c1515d89a0a99e424a69d998ceb733dd43e16310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc847fed_3ee53d59",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-21T23:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa45b2ca_7bb94b35",
+      "range": {
+        "startLine": 629,
+        "startChar": 3,
+        "endLine": 629,
+        "endChar": 13
+      },
+      "revId": "c1515d89a0a99e424a69d998ceb733dd43e16310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace72ca1_77cbd672",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-21T23:57:31Z",
+      "side": 1,
+      "message": "\u003e  CheckPoolPerm may succeed even if a pool is missing if the caller has server-global permission\n\nThis shouldn\u0027t apply to PermPoolsCreateTask, right? If a pool is missing, no one should be able to create new tasks in it.",
+      "parentUuid": "d595676f_ab21313c",
+      "range": {
+        "startLine": 629,
+        "startChar": 43,
+        "endLine": 629,
+        "endChar": 70
+      },
+      "revId": "c1515d89a0a99e424a69d998ceb733dd43e16310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
