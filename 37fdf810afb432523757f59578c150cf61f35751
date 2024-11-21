@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe94fbc4_80ae320c",
+        "filename": "milo/ui/src/authdb/components/groups_form_list.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-21T05:06:54Z",
+      "side": 1,
+      "message": "nit: `e.g.`",
+      "revId": "37fdf810afb432523757f59578c150cf61f35751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
