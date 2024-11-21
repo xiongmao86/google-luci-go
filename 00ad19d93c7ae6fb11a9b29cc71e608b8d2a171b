@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0d4377e_d28d30fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-21T13:28:33Z",
+      "side": 1,
+      "message": "I am also kinda new to this and the few resources I found focus more on general principles such as:\n* consider different keyboard layouts\n* avoid single key shortcuts\n* make sure tab focuses elements in the correct order\n\nI did found on the ARIA website a list of some common examples and design patterns and I think [this](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/#ex2_label) might be the closest to our use case. In the example they use enter to confirm the selection done through the spacebar like in my implementation.\n\nI also asked Vaghinak and Konrad to try it and their first intuition was for Konrad to try to select options with enter and for Vaghinak to use the spacebar and then confirm with enter so I think both options are valid.\n\nConsidering all of the above I believe the best option is to have the enter key behave like the spacebar and select an option because mistakenly closing the menu is more \"painful\" to the user than toggling a selection. We can then use ctrl+enter to still have an easy way to confirm.\n\nIf you think it\u0027s necessary we could also ask for a consult \n\nSome useful resources:\n* https://www.w3.org/WAI/ARIA/apg/patterns/\n* https://docs.google.com/document/d/1KogmwYOUxRl9Ls2G2ynyrHuInIe03LpZDjzJQ5rSrqE/edit?tab\u003dt.0\n* https://carbon.googleplex.com/accessibility-ux-hub/pages/keyboard/web#c0fe78b8-a861-4b66-adbb-7fc112f888ee\n* https://g3doc.corp.google.com/company/teams/gar/criteria/web-criteria.md?cl\u003dhead",
+      "parentUuid": "c0a69c43_81767147",
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ede78b2_91ce2604",
         "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-20T18:05:12Z",
       "side": 1,
       "message": "Nit: to be more explanatory maybe call this something like \"Should be able to select checkbox with keyboard\"",
+      "range": {
+        "startLine": 192,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 18
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a32c081_8e3d862b",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-21T13:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ede78b2_91ce2604",
       "range": {
         "startLine": 192,
         "startChar": 8,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-11-20T18:05:12Z",
       "side": 1,
       "message": "Nit: linebreak between tests?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 54
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3939dfd0_5d62d6f2",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-21T13:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f94d78_10166fe9",
       "range": {
         "startLine": 233,
         "startChar": 0,
@@ -110,6 +176,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cf40dd_c0b7f6b2",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-21T13:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11fe185a_30499ef2",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 51
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b8b7fe_9e52abf0",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-21T13:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e98d6b_0febda54",
+      "range": {
+        "startLine": 248,
+        "startChar": 24,
+        "endLine": 248,
+        "endChar": 29
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "208e6ddf_c88d5b34",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-11-20T18:05:12Z",
       "side": 1,
       "message": "Nit: linebreak between tests?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 53
+      },
+      "revId": "00ad19d93c7ae6fb11a9b29cc71e608b8d2a171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7708df76_e3ddd6f6",
+        "filename": "milo/ui/src/fleet/components/multi_select_filter/multi_select_filter.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2024-11-21T13:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "208e6ddf_c88d5b34",
       "range": {
         "startLine": 257,
         "startChar": 0,
