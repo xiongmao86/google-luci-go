@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "178bb0d328d7048d1a0f6c298e68314a7df0057a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d870fa20_ff322fb1",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-21T20:33:27Z",
+      "side": 1,
+      "message": "We should introduce a new permission for this and use CheckPoolPerm. And also map it to AdminsGroup in CheckServerPerm to get the compatibility with existing check.",
+      "range": {
+        "startLine": 570,
+        "startChar": 20,
+        "endLine": 570,
+        "endChar": 47
+      },
+      "revId": "178bb0d328d7048d1a0f6c298e68314a7df0057a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
