@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8f59786_68cdd578",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-21T01:48:58Z",
+      "side": 1,
+      "message": "One issue of naming the metric \"age\" is that: if in the future we really decide to extend the metric to running builds, what should be the value for them? \n\n* `now - create_time` (which to me is what ago means)?\n* or  `now - start_time` (which might be the real intention)?",
+      "parentUuid": "5a6c4bff_9a463ae5",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc45419_e3527cbc",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 6
