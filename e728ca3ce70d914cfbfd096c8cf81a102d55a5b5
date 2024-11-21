@@ -22,6 +22,30 @@
       },
       "revId": "e728ca3ce70d914cfbfd096c8cf81a102d55a5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57abed9_d60d5f6b",
+        "filename": "swarming/server/acls/acls.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-21T23:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f8e023_e62c400a",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 45
+      },
+      "revId": "e728ca3ce70d914cfbfd096c8cf81a102d55a5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
