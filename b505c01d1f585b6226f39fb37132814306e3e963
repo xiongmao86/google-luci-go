@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e393c5e9_a0030c5d",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2024-11-21T17:27:44Z",
+      "side": 1,
+      "message": "I\u0027m fine with this metric eventually being expanded to include non-pending builds so long as it has the necessary values for us to be able to filter to only the pending builds for implementing our pending alert and provided that there is a reasonable definition of age, which seems to me would be `now - create_time`. If this is limited to just pending builds, I think the name should be scheduled_age or something similar since all of the metric names use scheduled rather than pending.",
+      "parentUuid": "29349991_ab1cdd20",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc45419_e3527cbc",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 6
