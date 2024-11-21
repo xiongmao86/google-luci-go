@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d595676f_ab21313c",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-21T23:24:34Z",
+      "side": 1,
+      "message": "Strictly speaking this is not guaranteed, CheckPoolPerm may succeed even if a pool is missing if the caller has server-global permission (this is sort-of intentional because pools can be deleted while there are still tasks and bots associated with them, so there should be some way to work with such deleted pools and this way is the server-global permission).\n\nI think we need one more explicit check after CheckPoolPerm, but before setTaskRealm. It should just check if the pool exists in the config and return a helpful informative error if not (\"can\u0027t submit tasks into a non-existing pool\" or something). This error will ever be seen only by callers that have server-global permission.",
+      "range": {
+        "startLine": 629,
+        "startChar": 43,
+        "endLine": 629,
+        "endChar": 70
+      },
+      "revId": "c1515d89a0a99e424a69d998ceb733dd43e16310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa45b2ca_7bb94b35",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-21T23:24:34Z",
+      "side": 1,
+      "message": "nit: Assumes it is called",
+      "range": {
+        "startLine": 629,
+        "startChar": 3,
+        "endLine": 629,
+        "endChar": 13
+      },
+      "revId": "c1515d89a0a99e424a69d998ceb733dd43e16310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

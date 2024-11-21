@@ -371,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d98aa1_6bb19ef8",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-21T23:24:34Z",
+      "side": 1,
+      "message": "No, this is fine for now and better than what Python does IIRC.",
+      "parentUuid": "f4b22d7c_45a1734d",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 0
+      },
+      "revId": "cf33ad80f635849d99a10b4efc40476c8acec170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a6ea597_745e2785",
