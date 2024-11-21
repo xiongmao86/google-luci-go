@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac763eae_9fe19859",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-21T18:26:31Z",
+      "side": 1,
+      "message": "Thanks for the good points, Chan and Garrett.\n\n\nIt doesn\u0027t matter whether we will run separate or the same queries for pending or running builds, as long as the metric name makes sense. It\u0027s best if a metric name is intuitive so that most can immediately understand what the metric values would be when they read the metric name. Even if we end up not-adding `the age of running builds` into the metric, it\u0027s ok, as long as the metric name makes sense and it won\u0027t introduce any confusion.\n\nWhile I think both names, `scheduling_ages` and `ages` are valid, I am afraid that many people may say `huh?` when they first find `builds/scheduling_ages`, whereas (I think) most people would understand what it is when they find `builds/ages`.\n1. `buildbucket/v2/builds/scheduling_durations`\n2. `buildbucket/v2/builds/scheduling_ages`\n3. `buildbucket/v2/builds/ages`\n\n`scheduling_ages` is listed with other metrics together (in the drop down UI), I bet most would try to figure out the difference between `scheduling_durations` and `scheduling_ages`. (Same in dashboard, because graph titles tend to follow the metric name)\n\nThis is just a naming related topic, and naming is hard ;) I will defer to chanli@ for the choice.",
+      "parentUuid": "29349991_ab1cdd20",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc45419_e3527cbc",
         "filename": "buildbucket/appengine/internal/metrics/v2.go",
         "patchSetId": 6
