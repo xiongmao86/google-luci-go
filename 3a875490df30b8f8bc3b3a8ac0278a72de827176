@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f13349_8feaf39f",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2024-11-22T14:58:17Z",
+      "side": 1,
+      "message": "Thanks for mentioning that, I it would be better to use for the state management. I will go with making it headless and using for the logic. But I will do that in a separate cl not to block others.",
+      "parentUuid": "b1aec27e_f9df56cf",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8726287_9988ff31",
