@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deebafde_44f8a6cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-22T01:43:55Z",
+      "side": 1,
+      "message": "What is the error exactly? The comment seems to imply a missing key is impossible, i.e. the author thought about this case and concluded the check is unnecessary. 3 lines of printfs is kind of noisy.",
+      "revId": "f035ed677d64a486f9d26598737d21d232a5497d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
