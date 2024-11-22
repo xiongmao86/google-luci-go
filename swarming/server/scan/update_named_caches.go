@@ -18,6 +18,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -126,8 +127,13 @@ func (a *NamedCachesAggregator) Finalize(ctx context.Context, scanErr error) err
 
 			now := clock.Now(ctx)
 			expiry := now.Add(namedCachesExpiryTime)
-			// The key will always exist. No need to test.
-			osToSizesMap, _ := merged.namedCacheMap[ncs.Key.StringID()]
+			// The key will always exist. Panic if it doesn't.
+			osToSizesMap, ok := merged.namedCacheMap[ncs.Key.StringID()]
+			if !ok {
+				msg := fmt.Sprintf("key %q does not exist in named cache map", ncs.Key.StringID())
+				logging.Errorf(ctx, "%s\n", msg)
+				panic(fmt.Sprintf("internal error in server/scan/update_named_caches.go: %s", msg))
+			}
 			// Store all non-expired PerOSEntries for this entity.
 			perOSEntryMap := make(map[string]model.PerOSEntry, len(osToSizesMap))
 
