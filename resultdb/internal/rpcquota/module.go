@@ -38,7 +38,7 @@ var _ module.Module = &rpcquotaModule{}
 
 // rpcquotaModule implements module.Module.
 type rpcquotaModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 const (
@@ -70,20 +70,21 @@ func (o *ModuleOptions) Register(fs *flag.FlagSet) {
 		"RPC quota mode. Options are: disabled, track-only, enforce.")
 }
 
-// NewModule returns a module.Module for the rpcquota library initialized from
-// the given *ModuleOptions.
-func NewModule(opts *ModuleOptions) module.Module {
-	return &rpcquotaModule{
-		opts: opts,
-	}
+// NewModule returns a module.Module for the rpcquota library.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &rpcquotaModule{}
 }
 
-// NewModuleFromFlags returns a module.Module for the rpcquota library which
-// can be initialized from command line flags.
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// NewModuleWithOptions returns a module preconfigured with given options.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &rpcquotaModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // Dependencies returns required and optional dependencies for this module.
@@ -111,7 +112,7 @@ var ErrInvalidOptions = errors.New("Invalid options")
 // Initialize initializes this module by adding a quota.Use implementation to
 // the serving context, according to the RPCQuotaMode in the ModuleOptions.
 func (m *rpcquotaModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	switch m.opts.RPCQuotaMode {
+	switch m.Options().RPCQuotaMode {
 	case RPCQuotaModeDisabled:
 		// Install a stub config so that luci/server/quota Initialize
 		// does not panic, but otherwise there's nothing to do.

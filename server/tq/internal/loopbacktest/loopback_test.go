@@ -46,10 +46,9 @@ func TestLoopbackHTTPExecutor(t *testing.T) {
 	})
 
 	// Actually run the server with the TQ module.
-	srv, err := servertest.RunServer(context.Background(), &servertest.Settings{
+	srv, err := servertest.RunServer(context.Background(), nil, &servertest.Settings{
 		Modules: []module.Module{
-			tq.NewModule(&tq.ModuleOptions{
-				Dispatcher:    &disp,
+			tq.NewModuleWithOptions(&disp, &tq.ModuleOptions{
 				ServingPrefix: "/internal/tasks",
 				SweepMode:     "inproc",
 			}),

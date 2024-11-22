@@ -75,27 +75,26 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 }
 
 // NewModule returns a server module that implements login sessions backend.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &loginSessionsModule{opts: opts}
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &loginSessionsModule{}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &loginSessionsModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // loginSessionsModule implements module.Module.
 type loginSessionsModule struct {
-	opts           *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
 	srv            *loginSessionsServer
 	tmpl           *templates.Bundle // if nil render template args as JSON (for tests)
 	insecureCookie bool              // if true allow non-HTTPS cookie (for tests)
@@ -120,22 +119,24 @@ func (*loginSessionsModule) Dependencies() []module.Dependency {
 
 // Initialize is part of module.Module interface.
 func (m *loginSessionsModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
+	modOpts := m.Options()
+
 	var store internal.SessionStore
 	var provider internal.OAuthClientProvider
 
 	if opts.Prod {
-		if m.opts.RootURL == "" {
+		if modOpts.RootURL == "" {
 			return nil, errors.Reason("-login-sessions-root-url is required").Err()
 		}
-		m.opts.RootURL = strings.TrimSuffix(m.opts.RootURL, "/")
-		if !strings.HasPrefix(m.opts.RootURL, "https://") {
-			return nil, errors.Reason("-login-sessions-root-url should start with https://, got %q", m.opts.RootURL).Err()
+		modOpts.RootURL = strings.TrimSuffix(modOpts.RootURL, "/")
+		if !strings.HasPrefix(modOpts.RootURL, "https://") {
+			return nil, errors.Reason("-login-sessions-root-url should start with https://, got %q", modOpts.RootURL).Err()
 		}
 		store = &internal.DatastoreSessionStore{}
 		provider = internal.AuthDBClientProvider
 	} else {
 		// Fakes for local development mode.
-		m.opts.RootURL = fmt.Sprintf("http://%s", host.HTTPAddr())
+		modOpts.RootURL = fmt.Sprintf("http://%s", host.HTTPAddr())
 		store = &internal.MemorySessionStore{}
 		provider = func(context.Context, string) (*internal.OAuthClient, error) {
 			return &internal.OAuthClient{
@@ -147,7 +148,7 @@ func (m *loginSessionsModule) Initialize(ctx context.Context, host module.Host, 
 
 	// Install the RPC server called by the CLI tools.
 	m.srv = &loginSessionsServer{
-		opts:     m.opts,
+		opts:     modOpts,
 		store:    store,
 		provider: provider,
 	}
@@ -194,7 +195,7 @@ func (m *loginSessionsModule) loginCookieName(sessionID string) string {
 
 // redirectURI is a OAuth redirect URI, it must match the client configuration.
 func (m *loginSessionsModule) redirectURI() string {
-	return fmt.Sprintf("%s/cli/confirm", m.opts.RootURL)
+	return fmt.Sprintf("%s/cli/confirm", m.Options().RootURL)
 }
 
 // loginSessionPage renders the starting login page and sets the login cookie.

@@ -45,19 +45,26 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 	)
 }
 
-// NewModuleFromFlags initializes options through command line flags.
+// NewModule returns a server module allows to configure Google Analytics ID.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return &analyticsModule{opts: opts}
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &analyticsModule{}
+}
+
+// NewModuleWithOptions returns a module preconfigured with given options.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &analyticsModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // analyticsModule implements module.Module.
 type analyticsModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 // Name is part of module.Module interface.
@@ -65,22 +72,18 @@ func (*analyticsModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*analyticsModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 var ctxKey = "go.chromium.org/luci/server/analytics/ctxKey"
 
 // Initialize is part of module.Module interface.
 func (m *analyticsModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
+	modOpts := m.Options()
 	switch {
-	case m.opts.AnalyticsID == "":
+	case modOpts.AnalyticsID == "":
 		return ctx, nil
-	case rGA4Allowed.MatchString(m.opts.AnalyticsID):
-		return context.WithValue(ctx, &ctxKey, makeGTagSnippet(m.opts.AnalyticsID)), nil
+	case rGA4Allowed.MatchString(modOpts.AnalyticsID):
+		return context.WithValue(ctx, &ctxKey, makeGTagSnippet(modOpts.AnalyticsID)), nil
 	default:
-		return ctx, errors.Reason("given --analytics-id %q is not a measurement ID (like G-XXXXXX)", m.opts.AnalyticsID).Err()
+		return ctx, errors.Reason("given --analytics-id %q is not a measurement ID (like G-XXXXXX)", modOpts.AnalyticsID).Err()
 	}
 }
 

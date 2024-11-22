@@ -31,7 +31,7 @@ import (
 
 func main() {
 	modules := []module.Module{
-		cron.NewModuleFromFlags(),
+		cron.NewModule(nil),
 	}
 
 	impl.Main(modules,

@@ -31,11 +31,6 @@ var ModuleName = module.RegisterName("go.chromium.org/luci/server/gerritauth")
 
 // ModuleOptions contain configuration of the gerritauth server module.
 type ModuleOptions struct {
-	// Method is an instance of AuthMethod to configure.
-	//
-	// If nil, will configure the global Method instance.
-	Method *AuthMethod
-
 	// Header is a name of the request header to check for JWTs.
 	//
 	// Default is "X-Gerrit-Auth".
@@ -77,27 +72,33 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 }
 
 // NewModule returns a server module that configures Gerrit auth method.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &serverModule{opts: opts}
+//
+// Configures the given method or the default global AuthMethod instance if
+// method is nil.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule(method *AuthMethod) module.Module {
+	return &serverModule{method: method}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// Configures the given method or the default global AuthMethod instance if
+// method is nil.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(method *AuthMethod, opts *ModuleOptions) module.Module {
+	m := &serverModule{method: method}
+	m.Preconfigure(opts)
+	return m
 }
 
 // serverModule implements module.Module.
 type serverModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
+	method *AuthMethod
 }
 
 // Name is part of module.Module interface.
@@ -105,28 +106,25 @@ func (*serverModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*serverModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 // Initialize is part of module.Module interface.
 func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	if len(m.opts.SignerAccounts) != 0 {
-		if m.opts.Audience == "" {
+	modOpts := m.Options()
+
+	if len(modOpts.SignerAccounts) != 0 {
+		if modOpts.Audience == "" {
 			return nil, errors.Reason("-gerrit-auth-audience is required when -gerrit-auth-signer-account is used").Err()
 		}
 	} else if opts.Prod {
 		logging.Warningf(ctx, "Disabling Gerrit JWT auth: -gerrit-auth-signer-account is unset")
 	}
 
-	method := m.opts.Method
+	method := m.method
 	if method == nil {
 		method = &Method
 	}
-	method.Header = m.opts.Header
-	method.SignerAccounts = m.opts.SignerAccounts
-	method.Audience = m.opts.Audience
+	method.Header = modOpts.Header
+	method.SignerAccounts = modOpts.SignerAccounts
+	method.Audience = modOpts.Audience
 
 	if method.isConfigured() {
 		warmup.Register("server/gerritauth", method.Warmup)

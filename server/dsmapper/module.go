@@ -75,27 +75,25 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 }
 
 // NewModule returns a server module that initializes Default controller.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &serverModule{opts: opts}
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &serverModule{}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &serverModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // serverModule implements module.Module.
 type serverModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 // Name is part of module.Module interface.
@@ -113,8 +111,9 @@ func (*serverModule) Dependencies() []module.Dependency {
 
 // Initialize is part of module.Module interface.
 func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	Default.ControlQueue = m.opts.ControlQueue
-	Default.MapperQueue = m.opts.MapperQueue
+	modOpts := m.Options()
+	Default.ControlQueue = modOpts.ControlQueue
+	Default.MapperQueue = modOpts.MapperQueue
 	Default.Install(&tq.Default)
 	return nil, nil
 }

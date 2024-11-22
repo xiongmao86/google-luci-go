@@ -48,8 +48,8 @@ func main() {
 	opts.Register(flag.CommandLine)
 
 	modules := []module.Module{
-		span.NewModuleFromFlags(nil),
-		tq.NewModule(opts),
+		span.NewModule(nil),
+		tq.NewModuleWithOptions(nil, opts),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

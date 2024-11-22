@@ -37,7 +37,7 @@ var _ module.Module = &quotaModule{}
 
 // quotaModule implements module.Module.
 type quotaModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 var stateKey = "holds a *quotaModuleState"
@@ -93,14 +93,19 @@ type ModuleOptions struct {
 func (o *ModuleOptions) Register(f *flag.FlagSet) {
 }
 
-// NewModule returns a module.Module for the quota library initialized from the
-// given *ModuleOptions.
-func NewModule(opts *ModuleOptions) module.Module {
+// NewModule returns a module.Module for the quota library.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
 	return &quotaModule{}
 }
 
-// NewModuleFromFlags returns a module.Module for the quota library which can be
-// initialized from command line flags.
-func NewModuleFromFlags() module.Module {
-	return NewModule(nil)
+// NewModuleWithOptions returns a module preconfigured with given options.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &quotaModule{}
+	m.Preconfigure(opts)
+	return m
 }

@@ -54,11 +54,11 @@ var rpcACL = rpcacl.Map{
 
 func main() {
 	modules := []module.Module{
-		cron.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		cron.NewModule(nil),
+		encryptedcookies.NewModule(),
+		gaeemulation.NewModule(),
+		secrets.NewModule(),
+		tq.NewModule(nil),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

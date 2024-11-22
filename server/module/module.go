@@ -18,6 +18,7 @@ package module
 
 import (
 	"context"
+	"flag"
 	"net"
 
 	"google.golang.org/grpc"
@@ -63,7 +64,19 @@ type Module interface {
 	Name() Name
 
 	// Dependencies returns dependencies (required and optional) of this module.
+	//
+	// The default implementation inherited from the embedded Implementation[Opts]
+	// returns no dependencies.
 	Dependencies() []Dependency
+
+	// RegisterOptions registers module's options in the flag set.
+	//
+	// If the module was pre-configured with explicitly given options (usually
+	// done by calling NewModuleWithOptions), does nothing.
+	//
+	// Modules rarely implement this method themselves. Usually the default
+	// implementation is inherited from the embedded Implementation[Opts].
+	RegisterOptions(f *flag.FlagSet)
 
 	// Initialize is called during the server startup after the core functionality
 	// is initialized, but before the server enters the serving loop.
@@ -84,6 +97,72 @@ type Module interface {
 	//
 	// An error causes the process to crash with the corresponding message.
 	Initialize(ctx context.Context, host Host, opts HostOptions) (context.Context, error)
+}
+
+// ModuleOptions is implemented by a struct representing module's options.
+//
+// They can be registered as command line flags.
+type ModuleOptions interface {
+	// Register registers options the in the given flag set.
+	Register(f *flag.FlagSet)
+}
+
+// Implementation should be embedded into structs that implement a particular
+// module that exposes given options.
+//
+// Its methods provide default implementation of some of Module interface.
+type Implementation[Opts any, OptsPtr interface {
+	*Opts
+	ModuleOptions
+}] struct {
+	opts *Opts
+}
+
+// Dependencies is the default implementation of Module.Dependencies.
+//
+// It just returns nothing, indicating the module has no dependencies.
+func (impl *Implementation[Opts, OptsPtr]) Dependencies() []Dependency {
+	return nil
+}
+
+// RegisterOptions is the default implementation of Module.RegisterOptions.
+//
+// It initializes empty options and registers them in the flag set. Does nothing
+// if options were already initialized via an explicit Preconfigure call. Such
+// hardcoded options aren't registered in the flag set.
+func (impl *Implementation[Opts, OptsPtr]) RegisterOptions(f *flag.FlagSet) {
+	if impl.opts == nil {
+		impl.opts = new(Opts)
+		OptsPtr(impl.opts).Register(f)
+	}
+}
+
+// Preconfigure explicitly initializes module's options.
+//
+// Setting options explicitly like that disabled registration of the command
+// line flags in RegisterOptions.
+//
+// Panics if options have already been initialized.
+func (impl *Implementation[Opts, OptsPtr]) Preconfigure(opts *Opts) {
+	if impl.opts != nil {
+		panic("module options have already been initialized")
+	}
+	if opts == nil {
+		opts = new(Opts)
+	}
+	impl.opts = opts
+}
+
+// Options returns configured module options.
+//
+// Supposed to be used from inside module's Initialize implementation. Panics if
+// called before options are registered in a flag set or set explicitly via
+// Preconfigure.
+func (impl *Implementation[Opts, OptsPtr]) Options() *Opts {
+	if impl.opts == nil {
+		panic("module options aren't initialized yet")
+	}
+	return impl.opts
 }
 
 // HostOptions are options the server was started with.

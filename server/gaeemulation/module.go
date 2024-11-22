@@ -22,7 +22,7 @@
 //
 //	func main() {
 //	  modules := []module.Module{
-//	    gaeemulation.NewModuleFromFlags(),
+//	    gaeemulation.NewModule(),
 //	  }
 //	  server.Main(nil, modules, func(srv *server.Server) error {
 //	    srv.Routes.GET("/", ..., func(c *router.Context) {
@@ -96,27 +96,25 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 // NewModule returns a server module that adds implementation of
 // some https://godoc.org/go.chromium.org/luci/gae APIs to the global server
 // context.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &gaeModule{opts: opts}
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &gaeModule{}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &gaeModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // gaeModule implements module.Module.
 type gaeModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 // Name is part of module.Module interface.
@@ -134,11 +132,13 @@ func (*gaeModule) Dependencies() []module.Dependency {
 
 // Initialize is part of module.Module interface.
 func (m *gaeModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
+	modOpts := m.Options()
+
 	// Use zstd in luci/server's dscache. It will be default at some point.
 	dscache.UseZstd = true
 
 	var cacheImpl dscache.Cache
-	switch m.opts.DSCache {
+	switch modOpts.DSCache {
 	case "", "disable":
 		// don't use caching
 	case "redis":
@@ -148,10 +148,10 @@ func (m *gaeModule) Initialize(ctx context.Context, host module.Host, opts modul
 		}
 		cacheImpl = redisCache{pool: pool}
 	default:
-		return nil, errors.Reason("unsupported -ds-cache %q", m.opts.DSCache).Err()
+		return nil, errors.Reason("unsupported -ds-cache %q", modOpts.DSCache).Err()
 	}
 
-	if m.opts.RandomSecretsInDatastore {
+	if modOpts.RandomSecretsInDatastore {
 		store, _ := secrets.CurrentStore(ctx).(*secrets.SecretManagerStore)
 		if store == nil {
 			return nil, errors.Reason("-random-secrets-in-datastore requires module %q", secrets.ModuleName).Err()
@@ -159,14 +159,14 @@ func (m *gaeModule) Initialize(ctx context.Context, host module.Host, opts modul
 		store.SetRandomSecretsStore(gaesecrets.New(nil))
 	}
 
-	if s := m.opts.DSConnectionPoolSize; s < 0 {
+	if s := modOpts.DSConnectionPoolSize; s < 0 {
 		return nil, errors.Reason("-ds-connection-pool-size: must be >= 0, but %d", s).Err()
 	}
 
 	var client *datastore.Client
 	if opts.CloudProject != "" {
 		var err error
-		if client, err = m.initDSClient(ctx, host, opts.CloudProject, m.opts.DSConnectionPoolSize); err != nil {
+		if client, err = m.initDSClient(ctx, host, opts.CloudProject, modOpts.DSConnectionPoolSize); err != nil {
 			return nil, err
 		}
 	}

@@ -53,21 +53,6 @@ type ModuleOptions struct {
 	// Useful when running locally in development mode. Not compatible with
 	// ServiceHost.
 	LocalDir string
-
-	// Vars is a var set to use to render config set names.
-	//
-	// If nil, the module uses global &vars.Vars. This is usually what you want.
-	//
-	// During the initialization the module registers the following vars:
-	//   ${appid}: value of -cloud-project server flag.
-	//   ${config_service_appid}: app ID of the LUCI Config service.
-	Vars *vars.VarSet
-
-	// Rules is a rule set to use for the config validation.
-	//
-	// If nil, the module uses global &validation.Rules. This is usually what
-	// you want.
-	Rules *validation.RuleSet
 }
 
 // Register registers the command line flags.
@@ -88,27 +73,38 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 
 // NewModule returns a server module that exposes LUCI Config validation
 // endpoints.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &serverModule{opts: opts}
+//
+// Vars is a var set to use to render config set names. If nil, the module uses
+// global &vars.Vars. This is usually what you want. During the initialization
+// the module registers the following vars there:
+//
+//	${appid}: value of -cloud-project server flag.
+//	${config_service_appid}: app ID of the LUCI Config service.
+//
+// Rules is a rule set to use for the config validation. If nil, the module uses
+// global &validation.Rules. This is usually what you want.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule(vars *vars.VarSet, rules *validation.RuleSet) module.Module {
+	return &serverModule{vars: vars, rules: rules}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(vars *vars.VarSet, rules *validation.RuleSet, opts *ModuleOptions) module.Module {
+	m := &serverModule{vars: vars, rules: rules}
+	m.Preconfigure(opts)
+	return m
 }
 
 // serverModule implements module.Module.
 type serverModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
+	vars  *vars.VarSet
+	rules *validation.RuleSet
 }
 
 // Name is part of module.Module interface.
@@ -116,38 +112,35 @@ func (*serverModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*serverModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 // Initialize is part of module.Module interface.
 func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	if m.opts.Vars == nil {
-		m.opts.Vars = &vars.Vars
+	modOpts := m.Options()
+
+	if m.vars == nil {
+		m.vars = &vars.Vars
 	}
-	if m.opts.Rules == nil {
-		m.opts.Rules = &validation.Rules
+	if m.rules == nil {
+		m.rules = &validation.Rules
 	}
 	m.registerVars(opts)
 
 	var creds credentials.PerRPCCredentials
-	if m.opts.ServiceHost != "" {
+	if modOpts.ServiceHost != "" {
 		var err error
 		creds, err = auth.GetPerRPCCredentials(ctx,
 			auth.AsSelf,
-			auth.WithIDTokenAudience("https://"+m.opts.ServiceHost),
+			auth.WithIDTokenAudience("https://"+modOpts.ServiceHost),
 		)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to get credentials to access %s", m.opts.ServiceHost).Err()
+			return nil, errors.Annotate(err, "failed to get credentials to access %s", modOpts.ServiceHost).Err()
 		}
 	}
 
 	// Instantiate an appropriate client based on options.
 	client, err := cfgclient.New(ctx, cfgclient.Options{
-		Vars:              m.opts.Vars,
-		ServiceHost:       m.opts.ServiceHost,
-		ConfigsDir:        m.opts.LocalDir,
+		Vars:              m.vars,
+		ServiceHost:       modOpts.ServiceHost,
+		ConfigsDir:        modOpts.LocalDir,
 		PerRPCCredentials: creds,
 		UserAgent:         host.UserAgent(),
 	})
@@ -167,7 +160,7 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 	// Register the prpc `config.Consumer` service that handles configs
 	// validation.
 	config.RegisterConsumerServer(host, &ConsumerServer{
-		Rules: m.opts.Rules,
+		Rules: m.rules,
 		GetConfigServiceAccountFn: func(ctx context.Context) (string, error) {
 			// Grab the expected service account ID of the LUCI Config service we use.
 			info, err := m.configServiceInfo(ctx)
@@ -184,22 +177,23 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 //
 // Returns an error if ServiceHost is unset.
 func (m *serverModule) configServiceInfo(ctx context.Context) (*signing.ServiceInfo, error) {
-	if m.opts.ServiceHost == "" {
+	modOpts := m.Options()
+	if modOpts.ServiceHost == "" {
 		return nil, errors.Reason("-config-service-host is not set").Err()
 	}
-	return signing.FetchServiceInfoFromLUCIService(ctx, "https://"+m.opts.ServiceHost)
+	return signing.FetchServiceInfoFromLUCIService(ctx, "https://"+modOpts.ServiceHost)
 }
 
 // registerVars populates the var set with predefined vars that can be used
 // in config patterns.
 func (m *serverModule) registerVars(opts module.HostOptions) {
-	m.opts.Vars.Register("appid", func(context.Context) (string, error) {
+	m.vars.Register("appid", func(context.Context) (string, error) {
 		if opts.CloudProject == "" {
 			return "", fmt.Errorf("can't resolve ${appid}: -cloud-project is not set")
 		}
 		return opts.CloudProject, nil
 	})
-	m.opts.Vars.Register("config_service_appid", func(ctx context.Context) (string, error) {
+	m.vars.Register("config_service_appid", func(ctx context.Context) (string, error) {
 		info, err := m.configServiceInfo(ctx)
 		if err != nil {
 			return "", errors.Annotate(err, "can't resolve ${config_service_appid}").Err()

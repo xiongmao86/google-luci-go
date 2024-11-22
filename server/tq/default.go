@@ -18,8 +18,8 @@ import (
 	"context"
 )
 
-// Default is a dispatcher installed into the server when using NewModule or
-// NewModuleFromFlags.
+// Default is a dispatcher installed into the server when passing nil dispatcher
+// to NewModule or NewModuleWithOptions.
 //
 // The module takes care of configuring this dispatcher based on the server
 // environment and module's options.

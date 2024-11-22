@@ -60,13 +60,13 @@ func checkAPIAccess(ctx context.Context, methodName string, req proto.Message) (
 
 func main() {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		mailer.NewModuleFromFlags(),
-		pubsub.NewModuleFromFlags(),
-		spanmodule.NewModuleFromFlags(nil),
-		tq.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
+		mailer.NewModule(),
+		pubsub.NewModule(nil),
+		spanmodule.NewModule(nil),
+		tq.NewModule(nil),
 	}
 
 	notify.InitDispatcher(&tq.Default)

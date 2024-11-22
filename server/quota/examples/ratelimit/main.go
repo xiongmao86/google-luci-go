@@ -37,8 +37,8 @@ var quotaApp = quota.Register("example", &quota.ApplicationOptions{
 
 func main() {
 	modules := []module.Module{
-		quota.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
+		quota.NewModule(),
+		redisconn.NewModule(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

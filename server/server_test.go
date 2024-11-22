@@ -18,6 +18,7 @@ import (
 	"context"
 	"crypto/tls"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"io/ioutil"
@@ -1168,6 +1169,8 @@ type testModule struct {
 }
 
 func (m *testModule) Name() module.Name { return m.name }
+
+func (m *testModule) RegisterOptions(f *flag.FlagSet) {}
 
 func (m *testModule) Dependencies() []module.Dependency { return m.deps }
 
