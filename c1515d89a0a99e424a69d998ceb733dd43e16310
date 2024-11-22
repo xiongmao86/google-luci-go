@@ -93,6 +93,30 @@
       },
       "revId": "c1515d89a0a99e424a69d998ceb733dd43e16310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93c43bc_17532530",
+        "filename": "swarming/server/rpcs/tasks_new_task.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-22T00:48:00Z",
+      "side": 1,
+      "message": "Yeah, currently there\u0027s no server-global PermPoolsCreateTask https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/server/acls/acls.go#202\n\nThen a panic is probably fine...",
+      "parentUuid": "ace72ca1_77cbd672",
+      "range": {
+        "startLine": 629,
+        "startChar": 43,
+        "endLine": 629,
+        "endChar": 70
+      },
+      "revId": "c1515d89a0a99e424a69d998ceb733dd43e16310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
