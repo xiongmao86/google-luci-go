@@ -19,13 +19,25 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
 
+	"google.golang.org/grpc/codes"
+
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/memlogger"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/convey"
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/grpc/grpcutil/testing/grpccode"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	"go.chromium.org/luci/swarming/server/acls"
+	"go.chromium.org/luci/swarming/server/model"
 )
 
 func simpliestValidSlice(pool string) *apipb.TaskSlice {
@@ -46,13 +58,110 @@ func simpliestValidSlice(pool string) *apipb.TaskSlice {
 	}
 }
 
-func simpliestValidRequest() *apipb.NewTaskRequest {
+func simpliestValidRequest(pool string) *apipb.NewTaskRequest {
 	return &apipb.NewTaskRequest{
 		Name:     "new",
 		Priority: 40,
 		TaskSlices: []*apipb.TaskSlice{
-			simpliestValidSlice("pool"),
+			simpliestValidSlice(pool),
 		},
+	}
+}
+
+func fullSlice(secretBytes []byte) *apipb.TaskSlice {
+	s := &apipb.TaskSlice{
+		Properties: &apipb.TaskProperties{
+			GracePeriodSecs:      60,
+			ExecutionTimeoutSecs: 300,
+			IoTimeoutSecs:        300,
+			Idempotent:           true,
+			Command:              []string{"command", "arg"},
+			RelativeCwd:          "cwd",
+			Env: []*apipb.StringPair{
+				{
+					Key:   "key",
+					Value: "value",
+				},
+			},
+			EnvPrefixes: []*apipb.StringListPair{
+				{
+					Key: "key",
+					Value: []string{
+						"a/b",
+					},
+				},
+			},
+			CasInputRoot: &apipb.CASReference{
+				CasInstance: "projects/project/instances/instance",
+				Digest: &apipb.Digest{
+					Hash:      "hash",
+					SizeBytes: 1024,
+				},
+			},
+			Outputs: []string{
+				"output",
+			},
+			Caches: []*apipb.CacheEntry{
+				{
+					Name: "name",
+					Path: "path",
+				},
+			},
+			CipdInput: &apipb.CipdInput{
+				Server: "https://cipd.com",
+				ClientPackage: &apipb.CipdPackage{
+					PackageName: "some/pkg",
+					Version:     "version",
+				},
+				Packages: []*apipb.CipdPackage{
+					{
+						PackageName: "some/pkg",
+						Version:     "good:tag",
+						Path:        "c/d",
+					},
+				},
+			},
+			Dimensions: []*apipb.StringPair{
+				{
+					Key:   "pool",
+					Value: "pool",
+				},
+			},
+		},
+		ExpirationSecs: 300,
+	}
+
+	if len(secretBytes) > 0 {
+		s.Properties.SecretBytes = secretBytes
+	}
+
+	return s
+}
+
+func fullRequest() *apipb.NewTaskRequest {
+	return &apipb.NewTaskRequest{
+		Name:                 "new",
+		ParentTaskId:         "60b2ed0a43023111",
+		Priority:             30,
+		User:                 "user",
+		ServiceAccount:       "bot",
+		PubsubTopic:          "projects/project/topics/topic",
+		PubsubAuthToken:      "token",
+		PubsubUserdata:       "userdata",
+		BotPingToleranceSecs: 300,
+		Realm:                "project:realm",
+		Tags: []string{
+			"k1:v1",
+			"k2:v2",
+		},
+		TaskSlices: []*apipb.TaskSlice{
+			fullSlice([]byte("this is a secret")),
+			fullSlice(nil),
+		},
+		Resultdb: &apipb.ResultDBCfg{
+			Enable: true,
+		},
+		PoolTaskTemplate: apipb.NewTaskRequest_AUTO,
 	}
 }
 
@@ -64,7 +173,7 @@ func TestValidateNewTask(t *testing.T) {
 
 		t.Run("empty", func(t *ftt.Test) {
 			req := &apipb.NewTaskRequest{}
-			err := validateNewTask(ctx, req)
+			_, err := validateNewTask(ctx, req)
 			assert.That(t, err, should.ErrLike("name is required"))
 		})
 
@@ -73,7 +182,7 @@ func TestValidateNewTask(t *testing.T) {
 				Name:       "new",
 				Properties: &apipb.TaskProperties{},
 			}
-			err := validateNewTask(ctx, req)
+			_, err := validateNewTask(ctx, req)
 			assert.That(t, err, should.ErrLike("properties is deprecated"))
 		})
 
@@ -82,28 +191,28 @@ func TestValidateNewTask(t *testing.T) {
 				Name:           "new",
 				ExpirationSecs: 300,
 			}
-			err := validateNewTask(ctx, req)
+			_, err := validateNewTask(ctx, req)
 			assert.That(t, err, should.ErrLike("expiration_secs is deprecated"))
 		})
 
 		t.Run("parent_task_id", func(t *ftt.Test) {
-			req := simpliestValidRequest()
+			req := simpliestValidRequest("pool")
 			req.ParentTaskId = "invalid"
-			err := validateNewTask(ctx, req)
+			_, err := validateNewTask(ctx, req)
 			assert.That(t, err, should.ErrLike("bad task ID"))
 		})
 
 		t.Run("priority", func(t *ftt.Test) {
 			t.Run("too_small", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.Priority = -1
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("must be between 0 and 255"))
 			})
 			t.Run("too_big", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.Priority = 500
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("must be between 0 and 255"))
 			})
 		})
@@ -121,9 +230,9 @@ func TestValidateNewTask(t *testing.T) {
 			}
 			for _, cs := range cases {
 				t.Run(cs.sa, func(t *ftt.Test) {
-					req := simpliestValidRequest()
+					req := simpliestValidRequest("pool")
 					req.ServiceAccount = cs.sa
-					err := validateNewTask(ctx, req)
+					_, err := validateNewTask(ctx, req)
 					assert.That(t, err, should.ErrLike(cs.err))
 				})
 			}
@@ -141,9 +250,9 @@ func TestValidateNewTask(t *testing.T) {
 			}
 			for _, cs := range cases {
 				t.Run(cs.name, func(t *ftt.Test) {
-					req := simpliestValidRequest()
+					req := simpliestValidRequest("pool")
 					req.PubsubTopic = cs.topic
-					err := validateNewTask(ctx, req)
+					_, err := validateNewTask(ctx, req)
 					assert.That(t, err, should.ErrLike(cs.err))
 				})
 			}
@@ -151,9 +260,9 @@ func TestValidateNewTask(t *testing.T) {
 
 		t.Run("pubsub_auth_token", func(t *ftt.Test) {
 			t.Run("no topic", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.PubsubAuthToken = "token"
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("pubsub_auth_token requires pubsub_topic"))
 			})
 
@@ -161,16 +270,16 @@ func TestValidateNewTask(t *testing.T) {
 
 		t.Run("pubsub_userdata", func(t *ftt.Test) {
 			t.Run("no topic", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.PubsubUserdata = "data"
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("pubsub_userdata requires pubsub_topic"))
 			})
 			t.Run("too_long", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.PubsubTopic = "projects/project/topics/topic"
 				req.PubsubUserdata = strings.Repeat("l", maxPubsubUserDataLength+1)
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("too long"))
 			})
 
@@ -178,39 +287,39 @@ func TestValidateNewTask(t *testing.T) {
 
 		t.Run("bot_ping_tolerance", func(t *ftt.Test) {
 			t.Run("too_small", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.BotPingToleranceSecs = 20
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("must be between"))
 			})
 			t.Run("too_big", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.BotPingToleranceSecs = 5000
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("must be between"))
 			})
 		})
 
 		t.Run("realm", func(t *ftt.Test) {
-			req := simpliestValidRequest()
+			req := simpliestValidRequest("pool")
 			req.Realm = "invalid"
-			err := validateNewTask(ctx, req)
+			_, err := validateNewTask(ctx, req)
 			assert.That(t, err, should.ErrLike("invalid"))
 		})
 
 		t.Run("tags", func(t *ftt.Test) {
 			t.Run("too_many", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				for i := 0; i < maxTagCount+1; i++ {
 					req.Tags = append(req.Tags, "k:v")
 				}
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("up to 256 tags"))
 			})
 			t.Run("invalid", func(t *ftt.Test) {
-				req := simpliestValidRequest()
+				req := simpliestValidRequest("pool")
 				req.Tags = []string{"invalid"}
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("invalid"))
 			})
 		})
@@ -220,7 +329,7 @@ func TestValidateNewTask(t *testing.T) {
 				req := &apipb.NewTaskRequest{
 					Name: "new",
 				}
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("task_slices is required"))
 			})
 
@@ -236,7 +345,7 @@ func TestValidateNewTask(t *testing.T) {
 							},
 						},
 					}
-					err := validateNewTask(ctx, req)
+					_, err := validateNewTask(ctx, req)
 					assert.That(t, err, should.ErrLike("exceeding limit"))
 				})
 
@@ -279,7 +388,7 @@ func TestValidateNewTask(t *testing.T) {
 							},
 						},
 					}
-					err := validateNewTask(ctx, req)
+					_, err := validateNewTask(ctx, req)
 					assert.That(t, err, should.ErrLike("when using secret_bytes multiple times, all values must match"))
 				})
 			})
@@ -294,7 +403,7 @@ func TestValidateNewTask(t *testing.T) {
 							},
 						},
 					}
-					err := validateNewTask(ctx, req)
+					_, err := validateNewTask(ctx, req)
 					assert.That(t, err, should.ErrLike("must be between"))
 				})
 
@@ -309,7 +418,7 @@ func TestValidateNewTask(t *testing.T) {
 							},
 						},
 					}
-					err := validateNewTask(ctx, req)
+					_, err := validateNewTask(ctx, req)
 					assert.That(t, err, should.ErrLike("must be between"))
 				})
 			})
@@ -323,7 +432,7 @@ func TestValidateNewTask(t *testing.T) {
 						simpliestValidSlice("pool2"),
 					},
 				}
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("each task slice must use the same pool dimensions"))
 			})
 
@@ -336,7 +445,7 @@ func TestValidateNewTask(t *testing.T) {
 						simpliestValidSlice("pool1"),
 					},
 				}
-				err := validateNewTask(ctx, req)
+				_, err := validateNewTask(ctx, req)
 				assert.That(t, err, should.ErrLike("cannot request duplicate task slice"))
 			})
 
@@ -350,44 +459,44 @@ func TestValidateNewTask(t *testing.T) {
 							},
 						},
 					}
-					err := validateNewTask(ctx, req)
+					_, err := validateNewTask(ctx, req)
 					assert.That(t, err, should.ErrLike("invalid properties of slice 0: required"))
 				})
 				t.Run("grace_period_secs", func(t *ftt.Test) {
 					t.Run("too_short", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.GracePeriodSecs = 10
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("must be between"))
 					})
 					t.Run("too_long", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.GracePeriodSecs = maxGracePeriodSecs + 1
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("must be between"))
 					})
 				})
 
 				t.Run("command", func(t *ftt.Test) {
 					t.Run("empty", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Command = []string{}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("command: required"))
 					})
 					t.Run("too_many_args", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						for i := 0; i < maxCmdArgs+1; i++ {
 							req.TaskSlices[0].Properties.Command = append(req.TaskSlices[0].Properties.Command, "arg")
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("can have up to 128 arguments"))
 					})
 				})
 
 				t.Run("env", func(t *ftt.Test) {
 					t.Run("too_many_keys", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						envItem := &apipb.StringPair{
 							Key:   "key",
 							Value: "value",
@@ -395,12 +504,12 @@ func TestValidateNewTask(t *testing.T) {
 						for i := 0; i < maxEnvKeyCount+1; i++ {
 							req.TaskSlices[0].Properties.Env = append(req.TaskSlices[0].Properties.Env, envItem)
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("can have up to 64 keys"))
 					})
 
 					t.Run("duplicate_keys", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Env = []*apipb.StringPair{
 							{
 								Key:   "key",
@@ -411,67 +520,67 @@ func TestValidateNewTask(t *testing.T) {
 								Value: "value",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("same key cannot be specified twice"))
 					})
 
 					t.Run("key", func(t *ftt.Test) {
 						t.Run("empty", func(t *ftt.Test) {
-							req := simpliestValidRequest()
+							req := simpliestValidRequest("pool")
 							req.TaskSlices[0].Properties.Env = []*apipb.StringPair{
 								{
 									Value: "value",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("key is required"))
 						})
 
 						t.Run("too_long", func(t *ftt.Test) {
 							t.Run("empty", func(t *ftt.Test) {
-								req := simpliestValidRequest()
+								req := simpliestValidRequest("pool")
 								req.TaskSlices[0].Properties.Env = []*apipb.StringPair{
 									{
 										Key:   strings.Repeat("a", maxEnvKeyLength+1),
 										Value: "value",
 									},
 								}
-								err := validateNewTask(ctx, req)
+								_, err := validateNewTask(ctx, req)
 								assert.Loosely(t, err, should.ErrLike("too long"))
 							})
 						})
 
 						t.Run("invalid", func(t *ftt.Test) {
 							t.Run("empty", func(t *ftt.Test) {
-								req := simpliestValidRequest()
+								req := simpliestValidRequest("pool")
 								req.TaskSlices[0].Properties.Env = []*apipb.StringPair{
 									{
 										Key:   "1",
 										Value: "value",
 									},
 								}
-								err := validateNewTask(ctx, req)
+								_, err := validateNewTask(ctx, req)
 								assert.Loosely(t, err, should.ErrLike("should match"))
 							})
 						})
 					})
 
 					t.Run("value_too_long", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Env = []*apipb.StringPair{
 							{
 								Key:   "key",
 								Value: strings.Repeat("a", maxEnvValueLength+1),
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("too long"))
 					})
 				})
 
 				t.Run("env_prefixes", func(t *ftt.Test) {
 					t.Run("too_many_keys", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						epItem := &apipb.StringListPair{
 							Key: "key",
 							Value: []string{
@@ -481,12 +590,12 @@ func TestValidateNewTask(t *testing.T) {
 						for i := 0; i < maxEnvKeyCount+1; i++ {
 							req.TaskSlices[0].Properties.EnvPrefixes = append(req.TaskSlices[0].Properties.EnvPrefixes, epItem)
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("can have up to 64 keys"))
 					})
 
 					t.Run("duplicate_keys", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.EnvPrefixes = []*apipb.StringListPair{
 							{
 								Key:   "key",
@@ -497,19 +606,19 @@ func TestValidateNewTask(t *testing.T) {
 								Value: []string{"value"},
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("same key cannot be specified twice"))
 					})
 
 					t.Run("value", func(t *ftt.Test) {
 						t.Run("empty", func(t *ftt.Test) {
-							req := simpliestValidRequest()
+							req := simpliestValidRequest("pool")
 							req.TaskSlices[0].Properties.EnvPrefixes = []*apipb.StringListPair{
 								{
 									Key: "key",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("value is required"))
 						})
 						t.Run("with_invalid_path", func(t *ftt.Test) {
@@ -527,7 +636,7 @@ func TestValidateNewTask(t *testing.T) {
 							}
 							for _, cs := range cases {
 								t.Run(cs.name, func(t *ftt.Test) {
-									req := simpliestValidRequest()
+									req := simpliestValidRequest("pool")
 									req.TaskSlices[0].Properties.EnvPrefixes = []*apipb.StringListPair{
 										{
 											Key: "key",
@@ -536,7 +645,7 @@ func TestValidateNewTask(t *testing.T) {
 											},
 										},
 									}
-									err := validateNewTask(ctx, req)
+									_, err := validateNewTask(ctx, req)
 									assert.Loosely(t, err, should.ErrLike(cs.err))
 								})
 							}
@@ -547,40 +656,40 @@ func TestValidateNewTask(t *testing.T) {
 				t.Run("cas_input_root", func(t *ftt.Test) {
 					t.Run("cas_instance", func(t *ftt.Test) {
 						t.Run("empty", func(t *ftt.Test) {
-							req := simpliestValidRequest()
+							req := simpliestValidRequest("pool")
 							req.TaskSlices[0].Properties.CasInputRoot = &apipb.CASReference{}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("cas_instance is required"))
 						})
 						t.Run("invalid", func(t *ftt.Test) {
-							req := simpliestValidRequest()
+							req := simpliestValidRequest("pool")
 							req.TaskSlices[0].Properties.CasInputRoot = &apipb.CASReference{
 								CasInstance: "invalid",
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("should match"))
 						})
 					})
 					t.Run("digest", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						casInputRoot := &apipb.CASReference{
 							CasInstance: "projects/project/instances/instance",
 						}
 						req.TaskSlices[0].Properties.CasInputRoot = casInputRoot
 						t.Run("empty", func(t *ftt.Test) {
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("digest: required"))
 						})
 						t.Run("empty_hash", func(t *ftt.Test) {
 							casInputRoot.Digest = &apipb.Digest{}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("hash is required"))
 						})
 						t.Run("zero_size", func(t *ftt.Test) {
 							casInputRoot.Digest = &apipb.Digest{
 								Hash: "hash",
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("size_bytes is required"))
 						})
 					})
@@ -588,18 +697,18 @@ func TestValidateNewTask(t *testing.T) {
 
 				t.Run("outputs", func(t *ftt.Test) {
 					t.Run("too_many", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						for i := 0; i < maxOutputCount+1; i++ {
 							req.TaskSlices[0].Properties.Outputs = append(req.TaskSlices[0].Properties.Outputs, "output")
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("can have up to 512 outputs"))
 					})
 				})
 
 				t.Run("caches", func(t *ftt.Test) {
 					t.Run("too_many", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						cache := &apipb.CacheEntry{
 							Name: "name",
 							Path: "path",
@@ -607,7 +716,7 @@ func TestValidateNewTask(t *testing.T) {
 						for i := 0; i < maxCacheCount+1; i++ {
 							req.TaskSlices[0].Properties.Caches = append(req.TaskSlices[0].Properties.Caches, cache)
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("can have up to 32 caches"))
 					})
 
@@ -624,27 +733,27 @@ func TestValidateNewTask(t *testing.T) {
 							}
 							for _, cs := range cases {
 								t.Run(cs.tn, func(t *ftt.Test) {
-									req := simpliestValidRequest()
+									req := simpliestValidRequest("pool")
 									req.TaskSlices[0].Properties.Caches = []*apipb.CacheEntry{
 										{
 											Name: cs.name,
 										},
 									}
-									err := validateNewTask(ctx, req)
+									_, err := validateNewTask(ctx, req)
 									assert.Loosely(t, err, should.ErrLike(cs.err))
 								})
 							}
-							req := simpliestValidRequest()
+							req := simpliestValidRequest("pool")
 							req.TaskSlices[0].Properties.Caches = []*apipb.CacheEntry{
 								{
 									Path: "path",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("cache name 0: required"))
 						})
 						t.Run("duplicates", func(t *ftt.Test) {
-							req := simpliestValidRequest()
+							req := simpliestValidRequest("pool")
 							req.TaskSlices[0].Properties.Caches = []*apipb.CacheEntry{
 								{
 									Name: "name",
@@ -655,14 +764,14 @@ func TestValidateNewTask(t *testing.T) {
 									Path: "path",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("same cache name cannot be specified twice"))
 						})
 					})
 					t.Run("path", func(t *ftt.Test) {
 						// path validation is covered by env_prefixes
 						t.Run("duplicates", func(t *ftt.Test) {
-							req := simpliestValidRequest()
+							req := simpliestValidRequest("pool")
 							req.TaskSlices[0].Properties.Caches = []*apipb.CacheEntry{
 								{
 									Name: "name1",
@@ -673,7 +782,7 @@ func TestValidateNewTask(t *testing.T) {
 									Path: "a/b",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("same cache path cannot be specified twice"))
 						})
 					})
@@ -691,53 +800,53 @@ func TestValidateNewTask(t *testing.T) {
 						}
 						for _, cs := range cases {
 							t.Run(cs.tn, func(t *ftt.Test) {
-								req := simpliestValidRequest()
+								req := simpliestValidRequest("pool")
 								req.TaskSlices[0].Properties.CipdInput = &apipb.CipdInput{
 									Server: cs.server,
 								}
-								err := validateNewTask(ctx, req)
+								_, err := validateNewTask(ctx, req)
 								assert.That(t, err, should.ErrLike(cs.err))
 							})
 						}
 					})
 					t.Run("client_package", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.CipdInput = &apipb.CipdInput{
 							Server: "https://cipd.com",
 						}
 						t.Run("nil", func(t *ftt.Test) {
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("required"))
 						})
 						t.Run("with_path", func(t *ftt.Test) {
 							req.TaskSlices[0].Properties.CipdInput.ClientPackage = &apipb.CipdPackage{
 								Path: "a/b",
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("path must be unset"))
 						})
 						t.Run("no name", func(t *ftt.Test) {
 							req.TaskSlices[0].Properties.CipdInput.ClientPackage = &apipb.CipdPackage{}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("package_name is required"))
 						})
 						t.Run("invalid name", func(t *ftt.Test) {
 							req.TaskSlices[0].Properties.CipdInput.ClientPackage = &apipb.CipdPackage{
 								PackageName: ".",
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("invalid package name"))
 						})
 						t.Run("no_version", func(t *ftt.Test) {
 							req.TaskSlices[0].Properties.CipdInput.ClientPackage = &apipb.CipdPackage{
 								PackageName: "some/pkg",
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("version is required"))
 						})
 					})
 					t.Run("packages", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.CipdInput = &apipb.CipdInput{
 							Server: "https://cipd.com",
 							ClientPackage: &apipb.CipdPackage{
@@ -746,7 +855,7 @@ func TestValidateNewTask(t *testing.T) {
 							},
 						}
 						t.Run("empty", func(t *ftt.Test) {
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("cannot have an empty package list"))
 						})
 
@@ -755,7 +864,7 @@ func TestValidateNewTask(t *testing.T) {
 								req.TaskSlices[0].Properties.CipdInput.Packages = append(
 									req.TaskSlices[0].Properties.CipdInput.Packages, &apipb.CipdPackage{})
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("up to 64 CIPD packages can be listed for a task"))
 						})
 						t.Run("duplicate", func(t *ftt.Test) {
@@ -771,7 +880,7 @@ func TestValidateNewTask(t *testing.T) {
 									Path:        "a/b",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("specified more than once"))
 						})
 						t.Run("no_path", func(t *ftt.Test) {
@@ -781,7 +890,7 @@ func TestValidateNewTask(t *testing.T) {
 									Version:     "version",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("path: cannot be empty"))
 						})
 						t.Run("cache_path", func(t *ftt.Test) {
@@ -798,7 +907,7 @@ func TestValidateNewTask(t *testing.T) {
 									Path: "a/b",
 								},
 							}
-							err := validateNewTask(ctx, req)
+							_, err := validateNewTask(ctx, req)
 							assert.That(t, err, should.ErrLike("mapped to a named cache"))
 						})
 						t.Run("idempotent", func(t *ftt.Test) {
@@ -811,7 +920,7 @@ func TestValidateNewTask(t *testing.T) {
 									},
 								}
 								req.TaskSlices[0].Properties.Idempotent = true
-								err := validateNewTask(ctx, req)
+								_, err := validateNewTask(ctx, req)
 								assert.That(t, err, should.ErrLike("cannot have unpinned packages"))
 							})
 							t.Run("pass_tag", func(t *ftt.Test) {
@@ -823,7 +932,7 @@ func TestValidateNewTask(t *testing.T) {
 									},
 								}
 								req.TaskSlices[0].Properties.Idempotent = true
-								err := validateNewTask(ctx, req)
+								_, err := validateNewTask(ctx, req)
 								assert.That(t, err, should.ErrLike(nil))
 							})
 							t.Run("pass_hash", func(t *ftt.Test) {
@@ -835,7 +944,7 @@ func TestValidateNewTask(t *testing.T) {
 									},
 								}
 								req.TaskSlices[0].Properties.Idempotent = true
-								err := validateNewTask(ctx, req)
+								_, err := validateNewTask(ctx, req)
 								assert.That(t, err, should.ErrLike(nil))
 							})
 						})
@@ -844,7 +953,7 @@ func TestValidateNewTask(t *testing.T) {
 
 				t.Run("dimensions", func(t *ftt.Test) {
 					t.Run("too_many_dimensions", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						for i := 0; i < maxDimensionKeyCount+1; i++ {
 							req.TaskSlices[0].Properties.Dimensions = append(
 								req.TaskSlices[0].Properties.Dimensions, &apipb.StringPair{
@@ -852,34 +961,34 @@ func TestValidateNewTask(t *testing.T) {
 									Value: "value",
 								})
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("can have up to 32 keys"))
 					})
 					t.Run("invalid_key", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "bad key",
 								Value: "value",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("should match"))
 					})
 
 					t.Run("no_pool", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "key",
 								Value: "value",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("pool is required"))
 					})
 					t.Run("multiple_pool", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "pool",
@@ -890,22 +999,22 @@ func TestValidateNewTask(t *testing.T) {
 								Value: "p2",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("pool cannot be specified more than once"))
 					})
 					t.Run("multiple_pool_with_ordim", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "pool",
 								Value: "p1|p2",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("pool cannot be specified more than once"))
 					})
 					t.Run("multiple_id", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "id",
@@ -916,11 +1025,11 @@ func TestValidateNewTask(t *testing.T) {
 								Value: "id2",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("id cannot be specified more than once"))
 					})
 					t.Run("too_many_dimension_values", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						for i := 0; i < maxDimensionValueCount+1; i++ {
 							req.TaskSlices[0].Properties.Dimensions = append(
 								req.TaskSlices[0].Properties.Dimensions, &apipb.StringPair{
@@ -928,11 +1037,11 @@ func TestValidateNewTask(t *testing.T) {
 									Value: "value",
 								})
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("can have up to 16 values for key"))
 					})
 					t.Run("repeated_values", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "key",
@@ -943,33 +1052,33 @@ func TestValidateNewTask(t *testing.T) {
 								Value: "value",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("repeated values"))
 					})
 					t.Run("invalid_value", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "key",
 								Value: " bad value",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("no leading or trailing spaces"))
 					})
 					t.Run("invalid_or_values", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "key",
 								Value: "v1| v2",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("no leading or trailing spaces"))
 					})
 					t.Run("too_many_or_values", func(t *ftt.Test) {
-						req := simpliestValidRequest()
+						req := simpliestValidRequest("pool")
 						req.TaskSlices[0].Properties.Dimensions = []*apipb.StringPair{
 							{
 								Key:   "key1",
@@ -980,7 +1089,7 @@ func TestValidateNewTask(t *testing.T) {
 								Value: "v4|v5|v6",
 							},
 						}
-						err := validateNewTask(ctx, req)
+						_, err := validateNewTask(ctx, req)
 						assert.That(t, err, should.ErrLike("or dimensions should not be more than 8"))
 					})
 				})
@@ -989,106 +1098,242 @@ func TestValidateNewTask(t *testing.T) {
 
 		t.Run("OK", func(t *ftt.Test) {
 			t.Run("without_optional_fields", func(t *ftt.Test) {
-				req := simpliestValidRequest()
-				assert.That(t, validateNewTask(ctx, req), should.ErrLike(nil))
+				req := simpliestValidRequest("pool")
+				pool, err := validateNewTask(ctx, req)
+				assert.That(t, err, should.ErrLike(nil))
+				assert.That(t, pool, should.Equal("pool"))
 			})
 
 			t.Run("with_all_fields", func(t *ftt.Test) {
-				slice := func(secretBytes []byte) *apipb.TaskSlice {
-					s := &apipb.TaskSlice{
-						Properties: &apipb.TaskProperties{
-							GracePeriodSecs:      60,
-							ExecutionTimeoutSecs: 300,
-							IoTimeoutSecs:        300,
-							Idempotent:           true,
-							Command:              []string{"command", "arg"},
-							RelativeCwd:          "cwd",
-							Env: []*apipb.StringPair{
-								{
-									Key:   "key",
-									Value: "value",
-								},
-							},
-							EnvPrefixes: []*apipb.StringListPair{
-								{
-									Key: "key",
-									Value: []string{
-										"a/b",
-									},
-								},
-							},
-							CasInputRoot: &apipb.CASReference{
-								CasInstance: "projects/project/instances/instance",
-								Digest: &apipb.Digest{
-									Hash:      "hash",
-									SizeBytes: 1024,
-								},
-							},
-							Outputs: []string{
-								"output",
-							},
-							Caches: []*apipb.CacheEntry{
-								{
-									Name: "name",
-									Path: "path",
-								},
-							},
-							CipdInput: &apipb.CipdInput{
-								Server: "https://cipd.com",
-								ClientPackage: &apipb.CipdPackage{
-									PackageName: "some/pkg",
-									Version:     "version",
-								},
-								Packages: []*apipb.CipdPackage{
-									{
-										PackageName: "some/pkg",
-										Version:     "good:tag",
-										Path:        "c/d",
-									},
-								},
-							},
-							Dimensions: []*apipb.StringPair{
-								{
-									Key:   "pool",
-									Value: "pool",
-								},
+				req := fullRequest()
+				pool, err := validateNewTask(ctx, req)
+				assert.That(t, err, should.ErrLike(nil))
+				assert.That(t, pool, should.Equal("pool"))
+			})
+		})
+	})
+}
+
+func TestLogNewRequest(t *testing.T) {
+	ctx := memory.Use(context.Background())
+	ctx = memlogger.Use(ctx)
+	logs := logging.Get(ctx).(*memlogger.MemLogger)
+	secret := []byte("this is a secret")
+	req := &apipb.NewTaskRequest{
+		TaskSlices: []*apipb.TaskSlice{
+			{
+				Properties: &apipb.TaskProperties{
+					SecretBytes: secret,
+				},
+			},
+		},
+	}
+	redacted := &apipb.NewTaskRequest{
+		TaskSlices: []*apipb.TaskSlice{
+			{
+				Properties: &apipb.TaskProperties{
+					SecretBytes: []byte("<REDACTED>"),
+				},
+			},
+		},
+	}
+	logNewRequest(ctx, req)
+	assert.Loosely(t, logs, convey.Adapt(memlogger.ShouldHaveLog)(
+		logging.Info, fmt.Sprintf(`NewTaskRequest %+v`, redacted)))
+	assert.Loosely(t, req.TaskSlices[0].Properties.SecretBytes, should.Match(secret))
+}
+
+func TestToTaskRequestEntities(t *testing.T) {
+	t.Parallel()
+
+	ctx := memory.Use(context.Background())
+	state := NewMockedRequestState()
+	ctx = MockRequestState(ctx, state)
+
+	ftt.Run("toTaskRequestEntities", t, func(t *ftt.Test) {
+		t.Run("high_priority", func(t *ftt.Test) {
+			req := simpliestValidRequest("pool")
+			req.Priority = 10
+			t.Run("from_normal_user", func(t *ftt.Test) {
+				ents, err := toTaskRequestEntities(ctx, req, "pool")
+				assert.That(t, err, should.ErrLike(nil))
+				assert.That(t, ents.request.Priority, should.Equal(int64(20)))
+			})
+			t.Run("from_admin", func(t *ftt.Test) {
+				ctx := MockRequestState(ctx, state.SetCaller(AdminFakeCaller))
+				ents, err := toTaskRequestEntities(ctx, req, "pool")
+				assert.That(t, err, should.ErrLike(nil))
+				assert.That(t, ents.request.Priority, should.Equal(int64(10)))
+			})
+		})
+
+		t.Run("apply_default_values", func(t *ftt.Test) {
+			req := simpliestValidRequest("pool")
+			ents, err := toTaskRequestEntities(ctx, req, "pool")
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, ents.request.ServiceAccount, should.Equal("none"))
+			assert.That(t, ents.request.BotPingToleranceSecs, should.Equal(int64(1200)))
+		})
+		t.Run("from_full_request", func(t *ftt.Test) {
+			now := time.Date(2024, time.January, 1, 2, 3, 4, 0, time.UTC)
+			ctx, _ = testclock.UseTime(ctx, now)
+			req := fullRequest()
+			ents, err := toTaskRequestEntities(ctx, req, "pool")
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, ents.secretBytes, should.Match(
+				&model.SecretBytes{SecretBytes: []byte("this is a secret")}))
+			expectedProps := func(hasSecretBytes bool) model.TaskProperties {
+				return model.TaskProperties{
+					GracePeriodSecs:      int64(60),
+					ExecutionTimeoutSecs: int64(300),
+					IOTimeoutSecs:        int64(300),
+					Idempotent:           true,
+					Command:              []string{"command", "arg"},
+					RelativeCwd:          "cwd",
+					HasSecretBytes:       hasSecretBytes,
+					CASInputRoot: model.CASReference{
+						CASInstance: "projects/project/instances/instance",
+						Digest: model.CASDigest{
+							Hash:      "hash",
+							SizeBytes: 1024,
+						},
+					},
+					Env: model.Env{
+						"key": "value",
+					},
+					EnvPrefixes: model.EnvPrefixes{
+						"key": []string{"a/b"},
+					},
+					Dimensions: model.TaskDimensions{
+						"pool": []string{"pool"},
+					},
+					Caches: []model.CacheEntry{
+						{
+							Name: "name",
+							Path: "path",
+						},
+					},
+					CIPDInput: model.CIPDInput{
+						Server: "https://cipd.com",
+						ClientPackage: model.CIPDPackage{
+							PackageName: "some/pkg",
+							Version:     "version",
+						},
+						Packages: []model.CIPDPackage{
+							{
+								PackageName: "some/pkg",
+								Version:     "good:tag",
+								Path:        "c/d",
 							},
 						},
-						ExpirationSecs: 300,
-					}
-
-					if len(secretBytes) > 0 {
-						s.Properties.SecretBytes = secretBytes
-					}
-
-					return s
+					},
+					Outputs: []string{
+						"output",
+					},
 				}
+			}
+			expectedTR := &model.TaskRequest{
+				Name:          "new",
+				Created:       now,
+				ParentTaskID:  datastore.NewIndexedNullable("60b2ed0a43023111"),
+				Authenticated: DefaultFakeCaller,
+				User:          "user",
+				ManualTags: []string{
+					"k1:v1",
+					"k2:v2",
+				},
+				ServiceAccount:       "bot",
+				Realm:                "project:realm",
+				RealmsEnabled:        true,
+				Priority:             int64(30),
+				PubSubTopic:          "projects/project/topics/topic",
+				PubSubAuthToken:      "token",
+				PubSubUserData:       "userdata",
+				BotPingToleranceSecs: int64(300),
+				Expiration:           now.Add(time.Duration(600) * time.Second),
+				ResultDB:             model.ResultDBConfig{Enable: true},
+				TaskSlices: []model.TaskSlice{
+					{
+						ExpirationSecs: int64(300),
+						Properties:     expectedProps(true),
+					},
+					{
+						ExpirationSecs: int64(300),
+						Properties:     expectedProps(false),
+					},
+				},
+			}
+			assert.That(t, ents.request.ToProto(), should.Match(expectedTR.ToProto()))
+		})
+	})
+}
 
-				req := &apipb.NewTaskRequest{
-					Name:                 "new",
-					ParentTaskId:         "60b2ed0a43023111",
-					Priority:             30,
-					ServiceAccount:       "bot",
-					PubsubTopic:          "projects/project/topics/topic",
-					PubsubAuthToken:      "token",
-					PubsubUserdata:       "userdata",
-					BotPingToleranceSecs: 300,
-					Realm:                "project:realm",
-					Tags: []string{
-						"k1:v1",
-						"k2:v2",
-					},
-					TaskSlices: []*apipb.TaskSlice{
-						slice([]byte("this is a secret")),
-						slice(nil),
-					},
-					Resultdb: &apipb.ResultDBCfg{
-						Enable: true,
-					},
-					PoolTaskTemplate: apipb.NewTaskRequest_AUTO,
-				}
-				assert.That(t, validateNewTask(ctx, req), should.ErrLike(nil))
+func mockNewTaskRequestState() *MockedRequestState {
+	state := NewMockedRequestState()
+	visiblePool := state.Configs.MockPool("visible-pool", "project:visible-pool-realm")
+	visiblePool.DefaultTaskRealm = "project:visible-task-realm"
+	state.Configs.MockPool("visible-pool2", "project:visible-pool2-realm")
+	state.MockPerm("project:visible-pool-realm", acls.PermPoolsCreateTask)
+	state.MockPerm("project:visible-task-realm", acls.PermTasksCreateInRealm)
+	state.MockPermWithIdentity("project:visible-task-realm",
+		identity.Identity("user:sa@account.com"), acls.PermTasksActAs)
+	return state
+}
+
+func TestNewTask(t *testing.T) {
+	t.Parallel()
+
+	ctx := memory.Use(context.Background())
+	srv := TasksServer{}
+	state := mockNewTaskRequestState()
+	ftt.Run("perm_check_failures", t, func(t *ftt.Test) {
+		t.Run("pool_not_exist", func(t *ftt.Test) {
+			ctx = MockRequestState(ctx, state)
+			req := simpliestValidRequest("unknown-pool")
+			_, err := srv.NewTask(ctx, req)
+			assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+			assert.That(t, err, should.ErrLike("swarming.pools.createTask"))
+		})
+		t.Run("pool_perm_check_fails", func(t *ftt.Test) {
+			state := state.SetCaller(identity.AnonymousIdentity)
+			_, err := srv.NewTask(MockRequestState(ctx, state), simpliestValidRequest("pool"))
+			assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+			assert.That(t, err, should.ErrLike("swarming.pools.createTask"))
+		})
+
+		t.Run("create_in_realm_fails", func(t *ftt.Test) {
+			state := state.SetCaller(identity.Identity("user:new@example.com"))
+			state.MockPerm("project:visible-pool-realm", acls.PermPoolsCreateTask)
+			state.MockPerm("project:visible-pool2-realm", acls.PermPoolsCreateTask)
+			ctx = MockRequestState(ctx, state)
+			t.Run("no_task_realm", func(t *ftt.Test) {
+				req := simpliestValidRequest("visible-pool2")
+				_, err := srv.NewTask(ctx, req)
+				assert.That(t, err, grpccode.ShouldBe(codes.InvalidArgument))
 			})
+			t.Run("task_realm", func(t *ftt.Test) {
+				req := simpliestValidRequest("visible-pool")
+				req.Realm = "project:visible-task-realm"
+				_, err := srv.NewTask(ctx, req)
+				assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+				assert.That(t, err, should.ErrLike("swarming.tasks.createInRealm"))
+			})
+			t.Run("default_task_realm", func(t *ftt.Test) {
+				req := simpliestValidRequest("visible-pool")
+				_, err := srv.NewTask(ctx, req)
+				assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+				assert.That(t, req.Realm, should.Equal("project:visible-task-realm"))
+				assert.That(t, err, should.ErrLike("swarming.tasks.createInRealm"))
+			})
+		})
+
+		t.Run("service_account_check_fails", func(t *ftt.Test) {
+			ctx = MockRequestState(ctx, state)
+			req := simpliestValidRequest("visible-pool")
+			req.ServiceAccount = "unknown@account.com"
+			_, err := srv.NewTask(ctx, req)
+			assert.That(t, err, grpccode.ShouldBe(codes.PermissionDenied))
+			assert.That(t, err, should.ErrLike("swarming.tasks.actAs"))
 		})
 	})
 }
