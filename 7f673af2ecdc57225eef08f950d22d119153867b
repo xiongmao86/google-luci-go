@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14a3446_3bd076aa",
+        "filename": "swarming/server/scan/update_named_caches.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2024-11-22T01:57:27Z",
+      "side": 1,
+      "message": "This is worse than what it had been. Now the warning implies that this **might** happen.\n\nIMO just change this to \n\n```\n// The key will always exist.\nosToSizesMap :\u003d merged.namedCacheMap[ncs.Key.StringID()]\n```\n\nto shut up the linter and that\u0027s it\n\nNo need to add noise to this code just to make the linter happy.",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 134,
+        "endChar": 4
+      },
+      "revId": "7f673af2ecdc57225eef08f950d22d119153867b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
