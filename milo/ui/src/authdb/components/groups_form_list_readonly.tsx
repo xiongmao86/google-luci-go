@@ -11,6 +11,8 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import IconButton from '@mui/material/IconButton';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -28,6 +30,7 @@ interface GroupsFormListReadonlyProps {
 
 export function GroupsFormListReadonly({ initialItems, name } :GroupsFormListReadonlyProps) {
     const [items, setItems] = useState<string[]>(initialItems);
+    const [expanded, setExpanded] = useState<boolean>();
 
     useEffect(() => {
         setItems(initialItems)
@@ -36,19 +39,28 @@ export function GroupsFormListReadonly({ initialItems, name } :GroupsFormListRea
     return (
     <TableContainer data-testid='groups-form-list-readonly'>
     <Table sx={{ p: 0, pt: '15px', width: '100%' }}>
-        <TableBody>
+      <TableBody>
       <TableRow>
-        <TableCell colSpan={2} sx={{pb :0}} style={{minHeight: '45px'}}>
+        <TableCell colSpan={2} sx={{pb :0}} style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', minHeight: '45px' }}>
           <Typography variant="h6"> {name}</Typography>
+          {items.length > 10 && 
+            <IconButton onClick={() => {setExpanded(!expanded)}}>
+              <ExpandMoreIcon />
+            </IconButton>
+          }
         </TableCell>
       </TableRow>
-      {items && items.map((item, index) =>
-        <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid rgb(224, 224, 224)'}} data-testid={`item-row-${item}`}>
-          <TableCell sx={{p: 0, pt: '1px'}} style={{minHeight: '30px'}}>
-            <Typography variant="body2" sx={{ml: 1.5}}>{item}</Typography>
-          </TableCell>
-        </TableRow>
-      )}
+      {(expanded || items.length <= 10) &&
+        <>
+          {items && items.map((item, index) =>
+            <TableRow key={index} style={{height: '34px'}} sx={{borderBottom: '1px solid rgb(224, 224, 224)'}} data-testid={`item-row-${item}`}>
+              <TableCell sx={{p: 0, pt: '1px'}} style={{minHeight: '30px'}}>
+                <Typography variant="body2" sx={{ml: 1.5}}>{item}</Typography>
+              </TableCell>
+            </TableRow>
+          )}
+        </>
+      }
       </TableBody>
     </Table>
   </TableContainer>);
