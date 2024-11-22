@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1aec27e_f9df56cf",
+        "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-22T06:44:04Z",
+      "side": 1,
+      "message": "But also feel free to keep it as is.",
+      "parentUuid": "7b18ead2_a021deda",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "3a875490df30b8f8bc3b3a8ac0278a72de827176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8726287_9988ff31",
         "filename": "milo/ui/src/fleet/components/data_table/data_table.tsx",
         "patchSetId": 1
