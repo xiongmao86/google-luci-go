@@ -179,27 +179,25 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 
 // NewModule returns a server module that configures an authentication method
 // based on encrypted cookies.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &serverModule{opts: opts}
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &serverModule{}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &serverModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // serverModule implements module.Module.
 type serverModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 // Name is part of module.Module interface.
@@ -220,35 +218,37 @@ func (*serverModule) Dependencies() []module.Dependency {
 
 // Initialize is part of module.Module interface.
 func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
+	modOpts := m.Options()
+
 	// If in the dev mode and have no configuration, use a fake implementation.
-	if !opts.Prod && m.opts.ClientID == "" {
+	if !opts.Prod && modOpts.ClientID == "" {
 		return ctx, m.initInDevMode(ctx, host)
 	}
 
 	// Fill in defaults.
-	if m.opts.DiscoveryURL == "" {
-		m.opts.DiscoveryURL = openid.GoogleDiscoveryURL
+	if modOpts.DiscoveryURL == "" {
+		modOpts.DiscoveryURL = openid.GoogleDiscoveryURL
 	}
 
 	// Check required flags.
-	if m.opts.ClientID == "" {
+	if modOpts.ClientID == "" {
 		return nil, errors.Reason("client ID is required").Err()
 	}
-	if m.opts.ClientSecret == "" {
+	if modOpts.ClientSecret == "" {
 		return nil, errors.Reason("client secret is required").Err()
 	}
-	if m.opts.RedirectURL == "" {
+	if modOpts.RedirectURL == "" {
 		return nil, errors.Reason("redirect URL is required").Err()
 	}
-	if !strings.HasSuffix(m.opts.RedirectURL, callbackURL) {
+	if !strings.HasSuffix(modOpts.RedirectURL, callbackURL) {
 		return nil, errors.Reason("redirect URL should end with %q", callbackURL).Err()
 	}
 
 	// Figure out what AEAD key to use.
 	var aead *secrets.AEADHandle
-	if m.opts.TinkAEADKey != "" {
+	if modOpts.TinkAEADKey != "" {
 		var err error
-		if aead, err = secrets.LoadTinkAEAD(ctx, m.opts.TinkAEADKey); err != nil {
+		if aead, err = secrets.LoadTinkAEAD(ctx, modOpts.TinkAEADKey); err != nil {
 			return nil, err
 		}
 	} else {
@@ -277,10 +277,10 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 		AEADProvider:        func(context.Context) tink.AEAD { return aead.Unwrap() },
 		Sessions:            sessions,
 		Insecure:            !opts.Prod,
-		OptionalScopes:      m.opts.OptionalScopes,
-		RequiredScopes:      m.opts.RequiredScopes,
-		ExposeStateEndpoint: m.opts.ExposeStateEndpoint,
-		LimitCookieExposure: m.opts.LimitCookieExposure,
+		OptionalScopes:      modOpts.OptionalScopes,
+		RequiredScopes:      modOpts.RequiredScopes,
+		ExposeStateEndpoint: modOpts.ExposeStateEndpoint,
+		LimitCookieExposure: modOpts.LimitCookieExposure,
 	}
 
 	// Register it with the server guts.
@@ -293,6 +293,7 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 
 // initSessionStore makes a store based on a link time configuration and flags.
 func (m *serverModule) initSessionStore(ctx context.Context) (session.Store, error) {
+	modOpts := m.Options()
 	impls := internal.StoreImpls()
 
 	var ids []string
@@ -306,27 +307,27 @@ func (m *serverModule) initSessionStore(ctx context.Context) (session.Store, err
 	case len(impls) == 0:
 		return nil, errors.Reason("no session store implementations are linked into the binary, " +
 			"use nameless imports to link to some").Err()
-	case len(impls) == 1 && m.opts.SessionStoreKind == "":
+	case len(impls) == 1 && modOpts.SessionStoreKind == "":
 		impl = impls[0] // have only one and can use it by default
-	case len(impls) > 1 && m.opts.SessionStoreKind == "":
+	case len(impls) > 1 && modOpts.SessionStoreKind == "":
 		return nil, errors.Reason(
 			"multiple session store implementations are linked into the binary, "+
 				"pick one explicitly: %s", idsStr).Err()
 	default:
 		found := false
 		for _, impl = range impls {
-			if impl.ID == m.opts.SessionStoreKind {
+			if impl.ID == modOpts.SessionStoreKind {
 				found = true
 				break
 			}
 		}
 		if !found {
 			return nil, errors.Reason("session store implementation %q is not linked into the binary, "+
-				"linked implementations: %s", m.opts.SessionStoreKind, idsStr).Err()
+				"linked implementations: %s", modOpts.SessionStoreKind, idsStr).Err()
 		}
 	}
 
-	return impl.Factory(ctx, m.opts.SessionStoreNamespace)
+	return impl.Factory(ctx, modOpts.SessionStoreNamespace)
 }
 
 // loadOpenIDConfig loads the client secret and constructs OpenIDConfig with it.
@@ -335,24 +336,26 @@ func (m *serverModule) initSessionStore(ctx context.Context) (session.Store, err
 // the OpenID config (as *OpenIDConfig). It will be updated when the secret is
 // rotated.
 func (m *serverModule) loadOpenIDConfig(ctx context.Context) (*atomic.Value, error) {
-	secret, err := secrets.StoredSecret(ctx, m.opts.ClientSecret)
+	modOpts := m.Options()
+
+	secret, err := secrets.StoredSecret(ctx, modOpts.ClientSecret)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to load OAuth2 client secret").Err()
 	}
 
 	openIDConfig := func(s *secrets.Secret) *OpenIDConfig {
 		return &OpenIDConfig{
-			DiscoveryURL: m.opts.DiscoveryURL,
-			ClientID:     m.opts.ClientID,
+			DiscoveryURL: modOpts.DiscoveryURL,
+			ClientID:     modOpts.ClientID,
 			ClientSecret: string(s.Active),
-			RedirectURI:  m.opts.RedirectURL,
+			RedirectURI:  modOpts.RedirectURL,
 		}
 	}
 
 	val := &atomic.Value{}
 	val.Store(openIDConfig(&secret))
 
-	secrets.AddRotationHandler(ctx, m.opts.ClientSecret, func(ctx context.Context, secret secrets.Secret) {
+	secrets.AddRotationHandler(ctx, modOpts.ClientSecret, func(ctx context.Context, secret secrets.Secret) {
 		logging.Infof(ctx, "OAuth2 client secret was rotated")
 		val.Store(openIDConfig(&secret))
 	})
@@ -365,14 +368,16 @@ func (m *serverModule) loadOpenIDConfig(ctx context.Context) (*atomic.Value, err
 // Can be used on the localhost during the development as a replacement for the
 // real thing.
 func (m *serverModule) initInDevMode(ctx context.Context, host module.Host) error {
-	method := &fakecookies.AuthMethod{LimitCookieExposure: m.opts.LimitCookieExposure}
+	modOpts := m.Options()
+
+	method := &fakecookies.AuthMethod{LimitCookieExposure: modOpts.LimitCookieExposure}
 	host.RegisterCookieAuth(method)
 	method.InstallHandlers(host.Routes(), nil)
 
 	// fakecookies.AuthMethod can't register the state handler itself since it
 	// introduces module import cycle, so do it here instead. fakecookies is
 	// internal API of this package.
-	if m.opts.ExposeStateEndpoint {
+	if modOpts.ExposeStateEndpoint {
 		authenticator := auth.Authenticator{Methods: []auth.Method{method}}
 		host.Routes().GET(stateURL, []router.Middleware{authenticator.GetMiddleware()}, func(ctx *router.Context) {
 			stateHandlerImpl(ctx, fakecookies.IsFakeCookiesSession)

@@ -48,7 +48,7 @@ type MainCfg struct {
 // Main initializes and runs a logdog microservice process.
 func Main(cfg MainCfg, init func(srv *server.Server, impl *Implementations) error) {
 	modules := []module.Module{
-		gaeemulation.NewModuleFromFlags(), // for fetching LUCI project configs
+		gaeemulation.NewModule(), // for fetching LUCI project configs
 	}
 
 	coordFlags := coordinatorFlags{}

@@ -47,14 +47,14 @@ func main() {
 		DefaultRequestTimeout: 12 * time.Hour,
 	}
 	modules := []module.Module{
-		encryptedcookies.NewModule(&encryptedcookies.ModuleOptions{
+		encryptedcookies.NewModuleWithOptions(&encryptedcookies.ModuleOptions{
 			ClientID:     os.Getenv("OAUTH_CLIENT_ID"),
 			ClientSecret: os.Getenv("OAUTH_CLIENT_SECRET"),
 			RedirectURL:  os.Getenv("OAUTH_REDIRECT_URL"),
 			TinkAEADKey:  os.Getenv("TINK_AEAD_KEY"),
 		}),
-		gaeemulation.NewModule(nil),
-		secrets.NewModule(nil),
+		gaeemulation.NewModuleWithOptions(nil),
+		secrets.NewModuleWithOptions(nil),
 	}
 
 	server.Main(&opts, modules, func(srv *server.Server) error {

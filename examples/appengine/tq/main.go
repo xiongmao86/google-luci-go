@@ -133,8 +133,8 @@ func EnqueueCountDown(ctx context.Context, num int64) error {
 
 func main() {
 	modules := []module.Module{
-		gaeemulation.NewModuleFromFlags(), // to use Cloud Datastore
-		tq.NewModuleFromFlags(),           // to transactionally submit Cloud Tasks
+		gaeemulation.NewModule(), // to use Cloud Datastore
+		tq.NewModule(nil),           // to transactionally submit Cloud Tasks
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

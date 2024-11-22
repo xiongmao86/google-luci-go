@@ -132,9 +132,9 @@ func main() {
 
 	// `encryptedcookies` module and its dependencies.
 	modules := []module.Module{
-		encryptedcookies.NewModule(cookiesOpts),
-		gaeemulation.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
+		encryptedcookies.NewModuleWithOptions(cookiesOpts),
+		gaeemulation.NewModule(),
+		secrets.NewModule(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

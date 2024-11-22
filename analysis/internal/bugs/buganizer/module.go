@@ -109,39 +109,33 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 
 // NewModule returns a server module that sets a context value for Buganizer
 // integration mode.
+//
 // That value can be used to determine how the server will interact
 // with Buganizer.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &buganizerModule{opts: opts}
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &buganizerModule{}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &buganizerModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // buganizerModule implements module.Module.
 type buganizerModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 // Name is part of module.Module interface.
 func (*buganizerModule) Name() module.Name {
 	return ModuleName
-}
-
-// Dependencies is part of module.Module interface.
-func (*buganizerModule) Dependencies() []module.Dependency {
-	return nil
 }
 
 // BuganizerClientModeKey the key to get the value for Buganizer integration
@@ -168,11 +162,12 @@ var BuganizerTestModeKey = "go.chromium.org/luci/analysis/internal/bugs/buganize
 
 // Initialize is part of module.Module interface.
 func (m *buganizerModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	ctx = context.WithValue(ctx, &BuganizerClientModeKey, m.opts.BuganizerClientMode)
-	ctx = context.WithValue(ctx, &BuganizerEndpointBaseKey, m.opts.BuganizerEndpointBase)
-	ctx = context.WithValue(ctx, &BuganizerEndpointOAuthScopeKey, m.opts.BuganizerEndpointOAuthScope)
-	ctx = context.WithValue(ctx, &BuganizerTestComponentIdKey, m.opts.BuganizerTestComponentId)
-	ctx = context.WithValue(ctx, &BuganizerSelfEmailKey, m.opts.BuganizerSelfEmail)
-	ctx = context.WithValue(ctx, &BuganizerTestModeKey, m.opts.BuganizerTestMode)
+	modOpts := m.Options()
+	ctx = context.WithValue(ctx, &BuganizerClientModeKey, modOpts.BuganizerClientMode)
+	ctx = context.WithValue(ctx, &BuganizerEndpointBaseKey, modOpts.BuganizerEndpointBase)
+	ctx = context.WithValue(ctx, &BuganizerEndpointOAuthScopeKey, modOpts.BuganizerEndpointOAuthScope)
+	ctx = context.WithValue(ctx, &BuganizerTestComponentIdKey, modOpts.BuganizerTestComponentId)
+	ctx = context.WithValue(ctx, &BuganizerSelfEmailKey, modOpts.BuganizerSelfEmail)
+	ctx = context.WithValue(ctx, &BuganizerTestModeKey, modOpts.BuganizerTestMode)
 	return ctx, nil
 }

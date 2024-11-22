@@ -61,15 +61,15 @@ import (
 // changes.
 func Main(init func(srv *server.Server) error) {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		hosts.NewModuleFromFlags(),
-		pubsub.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		loginsessions.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		secrets.NewModule(),
+		encryptedcookies.NewModule(),
+		gaeemulation.NewModule(),
+		hosts.NewModule(),
+		pubsub.NewModule(nil),
+		redisconn.NewModule(),
+		loginsessions.NewModule(),
 	}
 	server.Main(nil, modules, init)
 }

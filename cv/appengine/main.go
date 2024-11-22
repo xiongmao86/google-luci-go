@@ -75,17 +75,17 @@ import (
 
 func main() {
 	modules := []module.Module{
-		analytics.NewModuleFromFlags(),
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		dsmapper.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		gerritauth.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
-		srvquota.NewModuleFromFlags(),
+		analytics.NewModule(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		dsmapper.NewModule(),
+		encryptedcookies.NewModule(),
+		gaeemulation.NewModule(),
+		gerritauth.NewModule(nil),
+		redisconn.NewModule(),
+		secrets.NewModule(),
+		tq.NewModule(nil),
+		srvquota.NewModule(),
 	}
 
 	luciTreeStatusHost := "staging.treestatus.api.luci.app"

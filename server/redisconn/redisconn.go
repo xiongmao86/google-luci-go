@@ -18,7 +18,7 @@
 //
 //	func main() {
 //	  modules := []module.Module{
-//	    redisconn.NewModuleFromFlags(),
+//	    redisconn.NewModule(),
 //	  }
 //	  server.Main(nil, modules, func(srv *server.Server) error {
 //	    srv.Routes.GET("/", ..., func(c *router.Context) {

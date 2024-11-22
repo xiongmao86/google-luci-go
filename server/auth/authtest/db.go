@@ -232,7 +232,7 @@ func (db *FakeDB) Use(ctx context.Context) context.Context {
 //
 // Here is how you use it:
 //
-//	testServer, err := servertest.RunServer(ctx, &servertest.Settings{
+//	testServer, err := servertest.RunServer(ctx, nil, &servertest.Settings{
 //		Options: &server.Options{
 //			AuthDBProvider: (&authtest.FakeDB{}).AsProvider(),
 //		},

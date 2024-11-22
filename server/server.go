@@ -52,8 +52,8 @@
 //
 //	func main() {
 //	  modules := []module.Module{
-//	    gaeemulation.NewModuleFromFlags(),
-//	    redisconn.NewModuleFromFlags(),
+//	    gaeemulation.NewModule(),
+//	    redisconn.NewModule(),
 //	  }
 //	  server.Main(nil, modules, func(srv *server.Server) error {
 //	    // Initialize global state, change root context (if necessary).
@@ -122,7 +122,7 @@
 // See implementation of individual modules for details.
 //
 // An up-to-date list of all known module implementations can be found here:
-// https://source.chromium.org/search?q=%22NewModuleFromFlags()%20module.Module%22
+// https://source.chromium.org/search?q=%22NewModule()%20module.Module%22
 //
 // # gRPC services
 //
@@ -290,9 +290,10 @@ var incomingRequestKey = "go.chromium.org/luci/server.incomingRequest"
 
 // Main initializes the server and runs its serving loop until SIGTERM.
 //
-// Registers all options in the default flag set and uses `flag.Parse` to parse
-// them. If 'opts' is nil, the default options will be used. Only flags are
-// allowed in the command line (no positional arguments).
+// Registers all server options and options of all given modules in the default
+// flag set and uses `flag.Parse` to parse them. If 'opts' is nil, the default
+// server options will be used. Only flags are allowed in the command line
+// (no positional arguments).
 //
 // Additionally recognizes GAE_* and K_* env vars as an indicator that the
 // server is running in the corresponding serverless runtime. This slightly
@@ -307,7 +308,10 @@ func Main(opts *Options, mods []module.Module, init func(srv *Server) error) {
 		os.Exit(3)
 	}
 
-	// Register and parse server flags.
+	// Register and parse server and modules flags.
+	for _, m := range mods {
+		m.RegisterOptions(flag.CommandLine)
+	}
 	opts.Register(flag.CommandLine)
 	flag.Parse()
 	if args := flag.Args(); len(args) > 0 {
