@@ -39,9 +39,9 @@ import (
 // main is the entrypoint for the `default` service.
 func main() {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(), // For datastore support.
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(), // For datastore support.
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

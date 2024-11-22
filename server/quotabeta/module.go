@@ -33,7 +33,7 @@ var _ module.Module = &quotaModule{}
 
 // quotaModule implements module.Module.
 type quotaModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 // Dependencies returns required and optional dependencies for this module.
@@ -50,6 +50,8 @@ func (*quotaModule) Dependencies() []module.Dependency {
 // routes if configured (see ModuleOptions).
 // Implements module.Module.
 func (m *quotaModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
+	modOpts := m.Options()
+
 	// server.Main calls Initialize before calling the user-provided callback where
 	// users of the quota library are likely to provide a quotaconfig.Interface.
 	// Use a warmup callback, which is called after the user-provided callback has
@@ -60,8 +62,8 @@ func (m *quotaModule) Initialize(ctx context.Context, host module.Host, opts mod
 		cfg := getInterface(ctx)
 
 		// Register the cron handler if specified.
-		if m.opts.ConfigRefreshCronHandlerID != "" {
-			cron.RegisterHandler(m.opts.ConfigRefreshCronHandlerID, func(ctx context.Context) error {
+		if modOpts.ConfigRefreshCronHandlerID != "" {
+			cron.RegisterHandler(modOpts.ConfigRefreshCronHandlerID, func(ctx context.Context) error {
 				// Fetch the quotaconfig.Interface from the context each time
 				// in case the implementation being used changes later on.
 				return getInterface(ctx).Refresh(ctx)
@@ -70,12 +72,12 @@ func (m *quotaModule) Initialize(ctx context.Context, host module.Host, opts mod
 
 		// Attempt to call Refresh so policy configs are available before serving.
 		// This is best-effort, users should ensure they're calling Refresh regularly
-		// (either manually, or by setting m.opts.ConfigRefreshCronHandlerID).
+		// (either manually, or by setting modOpts.ConfigRefreshCronHandlerID).
 		_ = cfg.Refresh(ctx)
 	})
 
-	if m.opts.AdminServiceReaders != "" && m.opts.AdminServiceWriters != "" {
-		pb.RegisterQuotaAdminServer(host, NewQuotaAdminServer(m.opts.AdminServiceReaders, m.opts.AdminServiceWriters))
+	if modOpts.AdminServiceReaders != "" && modOpts.AdminServiceWriters != "" {
+		pb.RegisterQuotaAdminServer(host, NewQuotaAdminServer(modOpts.AdminServiceReaders, modOpts.AdminServiceWriters))
 	}
 	return ctx, nil
 }
@@ -115,18 +117,19 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 	f.StringVar(&o.ConfigRefreshCronHandlerID, "quota-cron-handler-id", "", "Config refresh handler ID.")
 }
 
-// NewModule returns a module.Module for the quota library initialized from the
-// given *ModuleOptions.
-func NewModule(opts *ModuleOptions) module.Module {
-	return &quotaModule{
-		opts: opts,
-	}
+// NewModule returns a module.Module for the quota library.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &quotaModule{}
 }
 
-// NewModuleFromFlags returns a module.Module for the quota library which can be
-// initialized from command line flags.
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// NewModuleWithOptions returns a module preconfigured with given options.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &quotaModule{}
+	m.Preconfigure(opts)
+	return m
 }

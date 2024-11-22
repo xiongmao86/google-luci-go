@@ -34,14 +34,7 @@ import (
 var ModuleName = module.RegisterName("go.chromium.org/luci/server/tq")
 
 // ModuleOptions contain configuration of the TQ server module.
-//
-// It will be used to initialize Default dispatcher.
 type ModuleOptions struct {
-	// Dispatcher is a dispatcher to use.
-	//
-	// Default is the global Default instance.
-	Dispatcher *Dispatcher
-
 	// CloudProject is ID of a project to use to construct full queue names.
 	//
 	// Default is the project the server is running in.
@@ -252,27 +245,31 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 }
 
 // NewModule returns a server module that sets up a TQ dispatcher.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &tqModule{opts: opts}
+//
+// Configures the given dispatcher or the default global one if disp is nil.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule(disp *Dispatcher) module.Module {
+	return &tqModule{disp: disp}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// Configures the given dispatcher or the default global one if disp is nil.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(disp *Dispatcher, opts *ModuleOptions) module.Module {
+	m := &tqModule{disp: disp}
+	m.Preconfigure(opts)
+	return m
 }
 
 // tqModule implements module.Module.
 type tqModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
+	disp *Dispatcher
 }
 
 // Name is part of module.Module interface.
@@ -293,8 +290,8 @@ func (*tqModule) Dependencies() []module.Dependency {
 
 // Initialize is part of module.Module interface.
 func (m *tqModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	if m.opts.Dispatcher == nil {
-		m.opts.Dispatcher = &Default
+	if m.disp == nil {
+		m.disp = &Default
 	}
 	submitter, err := m.initDispatching(ctx, host, opts)
 	if err != nil {
@@ -307,36 +304,36 @@ func (m *tqModule) Initialize(ctx context.Context, host module.Host, opts module
 }
 
 func (m *tqModule) initDispatching(ctx context.Context, host module.Host, opts module.HostOptions) (Submitter, error) {
-	disp := m.opts.Dispatcher
+	modOpts := m.Options()
 
-	disp.GAE = opts.Serverless == module.GAE
-	disp.DisableAuth = !opts.Prod
-	disp.DefaultTargetHost = m.opts.DefaultTargetHost
-	disp.AuthorizedPushers = m.opts.AuthorizedPushers
-	disp.SweepInitiationLaunchers = m.opts.SweepInitiationLaunchers
+	m.disp.GAE = opts.Serverless == module.GAE
+	m.disp.DisableAuth = !opts.Prod
+	m.disp.DefaultTargetHost = modOpts.DefaultTargetHost
+	m.disp.AuthorizedPushers = modOpts.AuthorizedPushers
+	m.disp.SweepInitiationLaunchers = modOpts.SweepInitiationLaunchers
 
-	disp.CloudProject = m.opts.CloudProject
-	if disp.CloudProject == "" {
-		disp.CloudProject = opts.CloudProject
+	m.disp.CloudProject = modOpts.CloudProject
+	if m.disp.CloudProject == "" {
+		m.disp.CloudProject = opts.CloudProject
 	}
-	disp.CloudRegion = m.opts.CloudRegion
-	if disp.CloudRegion == "" {
-		disp.CloudRegion = opts.CloudRegion
+	m.disp.CloudRegion = modOpts.CloudRegion
+	if m.disp.CloudRegion == "" {
+		m.disp.CloudRegion = opts.CloudRegion
 	}
 
-	if err := ValidateNamespace(m.opts.Namespace); err != nil {
-		return nil, errors.Annotate(err, "bad TQ namespace %q", m.opts.Namespace).Err()
+	if err := ValidateNamespace(modOpts.Namespace); err != nil {
+		return nil, errors.Annotate(err, "bad TQ namespace %q", modOpts.Namespace).Err()
 	}
-	disp.Namespace = m.opts.Namespace
+	m.disp.Namespace = modOpts.Namespace
 
-	if m.opts.PushAs != "" {
-		disp.PushAs = m.opts.PushAs
+	if modOpts.PushAs != "" {
+		m.disp.PushAs = modOpts.PushAs
 	} else {
 		info, err := auth.GetSigner(ctx).ServiceInfo(ctx)
 		if err != nil {
 			return nil, errors.Annotate(err, "failed to get own service account email").Err()
 		}
-		disp.PushAs = info.ServiceAccountName
+		m.disp.PushAs = info.ServiceAccountName
 	}
 
 	var submitter Submitter
@@ -366,85 +363,85 @@ func (m *tqModule) initDispatching(ctx context.Context, host module.Host, opts m
 		submitter = scheduler
 	}
 
-	if m.opts.ServingPrefix != "-" {
-		logging.Infof(ctx, "TQ is serving tasks from %q", m.opts.ServingPrefix)
-		if !strings.HasPrefix(m.opts.ServingPrefix, "/internal/") {
-			return nil, errors.Reason(`-tq-serving-prefix must start with "/internal/", got %q`, m.opts.ServingPrefix).Err()
+	if modOpts.ServingPrefix != "-" {
+		logging.Infof(ctx, "TQ is serving tasks from %q", modOpts.ServingPrefix)
+		if !strings.HasPrefix(modOpts.ServingPrefix, "/internal/") {
+			return nil, errors.Reason(`-tq-serving-prefix must start with "/internal/", got %q`, modOpts.ServingPrefix).Err()
 		}
-		disp.InstallTasksRoutes(host.Routes(), m.opts.ServingPrefix)
+		m.disp.InstallTasksRoutes(host.Routes(), modOpts.ServingPrefix)
 	}
 
 	// Report gauge metrics on flush.
-	tsmon.RegisterCallbackIn(ctx, disp.ReportMetrics)
+	tsmon.RegisterCallbackIn(ctx, m.disp.ReportMetrics)
 
 	return submitter, nil
 }
 
 func (m *tqModule) initSweeping(ctx context.Context, host module.Host, opts module.HostOptions) error {
+	modOpts := m.Options()
+
 	// Fill in defaults.
-	if m.opts.SweepInitiationEndpoint == "" {
+	if modOpts.SweepInitiationEndpoint == "" {
 		if opts.Serverless == module.GAE || !opts.Prod {
-			m.opts.SweepInitiationEndpoint = "/internal/tasks/c/sweep"
+			modOpts.SweepInitiationEndpoint = "/internal/tasks/c/sweep"
 		} else {
-			m.opts.SweepInitiationEndpoint = "-"
+			modOpts.SweepInitiationEndpoint = "-"
 		}
 	}
 
-	if len(m.opts.SweepInitiationLaunchers) == 0 {
+	if len(modOpts.SweepInitiationLaunchers) == 0 {
 		info, err := auth.GetSigner(ctx).ServiceInfo(ctx)
 		if err != nil {
 			return errors.Annotate(err, "failed to get own service account email").Err()
 		}
-		m.opts.SweepInitiationLaunchers = []string{info.ServiceAccountName}
+		modOpts.SweepInitiationLaunchers = []string{info.ServiceAccountName}
 	}
 
-	if m.opts.SweepTaskPrefix == "" {
-		if m.opts.ServingPrefix != "-" {
-			m.opts.SweepTaskPrefix = m.opts.ServingPrefix
+	if modOpts.SweepTaskPrefix == "" {
+		if modOpts.ServingPrefix != "-" {
+			modOpts.SweepTaskPrefix = modOpts.ServingPrefix
 		} else {
-			m.opts.SweepTaskPrefix = "/internal/tasks"
+			modOpts.SweepTaskPrefix = "/internal/tasks"
 		}
 	}
-	if !strings.HasPrefix(m.opts.SweepTaskPrefix, "/internal/") {
-		return errors.Reason(`-tq-sweep-task-prefix must start with "/internal/", got %q`, m.opts.SweepTaskPrefix).Err()
+	if !strings.HasPrefix(modOpts.SweepTaskPrefix, "/internal/") {
+		return errors.Reason(`-tq-sweep-task-prefix must start with "/internal/", got %q`, modOpts.SweepTaskPrefix).Err()
 	}
 
-	if m.opts.SweepTargetHost == "" {
-		m.opts.SweepTargetHost = m.opts.DefaultTargetHost // may be "" on GAE
+	if modOpts.SweepTargetHost == "" {
+		modOpts.SweepTargetHost = modOpts.DefaultTargetHost // may be "" on GAE
 	}
-
-	disp := m.opts.Dispatcher
 
 	// Setup the sweep processing.
-	switch m.opts.SweepMode {
+	switch modOpts.SweepMode {
 	case "distributed":
-		logging.Infof(ctx, "TQ sweep task queue is %q", m.opts.SweepTaskQueue)
-		disp.Sweeper = NewDistributedSweeper(disp, DistributedSweeperOptions{
-			SweepShards:         m.opts.SweepShards,
+		logging.Infof(ctx, "TQ sweep task queue is %q", modOpts.SweepTaskQueue)
+		m.disp.Sweeper = NewDistributedSweeper(m.disp, DistributedSweeperOptions{
+			SweepShards:         modOpts.SweepShards,
 			TasksPerScan:        2048, // TODO: make configurable if necessary
 			SecondaryScanShards: 16,   // TODO: make configurable if necessary
 			LessorID:            "",   // TODO: make configurable if necessary
-			TaskQueue:           m.opts.SweepTaskQueue,
-			TaskPrefix:          m.opts.SweepTaskPrefix,
-			TaskHost:            m.opts.SweepTargetHost,
+			TaskQueue:           modOpts.SweepTaskQueue,
+			TaskPrefix:          modOpts.SweepTaskPrefix,
+			TaskHost:            modOpts.SweepTargetHost,
 		})
 	case "inproc":
 		logging.Infof(ctx, "TQ is using inproc sweeper")
-		disp.Sweeper = NewInProcSweeper(InProcSweeperOptions{
-			SweepShards:             m.opts.SweepShards,
+		m.disp.Sweeper = NewInProcSweeper(InProcSweeperOptions{
+			SweepShards:             modOpts.SweepShards,
 			TasksPerScan:            2048, // TODO: make configurable if necessary
 			SecondaryScanShards:     16,   // TODO: make configurable if necessary
 			SubmitBatchSize:         128,  // TODO: make configurable if necessary
 			SubmitConcurrentBatches: 32,   // TODO: make configurable if necessary
 		})
 	default:
-		return errors.Reason(`invalid -sweep-mode %q, must be either "distributed" or "inproc"`, m.opts.SweepMode).Err()
+		return errors.Reason(`invalid -sweep-mode %q, must be either "distributed" or "inproc"`, modOpts.SweepMode).Err()
 	}
 
 	// Setup the sweep initiation.
-	if m.opts.SweepInitiationEndpoint != "-" {
-		logging.Infof(ctx, "TQ sweep initiation endpoint is %q", m.opts.SweepInitiationEndpoint)
-		disp.InstallSweepRoute(host.Routes(), m.opts.SweepInitiationEndpoint)
+	if modOpts.SweepInitiationEndpoint != "-" {
+		logging.Infof(ctx, "TQ sweep initiation endpoint is %q", modOpts.SweepInitiationEndpoint)
+		m.disp.InstallSweepRoute(host.Routes(), modOpts.SweepInitiationEndpoint)
 	}
 
 	return nil

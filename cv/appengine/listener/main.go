@@ -42,12 +42,12 @@ import (
 
 func main() {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
+		redisconn.NewModule(),
+		secrets.NewModule(),
+		tq.NewModule(nil),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

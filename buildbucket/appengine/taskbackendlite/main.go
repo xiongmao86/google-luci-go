@@ -26,8 +26,8 @@ import (
 
 func main() {
 	mods := []module.Module{
-		gaeemulation.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
+		gaeemulation.NewModule(),
+		redisconn.NewModule(),
 	}
 	server.Main(nil, mods, func(srv *server.Server) error {
 		pb.RegisterTaskBackendLiteServer(srv, NewTaskBackendLite())

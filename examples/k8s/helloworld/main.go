@@ -48,10 +48,10 @@ var tracer = otel.Tracer("go.chromium.org/luci/example")
 func main() {
 	// Additional modules that extend the server functionality.
 	modules := []module.Module{
-		gaeemulation.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		gerritauth.NewModuleFromFlags(),
+		gaeemulation.NewModule(),
+		redisconn.NewModule(),
+		secrets.NewModule(),
+		gerritauth.NewModule(nil),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

@@ -52,12 +52,12 @@ import (
 
 func main() {
 	mods := []module.Module{
-		cron.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		cron.NewModule(nil),
+		encryptedcookies.NewModule(),
+		gaeemulation.NewModule(),
+		redisconn.NewModule(),
+		secrets.NewModule(),
+		tq.NewModule(nil),
 	}
 
 	loc := settings.GlobalConfigLoc{}

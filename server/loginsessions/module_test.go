@@ -67,7 +67,6 @@ func TestModule(t *testing.T) {
 			RootURL: "", // set below after we get httptest server
 		}
 		mod := &loginSessionsModule{
-			opts: opts,
 			srv: &loginSessionsServer{
 				opts:  opts,
 				store: &internal.MemorySessionStore{},

@@ -43,11 +43,11 @@ type Services struct {
 // Main initializes and runs the server.
 func Main(init func(srv *server.Server, services *Services) error) {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
+		redisconn.NewModule(),
+		tq.NewModule(nil),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

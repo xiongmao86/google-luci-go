@@ -58,21 +58,18 @@ const FakeClientIdentity identity.Identity = "user:client@servertest.example.com
 type Settings struct {
 	// Options are base server options.
 	//
-	// In production they are usually parsed from flags, but here they should
-	// be supplied explicitly (unless defaults are not good).
-	//
-	// Some of the fields will be forcefully overridden to make sure the server
-	// behaves well in the test environment. In particular `Prod` will always be
-	// false.
+	// They will be registered in a flag set and populated based on flags passed
+	// to RunServer. Some of the fields will be forcefully overridden to make sure
+	// the server behaves well in the test environment. In particular `Prod` will
+	// always be false.
 	//
 	// If nil, some safe defaults will be used.
 	Options *server.Options
 
-	// Modules is a list of configured modules to use in the server.
+	// Modules is a list of modules to use in the server.
 	//
-	// Unlike the production server, no flag parsing is done. Modules need to be
-	// created using concrete options suitable for the test (i.e. do not use
-	// NewModuleFromFlags, since there are no flags).
+	// Their options will be registered in a flag set and populated based on flags
+	// passed to RunServer.
 	Modules []module.Module
 
 	// Init is called during the server initialization before starting it.
@@ -129,9 +126,9 @@ type TestServer struct {
 
 // RunServer launches a test server and runs it in background.
 //
-// It initializes the server based on the settings, launches its serving loop in
-// a background goroutine and waits for the health check to successfully pass
-// before returning.
+// It initializes the server based on the settings and given command line flags,
+// launches its serving loop in a background goroutine and waits for the health
+// check to successfully pass before returning.
 //
 // The caller can then make HTTP or gRPC requests to the server via the loopback
 // address in TestServer.
@@ -146,7 +143,7 @@ type TestServer struct {
 // Note that some server's dependencies (in particular OpenTelemetry) use global
 // variables and thus running multiple services in the same process concurrently
 // may result in flakiness.
-func RunServer(ctx context.Context, settings *Settings) (*TestServer, error) {
+func RunServer(ctx context.Context, args []string, settings *Settings) (*TestServer, error) {
 	if settings == nil {
 		settings = &Settings{}
 	}
@@ -162,12 +159,15 @@ func RunServer(ctx context.Context, settings *Settings) (*TestServer, error) {
 		return nil, errors.Annotate(err, "populating options").Err()
 	}
 
-	// This populates even more defaults as a side effect. This is basically just
-	// like launching the real server with an empty command line.
+	// This allows to configure the server and modules using flags, similar to how
+	// servers are configured in production environment.
 	var fs flag.FlagSet
+	for _, m := range settings.Modules {
+		m.RegisterOptions(&fs)
+	}
 	opts.Register(&fs)
-	if err := fs.Parse(nil); err != nil {
-		return nil, errors.Annotate(err, "initializing flags").Err()
+	if err := fs.Parse(args); err != nil {
+		return nil, errors.Annotate(err, "parsing flags").Err()
 	}
 
 	// Disable prod code paths to avoid hitting real servers as much as possible.
@@ -401,6 +401,7 @@ type testingModule struct {
 
 func (tm *testingModule) Name() module.Name                 { return testingModuleName }
 func (tm *testingModule) Dependencies() []module.Dependency { return nil }
+func (tm *testingModule) RegisterOptions(*flag.FlagSet)     {}
 
 func (tm *testingModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
 	tm.initialized = true

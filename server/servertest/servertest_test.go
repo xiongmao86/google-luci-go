@@ -35,7 +35,7 @@ import (
 
 func TestEmptyServer(t *testing.T) {
 	// t.Parallel() -- RunServer cannot run in parallel.
-	srv, err := RunServer(context.Background(), nil)
+	srv, err := RunServer(context.Background(), nil, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +45,7 @@ func TestEmptyServer(t *testing.T) {
 func TestInitCallbackError(t *testing.T) {
 	// t.Parallel() -- RunServer cannot run in parallel.
 	boomErr := errors.New("BOOM")
-	srv, err := RunServer(context.Background(), &Settings{
+	srv, err := RunServer(context.Background(), nil, &Settings{
 		Init: func(srv *server.Server) error {
 			return boomErr
 		},
@@ -58,7 +58,7 @@ func TestServerTestAndFakeAuthDb(t *testing.T) {
 	// t.Parallel() -- RunServer cannot run in parallel.
 	ctx := context.Background()
 
-	srv, err := RunServer(ctx, &Settings{
+	srv, err := RunServer(ctx, nil, &Settings{
 		Options: &server.Options{
 			AuthDBProvider: (&authtest.FakeDB{}).AsProvider(),
 		},
@@ -73,15 +73,15 @@ func TestServerTestAndFakeAuthDb(t *testing.T) {
 func TestFakeRPCAuth(t *testing.T) {
 	// t.Parallel() -- RunServer cannot run in parallel.
 	testPb := &testPbServer{}
-	srv, err := RunServer(context.Background(), &Settings{
-		Options: &server.Options{
-			OpenIDRPCAuthEnable: true,
-		},
-		Init: func(srv *server.Server) error {
-			testpb.RegisterTestServer(srv, testPb)
-			return nil
-		},
-	})
+	srv, err := RunServer(
+		context.Background(),
+		[]string{"-open-id-rpc-auth-enable"},
+		&Settings{
+			Init: func(srv *server.Server) error {
+				testpb.RegisterTestServer(srv, testPb)
+				return nil
+			},
+		})
 	if err != nil {
 		t.Fatal(err)
 	}

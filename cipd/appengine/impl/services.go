@@ -67,14 +67,14 @@ type Services struct {
 // Main initializes the core server modules and launches the callback.
 func Main(extra []module.Module, cb func(srv *server.Server, svc *Services) error) {
 	modules := append([]module.Module{
-		bqlog.NewModuleFromFlags(),
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		dsmapper.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		bqlog.NewModule(nil),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		dsmapper.NewModule(),
+		gaeemulation.NewModule(),
+		redisconn.NewModule(),
+		secrets.NewModule(),
+		tq.NewModule(nil),
 	}, extra...)
 
 	s := &settings.Settings{}

@@ -86,13 +86,13 @@ func checkBotAPIAccess(ctx context.Context, methodName string, req proto.Message
 
 func main() {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		hosts.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		pubsub.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		hosts.NewModule(),
+		gaeemulation.NewModule(),
+		pubsub.NewModule(nil),
+		secrets.NewModule(),
+		tq.NewModule(nil),
 	}
 	luciAnalysisProject := ""
 	flag.StringVar(

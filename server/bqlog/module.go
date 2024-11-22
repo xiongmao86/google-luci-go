@@ -38,11 +38,6 @@ var ModuleName = module.RegisterName("go.chromium.org/luci/server/bqlog")
 //
 // It will be used to initialize Default bundler.
 type ModuleOptions struct {
-	// Bundler is a bundler to use.
-	//
-	// Default is the global Default instance.
-	Bundler *Bundler
-
 	// CloudProject is a project with the dataset to send logs to.
 	//
 	// Default is the project the server is running in.
@@ -64,28 +59,32 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 		`BigQuery dataset name within the project with tables to writes logs into. Required.`)
 }
 
-// NewModule returns a server module that sets up a cron dispatcher.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &bqlogModule{opts: opts}
+// NewModule returns a server module that initializes BigQuery logger.
+//
+// Configures the given bundler or the default global one if bundler is nil.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule(bundler *Bundler) module.Module {
+	return &bqlogModule{bundler: bundler}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// Configures the given bundler or the default global one if bundler is nil.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(bundler *Bundler, opts *ModuleOptions) module.Module {
+	m := &bqlogModule{bundler: bundler}
+	m.Preconfigure(opts)
+	return m
 }
 
 // bqlogModule implements module.Module.
 type bqlogModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
+	bundler *Bundler
 }
 
 // Name is part of module.Module interface.
@@ -93,30 +92,27 @@ func (*bqlogModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*bqlogModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 // Initialize is part of module.Module interface.
 func (m *bqlogModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	bundler := m.opts.Bundler
+	modOpts := m.Options()
+
+	bundler := m.bundler
 	if bundler == nil {
 		bundler = &Default
 	}
 
-	if m.opts.CloudProject != "" {
-		bundler.CloudProject = m.opts.CloudProject
+	if modOpts.CloudProject != "" {
+		bundler.CloudProject = modOpts.CloudProject
 	} else {
 		bundler.CloudProject = opts.CloudProject
 	}
-	if opts.Prod && m.opts.Dataset == "" {
+	if opts.Prod && modOpts.Dataset == "" {
 		return nil, errors.Reason("flag -bqlog-dataset is required").Err()
 	}
-	bundler.Dataset = m.opts.Dataset
+	bundler.Dataset = modOpts.Dataset
 
 	var writer BigQueryWriter
-	if m.opts.Dataset != "" {
+	if modOpts.Dataset != "" {
 		// Create the production writer that writes to the BQ for real.
 		creds, err := auth.GetPerRPCCredentials(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 		if err != nil {
@@ -154,7 +150,7 @@ func (m *bqlogModule) Initialize(ctx context.Context, host module.Host, opts mod
 	// Try to flush everything gracefully when closing down.
 	host.RegisterCleanup(func(ctx context.Context) {
 		bundler.Shutdown(ctx)
-		writer.Close()
+		_ = writer.Close()
 	})
 
 	return ctx, nil

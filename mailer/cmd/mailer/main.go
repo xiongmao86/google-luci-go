@@ -61,8 +61,8 @@ func main() {
 		`A LUCI group with callers authorized to use this service.`)
 
 	modules := []module.Module{
-		limiter.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
+		limiter.NewModule(),
+		redisconn.NewModule(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

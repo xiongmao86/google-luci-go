@@ -76,17 +76,17 @@ func Main(init func(srv *luciserver.Server) error) {
 	// Use the same modules for all LUCI Analysis services.
 	modules := []module.Module{
 		ui.NewModuleFromFlags(),
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(), // Required for auth sessions.
-		gaeemulation.NewModuleFromFlags(),     // Needed by cfgmodule.
-		hosts.NewModuleFromFlags(),
-		pubsub.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(), // Needed by encryptedcookies.
-		spanmodule.NewModuleFromFlags(nil),
-		scopedauth.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
-		buganizer.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		encryptedcookies.NewModule(), // Required for auth sessions.
+		gaeemulation.NewModule(),     // Needed by cfgmodule.
+		hosts.NewModule(),
+		pubsub.NewModule(nil),
+		secrets.NewModule(), // Needed by encryptedcookies.
+		spanmodule.NewModule(nil),
+		scopedauth.NewModule(),
+		tq.NewModule(nil),
+		buganizer.NewModule(),
 	}
 	luciserver.Main(nil, modules, init)
 }
