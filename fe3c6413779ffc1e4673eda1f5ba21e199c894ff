@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbdc5805_23cc87aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-22T23:59:19Z",
+      "side": 1,
+      "message": "You also need to make a change in the following place to skip credit-quota on new-patchset-run completion.\n: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/cv/internal/run/impl/handler/post_action.go;l\u003d79 to preve",
+      "revId": "fe3c6413779ffc1e4673eda1f5ba21e199c894ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b73b543_a956eede",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2024-11-22T23:59:19Z",
+      "side": 1,
+      "message": "would you be able to move this block as a separate function?",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 55
+      },
+      "revId": "fe3c6413779ffc1e4673eda1f5ba21e199c894ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
