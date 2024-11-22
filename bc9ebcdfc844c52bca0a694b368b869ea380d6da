@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49f5708_9811e85b",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-22T01:27:13Z",
+      "side": 1,
+      "message": "Do we want to panic or something is the server is stopped and not started?",
+      "revId": "bc9ebcdfc844c52bca0a694b368b869ea380d6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
