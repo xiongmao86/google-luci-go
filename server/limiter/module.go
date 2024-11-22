@@ -59,27 +59,26 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 
 // NewModule returns a server module that installs default limiters applied to
 // all routes/services in the server.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &serverModule{opts: opts}
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &serverModule{}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &serverModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // serverModule implements module.Module.
 type serverModule struct {
-	opts       *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
 	rpcLimiter *Limiter // limits in-flight RPCs in the main port
 }
 
@@ -88,23 +87,20 @@ func (*serverModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*serverModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 // Initialize is part of module.Module interface.
 func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
+	modOpts := m.Options()
+
 	// Now that options are parsed by the server we can validate them and
 	// construct a limiter from them.
-	if m.opts.MaxConcurrentRPCs == 0 {
-		m.opts.MaxConcurrentRPCs = defaultMaxConcurrentRPCs
+	if modOpts.MaxConcurrentRPCs == 0 {
+		modOpts.MaxConcurrentRPCs = defaultMaxConcurrentRPCs
 	}
 	var err error
 	m.rpcLimiter, err = New(Options{
 		Name:                  "rpc",
-		AdvisoryMode:          m.opts.AdvisoryMode,
-		MaxConcurrentRequests: m.opts.MaxConcurrentRPCs,
+		AdvisoryMode:          modOpts.AdvisoryMode,
+		MaxConcurrentRequests: modOpts.MaxConcurrentRPCs,
 	})
 	if err != nil {
 		return nil, err

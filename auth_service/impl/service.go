@@ -37,10 +37,10 @@ func Main(modules []module.Module, cb func(srv *server.Server) error) {
 	}
 
 	modules = append([]module.Module{
-		gaeemulation.NewModuleFromFlags(), // for accessing Datastore
-		secrets.NewModuleFromFlags(),      // for accessing Cloud Secret Manager
-		tq.NewModuleFromFlags(),
-		cfgmodule.NewModuleFromFlags(), // for accessing luci-cfg configs.
+		gaeemulation.NewModule(), // for accessing Datastore
+		secrets.NewModule(),      // for accessing Cloud Secret Manager
+		tq.NewModule(nil),
+		cfgmodule.NewModule(nil, nil), // for accessing luci-cfg configs.
 	}, modules...)
 
 	server.Main(opts, modules, func(srv *server.Server) error {

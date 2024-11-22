@@ -30,9 +30,9 @@ import (
 
 func main() {
 	modules := []module.Module{
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
+		tq.NewModule(nil),
 	}
 
 	bqExportDataset := flag.String(

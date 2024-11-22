@@ -46,10 +46,10 @@ const (
 func main() {
 
 	modules := []module.Module{
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
+		redisconn.NewModule(),
+		secrets.NewModule(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

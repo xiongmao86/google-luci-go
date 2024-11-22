@@ -43,10 +43,10 @@ import (
 
 func main() {
 	mods := []module.Module{
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
+		secrets.NewModule(),
+		redisconn.NewModule(),
 	}
 
 	server.Main(nil, mods, func(srv *server.Server) error {

@@ -29,8 +29,8 @@ import (
 
 func main() {
 	modules := []module.Module{
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

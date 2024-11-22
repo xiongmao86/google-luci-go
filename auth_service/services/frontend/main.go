@@ -76,7 +76,7 @@ var (
 
 func main() {
 	modules := []module.Module{
-		encryptedcookies.NewModuleFromFlags(), // for authenticating web UI calls
+		encryptedcookies.NewModule(), // for authenticating web UI calls
 	}
 
 	// Parse flags from environment variables.

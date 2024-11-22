@@ -30,14 +30,7 @@ import (
 var ModuleName = module.RegisterName("go.chromium.org/luci/server/pubsub")
 
 // ModuleOptions contain configuration of the pubsub server module.
-//
-// It will be used to initialize Default dispatcher.
 type ModuleOptions struct {
-	// Dispatcher is a dispatcher to use.
-	//
-	// Default is the global Default instance.
-	Dispatcher *Dispatcher
-
 	// ServingPrefix is a URL path prefix to serve registered pubsub handlers from.
 	//
 	// POSTs to a URL under this prefix (regardless which one) will be treated
@@ -71,27 +64,31 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 }
 
 // NewModule returns a server module that sets up a pubsub dispatcher.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &pubsubModule{opts: opts}
+//
+// Configures the given dispatcher or the default global one if disp is nil.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule(disp *Dispatcher) module.Module {
+	return &pubsubModule{disp: disp}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// Configures the given dispatcher or the default global one if disp is nil.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(disp *Dispatcher, opts *ModuleOptions) module.Module {
+	m := &pubsubModule{disp: disp}
+	m.Preconfigure(opts)
+	return m
 }
 
 // pubsubModule implements module.Module.
 type pubsubModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
+	disp *Dispatcher
 }
 
 // Name is part of module.Module interface.
@@ -99,25 +96,22 @@ func (*pubsubModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*pubsubModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 // Initialize is part of module.Module interface.
 func (m *pubsubModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	logging.Infof(ctx, "Pubsub is serving handlers from %q", m.opts.ServingPrefix)
-	if !strings.HasPrefix(m.opts.ServingPrefix, "/internal/") {
-		return nil, errors.Reason(`-pubsub-serving-prefix must start with "/internal/", got %q`, m.opts.ServingPrefix).Err()
+	modOpts := m.Options()
+
+	logging.Infof(ctx, "Pubsub is serving handlers from %q", modOpts.ServingPrefix)
+	if !strings.HasPrefix(modOpts.ServingPrefix, "/internal/") {
+		return nil, errors.Reason(`-pubsub-serving-prefix must start with "/internal/", got %q`, modOpts.ServingPrefix).Err()
 	}
 
-	if m.opts.Dispatcher == nil {
-		m.opts.Dispatcher = &Default
+	if m.disp == nil {
+		m.disp = &Default
 	}
 
-	m.opts.Dispatcher.DisableAuth = !opts.Prod
-	m.opts.Dispatcher.AuthorizedCallers = m.opts.AuthorizedCallers
-	m.opts.Dispatcher.InstallPubSubRoutes(host.Routes(), m.opts.ServingPrefix)
+	m.disp.DisableAuth = !opts.Prod
+	m.disp.AuthorizedCallers = modOpts.AuthorizedCallers
+	m.disp.InstallPubSubRoutes(host.Routes(), modOpts.ServingPrefix)
 
 	return ctx, nil
 }

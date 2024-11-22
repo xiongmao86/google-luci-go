@@ -38,11 +38,11 @@ import (
 func main() {
 	// Additional modules that extend the server functionality.
 	modules := []module.Module{
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
-		spanmodule.NewModuleFromFlags(nil),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(),
+		secrets.NewModule(),
+		tq.NewModule(nil),
+		spanmodule.NewModule(nil),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
