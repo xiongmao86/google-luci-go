@@ -60,13 +60,13 @@ const devAPIAccessGroup = "swarming-go-api-allowlist"
 
 func main() {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		pubsub.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		encryptedcookies.NewModule(),
+		gaeemulation.NewModule(),
+		pubsub.NewModule(nil),
+		secrets.NewModule(),
+		tq.NewModule(nil),
 	}
 
 	hmacSecret := flag.String(

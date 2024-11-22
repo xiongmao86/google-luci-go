@@ -35,9 +35,9 @@ import (
 
 func main() {
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		quota.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		quota.NewModule(),
+		redisconn.NewModule(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

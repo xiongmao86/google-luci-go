@@ -42,9 +42,8 @@ type ClientConfigProvider func(ctx context.Context, opts module.HostOptions) (sp
 
 // ModuleOptions contain configuration of the Cloud Spanner server module.
 type ModuleOptions struct {
-	SpannerEndpoint string               // the Spanner endpoint to connect to
-	SpannerDatabase string               // identifier of Cloud Spanner database to connect to
-	ClientConfig    ClientConfigProvider // if set, use the provided client config
+	SpannerEndpoint string // the Spanner endpoint to connect to
+	SpannerDatabase string // identifier of Cloud Spanner database to connect to
 }
 
 // Register registers the command line flags.
@@ -78,32 +77,32 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 // packages assume to be present. Using the Spanner client directly may violate
 // such assumptions leading to undefined behavior when multiple packages are
 // used together.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &spannerModule{opts: opts}
-}
-
-// NewModuleFromFlags is a variant of NewModule that initializes applicable
-// options through command line flags.
-//
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
 //
 // If given a non-nil ClientConfigProvider callback, it will be called when
 // creating the Cloud Spanner client to get a custom spanner.ClientConfig.
 // This can be used to set custom retry policies and timeouts, see
 // https://cloud.google.com/spanner/docs/custom-timeout-and-retry.
-func NewModuleFromFlags(cfg ClientConfigProvider) module.Module {
-	opts := &ModuleOptions{ClientConfig: cfg}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule(cfg ClientConfigProvider) module.Module {
+	return &spannerModule{clientConfig: cfg}
+}
+
+// NewModuleWithOptions returns a module preconfigured with given options.
+//
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(cfg ClientConfigProvider, opts *ModuleOptions) module.Module {
+	m := &spannerModule{clientConfig: cfg}
+	m.Preconfigure(opts)
+	return m
 }
 
 // spannerModule implements module.Module.
 type spannerModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
+
+	clientConfig ClientConfigProvider
 }
 
 // Name is part of module.Module interface.
@@ -111,17 +110,13 @@ func (*spannerModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*spannerModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 // Initialize is part of module.Module interface.
 func (m *spannerModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
+	modOpts := m.Options()
 	switch {
-	case m.opts.SpannerDatabase == "":
+	case modOpts.SpannerDatabase == "":
 		return nil, errors.New("Cloud Spanner database name is required")
-	case !isValidDB(m.opts.SpannerDatabase):
+	case !isValidDB(modOpts.SpannerDatabase):
 		return nil, errors.New("Cloud Spanner database name must have form `projects/.../instances/.../databases/...`")
 	}
 
@@ -133,8 +128,8 @@ func (m *spannerModule) Initialize(ctx context.Context, host module.Host, opts m
 
 	// Figure out what client config to use.
 	var cfg spanner.ClientConfig
-	if m.opts.ClientConfig != nil {
-		if cfg, err = m.opts.ClientConfig(ctx, opts); err != nil {
+	if m.clientConfig != nil {
+		if cfg, err = m.clientConfig(ctx, opts); err != nil {
 			return nil, errors.Annotate(err, "failed to get custom ClientConfig").Err()
 		}
 	} else {
@@ -150,10 +145,10 @@ func (m *spannerModule) Initialize(ctx context.Context, host module.Host, opts m
 		option.WithGRPCDialOption(grpc.WithPerRPCCredentials(creds)),
 		option.WithGRPCDialOption(grpc.WithStatsHandler(&grpcmon.ClientRPCStatsMonitor{})),
 	}
-	if m.opts.SpannerEndpoint != "" {
-		options = append(options, option.WithEndpoint(m.opts.SpannerEndpoint))
+	if modOpts.SpannerEndpoint != "" {
+		options = append(options, option.WithEndpoint(modOpts.SpannerEndpoint))
 	}
-	client, err := spanner.NewClientWithConfig(ctx, m.opts.SpannerDatabase, cfg, options...)
+	client, err := spanner.NewClientWithConfig(ctx, modOpts.SpannerDatabase, cfg, options...)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to instantiate Cloud Spanner client").Err()
 	}

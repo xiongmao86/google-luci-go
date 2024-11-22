@@ -86,29 +86,27 @@ func (o *ModuleOptions) Register(f *flag.FlagSet) {
 	)
 }
 
-// NewModule returns a server module that adds a secret store backed by Google
-// Secret Manager to the global server context.
-func NewModule(opts *ModuleOptions) module.Module {
-	if opts == nil {
-		opts = &ModuleOptions{}
-	}
-	return &serverModule{opts: opts}
+// NewModule returns a server module that adds a secret store backed by
+// Google Secret Manager to the global server context.
+//
+// Module's options will be registered in the server's command line flags.
+func NewModule() module.Module {
+	return &serverModule{}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleWithOptions returns a module preconfigured with given options.
 //
-// Calling this function registers flags in flag.CommandLine. They are usually
-// parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
-	opts.Register(flag.CommandLine)
-	return NewModule(opts)
+// When using this function, module's options will not be exposed as command
+// line flags.
+func NewModuleWithOptions(opts *ModuleOptions) module.Module {
+	m := &serverModule{}
+	m.Preconfigure(opts)
+	return m
 }
 
 // serverModule implements module.Module.
 type serverModule struct {
-	opts *ModuleOptions
+	module.Implementation[ModuleOptions, *ModuleOptions]
 }
 
 // Name is part of module.Module interface.
@@ -116,15 +114,11 @@ func (*serverModule) Name() module.Name {
 	return ModuleName
 }
 
-// Dependencies is part of module.Module interface.
-func (*serverModule) Dependencies() []module.Dependency {
-	return nil
-}
-
 // Initialize is part of module.Module interface.
 func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	if !opts.Prod && m.opts.RootSecret == "" {
-		m.opts.RootSecret = "devsecret-text://phony-root-secret-do-not-depend-on"
+	modOpts := m.Options()
+	if !opts.Prod && modOpts.RootSecret == "" {
+		modOpts.RootSecret = "devsecret-text://phony-root-secret-do-not-depend-on"
 	}
 
 	ts, err := auth.GetTokenSource(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
@@ -140,7 +134,7 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to initialize the Secret Manager client").Err()
 	}
-	host.RegisterCleanup(func(context.Context) { client.Close() })
+	host.RegisterCleanup(func(context.Context) { _ = client.Close() })
 
 	store := &SecretManagerStore{
 		CloudProject:        opts.CloudProject,
@@ -148,14 +142,14 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 	}
 	ctx = Use(ctx, store)
 
-	if m.opts.RootSecret != "" {
-		if err := store.LoadRootSecret(ctx, m.opts.RootSecret); err != nil {
+	if modOpts.RootSecret != "" {
+		if err := store.LoadRootSecret(ctx, modOpts.RootSecret); err != nil {
 			return nil, errors.Annotate(err, "failed to initialize the secret store").Err()
 		}
 	}
 
-	if m.opts.PrimaryTinkAEADKey != "" {
-		aead, err := LoadTinkAEAD(ctx, m.opts.PrimaryTinkAEADKey)
+	if modOpts.PrimaryTinkAEADKey != "" {
+		aead, err := LoadTinkAEAD(ctx, modOpts.PrimaryTinkAEADKey)
 		if err != nil {
 			return nil, errors.Annotate(err, "failed to initialize the primary tink AEAD key").Err()
 		}

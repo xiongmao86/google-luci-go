@@ -35,13 +35,13 @@ func Main(init func(srv *server.Server) error) {
 // MainWithModules is like Main, but accepts additional modules to register.
 func MainWithModules(modules []module.Module, init func(srv *server.Server) error) {
 	defaultModules := []module.Module{
-		gaeemulation.NewModuleFromFlags(),
-		gerritauth.NewModuleFromFlags(),
-		limiter.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		span.NewModuleFromFlags(nil),
-		tq.NewModuleFromFlags(),
+		gaeemulation.NewModule(),
+		gerritauth.NewModule(nil),
+		limiter.NewModule(),
+		redisconn.NewModule(),
+		secrets.NewModule(),
+		span.NewModule(nil),
+		tq.NewModule(nil),
 	}
 	modules = append(modules, defaultModules...)
 	server.Main(nil, modules, func(srv *server.Server) error {

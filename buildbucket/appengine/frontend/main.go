@@ -86,15 +86,15 @@ func handlePubSubMessage(ctx *router.Context, identity identity.Identity, handle
 
 func main() {
 	mods := []module.Module{
-		bqlog.NewModuleFromFlags(),
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(), // Required for auth sessions.
-		gaeemulation.NewModuleFromFlags(),
-		gerritauth.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
+		bqlog.NewModule(nil),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		encryptedcookies.NewModule(), // Required for auth sessions.
+		gaeemulation.NewModule(),
+		gerritauth.NewModule(nil),
+		tq.NewModule(nil),
+		redisconn.NewModule(),
+		secrets.NewModule(),
 	}
 
 	server.Main(nil, mods, func(srv *server.Server) error {

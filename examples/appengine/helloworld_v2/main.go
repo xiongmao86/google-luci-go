@@ -56,15 +56,15 @@ var tracer = otel.Tracer("go.chromium.org/luci/example")
 func main() {
 	// Additional modules that extend the server functionality.
 	modules := []module.Module{
-		analytics.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		encryptedcookies.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(),
-		loginsessions.NewModuleFromFlags(),
-		mailer.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
-		secrets.NewModuleFromFlags(),
-		tq.NewModuleFromFlags(),
+		analytics.NewModule(),
+		cron.NewModule(nil),
+		encryptedcookies.NewModule(),
+		gaeemulation.NewModule(),
+		loginsessions.NewModule(),
+		mailer.NewModule(),
+		redisconn.NewModule(),
+		secrets.NewModule(),
+		tq.NewModule(nil),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {

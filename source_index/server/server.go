@@ -43,13 +43,13 @@ import (
 func Main(init func(srv *luciserver.Server) error) {
 	// Use the same modules for all LUCI Source Index services.
 	modules := []module.Module{
-		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
-		gaeemulation.NewModuleFromFlags(), // Needed by cfgmodule.
-		pubsub.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(), // Enables global cache.
-		spanmodule.NewModuleFromFlags(nil),
-		tq.NewModuleFromFlags(),
+		cfgmodule.NewModule(nil, nil),
+		cron.NewModule(nil),
+		gaeemulation.NewModule(), // Needed by cfgmodule.
+		pubsub.NewModule(nil),
+		redisconn.NewModule(), // Enables global cache.
+		spanmodule.NewModule(nil),
+		tq.NewModule(nil),
 	}
 	luciserver.Main(nil, modules, init)
 }

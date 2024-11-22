@@ -40,7 +40,7 @@ import (
 func main() {
 	// Extra modules used by the frontend server only.
 	extra := []module.Module{
-		encryptedcookies.NewModuleFromFlags(),
+		encryptedcookies.NewModule(),
 	}
 
 	impl.Main(extra, func(srv *server.Server, svc *impl.Services) error {

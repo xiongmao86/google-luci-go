@@ -78,8 +78,8 @@ func Warmup(c context.Context) error {
 // InstallHandlersDeprecated installs HTTP handlers for warmup /_ah/* routes.
 //
 // It is deprecated. Do not use. On GAEv1 it is called by the framework code.
-// On GAEv2 or on GKE use NewModuleFromFlags() and register the warmup module
-// when starting the server.
+// On GAEv2 or on GKE use NewModule() and register the warmup module when
+// starting the server.
 func InstallHandlersDeprecated(r *router.Router, base router.MiddlewareChain) {
 	r.GET("/_ah/warmup", base, httpHandler)
 	r.GET("/_ah/start", base, httpHandler)

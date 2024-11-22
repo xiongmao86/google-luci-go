@@ -34,8 +34,8 @@ import (
 
 func main() {
 	modules := []module.Module{
-		quota.NewModuleFromFlags(),
-		redisconn.NewModuleFromFlags(),
+		quota.NewModule(),
+		redisconn.NewModule(),
 	}
 
 	// Configure an in-memory redis database.

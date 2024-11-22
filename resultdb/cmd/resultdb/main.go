@@ -52,13 +52,13 @@ func main() {
 	artifactcontent.RegisterRBEInstanceFlag(flag.CommandLine, &opts.ArtifactRBEInstance)
 
 	modules := []module.Module{
-		cron.NewModuleFromFlags(),
+		cron.NewModule(nil),
 		// rpcquota and cfgmodule must be installed before quota, so
 		// they need to be passed here rather than declared as
 		// Dependencies of quota.
-		rpcquota.NewModuleFromFlags(),
-		cfgmodule.NewModuleFromFlags(),
-		quota.NewModuleFromFlags(),
+		rpcquota.NewModule(),
+		cfgmodule.NewModule(nil, nil),
+		quota.NewModule(),
 	}
 	internal.MainWithModules(modules, func(srv *server.Server) error {
 		return resultdb.InitServer(srv, opts)
