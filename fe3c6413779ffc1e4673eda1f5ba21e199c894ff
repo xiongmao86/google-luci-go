@@ -20,6 +20,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c5234b9_17f1a76e",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-11-23T00:30:15Z",
+      "side": 1,
+      "message": "\u003e comparing with \u003d\u003d will fail on wrapped errors. Use errors.Is to check for a specific error\n\nPlease fix.",
+      "parentUuid": "c2769701_211161ea",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "fe3c6413779ffc1e4673eda1f5ba21e199c894ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b73b543_a956eede",
         "filename": "cv/internal/run/impl/handler/start.go",
         "patchSetId": 2
@@ -37,6 +61,61 @@
         "endLine": 178,
         "endChar": 55
       },
+      "revId": "fe3c6413779ffc1e4673eda1f5ba21e199c894ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399b5072_a1222fcf",
+        "filename": "cv/internal/run/impl/handler/start_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2024-11-23T00:30:15Z",
+      "side": 1,
+      "message": "I think this should be part of TestStart function rather than a separate test function.",
+      "fixSuggestions": [
+        {
+          "fixId": "d407a89e_8503d2e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "cv/internal/run/impl/handler/start_test.go",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cv/internal/run/impl/handler/start_test.go",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\tt.Run(\"Starts when Run is PENDING and mode is DryRun\", func(t *ftt.Test) {\n"
+            },
+            {
+              "path": "cv/internal/run/impl/handler/start_test.go",
+              "range": {
+                "startLine": 319,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "\t\tt.Run(\"Starts when Run is PENDING and mode is NewPatchsetRun\", func(t *ftt.Test) {\n\t\t\trs.Mode \u003d run.NewPatchsetRun\n\t\t\tdeps.qm.runQuotaOp \u003d \u0026quotapb.OpResult{\n\t\t\t\tStatus:          quotapb.OpResult_SUCCESS,\n\t\t\t\tNewBalance:      5,\n\t\t\t\tPreviousBalance: 4,\n\t\t\t}\n\n\t\t\tres, err :\u003d h.Start(ctx, rs)\n\t\t\tassert.NoErr(t, err)\n\t\t\tassert.Loosely(t, res.PreserveEvents, should.BeFalse)\n\t\t\tassert.Loosely(t, deps.qm.debitRunQuotaCalls, should.Equal(0))\n\t\t\tassert.Loosely(t, deps.qm.creditRunQuotaCalls, should.Equal(0))\n\n\t\t\tassert.Loosely(t, res.State.Status, should.Equal(run.Status_RUNNING))\n\t\t\tassert.Loosely(t, res.State.StartTime, should.Match(ct.Clock.Now().UTC()))\n\t\t\tassert.Loosely(t, res.State.Tryjobs, should.Resemble(\u0026run.Tryjobs{\n\t\t\t\tRequirement: \u0026tryjob.Requirement{},\n\t\t\t\tRequirementVersion:    1,\n\t\t\t\tRequirementComputedAt: timestamppb.New(ct.Clock.Now().UTC()),\n\t\t\t}))\n\t\t\tassert.Loosely(t, res.State.LogEntries, should.HaveLength(1))\n\t\t\tassert.Loosely(t, res.State.LogEntries[0].GetInfo().GetMessage(), should.Equal(\"\"))\n\n\t\t\tassert.Loosely(t, res.State.NewLongOpIDs, should.HaveLength(1))\n\t\t\tassert.Loosely(t, res.State.OngoingLongOps.GetOps()[res.State.NewLongOpIDs[0]].GetExecuteTryjobs(), should.NotBeNil)\n\n\t\t\tassert.Loosely(t, res.SideEffectFn, should.NotBeNil)\n\t\t\tassert.Loosely(t, datastore.RunInTransaction(ctx, res.SideEffectFn, nil), should.BeNil)\n\t\t\tassert.Loosely(t, ct.TSMonSentValue(ctx, metrics.Public.RunStarted, lProject, configGroupName, string(run.NewPatchsetRun)), should.Equal(1))\n\t\t\tassert.Loosely(t, ct.TSMonSentDistr(ctx, metricPickupLatencyS, lProject).Sum(),\n\t\t\t\tshould.AlmostEqual(startLatency.Seconds()))\n\t\t\tassert.Loosely(t, ct.TSMonSentDistr(ctx, metricPickupLatencyAdjustedS, lProject).Sum(),\n\t\t\t\tshould.AlmostEqual((startLatency - stabilizationDelay).Seconds()))\n\n\t\t})\n\n"
+            }
+          ]
+        }
+      ],
       "revId": "fe3c6413779ffc1e4673eda1f5ba21e199c894ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
