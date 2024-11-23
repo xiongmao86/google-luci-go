@@ -16,6 +16,23 @@
       "message": "PTAL. This is an interface change. It is hard to land it in smaller chunks. Most of changes are mechanical though, just renames.",
       "revId": "6cb859357fbe418a88816e0a3914e2f861212ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20196010_8f2abbb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2024-11-23T00:00:21Z",
+      "side": 1,
+      "message": "I have zero objections to this in principle.\n\nPlease add a `NewModuleFromFlags` function for compatibility.\n\nLater, I will pull this patch and see if the infra tree passes all tests without changes.\n\nLanding this change as is regardless of whether it requires a manual roll in the infra tree is also acceptable, but I would prefer it if that was not necessary.",
+      "revId": "6cb859357fbe418a88816e0a3914e2f861212ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
