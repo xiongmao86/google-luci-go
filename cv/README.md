@@ -91,7 +91,7 @@ LUCI Go code:
         e.g., `func loadMany(clids ... int64) ([]*CL, errors.MultiError)`;
       * the caller must examine each individual error, e.g. choosing to create
         missing CLs based on loadMany() errors;
-      * no transient.Tag or annotation attached to the mutli-error itself, though
+      * no transient.Tag or annotation attached to the multi-error itself, though
         an individual sub-error may have them.
 
   * SHOULD use [`common.MostSevereError`
@@ -127,7 +127,7 @@ LUCI Go code:
             git new-branch --upstream origin/single
             echo "fail, please" > touch_to_fail_tryjob
             echo "fail with INFRA_FAILURE, please" > touch_to_infra_fail_tryjob
-            git commit -a -m "test a signle CL dry run with failing tryjobs"
+            git commit -a -m "test a single CL dry run with failing tryjobs"
             git cl upload -d
 
     You can see recent Runs in
