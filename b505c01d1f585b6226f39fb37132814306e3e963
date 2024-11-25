@@ -192,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8635bace_27289c1d",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-11-25T17:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d7ea7e_953f1462",
+      "range": {
+        "startLine": 204,
+        "startChar": 26,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc45419_e3527cbc",
@@ -205,6 +229,30 @@
       "writtenOn": "2024-11-20T22:18:33Z",
       "side": 1,
       "message": "This metric is not `SCHEDULING_DURATIONS`. Even if it uses the same field sets now, it can diverge in the future. Please create and use its own CustomMetricBase for this metric.\n\nAlso, the idea of naming this metric with `builds/age` sounds good, please add a `status` field.",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 86
+      },
+      "revId": "b505c01d1f585b6226f39fb37132814306e3e963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4d54a8_f5a638f1",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2024-11-25T17:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc45419_e3527cbc",
       "range": {
         "startLine": 209,
         "startChar": 3,
