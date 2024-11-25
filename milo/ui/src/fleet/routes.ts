@@ -23,7 +23,7 @@ export const fleetRoutes: RouteObject[] = [
   // See: go/streamline-fleet-UI
   {
     path: 'labs',
-    lazy: () => import('@/common/layouts/labs_layout'),
+    lazy: () => import('@/fleet/layouts/fleet_labs_layout'),
     children: [
       { path: 'devices', lazy: () => import('@/fleet/pages/device_list_page') },
       { path: 'sandbox', lazy: () => import('@/fleet/pages/sandbox_page') },

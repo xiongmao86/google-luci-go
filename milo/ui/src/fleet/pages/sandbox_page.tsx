@@ -12,14 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 import { useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
-import { useOutletContext } from 'react-router-dom';
 
 import bassFavicon from '@/common/assets/favicons/bass-32.png';
 import { RecoverableErrorBoundary } from '@/common/components/error_handling';
 import { PageMeta } from '@/common/components/page_meta';
 import { usePrpcServiceClient } from '@/common/hooks/prpc_query';
-import { GenFeedbackUrlArgs } from '@/common/tools/utils';
 import { TrackLeafRoutePageView } from '@/generic_libs/components/google_analytics';
 import {
   FleetClientImpl,
@@ -61,17 +58,6 @@ const SandboxPage = () => {
 };
 
 export function Component() {
-  const { setFeedbackUrlArgs } = useOutletContext() as {
-    setFeedbackUrlArgs: React.Dispatch<
-      React.SetStateAction<GenFeedbackUrlArgs>
-    >;
-  };
-
-  useEffect(() => {
-    setFeedbackUrlArgs({ bugComponent: '1664178' });
-    return () => setFeedbackUrlArgs(undefined);
-  }, [setFeedbackUrlArgs]);
-
   return (
     <TrackLeafRoutePageView contentGroup="fleet-console-sandbox">
       <RecoverableErrorBoundary
