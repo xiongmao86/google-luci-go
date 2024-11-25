@@ -34,6 +34,24 @@
       ],
       "revId": "2e8c37a87f02dd5c1cf67da175725f0807bfd415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cd044b_0262821e",
+        "filename": "milo/ui/dev_utils/preview_server.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T02:21:55Z",
+      "side": 1,
+      "message": "No. It also needs to match `/ui`.",
+      "parentUuid": "2cc733ec_b4e10018",
+      "revId": "2e8c37a87f02dd5c1cf67da175725f0807bfd415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
