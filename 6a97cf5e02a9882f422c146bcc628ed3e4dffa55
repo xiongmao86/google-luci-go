@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cae2287_2148f1c1",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "this module cannot be in generic_libs because it relies on `@/common/`",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0748bebe_2071ff50",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "nit: add `readonly` to prevent accidental in-place mutation.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf4317c_87ee804a",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "add some documentation please? What is key and what is name?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3113f477_7df5c37a",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "why do we need those?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f77f0c_f65b44ac",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "remove this else, and move the return at L116 to L107.\n\nAt the moment, it\u0027s hard to tell at a glance that L116 is only triggered when `overrideValue` is defined but neither `on` nor `off`.",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 10
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4baa32_b755a7c0",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "`identity` is probably better than email here.\nEmail might be updated in a strict OAuth sense.",
+      "range": {
+        "startLine": 110,
+        "startChar": 76,
+        "endLine": 110,
+        "endChar": 81
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c998c2c8_5390b856",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "why 80 not 100?",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a77741_c45f56fa",
+        "filename": "milo/ui/src/generic_libs/feature_flags/context.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2024-11-25T07:05:48Z",
+      "side": 1,
+      "message": "identity \u003d\u003d\u003d ANONYMOUS_IDENTITY",
+      "range": {
+        "startLine": 139,
+        "startChar": 7,
+        "endLine": 139,
+        "endChar": 12
+      },
+      "revId": "6a97cf5e02a9882f422c146bcc628ed3e4dffa55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
