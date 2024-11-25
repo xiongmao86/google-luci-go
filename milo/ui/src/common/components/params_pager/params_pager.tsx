@@ -20,10 +20,11 @@ import { useSyncedSearchParams } from '@/generic_libs/hooks/synced_search_params
 import {
   PagerContext,
   getPageSize,
-  getPageToken,
   pageSizeUpdater,
   pageTokenUpdater,
   getState,
+  handleNextPage,
+  handlePrevPage,
 } from './context';
 
 export interface ParamsPagerProps {
@@ -55,7 +56,6 @@ export interface ParamsPagerProps {
 export function ParamsPager({ pagerCtx, nextPageToken }: ParamsPagerProps) {
   const [searchParams] = useSyncedSearchParams();
   const pageSize = getPageSize(pagerCtx, searchParams);
-  const pageToken = getPageToken(pagerCtx, searchParams);
 
   const state = getState(pagerCtx);
   const prevPageToken = state.prevTokens.at(-1) ?? null;
@@ -90,12 +90,7 @@ export function ParamsPager({ pagerCtx, nextPageToken }: ParamsPagerProps) {
             if (e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) {
               return;
             }
-            // Add a check to ensure the token is not popped multiple times
-            // before the component rerenders.
-            if (state.prevTokens.at(-1) === prevPageToken) {
-              state.prevTokens.pop();
-              state.onPrevPage?.();
-            }
+            handlePrevPage(pagerCtx);
           }}
         >
           Previous Page
@@ -108,12 +103,7 @@ export function ParamsPager({ pagerCtx, nextPageToken }: ParamsPagerProps) {
             if (e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) {
               return;
             }
-            // Add a check to ensure the token is not pushed multiple times
-            // before the component rerenders.
-            if (state.prevTokens.at(-1) !== pageToken) {
-              state.prevTokens.push(pageToken);
-              state.onNextPage?.();
-            }
+            handleNextPage(pagerCtx, searchParams);
           }}
         >
           Next Page
