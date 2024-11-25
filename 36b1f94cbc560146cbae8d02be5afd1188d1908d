@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a36e428_ff898af4",
+        "filename": "swarming/server/cmd/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2024-11-25T22:30:38Z",
+      "side": 1,
+      "message": "Why? This is the handler for `report-bots` cron, and I don\u0027t think it needs NamedCachesAggregator.\n\nDo you mean to register the handler for named cache update?\n\nIIRC the plan is to add a new cron here at the Go side since it\u0027s updating new entities. Then I think you should add a cron in `server/cmd/cron.yaml` and then register it here.",
+      "revId": "36b1f94cbc560146cbae8d02be5afd1188d1908d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
