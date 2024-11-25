@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb5b269_9763f85c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2024-11-25T04:42:10Z",
+      "side": 1,
+      "message": "Screenshots of running locally as I am in the administrators group and would otherwise always have sufficient permissions:\n* https://screenshot.googleplex.com/6f2sxtEWXrpa3Zy\n* (self-owned) https://screenshot.googleplex.com/BntTxyXriXFx8r2",
+      "revId": "6c438e530ffbe933bf25257375e9e7664072ee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
