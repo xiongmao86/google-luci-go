@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70c9c077_0503e95b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-25T20:09:50Z",
+      "side": 1,
+      "message": "Nit: It may be helpful to clarify in the CL description if this change changes the style of the existing pagination implementation for the Fleet Console or not (ie: if it\u0027s a non-user facing internal refactoring)\n\nIf it does change the style, it would be nice to have a screenshot",
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bc0642_3bc61a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2024-11-25T20:09:50Z",
+      "side": 1,
+      "message": "Looks like Weiwei already did a great review of the shared code - the overall TS style LGTM at a first glance, but I\u0027ll defer final LGTM to Weiwei.",
+      "revId": "fb881a163653ca2e897f817736f87b50bf3a57f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5f07a20_b3c607d0",
         "filename": "milo/ui/src/fleet/components/data_table/hooks.ts",
         "patchSetId": 4
